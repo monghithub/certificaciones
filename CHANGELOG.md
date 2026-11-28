@@ -2,6 +2,24 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [Sin publicar]
+
+### Añadido
+
+- **Curso «Informática Básica» importado de la biblioteca de conocimiento** (2026-11-28): `scripts/importar_conocimiento.py` convierte `conocimiento/src/temas` en `cursos/informatica-basica`, sin reescribir el contenido. Cada área es un dominio (9), cada tema un módulo (36, agrupados por área en el índice) y cada lección una sección con su teoría, sus diagramas y sus cajas pulsables (179 lecciones, 130 diagramas). Los ejercicios pasan al banco de repaso de su módulo (1 315 preguntas; se omiten los 126 de tipo «completar», que la consola no tiene, 3 repetidos entre temas y 1 que no cumple el esquema) y los glosarios de los temas se unen en el del curso (499 términos; los repetidos se fusionan y los diagramas que los citan se redirigen). Sustituye a la migración anterior, que concatenaba las lecciones y dejaba el contenido sin formato.
+- **Secciones en subcarpetas del módulo** con el título de su encabezado principal y `tema.yaml` opcional en el módulo (título y área para agrupar el índice).
+- **Fragmento de código en las preguntas** (`codigo: {lenguaje, fuente}` en el esquema): se muestra en el test, en «Ponme a prueba», en el resultado y en las dudas.
+- **Cajas pulsables en diagramas de clases, estados, ER y secuencia**, no solo en los flowchart.
+
+### Corregido
+
+- **Estilos del contenido perdidos con Tailwind** (`app/static/contenido.css`): diagramas (colores, flechas, cajas), conceptos del glosario, modal, pestañas, preguntas y tipografía de la teoría (listas, títulos, tablas y código), en claro y oscuro. Los diagramas dentro de una tarjeta ya no se encogen a 300 px.
+- **Cabecera y menú**: el menú móvil y el tema no funcionaban por la política de seguridad (scripts en línea); los iconos del menú no se veían; el tema de DaisyUI sigue al de la consola; «Salir» vuelve a ser un formulario con CSRF y no aparece con el acceso libre; el modal de conceptos recupera su estructura. «Mapa» solo aparece en los cursos con servicios.
+- **Página de tests**: vuelve la versión completa (preguntas de los libros, explicación y avisos del simulacro) y solo muestra los pasos que tiene cada curso.
+- **«Preguntar a Claude»**: el filtro de ámbito solo admitía vocabulario de AWS y rechazaba dudas como «¿por qué la B no es la correcta?» («corre» dentro de «correcta»). Ahora valida contra la pregunta consultada y el glosario del curso, y las órdenes solo al inicio de la frase. La caché de respuestas queda por curso, pregunta y estado (sin responder no reutiliza respuestas que revelen la solución) y en el directorio del trabajador. El mensaje de sistema ya no presenta todos los cursos como la certificación de AWS.
+- **Validadores**: la trazabilidad de tareas con la guía oficial y el estilo de diagramas del proyecto (emoji, clases y solo flowchart) se exigen a los cursos con `fuentes/`; las cajas pueden enlazar a secciones en subcarpeta; la flecha `-.-x` ya no crea una caja fantasma.
+- **Pruebas**: los 75 fallos que había en `main` tras el rediseño quedan resueltos (1 447 pruebas en verde).
+
 ## [1.0.0] - 2026-11-22
 
 Versión estable: curso **completo AIF-C01**, todas las iteraciones implementadas, contenido y consola verificados contra documentación oficial de AWS. Simulacro rotatorio operativo, revisiones con libros de estudio integradas, «Preguntar a Claude» implementado y desplegado en producción.
