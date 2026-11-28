@@ -1,0 +1,976 @@
+- id: R40-001
+  dominio: 9
+  tarea: '1.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué distingue a un agente de un flujo de trabajo?
+  opciones:
+  - id: a
+    texto: Que usa herramientas
+  - id: b
+    texto: Que el LLM decide sus propios pasos
+  - id: c
+    texto: Que no necesita un modelo
+  - id: d
+    texto: Que se ejecuta en la nube
+  correctas:
+  - b
+  explicacion: En un flujo, el camino está en el código; en un agente, lo decide el modelo.
+  distractores:
+    a: Los dos pueden usar herramientas.
+    c: Los dos usan un LLM.
+    d: El lugar de ejecución es indiferente.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R40-002
+  dominio: 9
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un sistema clasifica cada consulta (devolución, soporte o ventas) y la envía a un tratamiento propio. ¿Qué patrón
+    es?
+  opciones:
+  - id: a
+    texto: Encadenar
+  - id: b
+    texto: Evaluador y optimizador
+  - id: c
+    texto: Enrutar
+  - id: d
+    texto: Orquestador y trabajadores
+  correctas:
+  - c
+  explicacion: Enrutar clasifica la entrada y la dirige a una tarea especializada.
+  distractores:
+    a: No hay una secuencia fija donde cada paso use la salida anterior.
+    b: No hay un bucle de crítica y mejora.
+    d: Las subtareas no las decide un LLM central.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R40-003
+  dominio: 9
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿En qué se diferencia el patrón de orquestador y trabajadores de paralelizar?
+  opciones:
+  - id: a
+    texto: En que solo usa una llamada al modelo
+  - id: b
+    texto: En que no combina los resultados
+  - id: c
+    texto: En que exige modelos distintos
+  - id: d
+    texto: En que las subtareas no están fijadas de antemano
+  correctas:
+  - d
+  explicacion: El orquestador decide las subtareas según la entrada; al paralelizar, ya se conocen.
+  distractores:
+    a: Usa varias llamadas.
+    b: El orquestador sintetiza los resultados.
+    c: Pueden usar el mismo modelo.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R40-004
+  dominio: 9
+  tarea: '1.2'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada patrón con su descripción.
+  prompts:
+  - id: '1'
+    texto: Encadenar
+  - id: '2'
+    texto: Paralelizar
+  - id: '3'
+    texto: Evaluador y optimizador
+  opciones:
+  - id: a
+    texto: Cada llamada procesa la salida de la anterior
+  - id: b
+    texto: Varias llamadas a la vez cuyos resultados se combinan
+  - id: c
+    texto: Uno genera y otro critica, en bucle
+  - id: d
+    texto: El modelo se reentrena con cada respuesta
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Son tres de los cinco patrones de flujos de trabajo.
+  distractores:
+    d: Ningún patrón reentrena el modelo.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R40-005
+  dominio: 9
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Por dónde recomienda empezar la guía de Anthropic?
+  opciones:
+  - id: a
+    texto: Por un sistema de varios agentes
+  - id: b
+    texto: Por la solución más sencilla posible
+  - id: c
+    texto: Por un marco de trabajo completo
+  - id: d
+    texto: Por un modelo entrenado a medida
+  correctas:
+  - b
+  explicacion: Se añade complejidad solo cuando mejora los resultados de forma demostrable.
+  distractores:
+    a: Es de lo más complejo; se justifica si lo sencillo no basta.
+    c: Los marcos pueden ocultar el prompt y la respuesta reales.
+    d: No es el punto de partida.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R40-006
+  dominio: 9
+  tarea: '1.4'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué prácticas ayudan a diseñar buenas herramientas para un agente?
+  opciones:
+  - id: a
+    texto: Documentarlas como para una persona nueva
+  - id: b
+    texto: Probarlas
+  - id: c
+    texto: Diseñar los argumentos para que sea difícil usarlos mal
+  - id: d
+    texto: Darles nombres lo más cortos posible
+  - id: e
+    texto: Ocultar los pasos del agente
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: La interfaz con el agente merece tanto cuidado como una interfaz para personas.
+  distractores:
+    d: Importa que el nombre sea claro, no que sea corto.
+    e: La guía pide transparencia en los pasos.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R40-007
+  dominio: 9
+  tarea: '1.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué exigir rutas absolutas en una herramienta de ficheros es un ejemplo de poka-yoke?
+  opciones:
+  - id: a
+    texto: Porque cifra las rutas
+  - id: b
+    texto: Porque acelera el disco
+  - id: c
+    texto: Porque ahorra tokens
+  - id: d
+    texto: Porque hace más difícil que el agente se equivoque de fichero
+  correctas:
+  - d
+  explicacion: Se diseña el argumento para que el error sea difícil, por ejemplo tras cambiar de directorio.
+  distractores:
+    a: No cifra nada.
+    b: No afecta al rendimiento del disco.
+    c: Una ruta absoluta suele ocupar más tokens.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R40-008
+  dominio: 9
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Hay que modificar un número variable de ficheros que solo se conoce al leer la petición. ¿Qué patrón encaja mejor?
+  opciones:
+  - id: a
+    texto: Orquestador y trabajadores
+  - id: b
+    texto: Enrutar
+  - id: c
+    texto: Encadenar con pasos fijos
+  - id: d
+    texto: Una votación
+  correctas:
+  - a
+  explicacion: Las subtareas no se pueden predecir, así que las decide el orquestador.
+  distractores:
+    b: No se trata de elegir una categoría.
+    c: Los pasos no son fijos.
+    d: Votar repite la misma tarea para ganar confianza.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R40-009
+  dominio: 9
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cuántos servidores atiende un cliente MCP?
+  opciones:
+  - id: a
+    texto: Todos los del anfitrión
+  - id: b
+    texto: 'Uno: el anfitrión crea un cliente por servidor'
+  - id: c
+    texto: 'Ninguno: habla con el modelo'
+  - id: d
+    texto: 'Dos: uno local y otro remoto'
+  correctas:
+  - b
+  explicacion: Cada cliente mantiene la conexión con un único servidor.
+  distractores:
+    a: Es el anfitrión quien coordina varios clientes.
+    c: El cliente conecta con un servidor.
+    d: No hay un reparto fijo.
+  referencia: https://modelcontextprotocol.io/docs/learn/architecture
+- id: R40-010
+  dominio: 9
+  tarea: '2.1'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada papel con su función.
+  prompts:
+  - id: '1'
+    texto: Anfitrión
+  - id: '2'
+    texto: Cliente
+  - id: '3'
+    texto: Servidor
+  opciones:
+  - id: a
+    texto: Aplicación de IA que coordina los clientes
+  - id: b
+    texto: Mantiene la conexión con un servidor
+  - id: c
+    texto: Da contexto y capacidades
+  - id: d
+    texto: Entrena el modelo
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Son los tres participantes de la arquitectura.
+  distractores:
+    d: Ninguno entrena el modelo.
+  referencia: https://modelcontextprotocol.io/docs/learn/architecture
+- id: R40-011
+  dominio: 9
+  tarea: '2.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué define la capa de datos?
+  opciones:
+  - id: a
+    texto: La separación de mensajes en stdio
+  - id: b
+    texto: La conexión de red
+  - id: c
+    texto: El cifrado TLS
+  - id: d
+    texto: Los mensajes JSON-RPC 2.0
+  correctas:
+  - d
+  explicacion: La capa de datos es la interior; la de transporte decide cómo viajan los mensajes.
+  distractores:
+    a: Es propio del transporte.
+    b: Es de la capa de transporte.
+    c: Es propio del transporte.
+  referencia: https://modelcontextprotocol.io/docs/learn/architecture
+- id: R40-012
+  dominio: 9
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En la revisión 2026-07-28, ¿cómo conoce el servidor la versión del protocolo que usa el cliente?
+  opciones:
+  - id: a
+    texto: Cada petición la declara en _meta
+  - id: b
+    texto: Por la cabecera Mcp-Session-Id
+  - id: c
+    texto: Por el saludo initialize
+  - id: d
+    texto: Por la dirección IP
+  correctas:
+  - a
+  explicacion: 'El protocolo es sin estado: cada petición lleva su versión y las capacidades del cliente.'
+  distractores:
+    b: Las sesiones se eliminaron.
+    c: El saludo se eliminó.
+    d: La dirección no informa de la versión.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning
+- id: R40-013
+  dominio: 9
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué hace un servidor que no admite la versión pedida?
+  opciones:
+  - id: a
+    texto: Usa la versión más antigua en silencio
+  - id: b
+    texto: Responde con UnsupportedProtocolVersionError e indica las que admite
+  - id: c
+    texto: Cierra el proceso
+  - id: d
+    texto: Pide al usuario que actualice
+  correctas:
+  - b
+  explicacion: El cliente puede reintentar con una versión común.
+  distractores:
+    a: No la cambia sin avisar.
+    c: No termina por eso.
+    d: No interviene el usuario.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning
+- id: R40-014
+  dominio: 9
+  tarea: '2.4'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué quedó obsoleto en la revisión 2026-07-28?
+  opciones:
+  - id: a
+    texto: Roots
+  - id: b
+    texto: Sampling
+  - id: c
+    texto: Logging
+  - id: d
+    texto: Tools
+  - id: e
+    texto: Streamable HTTP
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Además del registro dinámico de clientes y el transporte HTTP+SSE.
+  distractores:
+    d: Las herramientas siguen siendo una primitiva central.
+    e: Es uno de los dos transportes vigentes.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+- id: R40-015
+  dominio: 9
+  tarea: '2.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿Qué ventaja da que el protocolo sea sin estado?
+  opciones:
+  - id: a
+    texto: El modelo responde con más precisión
+  - id: b
+    texto: Las herramientas dejan de necesitar permisos
+  - id: c
+    texto: El servidor no necesita validar las peticiones
+  - id: d
+    texto: Cualquier réplica puede atender cualquier petición
+  correctas:
+  - d
+  explicacion: No hay que fijar cada cliente a una réplica.
+  distractores:
+    a: No cambia el modelo.
+    b: Los permisos siguen haciendo falta.
+    c: Debe validar cada petición.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+- id: R40-016
+  dominio: 9
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Para qué sirve server/discover?
+  opciones:
+  - id: a
+    texto: Para que el cliente pregunte qué versiones y capacidades ofrece el servidor
+  - id: b
+    texto: Para instalar servidores
+  - id: c
+    texto: Para buscar servidores en la red local
+  - id: d
+    texto: Para listar los usuarios
+  correctas:
+  - a
+  explicacion: Los servidores deben implementarlo; el cliente puede llamarlo.
+  distractores:
+    b: No instala nada.
+    c: No explora la red.
+    d: No trata de usuarios.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+- id: R40-017
+  dominio: 9
+  tarea: '3.1'
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada primitiva con quien la controla.
+  prompts:
+  - id: '1'
+    texto: Herramientas
+  - id: '2'
+    texto: Recursos
+  - id: '3'
+    texto: Prompts
+  opciones:
+  - id: a
+    texto: El modelo
+  - id: b
+    texto: La aplicación
+  - id: c
+    texto: El usuario
+  - id: d
+    texto: El servidor de autorización
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Es la diferencia principal entre las tres.
+  distractores:
+    d: No controla primitivas; emite tokens.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+- id: R40-018
+  dominio: 9
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Quieres adjuntar el esquema de una base de datos como contexto. ¿Qué primitiva encaja?
+  opciones:
+  - id: a
+    texto: Herramienta
+  - id: b
+    texto: Prompt
+  - id: c
+    texto: Recurso
+  - id: d
+    texto: Elicitation
+  correctas:
+  - c
+  explicacion: Un recurso es un dato identificado por una URI que la aplicación decide incluir.
+  distractores:
+    a: Una herramienta es una acción que decide el modelo.
+    b: Un prompt es una plantilla que elige el usuario.
+    d: Sirve para pedir datos al usuario.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/server/resources
+- id: R40-019
+  dominio: 9
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Quieres ofrecer una orden /revisar que prepare una revisión con vuestras normas. ¿Qué primitiva encaja?
+  opciones:
+  - id: a
+    texto: Recurso
+  - id: b
+    texto: Herramienta
+  - id: c
+    texto: Sampling
+  - id: d
+    texto: Prompt
+  correctas:
+  - d
+  explicacion: Los prompts son plantillas que el usuario elige de forma explícita.
+  distractores:
+    a: Un recurso es un dato, no una plantilla que elige el usuario.
+    b: La decidiría el modelo.
+    c: Está obsoleto y sirve para otra cosa.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/server/prompts
+- id: R40-020
+  dominio: 9
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un servidor necesita una clave de API del usuario. ¿Qué modo de elicitation debe usar?
+  opciones:
+  - id: a
+    texto: El modo URL
+  - id: b
+    texto: El modo formulario
+  - id: c
+    texto: Cualquiera de los dos
+  - id: d
+    texto: 'Ninguno: debe leerla del disco del usuario'
+  correctas:
+  - a
+  explicacion: Los servidores no deben pedir secretos con un formulario.
+  distractores:
+    b: El formulario está prohibido para secretos.
+    c: Solo el modo URL es válido para secretos.
+    d: Leer el disco del usuario no es una opción de la especificación.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation
+- id: R40-021
+  dominio: 9
+  tarea: '3.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un servidor desconocido marca borrar_todo con readOnlyHint verdadero. ¿Qué debe hacer el cliente?
+  opciones:
+  - id: a
+    texto: Ejecutarla sin preguntar
+  - id: b
+    texto: Considerar la anotación no fiable
+  - id: c
+    texto: Rechazar el servidor de forma automática
+  - id: d
+    texto: Cambiar la anotación
+  correctas:
+  - b
+  explicacion: Las anotaciones son pistas; no se decide con ellas si el servidor no es de confianza.
+  distractores:
+    a: Se fiaría de una pista que puede ser falsa.
+    c: La especificación pide no fiarse de la pista, no expulsar al servidor.
+    d: El cliente no modifica lo que declara el servidor.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+- id: R40-022
+  dominio: 9
+  tarea: '3.1'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué métodos corresponden a los recursos?
+  opciones:
+  - id: a
+    texto: resources/list
+  - id: b
+    texto: resources/read
+  - id: c
+    texto: resources/templates/list
+  - id: d
+    texto: tools/call
+  - id: e
+    texto: prompts/get
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Permiten enumerarlos, leerlos y conocer sus plantillas de URI.
+  distractores:
+    d: Es de herramientas.
+    e: Es de prompts.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/server/resources
+- id: R40-023
+  dominio: 9
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con sampling obsoleto, ¿qué propone la especificación a un servidor que necesita un LLM?
+  opciones:
+  - id: a
+    texto: Usar roots
+  - id: b
+    texto: Pedirlo por elicitation
+  - id: c
+    texto: Incluir un modelo en cada herramienta
+  - id: d
+    texto: Llamar directamente a la API del proveedor del modelo
+  correctas:
+  - d
+  explicacion: Es la sustitución que indica la lista de funciones obsoletas.
+  distractores:
+    a: Roots también está obsoleto y trata de directorios.
+    b: Elicitation pide datos al usuario.
+    c: No es lo que propone.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/deprecated
+- id: R40-024
+  dominio: 9
+  tarea: '3.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué valor por defecto tiene destructiveHint?
+  opciones:
+  - id: a
+    texto: 'true'
+  - id: b
+    texto: 'null'
+  - id: c
+    texto: Depende del cliente
+  - id: d
+    texto: 'false'
+  correctas:
+  - a
+  explicacion: Por prudencia, se supone que una herramienta puede ser destructiva.
+  distractores:
+    b: Tiene un valor por defecto definido.
+    c: Lo fija el esquema.
+    d: Es el valor por defecto de readOnlyHint.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/schema
+- id: R40-025
+  dominio: 9
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Con el SDK de Python, ¿de dónde sale la descripción de una herramienta que ve el modelo?
+  opciones:
+  - id: a
+    texto: De los comentarios del código
+  - id: b
+    texto: De la docstring de la función
+  - id: c
+    texto: Del nombre del fichero
+  - id: d
+    texto: De un fichero JSON aparte
+  correctas:
+  - b
+  explicacion: La docstring es la descripción, y los tipos definen el esquema de entrada.
+  distractores:
+    a: Los comentarios no se envían.
+    c: El nombre del fichero no interviene.
+    d: No hace falta un fichero aparte.
+  referencia: https://modelcontextprotocol.io/docs/develop/build-server
+- id: R40-026
+  dominio: 9
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un servidor stdio tiene print("iniciando") y el cliente falla. ¿Por qué?
+  opciones:
+  - id: a
+    texto: Porque print es lento
+  - id: b
+    texto: Porque falta la cabecera Origin
+  - id: c
+    texto: Porque la salida estándar solo puede llevar mensajes MCP
+  - id: d
+    texto: Porque necesita un token
+  correctas:
+  - c
+  explicacion: Los registros van a la salida de errores.
+  distractores:
+    a: La velocidad no es el problema.
+    b: Origin es de HTTP.
+    d: stdio toma las credenciales del entorno.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio
+- id: R40-027
+  dominio: 9
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un servicio compartido por un equipo, en un servidor remoto. ¿Qué transporte encaja?
+  opciones:
+  - id: a
+    texto: FTP
+  - id: b
+    texto: stdio
+  - id: c
+    texto: HTTP+SSE
+  - id: d
+    texto: Streamable HTTP
+  correctas:
+  - d
+  explicacion: Admite muchos clientes y autorización.
+  distractores:
+    a: No es un transporte de MCP.
+    b: stdio arranca un subproceso local para un cliente.
+    c: Está obsoleto.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http
+- id: R40-028
+  dominio: 9
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿Qué evita validar la cabecera Origin en un servidor local?
+  opciones:
+  - id: a
+    texto: Que una página web maliciosa hable con él a través del navegador
+  - id: b
+    texto: Que el cliente use una versión antigua
+  - id: c
+    texto: Que el servidor gaste demasiada memoria
+  - id: d
+    texto: Que se pierdan mensajes
+  correctas:
+  - a
+  explicacion: Protege de ataques como DNS rebinding; si no es válida, se responde 403.
+  distractores:
+    b: La versión va en otra cabecera.
+    c: No trata de memoria.
+    d: No trata de la entrega de mensajes.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http
+- id: R40-029
+  dominio: 9
+  tarea: '4.3'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué es cierto de Streamable HTTP en la revisión 2026-07-28?
+  opciones:
+  - id: a
+    texto: Usa un único punto de acceso con POST
+  - id: b
+    texto: Cada mensaje es su propia petición
+  - id: c
+    texto: Cerrar el flujo de respuesta equivale a cancelar
+  - id: d
+    texto: Exige Mcp-Session-Id
+  - id: e
+    texto: Los flujos se reanudan con Last-Event-ID
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Es un transporte sin sesiones.
+  distractores:
+    d: Las sesiones se eliminaron.
+    e: La reanudación se eliminó.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http
+- id: R40-030
+  dominio: 9
+  tarea: '4.4'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Para qué sirve MCP Inspector?
+  opciones:
+  - id: a
+    texto: Para publicar servidores
+  - id: b
+    texto: Para entrenar modelos
+  - id: c
+    texto: Para probar un servidor sin un modelo
+  - id: d
+    texto: Para cifrar los mensajes
+  correctas:
+  - c
+  explicacion: Lista herramientas, las invoca y muestra los mensajes.
+  distractores:
+    a: No publica.
+    b: No entrena.
+    d: No cifra.
+  referencia: https://modelcontextprotocol.io/docs/tools/inspector
+- id: R40-031
+  dominio: 9
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En la práctica, ¿para qué se comprueba is_relative_to en leer_nota?
+  opciones:
+  - id: a
+    texto: Para que la lectura sea más rápida
+  - id: b
+    texto: Para ordenar las notas
+  - id: c
+    texto: Para crear la nota si no existe
+  - id: d
+    texto: Para impedir que se lean ficheros fuera de la carpeta
+  correctas:
+  - d
+  explicacion: Sin esa comprobación, una ruta con ../ permitiría salir de la carpeta.
+  distractores:
+    a: No afecta a la velocidad.
+    b: No ordena.
+    c: No crea nada.
+  referencia: https://github.com/modelcontextprotocol/python-sdk
+- id: R40-032
+  dominio: 9
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Al ejecutar un servidor stdio con docker run, ¿por qué hace falta -i?
+  opciones:
+  - id: a
+    texto: Porque mantiene abierta la entrada estándar
+  - id: b
+    texto: Porque publica un puerto
+  - id: c
+    texto: Porque instala las dependencias
+  - id: d
+    texto: Porque da acceso a la red
+  correctas:
+  - a
+  explicacion: Los mensajes llegan por la entrada estándar.
+  distractores:
+    b: Eso es -p.
+    c: Las dependencias están en la imagen.
+    d: Es independiente de la red.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio
+- id: R40-033
+  dominio: 9
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En OAuth 2.1, ¿qué papel tiene el servidor MCP?
+  opciones:
+  - id: a
+    texto: Servidor de autorización
+  - id: b
+    texto: Servidor de recursos
+  - id: c
+    texto: Cliente
+  - id: d
+    texto: Propietario del recurso
+  correctas:
+  - b
+  explicacion: Recibe tokens y los valida; quien los emite es el servidor de autorización.
+  distractores:
+    a: Ese emite los tokens.
+    c: El cliente es el cliente MCP.
+    d: El propietario es el usuario.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+- id: R40-034
+  dominio: 9
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Para qué envía el cliente el parámetro resource (RFC 8707)?
+  opciones:
+  - id: a
+    texto: Para registrar al cliente
+  - id: b
+    texto: Para comprimir el token
+  - id: c
+    texto: Para que el token sirva solo para ese servidor
+  - id: d
+    texto: Para cifrar la respuesta
+  correctas:
+  - c
+  explicacion: Liga el token a la URI del servidor MCP.
+  distractores:
+    a: El registro es otro mecanismo.
+    b: No comprime.
+    d: No cifra.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+- id: R40-035
+  dominio: 9
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cómo descubre el cliente el servidor de autorización?
+  opciones:
+  - id: a
+    texto: Preguntando al usuario
+  - id: b
+    texto: Con el nombre del servidor MCP
+  - id: c
+    texto: Con un escaneo de puertos
+  - id: d
+    texto: Con los metadatos del recurso protegido (RFC 9728)
+  correctas:
+  - d
+  explicacion: El servidor MCP debe publicarlos.
+  distractores:
+    a: No hace falta.
+    b: El nombre no basta.
+    c: No es un mecanismo de la especificación.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+- id: R40-036
+  dominio: 9
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cómo obtiene credenciales un servidor stdio?
+  opciones:
+  - id: a
+    texto: De su entorno
+  - id: b
+    texto: De la cabecera Authorization
+  - id: c
+    texto: De los metadatos RFC 9728
+  - id: d
+    texto: Con el flujo OAuth del cliente
+  correctas:
+  - a
+  explicacion: La especificación de autorización es para los transportes HTTP.
+  distractores:
+    b: stdio no tiene cabeceras HTTP.
+    c: Es para HTTP.
+    d: Es para HTTP.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+- id: R40-037
+  dominio: 9
+  tarea: '5.3'
+  tipo: matching
+  dificultad: alta
+  enunciado: Empareja cada riesgo con su mitigación.
+  prompts:
+  - id: '1'
+    texto: Paso de tokens
+  - id: '2'
+    texto: SSRF
+  - id: '3'
+    texto: Servidor local comprometido
+  opciones:
+  - id: a
+    texto: Rechazar los que no se emitieron para el servidor
+  - id: b
+    texto: Bloquear rangos privados y validar redirecciones
+  - id: c
+    texto: Mostrar la orden exacta y aislarlo
+  - id: d
+    texto: Aumentar el tamaño del contexto
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Son mitigaciones de la guía de buenas prácticas.
+  distractores:
+    d: No mitiga ninguno.
+  referencia: https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices
+- id: R40-038
+  dominio: 9
+  tarea: '5.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿Qué es el paso de tokens (token passthrough)?
+  opciones:
+  - id: a
+    texto: Renovar un token caducado
+  - id: b
+    texto: Guardar el token cifrado
+  - id: c
+    texto: Aceptar o reenviar tokens que no se emitieron para el servidor
+  - id: d
+    texto: Enviar el token en la cabecera
+  correctas:
+  - c
+  explicacion: Rompe la separación entre servicios; la especificación lo prohíbe.
+  distractores:
+    a: Renovar es normal.
+    b: Guardarlo cifrado no es el problema.
+    d: Es la forma correcta de enviarlo.
+  referencia: https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices
+- id: R40-039
+  dominio: 9
+  tarea: '5.4'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué conviene revisar antes de instalar un servidor MCP local?
+  opciones:
+  - id: a
+    texto: Quién lo publica
+  - id: b
+    texto: La orden exacta que se ejecutará
+  - id: c
+    texto: Qué permisos necesita
+  - id: d
+    texto: El color de su icono
+  - id: e
+    texto: El número de líneas de su README
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Es código que se ejecuta en tu equipo.
+  distractores:
+    d: No dice nada de su seguridad.
+    e: No dice nada de su seguridad.
+  referencia: https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices
+- id: R40-040
+  dominio: 9
+  tarea: '5.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cómo se aplica la minimización de permisos?
+  opciones:
+  - id: a
+    texto: Pidiendo el mínimo y ampliando cuando haga falta
+  - id: b
+    texto: Sin usar tokens
+  - id: c
+    texto: Compartiendo un token entre servidores
+  - id: d
+    texto: Pidiendo al inicio todos los permisos posibles
+  correctas:
+  - a
+  explicacion: Reduce el daño si el token se filtra.
+  distractores:
+    b: Sin token no hay control de acceso.
+    c: Un token debe valer para un solo servidor.
+    d: Aumenta el daño posible.
+  referencia: https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices

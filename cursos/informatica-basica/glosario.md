@@ -2,7 +2,7 @@
 
 Términos del curso en orden alfabético, con sus variantes en inglés y en español. **Fichero generado** con `python scripts/generar_glosario.py` a partir de `glosario.yaml`: no lo edites a mano; edita el YAML y vuelve a generarlo. Los servicios se ordenan sin los prefijos «Amazon» y «AWS» (Amazon S3 aparece en la S).
 
-Total: 518 términos.
+Total: 555 términos.
 
 ## A
 
@@ -31,6 +31,10 @@ Total: 518 términos.
   - Referencia: <https://refactoring.guru/design-patterns/adapter>
 - **Agente** (agent, flujo de trabajo agéntico). *Concepto.* Sistema en el que el modelo decide dinámicamente qué pasos y herramientas usar para completar una tarea; en un flujo de trabajo, en cambio, los pasos los fija el código.
   - Referencia: <https://www.anthropic.com/engineering/building-effective-agents>
+- **Agente autónomo**. *Técnica.* Sistema en el que el LLM decide sus propios pasos y herramientas hasta completar la tarea, con límites de pasos y coste.
+  - Usar cuando: No se puede predecir el camino y se puede supervisar el resultado.
+  - No usar cuando: Una llamada o un flujo fijo resuelven la tarea.
+  - Referencia: <https://www.anthropic.com/engineering/building-effective-agents>
 - **Agente de programación** (agentes de programación, agente de código). *Concepto.* Aplicación que usa un modelo de lenguaje para leer, buscar y modificar código con herramientas (leer ficheros, buscar texto, ejecutar comandos) hasta completar una tarea, como Claude Code, Codex o Gemini CLI.
   - Referencia: <https://modelcontextprotocol.io/docs/getting-started/intro>
 - **Agregado** (aggregate, raíz del agregado). *Técnica.* Grupo de objetos del dominio que se trata como una unidad de consistencia, con una raíz que es el único punto de acceso y que garantiza sus invariantes. Se carga y se guarda entero.
@@ -43,6 +47,8 @@ Total: 518 términos.
   - Usar cuando: Servicios sin estado, clientes de otros sistemas y pools; es el ámbito por defecto en Spring.
   - No usar cuando: Para objetos que guardan datos de una petición o de un usuario; ahí, ámbito request, prototype o un parámetro.
   - Referencia: <https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html>
+- **Anfitrión MCP** (anfitrión). *Concepto.* Aplicación de IA que coordina uno o varios clientes MCP y decide qué contexto llega al modelo.
+  - Referencia: <https://modelcontextprotocol.io/docs/learn/architecture>
 - **Anotación de tipo** (type hints, anotaciones de tipo). *Concepto.* Indicación del tipo de una variable, parámetro o retorno (nombre: str). Python no la comprueba al ejecutar; la usan herramientas como mypy, Pydantic o FastAPI.
   - Referencia: <https://docs.python.org/3/library/typing.html>
 - **Antipatrón** (antipatrones, anti-pattern). *Concepto.* Solución habitual a un problema que parece útil pero suele producir más problemas de los que resuelve, como el uso indiscriminado de Singleton o los objetos dios.
@@ -67,6 +73,8 @@ Total: 518 términos.
   - Referencia: <https://alistair.cockburn.us/hexagonal-architecture/>
 - **Artefacto inmutable** (build once). *Técnica.* El resultado de la compilación (por ejemplo, una imagen identificada por su digest) se construye una vez y se promociona sin cambios entre entornos; solo cambia la configuración.
   - Referencia: <https://12factor.net/es/build-release-run>
+- **Asignación de costes**. *Técnica.* Reparto de cada gasto al equipo, producto o entorno que lo genera, mediante cuentas, etiquetas y reglas para lo compartido.
+  - Referencia: <https://www.finops.org/framework/capabilities/>
 - **Atributo de calidad** (quality attribute, ISO 25010). *Concepto.* Característica no funcional que se busca en un sistema, como la mantenibilidad, el rendimiento, la fiabilidad o la seguridad; la norma ISO/IEC 25010 las clasifica.
   - Referencia: <https://iso25000.com/en/iso-25000-standards/iso-25010>
 - **Atributos de cookie** (HttpOnly, Secure). *Técnica.* Opciones de Set-Cookie que protegen la sesión: HttpOnly impide leerla desde JavaScript, Secure exige HTTPS y SameSite limita su envío desde otros sitios.
@@ -82,6 +90,10 @@ Total: 518 términos.
 
 ## B
 
+- **Backstage**. *Técnica.* Marco abierto (Apache 2.0) para construir portales de desarrollo, creado por Spotify y alojado en la CNCF en fase de incubación.
+  - Usar cuando: Hay muchos servicios y equipo para mantener el portal.
+  - No usar cuando: Hay pocos servicios; basta una página de enlaces y plantillas de repositorio.
+  - Referencia: <https://github.com/backstage/backstage>
 - **Base de datos de documentos** (MongoDB, documento BSON). *Técnica.* Base de datos que guarda documentos con estructura anidada (como JSON) y permite consultar e indexar sus campos. MongoDB es la más extendida.
   - Referencia: <https://www.mongodb.com/docs/manual/core/document/>
 - **Base de datos por servicio** (database per service). *Técnica.* Cada servicio es dueño de sus datos y solo él accede a su base de datos; los demás los obtienen por su API o por eventos.
@@ -127,6 +139,8 @@ Total: 518 términos.
   - Referencia: <https://owasp.org/Top10/2025/A03_2025-Software_Supply_Chain_Failures/>
 - **Cambio incompatible** (breaking change, cambios incompatibles). *Concepto.* Cambio en una API que rompe a clientes existentes, como quitar o renombrar un campo, cambiar su tipo, hacer obligatorio un parámetro o cambiar el significado de un código.
   - Referencia: <https://martinfowler.com/bliki/TolerantReader.html>
+- **Camino recomendado** (golden path, caminos recomendados). *Técnica.* Forma documentada, automatizada y apoyada de hacer algo habitual, cómoda pero no obligatoria.
+  - Referencia: <https://tag-app-delivery.cncf.io/whitepapers/platforms/>
 - **Canal de mensajes muertos** (dead letter queue, DLQ, cola de mensajes muertos). *Técnica.* Destino al que se envían los mensajes que no se pueden procesar tras varios intentos, para analizarlos sin bloquear el resto.
   - Referencia: <https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html>
 - **Canal punto a punto** (cola, colas, point-to-point). *Técnica.* Canal en el que cada mensaje lo procesa un solo consumidor, aunque haya varios escuchando. Sirve para repartir trabajo.
@@ -141,14 +155,20 @@ Total: 518 términos.
   - Referencia: <https://openjdk.org/jeps/12>
 - **Cardinalidad** (cardinality). *Concepto.* Número de combinaciones distintas de valores de etiquetas de una métrica. Cada combinación es una serie temporal; etiquetas como el id de usuario la disparan.
   - Referencia: <https://prometheus.io/docs/practices/naming/>
+- **Carga cognitiva**. *Concepto.* Cantidad de conocimientos y decisiones que un equipo tiene que manejar para hacer su trabajo.
+  - Referencia: <https://tag-app-delivery.cncf.io/whitepapers/platforms/>
 - **Caso de uso** (casos de uso, servicio de aplicación). *Concepto.* Operación que la aplicación ofrece (reservar, cancelar, consultar). Orquesta el trabajo (carga, pide al dominio que decida, guarda, notifica), pero no decide las reglas de negocio.
   - Referencia: <https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html>
+- **Catálogo de software**. *Concepto.* Registro de los componentes, API y sistemas de una organización con sus responsables. En Backstage se alimenta de ficheros catalog-info.yaml.
+  - Referencia: <https://backstage.io/docs/features/software-catalog/descriptor-format>
 - **Cerrojo** (synchronized, ReentrantLock, lock). *Técnica.* Mecanismo de exclusión mutua; solo un hilo a la vez ejecuta la sección protegida. synchronized es el integrado en el lenguaje, y ReentrantLock añade intentos con plazo e interrupción.
   - Referencia: <https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html#jls-17.1>
 - **Certificado X.509** (certificado, certificados). *Concepto.* Documento firmado que vincula una clave pública con unos nombres (en la extensión Subject Alternative Name), con un periodo de validez y la firma de quien lo emite.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc5280.html>
 - **cgroups** (grupos de control, control groups). *Concepto.* Función del núcleo Linux que organiza procesos en grupos y limita y mide su uso de recursos (CPU, memoria, E/S). Docker la usa para los límites de los contenedores.
   - Referencia: <https://man7.org/linux/man-pages/man7/cgroups.7.html>
+- **Chargeback**. *Técnica.* Cargar a cada equipo el coste de su uso en su presupuesto.
+  - Referencia: <https://www.finops.org/framework/capabilities/>
 - **CIDR** (notación CIDR, prefijo de red). *Concepto.* Notación que indica una red con su dirección y el número de bits fijos del prefijo. 192.168.1.0/24 son las 256 direcciones de 192.168.1.0 a 192.168.1.255.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc4632.html>
 - **Cifrado autenticado** (AEAD, AES-GCM, ChaCha20-Poly1305). *Técnica.* Cifrado que además de ocultar el contenido detecta cualquier modificación, con una etiqueta de autenticación. AES-GCM y ChaCha20-Poly1305 son los habituales.
@@ -175,6 +195,8 @@ Total: 518 términos.
   - Referencia: <https://www.keycloak.org/docs/latest/server_admin/index.html>
 - **Cliente de Keycloak** (clientId). *Concepto.* Aplicación o servicio registrado en un realm que puede pedir tokens o recibirlos. Se configura como público o confidencial y con los flujos que tiene permitidos.
   - Referencia: <https://www.keycloak.org/docs/latest/server_admin/index.html>
+- **Cliente MCP**. *Concepto.* Componente del anfitrión que mantiene la conexión con un único servidor MCP.
+  - Referencia: <https://modelcontextprotocol.io/docs/learn/architecture>
 - **Cliente OAuth** (cliente público, cliente confidencial, clientes públicos, clientes confidenciales). *Concepto.* Aplicación que pide acceso a un recurso en nombre del usuario. Es confidencial si puede guardar un secreto (un backend) y pública si no puede (una SPA o una aplicación móvil).
   - Referencia: <https://www.rfc-editor.org/rfc/rfc6749>
 - **Cobertura de código** (cobertura, coverage). *Métrica.* Porcentaje del código que ejecutan las pruebas. Sirve para encontrar partes sin probar, pero un valor alto no garantiza que las pruebas comprueben algo.
@@ -237,6 +259,8 @@ Total: 518 términos.
   - Referencia: <https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html>
 - **ConfigMap**. *Concepto.* Objeto que guarda configuración no confidencial en pares clave-valor, para inyectarla en los pods como variables de entorno o ficheros.
   - Referencia: <https://kubernetes.io/docs/concepts/configuration/configmap/>
+- **Confused deputy**. *Concepto.* Ataque en el que un intermediario con más privilegios que quien lo usa acaba actuando en su nombre sin el consentimiento debido.
+  - Referencia: <https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices>
 - **Conjunto de réplicas** (replica set, primario, secundario). *Concepto.* Grupo de servidores de MongoDB con los mismos datos: un primario recibe las escrituras y los secundarios las replican; si el primario cae, se elige otro.
   - Referencia: <https://www.mongodb.com/docs/manual/replication/>
 - **Consenso**. *Concepto.* Que varios nodos acuerden un mismo valor, o la misma secuencia de operaciones, aunque algunos fallen. Necesita una mayoría disponible.
@@ -339,8 +363,12 @@ Total: 518 términos.
 
 ## E
 
+- **Economía unitaria**. *Métrica.* Coste dividido por una unidad de valor del negocio, como un pedido, un usuario activo o una petición a un modelo.
+  - Referencia: <https://www.finops.org/framework/capabilities/>
 - **Ejecutor** (ExecutorService, pool de hilos). *Técnica.* Servicio que ejecuta tareas en un grupo de hilos y devuelve un Future por cada una. Separa qué se hace de cómo se reparte entre hilos.
   - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ExecutorService.html>
+- **Elicitation**. *Concepto.* Función de MCP con la que un servidor pide datos al usuario a través del cliente, mediante un formulario o llevándolo a una URL.
+  - Referencia: <https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation>
 - **Eliminación de tipos** (type stripping, strip-types). *Técnica.* Forma en que Node.js ejecuta ficheros .ts: sustituye la sintaxis de tipos por espacios, sin comprobarlos. Solo admite sintaxis borrable (no enum, por ejemplo).
   - Referencia: <https://nodejs.org/api/typescript.html>
 - **Embeber o referenciar** (embedding, referencing). *Técnica.* Decisión de modelado en bases de documentos: incluir los datos relacionados dentro del documento (se leen juntos) o guardarlos aparte con una referencia (crecen o se usan por separado).
@@ -353,6 +381,8 @@ Total: 518 términos.
   - Referencia: <https://kafka.apache.org/41/design/design/>
 - **Entrega continua** (continuous delivery). *Técnica.* Mantener el software siempre listo para desplegarse en producción, de forma que desplegar sea una decisión de negocio y no un esfuerzo técnico.
   - Referencia: <https://martinfowler.com/bliki/ContinuousDelivery.html>
+- **Envenenamiento de datos o modelos** (envenenamiento). *Concepto.* Manipulación de los datos o del propio modelo para alterar su comportamiento, a veces solo ante una señal concreta.
+  - Referencia: <https://genai.owasp.org/top-10-for-llm-applications-2026/>
 - **Error de serialización** (serialization failure, could not serialize access). *Concepto.* Error que PostgreSQL devuelve en REPEATABLE READ o SERIALIZABLE cuando confirmar la transacción violaría el aislamiento. La aplicación debe repetir la transacción.
   - Referencia: <https://www.postgresql.org/docs/current/transaction-iso.html>
 - **Estado deseado** (bucle de control, reconciliación). *Concepto.* Modelo de Kubernetes en el que se declara cómo debe estar el sistema y unos controladores comparan continuamente el estado real con el deseado y actúan para acercarlos.
@@ -409,13 +439,21 @@ Total: 518 términos.
   - Referencia: <https://openjdk.org/jeps/512>
 - **Filtros de Repomix** (repomixignore). *Técnica.* Reglas que deciden qué entra en el paquete. Repomix respeta .gitignore, .ignore y .repomixignore, y admite patrones con --include e --ignore.
   - Referencia: <https://github.com/yamadashy/repomix>
+- **FinOps**. *Concepto.* Marco operativo y práctica cultural para maximizar el valor de negocio de la tecnología con responsabilidad económica compartida entre ingeniería, finanzas y negocio.
+  - Referencia: <https://www.finops.org/framework/>
 - **Firma digital** (firma, Ed25519). *Técnica.* Valor que solo puede calcular quien tiene la clave privada y que cualquiera puede comprobar con la pública. Demuestra el origen y que el mensaje no se ha modificado.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc8032.html>
 - **Fixture** (fixtures). *Técnica.* En pytest, función que prepara lo que una prueba necesita (un objeto, una conexión) y lo entrega como parámetro; puede limpiar al terminar y compartirse entre pruebas.
   - Referencia: <https://docs.pytest.org/en/stable/how-to/fixtures.html>
+- **Flujo de trabajo con LLM** (flujos de trabajo). *Técnica.* Sistema que orquesta LLM y herramientas por caminos fijados en el código, más predecible y fácil de probar que un agente.
+  - Usar cuando: Los pasos de la tarea se conocen de antemano.
+  - No usar cuando: El camino depende de cada caso.
+  - Referencia: <https://www.anthropic.com/engineering/building-effective-agents>
 - **Flujo implícito** (implicit grant, implicit). *Técnica.* Flujo antiguo en el que el token se devolvía directamente en la URL de redirección. El RFC 9700 indica que los clientes no deberían usarlo; se sustituye por el flujo de código con PKCE.
   - No usar cuando: En aplicaciones nuevas, nunca.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9700>
+- **FOCUS**. *Concepto.* Especificación abierta que normaliza los datos de coste y uso de distintos proveedores de nube, IA y software como servicio.
+  - Referencia: <https://focus.finops.org/>
 - **Fragmentación** (chunking, chunks). *Técnica.* División de los documentos en trozos de tamaño adecuado antes de calcular sus embeddings, para recuperar solo las partes relevantes.
   - Referencia: <https://arxiv.org/abs/2005.11401>
 - **Función de agregado** (GROUP BY, HAVING, agregados). *Concepto.* Función que resume varias filas en un valor (count, sum, avg, max). GROUP BY forma los grupos y HAVING filtra grupos después de agregar.
@@ -431,6 +469,8 @@ Total: 518 términos.
 
 - **Gang of Four** (GoF, banda de los cuatro). *Concepto.* Apodo de Erich Gamma, Richard Helm, Ralph Johnson y John Vlissides, autores de Design Patterns (1994), el catálogo de 23 patrones orientados a objetos.
   - Referencia: <https://en.wikipedia.org/wiki/Design_Patterns>
+- **garak**. *Técnica.* Escáner abierto de vulnerabilidades de LLM (NVIDIA, Apache 2.0) organizado en sondas y detectores.
+  - Referencia: <https://github.com/NVIDIA/garak>
 - **Generador aleatorio criptográfico** (CSPRNG, secrets). *Técnica.* Generador de números aleatorios cuyas salidas no se pueden predecir. En Python es el módulo secrets; el módulo random no sirve para seguridad.
   - Referencia: <https://docs.python.org/3/library/secrets.html>
 - **Genéricos** (generics, keyof). *Concepto.* Tipos y funciones parametrizados por otros tipos (function primero<T>(lista: T[])), con restricciones como K extends keyof T.
@@ -457,6 +497,10 @@ Total: 518 términos.
   - Referencia: <https://www.keycloak.org/docs/latest/server_admin/index.html>
 - **Grupo de consumidores** (consumer group, grupos de consumidores). *Concepto.* Conjunto de consumidores que se reparten las particiones de un tema: cada partición la lee un solo consumidor del grupo. Grupos distintos leen el tema de forma independiente.
   - Referencia: <https://kafka.apache.org/41/design/design/>
+- **Guardarraíl** (guardarraíles, guardrail, guardrails). *Técnica.* Control automático sobre la entrada, la salida o las llamadas a herramientas de un modelo, basado en reglas, en un clasificador o en otro modelo.
+  - Usar cuando: Hay que filtrar temas, contenido, datos personales o llamadas.
+  - No usar cuando: Es la única barrera de una acción con consecuencias; ahí hacen falta permisos y validación en código.
+  - Referencia: <https://github.com/NVIDIA/NeMo-Guardrails>
 
 ## H
 
@@ -468,6 +512,8 @@ Total: 518 términos.
   - Referencia: <https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf>
 - **HEAD** (HEAD separado, detached HEAD). *Concepto.* Referencia a lo que tienes desplegado. Normalmente apunta a una rama; si apunta directamente a un commit, se dice que HEAD está separado y los commits nuevos no pertenecen a ninguna rama.
   - Referencia: <https://git-scm.com/docs/gitglossary>
+- **Herramienta MCP**. *Concepto.* Función que expone un servidor MCP con nombre, descripción y esquema de entrada, y que el modelo decide cuándo llamar.
+  - Referencia: <https://modelcontextprotocol.io/specification/2026-07-28/server/tools>
 - **Higuera estranguladora** (Strangler Fig, estrangulador). *Técnica.* Sustituir un sistema heredado poco a poco, desviando partes de su funcionalidad a código nuevo hasta que el antiguo se puede retirar, en lugar de reescribirlo de una vez.
   - Referencia: <https://martinfowler.com/bliki/StranglerFigApplication.html>
 - **Hilos virtuales** (hilo virtual, virtual threads). *Concepto.* Hilos ligeros gestionados por la JVM (JEP 444, Java 21) que permiten millones de tareas concurrentes que pasan la mayor parte del tiempo esperando E/S, con código bloqueante normal.
@@ -514,6 +560,10 @@ Total: 518 términos.
   - Referencia: <https://www.mongodb.com/docs/manual/core/indexes/index-types/index-compound/>
 - **Índice de mantenibilidad** (maintainability index). *Métrica.* Métrica de 0 a 100 que combina volumen de Halstead, complejidad ciclomática, líneas de código y porcentaje de comentarios. radon la clasifica en A (20 a 100), B (10 a 19) y C (0 a 9). Es una señal gruesa.
   - Referencia: <https://radon.readthedocs.io/en/latest/commandline.html>
+- **Infracost**. *Técnica.* Herramienta (Apache 2.0) que estima el coste de la infraestructura como código antes de desplegarla.
+  - Usar cuando: Quieres ver el coste de un cambio durante la revisión.
+  - No usar cuando: Quieres medir lo que ya se ejecuta en un clúster; para eso está OpenCost.
+  - Referencia: <https://github.com/infracost/infracost>
 - **Ingress**. *Concepto.* Objeto que define reglas de enrutado HTTP y HTTPS desde fuera del clúster hacia Services, por nombre de host y ruta. Necesita un controlador de Ingress instalado. La Gateway API es su evolución.
   - Referencia: <https://kubernetes.io/docs/concepts/services-networking/ingress/>
 - **Integración continua** (CI, continuous integration). *Técnica.* Práctica de integrar los cambios en la rama principal al menos a diario, con una compilación y unas pruebas automáticas que avisan enseguida si algo se rompe.
@@ -540,6 +590,8 @@ Total: 518 términos.
   - Referencia: <https://genai.owasp.org/llmrisk/llm01-prompt-injection/>
 - **Inyección de script** (script injection). *Concepto.* Ataque en el que un dato controlado por un tercero, como el título de un pull request, se inserta con ${{ }} en un run y se ejecuta como código en el runner.
   - Referencia: <https://docs.github.com/en/actions/reference/security/secure-use>
+- **Inyección indirecta de instrucciones** (inyección indirecta). *Concepto.* Ataque en el que las instrucciones llegan al modelo dentro de un contenido que el sistema procesa (una web, un correo, un documento o la salida de una herramienta).
+  - Referencia: <https://genai.owasp.org/top-10-for-llm-applications-2026/>
 - **Inyección SQL** (SQL injection, SQLi). *Concepto.* Ataque en el que datos de entrada se interpretan como parte de la consulta SQL. Se evita con consultas parametrizadas.
   - Referencia: <https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html>
 
@@ -606,6 +658,8 @@ Total: 518 términos.
   - Referencia: <https://www.keycloak.org/docs/latest/server_admin/index.html>
 - **Máquina virtual** (máquinas virtuales, VM). *Concepto.* Emulación de un ordenador completo, con su propio sistema operativo y núcleo, sobre un hipervisor. Aísla más que un contenedor, pero pesa más y arranca más despacio.
   - Referencia: <https://docs.docker.com/learn/content/what-is-a-container/>
+- **MCP Inspector**. *Técnica.* Herramienta oficial para probar servidores MCP sin un modelo, desde la web o la terminal.
+  - Referencia: <https://modelcontextprotocol.io/docs/tools/inspector>
 - **Memoización** (memoization, @cache). *Técnica.* Guardar el resultado de una función para cada argumento y reutilizarlo, evitando repetir cálculos en recursiones con subproblemas repetidos.
   - Referencia: <https://docs.python.org/3/library/functools.html#functools.cache>
 - **Método HTTP** (métodos HTTP, método, verbo HTTP). *Concepto.* La acción que pide la petición sobre el recurso, como GET, POST, PUT, DELETE o PATCH. Cada método tiene una semántica definida, y de ella depende si es seguro o idempotente.
@@ -624,6 +678,8 @@ Total: 518 términos.
   - Referencia: <https://martinfowler.com/articles/microservices.html>
 - **Microsoft Entra ID** (Entra ID, Azure AD, Azure Active Directory). *Técnica.* Servicio de identidad y acceso en la nube de Microsoft, antes llamado Azure Active Directory. Microsoft lo renombró en 2023 manteniendo las URL de inicio de sesión, las API y las bibliotecas.
   - Referencia: <https://learn.microsoft.com/en-us/entra/fundamentals/new-name>
+- **MITRE ATLAS** (ATLAS). *Concepto.* Base de conocimiento pública de tácticas y técnicas de ataque contra sistemas de IA.
+  - Referencia: <https://github.com/mitre-atlas/atlas-data>
 - **MockMvcTester**. *Técnica.* Cliente de pruebas de Spring con aserciones de AssertJ para lanzar peticiones a los controladores sin servidor real.
   - Referencia: <https://docs.spring.io/spring-framework/reference/testing/mockmvc/assertj.html>
 - **Model Context Protocol** (MCP). *Concepto.* Protocolo abierto para conectar aplicaciones de IA con herramientas y fuentes de datos de forma estándar, mediante servidores que exponen herramientas, recursos y prompts.
@@ -667,8 +723,12 @@ Total: 518 términos.
   - Referencia: <https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/>
 - **NAT** (traducción de direcciones). *Técnica.* Traducción que hace un router entre direcciones privadas de una red interna y su dirección pública, para que muchos equipos compartan una sola IP pública.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc1918.html>
+- **NeMo Guardrails**. *Técnica.* Biblioteca abierta de NVIDIA (Apache 2.0) para añadir guardarraíles a aplicaciones con LLM.
+  - Referencia: <https://github.com/NVIDIA/NeMo-Guardrails>
 - **never**. *Concepto.* Tipo sin valores posibles. Asignar a never lo que queda tras tratar todos los casos de una unión hace que el compilador avise si falta alguno.
   - Referencia: <https://www.typescriptlang.org/docs/handbook/2/narrowing.html>
+- **NIST AI RMF** (AI RMF). *Concepto.* Marco de gestión del riesgo de la IA del NIST, con las funciones Govern, Map, Measure y Manage.
+  - Referencia: <https://airc.nist.gov/airmf-resources/airmf/5-sec-core/>
 - **Nivel de aislamiento** (niveles de aislamiento, isolation level, READ COMMITTED, REPEATABLE READ, SERIALIZABLE). *Concepto.* Grado en que una transacción ve los cambios de otras concurrentes. El estándar SQL define cuatro; en PostgreSQL hay tres efectivos, y el predeterminado es READ COMMITTED.
   - Referencia: <https://www.postgresql.org/docs/current/transaction-iso.html>
 - **Nonce** (IV, vector de inicialización). *Concepto.* Valor que se usa una sola vez con una misma clave. En AES-GCM, reutilizarlo revela la relación entre los mensajes y rompe la autenticación.
@@ -714,6 +774,10 @@ Total: 518 términos.
   - Referencia: <https://github.com/Helweg/open-codebase-index>
 - **OpenAPI** (especificación OpenAPI, Swagger). *Técnica.* Formato estándar, en YAML o JSON, para describir una API HTTP. Recoge rutas, parámetros, cuerpos, respuestas y esquemas, y se usa para documentar, validar y generar clientes y servidores.
   - Referencia: <https://spec.openapis.org/oas/latest.html>
+- **OpenCost**. *Técnica.* Proyecto abierto de la CNCF (Apache 2.0) para medir y asignar costes de Kubernetes a partir de métricas de Prometheus.
+  - Usar cuando: Varios equipos comparten un clúster y hay que repartir su coste.
+  - No usar cuando: Quieres estimar antes de desplegar; para eso está Infracost.
+  - Referencia: <https://www.opencost.io/docs/installation/install>
 - **OpenID Connect** (OIDC). *Concepto.* Capa de identidad sobre OAuth 2.0 que permite a una aplicación autenticar al usuario y obtener información básica sobre él mediante un ID token y el endpoint userinfo.
   - Referencia: <https://openid.net/specs/openid-connect-core-1_0.html>
 - **OpenTelemetry** (OTel, OTLP). *Técnica.* Estándar abierto, con API, SDK y protocolo (OTLP), para generar y enviar trazas, métricas y logs sin depender de un proveedor concreto.
@@ -741,6 +805,8 @@ Total: 518 términos.
   - Referencia: <https://etcd.io/docs/v3.6/op-guide/failures/>
 - **Pasarela de API** (API gateway, BFF, backend for frontend). *Técnica.* Punto de entrada único que enruta las peticiones a los servicios y concentra funciones comunes como autenticación o límites; un BFF es una pasarela específica para un tipo de cliente.
   - Referencia: <https://microservices.io/patterns/apigateway.html>
+- **Paso de tokens** (token passthrough). *Concepto.* Antipatrón en el que un servidor acepta o reenvía tokens que no se emitieron para él. La especificación de MCP lo prohíbe.
+  - Referencia: <https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices>
 - **Patrón de diseño** (patrones de diseño, patrón). *Concepto.* Solución general y reutilizable a un problema de diseño que se repite, descrita con un nombre, el problema, la solución y sus consecuencias. No es código para copiar, sino una plantilla que se adapta.
   - Referencia: <https://en.wikipedia.org/wiki/Design_Patterns>
 - **Patrón de record** (record patterns, deconstrucción). *Concepto.* Patrón que descompone un record en sus componentes, por ejemplo case Tarjeta(var numero, var importe) (JEP 440, Java 21).
@@ -781,6 +847,8 @@ Total: 518 términos.
 - **PKCE** (Proof Key for Code Exchange, code_verifier, code_challenge). *Técnica.* Extensión (RFC 7636) del flujo de código en la que el cliente genera un secreto aleatorio por petición y envía su resumen al pedir el código; al canjearlo, demuestra que lo conoce. Impide que un código interceptado sirva a otro.
   - Usar cuando: Siempre en el flujo de código; el RFC 9700 lo exige a los clientes públicos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc7636>
+- **Plataforma interna** (plataformas internas). *Concepto.* Colección integrada de capacidades, definida y presentada según las necesidades de los equipos que la usan.
+  - Referencia: <https://tag-app-delivery.cncf.io/whitepapers/platforms/>
 - **Pod** (pods). *Concepto.* Unidad mínima de despliegue en Kubernetes: uno o varios contenedores que comparten red (una IP) y almacenamiento, y que se planifican juntos en el mismo nodo.
   - Referencia: <https://kubernetes.io/docs/concepts/workloads/pods/>
 - **Polimorfismo**. *Concepto.* Capacidad de tratar objetos de tipos distintos a través de una misma interfaz, de modo que cada uno responda a la misma llamada con su propio comportamiento.
@@ -817,6 +885,10 @@ Total: 518 términos.
   - Referencia: <https://man7.org/linux/man-pages/man5/proc.5.html>
 - **Productor idempotente** (enable.idempotence). *Técnica.* Opción del productor de Kafka (activada por defecto) que asegura que los reintentos no escriben copias duplicadas de un mensaje en el registro.
   - Referencia: <https://kafka.apache.org/41/configuration/producer-configs/>
+- **Prompt MCP**. *Concepto.* Plantilla que expone un servidor MCP y que el usuario elige de forma explícita.
+  - Referencia: <https://modelcontextprotocol.io/specification/2026-07-28/server/prompts>
+- **promptfoo**. *Técnica.* Herramienta abierta (MIT) para evaluar prompts y aplicaciones con LLM, con un modo de red teaming que genera ataques adaptados.
+  - Referencia: <https://github.com/promptfoo/promptfoo>
 - **PromQL** (rate, histogram_quantile). *Concepto.* Lenguaje de consulta de Prometheus, con funciones como rate (ritmo por segundo de un contador) o histogram_quantile (percentil de un histograma).
   - Referencia: <https://prometheus.io/docs/prometheus/latest/querying/functions/>
 - **Propiedades tipadas** (@ConfigurationProperties, ConfigurationProperties). *Técnica.* Vincular un grupo de propiedades de configuración (tienda.*) a una clase o record, con validación, en lugar de leerlas una a una con @Value.
@@ -894,6 +966,10 @@ Total: 518 términos.
   - Referencia: <https://github.com/elara-labs/code-context-engine>
 - **Recurso** (recursos). *Concepto.* Cualquier cosa con identidad propia que una API expone con una URI, como un producto, un pedido o la colección de pedidos de un cliente. Los métodos HTTP actúan sobre él.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9110.html#section-3.1>
+- **Recurso MCP**. *Concepto.* Dato identificado por una URI que expone un servidor MCP y que la aplicación decide incluir como contexto.
+  - Referencia: <https://modelcontextprotocol.io/specification/2026-07-28/server/resources>
+- **Red teaming**. *Técnica.* Ataque controlado y autorizado al propio sistema para encontrar fallos antes que otros.
+  - Referencia: <https://www.promptfoo.dev/docs/red-team/quickstart/>
 - **Redis** (Valkey). *Técnica.* Almacén de estructuras de datos en memoria (cadenas, listas, conjuntos, hashes, conjuntos ordenados…) con operaciones atómicas, muy usado como caché. Valkey es una bifurcación comunitaria.
   - Referencia: <https://redis.io/docs/latest/develop/data-types/>
 - **Refactorización** (refactorizar, refactorizaciones, refactoring). *Técnica.* Cambio en la estructura interna del software para hacerlo más fácil de entender y más barato de modificar sin cambiar su comportamiento observable. Se hace en pasos pequeños, cada uno con las pruebas en verde.
@@ -963,6 +1039,8 @@ Total: 518 términos.
 
 ## S
 
+- **safetensors**. *Técnica.* Formato para guardar los pesos de un modelo solo como datos, sin ejecutar código al cargarlos, a diferencia de pickle.
+  - Referencia: <https://github.com/huggingface/safetensors>
 - **Saga** (sagas). *Técnica.* Secuencia de transacciones locales, una por servicio, en la que cada fallo se deshace con transacciones compensatorias. La propusieron Garcia-Molina y Salem en 1987 para transacciones largas.
   - Referencia: <https://microservices.io/patterns/data/saga.html>
 - **Sal** (salt). *Concepto.* Valor aleatorio distinto para cada contraseña que se mezcla antes de calcular el hash. Hace que dos contraseñas iguales den hashes distintos e inutiliza las tablas precalculadas.
@@ -1004,6 +1082,8 @@ Total: 518 términos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc6749>
 - **Servidor de recursos de Spring Security** (oauth2ResourceServer, resource server). *Técnica.* Soporte de Spring Security para APIs que aceptan tokens Bearer: valida firma, emisor, caducidad y audiencia de los JWT, y convierte sus claims en autoridades.
   - Referencia: <https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html>
+- **Servidor MCP** (servidores MCP). *Concepto.* Programa, local o remoto, que expone herramientas, recursos y prompts a los clientes MCP.
+  - Referencia: <https://modelcontextprotocol.io/docs/learn/architecture>
 - **Servidor MCP de código** (servidores MCP de código, índice del código). *Técnica.* Servidor del Model Context Protocol que prepara el código antes (lo empaqueta, lo analiza o lo indexa) y expone herramientas para que el agente pida solo lo que necesita en lugar de leer ficheros enteros.
   - Usar cuando: El agente gasta muchos tokens explorando un repositorio mediano o grande, o lo explora de nuevo en cada sesión.
   - No usar cuando: El proyecto es tan pequeño que leerlo cuesta menos que mantener un índice.
@@ -1014,6 +1094,8 @@ Total: 518 términos.
   - Referencia: <https://man7.org/linux/man-pages/man1/chmod.1.html>
 - **ShellCheck**. *Técnica.* Analizador estático de scripts de shell que detecta errores comunes, como variables sin comillas, cd sin comprobar o bucles sobre la salida de ls.
   - Referencia: <https://www.shellcheck.net/wiki/SC2086>
+- **Showback**. *Técnica.* Mostrar a cada equipo lo que cuesta su uso sin cargarlo a su presupuesto.
+  - Referencia: <https://www.finops.org/framework/capabilities/>
 - **Similitud del coseno** (cosine similarity). *Métrica.* Medida de lo parecidos que son dos vectores según el ángulo entre ellos: 1 si apuntan igual, 0 si no tienen relación.
   - Referencia: <https://docs.ollama.com/capabilities/embeddings>
 - **Singleton**. *Técnica.* Patrón creacional en el que una clase garantiza que solo tiene una instancia y da un punto de acceso global a ella. El problema no es la instancia única, sino que la clase controle su propia creación y que el acceso estático oculte la dependencia, comparta estado entre pruebas e impida sustituirla.
@@ -1053,6 +1135,10 @@ Total: 518 términos.
   - Referencia: <https://refactoring.guru/design-patterns/strategy>
 - **Stream gatherers** (Gatherers, gather). *Concepto.* Operaciones intermedias personalizadas para streams (JEP 485, Java 24), con gatherers predefinidos como windowFixed.
   - Referencia: <https://openjdk.org/jeps/485>
+- **Streamable HTTP**. *Concepto.* Transporte de MCP con un único punto de acceso HTTP que recibe cada mensaje como una petición POST y responde con JSON o con un flujo de eventos.
+  - Usar cuando: El servidor es remoto o lo comparten varios clientes.
+  - No usar cuando: Basta con un proceso local para un solo cliente.
+  - Referencia: <https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http>
 - **Subdominio** (dominio central, core domain, subdominio genérico, subdominio de soporte). *Concepto.* Parte del negocio. El central es lo que diferencia a la empresa y merece el mejor diseño; los de soporte y genéricos se resuelven de forma más sencilla o se compran.
   - Referencia: <https://www.domainlanguage.com/ddd/reference/>
 - **systemd** (systemctl, unidad de systemd). *Técnica.* Gestor del sistema y de los servicios en la mayoría de distribuciones Linux. Cada servicio es una unidad con su configuración de arranque, reinicio, usuario y límites, y se controla con systemctl.
@@ -1107,6 +1193,10 @@ Total: 518 términos.
   - Referencia: <https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html>
 - **Transferencia de estado en el evento** (event-carried state transfer). *Técnica.* Patrón en el que el evento lleva los datos que cambiaron, para que los receptores mantengan su propia copia sin consultar al emisor.
   - Referencia: <https://martinfowler.com/articles/201701-event-driven.html>
+- **Transporte stdio** (stdio). *Concepto.* Transporte de MCP en el que el cliente arranca el servidor como subproceso y se comunican por la entrada y la salida estándar, con un mensaje por línea.
+  - Usar cuando: El servidor es una herramienta local.
+  - No usar cuando: Varios clientes deben compartir el servidor.
+  - Referencia: <https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio>
 - **trap**. *Técnica.* Orden de bash que ejecuta un código al recibir una señal o al salir (EXIT). Se usa para limpiar ficheros temporales o cerrar un servicio con elegancia.
   - Referencia: <https://tiswww.case.edu/php/chet/bash/bashref.html#Bourne-Shell-Builtins>
 - **Traza** (trace, traza distribuida). *Concepto.* Recorrido de una petición por todos los servicios que atraviesa, formado por spans con un mismo identificador de traza.

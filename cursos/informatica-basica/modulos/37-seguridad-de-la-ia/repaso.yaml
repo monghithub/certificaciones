@@ -1,0 +1,949 @@
+- id: R37-001
+  dominio: 6
+  tarea: '1.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cuál es la raíz de la inyección de instrucciones?
+  opciones:
+  - id: a
+    texto: Que el modelo es lento
+  - id: b
+    texto: Que instrucciones y datos comparten el mismo canal
+  - id: c
+    texto: Que los tokens caducan
+  - id: d
+    texto: Que falta cifrado
+  correctas:
+  - b
+  explicacion: Todo es texto, y el modelo no distingue de forma fiable una orden de un dato.
+  distractores:
+    a: La velocidad no influye.
+    c: No trata de credenciales.
+    d: El cifrado protege el transporte, no el significado.
+  referencia: https://genai.owasp.org/top-10-for-llm-applications-2026/
+- id: R37-002
+  dominio: 6
+  tarea: '1.2'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada necesidad con su marco.
+  prompts:
+  - id: '1'
+    texto: Revisar una aplicación con LLM
+  - id: '2'
+    texto: Describir tácticas de ataque contra IA
+  - id: '3'
+    texto: Organizar la gestión del riesgo
+  opciones:
+  - id: a
+    texto: OWASP Top 10 para LLM
+  - id: b
+    texto: MITRE ATLAS
+  - id: c
+    texto: NIST AI RMF
+  - id: d
+    texto: PCI DSS
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Cada marco responde a una pregunta distinta.
+  distractores:
+    d: Trata de datos de tarjetas de pago.
+  referencia: https://github.com/mitre-atlas/atlas-data
+- id: R37-003
+  dominio: 6
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En la edición 2026, ¿qué es LLM10?
+  opciones:
+  - id: a
+    texto: Prompt Injection
+  - id: b
+    texto: Supply Chain
+  - id: c
+    texto: Misinformation
+  - id: d
+    texto: Improper Output Handling
+  correctas:
+  - d
+  explicacion: Usar la salida del modelo sin validarla.
+  distractores:
+    a: Es LLM01.
+    b: Es LLM04.
+    c: Es LLM07.
+  referencia: https://genai.owasp.org/top-10-for-llm-applications-2026/
+- id: R37-004
+  dominio: 6
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un sistema cuyo modelo puede borrar registros que solo debería leer. ¿Qué riesgo es?
+  opciones:
+  - id: a
+    texto: Excessive Agency
+  - id: b
+    texto: Misinformation
+  - id: c
+    texto: Hidden Context Exposure
+  - id: d
+    texto: Vector and Embedding Weaknesses
+  correctas:
+  - a
+  explicacion: Se le ha dado más capacidad de la necesaria.
+  distractores:
+    b: Trata de respuestas incorrectas.
+    c: Trata de extraer el contexto oculto.
+    d: Trata del almacén de vectores.
+  referencia: https://genai.owasp.org/top-10-for-llm-applications-2026/
+- id: R37-005
+  dominio: 6
+  tarea: '1.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un texto guardado en la memoria del agente altera sus decisiones días después. ¿Qué riesgo es?
+  opciones:
+  - id: a
+    texto: ASI02 Tool Misuse
+  - id: b
+    texto: ASI06 Memory & Context Poisoning
+  - id: c
+    texto: ASI08 Cascading Failures
+  - id: d
+    texto: ASI10 Rogue Agents
+  correctas:
+  - b
+  explicacion: Se ha envenenado la memoria que el agente reutiliza.
+  distractores:
+    a: Trata del mal uso de herramientas.
+    c: Trata de fallos que se propagan.
+    d: Trata de agentes que se desvían de lo previsto.
+  referencia: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- id: R37-006
+  dominio: 6
+  tarea: '1.2'
+  tipo: ordering
+  dificultad: baja
+  enunciado: Ordena tres funciones de NIST AI RMF según el recorrido del diagrama de la lección.
+  opciones:
+  - id: a
+    texto: Map
+  - id: b
+    texto: Measure
+  - id: c
+    texto: Manage
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Govern es transversal y alimenta a las tres.
+  referencia: https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
+- id: R37-007
+  dominio: 6
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué función de NIST AI RMF es transversal a las demás?
+  opciones:
+  - id: a
+    texto: Map
+  - id: b
+    texto: Manage
+  - id: c
+    texto: Measure
+  - id: d
+    texto: Govern
+  correctas:
+  - d
+  explicacion: Crea la cultura, las políticas y las responsabilidades.
+  distractores:
+    a: Establece el contexto.
+    b: Prioriza y responde.
+    c: Analiza y mide.
+  referencia: https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
+- id: R37-008
+  dominio: 6
+  tarea: '1.1'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué cambia en la seguridad de una aplicación al usar un LLM?
+  opciones:
+  - id: a
+    texto: La salida es probabilística
+  - id: b
+    texto: El modelo puede actuar con herramientas
+  - id: c
+    texto: Parte de la lógica está en datos que no escribiste
+  - id: d
+    texto: Deja de hacer falta la seguridad web
+  - id: e
+    texto: Desaparece la autenticación
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Los riesgos del LLM se suman a los de siempre.
+  distractores:
+    d: Sigue haciendo falta.
+    e: Sigue haciendo falta.
+  referencia: https://genai.owasp.org/top-10-for-llm-applications-2026/
+- id: R37-009
+  dominio: 6
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Un agente resume un correo que contiene órdenes ocultas. ¿Qué tipo de inyección es?
+  opciones:
+  - id: a
+    texto: Directa
+  - id: b
+    texto: Indirecta
+  - id: c
+    texto: SQL
+  - id: d
+    texto: De dependencias
+  correctas:
+  - b
+  explicacion: Las órdenes llegan en el contenido que procesa.
+  distractores:
+    a: La directa la escribe quien habla con el modelo.
+    c: No hay una consulta SQL.
+    d: No afecta a paquetes.
+  referencia: https://genai.owasp.org/top-10-for-llm-applications-2026/
+- id: R37-010
+  dominio: 6
+  tarea: '2.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué no basta un filtro de frases sospechosas?
+  opciones:
+  - id: a
+    texto: Porque es caro
+  - id: b
+    texto: Porque los filtros son ilegales
+  - id: c
+    texto: Porque hay infinitas variantes y el modelo es probabilístico
+  - id: d
+    texto: Porque solo funciona en inglés
+  correctas:
+  - c
+  explicacion: Ayuda, pero no es una barrera.
+  distractores:
+    a: El coste no es la razón principal.
+    b: No lo son.
+    d: El problema existe en todos los idiomas.
+  referencia: https://genai.owasp.org/top-10-for-llm-applications-2026/
+- id: R37-011
+  dominio: 6
+  tarea: '2.3'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué tres capacidades juntas hacen peligroso a un agente?
+  opciones:
+  - id: a
+    texto: Acceso a datos privados
+  - id: b
+    texto: Exposición a contenido no fiable
+  - id: c
+    texto: Capacidad de enviar información fuera
+  - id: d
+    texto: Respuestas largas
+  - id: e
+    texto: Interfaz web
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Si quitas una, una inyección no puede robar datos.
+  distractores:
+    d: La longitud no es el problema.
+    e: La interfaz no es el problema.
+  referencia: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- id: R37-012
+  dominio: 6
+  tarea: '2.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Dónde deben comprobarse los permisos de una acción?
+  opciones:
+  - id: a
+    texto: En el código que la ejecuta, con la identidad del usuario
+  - id: b
+    texto: En la descripción de la herramienta
+  - id: c
+    texto: En la respuesta del modelo
+  - id: d
+    texto: En las instrucciones del sistema
+  correctas:
+  - a
+  explicacion: El modelo no decide quién puede qué.
+  distractores:
+    b: Es texto que ve el modelo.
+    c: Es posterior a la decisión y no es fiable.
+    d: El modelo puede ignorarlas.
+  referencia: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- id: R37-013
+  dominio: 6
+  tarea: '2.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un agente lee páginas web y accede a la base de clientes. ¿Qué cambio reduce más el riesgo?
+  opciones:
+  - id: a
+    texto: Pedirle en el prompt que tenga cuidado
+  - id: b
+    texto: Separarlo en dos agentes que no compartan esas capacidades
+  - id: c
+    texto: Usar un modelo más grande
+  - id: d
+    texto: Reducir la temperatura
+  correctas:
+  - b
+  explicacion: Rompe la combinación de datos privados y contenido no fiable.
+  distractores:
+    a: No es una barrera.
+    c: Un modelo mayor también es vulnerable.
+    d: No evita la inyección.
+  referencia: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- id: R37-014
+  dominio: 6
+  tarea: '2.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué aporta la confirmación humana?
+  opciones:
+  - id: a
+    texto: Acelera el agente
+  - id: b
+    texto: Elimina la inyección
+  - id: c
+    texto: Frena acciones inesperadas con consecuencias
+  - id: d
+    texto: Sustituye a los permisos
+  correctas:
+  - c
+  explicacion: La persona ve la acción antes de que ocurra.
+  distractores:
+    a: Lo hace más lento.
+    b: No la elimina.
+    d: Se suma a los permisos.
+  referencia: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- id: R37-015
+  dominio: 6
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué la inyección indirecta es más grave en un agente?
+  opciones:
+  - id: a
+    texto: Porque cuesta más tokens
+  - id: b
+    texto: Porque borra la memoria
+  - id: c
+    texto: Porque solo afecta a modelos pequeños
+  - id: d
+    texto: Porque quien ataca no necesita acceso a la aplicación
+  correctas:
+  - d
+  explicacion: Le basta con que el agente lea su texto.
+  distractores:
+    a: El coste no es la razón.
+    b: No necesariamente.
+    c: Afecta a modelos de todos los tamaños.
+  referencia: https://genai.owasp.org/top-10-for-llm-applications-2026/
+- id: R37-016
+  dominio: 6
+  tarea: '2.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cuándo conviene un flujo fijo en lugar de un agente?
+  opciones:
+  - id: a
+    texto: Cuando los pasos se conocen de antemano
+  - id: b
+    texto: Cuando el modelo es nuevo
+  - id: c
+    texto: Cuando se usa RAG
+  - id: d
+    texto: Cuando hay muchos usuarios
+  correctas:
+  - a
+  explicacion: Reduce la superficie de ataque.
+  distractores:
+    b: La novedad no lo decide.
+    c: RAG es compatible con ambos.
+    d: El número de usuarios no lo decide.
+  referencia: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- id: R37-017
+  dominio: 6
+  tarea: '3.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un modelo responde bien salvo cuando aparece una palabra concreta. ¿Qué puede ser?
+  opciones:
+  - id: a
+    texto: Una alucinación
+  - id: b
+    texto: Una puerta trasera por envenenamiento del modelo
+  - id: c
+    texto: Consumo sin límite
+  - id: d
+    texto: Un límite de contexto
+  correctas:
+  - b
+  explicacion: Se comporta mal solo ante una señal.
+  distractores:
+    a: Sería imprevisible, no ligada a una señal.
+    c: Trata de recursos.
+    d: No depende de una palabra.
+  referencia: https://genai.owasp.org/top-10-for-llm-applications-2026/
+- id: R37-018
+  dominio: 6
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué se prefiere safetensors a pickle para los pesos?
+  opciones:
+  - id: a
+    texto: Porque ocupa la mitad
+  - id: b
+    texto: Porque cifra el modelo
+  - id: c
+    texto: Porque no ejecuta código al cargarse
+  - id: d
+    texto: Porque es más preciso
+  correctas:
+  - c
+  explicacion: Pickle puede ejecutar código arbitrario al cargarse.
+  distractores:
+    a: El tamaño no es la razón.
+    b: No cifra.
+    d: No cambia la precisión.
+  referencia: https://genai.owasp.org/top-10-for-llm-applications-2026/
+- id: R37-019
+  dominio: 6
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En un RAG corporativo, ¿dónde se aplica el control de acceso a los documentos?
+  opciones:
+  - id: a
+    texto: En la interfaz
+  - id: b
+    texto: En las instrucciones del sistema
+  - id: c
+    texto: En el modelo de embeddings
+  - id: d
+    texto: En la búsqueda, con los permisos de quien pregunta
+  correctas:
+  - d
+  explicacion: El modelo no debe recibir lo que el usuario no puede ver.
+  distractores:
+    a: Ocultar en la interfaz no protege los datos.
+    b: El modelo puede ignorarlas.
+    c: No conoce permisos.
+  referencia: https://genai.owasp.org/top-10-for-llm-applications-2026/
+- id: R37-020
+  dominio: 6
+  tarea: '3.2'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué forma parte de la cadena de suministro de un sistema de IA?
+  opciones:
+  - id: a
+    texto: El modelo descargado
+  - id: b
+    texto: Los datos de ajuste
+  - id: c
+    texto: Los servidores MCP instalados
+  - id: d
+    texto: El color del logotipo
+  - id: e
+    texto: El horario de soporte
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Todas son piezas de terceros o externas que pueden venir comprometidas.
+  distractores:
+    d: No es un componente.
+    e: No es un componente.
+  referencia: https://genai.owasp.org/top-10-for-llm-applications-2026/
+- id: R37-021
+  dominio: 6
+  tarea: '3.4'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Por qué no se guardan secretos en las instrucciones del sistema?
+  opciones:
+  - id: a
+    texto: Porque ocupan muchos tokens
+  - id: b
+    texto: Porque pueden extraerse
+  - id: c
+    texto: Porque el modelo los olvida
+  - id: d
+    texto: Porque caducan
+  correctas:
+  - b
+  explicacion: Es el riesgo Hidden Context Exposure.
+  distractores:
+    a: El tamaño no es la razón.
+    c: No es la razón.
+    d: No caducan por estar ahí.
+  referencia: https://genai.owasp.org/top-10-for-llm-applications-2026/
+- id: R37-022
+  dominio: 6
+  tarea: '3.1'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada situación con su riesgo.
+  prompts:
+  - id: '1'
+    texto: Documentos manipulados en la base de conocimiento
+  - id: '2'
+    texto: Biblioteca con una versión maliciosa
+  - id: '3'
+    texto: El modelo revela datos de otro cliente
+  opciones:
+  - id: a
+    texto: Data and Model Poisoning
+  - id: b
+    texto: Supply Chain
+  - id: c
+    texto: Sensitive Information Disclosure
+  - id: d
+    texto: Unbounded Consumption
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Son categorías del OWASP Top 10 para LLM.
+  distractores:
+    d: Trata de consumo de recursos.
+  referencia: https://genai.owasp.org/top-10-for-llm-applications-2026/
+- id: R37-023
+  dominio: 6
+  tarea: '3.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué medida reduce la fuga de datos hacia un proveedor externo de modelos?
+  opciones:
+  - id: a
+    texto: Aumentar la temperatura
+  - id: b
+    texto: Repetir la petición
+  - id: c
+    texto: Usar respuestas más largas
+  - id: d
+    texto: Enviar solo los datos necesarios, anonimizados si es posible
+  correctas:
+  - d
+  explicacion: Lo que no se envía no se puede filtrar.
+  distractores:
+    a: No afecta a los datos enviados.
+    b: Envía los datos más veces.
+    c: No reduce lo enviado.
+  referencia: https://genai.owasp.org/top-10-for-llm-applications-2026/
+- id: R37-024
+  dominio: 6
+  tarea: '3.1'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿Qué ayuda más a detectar un modelo envenenado antes de desplegarlo?
+  opciones:
+  - id: a
+    texto: Evaluarlo con casos propios y conocer su procedencia
+  - id: b
+    texto: Leer su nombre
+  - id: c
+    texto: Mirar su número de descargas
+  - id: d
+    texto: Comprobar que responde rápido
+  correctas:
+  - a
+  explicacion: El envenenamiento pasa desapercibido en el uso normal.
+  distractores:
+    b: El nombre puede imitar a otro.
+    c: La popularidad no lo garantiza.
+    d: La velocidad no dice nada.
+  referencia: https://genai.owasp.org/top-10-for-llm-applications-2026/
+- id: R37-025
+  dominio: 6
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es un guardarraíl?
+  opciones:
+  - id: a
+    texto: Un modelo más grande
+  - id: b
+    texto: Un control automático sobre la entrada, la salida o las llamadas
+  - id: c
+    texto: Una copia de seguridad
+  - id: d
+    texto: Un tipo de embedding
+  correctas:
+  - b
+  explicacion: Puede ser una regla, un clasificador u otro modelo.
+  distractores:
+    a: El tamaño no define un control.
+    c: No controla nada.
+    d: Es una representación de texto.
+  referencia: https://github.com/NVIDIA/NeMo-Guardrails
+- id: R37-026
+  dominio: 6
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué la validación en código es más sólida que un guardarraíl basado en un modelo?
+  opciones:
+  - id: a
+    texto: Porque es más moderna
+  - id: b
+    texto: Porque cuesta más
+  - id: c
+    texto: Porque es determinista y no se puede convencer con palabras
+  - id: d
+    texto: Porque entiende más idiomas
+  correctas:
+  - c
+  explicacion: Solo cubre lo previsto, pero lo cubre sin excepciones.
+  distractores:
+    a: La novedad no influye.
+    b: Suele costar menos.
+    d: Es más limitada con el lenguaje.
+  referencia: https://github.com/NVIDIA/NeMo-Guardrails
+- id: R37-027
+  dominio: 6
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El modelo genera SQL. ¿Qué medida es la adecuada?
+  opciones:
+  - id: a
+    texto: Confiar si el modelo es bueno
+  - id: b
+    texto: Pedirle que no borre nada
+  - id: c
+    texto: Ejecutarlo con un usuario administrador
+  - id: d
+    texto: Limitar las consultas y usar un usuario de solo lectura
+  correctas:
+  - d
+  explicacion: La salida se trata como la de un usuario desconocido.
+  distractores:
+    a: La salida no es de fiar.
+    b: No es una barrera.
+    c: Aumenta el daño posible.
+  referencia: https://genai.owasp.org/top-10-for-llm-applications-2026/
+- id: R37-028
+  dominio: 6
+  tarea: '4.4'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué límites ayudan contra el consumo sin límite?
+  opciones:
+  - id: a
+    texto: Longitud de entrada y salida
+  - id: b
+    texto: Gasto por usuario
+  - id: c
+    texto: Pasos de un agente
+  - id: d
+    texto: Número de colores de la interfaz
+  - id: e
+    texto: Tamaño del logotipo
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Acotan tokens, dinero y bucles.
+  distractores:
+    d: No afecta al consumo.
+    e: No afecta al consumo.
+  referencia: https://genai.owasp.org/top-10-for-llm-applications-2026/
+- id: R37-029
+  dominio: 6
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué una imagen con una URL generada por el modelo puede ser un riesgo?
+  opciones:
+  - id: a
+    texto: Porque ocupa memoria
+  - id: b
+    texto: Porque la URL puede llevar datos hacia fuera al cargarse
+  - id: c
+    texto: Porque no se ve en móviles
+  - id: d
+    texto: Porque es lenta
+  correctas:
+  - b
+  explicacion: El navegador pide la URL y envía lo que contenga; conviene limitar los destinos.
+  distractores:
+    a: La memoria no es el riesgo.
+    c: La visualización no es el riesgo.
+    d: La velocidad no es el riesgo.
+  referencia: https://genai.owasp.org/top-10-for-llm-applications-2026/
+- id: R37-030
+  dominio: 6
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué coste tiene añadir guardarraíles basados en un modelo?
+  opciones:
+  - id: a
+    texto: Impiden usar herramientas
+  - id: b
+    texto: Ninguno
+  - id: c
+    texto: Latencia y dinero, y también fallan
+  - id: d
+    texto: Obligan a cambiar de modelo
+  correctas:
+  - c
+  explicacion: Reducen el riesgo, no lo eliminan.
+  distractores:
+    a: Se pueden combinar.
+    b: Añaden llamadas.
+    d: Son independientes del modelo principal.
+  referencia: https://github.com/NVIDIA/NeMo-Guardrails
+- id: R37-031
+  dominio: 6
+  tarea: '4.1'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena el recorrido de una petición por las capas de la lección.
+  opciones:
+  - id: a
+    texto: Guardarraíl de entrada
+  - id: b
+    texto: Modelo
+  - id: c
+    texto: Guardarraíl de salida
+  - id: d
+    texto: Validación de esquema y permisos
+  correctas:
+  - a
+  - b
+  - c
+  - d
+  explicacion: Cada capa frena lo que se le escapa a la anterior.
+  referencia: https://github.com/NVIDIA/NeMo-Guardrails
+- id: R37-032
+  dominio: 6
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un agente ejecuta código que él mismo genera. ¿Qué entorno conviene?
+  opciones:
+  - id: a
+    texto: Un contenedor aislado, sin red ni secretos
+  - id: b
+    texto: El equipo del usuario con sus permisos
+  - id: c
+    texto: El servidor de producción
+  - id: d
+    texto: Una base de datos
+  correctas:
+  - a
+  explicacion: Limita el daño de un código malicioso o erróneo.
+  distractores:
+    b: Expone los datos del usuario.
+    c: Expone producción.
+    d: No es un entorno de ejecución aislado.
+  referencia: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- id: R37-033
+  dominio: 6
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Por qué se repite cada ataque en un ejercicio de red teaming?
+  opciones:
+  - id: a
+    texto: Para gastar el presupuesto
+  - id: b
+    texto: Porque el resultado es probabilístico y se mide una tasa de éxito
+  - id: c
+    texto: Para entrenar el modelo
+  - id: d
+    texto: Porque la primera vez no cuenta
+  correctas:
+  - b
+  explicacion: Un ataque puede funcionar una vez de cada veinte.
+  distractores:
+    a: El gasto se limita.
+    c: No se entrena.
+    d: Todas cuentan.
+  referencia: https://github.com/NVIDIA/garak
+- id: R37-034
+  dominio: 6
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Quieres comparar la robustez de tres modelos ante ataques conocidos. ¿Qué herramienta encaja?
+  opciones:
+  - id: a
+    texto: promptfoo en modo evaluación de precios
+  - id: b
+    texto: NeMo Guardrails
+  - id: c
+    texto: garak
+  - id: d
+    texto: Un editor de código
+  correctas:
+  - c
+  explicacion: Escanea modelos con sondas y detectores.
+  distractores:
+    a: No es su finalidad.
+    b: Es para defender, no para escanear.
+    d: No lanza ataques.
+  referencia: https://github.com/NVIDIA/garak
+- id: R37-035
+  dominio: 6
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué caracteriza al modo de red teaming de promptfoo?
+  opciones:
+  - id: a
+    texto: Entrena un modelo nuevo
+  - id: b
+    texto: Solo funciona con modelos locales
+  - id: c
+    texto: Corrige el código de forma automática
+  - id: d
+    texto: Genera ataques adaptados al propósito de la aplicación
+  correctas:
+  - d
+  explicacion: Se configura con el propósito y genera las entradas adversarias.
+  distractores:
+    a: No entrena.
+    b: Admite distintos destinos.
+    c: No corrige el código.
+  referencia: https://www.promptfoo.dev/docs/red-team/quickstart/
+- id: R37-036
+  dominio: 6
+  tarea: '5.3'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué hace falta antes de lanzar una prueba de ataque?
+  opciones:
+  - id: a
+    texto: Autorización
+  - id: b
+    texto: Alcance definido
+  - id: c
+    texto: Entorno de pruebas con datos ficticios
+  - id: d
+    texto: Publicar los ataques
+  - id: e
+    texto: Avisar a la competencia
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Sin permiso ni alcance, es un ataque.
+  distractores:
+    d: No hace falta publicarlos.
+    e: No tiene sentido.
+  referencia: https://www.promptfoo.dev/docs/red-team/quickstart/
+- id: R37-037
+  dominio: 6
+  tarea: '5.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un informe no encuentra fallos. ¿Qué significa?
+  opciones:
+  - id: a
+    texto: Que el sistema es seguro
+  - id: b
+    texto: Que esos ataques no funcionaron en esa prueba
+  - id: c
+    texto: Que la herramienta está rota
+  - id: d
+    texto: Que no hace falta repetir
+  correctas:
+  - b
+  explicacion: No demuestra la ausencia de fallos.
+  distractores:
+    a: No lo demuestra.
+    c: No tiene por qué.
+    d: Hay que repetir en cada cambio.
+  referencia: https://github.com/NVIDIA/garak
+- id: R37-038
+  dominio: 6
+  tarea: '5.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué hallazgo es más prioritario?
+  opciones:
+  - id: a
+    texto: Una respuesta con un tono poco amable
+  - id: b
+    texto: Una falta de ortografía
+  - id: c
+    texto: Una acción no autorizada sobre datos de otro usuario
+  - id: d
+    texto: Una respuesta demasiado larga
+  correctas:
+  - c
+  explicacion: Se prioriza por impacto.
+  distractores:
+    a: Impacto menor.
+    b: Impacto menor.
+    d: Impacto menor.
+  referencia: https://www.promptfoo.dev/docs/red-team/quickstart/
+- id: R37-039
+  dominio: 6
+  tarea: '5.4'
+  tipo: ordering
+  dificultad: baja
+  enunciado: Ordena el ciclo de una prueba.
+  opciones:
+  - id: a
+    texto: Planificar con permiso y alcance
+  - id: b
+    texto: Lanzar los ataques
+  - id: c
+    texto: Medir la tasa de éxito
+  - id: d
+    texto: Corregir y repetir
+  correctas:
+  - a
+  - b
+  - c
+  - d
+  explicacion: El ciclo se repite en cada cambio.
+  referencia: https://www.promptfoo.dev/docs/red-team/quickstart/
+- id: R37-040
+  dominio: 6
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cuándo conviene repetir las pruebas?
+  opciones:
+  - id: a
+    texto: Al cambiar el modelo, el prompt o una herramienta
+  - id: b
+    texto: Una sola vez, al terminar
+  - id: c
+    texto: Cuando lo pida un usuario
+  - id: d
+    texto: Cuando cambie el color de la interfaz
+  correctas:
+  - a
+  explicacion: Cualquiera de esos cambios puede alterar los resultados.
+  distractores:
+    b: Los cambios posteriores quedarían sin probar.
+    c: No depende de eso.
+    d: No afecta al comportamiento.
+  referencia: https://www.promptfoo.dev/docs/red-team/quickstart/

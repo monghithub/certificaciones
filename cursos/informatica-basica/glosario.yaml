@@ -104,6 +104,14 @@
   alias:
   - agent
   - flujo de trabajo agéntico
+- id: agente-autonomo
+  termino: Agente autónomo
+  categoria: tecnica
+  definicion: Sistema en el que el LLM decide sus propios pasos y herramientas hasta completar la tarea, con límites de pasos
+    y coste.
+  usar_cuando: No se puede predecir el camino y se puede supervisar el resultado.
+  no_usar_cuando: Una llamada o un flujo fijo resuelven la tarea.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
 - id: agente-de-programacion
   termino: Agente de programación
   categoria: concepto
@@ -170,6 +178,13 @@
   - bean singleton
   - singleton scope
   - singleton lifetime
+- id: anfitrion-mcp
+  termino: Anfitrión MCP
+  categoria: concepto
+  definicion: Aplicación de IA que coordina uno o varios clientes MCP y decide qué contexto llega al modelo.
+  referencia: https://modelcontextprotocol.io/docs/learn/architecture
+  alias:
+  - anfitrión
 - id: anotacion-tipo
   termino: Anotación de tipo
   categoria: concepto
@@ -271,6 +286,12 @@
   referencia: https://12factor.net/es/build-release-run
   alias:
   - build once
+- id: asignacion-de-costes
+  termino: Asignación de costes
+  categoria: tecnica
+  definicion: Reparto de cada gasto al equipo, producto o entorno que lo genera, mediante cuentas, etiquetas y reglas para
+    lo compartido.
+  referencia: https://www.finops.org/framework/capabilities/
 - id: atomicos
   termino: Variables atómicas
   categoria: tecnica
@@ -334,6 +355,14 @@
   - CA
   - autoridades de certificación
   - cadena de confianza
+- id: backstage
+  termino: Backstage
+  categoria: tecnica
+  definicion: Marco abierto (Apache 2.0) para construir portales de desarrollo, creado por Spotify y alojado en la CNCF en
+    fase de incubación.
+  usar_cuando: Hay muchos servicios y equipo para mantener el portal.
+  no_usar_cuando: Hay pocos servicios; basta una página de enlaces y plantillas de repositorio.
+  referencia: https://github.com/backstage/backstage
 - id: bcp-oauth
   termino: RFC 9700
   categoria: concepto
@@ -495,6 +524,14 @@
   alias:
   - breaking change
   - cambios incompatibles
+- id: camino-recomendado
+  termino: Camino recomendado
+  categoria: tecnica
+  definicion: Forma documentada, automatizada y apoyada de hacer algo habitual, cómoda pero no obligatoria.
+  referencia: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+  alias:
+  - golden path
+  - caminos recomendados
 - id: canary
   termino: Despliegue canario
   categoria: tecnica
@@ -527,6 +564,11 @@
   referencia: https://prometheus.io/docs/practices/naming/
   alias:
   - cardinality
+- id: carga-cognitiva
+  termino: Carga cognitiva
+  categoria: concepto
+  definicion: Cantidad de conocimientos y decisiones que un equipo tiene que manejar para hacer su trabajo.
+  referencia: https://tag-app-delivery.cncf.io/whitepapers/platforms/
 - id: caso-de-uso
   termino: Caso de uso
   categoria: concepto
@@ -536,6 +578,12 @@
   alias:
   - casos de uso
   - servicio de aplicación
+- id: catalogo-de-software
+  termino: Catálogo de software
+  categoria: concepto
+  definicion: Registro de los componentes, API y sistemas de una organización con sus responsables. En Backstage se alimenta
+    de ficheros catalog-info.yaml.
+  referencia: https://backstage.io/docs/features/software-catalog/descriptor-format
 - id: cdc
   termino: Captura de cambios de datos
   categoria: tecnica
@@ -573,6 +621,11 @@
   alias:
   - grupos de control
   - control groups
+- id: chargeback
+  termino: Chargeback
+  categoria: tecnica
+  definicion: Cargar a cada equipo el coste de su uso en su presupuesto.
+  referencia: https://www.finops.org/framework/capabilities/
 - id: chunking-sintactico
   termino: Troceado por árbol sintáctico
   categoria: tecnica
@@ -702,6 +755,11 @@
   referencia: https://www.keycloak.org/docs/latest/server_admin/index.html
   alias:
   - clientId
+- id: cliente-mcp
+  termino: Cliente MCP
+  categoria: concepto
+  definicion: Componente del anfitrión que mantiene la conexión con un único servidor MCP.
+  referencia: https://modelcontextprotocol.io/docs/learn/architecture
 - id: cliente-oauth
   termino: Cliente OAuth
   categoria: concepto
@@ -945,6 +1003,12 @@
   alias:
   - '@ConfigurationProperties'
   - ConfigurationProperties
+- id: confused-deputy
+  termino: Confused deputy
+  categoria: concepto
+  definicion: Ataque en el que un intermediario con más privilegios que quien lo usa acaba actuando en su nombre sin el consentimiento
+    debido.
+  referencia: https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices
 - id: consenso
   termino: Consenso
   categoria: concepto
@@ -1346,6 +1410,11 @@
   referencia: https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
   alias:
   - ECB
+- id: economia-unitaria
+  termino: Economía unitaria
+  categoria: metrica
+  definicion: Coste dividido por una unidad de valor del negocio, como un pedido, un usuario activo o una petición a un modelo.
+  referencia: https://www.finops.org/framework/capabilities/
 - id: ecst
   termino: Transferencia de estado en el evento
   categoria: tecnica
@@ -1354,6 +1423,12 @@
   referencia: https://martinfowler.com/articles/201701-event-driven.html
   alias:
   - event-carried state transfer
+- id: elicitation
+  termino: Elicitation
+  categoria: concepto
+  definicion: Función de MCP con la que un servidor pide datos al usuario a través del cliente, mediante un formulario o llevándolo
+    a una URL.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation
 - id: embeber-referenciar
   termino: Embeber o referenciar
   categoria: tecnica
@@ -1388,6 +1463,13 @@
   referencia: https://martinfowler.com/bliki/ContinuousDelivery.html
   alias:
   - continuous delivery
+- id: envenenamiento
+  termino: Envenenamiento de datos o modelos
+  categoria: concepto
+  definicion: Manipulación de los datos o del propio modelo para alterar su comportamiento, a veces solo ante una señal concreta.
+  referencia: https://genai.owasp.org/top-10-for-llm-applications-2026/
+  alias:
+  - envenenamiento
 - id: error-de-serializacion
   termino: Error de serialización
   categoria: concepto
@@ -1575,6 +1657,12 @@
   - ficheros compactos
   - compact source files
   - void main()
+- id: finops
+  termino: FinOps
+  categoria: concepto
+  definicion: Marco operativo y práctica cultural para maximizar el valor de negocio de la tecnología con responsabilidad
+    económica compartida entre ingeniería, finanzas y negocio.
+  referencia: https://www.finops.org/framework/
 - id: firma-digital
   termino: Firma digital
   categoria: tecnica
@@ -1592,6 +1680,16 @@
   referencia: https://docs.pytest.org/en/stable/how-to/fixtures.html
   alias:
   - fixtures
+- id: flujo-de-trabajo
+  termino: Flujo de trabajo con LLM
+  categoria: tecnica
+  definicion: Sistema que orquesta LLM y herramientas por caminos fijados en el código, más predecible y fácil de probar que
+    un agente.
+  usar_cuando: Los pasos de la tarea se conocen de antemano.
+  no_usar_cuando: El camino depende de cada caso.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+  alias:
+  - flujos de trabajo
 - id: flujo-implicito
   termino: Flujo implícito
   categoria: tecnica
@@ -1602,6 +1700,12 @@
   alias:
   - implicit grant
   - implicit
+- id: focus
+  termino: FOCUS
+  categoria: concepto
+  definicion: Especificación abierta que normaliza los datos de coste y uso de distintos proveedores de nube, IA y software
+    como servicio.
+  referencia: https://focus.finops.org/
 - id: force-with-lease
   termino: Push forzado con concesión
   categoria: tecnica
@@ -1649,6 +1753,11 @@
   - hash
   - resumen
   - SHA-256
+- id: garak
+  termino: garak
+  categoria: tecnica
+  definicion: Escáner abierto de vulnerabilidades de LLM (NVIDIA, Apache 2.0) organizado en sondas y detectores.
+  referencia: https://github.com/NVIDIA/garak
 - id: gatherers
   termino: Stream gatherers
   categoria: concepto
@@ -1753,6 +1862,18 @@
   alias:
   - consumer group
   - grupos de consumidores
+- id: guardarrail
+  termino: Guardarraíl
+  categoria: tecnica
+  definicion: Control automático sobre la entrada, la salida o las llamadas a herramientas de un modelo, basado en reglas,
+    en un clasificador o en otro modelo.
+  usar_cuando: Hay que filtrar temas, contenido, datos personales o llamadas.
+  no_usar_cuando: Es la única barrera de una acción con consecuencias; ahí hacen falta permisos y validación en código.
+  referencia: https://github.com/NVIDIA/NeMo-Guardrails
+  alias:
+  - guardarraíles
+  - guardrail
+  - guardrails
 - id: happens-before
   termino: Ocurre antes
   categoria: concepto
@@ -1792,6 +1913,12 @@
   alias:
   - HEAD separado
   - detached HEAD
+- id: herramienta-mcp
+  termino: Herramienta MCP
+  categoria: concepto
+  definicion: Función que expone un servidor MCP con nombre, descripción y esquema de entrada, y que el modelo decide cuándo
+    llamar.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
 - id: higuera-estranguladora
   termino: Higuera estranguladora
   categoria: tecnica
@@ -1941,6 +2068,13 @@
   referencia: https://radon.readthedocs.io/en/latest/commandline.html
   alias:
   - maintainability index
+- id: infracost
+  termino: Infracost
+  categoria: tecnica
+  definicion: Herramienta (Apache 2.0) que estima el coste de la infraestructura como código antes de desplegarla.
+  usar_cuando: Quieres ver el coste de un cambio durante la revisión.
+  no_usar_cuando: Quieres medir lo que ya se ejecuta en un clúster; para eso está OpenCost.
+  referencia: https://github.com/infracost/infracost
 - id: ingress
   termino: Ingress
   categoria: concepto
@@ -2014,6 +2148,14 @@
   referencia: https://en.wikipedia.org/wiki/Dependency_injection
   alias:
   - inyección por constructor
+- id: inyeccion-indirecta
+  termino: Inyección indirecta de instrucciones
+  categoria: concepto
+  definicion: Ataque en el que las instrucciones llegan al modelo dentro de un contenido que el sistema procesa (una web,
+    un correo, un documento o la salida de una herramienta).
+  referencia: https://genai.owasp.org/top-10-for-llm-applications-2026/
+  alias:
+  - inyección indirecta
 - id: inyeccion-prompt
   termino: Inyección de instrucciones
   categoria: concepto
@@ -2322,6 +2464,11 @@
   referencia: https://modelcontextprotocol.io/docs/getting-started/intro
   alias:
   - MCP
+- id: mcp-inspector
+  termino: MCP Inspector
+  categoria: tecnica
+  definicion: Herramienta oficial para probar servidores MCP sin un modelo, desde la web o la terminal.
+  referencia: https://modelcontextprotocol.io/docs/tools/inspector
 - id: memoizacion
   termino: Memoización
   categoria: tecnica
@@ -2393,6 +2540,13 @@
   alias:
   - microservicios
   - arquitectura de microservicios
+- id: mitre-atlas
+  termino: MITRE ATLAS
+  categoria: concepto
+  definicion: Base de conocimiento pública de tácticas y técnicas de ataque contra sistemas de IA.
+  referencia: https://github.com/mitre-atlas/atlas-data
+  alias:
+  - ATLAS
 - id: mockmvc-tester
   termino: MockMvcTester
   categoria: tecnica
@@ -2528,12 +2682,24 @@
   referencia: https://www.rfc-editor.org/rfc/rfc1918.html
   alias:
   - traducción de direcciones
+- id: nemo-guardrails
+  termino: NeMo Guardrails
+  categoria: tecnica
+  definicion: Biblioteca abierta de NVIDIA (Apache 2.0) para añadir guardarraíles a aplicaciones con LLM.
+  referencia: https://github.com/NVIDIA/NeMo-Guardrails
 - id: never
   termino: never
   categoria: concepto
   definicion: Tipo sin valores posibles. Asignar a never lo que queda tras tratar todos los casos de una unión hace que el
     compilador avise si falta alguno.
   referencia: https://www.typescriptlang.org/docs/handbook/2/narrowing.html
+- id: nist-ai-rmf
+  termino: NIST AI RMF
+  categoria: concepto
+  definicion: Marco de gestión del riesgo de la IA del NIST, con las funciones Govern, Map, Measure y Manage.
+  referencia: https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
+  alias:
+  - AI RMF
 - id: nivel-de-aislamiento
   termino: Nivel de aislamiento
   categoria: concepto
@@ -2712,6 +2878,13 @@
   alias:
   - especificación OpenAPI
   - Swagger
+- id: opencost
+  termino: OpenCost
+  categoria: tecnica
+  definicion: Proyecto abierto de la CNCF (Apache 2.0) para medir y asignar costes de Kubernetes a partir de métricas de Prometheus.
+  usar_cuando: Varios equipos comparten un clúster y hay que repartir su coste.
+  no_usar_cuando: Quieres estimar antes de desplegar; para eso está Infracost.
+  referencia: https://www.opencost.io/docs/installation/install
 - id: opentelemetry
   termino: OpenTelemetry
   categoria: tecnica
@@ -2791,6 +2964,14 @@
   alias:
   - partición
   - split brain
+- id: paso-de-tokens
+  termino: Paso de tokens
+  categoria: concepto
+  definicion: Antipatrón en el que un servidor acepta o reenvía tokens que no se emitieron para él. La especificación de MCP
+    lo prohíbe.
+  referencia: https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices
+  alias:
+  - token passthrough
 - id: patron-de-diseno
   termino: Patrón de diseño
   categoria: concepto
@@ -2934,6 +3115,13 @@
   - Proof Key for Code Exchange
   - code_verifier
   - code_challenge
+- id: plataforma-interna
+  termino: Plataforma interna
+  categoria: concepto
+  definicion: Colección integrada de capacidades, definida y presentada según las necesidades de los equipos que la usan.
+  referencia: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+  alias:
+  - plataformas internas
 - id: pod
   termino: Pod
   categoria: concepto
@@ -3036,6 +3224,17 @@
   referencia: https://kafka.apache.org/41/configuration/producer-configs/
   alias:
   - enable.idempotence
+- id: prompt-mcp
+  termino: Prompt MCP
+  categoria: concepto
+  definicion: Plantilla que expone un servidor MCP y que el usuario elige de forma explícita.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/server/prompts
+- id: promptfoo
+  termino: promptfoo
+  categoria: tecnica
+  definicion: Herramienta abierta (MIT) para evaluar prompts y aplicaciones con LLM, con un modo de red teaming que genera
+    ataques adaptados.
+  referencia: https://github.com/promptfoo/promptfoo
 - id: promql
   termino: PromQL
   categoria: concepto
@@ -3302,6 +3501,16 @@
   referencia: https://www.rfc-editor.org/rfc/rfc9110.html#section-3.1
   alias:
   - recursos
+- id: recurso-mcp
+  termino: Recurso MCP
+  categoria: concepto
+  definicion: Dato identificado por una URI que expone un servidor MCP y que la aplicación decide incluir como contexto.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/server/resources
+- id: red-teaming
+  termino: Red teaming
+  categoria: tecnica
+  definicion: Ataque controlado y autorizado al propio sistema para encontrar fallos antes que otros.
+  referencia: https://www.promptfoo.dev/docs/red-team/quickstart/
 - id: redis
   termino: Redis
   categoria: tecnica
@@ -3574,6 +3783,12 @@
   categoria: tecnica
   definicion: Analizador estático (linter) y formateador de Python escrito en Rust, muy rápido.
   referencia: https://docs.astral.sh/ruff/
+- id: safetensors
+  termino: safetensors
+  categoria: tecnica
+  definicion: Formato para guardar los pesos de un modelo solo como datos, sin ejecutar código al cargarlos, a diferencia
+    de pickle.
+  referencia: https://github.com/huggingface/safetensors
 - id: saga
   termino: Saga
   categoria: tecnica
@@ -3735,6 +3950,13 @@
   categoria: concepto
   definicion: Servidor que aloja los recursos protegidos (una API) y acepta peticiones con un token de acceso válido.
   referencia: https://www.rfc-editor.org/rfc/rfc6749
+- id: servidor-mcp
+  termino: Servidor MCP
+  categoria: concepto
+  definicion: Programa, local o remoto, que expone herramientas, recursos y prompts a los clientes MCP.
+  referencia: https://modelcontextprotocol.io/docs/learn/architecture
+  alias:
+  - servidores MCP
 - id: servidor-mcp-de-codigo
   termino: Servidor MCP de código
   categoria: tecnica
@@ -3769,6 +3991,11 @@
   definicion: Analizador estático de scripts de shell que detecta errores comunes, como variables sin comillas, cd sin comprobar
     o bucles sobre la salida de ls.
   referencia: https://www.shellcheck.net/wiki/SC2086
+- id: showback
+  termino: Showback
+  categoria: tecnica
+  definicion: Mostrar a cada equipo lo que cuesta su uso sin cargarlo a su presupuesto.
+  referencia: https://www.finops.org/framework/capabilities/
 - id: similitud-coseno
   termino: Similitud del coseno
   categoria: metrica
@@ -3914,6 +4141,14 @@
   referencia: https://refactoring.guru/design-patterns/strategy
   alias:
   - estrategia
+- id: streamable-http
+  termino: Streamable HTTP
+  categoria: concepto
+  definicion: Transporte de MCP con un único punto de acceso HTTP que recibe cada mensaje como una petición POST y responde
+    con JSON o con un flujo de eventos.
+  usar_cuando: El servidor es remoto o lo comparten varios clientes.
+  no_usar_cuando: Basta con un proceso local para un solo cliente.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http
 - id: subdominio
   termino: Subdominio
   categoria: concepto
@@ -4136,6 +4371,16 @@
   referencia: https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html
   alias:
   - '@Transactional'
+- id: transporte-stdio
+  termino: Transporte stdio
+  categoria: concepto
+  definicion: Transporte de MCP en el que el cliente arranca el servidor como subproceso y se comunican por la entrada y la
+    salida estándar, con un mensaje por línea.
+  usar_cuando: El servidor es una herramienta local.
+  no_usar_cuando: Varios clientes deben compartir el servidor.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio
+  alias:
+  - stdio
 - id: trap
   termino: trap
   categoria: tecnica
