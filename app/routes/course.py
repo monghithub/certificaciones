@@ -74,6 +74,7 @@ def mapa(request: Request, c: Contenido = Depends(requiere_curso)):
     html, ids, diagramas = pagina if pagina else ("", set(), {})
     ids = set(ids) | {s["entrada"].id for g in grupos for s in g["servicios"]}
     return render(request, "mapa.html", grupos=grupos, html=html, total=sum(len(g["servicios"]) for g in grupos),
+                  iconos=any(s["entrada"].icono for g in grupos for s in g["servicios"]),
                   datos_conceptos=datos_json(c.datos_pagina(ids, diagramas)))
 
 

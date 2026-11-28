@@ -5,7 +5,7 @@
 {% if html %}<article class="card md">{{ html|safe }}</article>{% endif %}
 <section class="card mapa-servicios" aria-labelledby="cuadro-titulo">
   <h2 id="cuadro-titulo">Cuadro resumen</h2>
-  <p class="suave">{{ total }} servicios y funcionalidades del curso, agrupados por la categoría de la lista oficial del examen. Pulsa un nombre para ver su ficha completa; las funcionalidades llevan el icono del servicio al que pertenecen.</p>
+  <p class="suave">{{ total }} servicios y funcionalidades del curso{% if grupos|selectattr('estado', 'equalto', 'dentro')|list %}, agrupados por la categoría de la lista oficial del examen{% endif %}. Pulsa un nombre para ver su ficha completa{% if iconos %}; las funcionalidades llevan el icono del servicio al que pertenecen{% endif %}.</p>
   <label for="filtro-mapa" class="sr-only">Filtrar servicios</label>
   <input id="filtro-mapa" type="search" placeholder="Filtrar: por ejemplo, vector, Bedrock, cifrado…" autocomplete="off" data-filtro-mapa>
   {% for g in grupos %}
@@ -31,7 +31,7 @@
   </div>
   {% endfor %}
   <p id="mapa-sin-resultados" class="suave" hidden>Ningún servicio coincide con el filtro.</p>
-  <p class="suave mapa-aviso">Los iconos son marcas de Amazon Web Services (AWS Architecture Icons), usados con fines formativos; no forman parte de la licencia del curso.</p>
+{% if iconos %}<p class="suave mapa-aviso">Los iconos son marcas de Amazon Web Services (AWS Architecture Icons), usados con fines formativos; no forman parte de la licencia del curso.</p>{% endif %}
 </section>
 <script type="application/json" id="datos-glosario">{{ datos_conceptos|safe }}</script>
 {% endblock %}
