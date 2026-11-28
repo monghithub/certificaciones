@@ -750,3 +750,10 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 
   El recorrido completo de los dos cursos sigue en verde.
 
+### Temas de tendencias y certificaciones de Azure y Google (2026-11-28)
+
+- **Qué:** a petición del responsable, las herramientas de contexto de código y las tendencias de 2026 son temas de la biblioteca de conocimiento (rama `temas/lote-12` de su repositorio) importados en Informática Básica, y las certificaciones equivalentes a AIF-C01 son cursos propios.
+- **Fuentes:** documentación oficial consultada el 2026-11-28. Las guías de los exámenes están transcritas en `fuentes/`. La de Google es el PDF oficial, y la de AI-901, la versión vigente desde el 15 de abril de 2026.
+- **Decisiones:** las prácticas y el laboratorio no se han ejecutado, porque el responsable indicó que hacerlo forma parte del aprendizaje; cada uno lo avisa. Los bancos tienen una pregunta de examen por objetivo como mínimo y no hay simulacro: para uno realista haría falta un banco mucho mayor. Los pesos de AI-901 son el punto medio de sus horquillas. Los módulos conservan su número al importar, porque el progreso se guarda por módulo. No se siguió la propuesta previa de OpenSpec: el alcance se acordó en la conversación.
+- **Nombres vigentes:** el examen de Google cita Imagen, pero Imagen 4 está cerrado en AI Studio; dall-e-3 está retirado, Image Analysis 4.0 está obsoleto y varias funciones de Azure Language son heredadas. La teoría lo avisa.
+- **Pendiente:** revisión independiente, simulacros, más preguntas por objetivo y los marcadores `PENDIENTE DE VERIFICAR` (herramientas por etapa en Google y la ruta de Content Understanding).

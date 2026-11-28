@@ -10,6 +10,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - **Secciones en subcarpetas del módulo** con el título de su encabezado principal y `tema.yaml` opcional en el módulo (título y área para agrupar el índice).
 - **Fragmento de código en las preguntas** (`codigo: {lenguaje, fuente}` en el esquema): se muestra en el test, en «Ponme a prueba», en el resultado y en las dudas.
 - **Cajas pulsables en diagramas de clases, estados, ER y secuencia**, no solo en los flowchart.
+- **Curso «Google Cloud Generative AI Leader»**: guía oficial transcrita (61 objetivos), 4 módulos con teoría y trampas, 61 preguntas de examen, 36 de repaso y glosario. Sin simulacro todavía.
+- **Curso «Microsoft Azure AI Fundamentals (AI-901)»**: guía oficial transcrita (29 objetivos, vigentes desde el 15-04-2026), 2 módulos con teoría y trampas, laboratorio en contenedor, 29 preguntas de examen, 20 de repaso y glosario. Sin simulacro todavía.
+- **Cinco temas nuevos en «Informática Básica»**: Contexto de código para agentes, Agentes y MCP, Seguridad de la IA, FinOps e Ingeniería de plataformas (23 lecciones), con prácticas en contenedor. El importador anexa a cada lección sus ejemplos, errores y práctica, y conserva el número de los temas existentes.
 - **Guía de estudio** (`/c/<curso>/guia`, enlace «Guía de estudio» en el menú): árbol de los temas según sus requisitos (`requisitos` en `tema.yaml`, que el importador toma de la biblioteca). Una rama por grupo de temas relacionados, con color por nivel y cajas pulsables (resumen, requisitos y enlace a la primera lección), y la lista de temas independientes. En Informática Básica: 3 ramas (22, 3 y 4 temas, 28 relaciones) y 7 temas independientes. Solo aparece en los cursos con requisitos.
 
 ### Corregido
