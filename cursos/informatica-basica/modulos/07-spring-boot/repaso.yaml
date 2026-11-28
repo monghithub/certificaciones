@@ -912,3 +912,88 @@
     c: Es el paquete de JUnit.
     d: Era su paquete en Spring Boot 3.
   referencia: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide
+- id: R07-037
+  dominio: 2
+  tarea: '2.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el record para vincular las propiedades tienda.* y validarlas.
+  codigo:
+    lenguaje: java
+    fuente: |
+      @[[1]]
+      @[[2]]("tienda")
+      public record TiendaProperties(@NotBlank String moneda, @PositiveOrZero BigDecimal envioGratisDesde) {}
+  huecos:
+  - id: '1'
+    respuestas:
+    - Validated
+  - id: '2'
+    respuestas:
+    - ConfigurationProperties
+  explicacion: '@ConfigurationProperties vincula el prefijo y @Validated activa la validación de las anotaciones.'
+  referencia: https://docs.spring.io/spring-boot/reference/features/external-config.html
+- id: R07-038
+  dominio: 2
+  tarea: '3.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el manejador para devolver 404 en formato Problem Details.
+  codigo:
+    lenguaje: java
+    fuente: |
+      @[[1]](ProductoNoEncontrado.class)
+      public ProblemDetail noEncontrado(ProductoNoEncontrado e) {
+          return ProblemDetail.forStatusAndDetail(HttpStatus.[[2]], e.getMessage());
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - ExceptionHandler
+  - id: '2'
+    respuestas:
+    - NOT_FOUND
+  explicacion: El manejador traduce la excepción de dominio al código HTTP. En la prueba devolvió 404 con detail "No existe
+    el producto 99".
+  referencia: https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html
+- id: R07-039
+  dominio: 2
+  tarea: '4.1'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa el repositorio de productos con clave Long.
+  codigo:
+    lenguaje: java
+    fuente: |
+      public interface ProductoRepository extends [[1]]<Producto, [[2]]> {
+          List<Producto> findByNombre(String nombre);
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - JpaRepository
+  - id: '2'
+    respuestas:
+    - Long
+  explicacion: JpaRepository recibe el tipo de la entidad y el de su clave.
+  referencia: https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html
+- id: R07-040
+  dominio: 2
+  tarea: '5.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la prueba para comprobar el 404.
+  codigo:
+    lenguaje: java
+    fuente: |
+      given(catalogo.buscar(99)).willThrow(new ProductoNoEncontrado(99));
+      assertThat(mvc.[[1]]().uri("/productos/99")).hasStatus(HttpStatus.[[2]]);
+  huecos:
+  - id: '1'
+    respuestas:
+    - get
+  - id: '2'
+    respuestas:
+    - NOT_FOUND
+  explicacion: MockMvcTester construye la petición y permite aserciones de AssertJ sobre la respuesta.
+  referencia: https://docs.spring.io/spring-framework/reference/testing/mockmvc/assertj.html

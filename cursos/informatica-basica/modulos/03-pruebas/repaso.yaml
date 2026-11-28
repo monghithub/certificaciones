@@ -853,3 +853,113 @@
     d: Evalúan las pruebas existentes; no las sustituyen.
     e: No tienen relación con el rendimiento.
   referencia: https://en.wikipedia.org/wiki/Mutation_testing
+- id: R03-036
+  dominio: 1
+  tarea: '2.1'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa la prueba para comprobar que añadir cero unidades lanza ErrorDeCarrito.
+  codigo:
+    lenguaje: python
+    fuente: |
+      def test_cantidad_no_positiva_se_rechaza(carrito):
+          with pytest.[[1]](ErrorDeCarrito, [[2]]="positiva"):
+              carrito.anadir("libro", Decimal("20"), 0)
+  huecos:
+  - id: '1'
+    respuestas:
+    - raises
+  - id: '2'
+    respuestas:
+    - match
+  explicacion: pytest.raises falla si no se lanza la excepción indicada, y match comprueba que el mensaje contiene el texto.
+  referencia: https://docs.pytest.org/en/stable/how-to/assert.html
+- id: R03-037
+  dominio: 1
+  tarea: '2.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la prueba para que se ejecute con los tres cupones.
+  codigo:
+    lenguaje: python
+    fuente: |
+      @pytest.mark.[[1]]("cupon, esperado", [
+          (None, Decimal("40")),
+          ("DESCUENTO10", Decimal("40")),
+          ("OTRO", Decimal("40")),
+      ])
+      def test_cupon_por_debajo_del_minimo(carrito, [[2]], esperado):
+          assert carrito.total_con_descuento(cupon) == esperado
+  huecos:
+  - id: '1'
+    respuestas:
+    - parametrize
+  - id: '2'
+    respuestas:
+    - cupon
+  explicacion: parametrize recibe los nombres de los parámetros y la lista de casos; la función los declara como argumentos.
+  referencia: https://docs.pytest.org/en/stable/how-to/parametrize.html
+- id: R03-038
+  dominio: 1
+  tarea: '3.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la comprobación de que el notificador se llamó una sola vez con esos argumentos.
+  codigo:
+    lenguaje: python
+    fuente: |
+      notificador = [[1]]()
+      ServicioPedidos(notificador).confirmar("ana@example.com", carrito)
+      notificador.enviar.[[2]]("ana@example.com", "Pedido confirmado: 20 EUR")
+  huecos:
+  - id: '1'
+    respuestas:
+    - Mock
+    - MagicMock
+  - id: '2'
+    respuestas:
+    - assert_called_once_with
+  explicacion: Mock registra las llamadas, y assert_called_once_with falla si no hubo exactamente una con esos argumentos.
+  referencia: https://docs.python.org/3/library/unittest.mock.html
+- id: R03-039
+  dominio: 1
+  tarea: '4.1'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la importación actual del contenedor de PostgreSQL en Testcontainers para Python.
+  codigo:
+    lenguaje: python
+    fuente: |
+      from testcontainers.[[1]].postgres import PostgresContainer
+
+      with PostgresContainer("postgres:17-alpine", driver=None) as pg:
+          url = pg.[[2]]()
+  huecos:
+  - id: '1'
+    respuestas:
+    - community
+  - id: '2'
+    respuestas:
+    - get_connection_url
+  explicacion: Las versiones recientes mueven el módulo a testcontainers.community.postgres; get_connection_url da la URL
+    del contenedor arrancado.
+  referencia: https://testcontainers-python.readthedocs.io/en/latest/
+- id: R03-040
+  dominio: 1
+  tarea: '5.2'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa la orden para medir la cobertura y ver qué líneas faltan.
+  codigo:
+    lenguaje: bash
+    fuente: |
+      pytest [[1]]=. --cov-report=[[2]]
+  huecos:
+  - id: '1'
+    respuestas:
+    - --cov
+  - id: '2'
+    respuestas:
+    - term-missing
+  explicacion: --cov activa pytest-cov sobre el paquete indicado y term-missing lista en la terminal las líneas no ejecutadas.
+  referencia: https://pytest-cov.readthedocs.io/en/latest/

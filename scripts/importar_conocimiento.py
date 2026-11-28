@@ -1,8 +1,9 @@
 """Importa la biblioteca de conocimiento (temas/<slug>/lecciones/...) como el curso cursos/informatica-basica.
 
 Cada área de la biblioteca es un dominio; cada tema, un módulo; cada lección, una sección del módulo. Los ejercicios
-pasan al banco de repaso del módulo y los glosarios de los temas se unen en el glosario del curso. Los ejercicios de
-tipo «completar» no tienen equivalente en la consola y se omiten.
+pasan al banco de repaso del módulo y los glosarios de los temas se unen en el glosario del curso. Los de tipo
+«completar» se numeran al final de cada módulo, para no cambiar el id de los demás (los intentos los guardan). Los autores
+citados se copian con sus fotos solo si tienen licencia libre, porque este repositorio es público.
 
 Uso: python scripts/importar_conocimiento.py RUTA/A/conocimiento/src/temas [--destino cursos/informatica-basica]
 """
@@ -31,7 +32,7 @@ AREAS = (  # orden de presentación y nombre visible de cada área de la bibliot
 )
 NIVELES = {"basico": 0, "intermedio": 1, "avanzado": 2}
 CATEGORIAS = {"herramienta": "tecnica", "lenguaje": "concepto", "patron": "tecnica", "protocolo": "concepto"}
-CAMPOS_PREGUNTA = ("tipo", "dificultad", "enunciado", "codigo", "prompts", "opciones", "correctas", "explicacion",
+CAMPOS_PREGUNTA = ("tipo", "dificultad", "enunciado", "codigo", "huecos", "prompts", "opciones", "correctas", "explicacion",
                    "distractores", "referencia")
 
 
@@ -89,6 +90,29 @@ def bajar_encabezados(texto: str) -> str:
     return "\n".join(salida) + "\n"
 
 
+LICENCIA_LIBRE = re.compile(r"^(CC BY(-SA)? \d|CC0|Licencia de Tcl/Tk|Copyrighted free use)")
+
+
+def importar_autores(origen: Path, destino: Path) -> int:
+    """Copia autores.yaml y las fotos con licencia libre; el resto de autores se muestra con sus iniciales."""
+    f = origen / "autores.yaml"
+    if not f.is_file():
+        return 0
+    autores = yaml.safe_load(f.read_text(encoding="utf8")) or []
+    carpeta = destino / "autores"
+    if carpeta.exists():
+        shutil.rmtree(carpeta)
+    for a in autores:
+        foto = a.get("foto")
+        if foto and LICENCIA_LIBRE.match(foto["licencia"]):
+            carpeta.mkdir(exist_ok=True)
+            shutil.copyfile(origen / "autores" / foto["fichero"], carpeta / foto["fichero"])
+        else:
+            a.pop("foto", None)
+    volcar(destino / "autores.yaml", autores)
+    return len(autores)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("origen", type=Path)
@@ -119,7 +143,7 @@ def main() -> int:
     glosario: dict[str, dict] = {}
     nombres: dict[str, str] = {}  # término o alias en minúsculas -> id de la entrada
     redirigir: dict[str, str] = {}  # id de una entrada fusionada -> id de la que se queda
-    omitidas, repetidas, invalidas, total = 0, 0, [], 0
+    repetidas, invalidas, total = 0, [], 0
     enunciados: set[str] = set()
     # Cada tema conserva el número que ya tenía (el progreso de lectura se guarda por módulo) y los nuevos toman los
     # siguientes libres; la consola los ordena por área para el índice.
@@ -135,7 +159,7 @@ def main() -> int:
         requisitos = [modulo_de[r] for r in t.get("requisitos") or () if r in modulo_de]  # los planificados no existen aún
         volcar(mod / "tema.yaml", {"titulo": t["titulo"], "area": dict(areas)[t["area"]], "nivel": t.get("nivel"),
                                    "resumen": t.get("resumen"), "origen": t["slug"], "requisitos": requisitos})
-        repaso, seq = [], 0
+        repaso, seq, completar = [], 0, []
         for lec in sorted(p for p in (t["_dir"] / "lecciones").iterdir() if p.is_dir()):
             (mod / lec.name).mkdir()
             texto = (lec / "README.md").read_text(encoding="utf8")
@@ -148,14 +172,14 @@ def main() -> int:
             (mod / lec.name / "README.md").write_text(texto, encoding="utf8")
             ej = lec / "ejercicios.yaml"
             for e in (yaml.safe_load(ej.read_text(encoding="utf8")) or []) if ej.is_file() else []:
-                if e.get("tipo") == "completar":
-                    omitidas += 1
-                    continue
                 clave = " ".join(e["enunciado"].lower().split())
                 if clave in enunciados:  # la misma pregunta en otro tema
                     repetidas += 1
                     continue
                 enunciados.add(clave)
+                if e.get("tipo") == "completar":
+                    completar.append((lec.name, e))
+                    continue
                 seq += 1
                 p = {"id": f"R{n:02d}-{seq:03d}", "dominio": dominio_de[t["area"]], "tarea": str(e["objetivo"])}
                 p |= {k: e[k] for k in CAMPOS_PREGUNTA if k in e}
@@ -166,6 +190,15 @@ def main() -> int:
                     invalidas.append(f"{t['slug']}/{lec.name}/{e.get('id')}: {errs[0].message}")
                     continue
                 repaso.append(p)
+        for leccion, e in completar:
+            seq += 1
+            p = {"id": f"R{n:02d}-{seq:03d}", "dominio": dominio_de[t["area"]], "tarea": str(e["objetivo"])}
+            p |= {k: e[k] for k in CAMPOS_PREGUNTA if k in e}
+            errs = list(validador.iter_errors(p))
+            if errs:
+                invalidas.append(f"{t['slug']}/{leccion}/{e.get('id')}: {errs[0].message}")
+                continue
+            repaso.append(p)
         if repaso:
             volcar(mod / "repaso.yaml", repaso)
         total += len(repaso)
@@ -202,7 +235,8 @@ def main() -> int:
 
     print(f"{len(temas)} temas, {sum(len([d for d in (t['_dir'] / 'lecciones').iterdir() if d.is_dir()]) for t in temas)} "
           f"lecciones, {total} preguntas de repaso, {len(glosario)} términos de glosario")
-    print(f"Omitidos {omitidas} ejercicios de tipo «completar» y {repetidas} repetidos en otro tema")
+    print(f"Omitidos {repetidas} ejercicios repetidos en otro tema")
+    print(f"{importar_autores(args.origen, destino)} autores")
     for i in invalidas:
         print(f"Omitido por no cumplir el esquema de pregunta: {i}")
     return 0

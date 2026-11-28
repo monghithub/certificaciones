@@ -925,3 +925,62 @@
     c: Causa una caída total.
     d: No cambia el estado deseado.
   referencia: https://opengitops.dev/
+- id: R30-038
+  dominio: 7
+  tarea: '2.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el paso para usar el título del pull request de forma segura.
+  codigo:
+    lenguaje: yaml
+    fuente: |
+      - [[1]]:
+          TITULO: ${{ github.event.pull_request.title }}
+        run: echo "Probando [[2]]"
+  huecos:
+  - id: '1'
+    respuestas:
+    - env
+  - id: '2'
+    respuestas:
+    - $TITULO
+  explicacion: Como variable de entorno, la shell trata el valor como un dato y no lo interpreta como código.
+  referencia: https://docs.github.com/en/actions/reference/security/secure-use
+- id: R30-039
+  dominio: 7
+  tarea: '3.2'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa la referencia para desplegar una imagen por su contenido y no por una etiqueta.
+  codigo:
+    lenguaje: text
+    fuente: |
+      registro.example/tienda[[1]]sha256:9f2c...
+  huecos:
+  - id: '1'
+    respuestas:
+    - '@'
+  explicacion: Con @sha256 se referencia el digest, que no cambia; con dos puntos se referenciaría una etiqueta.
+  referencia: https://12factor.net/es/build-release-run
+- id: R30-040
+  dominio: 7
+  tarea: '5.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la política para que Argo CD corrija los cambios manuales y borre lo que desaparezca de Git.
+  codigo:
+    lenguaje: yaml
+    fuente: |
+      syncPolicy:
+        automated:
+          [[1]]: true
+          [[2]]: true
+  huecos:
+  - id: '1'
+    respuestas:
+    - prune
+  - id: '2'
+    respuestas:
+    - selfHeal
+  explicacion: prune borra lo que ya no está en Git y selfHeal corrige la deriva del clúster.
+  referencia: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/

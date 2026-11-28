@@ -11,7 +11,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
 from curso import simulacro  # noqa: E402
-from curso.correccion import corregir  # noqa: E402
+from curso.correccion import corregir, solucion  # noqa: E402
 from curso.manifiesto import descubrir  # noqa: E402
 
 
@@ -26,6 +26,11 @@ def cargar(raiz: Path, curso: str, modulo=None, dominio=None, tipo=None, repaso=
 
 def parsear(p: dict, texto: str):
     """Convierte la entrada del usuario en respuesta. Lanza ValueError si el formato es inválido."""
+    if p["tipo"] == "completar":
+        partes = [x.strip() for x in texto.split("|")]
+        if len(partes) != len(p["huecos"]) or not all(partes):
+            raise ValueError(f"escribe {len(p['huecos'])} respuesta(s) separadas por |")
+        return partes
     texto = texto.strip().lower()
     if not texto:
         raise ValueError("respuesta vacía")
@@ -51,15 +56,18 @@ def mostrar(p: dict, n: int, total: int):
         for x in p["prompts"]:
             print(f"  {x['id']}) {x['texto']}")
         print("Opciones:")
-    for o in p["opciones"]:
+    if p.get("codigo"):
+        print(p["codigo"]["fuente"])
+    for o in p.get("opciones") or []:
         print(f"  {o['id']}) {o['texto']}")
     ayuda = {"multiple_choice": "una letra", "multiple_response": "letras, p. ej. a,c",
-             "ordering": "secuencia, p. ej. c,a,b", "matching": "pares, p. ej. 1=b,2=a,3=c"}
+             "ordering": "secuencia, p. ej. c,a,b", "matching": "pares, p. ej. 1=b,2=a,3=c",
+             "completar": "huecos en orden separados por |, p. ej. return|x"}
     print(f"Respuesta ({ayuda[p['tipo']]}): ", end="")
 
 
 def retroalimentacion(p: dict, ok: bool):
-    print("✔ Correcto" if ok else f"✘ Incorrecto. Solución: {p['correctas']}")
+    print("✔ Correcto" if ok else f"✘ Incorrecto. Solución: {solucion(p)}")
     print(p["explicacion"].strip())
     for k, v in (p.get("distractores") or {}).items():
         print(f"  - {k}: {v}")
@@ -72,7 +80,7 @@ def main(argv=None, entrada=input):
     ap.add_argument("--curso", help="slug del curso (opcional si solo hay uno)")
     ap.add_argument("--modulo", help="prefijo del módulo, p. ej. 03")
     ap.add_argument("--dominio", type=int)
-    ap.add_argument("--tipo", choices=["multiple_choice", "multiple_response", "ordering", "matching"])
+    ap.add_argument("--tipo", choices=["multiple_choice", "multiple_response", "ordering", "matching", "completar"])
     ap.add_argument("--repaso", action="store_true", help="preguntas de repaso de conocimientos en lugar de las de examen")
     ap.add_argument("--n", type=int, default=10)
     ap.add_argument("--semilla", type=int)

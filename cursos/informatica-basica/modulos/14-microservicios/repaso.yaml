@@ -955,3 +955,27 @@
     b: Acopla a la implementación.
     c: Rompe ante cambios compatibles.
   referencia: https://martinfowler.com/articles/microservices.html
+- id: R14-040
+  dominio: 3
+  tarea: '3.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el reintento seguro de un cobro.
+  codigo:
+    lenguaje: python
+    fuente: |
+      clave = str(uuid.uuid4())          # una por operación, no por intento
+      for intento in range(3):
+          try:
+              return c.post("/cobros", headers={"[[1]]": clave}, timeout=0.3)
+          except httpx.TimeoutException:
+              time.sleep(0.1 * 2 ** intento + random.random() * 0.1)   # espera [[2]] con variación
+  huecos:
+  - id: '1'
+    respuestas:
+    - Idempotency-Key
+  - id: '2'
+    respuestas:
+    - exponencial
+  explicacion: La misma clave en cada reintento evita duplicar el cobro; la espera crece y lleva algo de azar.
+  referencia: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/

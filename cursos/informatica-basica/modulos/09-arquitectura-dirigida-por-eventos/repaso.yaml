@@ -675,6 +675,29 @@
     d: Es justo al revés; conserva todo el historial.
     e: Encaja de forma natural con la publicación de eventos.
   referencia: https://martinfowler.com/eaaDev/EventSourcing.html
+- id: R09-027
+  dominio: 3
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué es CQRS?
+  opciones:
+  - id: a
+    texto: Un formato de eventos
+  - id: b
+    texto: Un broker de mensajería
+  - id: c
+    texto: Un tipo de base de datos
+  - id: d
+    texto: Usar un modelo para escribir y otro distinto para leer
+  correctas:
+  - d
+  explicacion: Command Query Responsibility Segregation separa el modelo que valida y aplica cambios del que sirve las consultas.
+  distractores:
+    a: Los formatos de eventos son otra cosa, como CloudEvents.
+    b: No es una herramienta, sino un patrón.
+    c: Se puede aplicar con cualquier base de datos.
+  referencia: https://martinfowler.com/bliki/CQRS.html
 - id: R09-028
   dominio: 3
   tarea: '4.3'
@@ -755,3 +778,49 @@
   explicacion: Los patrones se justifican por necesidades concretas, como la auditoría completa o las lecturas muy distintas
     y masivas; en un CRUD solo añaden complejidad.
   referencia: https://martinfowler.com/bliki/CQRS.html
+- id: R09-031
+  dominio: 3
+  tarea: '2.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la consulta del reenviador para que varias instancias no publiquen las mismas filas.
+  codigo:
+    lenguaje: sql
+    fuente: |
+      SELECT id, agregado, tipo, carga FROM outbox
+      WHERE NOT enviado ORDER BY id
+      FOR UPDATE [[1]] [[2]];
+  huecos:
+  - id: '1'
+    respuestas:
+    - SKIP
+    mayusculas: false
+  - id: '2'
+    respuestas:
+    - LOCKED
+    mayusculas: false
+  explicacion: FOR UPDATE SKIP LOCKED bloquea las filas que toma cada instancia y hace que las demás se las salten.
+  referencia: https://microservices.io/patterns/data/transactional-outbox.html
+- id: R09-032
+  dominio: 3
+  tarea: '4.1'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la reconstrucción del estado aplicando los eventos uno tras otro.
+  codigo:
+    lenguaje: python
+    fuente: |
+      from functools import [[1]]
+
+      estado_actual = reduce([[2]], eventos, None)
+      estado_hace_un_mes = reduce(aplicar, eventos_hasta_hace_un_mes, None)
+  huecos:
+  - id: '1'
+    respuestas:
+    - reduce
+  - id: '2'
+    respuestas:
+    - aplicar
+  explicacion: reduce aplica la función a cada evento partiendo del estado inicial. Con un subconjunto de eventos se obtiene
+    el estado de cualquier momento pasado.
+  referencia: https://martinfowler.com/eaaDev/EventSourcing.html

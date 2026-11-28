@@ -1,5 +1,7 @@
 """Presentación y lectura de respuestas de preguntas, compartidas por los tests y las preguntas durante la lectura."""
 
+MAX_HUECO = 200  # caracteres por hueco de «completar»
+
 
 def vista_pregunta(c, pid: str) -> dict | None:
     """Pregunta sin la solución, para mostrarla antes de responder."""
@@ -8,13 +10,19 @@ def vista_pregunta(c, pid: str) -> dict | None:
         return None
     vista = {k: p.get(k) for k in ("id", "tipo", "enunciado", "codigo", "opciones", "prompts", "tarea", "dominio", "banco", "origen")}
     vista["posiciones"] = len(p["correctas"]) if p["tipo"] == "ordering" else 0  # solo el nº de huecos, no la solución
+    vista["huecos"] = [h["id"] for h in p.get("huecos") or []]  # sin las respuestas
     return vista
 
 
 def leer_respuesta(p: dict, form) -> list:
     """Convierte el formulario en respuesta validada. Lanza ValueError si es incompleta o inválida."""
-    opciones = {o["id"] for o in p["opciones"]}
     tipo = p["tipo"]
+    if tipo == "completar":
+        r = [str(form.get(f"h_{h['id']}") or "").strip() for h in p["huecos"]]
+        if not all(r) or any(len(x) > MAX_HUECO for x in r):
+            raise ValueError("Rellena todos los huecos.")
+        return r
+    opciones = {o["id"] for o in p["opciones"]}
     if tipo == "multiple_choice":
         r = form.getlist("r")
         if len(r) != 1 or r[0] not in opciones:

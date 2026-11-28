@@ -927,3 +927,44 @@
     d: Impide detectar el abuso.
     e: No limita el consumo.
   referencia: https://genai.owasp.org/llm-top-10/
+- id: R35-039
+  dominio: 9
+  tarea: '2.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la similitud del coseno.
+  codigo:
+    lenguaje: python
+    fuente: |
+      def coseno(a, b):
+          producto = sum(x * y for x, y in zip(a, b))
+          return producto / (math.[[1]](sum(x * x for x in a)) * math.sqrt(sum(y * y for y in [[2]])))
+  huecos:
+  - id: '1'
+    respuestas:
+    - sqrt
+  - id: '2'
+    respuestas:
+    - b
+  explicacion: Es el producto escalar dividido por el producto de las longitudes de los dos vectores.
+  referencia: https://docs.ollama.com/capabilities/embeddings
+- id: R35-040
+  dominio: 9
+  tarea: '3.2'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa la instrucción de sistema de un RAG.
+  codigo:
+    lenguaje: text
+    fuente: |
+      Responde solo con la información del [[1]] y cita la [[2]] entre corchetes.
+      Si el contexto no contiene la respuesta, di exactamente: No lo sé.
+  huecos:
+  - id: '1'
+    respuestas:
+    - contexto
+  - id: '2'
+    respuestas:
+    - fuente
+  explicacion: Ceñirse al contexto y citar hace la respuesta comprobable.
+  referencia: https://arxiv.org/abs/2005.11401

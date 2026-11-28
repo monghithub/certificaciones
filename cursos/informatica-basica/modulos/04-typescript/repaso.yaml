@@ -865,3 +865,110 @@
     b: Node ejecuta JavaScript.
     c: Al contrario, hace menos trabajo.
   referencia: https://www.typescriptlang.org/tsconfig/
+- id: R04-036
+  dominio: 2
+  tarea: '1.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la función para que acepte cualquier valor pero solo llame a toUpperCase si es texto.
+  codigo:
+    lenguaje: typescript
+    fuente: |
+      function procesar(x: [[1]]) {
+        if ([[2]] x === "string") {
+          return x.toUpperCase();
+        }
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - unknown
+  - id: '2'
+    respuestas:
+    - typeof
+  explicacion: unknown obliga a comprobar; typeof estrecha el tipo a string dentro del if.
+  referencia: https://www.typescriptlang.org/docs/handbook/2/narrowing.html
+- id: R04-037
+  dominio: 2
+  tarea: '2.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la comprobación de exhaustividad.
+  codigo:
+    lenguaje: typescript
+    fuente: |
+      switch (pago.tipo) {
+        // ...casos...
+        default: {
+          const imposible: [[1]] = [[2]];
+          return imposible;
+        }
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - never
+  - id: '2'
+    respuestas:
+    - pago
+  explicacion: Si se han tratado todos los casos, pago es never en el default y la asignación es válida.
+  referencia: https://www.typescriptlang.org/docs/handbook/2/narrowing.html
+- id: R04-038
+  dominio: 2
+  tarea: '3.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el código para derivar la unión "EUR" | "USD" | "GBP" de la lista.
+  codigo:
+    lenguaje: typescript
+    fuente: |
+      const MONEDAS = ["EUR", "USD", "GBP"] as [[1]];
+      type Moneda = (typeof MONEDAS)[[[2]]];
+  huecos:
+  - id: '1'
+    respuestas:
+    - const
+  - id: '2'
+    respuestas:
+    - number
+  explicacion: as const conserva los literales, e indexar con number da la unión de los elementos.
+  referencia: https://www.typescriptlang.org/docs/handbook/2/keyof-types.html
+- id: R04-039
+  dominio: 2
+  tarea: '4.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la línea para deducir el tipo del esquema.
+  codigo:
+    lenguaje: typescript
+    fuente: |
+      type NuevoProducto = z.[[1]]<[[2]] NuevoProductoSchema>;
+  huecos:
+  - id: '1'
+    respuestas:
+    - infer
+  - id: '2'
+    respuestas:
+    - typeof
+  explicacion: z.infer recibe el tipo del esquema, que se obtiene con typeof.
+  referencia: https://zod.dev/basics
+- id: R04-040
+  dominio: 2
+  tarea: '5.3'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa las órdenes de la CI que comprueban los tipos y ejecutan las pruebas.
+  codigo:
+    lenguaje: bash
+    fuente: |
+      npx tsc --[[1]]
+      node --[[2]] src/*.test.ts
+  huecos:
+  - id: '1'
+    respuestas:
+    - noEmit
+  - id: '2'
+    respuestas:
+    - test
+  explicacion: tsc --noEmit solo comprueba tipos; node --test ejecuta las pruebas de node:test.
+  referencia: https://nodejs.org/api/test.html

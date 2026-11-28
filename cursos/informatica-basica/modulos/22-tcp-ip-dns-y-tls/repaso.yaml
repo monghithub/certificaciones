@@ -1054,3 +1054,84 @@
     d: Un certificado caducado da error, no una petición lenta que funciona.
     e: El código de estado no explica la diferencia de tiempos, y las peticiones funcionan.
   referencia: https://everything.curl.dev/usingcurl/verbose/writeout.html
+- id: R22-039
+  dominio: 5
+  tarea: '2.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el comando para ver los sockets TCP que están escuchando, con los puertos en número.
+  codigo:
+    lenguaje: bash
+    fuente: |
+      ss -[[1]]
+  huecos:
+  - id: '1'
+    respuestas:
+    - ltn
+    - tln
+    - nlt
+    - ntl
+    - lnt
+    - tnl
+  explicacion: -l muestra los sockets en escucha, -t limita a TCP y -n muestra números en lugar de nombres de servicio.
+  referencia: https://man7.org/linux/man-pages/man8/ss.8.html
+- id: R22-040
+  dominio: 5
+  tarea: '3.4'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa los comandos para preguntar por el registro MX directamente al resolvedor 1.1.1.1, y para ver solo los
+    datos de la respuesta.
+  codigo:
+    lenguaje: bash
+    fuente: |
+      dig [[1]]1.1.1.1 gmail.com MX
+      dig [[2]] curl.se
+  huecos:
+  - id: '1'
+    respuestas:
+    - '@'
+  - id: '2'
+    respuestas:
+    - +short
+  explicacion: Con @servidor, dig pregunta a ese servidor en lugar de al resolvedor del sistema; +short muestra solo los datos.
+  referencia: https://bind9.readthedocs.io/en/latest/manpages.html
+- id: R22-041
+  dominio: 5
+  tarea: '4.4'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el comando para conectar a un servidor indicando por SNI el nombre del sitio y ver un resumen del saludo
+    TLS.
+  codigo:
+    lenguaje: bash
+    fuente: |
+      openssl s_client -connect curl.se:443 [[1]] curl.se -brief
+  huecos:
+  - id: '1'
+    respuestas:
+    - -servername
+  explicacion: -servername fija el nombre del SNI. Con -brief, openssl resume la versión, el cifrado, el certificado y el
+    resultado de la verificación.
+  referencia: https://docs.openssl.org/3.5/man1/openssl-s_client/
+- id: R22-042
+  dominio: 5
+  tarea: '5.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el comando para comprobar si el puerto 5432 de bd.interna acepta conexiones, sin enviar datos y esperando
+    como mucho 3 segundos.
+  codigo:
+    lenguaje: bash
+    fuente: |
+      nc -[[1]] -w 3 bd.interna [[2]]
+  huecos:
+  - id: '1'
+    respuestas:
+    - vz
+    - zv
+  - id: '2'
+    respuestas:
+    - '5432'
+  explicacion: -z solo comprueba si el puerto abre, sin enviar datos; -v muestra el resultado; y -w 3 limita la espera.
+  referencia: https://man.openbsd.org/nc.1

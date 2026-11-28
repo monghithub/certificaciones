@@ -3,8 +3,8 @@
 (function () {
   "use strict";
 
-  var CATEGORIAS = { servicio: "Servicio", concepto: "Concepto", tecnica: "Técnica", metrica: "Métrica" };
-  var datos = { conceptos: {}, diagramas: {} };   // datos incrustados en la página
+  var CATEGORIAS = { autor: "Autor", servicio: "Servicio", concepto: "Concepto", tecnica: "Técnica", metrica: "Métrica" };
+  var datos = { conceptos: {}, diagramas: {}, autores: {} };   // datos incrustados en la página
   var origen = null;                              // elemento que abrió el modal, para devolverle el foco
   var reducido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -13,13 +13,14 @@
 
   // ------------------------------------------------------------------ datos de la página
   function leerDatos() {
-    datos = { conceptos: {}, diagramas: {} };
+    datos = { conceptos: {}, diagramas: {}, autores: {} };
     var el = $("#datos-glosario");
     if (!el) return;
     try {
       var d = JSON.parse(el.textContent);
       datos.conceptos = d.conceptos || {};
       datos.diagramas = d.diagramas || {};
+      datos.autores = d.autores || {};
     } catch (e) { /* datos dañados: la página sigue siendo legible, sin modal */ }
   }
 
@@ -70,8 +71,39 @@
     if (info.usar_cuando) fila(extra, "Cuándo usarlo", info.usar_cuando);
     if (info.no_usar_cuando) fila(extra, "Cuándo no usarlo", info.no_usar_cuando);
     pintarEnlaces(info.enlaces);
+    pintarRetrato(info);
     if (!dlg.open) dlg.showModal();
     $("#mc-titulo").focus();
+  }
+
+  // Foto (o iniciales) y crédito de la foto: solo en los autores
+  function pintarRetrato(info) {
+    var caja = $("#mc-retrato"), credito = $("#mc-credito");
+    if (!caja || !credito) return;
+    caja.textContent = "";
+    credito.textContent = "";
+    caja.hidden = info.categoria !== "autor";
+    credito.hidden = !(info.foto && info.foto.credito);
+    if (caja.hidden) return;
+    if (info.foto && /^\/c\/[a-z0-9-]+\/autores\/[a-z0-9-]+\.(jpg|jpeg|png|webp)$/.test(info.foto.url)) {
+      var img = document.createElement("img");
+      img.src = info.foto.url;
+      img.alt = info.foto.alt || "";
+      img.width = 96; img.height = 96;
+      caja.appendChild(img);
+      if (/^https:\/\//.test(info.foto.fuente || "")) {
+        var a = document.createElement("a");
+        a.href = info.foto.fuente; a.target = "_blank"; a.rel = "noopener noreferrer";
+        a.textContent = info.foto.credito;
+        credito.appendChild(a);
+      } else credito.textContent = info.foto.credito;
+    } else {
+      var ini = document.createElement("span");
+      ini.className = "mc-iniciales";
+      ini.textContent = info.iniciales || "?";
+      ini.setAttribute("aria-hidden", "true");
+      caja.appendChild(ini);
+    }
   }
 
   function cerrar() {
@@ -100,6 +132,8 @@
       if (t.closest("[data-alternar-tema]")) { alternarTema(); return; }
       if (t.closest("[data-alternar-menu]")) { alternarMenu(); return; }
       if (clicPrueba(t)) return;
+      var au = t.closest("[data-autor]");
+      if (au) { ev.preventDefault(); mostrar(datos.autores[au.getAttribute("data-autor")], au); return; }
       var c = t.closest("[data-concepto]");
       if (c) { ev.preventDefault(); mostrar(datos.conceptos[c.getAttribute("data-concepto")], c); return; }
       var caja = t.closest("[data-caja]");           // la caja más interna que se haya pulsado
@@ -370,6 +404,13 @@
         var l = el("label", "", "Posición " + k); l.htmlFor = "mp-o" + k;
         f.appendChild(l); f.appendChild(seleccion("o" + k, "mp-o" + k, opciones));
       }
+    } else if (p.tipo === "completar") {
+      f.appendChild(el("p", "suave", "Escribe lo que falta en cada hueco del código ([[1]], [[2]]…)."));
+      (p.huecos || []).forEach(function (h) {
+        var l = el("label", "", "Hueco " + h), i = el("input"); l.htmlFor = i.id = "mp-h" + h;
+        i.name = "h_" + h; i.type = "text"; i.required = true; i.maxLength = 200; i.autocomplete = "off"; i.spellcheck = false;
+        f.appendChild(l); f.appendChild(i);
+      });
     } else {
       f.appendChild(el("p", "suave", "Empareja cada elemento con una opción."));
       (p.prompts || []).forEach(function (x) {

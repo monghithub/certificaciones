@@ -11,6 +11,7 @@ from jsonschema import Draft202012Validator
 from markdown_it import MarkdownIt
 
 from curso import alcance
+from curso import autores as autores_mod
 from curso import glosario as glosario_mod
 from curso.anclas import GeneradorAnclas
 from curso.cobertura import mapa as mapa_cobertura
@@ -49,6 +50,10 @@ def _boton_concepto(texto: str, id_: str) -> str:
     return f'<button type="button" class="concepto" data-concepto="{_escapar(id_)}">{_escapar(texto)}</button>'
 
 
+def _boton_autor(texto: str, id_: str) -> str:
+    return f'<button type="button" class="concepto autor" data-autor="{_escapar(id_)}">{_escapar(texto)}</button>'
+
+
 def _md(contenido: "Contenido | None" = None) -> MarkdownIt:
     md = MarkdownIt("commonmark", {"html": False, "linkify": False}).enable("table")
 
@@ -74,12 +79,10 @@ def _md(contenido: "Contenido | None" = None) -> MarkdownIt:
 
     md.add_render_rule("fence", fence)
 
-    def conceptos(state):
-        g = contenido.glosario if contenido else None
-        if g is None:
-            return
-        usados = state.env.setdefault("conceptos", set())
-        vistos: set[str] = set()  # primera aparición de cada concepto en cada apartado
+    def marcar_texto(state, fuente, clave, boton):
+        """Hace pulsable la primera aparición de cada nombre de `fuente` en cada apartado."""
+        usados = state.env.setdefault(clave, set())
+        vistos: set[str] = set()
         en_encabezado = False
         for tok in state.tokens:
             if tok.type == "heading_open":
@@ -95,12 +98,21 @@ def _md(contenido: "Contenido | None" = None) -> MarkdownIt:
                     elif hijo.type == "link_close":
                         en_enlace -= 1
                     if hijo.type == "text" and not en_enlace:
-                        nuevos.extend(_marcar(state, hijo.content, g.buscar(hijo.content), vistos, usados))
+                        nuevos.extend(_marcar(state, hijo.content, fuente.buscar(hijo.content), vistos, usados, boton))
                     else:
                         nuevos.append(hijo)
                 tok.children = nuevos
 
+    def conceptos(state):
+        if contenido and contenido.glosario is not None:
+            marcar_texto(state, contenido.glosario, "conceptos", _boton_concepto)
+
+    def autores(state):
+        if contenido and contenido.autores:
+            marcar_texto(state, contenido.autores, "autores", _boton_autor)
+
     md.core.ruler.after("inline", "conceptos", conceptos)
+    md.core.ruler.after("conceptos", "autores", autores)
 
     def ids_de_encabezados(state):
         """Pone un id a cada encabezado (formato GitHub) para que funcionen los enlaces #ancla."""
@@ -115,7 +127,7 @@ def _md(contenido: "Contenido | None" = None) -> MarkdownIt:
     return md
 
 
-def _marcar(state, texto: str, coincidencias, vistos: set[str], usados: set[str]):
+def _marcar(state, texto: str, coincidencias, vistos: set[str], usados: set[str], boton=_boton_concepto):
     """Parte un texto en tokens `text` y botones de concepto (solo la primera aparición de cada concepto)."""
     from markdown_it.token import Token
     salida, cursor = [], 0
@@ -133,7 +145,7 @@ def _marcar(state, texto: str, coincidencias, vistos: set[str], usados: set[str]
         usados.add(id_)
         texto_plano(texto[cursor:ini])
         tk = Token("html_inline", "", 0)
-        tk.content = _boton_concepto(texto[ini:fin], id_)
+        tk.content = boton(texto[ini:fin], id_)
         salida.append(tk)
         cursor = fin
     texto_plano(texto[cursor:])
@@ -164,6 +176,8 @@ class Contenido:
         self.objetivos_ancla: dict[tuple[str, str], list[str]] = {}  # (módulo, ancla) -> objetivos que la enlazan
         self.avisos: list[str] = []
         self.glosario: glosario_mod.Glosario | None = None
+        self.autores: autores_mod.Autores | None = None  # autores.yaml del curso, si lo tiene
+        self._autores_usados: dict[tuple[str, str], set[str]] = {}
         self._md = _md(self)
         self._html: dict[tuple[str, str], tuple[str, set[str]]] = {}
         self.cargar()
@@ -173,6 +187,9 @@ class Contenido:
         self.objetivos_ancla = {}
         self.glosario, errores = glosario_mod.leer(self.raiz, self.esquemas)
         self.avisos += errores
+        self.autores, errores = autores_mod.leer(self.raiz, self.esquemas)
+        self.avisos += errores
+        self._autores_usados = {}
         esquema = self.esquemas / "pregunta.schema.json"
         validador = Draft202012Validator(json.loads(esquema.read_text(encoding="utf8"))) if esquema.exists() else None
         base = self.raiz / "modulos"
@@ -339,10 +356,16 @@ class Contenido:
         if clave not in self._html:
             env: dict = {}
             html = self._md.render(sec.ruta.read_text(encoding="utf8"), env)
+            self._autores_usados[clave] = set(env.get("autores", ()))
             diagramas = {str(n): {str(k): i for k, v in cajas.items() if (i := self.info_caja(v))}
                          for n, cajas in env.get("nodos", {}).items()}
             self._html[clave] = (html, set(env.get("conceptos", ())), diagramas)
         return self._html[clave]
+
+    def autores_de(self, modulo: str, seccion: str) -> dict:
+        """Datos para el modal de los autores citados en una sección (después de renderizarla con `seccion`)."""
+        base = f"/c/{self.manifiesto.slug}"
+        return {i: self.autores.autores[i].a_json(base) for i in sorted(self._autores_usados.get((modulo, seccion), ()))} if self.autores else {}
 
     def seccion_html(self, modulo: str, seccion: str) -> str | None:
         r = self.seccion(modulo, seccion)

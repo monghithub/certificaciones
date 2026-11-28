@@ -919,3 +919,93 @@
     c: Ordenar los vecinos no basta.
     d: Dijkstra lo resuelve con pesos no negativos.
   referencia: https://en.wikipedia.org/wiki/Breadth-first_search
+- id: R00-037
+  dominio: 1
+  tarea: '1.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la detección de duplicados en O(n).
+  codigo:
+    lenguaje: python
+    fuente: |
+      vistos = [[1]]()
+      for x in xs:
+          if x [[2]] vistos:
+              return True
+          vistos.add(x)
+      return False
+  huecos:
+  - id: '1'
+    respuestas:
+    - set
+  - id: '2'
+    respuestas:
+    - in
+  explicacion: La pertenencia en un conjunto es O(1) de media, así que el recorrido completo es O(n).
+  referencia: https://wiki.python.org/moin/TimeComplexity
+- id: R00-038
+  dominio: 1
+  tarea: '2.3'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa la cola con una estructura eficiente.
+  codigo:
+    lenguaje: python
+    fuente: |
+      from collections import [[1]]
+      cola = deque()
+      cola.append("tarea-1")
+      siguiente = cola.[[2]]()
+  huecos:
+  - id: '1'
+    respuestas:
+    - deque
+  - id: '2'
+    respuestas:
+    - popleft
+  explicacion: append añade al final y popleft saca del principio, ambas en O(1).
+  referencia: https://docs.python.org/3/library/collections.html#collections.deque
+- id: R00-039
+  dominio: 1
+  tarea: '4.3'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa la línea para obtener los 10 pedidos de mayor importe.
+  codigo:
+    lenguaje: python
+    fuente: |
+      import heapq
+      top = heapq.[[1]](10, pedidos, key=lambda p: p.[[2]])
+  huecos:
+  - id: '1'
+    respuestas:
+    - nlargest
+  - id: '2'
+    respuestas:
+    - total
+    - importe
+  explicacion: nlargest admite una función clave, como sorted.
+  referencia: https://docs.python.org/3/library/heapq.html
+- id: R00-040
+  dominio: 1
+  tarea: '5.3'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa la memoización.
+  codigo:
+    lenguaje: python
+    fuente: |
+      from functools import [[1]]
+
+      @[[2]]
+      def fibm(n):
+          return n if n < 2 else fibm(n - 1) + fibm(n - 2)
+  huecos:
+  - id: '1'
+    respuestas:
+    - cache
+  - id: '2'
+    respuestas:
+    - cache
+  explicacion: functools.cache guarda el resultado de cada argumento y lo reutiliza.
+  referencia: https://docs.python.org/3/library/functools.html#functools.cache

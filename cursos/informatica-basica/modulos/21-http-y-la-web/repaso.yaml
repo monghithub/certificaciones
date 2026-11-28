@@ -1043,3 +1043,72 @@
     d: Las URL y las rutas no dependen de la versión del protocolo.
     e: Si UDP no pasa, el navegador usa HTTP/2 sobre TCP; el anuncio Alt-Svc es una opción, no una obligación.
   referencia: https://www.rfc-editor.org/rfc/rfc9113#section-8.2.1
+- id: R21-040
+  dominio: 5
+  tarea: '1.4'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa los comandos para ver solo las cabeceras de la respuesta y para crear un producto enviando JSON.
+  codigo:
+    lenguaje: bash
+    fuente: |
+      curl [[1]] https://tienda.example/productos/1
+      curl -X POST -H '[[2]]: application/json' -d '{"nombre":"Casco"}' https://tienda.example/productos
+  huecos:
+  - id: '1'
+    respuestas:
+    - -I
+    - --head
+  - id: '2'
+    respuestas:
+    - Content-Type
+    mayusculas: false
+  explicacion: -I hace un HEAD y muestra solo las cabeceras; usar -X HEAD no basta, porque curl sigue esperando un cuerpo.
+    Content-Type dice al servidor en qué formato va el cuerpo de la petición.
+  referencia: https://curl.se/docs/manpage.html
+- id: R21-041
+  dominio: 5
+  tarea: '3.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la cabecera para una cookie de sesión que solo viaje por HTTPS, que no lea JavaScript y que se envíe
+    al seguir un enlace desde otro sitio pero no en un POST desde otro sitio.
+  codigo:
+    lenguaje: http
+    fuente: |
+      Set-Cookie: sesion=9f2c...; Path=/; [[1]]; HttpOnly; SameSite=[[2]]
+  huecos:
+  - id: '1'
+    respuestas:
+    - Secure
+    mayusculas: false
+  - id: '2'
+    respuestas:
+    - Lax
+    mayusculas: false
+  explicacion: Secure limita la cookie a HTTPS, HttpOnly la oculta a JavaScript y SameSite Lax la envía en las navegaciones
+    de nivel superior con GET, pero no en peticiones POST ni en segundo plano desde otro sitio.
+  referencia: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie
+- id: R21-042
+  dominio: 5
+  tarea: '5.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la cabecera con la que un servidor anuncia, en una respuesta HTTP/2, que también habla HTTP/3 en el
+    puerto 443 durante un día.
+  codigo:
+    lenguaje: http
+    fuente: |
+      [[1]]: [[2]]=":443"; ma=86400
+  huecos:
+  - id: '1'
+    respuestas:
+    - alt-svc
+    - Alt-Svc
+    mayusculas: false
+  - id: '2'
+    respuestas:
+    - h3
+  explicacion: Alt-Svc anuncia un servicio alternativo; h3 identifica HTTP/3 y ma es la duración del anuncio en segundos.
+    Es lo que devolvió www.cloudflare.com en la prueba.
+  referencia: https://www.rfc-editor.org/rfc/rfc9114#section-3.1.1

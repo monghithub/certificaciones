@@ -913,3 +913,87 @@
     c: Existe también un procesador simple, útil para pruebas.
     d: Los guarda en memoria hasta enviarlos.
   referencia: https://opentelemetry.io/docs/languages/python/
+- id: R32-037
+  dominio: 7
+  tarea: '2.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el código que añade el identificador de la traza en curso a un log.
+  codigo:
+    lenguaje: python
+    fuente: |
+      ctx = trace.get_current_span().[[1]]()
+      if ctx.is_valid:
+          campos["trace_id"] = format(ctx.[[2]], "032x")
+  huecos:
+  - id: '1'
+    respuestas:
+    - get_span_context
+  - id: '2'
+    respuestas:
+    - trace_id
+  explicacion: El contexto del span en curso da el trace_id, que se formatea como 32 caracteres hexadecimales.
+  referencia: https://opentelemetry.io/docs/concepts/context-propagation/
+- id: R32-038
+  dominio: 7
+  tarea: '3.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la consulta del percentil 99 del cobro.
+  codigo:
+    lenguaje: promql
+    fuente: |
+      [[1]](0.99, sum by (le) ([[2]](pedidos_cobro_duracion_seconds_bucket[1m])))
+  huecos:
+  - id: '1'
+    respuestas:
+    - histogram_quantile
+  - id: '2'
+    respuestas:
+    - rate
+  explicacion: Se calcula el ritmo de cada bucket, se agrupa por le (el límite) y se obtiene el percentil.
+  referencia: https://prometheus.io/docs/prometheus/latest/querying/functions/
+- id: R32-039
+  dominio: 7
+  tarea: '4.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el código para crear un span propio con el id del pedido.
+  codigo:
+    lenguaje: python
+    fuente: |
+      with tracer.[[1]]("validar-stock") as span:
+          span.[[2]]("pedido.id", pedido)
+  huecos:
+  - id: '1'
+    respuestas:
+    - start_as_current_span
+  - id: '2'
+    respuestas:
+    - set_attribute
+  explicacion: start_as_current_span crea el span como hijo del actual; set_attribute añade datos de la petición.
+  referencia: https://opentelemetry.io/docs/concepts/signals/traces/
+- id: R32-040
+  dominio: 7
+  tarea: '5.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la tubería de trazas del Collector.
+  codigo:
+    lenguaje: yaml
+    fuente: |
+      service:
+        pipelines:
+          traces:
+            [[1]]: [otlp]
+            processors: [batch]
+            [[2]]: [otlp_grpc/jaeger]
+  huecos:
+  - id: '1'
+    respuestas:
+    - receivers
+  - id: '2'
+    respuestas:
+    - exporters
+  explicacion: Cada tubería declara sus receptores, procesadores y exportadores.
+  referencia: https://opentelemetry.io/docs/collector/configuration/

@@ -1168,3 +1168,113 @@
     b: El nombre no decide la arquitectura; importan las dependencias.
     c: Que el negocio defina las interfaces que necesita es justamente la inversión de dependencias.
   referencia: https://martinfowler.com/bliki/PresentationDomainDataLayering.html
+- id: R10-044
+  dominio: 3
+  tarea: '2.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el objeto valor para que sea imposible crear una franja que no termine después de empezar.
+  codigo:
+    lenguaje: java
+    fuente: |
+      public record FranjaHoraria(LocalDateTime inicio, LocalDateTime fin) {
+          public FranjaHoraria {
+              if (!fin.[[1]](inicio)) {
+                  [[2]] new IllegalArgumentException("Franja inválida");
+              }
+          }
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - isAfter
+  - id: '2'
+    respuestas:
+    - throw
+  explicacion: El constructor compacto del record valida antes de asignar; si fin no es posterior a inicio, se lanza la excepción
+    y el objeto nunca llega a existir.
+  referencia: https://martinfowler.com/bliki/ValueObject.html
+- id: R10-045
+  dominio: 3
+  tarea: '3.1'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa la declaración del puerto de salida y su implementación en el adaptador en memoria.
+  codigo:
+    lenguaje: java
+    fuente: |
+      public [[1]] Salas {
+          Optional<Sala> buscar(String nombre);
+          void guardar(Sala sala);
+      }
+
+      public class SalasEnMemoria [[2]] Salas {
+          private final Map<String, Sala> datos = new HashMap<>();
+          // ...
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - interface
+  - id: '2'
+    respuestas:
+    - implements
+  explicacion: El puerto es una interfaz de la aplicación y el adaptador la implementa. Por eso el adaptador depende de la
+    aplicación y no al revés.
+  referencia: https://alistair.cockburn.us/hexagonal-architecture/
+- id: R10-046
+  dominio: 3
+  tarea: '4.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el adaptador de salida para que implemente el puerto Salas y convierta el resultado de Spring Data al
+    dominio.
+  codigo:
+    lenguaje: java
+    fuente: |
+      @Component
+      class SalasJpa [[1]] Salas {
+          private final SalaJpaRepository repositorio;
+
+          @Override
+          public Optional<Sala> buscar(String nombre) {
+              return repositorio.findById(nombre).[[2]](SalasJpa::aDominio);
+          }
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - implements
+  - id: '2'
+    respuestas:
+    - map
+  explicacion: El adaptador implementa el puerto de la aplicación. findById devuelve un Optional de SalaJpa, y map lo convierte
+    en un Optional de Sala sin sacar el modelo JPA del adaptador.
+  referencia: https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html
+- id: R10-047
+  dominio: 3
+  tarea: '5.1'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa la configuración de Spring que crea el caso de uso a partir de los puertos de salida.
+  codigo:
+    lenguaje: java
+    fuente: |
+      @[[1]]
+      class Configuracion {
+
+          @[[2]]
+          ReservarSala reservarSala(Salas salas, GeneradorDeIds ids, Notificaciones n) {
+              return new ServicioReservas(salas, ids, n);
+          }
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - Configuration
+  - id: '2'
+    respuestas:
+    - Bean
+  explicacion: Una clase @Configuration declara con métodos @Bean los objetos que Spring gestiona. Spring inyecta en los parámetros
+    los adaptadores que implementan cada puerto.
+  referencia: https://docs.spring.io/spring-framework/reference/core/beans/java/bean-annotation.html

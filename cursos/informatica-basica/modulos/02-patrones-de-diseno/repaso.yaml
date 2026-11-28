@@ -1144,3 +1144,99 @@
     b: Es el objeto dios.
     d: La optimización prematura es otro problema distinto.
   referencia: https://en.wikipedia.org/wiki/Anti-pattern
+- id: R02-043
+  dominio: 1
+  tarea: '2.2'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa el método del Builder para que se puedan encadenar las llamadas.
+  codigo:
+    lenguaje: java
+    fuente: |
+      Builder linea(String l) {
+          lineas.add(l);
+          return [[1]];
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - this
+  explicacion: Devolver el propio Builder permite encadenar llamadas (interfaz fluida), como en Pedido.para("ana").linea("libro").urgente().build().
+  referencia: https://refactoring.guru/design-patterns/builder
+- id: R02-044
+  dominio: 1
+  tarea: '3.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa un decorador que añade un prefijo al texto de la fuente envuelta.
+  codigo:
+    lenguaje: java
+    fuente: |
+      record ConPrefijo(String prefijo, Fuente f) [[1]] Fuente {
+          public String leer() {
+              return prefijo + f.[[2]]();
+          }
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - implements
+  - id: '2'
+    respuestas:
+    - leer
+  explicacion: El decorador implementa la misma interfaz que envuelve y delega en ella, añadiendo su comportamiento antes
+    o después.
+  referencia: https://refactoring.guru/design-patterns/decorator
+- id: R02-045
+  dominio: 1
+  tarea: '4.4'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa la subclase para que el informe de ventas rellene el paso que falta.
+  codigo:
+    lenguaje: java
+    fuente: |
+      abstract class Informe {
+          final String generar() { return cabecera() + "\n" + cuerpo() + "\n" + pie(); }
+          String cabecera() { return "== Informe =="; }
+          [[1]] String cuerpo();
+          String pie() { return "-- fin --"; }
+      }
+
+      class InformeVentas [[2]] Informe {
+          String cuerpo() { return "Ventas: 42"; }
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - abstract
+  - id: '2'
+    respuestas:
+    - extends
+  explicacion: El paso variable se declara abstract en la base, y la subclase hereda (extends) y lo implementa. generar()
+    fija el orden.
+  referencia: https://refactoring.guru/design-patterns/template-method
+- id: R02-046
+  dominio: 1
+  tarea: '5.1'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el decorador de Python que guarda en caché los resultados de una función.
+  codigo:
+    lenguaje: python
+    fuente: |
+      import functools
+
+      @functools.[[1]]
+      def fibonacci(n: int) -> int:
+          return n if n < 2 else fibonacci(n - 1) + fibonacci(n - 2)
+
+      print(fibonacci(80))
+  huecos:
+  - id: '1'
+    respuestas:
+    - cache
+    - lru_cache
+  explicacion: functools.cache (o lru_cache) envuelve la función y guarda los resultados ya calculados. Es el patrón Decorator
+    integrado en la sintaxis del lenguaje.
+  referencia: https://norvig.com/design-patterns/

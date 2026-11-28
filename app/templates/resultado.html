@@ -38,7 +38,7 @@
   <p>{{ f.p.enunciado }}</p>
   {% if f.p.codigo %}<pre><code>{{ f.p.codigo.fuente }}</code></pre>{% endif %}
   {% if f.r and not f.r.correcta %}<p>Tu respuesta:</p><ul class="solucion">{% for l in legible(f.p, f.r.respuesta) %}<li>{{ l }}</li>{% endfor %}</ul>{% endif %}
-  <p><strong>Solución:</strong></p><ul class="solucion">{% for l in legible(f.p, f.p.correctas) %}<li>{{ l }}</li>{% endfor %}</ul>
+  <p><strong>Solución:</strong></p><ul class="solucion">{% for l in legible(f.p, solucion(f.p)) %}<li>{{ l }}</li>{% endfor %}</ul>
   <p>{{ f.p.explicacion }}</p>
   {% if f.p.distractores %}<ul>{% for k, v in f.p.distractores.items() %}<li><strong>{{ k }})</strong> {{ v }}</li>{% endfor %}</ul>{% endif %}
   {% if f.teoria %}<p><a class="btn sec" href="{{ f.teoria }}">Repasar en la teoría</a></p>{% endif %}

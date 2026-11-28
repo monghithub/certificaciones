@@ -960,3 +960,100 @@
     c: apply sobre el Deployment no afecta al objeto HPA.
     d: La API acepta el cambio.
   referencia: https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/
+- id: R31-037
+  dominio: 7
+  tarea: '2.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el Deployment para que su selector coincida con las etiquetas de los pods que crea.
+  codigo:
+    lenguaje: yaml
+    fuente: |
+      spec:
+        replicas: 3
+        selector:
+          [[1]]:
+            app: web
+        template:
+          metadata:
+            labels:
+              app: [[2]]
+  huecos:
+  - id: '1'
+    respuestas:
+    - matchLabels
+  - id: '2'
+    respuestas:
+    - web
+  explicacion: El selector usa matchLabels para elegir pods, y las etiquetas de la plantilla deben coincidir con él; si no,
+    la API rechaza el Deployment.
+  referencia: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+- id: R31-038
+  dominio: 7
+  tarea: '3.3'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa el nombre DNS completo del Service web del namespace tienda.
+  codigo:
+    lenguaje: text
+    fuente: |
+      http://web.[[1]].svc.[[2]]/
+  huecos:
+  - id: '1'
+    respuestas:
+    - tienda
+  - id: '2'
+    respuestas:
+    - cluster.local
+  explicacion: El formato es <servicio>.<namespace>.svc.cluster.local. Desde el mismo namespace basta con web.
+  referencia: https://kubernetes.io/docs/concepts/services-networking/service/
+- id: R31-039
+  dominio: 7
+  tarea: '4.1'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el contenedor para que reciba como variables de entorno todo el ConfigMap web-config y todo el Secret
+    web-secreto.
+  codigo:
+    lenguaje: yaml
+    fuente: |
+      envFrom:
+        - [[1]]:
+            name: web-config
+        - [[2]]:
+            name: web-secreto
+  huecos:
+  - id: '1'
+    respuestas:
+    - configMapRef
+  - id: '2'
+    respuestas:
+    - secretRef
+  explicacion: envFrom con configMapRef y secretRef convierte cada clave en una variable de entorno. Al preparar el tema,
+    printenv MENSAJE CLAVE_API mostró ambos valores dentro del pod.
+  referencia: https://kubernetes.io/docs/concepts/configuration/configmap/
+- id: R31-040
+  dominio: 7
+  tarea: '5.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el HPA para que mantenga entre 2 y 10 réplicas del Deployment web.
+  codigo:
+    lenguaje: yaml
+    fuente: |
+      spec:
+        scaleTargetRef:
+          apiVersion: apps/v1
+          kind: [[1]]
+          name: web
+        [[2]]: 2
+        maxReplicas: 10
+  huecos:
+  - id: '1'
+    respuestas:
+    - Deployment
+  - id: '2'
+    respuestas:
+    - minReplicas
+  explicacion: scaleTargetRef apunta al Deployment que se escala, y minReplicas y maxReplicas fijan los márgenes.
+  referencia: https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/

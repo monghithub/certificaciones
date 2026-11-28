@@ -767,3 +767,69 @@
     d: ROLLBACK no deshace un correo ni un cobro.
     e: Dejaría datos y sistemas externos incoherentes.
   referencia: https://en.wikipedia.org/wiki/Optimistic_concurrency_control
+- id: R20-030
+  dominio: 4
+  tarea: '1.1'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa la transferencia para que se aplique como una unidad.
+  codigo:
+    lenguaje: sql
+    fuente: |
+      [[1]];
+      UPDATE cuentas SET saldo = saldo + 20 WHERE id = 2;
+      UPDATE cuentas SET saldo = saldo - 20 WHERE id = 1;
+      [[2]];
+  huecos:
+  - id: '1'
+    respuestas:
+    - BEGIN
+    - START TRANSACTION
+    - BEGIN TRANSACTION
+    mayusculas: false
+  - id: '2'
+    respuestas:
+    - COMMIT
+    - END
+    mayusculas: false
+  explicacion: BEGIN abre la transacción y COMMIT la confirma; si algo falla antes, ROLLBACK la deshace entera.
+  referencia: https://www.postgresql.org/docs/current/tutorial-transactions.html
+- id: R20-031
+  dominio: 4
+  tarea: '3.3'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa la lectura para bloquear la fila hasta el final de la transacción.
+  codigo:
+    lenguaje: sql
+    fuente: |
+      BEGIN;
+      SELECT saldo FROM cuentas WHERE id = 1 [[1]] [[2]];
+  huecos:
+  - id: '1'
+    respuestas:
+    - FOR
+    mayusculas: false
+  - id: '2'
+    respuestas:
+    - UPDATE
+    mayusculas: false
+  explicacion: FOR UPDATE bloquea las filas leídas; otras transacciones que quieran modificarlas o bloquearlas esperan.
+  referencia: https://www.postgresql.org/docs/current/sql-select.html
+- id: R20-032
+  dominio: 4
+  tarea: '4.1'
+  tipo: completar
+  dificultad: baja
+  enunciado: Reescribe la resta para que dos procesos concurrentes no pierdan ninguna.
+  codigo:
+    lenguaje: sql
+    fuente: |
+      UPDATE cuentas SET saldo = [[1]] - 30 WHERE id = 1;
+  huecos:
+  - id: '1'
+    respuestas:
+    - saldo
+  explicacion: Con la resta relativa, cada UPDATE trabaja sobre el valor actual de la fila; el segundo espera y se aplica
+    sobre el resultado del primero.
+  referencia: https://www.postgresql.org/docs/current/explicit-locking.html

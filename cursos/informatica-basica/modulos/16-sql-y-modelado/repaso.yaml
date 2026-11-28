@@ -944,3 +944,100 @@
     c: rank devuelve la posición en el orden.
     d: count cuenta filas.
   referencia: https://www.postgresql.org/docs/current/tutorial-window.html
+- id: R16-037
+  dominio: 4
+  tarea: '1.3'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa la tabla para que el total no pueda ser negativo y el cliente sea obligatorio.
+  codigo:
+    lenguaje: sql
+    fuente: |
+      CREATE TABLE pedidos (
+          id         integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+          cliente_id integer [[1]] REFERENCES clientes(id),
+          total      numeric(10,2) NOT NULL [[2]] (total >= 0)
+      );
+  huecos:
+  - id: '1'
+    respuestas:
+    - NOT NULL
+    mayusculas: false
+  - id: '2'
+    respuestas:
+    - CHECK
+    mayusculas: false
+  explicacion: NOT NULL obliga a indicar el cliente y CHECK impone una condición sobre el valor de la fila.
+  referencia: https://www.postgresql.org/docs/current/ddl-constraints.html
+- id: R16-038
+  dominio: 4
+  tarea: '2.1'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la consulta para obtener los clientes que no tienen ningún pedido.
+  codigo:
+    lenguaje: sql
+    fuente: |
+      SELECT c.nombre
+      FROM clientes c
+      [[1]] JOIN pedidos p ON p.cliente_id = c.id
+      WHERE p.id [[2]];
+  huecos:
+  - id: '1'
+    respuestas:
+    - LEFT
+    - LEFT OUTER
+    mayusculas: false
+  - id: '2'
+    respuestas:
+    - IS NULL
+    mayusculas: false
+  explicacion: LEFT JOIN conserva todos los clientes y deja a NULL las columnas del pedido cuando no lo hay; filtrar por p.id
+    IS NULL deja solo a los que no tienen pedidos (Marta).
+  referencia: https://www.postgresql.org/docs/current/tutorial-join.html
+- id: R16-039
+  dominio: 4
+  tarea: '4.3'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa la orden para crear un índice de dos columnas sobre ventas.
+  codigo:
+    lenguaje: sql
+    fuente: |
+      [[1]] INDEX ventas_cliente_fecha [[2]] ventas (cliente_id, fecha);
+  huecos:
+  - id: '1'
+    respuestas:
+    - CREATE
+    mayusculas: false
+  - id: '2'
+    respuestas:
+    - 'ON'
+    mayusculas: false
+  explicacion: CREATE INDEX nombre ON tabla (columnas) crea el índice; el orden de las columnas determina para qué consultas
+    es más eficiente.
+  referencia: https://www.postgresql.org/docs/current/indexes-multicolumn.html
+- id: R16-040
+  dominio: 4
+  tarea: '5.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el upsert para sumar unidades si el producto ya existe.
+  codigo:
+    lenguaje: sql
+    fuente: |
+      INSERT INTO stock (producto, unidades) VALUES ('libro', 3)
+      ON [[1]] (producto)
+      DO UPDATE SET unidades = stock.unidades + [[2]].unidades;
+  huecos:
+  - id: '1'
+    respuestas:
+    - CONFLICT
+    mayusculas: false
+  - id: '2'
+    respuestas:
+    - EXCLUDED
+    mayusculas: false
+  explicacion: ON CONFLICT indica la restricción que se comprueba y EXCLUDED es la fila que se intentaba insertar. Con 5 unidades
+    previas, quedan 8.
+  referencia: https://www.postgresql.org/docs/current/sql-insert.html

@@ -1012,3 +1012,77 @@
     c: Extraer función da nombre a una idea. Cortar por la mitad no extrae ninguna.
     d: La complejidad total no baja al repartirla. Cada mitad conserva sus decisiones.
   referencia: https://docs.astral.sh/ruff/rules/complex-structure/
+- id: R34-038
+  dominio: 8
+  tarea: '3.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la versión con cláusulas de guarda de gastos_de_envio. El envío estándar nacional es gratis desde 50
+    € incluidos.
+  codigo:
+    lenguaje: python
+    fuente: |
+      def gastos_de_envio(importe, pais, tipo_envio):
+          urgente = tipo_envio == URGENTE
+          if pais != "ES":
+              [[1]] 15 if urgente else 25
+          if urgente:
+              return 5
+          return 0 if importe [[2]] ENVIO_GRATIS_DESDE else 3.5
+  huecos:
+  - id: '1'
+    respuestas:
+    - return
+  - id: '2'
+    respuestas:
+    - '>='
+  explicacion: Cada guarda atiende un caso y sale con return, así que lo que queda debajo no necesita else. El original sumaba
+    3.5 si el importe era menor que 50; el equivalente es que sea gratis con importe >= 50.
+  referencia: https://refactoring.com/catalog/replaceNestedConditionalWithGuardClauses.html
+- id: R34-039
+  dominio: 8
+  tarea: '4.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la prueba para que pytest ejecute un caso por cada combinación grabada y compare el resultado.
+  codigo:
+    lenguaje: python
+    fuente: |
+      @pytest.mark.[[1]]("l,c,t,esperado", json.load(open("esperado.json")))
+      def test_mismo_resultado(l, c, t, esperado):
+          assert pedidos.calc(LINEAS[l], CLIENTES[c], t) [[2]] esperado
+  huecos:
+  - id: '1'
+    respuestas:
+    - parametrize
+  - id: '2'
+    respuestas:
+    - ==
+  explicacion: pytest.mark.parametrize genera una prueba por cada elemento de la lista, así que los 60 casos aparecen como
+    60 pruebas, y un fallo dice exactamente qué combinación cambió.
+  referencia: https://docs.pytest.org/en/stable/how-to/parametrize.html
+- id: R34-040
+  dominio: 8
+  tarea: '5.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa pyproject.toml para que ruff añada a sus reglas por defecto la de complejidad y la de números mágicos,
+    con complejidad máxima 10.
+  codigo:
+    lenguaje: toml
+    fuente: |
+      [tool.ruff.lint]
+      [[1]] = ["C901", "PLR2004"]
+
+      [tool.ruff.lint.[[2]]]
+      max-complexity = 10
+  huecos:
+  - id: '1'
+    respuestas:
+    - extend-select
+  - id: '2'
+    respuestas:
+    - mccabe
+  explicacion: extend-select añade reglas a las de por defecto; select las sustituiría. El umbral de C901 se configura en
+    la sección mccabe, el nombre de la herramienta original de la que viene la regla.
+  referencia: https://docs.astral.sh/ruff/settings/

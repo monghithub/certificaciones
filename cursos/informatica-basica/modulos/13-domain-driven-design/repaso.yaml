@@ -929,3 +929,46 @@
     d: No es una razón técnica.
     e: El tamaño por sí solo no lo justifica.
   referencia: https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis
+- id: R13-039
+  dominio: 3
+  tarea: '3.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el método para devolver las líneas sin permitir modificarlas desde fuera.
+  codigo:
+    lenguaje: java
+    fuente: |
+      List<Linea> lineas() {
+          return [[1]].[[2]](lineas);
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - List
+  - id: '2'
+    respuestas:
+    - copyOf
+  explicacion: List.copyOf devuelve una copia inmutable; intentar modificarla lanza UnsupportedOperationException.
+  referencia: https://martinfowler.com/bliki/DDD_Aggregate.html
+- id: R13-040
+  dominio: 3
+  tarea: '4.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el puerto del repositorio de pedidos.
+  codigo:
+    lenguaje: java
+    fuente: |
+      interface Pedidos {
+          [[1]]<Pedido> porId(PedidoId id);
+          void [[2]](Pedido pedido);
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - Optional
+  - id: '2'
+    respuestas:
+    - guardar
+  explicacion: Optional expresa que puede no existir; guardar persiste el agregado entero.
+  referencia: https://www.domainlanguage.com/ddd/reference/

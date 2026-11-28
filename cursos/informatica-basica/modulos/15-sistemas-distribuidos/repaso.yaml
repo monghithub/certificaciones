@@ -983,3 +983,40 @@
     b: Los datos siguen todos, repartidos en 8 claves.
     d: Las 8 claves se reparten con el mismo anillo.
   referencia: https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html
+- id: R15-039
+  dominio: 3
+  tarea: '3.4'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la orden para pedir a etcd una lectura serializable, más rápida pero posiblemente antigua.
+  codigo:
+    lenguaje: bash
+    fuente: |
+      etcdctl get stock --consistency=[[1]]
+  huecos:
+  - id: '1'
+    respuestas:
+    - s
+  explicacion: Por defecto la lectura es linealizable (l). Con s responde el nodo sin pasar por el consenso.
+  referencia: https://etcd.io/docs/v3.6/learning/api_guarantees/
+- id: R15-040
+  dominio: 3
+  tarea: '4.4'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa las órdenes para conceder un lease de 5 segundos y asociarle la clave del líder.
+  codigo:
+    lenguaje: bash
+    fuente: |
+      ID=$(etcdctl lease [[1]] 5 | awk '{print $2}')
+      etcdctl put lider/facturacion instancia-A --[[2]]=$ID
+  huecos:
+  - id: '1'
+    respuestas:
+    - grant
+  - id: '2'
+    respuestas:
+    - lease
+  explicacion: Si nadie renueva el lease con lease keep-alive, caduca y la clave desaparece. En la prueba, a los 7 s ya no
+    estaba.
+  referencia: https://etcd.io/docs/v3.6/dev-guide/interacting_v3/

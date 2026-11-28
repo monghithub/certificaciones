@@ -947,3 +947,79 @@
     c: No reserva ninguna fracción por su cuenta.
     d: Sin límite, no necesita expulsar nada.
   referencia: https://redis.io/docs/latest/develop/reference/eviction/
+- id: R18-037
+  dominio: 4
+  tarea: '2.4'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la clave para que, al cambiar el formato de lo que se guarda, las entradas antiguas no se lean y caduquen
+    solas.
+  codigo:
+    lenguaje: python
+    fuente: |
+      clave = f"producto:[[1]]:{producto_id}:{moneda}"
+  huecos:
+  - id: '1'
+    respuestas:
+    - v2
+    - v1
+    - v3
+  explicacion: Una versión en la clave separa los formatos. Al subirla, las claves antiguas dejan de leerse y desaparecen
+    al caducar.
+  referencia: https://redis.io/docs/latest/develop/use/keyspace/
+- id: R18-038
+  dominio: 4
+  tarea: '3.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la línea para guardar el producto con un TTL de 300 segundos más hasta un 10 % de variación aleatoria.
+  codigo:
+    lenguaje: python
+    fuente: |
+      r.set(clave, json.dumps(dato), [[1]]=ttl + random.randint(0, ttl // 10))
+  huecos:
+  - id: '1'
+    respuestas:
+    - ex
+  explicacion: ex fija la caducidad en segundos. Con ttl 300, la clave del producto de la prueba quedó con 317 s.
+  referencia: https://redis.io/docs/latest/commands/set/
+- id: R18-039
+  dominio: 4
+  tarea: '4.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la función de actualización siguiendo la estrategia recomendada de escribir en el origen e invalidar.
+  codigo:
+    lenguaje: python
+    fuente: |
+      def cambiar_precio(pid, precio):
+          bd.actualizar_precio(pid, precio)
+          r.[[1]](f"producto:v1:{pid}")
+  huecos:
+  - id: '1'
+    respuestas:
+    - delete
+  explicacion: Borrar la entrada hace que la siguiente lectura recargue el valor nuevo. Actualizarla en la caché tiene el
+    problema de los escritores concurrentes.
+  referencia: https://redis.io/docs/latest/commands/set/
+- id: R18-040
+  dominio: 4
+  tarea: '5.1'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la orden para crear el cerrojo solo si no existe y con caducidad de 5 segundos, de forma atómica.
+  codigo:
+    lenguaje: python
+    fuente: |
+      if r.set(f"cerrojo:{pid}", "1", [[1]]=True, [[2]]=5):
+          ...
+  huecos:
+  - id: '1'
+    respuestas:
+    - nx
+  - id: '2'
+    respuestas:
+    - ex
+  explicacion: NX crea la clave solo si no existe y EX le pone caducidad en la misma orden. Si el proceso muere, el cerrojo
+    caduca solo.
+  referencia: https://redis.io/docs/latest/commands/set/

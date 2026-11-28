@@ -1004,3 +1004,52 @@
     b: El dominio no cambia el propósito del token.
     d: La caducidad no lo convierte en el token adecuado.
   referencia: https://openid.net/specs/openid-connect-core-1_0.html
+- id: R26-039
+  dominio: 6
+  tarea: '2.1'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la petición de autorización del cliente público.
+  codigo:
+    lenguaje: text
+    fuente: |
+      GET /realms/tienda/protocol/openid-connect/auth
+        ?response_type=[[1]]
+        &client_id=web-tienda
+        &redirect_uri=http://127.0.0.1:9999/callback
+        &scope=openid
+        &state=AbC123
+        &code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM
+        &code_challenge_method=[[2]]
+  huecos:
+  - id: '1'
+    respuestas:
+    - code
+  - id: '2'
+    respuestas:
+    - S256
+  explicacion: response_type=code pide un código de autorización y code_challenge_method=S256 indica que el reto es el SHA-256
+    del verificador.
+  referencia: https://www.rfc-editor.org/rfc/rfc7636
+- id: R26-040
+  dominio: 6
+  tarea: '4.4'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa la cabecera con la que el cliente envía el token a la API.
+  codigo:
+    lenguaje: http
+    fuente: |
+      GET /pedidos HTTP/1.1
+      Host: api.tienda.example
+      [[1]]: [[2]] eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...
+  huecos:
+  - id: '1'
+    respuestas:
+    - Authorization
+  - id: '2'
+    respuestas:
+    - Bearer
+  explicacion: El RFC 6750 define el esquema Bearer en la cabecera Authorization; quien porta el token puede usarlo, de ahí
+    el nombre.
+  referencia: https://www.rfc-editor.org/rfc/rfc6750

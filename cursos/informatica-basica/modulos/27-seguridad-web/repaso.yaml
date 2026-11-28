@@ -937,3 +937,68 @@
     c: Es imprescindible.
     d: Ayuda a detectar el origen.
   referencia: https://owasp.org/Top10/2025/A09_2025-Security_Logging_and_Alerting_Failures/
+- id: R27-038
+  dominio: 6
+  tarea: '2.1'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la consulta para que cada usuario solo vea sus pedidos.
+  codigo:
+    lenguaje: python
+    fuente: |
+      fila = bd.execute(
+          "select id, usuario, total from pedidos where id = ? [[1]] usuario = ?",
+          (pid, [[2]]),
+      ).fetchone()
+  huecos:
+  - id: '1'
+    respuestas:
+    - and
+  - id: '2'
+    respuestas:
+    - u
+  explicacion: El filtro por propietario va en la propia consulta, con el usuario de la sesión. Con ello, la ruta segura devolvió
+    404 a Ana.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+- id: R27-039
+  dominio: 6
+  tarea: '3.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la consulta parametrizada.
+  codigo:
+    lenguaje: python
+    fuente: |
+      sql = "select nombre from productos where oculto = 0 and nombre like [[1]]"
+      bd.execute(sql, ([[2]],))
+  huecos:
+  - id: '1'
+    respuestas:
+    - '?'
+  - id: '2'
+    respuestas:
+    - f"%{q}%"
+    - f'%{q}%'
+  explicacion: El marcador ? recibe el valor por separado y nunca se interpreta como SQL.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+- id: R27-040
+  dominio: 6
+  tarea: '4.1'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el código para guardar y comprobar una contraseña con argon2-cffi.
+  codigo:
+    lenguaje: python
+    fuente: |
+      ph = [[1]]()
+      h = ph.hash(clave)
+      ph.[[2]](h, intento)
+  huecos:
+  - id: '1'
+    respuestas:
+    - PasswordHasher
+  - id: '2'
+    respuestas:
+    - verify
+  explicacion: hash genera el hash con su sal y parámetros; verify lanza VerifyMismatchError si no coincide.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html

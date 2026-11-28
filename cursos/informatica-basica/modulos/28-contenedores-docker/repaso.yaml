@@ -966,3 +966,98 @@
     c: Docker Hub no proporciona variables de configuración.
     d: 8000 es solo el valor por defecto.
   referencia: https://docs.docker.com/reference/compose-file/
+- id: R28-037
+  dominio: 7
+  tarea: '2.4'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa el .dockerignore para que no entren en el contexto ni el historial de Git ni el fichero con las variables
+    secretas.
+  codigo:
+    lenguaje: text
+    fuente: |
+      [[1]]
+      .venv
+      __pycache__
+      [[2]]
+  huecos:
+  - id: '1'
+    respuestas:
+    - .git
+    - .git/
+  - id: '2'
+    respuestas:
+    - .env
+  explicacion: .dockerignore excluye ficheros del contexto de construcción. .git suele ser grande e innecesario, y .env contiene
+    secretos que no deben acabar en la imagen.
+  referencia: https://docs.docker.com/build/concepts/context/
+- id: R28-038
+  dominio: 7
+  tarea: '3.1'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la segunda etapa para copiar el binario compilado en la primera.
+  codigo:
+    lenguaje: dockerfile
+    fuente: |
+      FROM eclipse-temurin:21-jdk AS construccion
+      WORKDIR /src
+      COPY Hola.java .
+      RUN javac Hola.java
+
+      FROM eclipse-temurin:21-jre
+      WORKDIR /app
+      COPY [[1]]=construccion /src/Hola.class .
+      CMD ["java", "Hola"]
+  huecos:
+  - id: '1'
+    respuestas:
+    - --from
+  explicacion: COPY --from=<etapa> copia ficheros de una etapa anterior, identificada por el nombre que se le dio con AS.
+  referencia: https://docs.docker.com/build/building/multi-stage/
+- id: R28-039
+  dominio: 7
+  tarea: '4.1'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa el comando para publicar el puerto 8000 del contenedor en el 18080 del anfitrión, solo en la interfaz
+    local.
+  codigo:
+    lenguaje: bash
+    fuente: |
+      docker run -d -p [[1]]:18080:[[2]] demo-hola:1
+  huecos:
+  - id: '1'
+    respuestas:
+    - 127.0.0.1
+  - id: '2'
+    respuestas:
+    - '8000'
+  explicacion: El formato es IP_anfitrión:puerto_anfitrión:puerto_contenedor. Con 127.0.0.1 el servicio solo es accesible
+    desde la propia máquina.
+  referencia: https://docs.docker.com/engine/network/
+- id: R28-040
+  dominio: 7
+  tarea: '5.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la dependencia para que web espere a que cache esté sana.
+  codigo:
+    lenguaje: yaml
+    fuente: |
+      services:
+        web:
+          image: demo-hola:1
+          [[1]]:
+            cache:
+              condition: [[2]]
+  huecos:
+  - id: '1'
+    respuestas:
+    - depends_on
+  - id: '2'
+    respuestas:
+    - service_healthy
+  explicacion: depends_on con condition service_healthy hace que Compose espere a que el healthcheck de cache pase antes de
+    arrancar web.
+  referencia: https://docs.docker.com/compose/how-tos/startup-order/

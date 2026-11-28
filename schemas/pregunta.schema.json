@@ -11,8 +11,6 @@
     "tipo",
     "dificultad",
     "enunciado",
-    "opciones",
-    "correctas",
     "explicacion",
     "referencia"
   ],
@@ -34,7 +32,8 @@
         "multiple_choice",
         "multiple_response",
         "ordering",
-        "matching"
+        "matching",
+        "completar"
       ]
     },
     "dificultad": {
@@ -46,7 +45,7 @@
     },
     "enunciado": {
       "type": "string",
-      "minLength": 20
+      "minLength": 10
     },
     "codigo": {
       "type": "object",
@@ -107,6 +106,14 @@
     "objetivo": {
       "type": "string",
       "pattern": "^([0-9]+\\.[0-9]+\\.[0-9]+|CP\\.[0-9]+)$"
+    },
+    "huecos": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "$ref": "#/$defs/hueco"
+      }
     }
   },
   "allOf": [
@@ -136,7 +143,20 @@
           "required": [
             "prompts"
           ]
-        }
+        },
+        "required": [
+          "opciones",
+          "correctas"
+        ],
+        "allOf": [
+          {
+            "not": {
+              "required": [
+                "huecos"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -165,7 +185,20 @@
           "required": [
             "prompts"
           ]
-        }
+        },
+        "required": [
+          "opciones",
+          "correctas"
+        ],
+        "allOf": [
+          {
+            "not": {
+              "required": [
+                "huecos"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -192,7 +225,20 @@
           "required": [
             "prompts"
           ]
-        }
+        },
+        "required": [
+          "opciones",
+          "correctas"
+        ],
+        "allOf": [
+          {
+            "not": {
+              "required": [
+                "huecos"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -205,7 +251,9 @@
       },
       "then": {
         "required": [
-          "prompts"
+          "prompts",
+          "opciones",
+          "correctas"
         ],
         "properties": {
           "correctas": {
@@ -220,6 +268,54 @@
               }
             }
           }
+        },
+        "allOf": [
+          {
+            "not": {
+              "required": [
+                "huecos"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "completar"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "codigo",
+          "huecos"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "opciones"
+              ]
+            },
+            {
+              "required": [
+                "correctas"
+              ]
+            },
+            {
+              "required": [
+                "prompts"
+              ]
+            },
+            {
+              "required": [
+                "distractores"
+              ]
+            }
+          ]
         }
       }
     }
@@ -240,6 +336,33 @@
         "texto": {
           "type": "string",
           "minLength": 1
+        }
+      }
+    },
+    "hueco": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "respuestas"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[1-9]$|^10$"
+        },
+        "respuestas": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "mayusculas": {
+          "type": "boolean",
+          "description": "Si es false, no distingue mayúsculas (por defecto, sí)"
         }
       }
     }

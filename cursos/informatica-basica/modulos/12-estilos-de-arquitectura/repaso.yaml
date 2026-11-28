@@ -956,3 +956,46 @@
     b: Lo dificultaría.
     d: No es lo que lo facilita.
   referencia: https://martinfowler.com/bliki/MonolithFirst.html
+- id: R12-039
+  dominio: 3
+  tarea: '2.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el contrato que impide que el dominio importe la infraestructura.
+  codigo:
+    lenguaje: ini
+    fuente: |
+      [importlinter:contract:dominio-puro]
+      name = El dominio no depende de la infraestructura
+      type = [[1]]
+      source_modules = tienda.dominio
+      [[2]] = tienda.infraestructura
+  huecos:
+  - id: '1'
+    respuestas:
+    - forbidden
+  - id: '2'
+    respuestas:
+    - forbidden_modules
+  explicacion: Un contrato forbidden prohíbe que los módulos de origen importen los indicados.
+  referencia: https://import-linter.readthedocs.io/en/stable/contract_types/
+- id: R12-040
+  dominio: 3
+  tarea: '4.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la prueba que verifica la estructura modular.
+  codigo:
+    lenguaje: java
+    fuente: |
+      ApplicationModules modulos = ApplicationModules.[[1]](TiendaApplication.class);
+      modulos.[[2]]();
+  huecos:
+  - id: '1'
+    respuestas:
+    - of
+  - id: '2'
+    respuestas:
+    - verify
+  explicacion: of analiza los módulos a partir de la clase principal y verify lanza una excepción si hay violaciones.
+  referencia: https://docs.spring.io/spring-modulith/reference/verification.html

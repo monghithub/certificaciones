@@ -953,3 +953,106 @@
     c: Sería probar todos los commits uno a uno.
     d: No corresponde a ninguna estrategia de búsqueda.
   referencia: https://git-scm.com/docs/git-bisect
+- id: R33-038
+  dominio: 8
+  tarea: '1.4'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa los comandos para ver el tipo y el contenido del objeto al que apunta HEAD.
+  codigo:
+    lenguaje: bash
+    fuente: |
+      git cat-file [[1]] HEAD
+      git cat-file [[2]] HEAD
+  huecos:
+  - id: '1'
+    respuestas:
+    - -t
+  - id: '2'
+    respuestas:
+    - -p
+  explicacion: -t muestra el tipo (commit, tree, blob o tag) y -p muestra el contenido de forma legible.
+  referencia: https://git-scm.com/docs/git-cat-file
+- id: R33-039
+  dominio: 8
+  tarea: '2.3'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa el comando para cancelar una fusión con conflictos y volver al estado anterior.
+  codigo:
+    lenguaje: bash
+    fuente: |
+      git merge [[1]]
+  huecos:
+  - id: '1'
+    respuestas:
+    - --abort
+  explicacion: git merge --abort deshace la fusión a medias y restaura la rama y los ficheros. En la prueba, git status quedó
+    limpio.
+  referencia: https://git-scm.com/docs/git-merge
+- id: R33-040
+  dominio: 8
+  tarea: '3.4'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el comando para publicar una rama reescrita sin borrar lo que otros hayan subido, aunque hayas hecho
+    fetch.
+  codigo:
+    lenguaje: bash
+    fuente: |
+      git push [[1]] [[2]] origin tema
+  huecos:
+  - id: '1'
+    respuestas:
+    - --force-with-lease
+  - id: '2'
+    respuestas:
+    - --force-if-includes
+  explicacion: --force-with-lease solo fuerza si el remoto sigue donde lo viste, y --force-if-includes exige además que tu
+    rama contenga lo que trajiste. Con push.useForceIfIncludes true, el segundo se aplica solo.
+  referencia: https://git-scm.com/docs/git-push
+- id: R33-041
+  dominio: 8
+  tarea: '4.3'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa el mensaje, siguiendo Conventional Commits, de un commit que corrige un error en el componente consola.
+  codigo:
+    lenguaje: text
+    fuente: |
+      [[1]]([[2]]): la sesión caducada ya no muestra un error 500
+  huecos:
+  - id: '1'
+    respuestas:
+    - fix
+  - id: '2'
+    respuestas:
+    - consola
+  explicacion: El tipo fix indica una corrección y el ámbito, entre paréntesis, la parte afectada.
+  referencia: https://www.conventionalcommits.org/en/v1.0.0/
+- id: R33-042
+  dominio: 8
+  tarea: '5.4'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa los comandos para apartar tus cambios sin confirmar, cambiar de rama un momento y recuperarlos a la
+    vuelta.
+  codigo:
+    lenguaje: bash
+    fuente: |
+      git [[1]]
+      git switch hotfix
+      # ... arreglas algo y vuelves
+      git switch tema
+      git stash [[2]]
+  huecos:
+  - id: '1'
+    respuestas:
+    - stash
+    - stash push
+  - id: '2'
+    respuestas:
+    - pop
+  explicacion: git stash aparta los cambios y deja el directorio limpio; git stash pop los vuelve a aplicar y los quita de
+    la lista.
+  referencia: https://git-scm.com/docs/git-stash

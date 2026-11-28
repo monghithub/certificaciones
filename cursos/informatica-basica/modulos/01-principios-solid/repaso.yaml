@@ -1181,3 +1181,132 @@
     b: Las ideas se trasladan también a funciones y módulos.
     c: Los frameworks ayudan con la inyección, pero no deciden el diseño.
   referencia: https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html
+- id: R01-044
+  dominio: 1
+  tarea: '2.2'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa el descuento nuevo para que encaje en el punto de extensión.
+  codigo:
+    lenguaje: java
+    fuente: |
+      record DosPorUno(BigDecimal precioUnidad) [[1]] Descuento {
+          public BigDecimal [[2]](BigDecimal importe) {
+              return importe.subtract(precioUnidad);
+          }
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - implements
+  - id: '2'
+    respuestas:
+    - aplicar
+  explicacion: La clase implementa la interfaz Descuento y su método aplicar. Con eso, total la acepta sin modificarse.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html
+- id: R01-045
+  dominio: 1
+  tarea: '2.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la versión en Python del punto de extensión, con un protocolo.
+  codigo:
+    lenguaje: python
+    fuente: |
+      from typing import [[1]]
+      from decimal import Decimal
+
+
+      class Descuento(Protocol):
+          def aplicar(self, importe: Decimal) -> Decimal: ...
+
+
+      class Porcentaje:
+          def __init__(self, pct: int) -> None:
+              self.pct = pct
+
+          def aplicar(self, importe: Decimal) -> Decimal:
+              return importe - importe * self.pct / [[2]]
+  huecos:
+  - id: '1'
+    respuestas:
+    - Protocol
+  - id: '2'
+    respuestas:
+    - '100'
+  explicacion: typing.Protocol define una interfaz estructural, así que Porcentaje la cumple sin heredar de ella. El porcentaje
+    se divide entre 100 para obtener la fracción que se resta.
+  referencia: https://docs.python.org/3/library/typing.html#typing.Protocol
+- id: R01-046
+  dominio: 1
+  tarea: '4.2'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa la declaración para que la multifunción ofrezca las dos capacidades por separado.
+  codigo:
+    lenguaje: java
+    fuente: |
+      interface Impresora { void imprimir(String doc); }
+      interface Escaner { String escanear(); }
+
+      class Multifuncion implements Impresora, [[1]] {
+          public void imprimir(String d) { System.out.println("Imprimiendo " + d); }
+          public String escanear() { return "escaneado"; }
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - Escaner
+  explicacion: Una clase Java puede implementar varias interfaces separadas por comas. Así cada cliente depende solo de la
+    capacidad que usa.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html
+- id: R01-047
+  dominio: 1
+  tarea: '5.2'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa el servicio para que reciba su notificador desde fuera.
+  codigo:
+    lenguaje: python
+    fuente: |
+      class ServicioPedidos:
+          def [[1]](self, notificador: Notificador) -> None:
+              self._notificador = [[2]]
+  huecos:
+  - id: '1'
+    respuestas:
+    - __init__
+  - id: '2'
+    respuestas:
+    - notificador
+  explicacion: El constructor (__init__) recibe la abstracción y la guarda. Quien crea el servicio decide qué implementación
+    pasarle.
+  referencia: https://docs.python.org/3/library/typing.html#typing.Protocol
+- id: R01-048
+  dominio: 1
+  tarea: '6.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la versión con funciones del punto de extensión de descuentos.
+  codigo:
+    lenguaje: python
+    fuente: |
+      from decimal import Decimal
+      from typing import Callable
+
+      Descuento = [[1]][[Decimal], Decimal]
+
+      def total(lineas: list[Decimal], descuento: Descuento) -> Decimal:
+          return descuento([[2]](lineas))
+
+      print(total([Decimal("40"), Decimal("60")], lambda i: i * Decimal("0.9")))
+  huecos:
+  - id: '1'
+    respuestas:
+    - Callable
+  - id: '2'
+    respuestas:
+    - sum
+  explicacion: Callable[[Decimal], Decimal] describe una función que recibe y devuelve un Decimal. total suma las líneas con
+    sum y aplica la función recibida; imprime 90.0.
+  referencia: https://docs.python.org/3/library/typing.html#typing.Protocol

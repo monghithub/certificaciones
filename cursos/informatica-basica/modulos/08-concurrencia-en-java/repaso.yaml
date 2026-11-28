@@ -968,3 +968,87 @@
     c: Otra carga, otro equipo u otra JVM pueden mostrar el fallo.
     d: El código sin sincronizar también pasaba algunas veces.
   referencia: https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html
+- id: R08-037
+  dominio: 2
+  tarea: '1.2'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa la declaración para que el cambio de la bandera desde otro hilo sea visible en el bucle.
+  codigo:
+    lenguaje: java
+    fuente: |
+      static [[1]] boolean parar = false;
+
+      // hilo trabajador
+      while (!parar) { trabajar(); }
+  huecos:
+  - id: '1'
+    respuestas:
+    - volatile
+  explicacion: Escribir una variable volatile ocurre antes que cualquier lectura posterior de esa variable, así que el bucle
+    ve el cambio.
+  referencia: https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html#jls-17.4.5
+- id: R08-038
+  dominio: 2
+  tarea: '2.1'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el patrón para usar un ReentrantLock sin dejarlo tomado si la sección lanza una excepción.
+  codigo:
+    lenguaje: java
+    fuente: |
+      cerrojo.lock();
+      [[1]] {
+          actualizarSaldos();
+      } [[2]] {
+          cerrojo.unlock();
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - try
+  - id: '2'
+    respuestas:
+    - finally
+  explicacion: El unlock en finally se ejecuta también si hay una excepción. Si se olvida, el cerrojo queda tomado y los demás
+    hilos esperan para siempre.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/package-summary.html
+- id: R08-039
+  dominio: 2
+  tarea: '3.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la línea para sumar una visita de forma atómica en un ConcurrentHashMap<String, Integer>.
+  codigo:
+    lenguaje: java
+    fuente: |
+      visitas.[[1]]("portada", 1, Integer::sum);
+  huecos:
+  - id: '1'
+    respuestas:
+    - merge
+  explicacion: merge pone 1 si la clave no existe o combina el valor actual con 1 mediante Integer::sum, todo en una sola
+    operación atómica.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html
+- id: R08-040
+  dominio: 2
+  tarea: '4.4'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el código para que procesar() y todo lo que llame vean el usuario «ana» solo durante esta ejecución.
+  codigo:
+    lenguaje: java
+    fuente: |
+      static final ScopedValue<String> USUARIO = ScopedValue.newInstance();
+
+      ScopedValue.[[1]](USUARIO, "ana").[[2]](() -> servicio.procesar());
+  huecos:
+  - id: '1'
+    respuestas:
+    - where
+  - id: '2'
+    respuestas:
+    - run
+  explicacion: where liga el valor y run ejecuta el código con él. Al salir, el valor deja de estar ligado; en la prueba,
+    isBound() devolvió false fuera del ámbito.
+  referencia: https://openjdk.org/jeps/506

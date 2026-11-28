@@ -169,6 +169,8 @@ def _lineas_respuesta(p: dict, valor) -> list[str]:
     if p.get("tipo") == "matching":
         izq = {x.get("id"): x.get("texto") for x in p.get("prompts") or []}
         return [f"{a}. {izq.get(a, '')} → {opcion(b)}" for a, b in valor]
+    if p.get("tipo") == "completar":
+        return [f"Hueco {k}: {v}" for k, v in enumerate(valor, 1)]
     return [opcion(i) for i in valor]
 
 
@@ -184,7 +186,10 @@ def prompt_inicial(trabajo: dict, cfg: Config) -> str:
     l += [p.get("enunciado", "").strip(), ""]
     if p.get("prompts"):
         l += ["Elementos (columna izquierda):"] + [f"{x.get('id')}. {x.get('texto')}" for x in p["prompts"]] + [""]
-    l += ["Opciones:"] + [f"{o.get('id')}) {o.get('texto')}" for o in p.get("opciones") or []] + [""]
+    if p.get("tipo") == "completar" and p.get("codigo"):
+        l += ["Código con huecos ([[1]], [[2]]…):", p["codigo"].get("fuente", ""), ""]
+    if p.get("opciones"):
+        l += ["Opciones:"] + [f"{o.get('id')}) {o.get('texto')}" for o in p["opciones"]] + [""]
     if respondida:
         l += ["El estudiante ya ha respondido. Su respuesta:"] + _lineas_respuesta(p, trabajo.get("respuesta_usuario")) + [""]
     else:

@@ -920,3 +920,66 @@
   distractores:
     d: Todos se guardan.
   referencia: https://www.allthingsdistributed.com/2008/12/eventually_consistent.html
+- id: R17-038
+  dominio: 4
+  tarea: '2.4'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la etapa que une cada pedido con su cliente.
+  codigo:
+    lenguaje: python
+    fuente: |
+      {"[[1]]": {"from": "clientes", "localField": "cliente_id",
+                 "foreignField": "[[2]]", "as": "cliente"}}
+  huecos:
+  - id: '1'
+    respuestas:
+    - $lookup
+  - id: '2'
+    respuestas:
+    - _id
+  explicacion: $lookup busca en clientes los documentos cuyo _id coincide con el cliente_id del pedido.
+  referencia: https://www.mongodb.com/docs/manual/aggregation/
+- id: R17-039
+  dominio: 4
+  tarea: '3.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el índice compuesto siguiendo la regla ESR para filtrar por cliente y estado y ordenar por fecha descendente.
+  codigo:
+    lenguaje: python
+    fuente: |
+      db.pedidos.create_index([("cliente_id", 1), ("[[1]]", 1), ("fecha", [[2]])])
+  huecos:
+  - id: '1'
+    respuestas:
+    - estado
+  - id: '2'
+    respuestas:
+    - '-1'
+  explicacion: Primero los campos de igualdad y después el de ordenación, en el sentido en que se ordena.
+  referencia: https://www.mongodb.com/docs/manual/tutorial/equality-sort-range-guideline/
+- id: R17-040
+  dominio: 4
+  tarea: '4.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el limitador de 5 peticiones por segundo.
+  codigo:
+    lenguaje: python
+    fuente: |
+      clave = f"limite:{usuario}:{int(time.time())}"
+      n = r.[[1]](clave)
+      if n == 1:
+          r.[[2]](clave, 2)
+      return n <= 5
+  huecos:
+  - id: '1'
+    respuestas:
+    - incr
+  - id: '2'
+    respuestas:
+    - expire
+  explicacion: INCR cuenta de forma atómica y EXPIRE borra la clave cuando ya no hace falta. Siete peticiones seguidas dieron
+    cinco True y dos False.
+  referencia: https://redis.io/docs/latest/commands/incr/

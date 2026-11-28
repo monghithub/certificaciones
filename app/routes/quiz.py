@@ -8,7 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from curso import simulacro
-from curso.correccion import corregir
+from curso.correccion import corregir, solucion
 
 from .. import stats
 from ..content import Contenido
@@ -186,7 +186,7 @@ def ver(iid: int, n: int, request: Request, c: Contenido = Depends(requiere_curs
     simulacro = _sin_correccion(i)
     retro = None
     if resp and not simulacro and p:
-        retro = {"correcta": resp.correcta, "solucion": p["correctas"], "explicacion": p["explicacion"],
+        retro = {"correcta": resp.correcta, "solucion": solucion(p), "explicacion": p["explicacion"],
                  "distractores": p.get("distractores") or {}, "referencia": p.get("referencia"), "respuesta": resp.respuesta,
                  "teoria": c.url_teoria(p.get("objetivo"))}
     return render(request, "pregunta.html", i=i, n=n, total=len(i.preguntas), p=vista_pregunta(c, pid), pid=pid,

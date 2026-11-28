@@ -5,6 +5,8 @@ from pathlib import Path
 from fastapi import Request
 from fastapi.templating import Jinja2Templates
 
+from curso.correccion import solucion
+
 from .security import token_csrf
 
 plantillas = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
@@ -29,11 +31,14 @@ def legible(p: dict, valor) -> list[str]:
     if p.get("tipo") == "matching":
         izq = {x["id"]: x["texto"] for x in p.get("prompts") or []}
         return [f"{pid}. {izq.get(pid, '')} → {opcion(o)}" for pid, o in valor]
+    if p.get("tipo") == "completar":
+        return [f"Hueco {k}: {v}" for k, v in enumerate(valor, 1)]
     return [opcion(i) for i in valor]
 
 
 plantillas.env.globals["static"] = static
 plantillas.env.globals["legible"] = legible
+plantillas.env.globals["solucion"] = solucion
 plantillas.env.filters["fecha"] = lambda d: d.strftime("%d/%m/%Y %H:%M") if d else "—"
 
 

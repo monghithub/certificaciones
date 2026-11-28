@@ -896,3 +896,110 @@
     b: Lo de antes del yield es la preparación.
     c: Se ejecuta siempre.
   referencia: https://docs.pytest.org/en/stable/how-to/fixtures.html
+- id: R06-036
+  dominio: 2
+  tarea: '1.2'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa las órdenes para añadir FastAPI al proyecto y pytest solo como herramienta de desarrollo.
+  codigo:
+    lenguaje: bash
+    fuente: |
+      uv [[1]] fastapi
+      uv add [[2]] pytest
+  huecos:
+  - id: '1'
+    respuestas:
+    - add
+  - id: '2'
+    respuestas:
+    - --dev
+  explicacion: --dev añade la dependencia al grupo dev, que no se instala en producción.
+  referencia: https://docs.astral.sh/uv/concepts/projects/
+- id: R06-037
+  dominio: 2
+  tarea: '2.1'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la declaración genérica con la sintaxis del PEP 695.
+  codigo:
+    lenguaje: python
+    fuente: |
+      [[1]] Id = int
+
+      class Repositorio[[2]]:
+          def buscar(self, id: Id) -> T | None: ...
+  huecos:
+  - id: '1'
+    respuestas:
+    - type
+  - id: '2'
+    respuestas:
+    - '[T]'
+  explicacion: Desde Python 3.12, type declara alias y los parámetros de tipo van entre corchetes tras el nombre de la clase.
+  referencia: https://peps.python.org/pep-0695/
+- id: R06-038
+  dominio: 2
+  tarea: '3.1'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el modelo para que el precio sea mayor que cero y el nombre tenga al menos un carácter.
+  codigo:
+    lenguaje: python
+    fuente: |
+      class NuevoProducto(BaseModel):
+          nombre: Annotated[str, Field([[1]]=1)]
+          precio: Annotated[Decimal, Field([[2]]=0)]
+  huecos:
+  - id: '1'
+    respuestas:
+    - min_length
+  - id: '2'
+    respuestas:
+    - gt
+  explicacion: min_length limita la longitud y gt exige un valor estrictamente mayor.
+  referencia: https://docs.pydantic.dev/latest/concepts/models/
+- id: R06-039
+  dominio: 2
+  tarea: '4.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la ruta para responder 404 si no existe el producto.
+  codigo:
+    lenguaje: python
+    fuente: |
+      producto = sesion.get(Producto, producto_id)
+      if producto is None:
+          raise [[1]](status_code=[[2]], detail=f"No existe el producto {producto_id}")
+  huecos:
+  - id: '1'
+    respuestas:
+    - HTTPException
+  - id: '2'
+    respuestas:
+    - '404'
+  explicacion: HTTPException corta la ruta y devuelve el código y el detalle. En la prueba, la respuesta fue detail No existe
+    el producto 99.
+  referencia: https://fastapi.tiangolo.com/tutorial/handling-errors/
+- id: R06-040
+  dominio: 2
+  tarea: '5.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la fixture para que las peticiones usen la sesión de prueba.
+  codigo:
+    lenguaje: python
+    fuente: |
+      app.[[1]][obtener_sesion] = sesion_de_prueba
+      with TestClient(app) as c:
+          yield c
+      app.dependency_overrides.[[2]]()
+  huecos:
+  - id: '1'
+    respuestas:
+    - dependency_overrides
+  - id: '2'
+    respuestas:
+    - clear
+  explicacion: dependency_overrides sustituye la dependencia original; al terminar se limpia para no afectar a otras pruebas.
+  referencia: https://fastapi.tiangolo.com/advanced/testing-dependencies/

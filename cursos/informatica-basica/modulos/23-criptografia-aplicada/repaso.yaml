@@ -978,3 +978,65 @@
     c: La expondría a todo el mundo.
     d: Si alguien la usa, ya habrá hecho el daño.
   referencia: https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning
+- id: R23-038
+  dominio: 6
+  tarea: '2.1'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el código para cifrar con AES-GCM usando un nonce aleatorio de 12 bytes.
+  codigo:
+    lenguaje: python
+    fuente: |
+      from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+      import os
+
+      aes = AESGCM(clave)
+      nonce = os.[[1]](12)
+      cifrado = aes.[[2]](nonce, datos, contexto)
+  huecos:
+  - id: '1'
+    respuestas:
+    - urandom
+  - id: '2'
+    respuestas:
+    - encrypt
+  explicacion: os.urandom obtiene bytes del generador criptográfico del sistema. encrypt devuelve el cifrado con la etiqueta,
+    y hay que guardar también el nonce para descifrar.
+  referencia: https://cryptography.io/en/latest/hazmat/primitives/aead/
+- id: R23-039
+  dominio: 6
+  tarea: '4.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la orden para verificar api.crt con la CA interna y comprobar que vale para api.tienda.internal.
+  codigo:
+    lenguaje: bash
+    fuente: |
+      openssl verify [[1]] ca.crt -verify_hostname api.tienda.internal api.crt
+  huecos:
+  - id: '1'
+    respuestas:
+    - -CAfile
+  explicacion: -CAfile indica la CA de confianza y -verify_hostname comprueba el nombre contra el SAN. La prueba devolvió
+    api.crt OK.
+  referencia: https://docs.openssl.org/3.5/man1/openssl-verify/
+- id: R23-040
+  dominio: 6
+  tarea: '5.2'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa el código para generar un token de 256 bits que se pueda poner en una URL.
+  codigo:
+    lenguaje: python
+    fuente: |
+      import [[1]]
+      token = secrets.[[2]](32)
+  huecos:
+  - id: '1'
+    respuestas:
+    - secrets
+  - id: '2'
+    respuestas:
+    - token_urlsafe
+  explicacion: token_urlsafe(32) toma 32 bytes del generador criptográfico y los codifica en Base64URL, en 43 caracteres.
+  referencia: https://docs.python.org/3/library/secrets.html

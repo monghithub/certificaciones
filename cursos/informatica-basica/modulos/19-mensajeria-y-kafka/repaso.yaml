@@ -745,3 +745,45 @@
     b: Son la estructura de los datos.
     d: Kafka 4 no usa ZooKeeper.
   referencia: https://kafka.apache.org/41/design/design/
+- id: R19-031
+  dominio: 4
+  tarea: '2.1'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa la orden para crear el tema pedidos con 3 particiones.
+  codigo:
+    lenguaje: bash
+    fuente: |
+      kafka-topics.sh --bootstrap-server localhost:9092 \
+        --create --topic pedidos --[[1]] 3 --[[2]] 1
+  huecos:
+  - id: '1'
+    respuestas:
+    - partitions
+  - id: '2'
+    respuestas:
+    - replication-factor
+  explicacion: --partitions fija el número de particiones y --replication-factor el número de copias de cada una; en producción
+    suele ser 3.
+  referencia: https://kafka.apache.org/41/getting-started/introduction/
+- id: R19-032
+  dominio: 4
+  tarea: '3.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la orden para que el grupo facturacion vuelva a leer el tema desde el principio.
+  codigo:
+    lenguaje: bash
+    fuente: |
+      kafka-consumer-groups.sh --bootstrap-server localhost:9092 --group facturacion \
+        --topic pedidos --reset-offsets --[[1]] --[[2]]
+  huecos:
+  - id: '1'
+    respuestas:
+    - to-earliest
+  - id: '2'
+    respuestas:
+    - execute
+  explicacion: --to-earliest lleva los offsets al principio y --execute aplica el cambio; sin él, la orden solo muestra lo
+    que haría.
+  referencia: https://kafka.apache.org/41/design/design/

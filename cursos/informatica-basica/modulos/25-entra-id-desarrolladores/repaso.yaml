@@ -956,3 +956,93 @@
     c: El problema no es el rendimiento.
     d: Un valor que puede cambiar no es una base segura para dar permisos.
   referencia: https://learn.microsoft.com/en-us/entra/identity-platform/access-token-claims-reference
+- id: R25-037
+  dominio: 6
+  tarea: '1.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la URL del documento de descubrimiento de OpenID Connect de un tenant.
+  codigo:
+    lenguaje: text
+    fuente: |
+      https://login.microsoftonline.com/{tenant-id}/[[1]]/.well-known/[[2]]
+  huecos:
+  - id: '1'
+    respuestas:
+    - v2.0
+  - id: '2'
+    respuestas:
+    - openid-configuration
+  explicacion: El endpoint v2.0 publica su configuración en la ruta estándar de OpenID Connect Discovery.
+  referencia: https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols-oidc
+- id: R25-038
+  dominio: 6
+  tarea: '2.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el scope con el que un cliente pide permiso delegado para leer pedidos en la API expuesta.
+  codigo:
+    lenguaje: text
+    fuente: |
+      [[1]]://3f2a7c1e-0000-0000-0000-000000000000/[[2]]
+  huecos:
+  - id: '1'
+    respuestas:
+    - api
+  - id: '2'
+    respuestas:
+    - Pedidos.Read
+  explicacion: El scope combina el URI de identificador de la aplicación, por defecto api://{client-id}, con el nombre del
+    permiso que expone la API.
+  referencia: https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app
+- id: R25-039
+  dominio: 6
+  tarea: '3.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la petición de credenciales de cliente para obtener un token de Microsoft Graph con los permisos de
+    aplicación concedidos.
+  codigo:
+    lenguaje: text
+    fuente: |
+      POST https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token
+
+      grant_type=[[1]]
+      &client_id=…
+      &scope=https://graph.microsoft.com/[[2]]
+      &client_assertion=…
+  huecos:
+  - id: '1'
+    respuestas:
+    - client_credentials
+  - id: '2'
+    respuestas:
+    - .default
+  explicacion: En el flujo de credenciales de cliente se pide el scope /.default del recurso, que equivale a todos los permisos
+    de aplicación ya concedidos para él.
+  referencia: https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow
+- id: R25-040
+  dominio: 6
+  tarea: '5.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la configuración de una API Spring Boot que acepta tokens v2.0 de un tenant.
+  codigo:
+    lenguaje: yaml
+    fuente: |
+      spring:
+        security:
+          oauth2:
+            resourceserver:
+              jwt:
+                issuer-uri: https://login.microsoftonline.com/{tenant-id}/[[1]]
+                [[2]]: 3f2a7c1e-0000-0000-0000-000000000000
+  huecos:
+  - id: '1'
+    respuestas:
+    - v2.0
+  - id: '2'
+    respuestas:
+    - audiences
+  explicacion: El emisor de los tokens v2.0 termina en /v2.0, y la audiencia es el client ID de la API.
+  referencia: https://learn.microsoft.com/en-us/entra/identity-platform/access-token-claims-reference

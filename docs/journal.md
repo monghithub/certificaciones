@@ -757,3 +757,11 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Decisiones:** las prácticas y el laboratorio no se han ejecutado, porque el responsable indicó que hacerlo forma parte del aprendizaje; cada uno lo avisa. Los bancos tienen una pregunta de examen por objetivo como mínimo y no hay simulacro: para uno realista haría falta un banco mucho mayor. Los pesos de AI-901 son el punto medio de sus horquillas. Los módulos conservan su número al importar, porque el progreso se guarda por módulo. No se siguió la propuesta previa de OpenSpec: el alcance se acordó en la conversación.
 - **Nombres vigentes:** el examen de Google cita Imagen, pero Imagen 4 está cerrado en AI Studio; dall-e-3 está retirado, Image Analysis 4.0 está obsoleto y varias funciones de Azure Language son heredadas. La teoría lo avisa.
 - **Pendiente:** revisión independiente, simulacros, más preguntas por objetivo y los marcadores `PENDIENTE DE VERIFICAR` (herramientas por etapa en Google y la ruta de Content Understanding).
+
+### Una sola aplicación para cursos y biblioteca (2026-11-28)
+
+- **Petición:** el responsable quiere que quede una sola aplicación con todo. Se conserva la consola de certificaciones y se portan las dos cosas que solo tenía la biblioteca: los ejercicios «completar» y los autores citados.
+- **Ids estables:** los «completar» se numeran al final de cada módulo, así que ninguna pregunta existente cambia de id y los intentos guardados siguen siendo válidos.
+- **Enunciado mínimo:** el esquema baja de 20 a 10 caracteres para admitir la única pregunta de repaso que quedaba fuera («¿Qué es CQRS?»).
+- **Fotos:** solo se copian las 23 con licencia libre, porque este repositorio es público; los demás autores muestran sus iniciales.
+- **No se porta:** el mapa de temas (lo cubre la guía de estudio) ni el examen de tema.

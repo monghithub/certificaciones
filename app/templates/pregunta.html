@@ -12,7 +12,7 @@
   {% if p.codigo %}<pre><code>{{ p.codigo.fuente }}</code></pre>{% endif %}
   {% if respondida %}
     {% if p.tipo == 'matching' %}<p><strong>Elementos:</strong></p><ul>{% for x in p.prompts %}<li>{{ x.id }}. {{ x.texto }}</li>{% endfor %}</ul>{% endif %}
-    <ul>{% for o in p.opciones %}<li><strong>{{ o.id }})</strong> {{ o.texto }}</li>{% endfor %}</ul>
+    {% if p.opciones %}<ul>{% for o in p.opciones %}<li><strong>{{ o.id }})</strong> {{ o.texto }}</li>{% endfor %}</ul>{% endif %}
     {% if retro %}
       <div class="msg {{ 'ok' if retro.correcta else 'error' }}"><strong>{{ 'Correcto' if retro.correcta else 'Incorrecto' }}.</strong>
         {% if not retro.correcta %}
@@ -40,6 +40,12 @@
       {% for k in range(1, p.posiciones + 1) %}
         <label for="o{{ k }}">Posición {{ k }}</label>
         <select id="o{{ k }}" name="o{{ k }}" required><option value="">—</option>{% for o in p.opciones %}<option value="{{ o.id }}">{{ o.texto }}</option>{% endfor %}</select>
+      {% endfor %}
+    {% elif p.tipo == 'completar' %}
+      <p class="suave">Escribe lo que falta en cada hueco del código ([[1]], [[2]]…).</p>
+      {% for h in p.huecos %}
+        <label for="h_{{ h }}">Hueco {{ h }}</label>
+        <input id="h_{{ h }}" name="h_{{ h }}" type="text" required maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false">
       {% endfor %}
     {% else %}
       <p class="suave">Empareja cada elemento con una opción.</p>

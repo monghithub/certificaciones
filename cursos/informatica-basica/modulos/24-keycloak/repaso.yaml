@@ -956,3 +956,79 @@
     c: Keycloak importa realms en JSON, no en YAML.
     d: La API lo permite.
   referencia: https://www.keycloak.org/server/configuration-production
+- id: R24-038
+  dominio: 6
+  tarea: '2.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el mapeador para que el token de acceso incluya la audiencia de la API.
+  codigo:
+    lenguaje: json
+    fuente: |
+      {
+        "name": "audiencia-api-pedidos",
+        "protocol": "openid-connect",
+        "protocolMapper": "[[1]]",
+        "config": {
+          "included.client.audience": "[[2]]",
+          "access.token.claim": "true"
+        }
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - oidc-audience-mapper
+  - id: '2'
+    respuestas:
+    - api-pedidos
+  explicacion: oidc-audience-mapper es el tipo de mapeador de audiencia, e included.client.audience indica qué cliente se
+    añade al claim aud.
+  referencia: https://www.keycloak.org/docs/latest/server_admin/index.html#_audience
+- id: R24-039
+  dominio: 6
+  tarea: '4.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la configuración para validar el emisor y la audiencia.
+  codigo:
+    lenguaje: yaml
+    fuente: |
+      spring:
+        security:
+          oauth2:
+            resourceserver:
+              jwt:
+                [[1]]: http://127.0.0.1:18180/realms/tienda
+                [[2]]: api-pedidos
+  huecos:
+  - id: '1'
+    respuestas:
+    - issuer-uri
+  - id: '2'
+    respuestas:
+    - audiences
+  explicacion: issuer-uri fija el emisor de confianza y audiences, la audiencia que debe tener el token.
+  referencia: https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html
+- id: R24-040
+  dominio: 6
+  tarea: '5.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el arranque de producción detrás de un proxy que envía cabeceras X-Forwarded.
+  codigo:
+    lenguaje: bash
+    fuente: |
+      bin/kc.sh [[1]] \
+        --db=postgres --db-url=jdbc:postgresql://bd:5432/keycloak \
+        --hostname=https://login.example.com \
+        --http-enabled=true --[[2]]=xforwarded
+  huecos:
+  - id: '1'
+    respuestas:
+    - start
+  - id: '2'
+    respuestas:
+    - proxy-headers
+  explicacion: start es el modo de producción; proxy-headers indica a Keycloak que confíe en las cabeceras X-Forwarded del
+    proxy, que termina TLS.
+  referencia: https://www.keycloak.org/server/hostname
