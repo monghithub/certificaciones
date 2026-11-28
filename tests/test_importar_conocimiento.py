@@ -54,8 +54,13 @@ def _tema(raiz: Path):
         (t / "lecciones" / lec / "README.md").write_text(LECCION.replace("Qué es SOLID", lec), encoding="utf8")
     (t / "lecciones" / "01-responsabilidad-unica" / "ejercicios.yaml").write_text(
         yaml.safe_dump(EJERCICIOS, allow_unicode=True), encoding="utf8")
-    (t / "tema.yaml").write_text("slug: principios-solid\ntitulo: Principios SOLID\narea: programacion\nnivel: basico\n",
-                                 encoding="utf8")
+    (t / "tema.yaml").write_text("slug: principios-solid\ntitulo: Principios SOLID\narea: programacion\nnivel: basico\n"
+                                 "requisitos: [tema-planificado]\n", encoding="utf8")
+    p = raiz / "patrones-de-diseno"
+    (p / "lecciones" / "01-que-son").mkdir(parents=True)
+    (p / "lecciones" / "01-que-son" / "README.md").write_text("# Qué son\n", encoding="utf8")
+    (p / "tema.yaml").write_text("slug: patrones-de-diseno\ntitulo: Patrones de diseño\narea: programacion\n"
+                                 "nivel: intermedio\nrequisitos: [principios-solid]\n", encoding="utf8")
     (t / "glosario.yaml").write_text(
         "- {id: srp, termino: Principio de responsabilidad única, alias: [SRP], categoria: patron, definicion: Un módulo debe tener un único motivo para cambiar.}\n",
         encoding="utf8")
@@ -84,3 +89,6 @@ def test_importa_tema_como_modulo_con_lecciones_y_repaso(tmp_path, monkeypatch):
     assert m.titulo == "Principios SOLID" and m.grupo == "Fundamentos de programación"
     assert [s.titulo for s in m.secciones] == ["01-responsabilidad-unica", "02-abierto-cerrado"]
     assert c.glosario.id_de("SRP") == "srp" and not c.tiene_mapa
+    # los requisitos apuntan al módulo importado; los temas solo planificados se descartan
+    assert m.requisitos == [] and c.modulos["01-patrones-de-diseno"].requisitos == ["00-principios-solid"]
+    assert c.tiene_guia and "m0 --&gt; m1" in c.guia()[0]

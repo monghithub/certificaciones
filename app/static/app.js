@@ -214,15 +214,21 @@
   }
 
   function diagramas() {
-    var pendientes = $$("figure.diagrama pre.mermaid:not([data-processed])");
+    // Con hx-boost, iniciar() corre dos veces al cargar (DOMContentLoaded y htmx:load): cada diagrama se encola una sola
+    // vez y cada llamada prepara solo los suyos, para no dar por listo uno que la otra todavía está dibujando.
+    var pendientes = $$("figure.diagrama pre.mermaid:not([data-processed]):not([data-en-cola])");
     if (!window.mermaid || !pendientes.length) return;
+    pendientes.forEach(function (pre) { pre.setAttribute("data-en-cola", ""); });
     window.mermaid.initialize({
       startOnLoad: false, securityLevel: "strict", theme: "base", themeVariables: tema(),
       flowchart: { curve: "basis", htmlLabels: true, padding: 16, nodeSpacing: 40, rankSpacing: 48, useMaxWidth: true }
     });
     var ps = window.mermaid.run({ nodes: pendientes });
     (ps && ps.then ? ps : Promise.resolve()).then(function () {
-      $$("figure.diagrama").forEach(function (f) { if (!f.hasAttribute("data-lista")) { f.setAttribute("data-lista", ""); prepararDiagrama(f); } });
+      pendientes.forEach(function (pre) {
+        var f = pre.closest("figure.diagrama");
+        if (f && !f.hasAttribute("data-lista")) { f.setAttribute("data-lista", ""); prepararDiagrama(f); }
+      });
     }).catch(function () { /* un diagrama inválido no debe romper la página: se deja el código visible */ });
   }
 

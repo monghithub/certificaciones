@@ -77,6 +77,15 @@ def mapa(request: Request, c: Contenido = Depends(requiere_curso)):
                   datos_conceptos=datos_json(c.datos_pagina(ids, diagramas)))
 
 
+@router.get("/guia")
+def guia(request: Request, c: Contenido = Depends(requiere_curso)):
+    pagina = c.guia()
+    if not pagina:
+        raise HTTPException(404, "Este curso no tiene guía de estudio")
+    html, ids, diagramas = pagina
+    return render(request, "guia.html", html=html, datos_conceptos=datos_json(c.datos_pagina(ids, diagramas)))
+
+
 @router.get("/glosario")
 def glosario(request: Request, c: Contenido = Depends(requiere_curso)):
     entradas = list(c.glosario) if c.glosario else []

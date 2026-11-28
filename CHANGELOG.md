@@ -10,6 +10,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - **Secciones en subcarpetas del módulo** con el título de su encabezado principal y `tema.yaml` opcional en el módulo (título y área para agrupar el índice).
 - **Fragmento de código en las preguntas** (`codigo: {lenguaje, fuente}` en el esquema): se muestra en el test, en «Ponme a prueba», en el resultado y en las dudas.
 - **Cajas pulsables en diagramas de clases, estados, ER y secuencia**, no solo en los flowchart.
+- **Guía de estudio** (`/c/<curso>/guia`, enlace «Guía de estudio» en el menú): árbol de los temas según sus requisitos (`requisitos` en `tema.yaml`, que el importador toma de la biblioteca). Una rama por grupo de temas relacionados, con color por nivel y cajas pulsables (resumen, requisitos y enlace a la primera lección), y la lista de temas independientes. En Informática Básica: 3 ramas (22, 3 y 4 temas, 28 relaciones) y 7 temas independientes. Solo aparece en los cursos con requisitos.
 
 ### Corregido
 
@@ -18,6 +19,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - **Página de tests**: vuelve la versión completa (preguntas de los libros, explicación y avisos del simulacro) y solo muestra los pasos que tiene cada curso.
 - **«Preguntar a Claude»**: el filtro de ámbito solo admitía vocabulario de AWS y rechazaba dudas como «¿por qué la B no es la correcta?» («corre» dentro de «correcta»). Ahora valida contra la pregunta consultada y el glosario del curso, y las órdenes solo al inicio de la frase. La caché de respuestas queda por curso, pregunta y estado (sin responder no reutiliza respuestas que revelen la solución) y en el directorio del trabajador. El mensaje de sistema ya no presenta todos los cursos como la certificación de AWS.
 - **Validadores**: la trazabilidad de tareas con la guía oficial y el estilo de diagramas del proyecto (emoji, clases y solo flowchart) se exigen a los cursos con `fuentes/`; las cajas pueden enlazar a secciones en subcarpeta; la flecha `-.-x` ya no crea una caja fantasma.
+- **Diagramas sin cajas pulsables al azar**: con `hx-boost`, la consola se inicia dos veces al cargar y la primera tanda de Mermaid daba por listos diagramas que la segunda aún dibujaba; en páginas con varios diagramas, alguno quedaba sin cajas pulsables. Ahora cada tanda prepara solo los suyos.
 - **Pruebas**: los 75 fallos que había en `main` tras el rediseño quedan resueltos (1 447 pruebas en verde).
 
 ## [1.0.0] - 2026-11-22

@@ -105,11 +105,13 @@ def main() -> int:
     redirigir: dict[str, str] = {}  # id de una entrada fusionada -> id de la que se queda
     omitidas, repetidas, invalidas, total = 0, 0, [], 0
     enunciados: set[str] = set()
+    modulo_de = {t["slug"]: f"{n:02d}-{t['slug']}" for n, t in enumerate(temas)}
     for n, t in enumerate(temas):
-        mod = destino / "modulos" / f"{n:02d}-{t['slug']}"
+        mod = destino / "modulos" / modulo_de[t["slug"]]
         mod.mkdir()
+        requisitos = [modulo_de[r] for r in t.get("requisitos") or () if r in modulo_de]  # los planificados no existen aún
         volcar(mod / "tema.yaml", {"titulo": t["titulo"], "area": dict(areas)[t["area"]], "nivel": t.get("nivel"),
-                                   "resumen": t.get("resumen"), "origen": t["slug"]})
+                                   "resumen": t.get("resumen"), "origen": t["slug"], "requisitos": requisitos})
         repaso, seq = [], 0
         for lec in sorted(p for p in (t["_dir"] / "lecciones").iterdir() if p.is_dir()):
             (mod / lec.name).mkdir()

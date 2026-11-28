@@ -39,6 +39,9 @@ class Modulo:
     repaso: list[str] = field(default_factory=list)  # banco de repaso de conocimientos (repaso.yaml)
     libros: list[str] = field(default_factory=list)  # banco local opcional de las guías de estudio (libros.yaml, no versionado)
     grupo: str | None = None  # área a la que pertenece el módulo (tema.yaml), para agruparlo en el índice
+    nivel: str | None = None  # básico, intermedio o avanzado (tema.yaml)
+    resumen: str | None = None
+    requisitos: list[str] = field(default_factory=list)  # ids de los módulos que conviene estudiar antes (tema.yaml)
     es_simulacro: bool = False
 
 
@@ -193,12 +196,11 @@ class Contenido:
                         titulo = linea[2:].strip()
                         break
             tema = d / "tema.yaml"
-            grupo = None
-            if tema.is_file():
-                datos_tema = yaml.safe_load(tema.read_text(encoding="utf8")) or {}
-                titulo = datos_tema.get("titulo") or titulo
-                grupo = datos_tema.get("area")
-            mod = Modulo(d.name, m.group(1), titulo, grupo=grupo, es_simulacro=d.name == self.manifiesto.simulacro)
+            datos_tema = (yaml.safe_load(tema.read_text(encoding="utf8")) or {}) if tema.is_file() else {}
+            titulo = datos_tema.get("titulo") or titulo
+            mod = Modulo(d.name, m.group(1), titulo, grupo=datos_tema.get("area"), nivel=datos_tema.get("nivel"),
+                         resumen=datos_tema.get("resumen"), requisitos=list(datos_tema.get("requisitos") or []),
+                         es_simulacro=d.name == self.manifiesto.simulacro)
             secciones_del_modulo = detectar_secciones(d)
             mod.secciones = [Seccion(i, t, d / f) for i, f, t in secciones_del_modulo if (d / f).is_file()]
             self.modulos[mod.id] = mod
@@ -350,6 +352,78 @@ class Contenido:
         if clave not in self._html:
             env: dict = {}
             html = self._md.render(f.read_text(encoding="utf8"), env)
+            diagramas = {str(n): {str(k): i for k, v in cajas.items() if (i := self.info_caja(v))}
+                         for n, cajas in env.get("nodos", {}).items()}
+            self._html[clave] = (html, set(env.get("conceptos", ())), diagramas)
+        return self._html[clave]
+
+    @property
+    def tiene_guia(self) -> bool:
+        """La guía de estudio dibuja los requisitos entre módulos: sin ninguno no hay guía."""
+        return any(m.requisitos for m in self.modulos.values())
+
+    def guia(self) -> tuple[str, set[str], dict] | None:
+        """Guía de estudio: un árbol por cada rama de temas relacionados (flecha de cada requisito al tema que lo
+        necesita) y la lista de los temas que no dependen de ninguno ni son requisito de otro. Cada árbol es un
+        diagrama Mermaid con su bloque `nodos`, para que cada caja abra la ficha del tema y enlace a él."""
+        if not self.tiene_guia:
+            return None
+        clave = ("", "#guia")
+        if clave not in self._html:
+            mods = {m.id: m for m in self.modulos.values() if m.secciones and not m.es_simulacro}
+            vecinos: dict[str, set[str]] = {i: set() for i in mods}
+            for m in mods.values():
+                for r in m.requisitos:
+                    if r in mods:
+                        vecinos[m.id].add(r)
+                        vecinos[r].add(m.id)
+            ramas, vistos = [], set()
+            for i in mods:  # componentes conexas, en el orden del índice
+                if i in vistos or not vecinos[i]:
+                    continue
+                rama, pila = [], [i]
+                while pila:
+                    x = pila.pop()
+                    if x not in vistos:
+                        vistos.add(x)
+                        rama.append(x)
+                        pila.extend(vecinos[x])
+                ramas.append(sorted(rama))
+            clase = {"basico": "accion", "intermedio": "proceso", "avanzado": "aviso"}
+            nivel = {"basico": "básico"}
+            partes = []
+            for n, rama in enumerate(ramas, 1):
+                raices = [mods[i].titulo for i in rama if not any(r in mods for r in mods[i].requisitos)]
+                areas = list(dict.fromkeys(mods[i].grupo for i in rama if mods[i].grupo))
+                partes.append(f"## Rama {n} ({len(rama)} temas)")
+                partes.append(f"**Áreas:** {', '.join(areas)}. **Puntos de partida:** {'; '.join(raices)}.")
+                nid = {i: f"m{k}" for k, i in enumerate(rama)}
+                lineas = ["flowchart LR"]
+                lineas += [f'    {nid[i]}["{mods[i].titulo.replace(chr(34), "")}"]' for i in rama]
+                lineas += [f"    {nid[r]} --> {nid[i]}" for i in rama for r in mods[i].requisitos if r in nid]
+                lineas += [f"    class {nid[i]} {clase[mods[i].nivel]}" for i in rama if mods[i].nivel in clase]
+                nodos = {}
+                for i in rama:
+                    m = mods[i]
+                    antes = [self.modulos[r].titulo for r in m.requisitos if r in self.modulos]
+                    texto = " ".join(filter(None, [
+                        f"{m.grupo} · nivel {nivel.get(m.nivel, m.nivel)}." if m.grupo and m.nivel else None, m.resumen,
+                        f"Conviene estudiar antes: {', '.join(antes)}." if antes else "No tiene requisitos: se puede empezar por aquí."]))
+                    nodos[nid[i]] = {"titulo": f"{m.numero} · {m.titulo}", "texto": texto, "seccion": f"{m.id}/{m.secciones[0].id}"}
+                partes.append("```mermaid\n" + "\n".join(lineas) + "\n```")
+                partes.append("```nodos\n" + yaml.safe_dump(nodos, allow_unicode=True, sort_keys=False) + "```")
+            sueltos = [mods[i] for i in mods if not vecinos[i]]
+            if sueltos:
+                partes.append("## Temas independientes")
+                partes.append("No dependen de otros temas ni son requisito de ninguno: se pueden estudiar en cualquier momento.")
+                partes.append("\n".join(f"- [{m.numero} · {m.titulo}](/c/{self.manifiesto.slug}/modulo/{m.id}/{m.secciones[0].id})"
+                                         f" — {m.grupo}, nivel {nivel.get(m.nivel, m.nivel)}" for m in sueltos))
+            env: dict = {}
+            html = self._md.render("\n\n".join(partes) + "\n", env)
+            for n, rama in enumerate(ramas):  # las ramas grandes no se encogen hasta ser ilegibles: se desplazan
+                if len(rama) > 8:
+                    html = html.replace(f'<figure class="diagrama" data-diagrama="{n}">',
+                                        f'<figure class="diagrama ancha" data-diagrama="{n}">')
             diagramas = {str(n): {str(k): i for k, v in cajas.items() if (i := self.info_caja(v))}
                          for n, cajas in env.get("nodos", {}).items()}
             self._html[clave] = (html, set(env.get("conceptos", ())), diagramas)

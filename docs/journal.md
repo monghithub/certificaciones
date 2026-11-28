@@ -734,3 +734,19 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **«Preguntar a Claude»:** el filtro de ámbito por palabras de AWS impedía usarlo en otros cursos y rechazaba dudas legítimas; ahora se valida contra la pregunta consultada y el glosario del curso. La caché que se había añadido nunca llegaba a usarse (llamaba a `respuesta()` con un argumento inexistente y no guardaba nada); se arregla y se acota por curso, pregunta y estado para no revelar soluciones.
 - **Verificación:** validadores del repositorio, 1 447 pruebas, mermaid (47 + 130 diagramas) y markdownlint en verde; recorrido con Playwright en `cursos.titan` de las 179 secciones y las 24 de AIF-C01 (sin errores de consola, todos los diagramas dibujados), conceptos, cajas, «Ponme a prueba», tests, glosario, menú móvil y modo oscuro.
 - **Pendiente:** los 126 ejercicios de tipo «completar» necesitarían un tipo de pregunta nuevo en la consola; el diagrama de jerarquías de IA del módulo 01 de AIF-C01 solapa etiquetas de grupos (ya pasaba con la hoja de estilos original). La copia `~/Cursos/certificaciones` tiene en `origin/main` el commit `55daeb9` con la migración concatenada, que esta rama sustituye.
+
+### Guía de estudio de Informática Básica (2026-11-28)
+
+- **Qué:** página «Guía de estudio» con el árbol de temas para planificar el estudio. Cada caja es un tema y cada flecha va de un requisito al tema que lo necesita. Las cajas tienen color por nivel y abren una ficha con el resumen, los requisitos y el enlace a la primera lección.
+- **De dónde salen las relaciones:** del campo `requisitos` de cada `tema.yaml` de la biblioteca. No se inventa ninguna. El importador las traduce a ids de módulo y descarta las que apuntan a temas solo planificados (`mapa.yaml`).
+- **Decisión de forma:** un único diagrama de 36 temas cruzaba muchas flechas, así que se dibuja una rama por componente conexa y los temas sin relaciones van aparte, en una lista. La rama grande mide 1 853 px: en vertical crecía a 2 377 px, así que se queda en horizontal con un ancho mínimo legible (1 300 px) y se desplaza dentro de su marco, sin desbordar la página.
+- **Fallo encontrado al verificar:** con `hx-boost`, `iniciar()` corre en `DOMContentLoaded` y en `htmx:load`. Las dos tandas de `mermaid.run` se solapaban, y la primera marcaba como listo un diagrama que la segunda aún dibujaba, que se quedaba sin cajas pulsables. Fallaba de forma intermitente en cualquier página con varios diagramas. Ahora cada diagrama se encola una vez y cada tanda prepara solo los suyos.
+- **Verificación:** 1 449 pruebas y validadores en verde. En Playwright, sobre `cursos.titan`, todo comprobado tres veces seguidas:
+  - 3 ramas con 29 cajas pulsables, 28 flechas y 7 temas independientes, 36 en total.
+  - La ficha con sus requisitos y el enlace a la lección.
+  - Modo oscuro y móvil sin desbordar.
+  - Sin errores de consola.
+  - AIF-C01 no muestra la guía.
+
+  El recorrido completo de los dos cursos sigue en verde.
+
