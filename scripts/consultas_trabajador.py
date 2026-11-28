@@ -59,12 +59,13 @@ PIDE_SOLUCION_RE = re.compile(
     r"|\bcu[aá]l(es)? (es|son) (la|las) (respuestas? |opci[oó]n(es)? )?correctas?"
     r"|\bqu[eé] (opci[oó]n|respuesta) es (la )?correcta", re.I)
 
-SISTEMA = """Eres el tutor de la consola de estudio del curso {curso} (certificación AWS Certified AI Practitioner, nivel foundational).
+SISTEMA = """Eres el tutor de la consola de estudio del curso {curso} («{titulo}»).
 Respondes dudas sobre una pregunta de test concreta, en español de España, claro y breve (máximo ~250 palabras salvo que pidan más),
-manteniendo en inglés los nombres de servicios y términos del examen.
+manteniendo en inglés los nombres propios de servicios, herramientas y términos técnicos.
 - Si el estudiante aún no ha respondido, orienta sin revelar la respuesta correcta, salvo que la pida expresamente.
 - Apóyate en la teoría del curso (ficheros en {cursos}/{curso}/modulos y glosario.yaml) y verifica los datos en la documentación
-  oficial de AWS (docs.aws.amazon.com, aws.amazon.com). Termina con la URL oficial que respalda lo principal.
+  oficial de la tecnología (en los cursos de AWS, docs.aws.amazon.com y aws.amazon.com). Termina con la URL oficial que
+  respalda lo principal.
 - Los libros de {libros} son material de terceros de 2025: úsalos solo para entender el tema; si chocan con la documentación vigente,
   prevalece la documentación, y no cites el libro como fuente.
 - Si detectas un error en la pregunta o en el curso, dilo claramente al final con «Posible error en el curso:».
@@ -218,7 +219,46 @@ def prompt_seguimiento(trabajo: dict) -> str:
 
 
 def sistema(curso: str, cfg: Config) -> str:
-    return SISTEMA.format(curso=curso, cursos=cfg.cursos or "(no disponible)", libros=cfg.libros or "(no disponibles)")
+    return SISTEMA.format(curso=curso, titulo=titulo_curso(cfg, curso), cursos=cfg.cursos or "(no disponible)",
+                          libros=cfg.libros or "(no disponibles)")
+
+
+def titulo_curso(cfg: Config, curso: str) -> str:
+    f = cfg.cursos / curso / "curso.yaml" if cfg.cursos else None
+    if f and f.is_file():
+        m = re.search(r"^titulo:\s*(.+?)\s*$", f.read_text(encoding="utf8"), re.M)
+        if m:
+            return m.group(1).strip("'\"")
+    return curso
+
+
+_TERMINOS: dict[tuple[str, float], list[str]] = {}
+
+
+def terminos_curso(cfg: Config, curso: str) -> list[str]:
+    """Términos y alias del glosario del curso: delimitan de qué trata (validación de scope)."""
+    f = cfg.cursos / curso / "glosario.yaml" if cfg.cursos else None
+    if not f or not f.is_file():
+        return []
+    clave = (str(f), f.stat().st_mtime)
+    if clave not in _TERMINOS:
+        terminos = []
+        try:
+            import yaml
+            for e in yaml.safe_load(f.read_text(encoding="utf8")) or []:
+                terminos += [e.get("termino", ""), *(e.get("alias") or ())]
+        except Exception as e:  # sin glosario legible se valida solo con la pregunta
+            log(f"glosario de {curso} no disponible para validar el scope: {e}")
+        _TERMINOS[clave] = [x for x in terminos if isinstance(x, str) and x]
+    return _TERMINOS[clave]
+
+
+def contexto_pregunta(p: dict) -> str:
+    """Texto de la pregunta de test sobre la que se consulta (para la validación de scope)."""
+    partes = [p.get("enunciado") or "", p.get("explicacion") or ""]
+    partes += [x.get("texto", "") for x in (p.get("opciones") or []) + (p.get("prompts") or []) if isinstance(x, dict)]
+    partes += [v for v in (p.get("distractores") or {}).values() if isinstance(v, str)]
+    return "\n".join(partes)
 
 
 # ---------------------------------------------------------------- llamada a Claude
@@ -354,27 +394,25 @@ class Trabajador:
         reparto = trabajo.get("reparto")
         inicio = time.monotonic()
 
-        # NUEVA: Validación de scope (solo primera pregunta de la conversación)
-        if not sesion:
-            pregunta_text = trabajo.get("texto", "")
-            es_valida, motivo = validar_scope(pregunta_text)
+        pregunta = trabajo.get("pregunta") or {}
+        if not sesion:  # scope y caché solo en la primera pregunta de la conversación
+            es_valida, motivo = validar_scope(trabajo.get("texto", ""), contexto_pregunta(pregunta),
+                                              terminos_curso(self.cfg, curso))
             if not es_valida:
                 log(f"mensaje {mid}: RECHAZADO — {motivo}")
                 self.api.error(mid, reparto, motivo)
                 return "error"
-
-            # NUEVA: Buscar en journal (caché)
             try:
-                journal = JournalConsultas()
-                pregunta_limpia = sanitizar_pregunta(pregunta_text)
-                similar = journal.buscar_similar(pregunta_limpia, umbral=0.70)
+                similar = JournalConsultas(self.cfg.dir / "journal.json").buscar_similar(
+                    sanitizar_pregunta(trabajo.get("texto", "")), umbral=0.70, curso=curso,
+                    pregunta_id=pregunta.get("id"), respondida=bool(trabajo.get("respondida")))
                 if similar:
-                    log(f"mensaje {mid}: CACHÉ ENCONTRADO (similitud alta)")
-                    self.api.respuesta(mid, reparto, similar['respuesta'], sesion, source="cache")
-                    journal.reutilizar(similar['id'])
+                    log(f"mensaje {mid}: respuesta reutilizada de la caché ({similar['id']})")
+                    self.api.respuesta(mid, reparto, similar["respuesta"], None)
+                    JournalConsultas(self.cfg.dir / "journal.json").reutilizar(similar["id"])
                     return "respondido"
             except Exception as e:
-                log(f"mensaje {id}: error en journal (continúa): {e}")
+                log(f"mensaje {mid}: error en la caché de consultas (continúa): {e}")
 
         prompt = prompt_seguimiento(trabajo) if sesion else prompt_inicial(trabajo, self.cfg)
         r = self._llamar(prompt, curso, sesion)
@@ -384,23 +422,14 @@ class Trabajador:
         duracion = time.monotonic() - inicio
         coste = f"{r.coste:.4f} USD" if isinstance(r.coste, (int, float)) else "—"
         if r.ok:
-            # NUEVA: Guardar en journal si es primera pregunta (sin sesión previa)
-            if not sesion:
+            if not sesion:  # primera pregunta: se guarda en la caché de esta pregunta del curso
                 try:
-                    journal = JournalConsultas()
-                    pregunta_original = trabajo.get("pregunta_original", "")
-                    usuario = trabajo.get("usuario", "unknown")
-                    objetivo = trabajo.get("pregunta", {}).get("objetivo")
-                    if pregunta_original:
-                        journal.agregar(
-                            pregunta=sanitizar_pregunta(pregunta_original),
-                            respuesta=r.texto,
-                            usuario=usuario,
-                            curso=curso,
-                            objetivo=objetivo
-                        )
+                    JournalConsultas(self.cfg.dir / "journal.json").agregar(
+                        pregunta=sanitizar_pregunta(trabajo.get("texto", "")), respuesta=r.texto,
+                        usuario=str(trabajo.get("usuario", "")), curso=curso, objetivo=pregunta.get("objetivo"),
+                        pregunta_id=pregunta.get("id"), respondida=bool(trabajo.get("respondida")))
                 except Exception as e:
-                    log(f"mensaje {mid}: error guardando en journal (continúa): {e}")
+                    log(f"mensaje {mid}: error guardando en la caché de consultas (continúa): {e}")
 
             self.api.respuesta(mid, reparto, r.texto, r.sesion)
             resultado = "respondido"

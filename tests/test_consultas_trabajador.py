@@ -312,7 +312,7 @@ def test_reintento_normal_espera_poco(entorno, monkeypatch):
 def test_tope_de_gasto_diario(entorno):
     cfg, _ = entorno
     cfg.coste_diario = 0.02
-    api = APIFalsa([trabajo(), trabajo(mensaje_id=8)])
+    api = APIFalsa([trabajo(), trabajo(mensaje_id=8, texto="¿Y por qué Knowledge Bases es mejor?")])
     t = ct.Trabajador(cfg, api)
     assert t.paso() == "respondido" and abs(t.gastado_hoy() - 0.0123) < 1e-9
     assert t.paso() == "respondido" and t.gastado_hoy() > cfg.coste_diario
@@ -340,3 +340,25 @@ def test_pide_solucion_explicita(texto):
                                    "¿Es correcta mi intuición de que sobra el fine-tuning?", "Explícame la respuesta B"])
 def test_no_pide_solucion(texto):
     assert not ct.pide_solucion(texto)
+
+
+def test_cache_solo_para_la_misma_pregunta_y_estado(entorno):
+    cfg, llamadas = entorno
+    api = APIFalsa([trabajo(), trabajo(mensaje_id=8), trabajo(mensaje_id=9, respondida=True),
+                    trabajo(mensaje_id=10, pregunta=dict(PREGUNTA, id="D3-002"))])
+    t = ct.Trabajador(cfg, api)
+    assert [t.paso() for _ in range(4)] == ["respondido"] * 4
+    assert len(llamadas()) == 3  # la 8 sale de la caché; la 9 y la 10 no comparten clave
+    assert t.gastado_hoy() > 0
+
+
+def test_scope_rechaza_lo_ajeno_a_la_pregunta_y_al_curso(entorno):
+    cfg, _ = entorno
+    (cfg.cursos / "aif-c01" / "glosario.yaml").write_text(
+        "- {id: amazon-sagemaker, termino: Amazon SageMaker AI, alias: [SageMaker], categoria: servicio, definicion: x}\n",
+        encoding="utf8")
+    api = APIFalsa([trabajo(texto="¿Cuál es la raíz cuadrada de 2?"), trabajo(mensaje_id=8, texto="¿Y con SageMaker?"),
+                    trabajo(mensaje_id=9, texto="¿Por qué la B no es la correcta?")])
+    t = ct.Trabajador(cfg, api)
+    assert [t.paso() for _ in range(3)] == ["error", "respondido", "respondido"]
+    assert api.llamadas[0][0] == "error" and "fuera del tema" in api.llamadas[0][2]
