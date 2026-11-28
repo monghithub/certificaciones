@@ -208,6 +208,11 @@ class Contenido:
             if not mod.es_simulacro:
                 self._cargar_preguntas(d, mod, validador, repaso=True)
             self._cargar_libros(d, mod)
+        if any(m.grupo for m in self.modulos.values()):
+            # Los módulos agrupados por área (tema.yaml) se muestran en el orden de los dominios del curso, y dentro de
+            # cada uno por número: así un tema nuevo se añade al final sin renumerar los demás (y sin perder progreso).
+            orden = {d["nombre"]: n for n, d in enumerate(self.manifiesto.dominios.values())}
+            self.modulos = dict(sorted(self.modulos.items(), key=lambda kv: (orden.get(kv[1].grupo, len(orden)), kv[0])))
 
     def _cargar_preguntas(self, d: Path, mod: Modulo, validador, repaso: bool = False):
         f = d / ("repaso.yaml" if repaso else "preguntas.yaml")

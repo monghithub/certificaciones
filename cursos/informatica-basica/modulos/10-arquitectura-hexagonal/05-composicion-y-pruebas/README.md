@@ -151,3 +151,25 @@ Es la idea de la pirámide de pruebas aplicada al hexágono: muchas pruebas ráp
 - Spring Framework, [Using the @Bean annotation](https://docs.spring.io/spring-framework/reference/core/beans/java/bean-annotation.html).
 - Spring Boot, [Testing Spring Boot applications](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html).
 - [JUnit 5 User Guide](https://junit.org/junit5/docs/current/user-guide/).
+
+## Errores comunes
+
+### Crear adaptadores dentro de los casos de uso
+
+`new SalasJpa(...)` dentro de `ServicioReservas` vuelve a atar la aplicación a la infraestructura y hace imposible sustituirla en las pruebas. Los adaptadores se crean solo en la raíz de composición.
+
+### Probar los casos de uso con `@SpringBootTest`
+
+Arrancar todo Spring para probar una regla de negocio es lento y mezcla fallos de configuración con fallos de lógica. Las pruebas de dentro del hexágono no necesitan Spring.
+
+### Mockear todo
+
+Programar un *mock* para cada llamada (`when(salas.buscar(...)).thenReturn(...)` y `verify(...)` de cada paso) acopla la prueba a la implementación: cualquier refactorización la rompe. Prefiere *fakes* y comprobar el resultado (el estado final) en lugar de cada llamada intermedia.
+
+### No probar los adaptadores
+
+Que el dominio esté probado no garantiza que el mapeo a JPA sea correcto o que el JSON tenga el formato esperado. Cada adaptador necesita sus pruebas de integración.
+
+### Leer configuración fuera de la raíz de composición
+
+`@Value("${aforo.maximo}")` en un caso de uso hace que dependa de Spring y de la configuración. Lee los valores en la raíz de composición y pásalos por el constructor.

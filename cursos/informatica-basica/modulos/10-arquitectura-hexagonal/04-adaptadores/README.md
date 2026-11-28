@@ -136,3 +136,25 @@ Cuando el puerto de salida habla con un tercero (una pasarela de pago, una API d
 - Spring Framework, [Error responses](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html) (`ProblemDetail`).
 - Spring Framework, [Dependency injection](https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html).
 - Alistair Cockburn, [Hexagonal architecture](https://alistair.cockburn.us/hexagonal-architecture/).
+
+## Errores comunes
+
+### Devolver la entidad JPA por la API
+
+Si el controlador devuelve `SalaJpa`, cualquier cambio en la base de datos cambia la API, y pueden salir campos que no deberían (o provocar cargas perezosas en la serialización). Cada adaptador tiene su modelo.
+
+### El controlador llama al repositorio
+
+Un controlador que usa `SalaJpaRepository` directamente se salta el caso de uso y las reglas del dominio. Los adaptadores de entrada solo hablan con puertos de entrada.
+
+### Inyectar la implementación en lugar del puerto
+
+`private final ServicioReservas servicio;` en el controlador ata el adaptador a una clase concreta. Inyecta el puerto (`ReservarSala`) y deja que la raíz de composición decida la implementación.
+
+### Atrapar las excepciones del dominio en el caso de uso para devolver códigos
+
+Un caso de uso que devuelve `"409"` o un `ResponseEntity` ha absorbido HTTP. Las excepciones del dominio viajan hasta el adaptador, que las traduce.
+
+### Llamadas a terceros sin tiempo de espera
+
+Un cliente HTTP sin *timeout* puede bloquear hilos indefinidamente cuando el proveedor no responde. Configura siempre tiempos de espera en el adaptador.

@@ -2,7 +2,7 @@
 
 Términos del curso en orden alfabético, con sus variantes en inglés y en español. **Fichero generado** con `python scripts/generar_glosario.py` a partir de `glosario.yaml`: no lo edites a mano; edita el YAML y vuelve a generarlo. Los servicios se ordenan sin los prefijos «Amazon» y «AWS» (Amazon S3 aparece en la S).
 
-Total: 499 términos.
+Total: 518 términos.
 
 ## A
 
@@ -31,6 +31,8 @@ Total: 499 términos.
   - Referencia: <https://refactoring.guru/design-patterns/adapter>
 - **Agente** (agent, flujo de trabajo agéntico). *Concepto.* Sistema en el que el modelo decide dinámicamente qué pasos y herramientas usar para completar una tarea; en un flujo de trabajo, en cambio, los pasos los fija el código.
   - Referencia: <https://www.anthropic.com/engineering/building-effective-agents>
+- **Agente de programación** (agentes de programación, agente de código). *Concepto.* Aplicación que usa un modelo de lenguaje para leer, buscar y modificar código con herramientas (leer ficheros, buscar texto, ejecutar comandos) hasta completar una tarea, como Claude Code, Codex o Gemini CLI.
+  - Referencia: <https://modelcontextprotocol.io/docs/getting-started/intro>
 - **Agregado** (aggregate, raíz del agregado). *Técnica.* Grupo de objetos del dominio que se trata como una unidad de consistencia, con una raíz que es el único punto de acceso y que garantiza sus invariantes. Se carga y se guarda entero.
   - Referencia: <https://martinfowler.com/bliki/DDD_Aggregate.html>
 - **ALPN** (Application-Layer Protocol Negotiation). *Concepto.* Extensión de TLS con la que cliente y servidor acuerdan, durante el saludo, qué protocolo de aplicación usarán sobre la conexión (h2 o http/1.1).
@@ -94,6 +96,8 @@ Total: 499 términos.
   - Referencia: <https://openjdk.org/jeps/378>
 - **Bloqueo optimista** (optimistic locking, columna de versión). *Técnica.* Detectar conflictos al escribir en lugar de bloquear al leer: se guarda un número de versión y la actualización solo se aplica si la versión no ha cambiado desde la lectura.
   - Referencia: <https://en.wikipedia.org/wiki/Optimistic_concurrency_control>
+- **BM25**. *Técnica.* Función clásica de puntuación de la búsqueda por palabras que tiene en cuenta cuántas veces aparece un término y lo raro que es en el conjunto. Acierta con lo literal (nombres exactos, códigos de error).
+  - Referencia: <https://github.com/elara-labs/code-context-engine>
 - **Broker de mensajería** (broker, brokers). *Técnica.* Servidor intermedio que recibe mensajes de los productores, los guarda y los entrega a los consumidores, como Kafka o RabbitMQ.
   - Referencia: <https://kafka.apache.org/41/getting-started/introduction/>
 - **Bucle de eventos** (event loop, asyncio). *Concepto.* Mecanismo de asyncio que ejecuta corrutinas en un solo hilo y cambia de una a otra cuando esperan con await. Una llamada bloqueante lo detiene para todas.
@@ -108,6 +112,10 @@ Total: 499 términos.
   - Referencia: <https://en.wikipedia.org/wiki/Breadth-first_search>
 - **Búsqueda semántica** (semantic search, base de datos vectorial). *Técnica.* Búsqueda por significado: se compara el embedding de la pregunta con los de los documentos y se devuelven los más cercanos.
   - Referencia: <https://huggingface.co/nomic-ai/nomic-embed-text-v1.5>
+- **Búsqueda semántica de código**. *Técnica.* Búsqueda que trocea el código en fragmentos con sentido, calcula sus embeddings y devuelve los más cercanos a una pregunta en lenguaje natural, aunque no compartan palabras.
+  - Usar cuando: No sabes cómo se llama lo que buscas y lo describes.
+  - No usar cuando: Buscas un identificador exacto; ahí acierta más la búsqueda por palabras.
+  - Referencia: <https://github.com/zilliztech/claude-context>
 
 ## C
 
@@ -148,6 +156,8 @@ Total: 499 términos.
   - Referencia: <https://cryptography.io/en/latest/hazmat/primitives/aead/>
 - **Clase sellada** (clases selladas, sealed, permits). *Concepto.* Clase o interfaz que declara qué tipos pueden extenderla o implementarla (JEP 409, Java 17). El compilador conoce todas las variantes.
   - Referencia: <https://openjdk.org/jeps/409>
+- **Claude Context**. *Técnica.* Servidor MCP de Zilliz (licencia MIT) para búsqueda híbrida de código con Milvus o Zilliz Cloud y embeddings de OpenAI, VoyageAI, Gemini u Ollama. Reindexa de forma incremental con árboles de Merkle.
+  - Referencia: <https://github.com/zilliztech/claude-context>
 - **Cláusula de guarda** (cláusulas de guarda, guard clause). *Técnica.* Comprobación al principio de una función que sale en cuanto se cumple un caso especial. Sustituye a los condicionales anidados y deja el caso normal sin sangrar.
   - Referencia: <https://refactoring.com/catalog/replaceNestedConditionalWithGuardClauses.html>
 - **Clave caliente** (hot key). *Concepto.* Clave que recibe una parte desproporcionada de las peticiones y satura el nodo de caché que la tiene. Se mitiga con una copia en memoria local o repartiéndola en varias claves.
@@ -169,8 +179,12 @@ Total: 499 términos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc6749>
 - **Cobertura de código** (cobertura, coverage). *Métrica.* Porcentaje del código que ejecutan las pruebas. Sirve para encontrar partes sin probar, pero un valor alto no garantiza que las pruebas comprueben algo.
   - Referencia: <https://martinfowler.com/bliki/TestCoverage.html>
+- **Code Context Engine** (CCE). *Técnica.* Servidor MCP local (licencia MIT) que guarda vectores, índice BM25 y grafo de llamadas en SQLite, calcula embeddings en CPU o con Ollama y comprime los fragmentos que devuelve.
+  - Referencia: <https://github.com/elara-labs/code-context-engine>
 - **Code smell** (olor de código, code smells). *Concepto.* Síntoma superficial en el código que suele indicar un problema de diseño más profundo, como una clase enorme o un switch sobre tipos repetido en varios sitios.
   - Referencia: <https://martinfowler.com/bliki/CodeSmell.html>
+- **codebase-memory-mcp**. *Técnica.* Servidor MCP local (licencia MIT, un solo binario) que construye un grafo de código persistente con Tree-sitter y SQLite y lo expone con herramientas como get_architecture, trace_path o detect_changes. No incluye ningún modelo.
+  - Referencia: <https://github.com/DeusData/codebase-memory-mcp>
 - **Código de estado** (códigos de estado, status code). *Concepto.* Número de tres cifras de la respuesta que indica el resultado. La primera cifra da la clase, 1xx informativo, 2xx éxito, 3xx redirección, 4xx error del cliente y 5xx error del servidor.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9110#section-15>
 - **Código de salida** (códigos de salida, exit code, $?). *Concepto.* Número de 0 a 255 que devuelve un proceso al terminar. 0 es éxito y cualquier otro, fallo. Si lo mata una señal, la shell informa 128 más el número de la señal (143 para SIGTERM, 137 para SIGKILL).
@@ -208,6 +222,10 @@ Total: 499 términos.
   - Referencia: <https://microservices.io/patterns/data/api-composition.html>
 - **Composición sobre herencia** (composition over inheritance). *Concepto.* Principio del libro de la GoF que aconseja preferir la composición de objetos a la herencia de clases para reutilizar comportamiento, porque acopla menos y permite cambiar las piezas en tiempo de ejecución.
   - Referencia: <https://en.wikipedia.org/wiki/Composition_over_inheritance>
+- **Compresión con Tree-sitter** (--compress). *Técnica.* Opción de Repomix que analiza el código con Tree-sitter para conservar sus elementos clave (clases, funciones, firmas) y quitar las implementaciones, de modo que se mantiene la estructura con muchos menos tokens.
+  - Usar cuando: Interesa la forma del proyecto (módulos, clases, firmas).
+  - No usar cuando: Hay que entender la lógica de una función o encontrar sus llamadas, que están en los cuerpos.
+  - Referencia: <https://github.com/yamadashy/repomix>
 - **Concurrencia estructurada** (StructuredTaskScope). *Técnica.* Forma de lanzar subtareas concurrentes dentro de un ámbito, de modo que terminan todas juntas; si una falla, las demás se cancelan. En noviembre de 2026 sigue en preview (séptima en JDK 27).
   - Referencia: <https://openjdk.org/jeps/533>
 - **Concurrencia optimista** (If-Match, actualización condicional). *Técnica.* El cliente envía con If-Match el ETag de la versión que leyó, y el servidor solo aplica el cambio si sigue siendo la actual. Si no, responde 412 y el cliente vuelve a leer.
@@ -389,6 +407,8 @@ Total: 499 términos.
   - Referencia: <https://docs.astral.sh/uv/concepts/projects/sync/>
 - **Fichero fuente compacto** (ficheros compactos, compact source files, void main()). *Concepto.* Programa sin declarar la clase, con un método main de instancia (JEP 512, Java 25), pensado para empezar a programar y para scripts.
   - Referencia: <https://openjdk.org/jeps/512>
+- **Filtros de Repomix** (repomixignore). *Técnica.* Reglas que deciden qué entra en el paquete. Repomix respeta .gitignore, .ignore y .repomixignore, y admite patrones con --include e --ignore.
+  - Referencia: <https://github.com/yamadashy/repomix>
 - **Firma digital** (firma, Ed25519). *Técnica.* Valor que solo puede calcular quien tiene la clave privada y que cualquiera puede comprobar con la pública. Demuestra el origen y que el mensaje no se ha modificado.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc8032.html>
 - **Fixture** (fixtures). *Técnica.* En pytest, función que prepara lo que una prueba necesita (un objeto, una conexión) y lo entrega como parámetro; puede limpiar al terminar y compartirse entre pruebas.
@@ -425,6 +445,10 @@ Total: 499 términos.
   - Referencia: <https://opengitops.dev/>
 - **Grafo** (nodo, arista, lista de adyacencia). *Concepto.* Conjunto de nodos unidos por aristas; se representa a menudo con una lista de adyacencia (cada nodo con sus vecinos).
   - Referencia: <https://en.wikipedia.org/wiki/Breadth-first_search>
+- **Grafo de código** (grafos de código). *Concepto.* Representación del proyecto como nodos (ficheros, clases, funciones, rutas, tablas) y aristas (llama a, importa, hereda de), construida analizando el código para responder preguntas de estructura sin abrir ficheros.
+  - Usar cuando: Preguntas de estructura, arquitectura o impacto de un cambio.
+  - No usar cuando: Hay que entender la lógica dentro de una función.
+  - Referencia: <https://arxiv.org/abs/2603.27277>
 - **gRPC**. *Técnica.* Marco de llamadas a procedimiento remoto sobre HTTP/2. El contrato se define con Protocol Buffers, y admite llamadas unarias y streaming en cualquiera de los dos sentidos.
   - Usar cuando: Comunicación entre servicios internos con contratos estrictos, mucho tráfico o streaming.
   - No usar cuando: La API la consumen navegadores o terceros sin herramientas de gRPC.
@@ -686,6 +710,8 @@ Total: 499 términos.
   - Referencia: <https://kafka.apache.org/41/design/design/>
 - **oid** (object ID). *Concepto.* Claim con el identificador inmutable del usuario o la entidad de servicio en el tenant; es el mismo para todas las aplicaciones del tenant, a diferencia de sub, que cambia por aplicación.
   - Referencia: <https://learn.microsoft.com/en-us/entra/identity-platform/access-token-claims-reference>
+- **open-codebase-index**. *Técnica.* Índice semántico de código con motor en Rust y Tree-sitter (licencia MIT) que combina vectores, BM25 y un grafo de llamadas consultable, para Claude Code, Codex y otros clientes MCP.
+  - Referencia: <https://github.com/Helweg/open-codebase-index>
 - **OpenAPI** (especificación OpenAPI, Swagger). *Técnica.* Formato estándar, en YAML o JSON, para describir una API HTTP. Recoge rutas, parámetros, cuerpos, respuestas y esquemas, y se usa para documentar, validar y generar clientes y servidores.
   - Referencia: <https://spec.openapis.org/oas/latest.html>
 - **OpenID Connect** (OIDC). *Concepto.* Capa de identidad sobre OAuth 2.0 que permite a una aplicación autenticar al usuario y obtener información básica sobre él mediante un ID token y el endpoint userinfo.
@@ -846,6 +872,8 @@ Total: 499 términos.
 
 ## R
 
+- **Radio de impacto** (blast radius). *Concepto.* Conjunto de símbolos que pueden verse afectados por un cambio, obtenido siguiendo en el grafo quién usa lo que se modifica.
+  - Referencia: <https://github.com/DeusData/codebase-memory-mcp>
 - **radon**. *Técnica.* Herramienta de Python que calcula métricas de código, como la complejidad ciclomática (radon cc) y el índice de mantenibilidad (radon mi).
   - Referencia: <https://radon.readthedocs.io/en/latest/commandline.html>
 - **Raft** (líder, término, term). *Concepto.* Algoritmo de consenso con un líder elegido por mayoría en cada término. El líder replica un registro de operaciones y una entrada se confirma cuando la tiene la mayoría. Lo usan etcd y Consul.
@@ -862,6 +890,8 @@ Total: 499 términos.
   - Referencia: <https://git-scm.com/docs/git-rebase>
 - **Receptor idempotente** (consumidor idempotente, idempotent receiver). *Técnica.* Consumidor que puede recibir el mismo mensaje varias veces sin efectos duplicados, por ejemplo guardando el identificador de los mensajes ya procesados.
   - Referencia: <https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html>
+- **Reciprocal Rank Fusion** (RRF). *Técnica.* Método para combinar varias listas de resultados según la posición de cada elemento en ellas, que premia lo que sale arriba en todas. Se usa para fusionar la búsqueda vectorial y la de palabras.
+  - Referencia: <https://github.com/elara-labs/code-context-engine>
 - **Recurso** (recursos). *Concepto.* Cualquier cosa con identidad propia que una API expone con una URI, como un producto, un pedido o la colección de pedidos de un cliente. Los métodos HTTP actúan sobre él.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9110.html#section-3.1>
 - **Redis** (Valkey). *Técnica.* Almacén de estructuras de datos en memoria (cadenas, listas, conjuntos, hashes, conjuntos ordenados…) con operaciones atómicas, muy usado como caché. Valkey es una bifurcación comunitaria.
@@ -900,8 +930,14 @@ Total: 499 términos.
   - Referencia: <https://docs.python.org/3/library/time.html>
 - **ReplicaSet**. *Concepto.* Controlador que mantiene un número fijo de pods idénticos. Normalmente no se crea a mano: lo gestiona un Deployment.
   - Referencia: <https://kubernetes.io/docs/concepts/workloads/controllers/deployment/>
+- **Repomix**. *Técnica.* Herramienta de línea de comandos y servidor MCP (licencia MIT) que empaqueta un repositorio en un único fichero para un modelo de lenguaje, con su estructura, su contenido y el recuento de tokens.
+  - Usar cuando: Hay que pasar el proyecto entero, o una parte, a un modelo que no puede leer tu disco.
+  - No usar cuando: Necesitas referencias exactas o encontrar quién llama a una función.
+  - Referencia: <https://github.com/yamadashy/repomix>
 - **Repositorio** (repository). *Técnica.* Abstracción con aspecto de colección para obtener y guardar agregados completos, uno por tipo de agregado.
   - Referencia: <https://www.domainlanguage.com/ddd/reference/>
+- **Repositorio empaquetado** (repomix-output.xml). *Concepto.* Fichero único con la estructura de directorios y el contenido de los ficheros elegidos de un repositorio, pensado para dárselo a un modelo de una vez.
+  - Referencia: <https://github.com/yamadashy/repomix>
 - **Requests y limits** (requests, limits). *Concepto.* Recursos que pide un contenedor (requests, usados por el planificador para elegir nodo) y máximos que puede usar (limits). Superar el límite de memoria provoca que el contenedor muera con OOMKilled.
   - Referencia: <https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/>
 - **Resolvedor recursivo** (resolvedor, resolver). *Concepto.* Servidor DNS que hace por el cliente todas las consultas, desde la raíz hasta el servidor autoritativo, y guarda las respuestas en caché durante su TTL.
@@ -952,16 +988,26 @@ Total: 499 términos.
   - Referencia: <https://man7.org/linux/man-pages/man7/signal.7.html>
 - **Señales doradas** (golden signals, cuatro señales doradas). *Métrica.* Las cuatro métricas que el libro de SRE de Google recomienda vigilar en un servicio de cara al usuario: latencia, tráfico, errores y saturación.
   - Referencia: <https://sre.google/sre-book/monitoring-distributed-systems/>
+- **Serena**. *Técnica.* Conjunto de herramientas MCP que da a los agentes búsqueda y edición a nivel de símbolo apoyándose en servidores de lenguaje (más de 40 lenguajes). SolidLSP tiene licencia MIT y el resto, GPL-3.0 o posterior.
+  - Usar cuando: Sabes qué símbolo buscas y necesitas precisión, por ejemplo para renombrar o cambiar una firma.
+  - No usar cuando: No sabes cómo se llama lo que buscas.
+  - Referencia: <https://github.com/oraios/serena>
 - **Service** (Services). *Concepto.* Objeto que da un nombre DNS y una IP estables a un conjunto de pods seleccionados por etiquetas y reparte el tráfico entre los que están listos.
   - Referencia: <https://kubernetes.io/docs/concepts/services-networking/service/>
 - **Servicio de dominio** (domain service). *Técnica.* Operación del dominio que no pertenece de forma natural a ninguna entidad ni objeto valor, como calcular un precio que depende de varios agregados.
   - Referencia: <https://www.domainlanguage.com/ddd/reference/>
 - **Servidor de autorización** (authorization server, proveedor de identidad, IdP). *Concepto.* Servidor que autentica al usuario, obtiene su consentimiento y emite los tokens. Keycloak y Microsoft Entra ID son ejemplos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc6749>
+- **Servidor de lenguaje** (servidores de lenguaje, language server). *Técnica.* Proceso que analiza el código de un lenguaje y responde a preguntas sobre sus símbolos (definiciones, referencias, implementaciones, errores). Es lo que usa un editor para «ir a la definición».
+  - Referencia: <https://microsoft.github.io/language-server-protocol/>
 - **Servidor de recursos**. *Concepto.* Servidor que aloja los recursos protegidos (una API) y acepta peticiones con un token de acceso válido.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc6749>
 - **Servidor de recursos de Spring Security** (oauth2ResourceServer, resource server). *Técnica.* Soporte de Spring Security para APIs que aceptan tokens Bearer: valida firma, emisor, caducidad y audiencia de los JWT, y convierte sus claims en autoridades.
   - Referencia: <https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html>
+- **Servidor MCP de código** (servidores MCP de código, índice del código). *Técnica.* Servidor del Model Context Protocol que prepara el código antes (lo empaqueta, lo analiza o lo indexa) y expone herramientas para que el agente pida solo lo que necesita en lugar de leer ficheros enteros.
+  - Usar cuando: El agente gasta muchos tokens explorando un repositorio mediano o grande, o lo explora de nuevo en cada sesión.
+  - No usar cuando: El proyecto es tan pequeño que leerlo cuesta menos que mantener un índice.
+  - Referencia: <https://modelcontextprotocol.io/docs/getting-started/intro>
 - **set -e** (errexit, set -euo pipefail). *Técnica.* Opción de bash que termina el script cuando un comando falla. Tiene excepciones importantes, como los comandos dentro de un if o a la izquierda de && o ||, incluidas las funciones llamadas ahí.
   - Referencia: <https://tiswww.case.edu/php/chet/bash/bashref.html#The-Set-Builtin>
 - **setuid** (bit setuid). *Concepto.* Permiso especial (la s en rwsr-xr-x) por el que un programa se ejecuta con la identidad de su propietario, no de quien lo lanza. passwd lo usa para poder escribir en /etc/shadow.
@@ -1065,6 +1111,10 @@ Total: 499 términos.
   - Referencia: <https://tiswww.case.edu/php/chet/bash/bashref.html#Bourne-Shell-Builtins>
 - **Traza** (trace, traza distribuida). *Concepto.* Recorrido de una petición por todos los servicios que atraviesa, formado por spans con un mismo identificador de traza.
   - Referencia: <https://opentelemetry.io/docs/concepts/signals/traces/>
+- **Tree-sitter**. *Técnica.* Generador de analizadores sintácticos incrementales que convierte el código de muchos lenguajes en su árbol sintáctico. Lo usan las herramientas del tema para comprimir, trocear o construir grafos de código.
+  - Referencia: <https://tree-sitter.github.io/tree-sitter/>
+- **Troceado por árbol sintáctico** (troceado). *Técnica.* División del código en fragmentos que coinciden con unidades del lenguaje (funciones, clases, módulos) a partir de su árbol sintáctico, para que cada fragmento tenga sentido por sí mismo.
+  - Referencia: <https://github.com/zilliztech/claude-context>
 - **tsc** (compilador de TypeScript). *Técnica.* Compilador y comprobador de tipos de TypeScript. Desde TypeScript 7 es una versión nativa escrita en Go, unas diez veces más rápida.
   - Referencia: <https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/>
 - **tsconfig.json** (strict, noUncheckedIndexedAccess). *Técnica.* Fichero de configuración del compilador de TypeScript: módulos, rigor de la comprobación y ficheros incluidos.

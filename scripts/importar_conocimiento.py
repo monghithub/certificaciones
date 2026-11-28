@@ -74,6 +74,21 @@ def reubicar(p: dict, destino: int) -> None:
         p["distractores"] = dict(sorted(d.items()))
 
 
+EXTRAS = ("ejemplos.md", "errores.md", "practica.md")
+
+
+def bajar_encabezados(texto: str) -> str:
+    """Baja un nivel los encabezados (# -> ##) fuera de los bloques de código, para anexar un fichero a la lección."""
+    salida, en_bloque = [], False
+    for linea in texto.splitlines():
+        if linea.lstrip().startswith("```"):
+            en_bloque = not en_bloque
+        elif not en_bloque and re.match(r"#{1,5} ", linea):
+            linea = "#" + linea
+        salida.append(linea)
+    return "\n".join(salida) + "\n"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("origen", type=Path)
@@ -96,6 +111,7 @@ def main() -> int:
 
     validador = Draft202012Validator(json.loads((RAIZ / "schemas" / "pregunta.schema.json").read_text(encoding="utf8")))
     destino: Path = args.destino
+    previos = [d for d in (destino / "modulos").iterdir() if re.match(r"\d\d-", d.name)] if (destino / "modulos").is_dir() else []
     if (destino / "modulos").exists():
         shutil.rmtree(destino / "modulos")
     (destino / "modulos").mkdir(parents=True)
@@ -105,8 +121,15 @@ def main() -> int:
     redirigir: dict[str, str] = {}  # id de una entrada fusionada -> id de la que se queda
     omitidas, repetidas, invalidas, total = 0, 0, [], 0
     enunciados: set[str] = set()
-    modulo_de = {t["slug"]: f"{n:02d}-{t['slug']}" for n, t in enumerate(temas)}
-    for n, t in enumerate(temas):
+    # Cada tema conserva el número que ya tenía (el progreso de lectura se guarda por módulo) y los nuevos toman los
+    # siguientes libres; la consola los ordena por área para el índice.
+    numero = {d.name.split("-", 1)[1]: int(d.name[:2]) for d in previos}
+    for t in temas:
+        if t["slug"] not in numero:
+            numero[t["slug"]] = max(numero.values(), default=-1) + 1
+    modulo_de = {t["slug"]: f"{numero[t['slug']]:02d}-{t['slug']}" for t in temas}
+    for t in temas:
+        n = numero[t["slug"]]
         mod = destino / "modulos" / modulo_de[t["slug"]]
         mod.mkdir()
         requisitos = [modulo_de[r] for r in t.get("requisitos") or () if r in modulo_de]  # los planificados no existen aún
@@ -115,9 +138,13 @@ def main() -> int:
         repaso, seq = [], 0
         for lec in sorted(p for p in (t["_dir"] / "lecciones").iterdir() if p.is_dir()):
             (mod / lec.name).mkdir()
-            texto = (lec / "README.md").read_text(encoding="utf8")  # enlaces de cajas: «lección/teoria» -> «módulo/lección»
-            texto = re.sub(r"^(\s*seccion:\s*)([a-z0-9-]+)/teoria", lambda m: f"{m.group(1)}{mod.name}/{m.group(2)}",
-                           texto, flags=re.M)
+            texto = (lec / "README.md").read_text(encoding="utf8")
+            for extra in EXTRAS:  # ejemplos, errores y práctica van detrás de la teoría, en la misma sección
+                if (lec / extra).is_file():
+                    texto = texto.rstrip("\n") + "\n\n" + bajar_encabezados((lec / extra).read_text(encoding="utf8"))
+            # enlaces de cajas: «lección/teoria» (o ejemplos, errores, practica) -> «módulo/lección»
+            texto = re.sub(r"^(\s*seccion:\s*)([a-z0-9-]+)/(?:teoria|ejemplos|errores|practica)\b",
+                           lambda m: f"{m.group(1)}{mod.name}/{m.group(2)}", texto, flags=re.M)
             (mod / lec.name / "README.md").write_text(texto, encoding="utf8")
             ej = lec / "ejercicios.yaml"
             for e in (yaml.safe_load(ej.read_text(encoding="utf8")) or []) if ej.is_file() else []:

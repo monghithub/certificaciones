@@ -128,3 +128,25 @@ Por eso el nombre alternativo, y más descriptivo, es **puertos y adaptadores**.
 
 - Alistair Cockburn, [Hexagonal architecture](https://alistair.cockburn.us/hexagonal-architecture/) (artículo original de 2005).
 - Martin Fowler, [Presentation Domain Data Layering](https://martinfowler.com/bliki/PresentationDomainDataLayering.html), sobre las capas clásicas.
+
+## Errores comunes
+
+### «Hexagonal significa tener seis capas»
+
+No. El número de lados es un recurso de dibujo para tener sitio donde poner puertos. Lo que importa es la separación entre dentro (la aplicación) y fuera (todo lo demás). Puede haber dos puertos o diez.
+
+### «El puerto es el controlador REST»
+
+El controlador es un **adaptador** de entrada: traduce HTTP. El puerto es la interfaz que el controlador llama (`ReservarSala`), y no sabe nada de HTTP. Si mañana la misma operación llega por una cola de mensajes, se escribe otro adaptador y el puerto no cambia.
+
+### «Leer de la base de datos es un puerto de entrada, porque entran datos»
+
+La dirección de los datos no decide el tipo de puerto. Lo decide quién inicia la conversación. La aplicación pide los datos, así que es un puerto de **salida**.
+
+### «Hexagonal es lo mismo que separar en carpetas controller, service y repository»
+
+Esa separación es la arquitectura en capas de siempre. La diferencia está en **quién define las interfaces**: en hexagonal, el puerto `Salas` lo define la aplicación con sus palabras, y la infraestructura lo implementa. En una arquitectura en capas típica, el servicio depende directamente del repositorio de la tecnología de persistencia.
+
+### «Con hexagonal ya no hay base de datos que probar»
+
+Las reglas de negocio se prueban sin base de datos, pero los adaptadores siguen necesitando sus propias pruebas de integración contra la tecnología real. Hexagonal no elimina esas pruebas: las separa.

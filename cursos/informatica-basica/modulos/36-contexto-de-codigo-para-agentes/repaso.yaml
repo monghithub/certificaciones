@@ -1,0 +1,1095 @@
+- id: R36-001
+  dominio: 9
+  tarea: '1.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Por qué un agente de programación sin ayuda gasta muchos tokens al trabajar en un repositorio?
+  opciones:
+  - id: a
+    texto: Porque el modelo se entrena de nuevo con el repositorio en cada sesión
+  - id: b
+    texto: Porque cada vez que necesita algo lo lee, y lo leído ocupa la ventana de contexto
+  - id: c
+    texto: Porque los tokens de salida se cobran por cada fichero del repositorio
+  - id: d
+    texto: Porque descarga las dependencias del proyecto en su contexto
+  correctas:
+  - b
+  explicacion: El agente no conoce el repositorio; lo explora listando, buscando y abriendo ficheros, y todo lo que abre entra
+    como tokens de entrada.
+  distractores:
+    a: El modelo no se reentrena; solo lee lo que se le pasa en el contexto.
+    c: Lo que cuesta es sobre todo lo que se lee (entrada), no una tarifa por fichero.
+    d: Las dependencias no se cargan en el contexto salvo que el agente abra sus ficheros.
+  referencia: https://github.com/elara-labs/code-context-engine
+- id: R36-002
+  dominio: 9
+  tarea: '1.1'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué problemas causa llenar la ventana de contexto con código que no hace falta?
+  opciones:
+  - id: a
+    texto: Cada paso del agente cuesta más tokens
+  - id: b
+    texto: Queda menos sitio para la tarea y el razonamiento
+  - id: c
+    texto: El modelo tiene que encontrar lo relevante entre más ruido
+  - id: d
+    texto: El código del repositorio se modifica sin permiso
+  - id: e
+    texto: El repositorio deja de compilar
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Leer de más encarece cada paso, reduce el espacio útil y dificulta que el modelo se centre en lo importante.
+  distractores:
+    d: Leer no modifica nada; los cambios los hace el agente con herramientas de edición.
+    e: La lectura no afecta a la compilación.
+  referencia: https://github.com/elara-labs/code-context-engine
+- id: R36-003
+  dominio: 9
+  tarea: '1.2'
+  tipo: matching
+  dificultad: media
+  enunciado: Relaciona cada estrategia con la idea que la define.
+  prompts:
+  - id: '1'
+    texto: Empaquetar el repositorio
+  - id: '2'
+    texto: Navegar por símbolos
+  - id: '3'
+    texto: Consultar un grafo de código
+  - id: '4'
+    texto: Buscar por significado
+  opciones:
+  - id: a
+    texto: Todo el proyecto en un único fichero
+  - id: b
+    texto: Preguntar a un servidor de lenguaje por definiciones y referencias
+  - id: c
+    texto: Nodos y relaciones como «llama a» o «importa»
+  - id: d
+    texto: Fragmentos con embeddings que se comparan con la pregunta
+  - id: e
+    texto: Reentrenar el modelo con el código
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: Cada estrategia prepara el código de una forma distinta para que el agente pida solo lo necesario.
+  distractores:
+    e: Ninguna herramienta del tema reentrena el modelo.
+  referencia: https://arxiv.org/abs/2603.27277
+- id: R36-004
+  dominio: 9
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Quieres encontrar «dónde se reintentan los cobros fallidos», pero no sabes cómo se llama la función. ¿Qué estrategia
+    encaja mejor?
+  opciones:
+  - id: a
+    texto: Buscar por significado, porque encuentra código parecido a la descripción aunque no comparta palabras
+  - id: b
+    texto: Navegar por símbolos, porque da referencias exactas
+  - id: c
+    texto: Empaquetar el repositorio y leerlo entero
+  - id: d
+    texto: Consultar el grafo por el nombre de la función
+  correctas:
+  - a
+  explicacion: La búsqueda semántica compara la pregunta en lenguaje natural con los fragmentos indexados; no necesita el
+    nombre.
+  distractores:
+    b: Para navegar por símbolos hay que saber qué símbolo buscar.
+    c: Funciona, pero es justo lo que se quiere evitar.
+    d: El grafo responde bien a preguntas de estructura cuando ya sabes el símbolo de partida.
+  referencia: https://github.com/zilliztech/claude-context
+- id: R36-005
+  dominio: 9
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Vas a renombrar un método usado en cuarenta sitios. ¿Qué estrategia da los usos más fiables?
+  opciones:
+  - id: a
+    texto: Buscar por significado
+  - id: b
+    texto: Navegar por símbolos con un servidor de lenguaje
+  - id: c
+    texto: Empaquetar el repositorio comprimido
+  - id: d
+    texto: Buscar el nombre como texto con grep
+  correctas:
+  - b
+  explicacion: El servidor de lenguaje resuelve las referencias como el editor, distinguiendo el método de otros con el mismo
+    nombre.
+  distractores:
+    a: Devuelve fragmentos parecidos, no la lista exacta de referencias.
+    c: Al comprimir se quitan los cuerpos, justo donde están las llamadas.
+    d: Encuentra el texto, también en comentarios y en métodos homónimos de otras clases.
+  referencia: https://oraios.github.io/serena/01-about/035_tools.html
+- id: R36-006
+  dominio: 9
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cómo se conectan casi todas las herramientas del tema con el agente?
+  opciones:
+  - id: a
+    texto: Sustituyendo al modelo de lenguaje del agente
+  - id: b
+    texto: Como extensiones del navegador
+  - id: c
+    texto: Como servidores MCP que exponen herramientas que el agente puede invocar
+  - id: d
+    texto: Como un proxy que reescribe las peticiones a la API del modelo
+  correctas:
+  - c
+  explicacion: El agente descubre las herramientas del servidor al arrancar y decide cuándo usarlas, igual que usa grep o
+    la lectura de ficheros.
+  distractores:
+    a: El modelo sigue siendo el mismo; las herramientas solo le dan mejor contexto.
+    b: Funcionan junto al agente, no en el navegador.
+    d: No intervienen en las llamadas a la API; el agente las invoca como herramientas.
+  referencia: https://modelcontextprotocol.io/docs/getting-started/intro
+- id: R36-007
+  dominio: 9
+  tarea: '1.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Code Context Engine anuncia un 94 % de ahorro. Según su propio README, ¿por qué el ahorro real con un agente
+    será menor?
+  opciones:
+  - id: a
+    texto: Porque la cifra se midió con un modelo distinto
+  - id: b
+    texto: Porque solo funciona con repositorios de Python
+  - id: c
+    texto: Porque el índice caduca a los siete días
+  - id: d
+    texto: Porque se compara con leer los ficheros completos, y un agente ya usa grep y lecturas parciales
+  correctas:
+  - d
+  explicacion: El punto de comparación importa. Frente a un agente que ya lee solo trozos, el margen de mejora es menor.
+  distractores:
+    a: La advertencia del README es sobre el punto de comparación, no sobre el modelo.
+    b: Indexa muchos lenguajes, y la cifra se dio con varios repositorios.
+    c: Lo que se guarda en caché unos días es la página de precios para estimar costes, no el índice.
+  referencia: https://github.com/elara-labs/code-context-engine
+- id: R36-008
+  dominio: 9
+  tarea: '1.4'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena los pasos para medir qué te ahorra una herramienta de contexto en tu repositorio.
+  opciones:
+  - id: a
+    texto: Elegir de 5 a 10 preguntas reales sobre el código
+  - id: b
+    texto: Hacerlas sin la herramienta y apuntar tokens y aciertos
+  - id: c
+    texto: Repetirlas con la herramienta en una sesión nueva
+  - id: d
+    texto: Comparar tokens y calidad de las respuestas
+  correctas:
+  - a
+  - b
+  - c
+  - d
+  explicacion: Medir con tus preguntas y en una sesión limpia evita que el agente reaproveche lo leído; y sin mirar los aciertos,
+    ahorrar tokens no dice nada.
+  referencia: https://arxiv.org/abs/2603.27277
+- id: R36-009
+  dominio: 9
+  tarea: '1.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En el artículo de codebase-memory-mcp, ¿qué resultado obtuvo su grafo frente a un agente que explora ficheros?
+  opciones:
+  - id: a
+    texto: Más aciertos y más tokens
+  - id: b
+    texto: Algo menos de aciertos (83 % frente a 92 %) con diez veces menos tokens
+  - id: c
+    texto: Los mismos aciertos con la mitad de tokens
+  - id: d
+    texto: No midieron los aciertos, solo los tokens
+  correctas:
+  - b
+  explicacion: Es el ejemplo del tema de por qué se miden juntos ahorro y calidad.
+  distractores:
+    a: El grafo usó muchos menos tokens, no más.
+    c: El ahorro fue de unas diez veces, y la calidad bajó algo.
+    d: El artículo compara la calidad de las respuestas además de los tokens y las llamadas.
+  referencia: https://arxiv.org/abs/2603.27277
+- id: R36-010
+  dominio: 9
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué genera Repomix por defecto al ejecutarlo en un repositorio?
+  opciones:
+  - id: a
+    texto: Un índice vectorial en una base de datos local
+  - id: b
+    texto: Un grafo de llamadas en SQLite
+  - id: c
+    texto: Un único fichero XML con la estructura, el contenido de los ficheros y el recuento de tokens
+  - id: d
+    texto: Un servidor de lenguaje para el editor
+  correctas:
+  - c
+  explicacion: Repomix empaqueta el repositorio en repomix-output.xml (por defecto) pensado para pasárselo a un modelo.
+  distractores:
+    a: Eso hacen las herramientas de búsqueda semántica, no Repomix.
+    b: Eso hace un grafo de código como codebase-memory-mcp.
+    d: Eso es lo que usa Serena para navegar por símbolos.
+  referencia: https://github.com/yamadashy/repomix
+- id: R36-011
+  dominio: 9
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Para qué situación encaja mejor un repositorio empaquetado?
+  opciones:
+  - id: a
+    texto: Renombrar un método en todo el proyecto
+  - id: b
+    texto: Encontrar quién llama a una función
+  - id: c
+    texto: Mantener un índice que se actualiza con cada cambio
+  - id: d
+    texto: Dar una foto completa del proyecto a un modelo que no puede leer tu disco
+  correctas:
+  - d
+  explicacion: Es la estrategia más sencilla para pasar el proyecto entero de una vez, por ejemplo a un chat web.
+  distractores:
+    a: Para renombrar hacen falta referencias exactas, que da un servidor de lenguaje.
+    b: Las llamadas se encuentran mejor con un grafo o un servidor de lenguaje.
+    c: El paquete es una foto fija; no se actualiza solo.
+  referencia: https://github.com/yamadashy/repomix
+- id: R36-012
+  dominio: 9
+  tarea: '2.2'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué ficheros de exclusión respeta Repomix?
+  opciones:
+  - id: a
+    texto: .gitignore
+  - id: b
+    texto: .ignore
+  - id: c
+    texto: .repomixignore
+  - id: d
+    texto: .dockerignore
+  - id: e
+    texto: .npmrc
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Además puedes afinar con --include y --ignore.
+  distractores:
+    d: Es para el contexto de construcción de Docker; Repomix no lo cita entre sus exclusiones.
+    e: Es configuración de npm, no un fichero de exclusión.
+  referencia: https://github.com/yamadashy/repomix
+- id: R36-013
+  dominio: 9
+  tarea: '2.2'
+  tipo: matching
+  dificultad: media
+  enunciado: Relaciona cada necesidad con la opción de Repomix.
+  prompts:
+  - id: '1'
+    texto: Quedarme solo con el código TypeScript y la documentación
+  - id: '2'
+    texto: Analizar un repositorio de GitHub sin clonarlo a mano
+  - id: '3'
+    texto: Que lo lea cómodamente una persona
+  - id: '4'
+    texto: Quitar los cuerpos de las funciones
+  opciones:
+  - id: a
+    texto: --include "src/**/*.ts,**/*.md"
+  - id: b
+    texto: --remote
+  - id: c
+    texto: --style markdown
+  - id: d
+    texto: --compress
+  - id: e
+    texto: --mcp
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: Son las opciones principales para decidir qué entra, de dónde y en qué forma.
+  distractores:
+    e: Arranca Repomix como servidor MCP; no cambia el contenido del paquete.
+  referencia: https://github.com/yamadashy/repomix
+- id: R36-014
+  dominio: 9
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué hace la opción --compress?
+  opciones:
+  - id: a
+    texto: Comprime el fichero de salida con gzip
+  - id: b
+    texto: Elimina los comentarios y deja el código intacto
+  - id: c
+    texto: Usa Tree-sitter para conservar elementos clave como clases, funciones y firmas, y quitar las implementaciones
+  - id: d
+    texto: Resume cada fichero con un modelo de lenguaje
+  correctas:
+  - c
+  explicacion: Conserva la forma del código con menos tokens, a costa de perder la lógica de dentro de las funciones.
+  distractores:
+    a: No es compresión de ficheros; el resultado sigue siendo texto legible.
+    b: Lo que quita son sobre todo los cuerpos de las implementaciones.
+    d: No usa ningún modelo; es análisis sintáctico.
+  referencia: https://github.com/yamadashy/repomix
+- id: R36-015
+  dominio: 9
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Con un paquete hecho con --compress, ¿qué pregunta es la más difícil de responder?
+  opciones:
+  - id: a
+    texto: ¿Qué clases implementan la interfaz Pago?
+  - id: b
+    texto: ¿Qué módulos tiene el proyecto?
+  - id: c
+    texto: ¿Qué parámetros recibe el método procesar?
+  - id: d
+    texto: ¿Desde qué funciones se llama a cobrar?
+  correctas:
+  - d
+  explicacion: Las llamadas a una función están dentro de los cuerpos de otras, que la compresión elimina.
+  distractores:
+    a: Las declaraciones de clases e interfaces se conservan.
+    b: La estructura de módulos se conserva.
+    c: Las firmas se conservan.
+  referencia: https://github.com/yamadashy/repomix
+- id: R36-016
+  dominio: 9
+  tarea: '2.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué papel tiene Secretlint dentro de Repomix?
+  opciones:
+  - id: a
+    texto: Deja fuera ficheros que parecen contener credenciales
+  - id: b
+    texto: Comprueba el estilo del código
+  - id: c
+    texto: Cifra el fichero de salida
+  - id: d
+    texto: Firma el paquete para verificar su origen
+  correctas:
+  - a
+  explicacion: Es una red de seguridad para no compartir secretos con un modelo; no sustituye a revisar qué se comparte.
+  distractores:
+    b: Secretlint busca credenciales, no problemas de estilo.
+    c: El paquete no se cifra.
+    d: No firma nada.
+  referencia: https://github.com/yamadashy/repomix
+- id: R36-017
+  dominio: 9
+  tarea: '2.4'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué es cierto de Repomix como servidor MCP?
+  opciones:
+  - id: a
+    texto: Se arranca con repomix --mcp
+  - id: b
+    texto: Puede empaquetar un directorio local o un repositorio remoto a petición del agente
+  - id: c
+    texto: Permite buscar dentro del paquete en lugar de leerlo entero
+  - id: d
+    texto: Edita el código del repositorio
+  - id: e
+    texto: Necesita una clave de API de embeddings
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Herramientas como pack_codebase, pack_remote_repository y grep_repomix_output permiten empaquetar y consultar.
+  distractores:
+    d: Es una herramienta de lectura; no edita código.
+    e: No usa embeddings.
+  referencia: https://github.com/yamadashy/repomix
+- id: R36-018
+  dominio: 9
+  tarea: '3.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué diferencia hay entre buscar cobrar con grep y pedir sus referencias a un servidor de lenguaje?
+  opciones:
+  - id: a
+    texto: grep es más preciso porque recorre cada fichero del proyecto
+  - id: b
+    texto: 'Ninguna: los dos buscan el mismo texto'
+  - id: c
+    texto: El servidor de lenguaje resuelve el símbolo concreto; grep encuentra texto, incluidos comentarios y homónimos
+  - id: d
+    texto: El servidor de lenguaje solo funciona con ficheros abiertos en el editor
+  correctas:
+  - c
+  explicacion: El servidor analiza el código y sabe qué cobrar es cuál; grep solo compara caracteres.
+  distractores:
+    a: Leer todo no lo hace más preciso; devuelve también lo que no es una referencia.
+    b: grep busca texto; el servidor busca símbolos resueltos.
+    d: Analiza el proyecto, no solo los ficheros abiertos.
+  referencia: https://microsoft.github.io/language-server-protocol/
+- id: R36-019
+  dominio: 9
+  tarea: '3.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué estandariza el Language Server Protocol?
+  opciones:
+  - id: a
+    texto: La comunicación entre agentes y modelos de lenguaje
+  - id: b
+    texto: El formato de los ficheros de código
+  - id: c
+    texto: La forma de compilar los proyectos
+  - id: d
+    texto: La conversación entre un editor (o un agente) y un servidor que analiza un lenguaje
+  correctas:
+  - d
+  explicacion: Gracias al LSP, un mismo servidor de lenguaje sirve a cualquier cliente que lo hable.
+  distractores:
+    a: Esa conexión la estandariza MCP, no LSP.
+    b: El formato del código lo define cada lenguaje.
+    c: La compilación es cosa de las herramientas de cada lenguaje.
+  referencia: https://microsoft.github.io/language-server-protocol/
+- id: R36-020
+  dominio: 9
+  tarea: '3.2'
+  tipo: matching
+  dificultad: media
+  enunciado: Relaciona cada herramienta de Serena con su uso.
+  prompts:
+  - id: '1'
+    texto: get_symbols_overview
+  - id: '2'
+    texto: find_referencing_symbols
+  - id: '3'
+    texto: rename_symbol
+  - id: '4'
+    texto: write_memory
+  opciones:
+  - id: a
+    texto: Ver qué símbolos hay en un fichero sin leerlo entero
+  - id: b
+    texto: Listar qué símbolos usan uno dado
+  - id: c
+    texto: Renombrar un símbolo en todo el proyecto con el servidor de lenguaje
+  - id: d
+    texto: Guardar notas del proyecto para otras sesiones
+  - id: e
+    texto: Descargar dependencias del proyecto
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: Orientarse, encontrar usos, editar con precisión y recordar entre sesiones.
+  distractores:
+    e: Serena no gestiona dependencias.
+  referencia: https://oraios.github.io/serena/01-about/035_tools.html
+- id: R36-021
+  dominio: 9
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué las herramientas básicas de Serena (read_file, list_dir, search_for_pattern) suelen ir desactivadas
+    en Claude Code?
+  opciones:
+  - id: a
+    texto: Porque no funcionan dentro de un contenedor
+  - id: b
+    texto: Porque Claude Code ya tiene sus propias herramientas para eso
+  - id: c
+    texto: Porque necesitan una licencia de pago
+  - id: d
+    texto: Porque modifican ficheros sin permiso
+  correctas:
+  - b
+  explicacion: El contexto claude-code expone sobre todo lo que el agente no tiene, como las herramientas de símbolos.
+  distractores:
+    a: No es una limitación de contenedores.
+    c: La parte de pago es el plugin de JetBrains, no estas herramientas.
+    d: Son herramientas de lectura y búsqueda.
+  referencia: https://github.com/oraios/serena
+- id: R36-022
+  dominio: 9
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cuál es la licencia de Serena?
+  opciones:
+  - id: a
+    texto: MIT para todo el proyecto
+  - id: b
+    texto: Apache 2.0
+  - id: c
+    texto: 'Por componentes: SolidLSP con MIT y el resto con GPL-3.0 o posterior'
+  - id: d
+    texto: Comercial, con prueba gratuita
+  correctas:
+  - c
+  explicacion: Una distribución que combine ambos componentes queda sujeta a la GPL en su conjunto.
+  distractores:
+    a: Solo SolidLSP es MIT.
+    b: No usa Apache 2.0.
+    d: Lo comercial es el plugin de JetBrains, que es opcional.
+  referencia: https://github.com/oraios/serena
+- id: R36-023
+  dominio: 9
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cómo recomienda instalar Serena su documentación?
+  opciones:
+  - id: a
+    texto: Descargando un binario compilado en Go
+  - id: b
+    texto: Desde un marketplace de servidores MCP
+  - id: c
+    texto: Con npm install -g serena
+  - id: d
+    texto: 'Con uv: uv tool install -p 3.13 serena-agent'
+  correctas:
+  - d
+  explicacion: uv es el único requisito previo, y la documentación pide expresamente no instalarla desde un marketplace.
+  distractores:
+    a: No se distribuye como binario de Go.
+    b: La documentación lo desaconseja.
+    c: Serena es una herramienta Python, no un paquete npm.
+  referencia: https://oraios.github.io/serena/02-usage/010_installation.html
+- id: R36-024
+  dominio: 9
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué hace --project-from-cwd al registrar Serena en Claude Code?
+  opciones:
+  - id: a
+    texto: Activa el proyecto más cercano al directorio actual que tenga .serena/project.yml o .git
+  - id: b
+    texto: Copia el proyecto a la carpeta de Serena
+  - id: c
+    texto: Indexa cada repositorio que haya en el disco
+  - id: d
+    texto: Crea un proyecto nuevo vacío
+  correctas:
+  - a
+  explicacion: Permite un registro global que se adapta al proyecto en el que abras el agente.
+  distractores:
+    b: No copia nada; trabaja sobre el directorio.
+    c: Solo activa el proyecto del directorio actual.
+    d: Activa uno existente; para crear están los comandos serena project.
+  referencia: https://oraios.github.io/serena/02-usage/030_clients.html
+- id: R36-025
+  dominio: 9
+  tarea: '3.4'
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: ¿En qué situaciones conviene navegar por símbolos?
+  opciones:
+  - id: a
+    texto: Cambiar la firma de un método usado en muchos sitios
+  - id: b
+    texto: Entender una clase grande sin leerla entera
+  - id: c
+    texto: Renombrar una función en un proyecto Java
+  - id: d
+    texto: Encontrar código a partir de una descripción, sin saber su nombre
+  - id: e
+    texto: Resumir la arquitectura de todo el proyecto
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Brilla cuando sabes qué símbolo buscas y necesitas precisión.
+  distractores:
+    d: Sin nombre no hay símbolo que buscar; ahí encaja la búsqueda semántica.
+    e: Para la vista de conjunto encaja mejor un grafo o un resumen.
+  referencia: https://github.com/oraios/serena
+- id: R36-026
+  dominio: 9
+  tarea: '3.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un proyecto no compila porque le faltan dependencias. ¿Qué cabe esperar de Serena?
+  opciones:
+  - id: a
+    texto: Funciona igual, porque no analiza tipos
+  - id: b
+    texto: Se niega a arrancar
+  - id: c
+    texto: Que algunas referencias falten, porque el servidor de lenguaje no puede resolverlas
+  - id: d
+    texto: Que instale las dependencias automáticamente
+  correctas:
+  - c
+  explicacion: Las respuestas dependen del análisis del servidor de lenguaje; sin dependencias, resuelve peor.
+  distractores:
+    a: Precisamente se apoya en el análisis del lenguaje.
+    b: Arranca, pero con un análisis incompleto.
+    d: No gestiona dependencias.
+  referencia: https://oraios.github.io/serena/02-usage/010_installation.html
+- id: R36-027
+  dominio: 9
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: En un grafo de código, ¿qué son normalmente las aristas?
+  opciones:
+  - id: a
+    texto: Los ficheros del repositorio
+  - id: b
+    texto: Los commits del historial
+  - id: c
+    texto: Los embeddings de cada función
+  - id: d
+    texto: Relaciones como «llama a», «importa» o «hereda de»
+  correctas:
+  - d
+  explicacion: Los nodos son ficheros, clases, funciones o recursos; las aristas, las relaciones entre ellos.
+  distractores:
+    a: Los ficheros son nodos.
+    b: El historial no es la estructura del grafo.
+    c: Los embeddings son propios de la búsqueda semántica.
+  referencia: https://arxiv.org/abs/2603.27277
+- id: R36-028
+  dominio: 9
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué papel tiene Tree-sitter al construir el grafo?
+  opciones:
+  - id: a
+    texto: Analiza cada fichero y produce su árbol sintáctico, del que salen nodos y aristas
+  - id: b
+    texto: Genera los embeddings
+  - id: c
+    texto: Guarda el grafo en disco
+  - id: d
+    texto: Responde a las preguntas del agente
+  correctas:
+  - a
+  explicacion: Tree-sitter es el analizador sintáctico; el almacenamiento y las consultas son de otras piezas.
+  distractores:
+    b: No genera embeddings.
+    c: El almacenamiento es SQLite.
+    d: Las preguntas las responde el servidor MCP con el grafo, y las interpreta el agente.
+  referencia: https://tree-sitter.github.io/tree-sitter/
+- id: R36-029
+  dominio: 9
+  tarea: '4.2'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué es cierto de codebase-memory-mcp?
+  opciones:
+  - id: a
+    texto: Se distribuye como un único binario con licencia MIT
+  - id: b
+    texto: Guarda el grafo en SQLite, en local
+  - id: c
+    texto: 'No incluye ningún modelo de lenguaje: la inteligencia la pone el agente'
+  - id: d
+    texto: Envía el código a un servicio en la nube para indexarlo
+  - id: e
+    texto: Necesita una clave de API para funcionar
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Todo el procesamiento es local y el código no sale del equipo.
+  distractores:
+    d: Indexa en local.
+    e: No necesita ninguna clave para indexar ni consultar.
+  referencia: https://github.com/DeusData/codebase-memory-mcp
+- id: R36-030
+  dominio: 9
+  tarea: '4.2'
+  tipo: matching
+  dificultad: media
+  enunciado: Relaciona cada herramienta de codebase-memory-mcp con su uso.
+  prompts:
+  - id: '1'
+    texto: get_architecture
+  - id: '2'
+    texto: trace_path
+  - id: '3'
+    texto: detect_changes
+  - id: '4'
+    texto: get_code_snippet
+  opciones:
+  - id: a
+    texto: 'Vista general del repositorio: lenguajes, paquetes, rutas y puntos calientes'
+  - id: b
+    texto: Seguir llamadas o caminos entre servicios
+  - id: c
+    texto: Llevar un git diff a los símbolos afectados y su radio de impacto
+  - id: d
+    texto: Leer el código de una función por su nombre cualificado
+  - id: e
+    texto: Generar pruebas unitarias
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: Orientarse, seguir la estructura, medir el impacto y leer solo lo necesario.
+  distractores:
+    e: No genera código ni pruebas.
+  referencia: https://github.com/DeusData/codebase-memory-mcp
+- id: R36-031
+  dominio: 9
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cómo se indexa un repositorio desde la terminal con codebase-memory-mcp?
+  opciones:
+  - id: a
+    texto: 'No se puede: solo lo indexa el agente'
+  - id: b
+    texto: codebase-memory-mcp index /ruta/al/repo
+  - id: c
+    texto: git index /ruta/al/repo
+  - id: d
+    texto: codebase-memory-mcp cli index_repository --repo-path /ruta/al/repo
+  correctas:
+  - d
+  explicacion: El subcomando cli ejecuta cualquier herramienta MCP en local, incluida index_repository.
+  distractores:
+    a: El subcomando cli permite usarlo sin agente.
+    b: No hay un subcomando index; se usa cli con la herramienta.
+    c: Git no indexa grafos de código.
+  referencia: https://github.com/DeusData/codebase-memory-mcp
+- id: R36-032
+  dominio: 9
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué la práctica ejecuta el instalador dentro de un contenedor?
+  opciones:
+  - id: a
+    texto: Porque curl … | bash ejecuta un script descargado, y así no toca tu sistema
+  - id: b
+    texto: Porque el binario solo funciona en Docker
+  - id: c
+    texto: Porque el grafo no cabe en el disco del equipo
+  - id: d
+    texto: Porque necesita una GPU
+  correctas:
+  - a
+  explicacion: Ejecutar un script de internet exige confiar en su origen; el contenedor limita su alcance mientras pruebas.
+  distractores:
+    b: Funciona directamente en Linux, macOS y Windows.
+    c: El índice es pequeño; no es un problema de espacio.
+    d: No necesita GPU, porque no incluye modelos.
+  referencia: https://github.com/DeusData/codebase-memory-mcp
+- id: R36-033
+  dominio: 9
+  tarea: '4.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Según su artículo, ¿qué conclusión es correcta sobre el grafo frente a un agente que explora ficheros?
+  opciones:
+  - id: a
+    texto: Es mejor en todo
+  - id: b
+    texto: Es mucho más barato y algo menos preciso en general, pero rinde igual o mejor en preguntas de estructura
+  - id: c
+    texto: No hay diferencia de coste
+  - id: d
+    texto: Es peor en todo, pero más barato
+  correctas:
+  - b
+  explicacion: 83 % de aciertos frente a 92 %, con diez veces menos tokens, e igual o mejor en preguntas propias de un grafo
+    en 19 de 31 lenguajes.
+  distractores:
+    a: En general acertó menos (83 % frente a 92 %).
+    c: Usó unas diez veces menos tokens.
+    d: En preguntas de estructura igualó o superó al explorador en muchos lenguajes.
+  referencia: https://arxiv.org/abs/2603.27277
+- id: R36-034
+  dominio: 9
+  tarea: '4.4'
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: ¿Para qué preguntas encaja un grafo de código?
+  opciones:
+  - id: a
+    texto: ¿Qué se rompe si cambio este método?
+  - id: b
+    texto: ¿Qué rutas HTTP acaban escribiendo en la tabla pagos?
+  - id: c
+    texto: ¿Qué funciones concentran más llamadas?
+  - id: d
+    texto: ¿Por qué este cálculo da un resultado erróneo?
+  - id: e
+    texto: ¿Dónde está el código que hace algo parecido a esta descripción?
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Son preguntas de estructura que se resuelven recorriendo aristas.
+  distractores:
+    d: Hay que leer la lógica de la función, no solo su lugar en el grafo.
+    e: Para descripciones vagas encaja mejor la búsqueda semántica.
+  referencia: https://arxiv.org/abs/2603.27277
+- id: R36-035
+  dominio: 9
+  tarea: '5.1'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena los pasos para indexar código y buscarlo por significado.
+  opciones:
+  - id: a
+    texto: Trocear el código en funciones, clases o módulos con su árbol sintáctico
+  - id: b
+    texto: Calcular el embedding de cada fragmento
+  - id: c
+    texto: Guardar los vectores en un índice
+  - id: d
+    texto: Calcular el embedding de la pregunta y devolver los fragmentos más cercanos
+  correctas:
+  - a
+  - b
+  - c
+  - d
+  explicacion: Es la misma idea que RAG, aplicada al código con fragmentos que respetan su sintaxis.
+  referencia: https://github.com/zilliztech/claude-context
+- id: R36-036
+  dominio: 9
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué se trocea el código por su árbol sintáctico y no cada cierto número de líneas?
+  opciones:
+  - id: a
+    texto: Porque así cada fragmento es una unidad con sentido, como una función o una clase
+  - id: b
+    texto: Porque los modelos de embeddings no aceptan líneas sueltas
+  - id: c
+    texto: Porque es más rápido de calcular
+  - id: d
+    texto: Porque reduce el tamaño de la base de datos a la mitad
+  correctas:
+  - a
+  explicacion: Un fragmento que corta una función por la mitad pierde significado y da peores resultados; por líneas solo
+    se divide lo que no se sabe analizar.
+  distractores:
+    b: Los modelos aceptan cualquier texto; el problema es el sentido del fragmento.
+    c: Analizar la sintaxis no es más rápido que contar líneas.
+    d: El objetivo es la calidad de la búsqueda, no el tamaño.
+  referencia: https://github.com/zilliztech/claude-context
+- id: R36-037
+  dominio: 9
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué búsqueda encuentra mejor la variable de entorno PAYMENT_RETRY_MAX?
+  opciones:
+  - id: a
+    texto: La vectorial, porque entiende el significado
+  - id: b
+    texto: BM25, porque busca coincidencias literales de palabras
+  - id: c
+    texto: Ninguna de las dos puede encontrarla
+  - id: d
+    texto: Solo un grafo de código
+  correctas:
+  - b
+  explicacion: Los nombres exactos, códigos de error y variables son el terreno de la búsqueda por palabras.
+  distractores:
+    a: Los embeddings captan el significado, pero fallan con identificadores exactos.
+    c: BM25 la encuentra; para eso se combina con la vectorial.
+    d: No hace falta un grafo para encontrar un texto literal.
+  referencia: https://github.com/zilliztech/claude-context
+- id: R36-038
+  dominio: 9
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿Qué hace Reciprocal Rank Fusion (RRF) en una búsqueda híbrida?
+  opciones:
+  - id: a
+    texto: Se queda con la lista de la búsqueda vectorial y descarta la otra
+  - id: b
+    texto: Calcula embeddings más precisos
+  - id: c
+    texto: Combina las dos listas de resultados premiando lo que sale arriba en ambas
+  - id: d
+    texto: Elimina los fragmentos duplicados del índice
+  correctas:
+  - c
+  explicacion: Fusiona por posición en cada lista, así que no hace falta que las puntuaciones de BM25 y de los vectores sean
+    comparables.
+  distractores:
+    a: Usa las dos listas, no una.
+    b: No interviene en el cálculo de embeddings.
+    d: Trabaja con los resultados de una consulta, no con el índice.
+  referencia: https://github.com/elara-labs/code-context-engine
+- id: R36-039
+  dominio: 9
+  tarea: '5.3'
+  tipo: matching
+  dificultad: media
+  enunciado: Relaciona cada herramienta con lo que la caracteriza.
+  prompts:
+  - id: '1'
+    texto: Claude Context
+  - id: '2'
+    texto: Code Context Engine
+  - id: '3'
+    texto: open-codebase-index
+  opciones:
+  - id: a
+    texto: Necesita Milvus o Zilliz Cloud como base de datos vectorial
+  - id: b
+    texto: Guarda todo en SQLite local y funciona sin configuración
+  - id: c
+    texto: Motor en Rust con un grafo de llamadas consultable
+  - id: d
+    texto: Empaqueta el repositorio en un fichero XML
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Las tres hacen búsqueda híbrida, pero difieren en infraestructura y en extras.
+  distractores:
+    d: Eso es Repomix.
+  referencia: https://github.com/Helweg/open-codebase-index
+- id: R36-040
+  dominio: 9
+  tarea: '5.3'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué es cierto de Claude Context?
+  opciones:
+  - id: a
+    texto: Hace búsqueda híbrida con BM25 y vectores
+  - id: b
+    texto: Puede usar OpenAI, VoyageAI, Gemini u Ollama para los embeddings
+  - id: c
+    texto: Reindexa de forma incremental con árboles de Merkle
+  - id: d
+    texto: Guarda el índice en un fichero XML
+  - id: e
+    texto: Funciona sin ninguna base de datos
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Es la opción con más infraestructura, pero también la más flexible en proveedores.
+  distractores:
+    d: El índice vive en Milvus o Zilliz Cloud.
+    e: Necesita una base de datos vectorial.
+  referencia: https://github.com/zilliztech/claude-context
+- id: R36-041
+  dominio: 9
+  tarea: '5.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con Claude Context configurado con OPENAI_API_KEY, ¿qué sale de tu equipo?
+  opciones:
+  - id: a
+    texto: 'Nada: todo es local'
+  - id: b
+    texto: Los fragmentos de código, que se envían al proveedor para calcular sus embeddings
+  - id: c
+    texto: Solo las preguntas, pero no el código
+  - id: d
+    texto: Solo el nombre del repositorio
+  correctas:
+  - b
+  explicacion: Para que un servicio externo calcule el embedding de un fragmento, hay que enviárselo. Con Ollama local se
+    evita.
+  distractores:
+    a: Con un proveedor externo, los fragmentos salen para calcular sus embeddings.
+    c: El código también se envía, al indexar.
+    d: Se envía el contenido de los fragmentos.
+  referencia: https://github.com/zilliztech/claude-context
+- id: R36-042
+  dominio: 9
+  tarea: '5.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo quiere preguntas abiertas sobre el código, renombrados seguros y que nada salga de sus equipos. ¿Qué
+    combinación encaja?
+  opciones:
+  - id: a
+    texto: Claude Context con OpenAI y Repomix
+  - id: b
+    texto: Solo Repomix con --compress
+  - id: c
+    texto: Code Context Engine en local y Serena
+  - id: d
+    texto: Solo grep, que ya es local
+  correctas:
+  - c
+  explicacion: CCE resuelve las preguntas abiertas en local y Serena da referencias exactas para renombrar.
+  distractores:
+    a: Con OpenAI, los fragmentos de código salen del equipo.
+    b: El paquete comprimido no sirve para buscar llamadas ni para renombrar.
+    d: grep no busca por significado ni distingue símbolos homónimos.
+  referencia: https://github.com/elara-labs/code-context-engine
+- id: R36-043
+  dominio: 9
+  tarea: '5.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué recomienda open-codebase-index como primera consulta para gastar pocos tokens?
+  opciones:
+  - id: a
+    texto: Leer los ficheros del proyecto uno a uno
+  - id: b
+    texto: Empaquetar el repositorio
+  - id: c
+    texto: Reindexar desde cero
+  - id: d
+    texto: Empezar con codebase_context o codebase_peek con un presupuesto de tokens pequeño
+  correctas:
+  - d
+  explicacion: Primero una vista barata; después, si hace falta, búsquedas más concretas.
+  distractores:
+    a: Es justo lo que se quiere evitar.
+    b: Eso es otra estrategia y otra herramienta.
+    c: Reindexar no responde a ninguna pregunta.
+  referencia: https://github.com/Helweg/open-codebase-index

@@ -145,3 +145,25 @@ La gestión de **transacciones** (que guardar y notificar sean coherentes) es un
 
 - Robert C. Martin, [The Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html) (regla de dependencias).
 - Alistair Cockburn, [Hexagonal architecture](https://alistair.cockburn.us/hexagonal-architecture/).
+
+## Errores comunes
+
+### El puerto devuelve tipos de la infraestructura
+
+`Optional<SalaJpa> buscar(...)` o `Page<Sala>` de Spring Data en la firma del puerto atan la aplicación a JPA o a Spring. El puerto devuelve tipos del dominio o tipos propios.
+
+### Un puerto de salida por tabla
+
+Crear `SalaRepository` y `ReservaRepository` porque hay dos tablas obliga al caso de uso a conocer el esquema. Diseña el puerto según lo que necesita la aplicación (`Salas` guarda la sala con sus reservas).
+
+### Reglas de negocio en el caso de uso
+
+Si el caso de uso hace `if (s.asistentes() > sala.aforo())`, la regla ya no está protegida por el dominio y se repetirá en otros casos de uso. Muévela a `Sala`.
+
+### El caso de uso llama a otro caso de uso a través de su adaptador REST
+
+Si dos casos de uso del mismo servicio necesitan compartir lógica, la lógica compartida va al dominio o a un componente de la aplicación. Llamar por HTTP a tu propio servicio añade red y fallos sin necesidad.
+
+### Interfaces para todo
+
+No hace falta una interfaz para cada clase. Los puertos existen en los bordes del hexágono: entre la aplicación y el exterior. El dominio usa clases concretas.

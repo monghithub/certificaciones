@@ -108,3 +108,25 @@ El motivo es la **previsibilidad**: una prueba puede fijar el identificador y la
 - Martin Fowler, [Value Object](https://martinfowler.com/bliki/ValueObject.html).
 - Martin Fowler, [Anemic Domain Model](https://martinfowler.com/bliki/AnemicDomainModel.html).
 - Alistair Cockburn, [Hexagonal architecture](https://alistair.cockburn.us/hexagonal-architecture/).
+
+## Errores comunes
+
+### Reutilizar la entidad JPA como entidad de dominio
+
+Poner `@Entity` en `Sala` parece ahorrar trabajo, pero ata el dominio a JPA: obliga a tener un constructor vacío, a no usar campos `final` y a que las clases se parezcan a las tablas. Cuando la base de datos cambia, cambia el dominio. En hexagonal, el adaptador de persistencia tiene su propia clase (`SalaJpa`) y convierte entre ambas.
+
+### Validar fuera del objeto valor
+
+Si la validación de la franja está en el controlador, cualquier otro adaptador (una cola, un script) puede crear franjas inválidas. La validación va en el constructor del objeto valor.
+
+### Usar `LocalDateTime.now()` en una regla del dominio
+
+La prueba que comprueba «no se puede reservar en el pasado» fallará o pasará según la hora a la que se ejecute. El instante debe llegar como parámetro o por un puerto de reloj.
+
+### Lanzar excepciones técnicas desde el dominio
+
+`ResponseStatusException` o `SQLException` en el dominio filtran tecnología hacia dentro. El dominio lanza sus propias excepciones (`ReservaRechazada`) y los adaptadores las traducen.
+
+### Exponer la lista interna
+
+Si `Sala.reservas()` devuelve la lista interna, cualquiera puede añadir una reserva saltándose las reglas. Devuelve una copia inmutable (`List.copyOf`).

@@ -92,3 +92,26 @@ def test_importa_tema_como_modulo_con_lecciones_y_repaso(tmp_path, monkeypatch):
     # los requisitos apuntan al módulo importado; los temas solo planificados se descartan
     assert m.requisitos == [] and c.modulos["01-patrones-de-diseno"].requisitos == ["00-principios-solid"]
     assert c.tiene_guia and "m0 --&gt; m1" in c.guia()[0]
+
+
+def test_anexa_practica_y_conserva_la_numeracion(tmp_path, monkeypatch):
+    temas = tmp_path / "temas"
+    _tema(temas)
+    lec = temas / "principios-solid" / "lecciones" / "01-responsabilidad-unica"
+    (lec / "practica.md").write_text("# Práctica: en un contenedor\n\n```bash\n# no es un título\n```\n", encoding="utf8")
+    destino = tmp_path / "cursos" / "informatica-basica"
+    monkeypatch.setattr(sys, "argv", ["x", str(temas), "--destino", str(destino)])
+    assert ic.main() == 0
+    texto = (destino / "modulos" / "00-principios-solid" / "01-responsabilidad-unica" / "README.md").read_text(encoding="utf8")
+    assert "\n## Práctica: en un contenedor\n" in texto and "\n# no es un título\n" in texto  # el código no se toca
+
+    # un tema nuevo que se ordena antes no renumera los que ya había: toma el siguiente número libre
+    nuevo = temas / "algoritmos"
+    (nuevo / "lecciones" / "01-complejidad").mkdir(parents=True)
+    (nuevo / "lecciones" / "01-complejidad" / "README.md").write_text("# Complejidad\n", encoding="utf8")
+    (nuevo / "tema.yaml").write_text("slug: algoritmos\ntitulo: Algoritmos\narea: programacion\nnivel: basico\n", encoding="utf8")
+    assert ic.main() == 0
+    assert sorted(d.name for d in (destino / "modulos").iterdir()) == [
+        "00-principios-solid", "01-patrones-de-diseno", "02-algoritmos"]
+    c = Contenido(cargar_manifiesto(destino, RAIZ / "schemas"), RAIZ / "schemas")
+    assert list(c.modulos) == ["00-principios-solid", "01-patrones-de-diseno", "02-algoritmos"]
