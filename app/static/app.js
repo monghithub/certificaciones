@@ -98,6 +98,7 @@
       var t = ev.target;
       if (!t.closest) return;
       if (t.closest("[data-alternar-tema]")) { alternarTema(); return; }
+      if (t.closest("[data-alternar-menu]")) { alternarMenu(); return; }
       if (clicPrueba(t)) return;
       var c = t.closest("[data-concepto]");
       if (c) { ev.preventDefault(); mostrar(datos.conceptos[c.getAttribute("data-concepto")], c); return; }
@@ -179,14 +180,30 @@
     g.setAttribute("aria-label", "Ver información de " + (info.titulo || id));
   }
 
+  // Id de autor de cada elemento pulsable, según el tipo de diagrama que haya dibujado Mermaid 11
+  var PATRONES = [
+    [/^flowchart-(.+)-\d+$/, "g.node"],
+    [/^state-(.+)-\d+$/, "g.node"],
+    [/^classId-(.+)-\d+$/, "g.node"],
+    [/^entity-(.+?)-(?:\d+|[0-9a-f]{8}-[0-9a-f-]+)$/, "g[id^='entity-']"]
+  ];
+
   function prepararDiagrama(fig) {
     var indice = fig.getAttribute("data-diagrama");
-    $$("g.node", fig).forEach(function (n, i) {
-      n.style.setProperty("--i", String(i));
-      var m = /^flowchart-(.+)-\d+$/.exec(n.id || "");
-      if (m) hacerPulsable(n, indice, m[1]);
+    var vistos = {};
+    PATRONES.forEach(function (par) {
+      $$(par[1], fig).forEach(function (n) {
+        var m = par[0].exec(n.id || "");
+        if (m && !vistos[n.id]) { vistos[n.id] = true; hacerPulsable(n, indice, m[1]); }
+      });
     });
+    $$("g.node", fig).forEach(function (n, i) { n.style.setProperty("--i", String(i)); });
     $$("g.cluster", fig).forEach(function (c) { if (c.id) hacerPulsable(c, indice, c.id); });
+    // secuencia: cada participante tiene un rect con name="<id>"; se agrupa con su texto
+    $$("rect.actor[name]", fig).forEach(function (r) {
+      var g = r.parentNode;
+      if (g && g.tagName.toLowerCase() === "g" && !g.hasAttribute("data-caja")) hacerPulsable(g, indice, r.getAttribute("name"));
+    });
     if (reducido) { fig.classList.add("visible"); return; }
     fig.classList.add("anim-lista");
     if (!("IntersectionObserver" in window)) { fig.classList.add("visible"); return; }
@@ -209,6 +226,14 @@
     }).catch(function () { /* un diagrama inválido no debe romper la página: se deja el código visible */ });
   }
 
+  // ------------------------------------------------------------------ menú lateral (móvil)
+  function alternarMenu() {
+    var menu = $("#sidebar"), velo = $("#sidebar-overlay");
+    if (!menu || !velo) return;
+    ["translate-x-0", "-translate-x-full"].forEach(function (c) { menu.classList.toggle(c); });
+    ["opacity-0", "pointer-events-none"].forEach(function (c) { velo.classList.toggle(c); });
+  }
+
   // ------------------------------------------------------------------ tema de color
   var ETIQUETAS = { claro: "Claro", oscuro: "Oscuro", auto: "Sistema" };
   function temaActual() { return document.documentElement.getAttribute("data-tema") || "claro"; }
@@ -219,6 +244,8 @@
     var orden = ["claro", "oscuro", "auto"], siguiente = orden[(orden.indexOf(temaActual()) + 1) % orden.length];
     try { localStorage.setItem("tema", siguiente); } catch (e) { /* sin almacenamiento: vale solo para esta página */ }
     document.documentElement.setAttribute("data-tema", siguiente);
+    var oscuro = siguiente === "oscuro" || (siguiente === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.setAttribute("data-theme", oscuro ? "dark" : "light");
     pintarEtiquetaTema();
     // los diagramas ya dibujados llevan sus colores incrustados: se vuelve a cargar para repintarlos con el tema nuevo
     if ($("figure.diagrama")) window.location.reload();
@@ -319,6 +346,7 @@
     if (p.reiniciado) c.appendChild(el("p", "msg", "Ya has visto todas las preguntas de este módulo: empiezan de nuevo."));
     c.appendChild(el("p", "suave", p.id + " · " + (p.tarea === "CP" ? "Conocimientos previos" : "Tarea " + p.tarea)));
     c.appendChild(el("p", "mp-enunciado", p.enunciado));
+    if (p.codigo) { var pre = el("pre"); pre.appendChild(el("code", "", p.codigo.fuente)); c.appendChild(pre); }
     var f = el("form"); f.id = "mp-form"; f.noValidate = false;
     var opciones = p.opciones || [];
     if (p.tipo === "multiple_choice" || p.tipo === "multiple_response") {

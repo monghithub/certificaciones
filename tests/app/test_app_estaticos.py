@@ -40,6 +40,6 @@ def test_el_selector_de_tema_esta_en_la_cabecera(app):
 
 
 def test_css_sin_estilos_antiguos():
-    css = (Path(__file__).resolve().parents[2] / "app" / "static" / "app.css").read_text(encoding="utf8")
+    css = (Path(__file__).resolve().parents[2] / "app" / "static" / "contenido.css").read_text(encoding="utf8")
     assert "max-age" not in css and "--acento-texto" not in css
     assert "button.concepto:hover" in css and "(hover: none)" in css

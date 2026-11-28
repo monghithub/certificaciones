@@ -2,8 +2,8 @@
 {% block contenido %}
 
 <div class="mb-8">
-  <h1 class="text-4xl font-bold mb-2">📚 Mis Cursos</h1>
-  <p class="text-gray-600">Accede a tus cursos de certificación y continúa estudiando donde lo dejaste</p>
+  <h1 class="text-4xl font-bold mb-2">Mis cursos</h1>
+  <p class="text-gray-600">Accede a tus cursos y continúa estudiando donde lo dejaste.</p>
 </div>
 
 {% if not filas %}
@@ -12,7 +12,7 @@
     {% if user.rol == 'admin' %}
       <span><strong>No hay cursos en el catálogo.</strong> Añade una carpeta <code>cursos/&lt;curso&gt;/</code> con su <code>curso.yaml</code> y pulsa «Recargar contenido» en <a href="/admin/usuarios" class="link">Usuarios</a>.</span>
     {% else %}
-      <span><strong>No tienes cursos asignados.</strong> Pide al administrador que te matricule en un curso.</span>
+      <span>Todavía no tienes cursos asignados. Pide al administrador que te matricule.</span>
     {% endif %}
   </div>
 {% else %}
@@ -54,7 +54,7 @@
             <progress class="progress progress-primary w-32 h-2" value="{{ f.pct }}" max="100"></progress>
             <span class="text-sm font-semibold">{{ f.pct }}%</span>
           </div>
-          <p class="text-xs text-gray-500 mt-1">{{ f.hechas }} de {{ f.total }} secciones</p>
+          <p class="text-xs text-gray-500 mt-1">{{ f.hechas }} de {{ f.total }} secciones completadas</p>
         </td>
         <td>
           <div class="flex gap-2 justify-end">

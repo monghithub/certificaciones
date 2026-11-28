@@ -359,4 +359,3 @@ Tailwind + DaisyUI funciona perfecto con HTMX. Ejemplo:
 ```
 
 ¡Ningún cambio especial necesario! Los estilos se aplican automáticamente.
-
