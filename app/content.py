@@ -38,6 +38,7 @@ class Modulo:
     preguntas: list[str] = field(default_factory=list)  # banco de examen (preguntas.yaml)
     repaso: list[str] = field(default_factory=list)  # banco de repaso de conocimientos (repaso.yaml)
     libros: list[str] = field(default_factory=list)  # banco local opcional de las guías de estudio (libros.yaml, no versionado)
+    grupo: str | None = None  # área a la que pertenece el módulo (tema.yaml), para agruparlo en el índice
     es_simulacro: bool = False
 
 
@@ -191,7 +192,13 @@ class Contenido:
                     if linea.startswith("# "):
                         titulo = linea[2:].strip()
                         break
-            mod = Modulo(d.name, m.group(1), titulo, es_simulacro=d.name == self.manifiesto.simulacro)
+            tema = d / "tema.yaml"
+            grupo = None
+            if tema.is_file():
+                datos_tema = yaml.safe_load(tema.read_text(encoding="utf8")) or {}
+                titulo = datos_tema.get("titulo") or titulo
+                grupo = datos_tema.get("area")
+            mod = Modulo(d.name, m.group(1), titulo, grupo=grupo, es_simulacro=d.name == self.manifiesto.simulacro)
             secciones_del_modulo = detectar_secciones(d)
             mod.secciones = [Seccion(i, t, d / f) for i, f, t in secciones_del_modulo if (d / f).is_file()]
             self.modulos[mod.id] = mod
@@ -347,6 +354,11 @@ class Contenido:
                          for n, cajas in env.get("nodos", {}).items()}
             self._html[clave] = (html, set(env.get("conceptos", ())), diagramas)
         return self._html[clave]
+
+    @property
+    def tiene_mapa(self) -> bool:
+        """El mapa agrupa los servicios del glosario: sin ninguno no hay mapa."""
+        return bool(self.glosario) and any(e.categoria == "servicio" for e in self.glosario)
 
     def mapa_servicios(self) -> list[dict]:
         """Servicios del glosario agrupados por la categoría oficial del examen, con su icono, su alcance y los módulos

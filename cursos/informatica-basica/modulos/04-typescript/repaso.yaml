@@ -1,0 +1,867 @@
+- id: R04-001
+  dominio: 2
+  tarea: '1.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué imprime node ejecuta.ts con Node 26?
+  codigo:
+    lenguaje: typescript
+    fuente: |
+      const precio: number = "20";
+      console.log("se ejecutó igualmente:", precio + 1);
+  opciones:
+  - id: a
+    texto: Error TS2322 y no se ejecuta
+  - id: b
+    texto: 'se ejecutó igualmente: 201'
+  - id: c
+    texto: 'se ejecutó igualmente: 21'
+  - id: d
+    texto: TypeError en ejecución
+  correctas:
+  - b
+  explicacion: Node quita los tipos sin comprobarlos; precio vale el texto "20" y + concatena. tsc sí habría dado el error
+    TS2322.
+  distractores:
+    a: Eso lo hace tsc, no Node.
+    c: Es un texto, así que no suma.
+    d: Concatenar texto y número es válido en JavaScript.
+  referencia: https://nodejs.org/api/typescript.html
+- id: R04-002
+  dominio: 2
+  tarea: '1.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué queda de los tipos de TypeScript cuando el programa se ejecuta?
+  opciones:
+  - id: a
+    texto: Se guardan como metadatos que se pueden consultar
+  - id: b
+    texto: Se convierten en comprobaciones automáticas
+  - id: c
+    texto: Nada; se borran al compilar o al quitarlos Node
+  - id: d
+    texto: Se convierten en clases de Java
+  correctas:
+  - c
+  explicacion: Lo que se ejecuta es JavaScript; por eso los tipos no validan datos externos.
+  distractores:
+    a: No hay metadatos de tipos en ejecución.
+    b: No se genera ninguna comprobación.
+    d: No tiene relación con Java.
+  referencia: https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/
+- id: R04-003
+  dominio: 2
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: '¿Compila la última línea? interface ConNombre { nombre: string }; const producto = { id: 1, nombre: "libro",
+    precio: 20 };'
+  codigo:
+    lenguaje: typescript
+    fuente: |
+      const n: ConNombre = producto;
+  opciones:
+  - id: a
+    texto: No, porque producto no declara implements ConNombre
+  - id: b
+    texto: No, porque tiene propiedades de más
+  - id: c
+    texto: Solo con un cast
+  - id: d
+    texto: 'Sí, porque tiene la forma requerida (nombre: string)'
+  correctas:
+  - d
+  explicacion: El tipado es estructural. Las propiedades de más solo se rechazan cuando se escribe el literal directamente.
+  distractores:
+    a: TypeScript no necesita declarar la relación.
+    b: Desde una variable, las propiedades de más se aceptan.
+    c: No hace falta.
+  referencia: https://www.typescriptlang.org/docs/handbook/type-compatibility.html
+- id: R04-004
+  dominio: 2
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: '¿Qué ocurre con const literal: ConNombre = { nombre: "libro", precio: 20 }?'
+  opciones:
+  - id: a
+    texto: Error TS2353, porque un literal no puede tener propiedades que no están en el tipo
+  - id: b
+    texto: Compila
+  - id: c
+    texto: Error en ejecución
+  - id: d
+    texto: Se elimina precio en silencio
+  correctas:
+  - a
+  explicacion: La comprobación de propiedades sobrantes en literales detecta errores de escritura. tsc 7 dio TS2353.
+  distractores:
+    b: Desde una variable compilaría; desde el literal, no.
+    c: Es un error de compilación.
+    d: No se transforma nada.
+  referencia: https://www.typescriptlang.org/docs/handbook/type-compatibility.html
+- id: R04-005
+  dominio: 2
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué diferencia hay entre any y unknown?
+  opciones:
+  - id: a
+    texto: Ninguna
+  - id: b
+    texto: any desactiva la comprobación; unknown obliga a comprobar el tipo antes de usar el valor
+  - id: c
+    texto: unknown solo admite cadenas
+  - id: d
+    texto: any es más estricto
+  correctas:
+  - b
+  explicacion: Con unknown, x.toUpperCase() dio TS18046 hasta comprobar typeof x === "string".
+  distractores:
+    a: El compilador los trata de forma opuesta.
+    c: Admite cualquier valor, pero no deja usarlo sin comprobar.
+    d: Es al revés.
+  referencia: https://www.typescriptlang.org/docs/handbook/2/everyday-types.html
+- id: R04-006
+  dominio: 2
+  tarea: '1.4'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué cambió en TypeScript 7?
+  opciones:
+  - id: a
+    texto: Ya no hace falta JavaScript
+  - id: b
+    texto: Se eliminaron los genéricos
+  - id: c
+    texto: El compilador es nativo, escrito en Go, y unas 10 veces más rápido
+  - id: d
+    texto: Los tipos se comprueban al ejecutar
+  correctas:
+  - c
+  explicacion: El anuncio indica mejoras de entre 8 y 12 veces en compilaciones completas, con el mismo comportamiento.
+  distractores:
+    a: Sigue generando y ejecutando JavaScript.
+    b: El lenguaje se mantiene.
+    d: Los tipos siguen borrándose.
+  referencia: https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/
+- id: R04-007
+  dominio: 2
+  tarea: '1.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un tsconfig.json nuevo no menciona strict. Con TypeScript 7, ¿está activo el modo estricto?
+  opciones:
+  - id: a
+    texto: No, hay que activarlo
+  - id: b
+    texto: Depende del editor
+  - id: c
+    texto: Solo en Node
+  - id: d
+    texto: Sí, desde TypeScript 6 strict vale true por defecto
+  correctas:
+  - d
+  explicacion: El anuncio de TypeScript 6 cambió el valor por defecto. En la prueba, un parámetro sin tipo dio TS7006.
+  distractores:
+    a: Era así antes de TypeScript 6.
+    b: Depende del tsconfig, no del editor.
+    c: Es una opción del compilador.
+  referencia: https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/
+- id: R04-008
+  dominio: 2
+  tarea: '2.2'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué devuelve longitud(12345)?
+  codigo:
+    lenguaje: typescript
+    fuente: |
+      function longitud(x: string | number | null): number {
+        if (x === null) return 0;
+        if (typeof x === "string") return x.length;
+        return x.toString().length;
+      }
+  opciones:
+  - id: a
+    texto: '5'
+  - id: b
+    texto: '12345'
+  - id: c
+    texto: Error de compilación
+  - id: d
+    texto: '0'
+  correctas:
+  - a
+  explicacion: No es null ni string, así que llega a la última línea, donde x es number. Se ejecutó con Node 26.
+  distractores:
+    b: Devuelve la longitud, no el número.
+    c: Tras las comprobaciones, x es number y toString es válido.
+    d: Solo para null.
+  referencia: https://www.typescriptlang.org/docs/handbook/2/narrowing.html
+- id: R04-009
+  dominio: 2
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Quitas el case "bizum" del switch de describir, que tiene la asignación a never en el default. ¿Qué pasa?
+  opciones:
+  - id: a
+    texto: Compila y, con un Bizum, devuelve undefined
+  - id: b
+    texto: Error TS2322, porque el caso bizum no se puede asignar a never
+  - id: c
+    texto: Compila con una advertencia
+  - id: d
+    texto: Error en ejecución al llegar un Bizum
+  correctas:
+  - b
+  explicacion: El caso sin tratar llega al default y no cabe en never. tsc 7 dio TS2322 con el tipo del caso olvidado.
+  distractores:
+    a: La asignación a never lo impide.
+    c: Es un error.
+    d: Se detecta al compilar.
+  referencia: https://www.typescriptlang.org/docs/handbook/2/narrowing.html
+- id: R04-010
+  dominio: 2
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué es una unión discriminada?
+  opciones:
+  - id: a
+    texto: Una clase abstracta
+  - id: b
+    texto: Una unión que excluye null
+  - id: c
+    texto: Una unión de objetos con una propiedad literal común que indica el caso
+  - id: d
+    texto: Un enum de números
+  correctas:
+  - c
+  explicacion: La propiedad tipo permite a TypeScript estrechar a cada caso en un switch o un if.
+  distractores:
+    a: Son tipos de objeto, no clases.
+    b: No tiene relación con null.
+    d: Usa literales de texto, no un enum.
+  referencia: https://www.typescriptlang.org/docs/handbook/2/narrowing.html
+- id: R04-011
+  dominio: 2
+  tarea: '2.2'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué comprobaciones estrechan el tipo en TypeScript?
+  opciones:
+  - id: a
+    texto: typeof x === "string"
+  - id: b
+    texto: x instanceof Date
+  - id: c
+    texto: '"iban" in pago'
+  - id: d
+    texto: Un comentario // x es string
+  - id: e
+    texto: console.log(x)
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: El compilador entiende typeof, instanceof, in, la igualdad y las funciones de guarda.
+  distractores:
+    d: Los comentarios no afectan al tipo.
+    e: Mostrar el valor no lo comprueba.
+  referencia: https://www.typescriptlang.org/docs/handbook/2/narrowing.html
+- id: R04-012
+  dominio: 2
+  tarea: '2.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: 'En modo estricto, ¿qué pasa con let nombre: string = null?'
+  opciones:
+  - id: a
+    texto: Error, porque string no incluye null; hay que declarar string | null
+  - id: b
+    texto: Se convierte en cadena vacía
+  - id: c
+    texto: Compila
+  - id: d
+    texto: Error solo al ejecutar
+  correctas:
+  - a
+  explicacion: El modo estricto separa null y undefined del resto de tipos para obligar a tratarlos.
+  distractores:
+    b: No hay conversión.
+    c: Solo compilaría sin el modo estricto.
+    d: Es un error de compilación.
+  referencia: https://www.typescriptlang.org/docs/handbook/2/everyday-types.html
+- id: R04-013
+  dominio: 2
+  tarea: '2.4'
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada operador con su uso.
+  prompts:
+  - id: '1'
+    texto: cliente?.direccion?.ciudad
+  - id: '2'
+    texto: nombre ?? "anónimo"
+  - id: '3'
+    texto: x === null
+  opciones:
+  - id: a
+    texto: Acceder a una propiedad solo si el objeto existe
+  - id: b
+    texto: Usar un valor por defecto si es null o undefined
+  - id: c
+    texto: Comprobar null y estrechar el tipo
+  - id: d
+    texto: Convertir a número
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Son las herramientas habituales para tratar valores ausentes en modo estricto.
+  distractores:
+    d: Ninguno de ellos convierte tipos.
+  referencia: https://www.typescriptlang.org/docs/handbook/2/everyday-types.html
+- id: R04-014
+  dominio: 2
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué tipo describe mejor una moneda que solo puede ser EUR, USD o GBP?
+  opciones:
+  - id: a
+    texto: string
+  - id: b
+    texto: any
+  - id: c
+    texto: '"EUR" | "USD" | "GBP"'
+  - id: d
+    texto: number
+  correctas:
+  - c
+  explicacion: Una unión de tipos literales solo admite esos valores; el compilador rechaza cualquier otro.
+  distractores:
+    a: Admitiría cualquier texto.
+    b: Desactiva la comprobación.
+    d: No es un número.
+  referencia: https://www.typescriptlang.org/docs/handbook/2/everyday-types.html
+- id: R04-015
+  dominio: 2
+  tarea: '3.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: 'Con function campo<T, K extends keyof T>(obj: T, clave: K): T[K], ¿qué pasa con campo(libro, "color") si Producto
+    no tiene color?'
+  opciones:
+  - id: a
+    texto: Devuelve undefined
+  - id: b
+    texto: Añade la propiedad
+  - id: c
+    texto: Devuelve any
+  - id: d
+    texto: Error de compilación, porque "color" no es una clave de Producto
+  correctas:
+  - d
+  explicacion: K extends keyof T limita la clave a las propiedades de T.
+  distractores:
+    a: No llega a ejecutarse.
+    b: Solo lee propiedades.
+    c: La restricción lo impide.
+  referencia: https://www.typescriptlang.org/docs/handbook/2/keyof-types.html
+- id: R04-016
+  dominio: 2
+  tarea: '3.2'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada tipo utilitario con su resultado sobre Producto.
+  prompts:
+  - id: '1'
+    texto: Omit<Producto, "id">
+  - id: '2'
+    texto: Partial<Producto>
+  - id: '3'
+    texto: Pick<Producto, "nombre">
+  - id: '4'
+    texto: Readonly<Producto>
+  opciones:
+  - id: a
+    texto: Todas las propiedades salvo id
+  - id: b
+    texto: Todas las propiedades, opcionales
+  - id: c
+    texto: Solo nombre
+  - id: d
+    texto: Todas, de solo lectura
+  - id: e
+    texto: Todas, obligatorias y sin null
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: Son tipos incluidos en TypeScript para derivar unos de otros.
+  distractores:
+    e: Eso sería Required combinado con NonNullable.
+  referencia: https://www.typescriptlang.org/docs/handbook/utility-types.html
+- id: R04-017
+  dominio: 2
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: '¿Qué dio tsc 7 con function cambiar(p: Readonly<Producto>) { p.precio = 1; }?'
+  opciones:
+  - id: a
+    texto: Nada; compila
+  - id: b
+    texto: Error TS2540, porque precio es de solo lectura
+  - id: c
+    texto: Una advertencia
+  - id: d
+    texto: Un error en ejecución
+  correctas:
+  - b
+  explicacion: Readonly marca las propiedades como de solo lectura para el compilador.
+  distractores:
+    a: El compilador lo rechaza.
+    c: Es un error.
+    d: Al ejecutar no hay ninguna protección; el error es de compilación.
+  referencia: https://www.typescriptlang.org/docs/handbook/utility-types.html
+- id: R04-018
+  dominio: 2
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Si el código se ejecuta saltándose tsc, ¿impide Readonly modificar el objeto?
+  opciones:
+  - id: a
+    texto: Sí, ignora la asignación
+  - id: b
+    texto: Sí, lanza un error
+  - id: c
+    texto: No; Readonly solo existe al compilar. Para impedirlo al ejecutar haría falta Object.freeze
+  - id: d
+    texto: Solo en Node 26
+  correctas:
+  - c
+  explicacion: Los tipos se borran; Readonly no genera ningún código.
+  distractores:
+    a: La asignación se produce.
+    b: No queda nada en ejecución que lo compruebe.
+    d: Node tampoco lo comprueba.
+  referencia: https://www.typescriptlang.org/docs/handbook/utility-types.html
+- id: R04-019
+  dominio: 2
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: '¿Qué diferencia hay entre const IVA: Record<string, number> = {...} y const IVA = {...} satisfies Record<string,
+    number>?'
+  opciones:
+  - id: a
+    texto: Ninguna
+  - id: b
+    texto: satisfies convierte los valores en texto
+  - id: c
+    texto: satisfies solo funciona en Node
+  - id: d
+    texto: Con la anotación, el tipo pasa a ser Record y cualquier clave compila; con satisfies se comprueba el valor y se
+      conservan las claves exactas
+  correctas:
+  - d
+  explicacion: satisfies valida sin ensanchar el tipo. En la prueba, acceder a una clave inexistente con satisfies dio TS2339.
+  distractores:
+    a: Cambia el tipo resultante.
+    b: No transforma valores.
+    c: Es una comprobación del compilador.
+  referencia: https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html
+- id: R04-020
+  dominio: 2
+  tarea: '3.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: '¿Qué tipo devuelve primero(["a", "b"]) con function primero<T>(lista: readonly T[]): T | undefined?'
+  opciones:
+  - id: a
+    texto: string | undefined
+  - id: b
+    texto: any
+  - id: c
+    texto: string[]
+  - id: d
+    texto: unknown
+  correctas:
+  - a
+  explicacion: T se deduce como string, y el retorno admite undefined porque la lista puede estar vacía.
+  distractores:
+    b: El genérico conserva el tipo.
+    c: Devuelve un elemento, no la lista.
+    d: T se deduce del argumento.
+  referencia: https://www.typescriptlang.org/docs/handbook/2/generics.html
+- id: R04-021
+  dominio: 2
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué definir NuevoProducto como Omit<Producto, "id"> en vez de repetir las propiedades?
+  opciones:
+  - id: a
+    texto: Porque es más rápido al ejecutar
+  - id: b
+    texto: Porque al cambiar Producto, NuevoProducto se actualiza solo
+  - id: c
+    texto: Porque es obligatorio
+  - id: d
+    texto: Porque elimina el id de la base de datos
+  correctas:
+  - b
+  explicacion: Derivar evita definiciones duplicadas que se desincronizan.
+  distractores:
+    a: Los tipos no existen al ejecutar.
+    c: Es una opción de diseño.
+    d: Solo afecta al tipo.
+  referencia: https://www.typescriptlang.org/docs/handbook/utility-types.html
+- id: R04-022
+  dominio: 2
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué imprimió este código con Node 26?
+  codigo:
+    lenguaje: typescript
+    fuente: |
+      const desdeRed: Producto = JSON.parse('{"id": "uno", "nombre": 3}');
+      console.log(typeof desdeRed.id, desdeRed.precio);
+  opciones:
+  - id: a
+    texto: Error de compilación
+  - id: b
+    texto: number 0
+  - id: c
+    texto: string undefined
+  - id: d
+    texto: TypeError al hacer JSON.parse
+  correctas:
+  - c
+  explicacion: JSON.parse devuelve any y la anotación no comprueba nada al ejecutar. El tipo miente.
+  distractores:
+    a: Compila, porque any se puede asignar a cualquier tipo.
+    b: No hay conversión ni valores por defecto.
+    d: El JSON es válido.
+  referencia: https://zod.dev/
+- id: R04-023
+  dominio: 2
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Dónde hay que validar los datos en ejecución?
+  opciones:
+  - id: a
+    texto: En cada función, por si acaso
+  - id: b
+    texto: En ningún sitio; los tipos bastan
+  - id: c
+    texto: Solo en el navegador
+  - id: d
+    texto: En los bordes, donde entran datos externos; dentro bastan los tipos
+  correctas:
+  - d
+  explicacion: Validar una vez al entrar hace que los tipos sean fiables en el resto del sistema.
+  distractores:
+    a: Repite comprobaciones que el compilador ya garantiza.
+    b: Los tipos no existen al ejecutar.
+    c: El servidor también recibe datos externos.
+  referencia: https://zod.dev/
+- id: R04-024
+  dominio: 2
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: '¿Qué devolvió NuevoProductoSchema.parse({ nombre: "  libro ", precio: 20 })?'
+  opciones:
+  - id: a
+    texto: '{ nombre: ''libro'', precio: 20, etiquetas: [] }'
+  - id: b
+    texto: '{ nombre: ''  libro '', precio: 20 }'
+  - id: c
+    texto: 'true'
+  - id: d
+    texto: Un error, porque faltan las etiquetas
+  correctas:
+  - a
+  explicacion: trim() recorta el nombre y default([]) completa las etiquetas. parse devuelve el dato transformado.
+  distractores:
+    b: El esquema transforma el valor.
+    c: Devuelve los datos, no un booleano.
+    d: Tienen un valor por defecto.
+  referencia: https://zod.dev/basics
+- id: R04-025
+  dominio: 2
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué diferencia hay entre parse y safeParse?
+  opciones:
+  - id: a
+    texto: safeParse no valida
+  - id: b
+    texto: parse lanza un error si los datos no son válidos; safeParse devuelve un objeto con success y los datos o el error
+  - id: c
+    texto: parse es asíncrono
+  - id: d
+    texto: Son iguales
+  correctas:
+  - b
+  explicacion: safeParse es cómodo para devolver un 400 con todos los problemas sin usar excepciones.
+  distractores:
+    a: Valida igual.
+    c: Ambos son síncronos; hay variantes asíncronas aparte.
+    d: Se comportan distinto ante datos inválidos.
+  referencia: https://zod.dev/basics
+- id: R04-026
+  dominio: 2
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué ventaja tiene deducir el tipo con z.infer en lugar de escribir una interfaz aparte?
+  opciones:
+  - id: a
+    texto: Que no hace falta validar
+  - id: b
+    texto: Que el programa es más rápido
+  - id: c
+    texto: Que el tipo y la validación salen de una sola definición y no se desincronizan
+  - id: d
+    texto: Que el tipo existe al ejecutar
+  correctas:
+  - c
+  explicacion: Si se añade un campo al esquema, el tipo lo incluye automáticamente.
+  distractores:
+    a: El esquema es la validación.
+    b: No afecta al rendimiento.
+    d: El tipo se sigue borrando; lo que existe al ejecutar es el esquema.
+  referencia: https://zod.dev/basics
+- id: R04-027
+  dominio: 2
+  tarea: '4.1'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué datos conviene validar al llegar?
+  opciones:
+  - id: a
+    texto: El cuerpo de una petición HTTP
+  - id: b
+    texto: La respuesta de una API externa
+  - id: c
+    texto: Las variables de entorno
+  - id: d
+    texto: El valor que una función propia pasa a otra
+  - id: e
+    texto: Una constante del propio código
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Son bordes por donde entran datos que el compilador no controla.
+  distractores:
+    d: Entre funciones propias, el compilador ya lo comprueba.
+    e: El compilador conoce su valor.
+  referencia: https://zod.dev/
+- id: R04-028
+  dominio: 2
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: '¿Qué mensajes dio safeParse({ nombre: "   ", precio: -1 })?'
+  opciones:
+  - id: a
+    texto: 'Los dos: el del nombre vacío y el de precio no positivo, cada uno con su ruta'
+  - id: b
+    texto: Ninguno
+  - id: c
+    texto: Uno genérico
+  - id: d
+    texto: Solo el del nombre
+  correctas:
+  - a
+  explicacion: Zod revisa el objeto completo y devuelve la lista de problemas con su ruta.
+  distractores:
+    b: Los dos valores son inválidos.
+    c: Cada problema tiene su mensaje.
+    d: Revisa todos los campos.
+  referencia: https://zod.dev/basics
+- id: R04-029
+  dominio: 2
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué pasó al ejecutar con node un fichero .ts que declara enum Estado { Pendiente, Pagado }?
+  opciones:
+  - id: a
+    texto: Funcionó igual que con tsc
+  - id: b
+    texto: SyntaxError ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX, porque enum no se puede borrar
+  - id: c
+    texto: Imprimió un aviso y siguió
+  - id: d
+    texto: Lo convirtió en una unión
+  correctas:
+  - b
+  explicacion: Node solo quita sintaxis de tipos; un enum genera código, y en el modo de solo borrado no se admite.
+  distractores:
+    a: Node no transforma código, solo borra tipos.
+    c: Es un error que detiene la ejecución.
+    d: No hace conversiones.
+  referencia: https://nodejs.org/api/typescript.html
+- id: R04-030
+  dominio: 2
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué hace erasableSyntaxOnly en tsconfig.json?
+  opciones:
+  - id: a
+    texto: Desactiva la comprobación de tipos
+  - id: b
+    texto: Borra los ficheros generados
+  - id: c
+    texto: Hace que tsc rechace la sintaxis que no se puede borrar, como enum, para que el código funcione con Node
+  - id: d
+    texto: Elimina los comentarios
+  correctas:
+  - c
+  explicacion: Con la opción, tsc dio TS1294 en el enum, antes de ejecutar.
+  distractores:
+    a: La comprobación sigue activa.
+    b: No borra ficheros.
+    d: No tiene relación con los comentarios.
+  referencia: https://www.typescriptlang.org/tsconfig/#erasableSyntaxOnly
+- id: R04-031
+  dominio: 2
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: 'Con noUncheckedIndexedAccess, ¿qué pasa con const n: string = nombres[3], si nombres es string[]?'
+  opciones:
+  - id: a
+    texto: Compila y n vale undefined al ejecutar
+  - id: b
+    texto: Devuelve una cadena vacía
+  - id: c
+    texto: Lanza un error de índice al ejecutar
+  - id: d
+    texto: Error TS2322, porque el acceso es string | undefined
+  correctas:
+  - d
+  explicacion: La opción añade undefined a los accesos por índice y obliga a comprobarlos.
+  distractores:
+    a: Es lo que pasa sin la opción.
+    b: No hay valores por defecto.
+    c: JavaScript devuelve undefined, no lanza un error.
+  referencia: https://www.typescriptlang.org/tsconfig/#noUncheckedIndexedAccess
+- id: R04-032
+  dominio: 2
+  tarea: '5.2'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué limitaciones tiene ejecutar TypeScript directamente con Node 26?
+  opciones:
+  - id: a
+    texto: No comprueba los tipos
+  - id: b
+    texto: Ignora tsconfig.json, así que no admite alias de rutas (paths)
+  - id: c
+    texto: No admite enum ni otra sintaxis que genere código
+  - id: d
+    texto: Solo funciona en Windows
+  - id: e
+    texto: No admite interfaces
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: La documentación de Node lo describe así; las interfaces se borran sin problema.
+  distractores:
+    d: Funciona en cualquier sistema.
+    e: Las interfaces son sintaxis de tipos y se borran.
+  referencia: https://nodejs.org/api/typescript.html
+- id: R04-033
+  dominio: 2
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con TypeScript 7, el código usa process.env pero tsc dice que no encuentra process. ¿Qué falta?
+  opciones:
+  - id: a
+    texto: Activar strict
+  - id: b
+    texto: Declarar types ['node'] y tener @types/node, porque desde TypeScript 6 types vale []
+  - id: c
+    texto: Instalar Node 26
+  - id: d
+    texto: Usar any
+  correctas:
+  - b
+  explicacion: TypeScript 6 dejó de incluir por defecto todos los paquetes de node_modules/@types.
+  distractores:
+    a: strict no añade declaraciones.
+    c: Es un problema de declaraciones de tipos, no de la versión de Node.
+    d: Ocultaría el problema.
+  referencia: https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/
+- id: R04-034
+  dominio: 2
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué usarías en lugar de enum Estado { Pendiente, Pagado } para que funcione con Node?
+  opciones:
+  - id: a
+    texto: any
+  - id: b
+    texto: Una clase abstracta
+  - id: c
+    texto: type Estado = "pendiente" | "pagado", o un objeto as const
+  - id: d
+    texto: Un comentario con los valores
+  correctas:
+  - c
+  explicacion: Las uniones de literales y los objetos as const son sintaxis borrable o JavaScript normal.
+  distractores:
+    a: Pierde la comprobación.
+    b: No modela un conjunto de valores.
+    d: El compilador no lo entiende.
+  referencia: https://nodejs.org/api/typescript.html
+- id: R04-035
+  dominio: 2
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Por qué el proyecto del tema usa noEmit?
+  opciones:
+  - id: a
+    texto: Para no comprobar tipos
+  - id: b
+    texto: Porque Node no admite JavaScript
+  - id: c
+    texto: Para que tsc sea más lento
+  - id: d
+    texto: Porque tsc solo comprueba los tipos; Node ejecuta los .ts directamente
+  correctas:
+  - d
+  explicacion: No hace falta generar JavaScript si Node ejecuta los ficheros TypeScript.
+  distractores:
+    a: Comprueba los tipos igual.
+    b: Node ejecuta JavaScript.
+    c: Al contrario, hace menos trabajo.
+  referencia: https://www.typescriptlang.org/tsconfig/

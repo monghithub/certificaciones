@@ -26,12 +26,12 @@ def detectar_secciones(modulo_path: Path):
             if item.is_dir() and not item.name.startswith('.'):
                 readme = item / "README.md"
                 if readme.is_file():
-                    # Usar nombre de carpeta como id,
-                    # README.md como archivo relativo,
-                    # nombre formateado como título
-                    id_ = item.name
-                    titulo = item.name.replace("-", " ").title()
-                    secciones.append((id_, f"{item.name}/README.md", titulo))
+                    titulo = item.name.replace("-", " ").capitalize()
+                    for linea in readme.read_text(encoding="utf8").splitlines():
+                        if linea.startswith("# "):
+                            titulo = linea[2:].strip()
+                            break
+                    secciones.append((item.name, f"{item.name}/README.md", titulo))
 
     return tuple(secciones) if secciones else SECCIONES_CLASICAS
 

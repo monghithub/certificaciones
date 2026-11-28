@@ -9,6 +9,7 @@
 <div class="card">
   <p class="suave">{{ p.id }} · {% if p.banco == 'libros' %}Pregunta de los libros{% elif p.banco == 'repaso' %}Repaso de conocimientos{% else %}Pregunta de examen · Tarea {{ p.tarea }}{% endif %}</p>
   <p>{{ p.enunciado }}</p>
+  {% if p.codigo %}<pre><code>{{ p.codigo.fuente }}</code></pre>{% endif %}
   {% if p.tipo == 'matching' %}<p><strong>Elementos:</strong></p><ul>{% for x in p.prompts %}<li>{{ x.id }}. {{ x.texto }}</li>{% endfor %}</ul>{% endif %}
   <ul>{% for o in p.opciones %}<li><strong>{{ o.id }})</strong> {{ o.texto }}</li>{% endfor %}</ul>
   <details class="explicacion"><summary>Ver solución y explicación</summary>

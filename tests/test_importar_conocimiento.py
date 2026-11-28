@@ -1,0 +1,86 @@
+"""Importación de la biblioteca de conocimiento como curso de la consola."""
+import sys
+from pathlib import Path
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import importar_conocimiento as ic  # noqa: E402
+from app.content import Contenido  # noqa: E402
+from curso.manifiesto import cargar_manifiesto  # noqa: E402
+
+RAIZ = Path(__file__).resolve().parent.parent
+
+LECCION = """# Qué es SOLID
+
+## Objetivos de aprendizaje
+
+- **1.1** Situar SOLID.
+
+```mermaid
+flowchart LR
+    A["<b>Clase</b>"] --> B["<b>Detalle</b>"]
+    class A proceso
+    class B dato
+```
+
+```nodos
+A:
+  concepto: srp
+B:
+  titulo: Detalle
+  texto: Algo concreto.
+  seccion: 02-abierto-cerrado/teoria#el-principio
+```
+"""
+
+EJERCICIOS = [
+    {"id": "L01-001", "tipo": "multiple_choice", "dificultad": "baja", "objetivo": "1.1",
+     "enunciado": "¿Quién acuñó el acrónimo SOLID?",
+     "opciones": [{"id": "a", "texto": "Michael Feathers"}, {"id": "b", "texto": "Barbara Liskov"},
+                  {"id": "c", "texto": "Bertrand Meyer"}, {"id": "d", "texto": "Alan Kay"}],
+     "correctas": ["a"], "explicacion": "Feathers ordenó las iniciales hacia 2004.",
+     "distractores": {"b": "Formuló la sustitución.", "c": "Formuló abierto/cerrado.", "d": "Acuñó la orientación a objetos."},
+     "referencia": "https://en.wikipedia.org/wiki/SOLID",
+     "codigo": {"lenguaje": "python", "fuente": "class A: ...\n"}},
+    {"id": "L01-002", "tipo": "completar", "dificultad": "baja", "objetivo": "1.1", "enunciado": "Completa el código."},
+]
+
+
+def _tema(raiz: Path):
+    t = raiz / "principios-solid"
+    for lec in ("01-responsabilidad-unica", "02-abierto-cerrado"):
+        (t / "lecciones" / lec).mkdir(parents=True)
+        (t / "lecciones" / lec / "README.md").write_text(LECCION.replace("Qué es SOLID", lec), encoding="utf8")
+    (t / "lecciones" / "01-responsabilidad-unica" / "ejercicios.yaml").write_text(
+        yaml.safe_dump(EJERCICIOS, allow_unicode=True), encoding="utf8")
+    (t / "tema.yaml").write_text("slug: principios-solid\ntitulo: Principios SOLID\narea: programacion\nnivel: basico\n",
+                                 encoding="utf8")
+    (t / "glosario.yaml").write_text(
+        "- {id: srp, termino: Principio de responsabilidad única, alias: [SRP], categoria: patron, definicion: Un módulo debe tener un único motivo para cambiar.}\n",
+        encoding="utf8")
+
+
+def test_importa_tema_como_modulo_con_lecciones_y_repaso(tmp_path, monkeypatch):
+    _tema(tmp_path / "temas")
+    destino = tmp_path / "cursos" / "informatica-basica"
+    monkeypatch.setattr(sys, "argv", ["x", str(tmp_path / "temas"), "--destino", str(destino)])
+    assert ic.main() == 0
+
+    mod = destino / "modulos" / "00-principios-solid"
+    assert sorted(p.name for p in mod.iterdir()) == ["01-responsabilidad-unica", "02-abierto-cerrado", "repaso.yaml", "tema.yaml"]
+    readme = (mod / "01-responsabilidad-unica" / "README.md").read_text(encoding="utf8")
+    assert "seccion: 00-principios-solid/02-abierto-cerrado#el-principio" in readme
+    repaso = yaml.safe_load((mod / "repaso.yaml").read_text(encoding="utf8"))
+    assert [p["id"] for p in repaso] == ["R00-001"]  # el de completar se omite
+    p = repaso[0]
+    assert p["correctas"] == ["b"] and p["opciones"][1]["texto"] == "Michael Feathers"  # reubicada, con sus distractores
+    assert p["distractores"]["a"] == "Formuló la sustitución." and "b" not in p["distractores"]
+    assert p["codigo"]["lenguaje"] == "python" and p["dominio"] == 1 and p["tarea"] == "1.1"
+
+    c = Contenido(cargar_manifiesto(destino, RAIZ / "schemas"), RAIZ / "schemas")
+    assert not c.avisos
+    m = c.modulos["00-principios-solid"]
+    assert m.titulo == "Principios SOLID" and m.grupo == "Fundamentos de programación"
+    assert [s.titulo for s in m.secciones] == ["01-responsabilidad-unica", "02-abierto-cerrado"]
+    assert c.glosario.id_de("SRP") == "srp" and not c.tiene_mapa

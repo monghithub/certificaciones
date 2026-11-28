@@ -130,7 +130,7 @@ def comprobar_pregunta(p: dict, curso: Manifiesto, tareas: dict[int, set[str]], 
         d = None
     if isinstance(d, int) and d not in curso.dominios:
         errs.append(f"dominio {d} no declarado en curso.yaml de {curso.slug}")
-    elif isinstance(t, str) and isinstance(d, int):
+    elif isinstance(t, str) and isinstance(d, int) and (curso.carpeta / "fuentes").is_dir():  # sin guía oficial no hay trazabilidad
         if not t.startswith(f"{d}."):
             errs.append(f"tarea '{t}' no pertenece al dominio {d}")
         elif d in tareas and t not in tareas[d]:
@@ -303,7 +303,8 @@ def validar(raiz: Path, minimos: bool = True, cursos: list[str] | None = None, i
         manifiestos = {k: v for k, v in manifiestos.items() if k in cursos}
     for curso in manifiestos.values():
         e, a, r = _validar_curso(raiz, curso, validador, minimos, info)
-        errores += e + glosario.validar(curso.carpeta, raiz / "schemas") + diagramas.validar(curso.carpeta, raiz / "schemas")
+        errores += e + glosario.validar(curso.carpeta, raiz / "schemas") + diagramas.validar(
+            curso.carpeta, raiz / "schemas", estilo=(curso.carpeta / "fuentes").is_dir())
         avisos += a
         resumen.update(r)
     return errores, avisos, resumen

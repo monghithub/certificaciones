@@ -1,0 +1,1146 @@
+- id: R02-001
+  dominio: 1
+  tarea: '1.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es un patrón de diseño?
+  opciones:
+  - id: a
+    texto: Una biblioteca de código que se importa y se usa tal cual
+  - id: b
+    texto: Una solución probada a un problema de diseño que se repite, que se adapta a cada caso
+  - id: c
+    texto: Una regla del compilador que obliga a estructurar el código
+  - id: d
+    texto: Un framework de Java
+  correctas:
+  - b
+  explicacion: Un patrón describe un problema recurrente y una solución general, con sus consecuencias. Se adapta a cada contexto;
+    no es código listo para usar.
+  distractores:
+    a: Un patrón no se importa; se aplica escribiendo código adaptado al caso.
+    c: El compilador no conoce los patrones.
+    d: Los patrones son independientes del lenguaje y del framework.
+  referencia: https://en.wikipedia.org/wiki/Design_Patterns
+- id: R02-002
+  dominio: 1
+  tarea: '1.1'
+  tipo: multiple_response
+  dificultad: baja
+  enunciado: ¿Qué elementos describen un patrón en el catálogo de la GoF?
+  opciones:
+  - id: a
+    texto: Nombre
+  - id: b
+    texto: Problema
+  - id: c
+    texto: Solución
+  - id: d
+    texto: Consecuencias
+  - id: e
+    texto: Lenguaje de programación obligatorio
+  correctas:
+  - a
+  - b
+  - c
+  - d
+  explicacion: Cada patrón tiene un nombre, describe el problema y su contexto, la solución en términos de elementos y relaciones,
+    y las consecuencias de aplicarlo.
+  distractores:
+    e: Los patrones no imponen un lenguaje; el libro usa C++ y Smalltalk solo como ejemplo.
+  referencia: https://en.wikipedia.org/wiki/Design_Patterns
+- id: R02-003
+  dominio: 1
+  tarea: '1.2'
+  tipo: matching
+  dificultad: media
+  enunciado: Clasifica cada patrón en su categoría.
+  prompts:
+  - id: '1'
+    texto: Builder
+  - id: '2'
+    texto: Decorator
+  - id: '3'
+    texto: Observer
+  - id: '4'
+    texto: Adapter
+  - id: '5'
+    texto: Strategy
+  opciones:
+  - id: a
+    texto: Creacional
+  - id: b
+    texto: Estructural
+  - id: c
+    texto: De comportamiento
+  - id: d
+    texto: Arquitectónico
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - b
+  - - '5'
+    - c
+  explicacion: Builder crea objetos (creacional); Decorator y Adapter combinan objetos (estructurales); Observer y Strategy
+    reparten responsabilidades y comunicación (de comportamiento).
+  distractores:
+    d: Los patrones arquitectónicos, como la arquitectura hexagonal, no forman parte del catálogo de la GoF.
+  referencia: https://en.wikipedia.org/wiki/Design_Patterns
+- id: R02-004
+  dominio: 1
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cuántos patrones recoge el libro Design Patterns de la GoF?
+  opciones:
+  - id: a
+    texto: '23'
+  - id: b
+    texto: '16'
+  - id: c
+    texto: '10'
+  - id: d
+    texto: '50'
+  correctas:
+  - a
+  explicacion: El libro de 1994 recoge 23 patrones, 5 creacionales, 7 estructurales y 11 de comportamiento.
+  distractores:
+    b: Es el número de patrones que, según Peter Norvig, se simplifican o desaparecen en Lisp o Dylan.
+    c: Es el número aproximado que se usa a diario, no el del catálogo.
+    d: El catálogo original es más pequeño; otros libros han añadido patrones después.
+  referencia: https://en.wikipedia.org/wiki/Design_Patterns
+- id: R02-005
+  dominio: 1
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué significa «programa contra una interfaz, no contra una implementación»?
+  opciones:
+  - id: a
+    texto: Que hay que escribir primero la interfaz gráfica
+  - id: b
+    texto: Que el cliente debe depender de un tipo abstracto, para poder recibir cualquier implementación sin cambiar
+  - id: c
+    texto: Que no se pueden usar clases concretas en ningún caso
+  - id: d
+    texto: Que cada clase debe tener su interfaz aunque no se necesite
+  correctas:
+  - b
+  explicacion: Al depender de la abstracción, el cliente no conoce la clase concreta y se le puede pasar otra implementación.
+    Es la misma idea que la inversión de dependencias.
+  distractores:
+    a: Interfaz aquí es un tipo abstracto, no la interfaz de usuario.
+    c: Las clases concretas se usan; lo que cambia es de qué tipo depende el cliente.
+    d: El principio pide depender de abstracciones donde hay variación, no crear interfaces por sistema.
+  referencia: https://en.wikipedia.org/wiki/Design_Patterns
+- id: R02-006
+  dominio: 1
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Hay tres formatos de informe y dos opciones (comprimir o no). Con herencia harían falta seis subclases. ¿Qué
+    propone la GoF?
+  opciones:
+  - id: a
+    texto: Meter las seis combinaciones en un único método con if
+  - id: b
+    texto: Crear las seis subclases
+  - id: c
+    texto: Componer el informe con un objeto formato y otro de compresión, combinables en tiempo de ejecución
+  - id: d
+    texto: Usar un Singleton para cada formato
+  correctas:
+  - c
+  explicacion: Preferir la composición a la herencia evita la explosión de subclases. Cada pieza varía por separado y se combinan
+    al construir el objeto.
+  distractores:
+    a: Concentra todas las variantes en un método que crecerá sin control.
+    b: Es la explosión de subclases que el principio quiere evitar.
+    d: Singleton no tiene relación con combinar comportamientos.
+  referencia: https://en.wikipedia.org/wiki/Composition_over_inheritance
+- id: R02-007
+  dominio: 1
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Quiénes son la «banda de los cuatro»?
+  opciones:
+  - id: a
+    texto: Kent Beck, Martin Fowler, Robert C. Martin y Erich Gamma
+  - id: b
+    texto: Los autores del manifiesto ágil
+  - id: c
+    texto: Los cuatro fundadores de Java
+  - id: d
+    texto: Erich Gamma, Richard Helm, Ralph Johnson y John Vlissides
+  correctas:
+  - d
+  explicacion: Son los cuatro autores de Design Patterns (1994).
+  distractores:
+    a: Solo Gamma es autor del libro; los demás son otros referentes del diseño de software.
+    b: El manifiesto ágil (2001) tuvo diecisiete firmantes.
+    c: Java se presentó en 1995 y no tiene relación con el libro.
+  referencia: https://en.wikipedia.org/wiki/Design_Patterns
+- id: R02-008
+  dominio: 1
+  tarea: '1.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En una revisión de código, un compañero comenta «esto es un Decorator». ¿Qué ventaja de los patrones ilustra?
+  opciones:
+  - id: a
+    texto: Que el nombre del patrón es un vocabulario común que resume la intención del diseño
+  - id: b
+    texto: Que el patrón asegura que no hay errores
+  - id: c
+    texto: Que el código se ejecuta más rápido
+  - id: d
+    texto: Que el compilador comprobará el patrón
+  correctas:
+  - a
+  explicacion: El nombre del patrón transmite de golpe la estructura y la intención, lo que agiliza las conversaciones de
+    diseño.
+  distractores:
+    b: Un patrón mal aplicado sigue teniendo errores.
+    c: Un patrón no tiene relación directa con el rendimiento.
+    d: El compilador no sabe nada de patrones.
+  referencia: https://en.wikipedia.org/wiki/Design_Patterns
+- id: R02-009
+  dominio: 1
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué problema resuelve Factory Method?
+  opciones:
+  - id: a
+    texto: Que solo pueda existir una instancia de una clase
+  - id: b
+    texto: Que el cliente no tenga que decidir qué clase concreta crear, porque esa decisión se concentra en un método
+  - id: c
+    texto: Que un objeto se pueda copiar
+  - id: d
+    texto: Que un objeto notifique sus cambios
+  correctas:
+  - b
+  explicacion: Factory Method encapsula la creación. El cliente pide un objeto y recibe el tipo abstracto, sin conocer la
+    clase concreta.
+  distractores:
+    a: Es la intención de Singleton.
+    c: Copiar objetos es la idea de Prototype.
+    d: Es Observer.
+  referencia: https://refactoring.guru/design-patterns/factory-method
+- id: R02-010
+  dominio: 1
+  tarea: '2.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué ocurre al ejecutar Pedido.para("luis").build() con el Builder de la lección?
+  codigo:
+    lenguaje: java
+    fuente: |
+      Pedido build() {
+          if (lineas.isEmpty()) throw new IllegalStateException("Un pedido necesita al menos una línea");
+          return new Pedido(this);
+      }
+  opciones:
+  - id: a
+    texto: Devuelve un pedido vacío
+  - id: b
+    texto: Devuelve null
+  - id: c
+    texto: Lanza IllegalStateException porque no hay líneas
+  - id: d
+    texto: No compila
+  correctas:
+  - c
+  explicacion: build() valida el estado acumulado antes de crear el pedido. Sin líneas, lanza la excepción y no se crea ningún
+    pedido inválido.
+  distractores:
+    a: El Builder impide justamente crear un pedido inválido.
+    b: El método no devuelve null; lanza una excepción.
+    d: El código compila; el error se produce al ejecutar.
+  referencia: https://refactoring.guru/design-patterns/builder
+- id: R02-011
+  dominio: 1
+  tarea: '2.2'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Cuándo tiene sentido usar Builder?
+  opciones:
+  - id: a
+    texto: Cuando el objeto tiene muchos atributos opcionales
+  - id: b
+    texto: Cuando hay reglas de validez entre atributos que conviene comprobar al final
+  - id: c
+    texto: Cuando un constructor tendría muchos parámetros del mismo tipo, fáciles de confundir
+  - id: d
+    texto: Cuando el objeto tiene dos atributos obligatorios
+  - id: e
+    texto: Cuando se quiere que la clase tenga una sola instancia
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Builder brilla con muchos opcionales, validaciones cruzadas y constructores ilegibles. Con pocos atributos
+    obligatorios, un record es más simple.
+  distractores:
+    d: Con dos atributos obligatorios basta un constructor o un record.
+    e: Limitar las instancias es Singleton, no Builder.
+  referencia: https://refactoring.guru/design-patterns/builder
+- id: R02-012
+  dominio: 1
+  tarea: '2.3'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué problemas suele causar el patrón Singleton?
+  opciones:
+  - id: a
+    texto: Introduce estado global oculto
+  - id: b
+    texto: Dificulta sustituir la instancia por un doble en las pruebas
+  - id: c
+    texto: Su inicialización perezosa puede fallar con varios hilos si se hace mal
+  - id: d
+    texto: Impide crear objetos inmutables
+  - id: e
+    texto: Obliga a usar herencia
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Singleton expone un estado global que cualquiera puede tocar, oculta dependencias, complica las pruebas y tiene
+    riesgos de concurrencia en la inicialización.
+  distractores:
+    d: Una instancia única puede ser inmutable; ese no es el problema.
+    e: Singleton no requiere herencia.
+  referencia: https://refactoring.guru/design-patterns/singleton
+- id: R02-013
+  dominio: 1
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una aplicación necesita una sola conexión al servicio de pagos. ¿Qué alternativa a Singleton es preferible?
+  opciones:
+  - id: a
+    texto: Un campo static público con la conexión
+  - id: b
+    texto: Crear una única instancia en la raíz de composición e inyectarla a quien la necesite
+  - id: c
+    texto: Guardar la conexión en una variable de entorno
+  - id: d
+    texto: Crear una nueva conexión en cada clase que la necesite
+  correctas:
+  - b
+  explicacion: Sigue habiendo una sola instancia, pero la dependencia es visible en el constructor y se puede sustituir en
+    las pruebas. Es lo que hacen contenedores como Spring con sus beans.
+  distractores:
+    a: Es otra forma de estado global, con los mismos problemas que Singleton.
+    c: Una variable de entorno guarda texto, no un objeto conexión.
+    d: Crearía muchas conexiones, justo lo que se quiere evitar.
+  referencia: https://refactoring.guru/design-patterns/singleton
+- id: R02-014
+  dominio: 1
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué devuelve exportadorPara("csv").exportar(...) con los datos {a=1, b=2} ordenados?
+  codigo:
+    lenguaje: java
+    fuente: |
+      case "csv" -> d -> String.join("\n",
+              d.entrySet().stream().map(e -> e.getKey() + "," + e.getValue()).toList());
+  opciones:
+  - id: a
+    texto: Una línea, «a,1,b,2»
+  - id: b
+    texto: Una línea, «{a=1, b=2}»
+  - id: c
+    texto: Dos líneas, «a,1» y «b,2»
+  - id: d
+    texto: Lanza IllegalArgumentException
+  correctas:
+  - c
+  explicacion: Cada entrada se convierte en «clave,valor» y String.join las une con saltos de línea.
+  distractores:
+    a: Las entradas se unen con saltos de línea, no con comas.
+    b: Ese es el resultado del exportador json, que usa toString del mapa.
+    d: La excepción solo se lanza con un formato desconocido.
+  referencia: https://refactoring.guru/design-patterns/factory-method
+- id: R02-015
+  dominio: 1
+  tarea: '2.1'
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada problema con el patrón creacional que lo resuelve.
+  prompts:
+  - id: '1'
+    texto: Elegir la clase concreta según un formato, en un solo sitio
+  - id: '2'
+    texto: Construir un objeto con muchos opcionales y validarlo al final
+  - id: '3'
+    texto: Crear objetos copiando un prototipo existente
+  opciones:
+  - id: a
+    texto: Factory Method
+  - id: b
+    texto: Builder
+  - id: c
+    texto: Prototype
+  - id: d
+    texto: Adapter
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Factory Method concentra la elección de la clase, Builder construye por pasos y Prototype crea objetos clonando
+    uno existente.
+  distractores:
+    d: Adapter es estructural; adapta interfaces, no crea objetos.
+  referencia: https://en.wikipedia.org/wiki/Design_Patterns
+- id: R02-016
+  dominio: 1
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué parte del patrón Singleton es la que lo convierte en un problema?
+  opciones:
+  - id: a
+    texto: Que la clase controle su propia creación y que se llegue a ella con un método estático desde cualquier sitio
+  - id: b
+    texto: Que exista una sola instancia de la clase
+  - id: c
+    texto: Que la instancia ocupe memoria durante toda la ejecución
+  - id: d
+    texto: Que la clase no se pueda heredar
+  correctas:
+  - a
+  explicacion: Singleton mezcla cardinalidad, ciclo de vida y acceso. Tener una sola instancia es una decisión legítima; lo
+    que hace daño es que la clase decida su ciclo de vida y que el acceso estático oculte la dependencia.
+  distractores:
+    b: Un pool de conexiones o un cliente HTTP deben ser únicos. La alternativa con inyección también tiene una sola instancia.
+    c: Cualquier objeto compartido de larga vida ocupa memoria; no es lo que se le critica.
+    d: La herencia no forma parte del problema que se le atribuye.
+  referencia: https://refactoring.guru/design-patterns/singleton
+- id: R02-017
+  dominio: 1
+  tarea: '2.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Ocho hilos llaman a la vez a getInstance() por primera vez. ¿Qué puede pasar?
+  codigo:
+    lenguaje: java
+    fuente: |
+      static Perezoso getInstance() {
+          if (instancia == null) instancia = new Perezoso();
+          return instancia;
+      }
+  opciones:
+  - id: a
+    texto: Se crea una sola instancia, porque el campo es static
+  - id: b
+    texto: Se crean varias instancias, y cada hilo puede quedarse con una distinta
+  - id: c
+    texto: La JVM lanza una excepción de concurrencia
+  - id: d
+    texto: Los hilos esperan a que el primero termine de construirla
+  correctas:
+  - b
+  explicacion: Varios hilos pueden ver null antes de que ninguno asigne el campo. En el laboratorio, con 8 hilos, pasó en
+    un tercio de las 1000 rondas, con hasta 8 instancias. Un holder o un enum lo evitan.
+  distractores:
+    a: Que el campo sea static significa que lo comparten todos, no que la comprobación y la asignación sean atómicas.
+    c: La JVM no detecta esta carrera; simplemente ocurre.
+    d: Eso pasaría con synchronized o con el holder. Aquí no hay nada que haga esperar.
+  referencia: https://en.wikipedia.org/wiki/Double-checked_locking
+- id: R02-018
+  dominio: 1
+  tarea: '2.5'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un bean de Spring con ámbito singleton envía cada noche las facturas del día. El servicio pasa de una réplica
+    a tres. ¿Qué ocurre y qué conviene hacer?
+  opciones:
+  - id: a
+    texto: Se envían una vez, porque el bean es singleton
+  - id: b
+    texto: Se envían tres veces; basta con convertir la clase en un Singleton con enum
+  - id: c
+    texto: Se envían tres veces; hace falta elegir un líder o un cerrojo distribuido con caducidad, y que la tarea sea idempotente
+  - id: d
+    texto: Se envían tres veces; basta con cambiar el ámbito del bean a prototype
+  correctas:
+  - c
+  explicacion: Cada réplica tiene su propio contenedor y su propio bean. La unicidad en todo el sistema necesita coordinación
+    entre réplicas, por ejemplo con un Lease de Kubernetes, y la tarea debe tolerar ejecutarse dos veces si el líder cambia
+    a mitad.
+  distractores:
+    a: El ámbito singleton es por contenedor. Tres réplicas son tres contenedores.
+    b: Un enum es único por cargador de clases dentro de un proceso; las réplicas no comparten memoria.
+    d: Prototype crearía más instancias, no menos, y cada réplica seguiría ejecutando la tarea.
+  referencia: https://kubernetes.io/docs/concepts/architecture/leases/
+- id: R02-019
+  dominio: 1
+  tarea: '2.5'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿En cuál de estos casos se suele aceptar el acceso estático a una instancia compartida?
+  opciones:
+  - id: a
+    texto: La tabla de tarifas que usa el cálculo de pedidos
+  - id: b
+    texto: El usuario de la petición en curso
+  - id: c
+    texto: El cliente del servicio de pagos
+  - id: d
+    texto: El logger de una clase
+  correctas:
+  - d
+  explicacion: El registro es transversal, se configura fuera del código y no cambia el resultado del programa, así que el
+    acceso estático apenas estorba. Es la excepción más aceptada.
+  distractores:
+    a: Cambia según el entorno y las pruebas necesitan tarifas conocidas. Mejor un objeto de configuración inyectado.
+    b: Cambia con cada petición; en un objeto compartido mezclaría los datos de dos peticiones simultáneas.
+    c: Las pruebas necesitan un doble que no cobre de verdad. Mejor un bean inyectado por interfaz.
+  referencia: https://refactoring.guru/design-patterns/singleton
+- id: R02-020
+  dominio: 1
+  tarea: '2.4'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada necesidad con el ámbito de Spring que le corresponde.
+  prompts:
+  - id: '1'
+    texto: Un cliente HTTP sin estado que comparte toda la aplicación
+  - id: '2'
+    texto: Un carrito que cada usuario del objeto modifica a su manera
+  - id: '3'
+    texto: Los datos de la petición HTTP en curso
+  opciones:
+  - id: a
+    texto: singleton
+  - id: b
+    texto: prototype
+  - id: c
+    texto: request
+  - id: d
+    texto: Un Singleton clásico con getInstance()
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: La unicidad pasa a ser configuración del contenedor. La clase es la misma; solo cambia cuántas instancias crea
+    Spring y cuánto viven.
+  distractores:
+    d: Daría una instancia única, pero con acceso estático y sin poder sustituirla en las pruebas.
+  referencia: https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html
+- id: R02-021
+  dominio: 1
+  tarea: '2.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un compañero dice que los @Service de Spring Boot «son Singleton, y Singleton es un antipatrón». ¿Qué le responderías?
+  opciones:
+  - id: a
+    texto: Que tiene razón y conviene declarar los servicios con ámbito prototype
+  - id: b
+    texto: 'Que confunde el patrón Singleton con el ámbito singleton: Spring crea una instancia y la inyecta, pero la clase
+      no se hace única ni se alcanza con getInstance()'
+  - id: c
+    texto: Que tiene razón, pero solo si el servicio tiene constructor privado
+  - id: d
+    texto: 'Que no son únicos: Spring crea uno nuevo para cada clase que lo inyecta'
+  correctas:
+  - b
+  explicacion: La documentación de Spring distingue su bean singleton del patrón de la GoF. El bean es único por contenedor
+    y por definición, lo decide la configuración y llega por el constructor, así que se ve en la firma y se sustituye en las
+    pruebas.
+  distractores:
+    a: Prototype crearía una instancia por cada inyección sin resolver nada; el problema del patrón no era tener una sola
+      instancia.
+    c: Un @Service tiene constructor normal y Spring lo crea con él. El constructor privado es del patrón, no del ámbito.
+    d: Con el ámbito por defecto, todos los que lo inyectan reciben la misma instancia; en el laboratorio, ClientePagos se
+      creó una vez.
+  referencia: https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html
+- id: R02-022
+  dominio: 1
+  tarea: '3.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué devuelve AdaptadorMeteo.celsius cuando la API antigua devuelve "68.0" grados Fahrenheit?
+  codigo:
+    lenguaje: java
+    fuente: |
+      public double celsius(String ciudad) {
+          return (Double.parseDouble(api.tempF(ciudad)) - 32) * 5 / 9;
+      }
+  opciones:
+  - id: a
+    texto: '68.0'
+  - id: b
+    texto: '36.0'
+  - id: c
+    texto: '20.0'
+  - id: d
+    texto: '154.4'
+  correctas:
+  - c
+  explicacion: (68 − 32) × 5 / 9 = 20. El adaptador convierte el texto en número y los Fahrenheit en Celsius, que es lo que
+    espera la interfaz Termometro.
+  distractores:
+    a: Es el valor en Fahrenheit sin convertir.
+    b: Es 68 − 32 sin multiplicar por 5/9.
+    d: Sería la conversión inversa, de Celsius a Fahrenheit.
+  referencia: https://refactoring.guru/design-patterns/adapter
+- id: R02-023
+  dominio: 1
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué devuelve esta expresión?
+  codigo:
+    lenguaje: java
+    fuente: |
+      new Mayusculas(new Recortado(new Texto("  hola  "))).leer()
+  opciones:
+  - id: a
+    texto: '"  hola  "'
+  - id: b
+    texto: '"hola", recortado pero en minúsculas'
+  - id: c
+    texto: Lanza una excepción, porque un record no puede envolver a otro
+  - id: d
+    texto: '"HOLA"'
+  correctas:
+  - d
+  explicacion: Mayusculas llama a Recortado, que llama a Texto. El texto se recorta y después se pasa a mayúsculas.
+  distractores:
+    a: Es el texto original, sin aplicar ningún decorador.
+    b: Faltaría aplicar Mayusculas, la capa exterior.
+    c: Un record puede tener como componente otro objeto que implementa la misma interfaz; es como funciona el decorador.
+  referencia: https://refactoring.guru/design-patterns/decorator
+- id: R02-024
+  dominio: 1
+  tarea: '3.4'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada situación con el patrón estructural adecuado.
+  prompts:
+  - id: '1'
+    texto: Integrar una biblioteca de pagos cuya API no encaja con la interfaz de tu aplicación
+  - id: '2'
+    texto: Añadir registro y caché, combinables, a un cliente HTTP
+  - id: '3'
+    texto: Ofrecer una operación «comprar» que coordine inventario, pagos y envíos
+  - id: '4'
+    texto: Cargar una imagen pesada solo cuando se vaya a mostrar
+  opciones:
+  - id: a
+    texto: Adapter
+  - id: b
+    texto: Decorator
+  - id: c
+    texto: Facade
+  - id: d
+    texto: Proxy
+  - id: e
+    texto: Builder
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: Adapter hace encajar interfaces, Decorator añade comportamientos combinables, Facade simplifica un subsistema
+    y Proxy controla el acceso (aquí, carga perezosa).
+  distractores:
+    e: Builder es creacional; construye objetos por pasos.
+  referencia: https://refactoring.guru/design-patterns
+- id: R02-025
+  dominio: 1
+  tarea: '3.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Decorator y Proxy tienen la misma estructura (un objeto con la misma interfaz que envuelve a otro). ¿Qué los
+    distingue?
+  opciones:
+  - id: a
+    texto: Que el Proxy usa herencia y el Decorator no
+  - id: b
+    texto: La intención; el decorador añade funcionalidad elegida por el cliente y el proxy controla el acceso al objeto
+  - id: c
+    texto: Nada; son el mismo patrón con dos nombres
+  - id: d
+    texto: Que el Decorator solo existe en Java
+  correctas:
+  - b
+  explicacion: La diferencia está en el propósito. Un decorador se apila para añadir comportamiento; un proxy gestiona el
+    acceso al objeto real, a menudo de forma transparente.
+  distractores:
+    a: Ambos suelen implementarse por composición.
+    c: Son distintos en intención, aunque compartan estructura.
+    d: Ambos patrones son independientes del lenguaje.
+  referencia: https://refactoring.guru/design-patterns/proxy
+- id: R02-026
+  dominio: 1
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Spring aplica @Transactional a un bean envolviéndolo en otro objeto que abre y cierra la transacción alrededor
+    de cada llamada. ¿Qué patrón usa?
+  opciones:
+  - id: a
+    texto: Adapter
+  - id: b
+    texto: Facade
+  - id: c
+    texto: Proxy
+  - id: d
+    texto: Builder
+  correctas:
+  - c
+  explicacion: El framework crea un sustituto con la misma interfaz que controla el acceso al objeto real, añadiendo la gestión
+    de la transacción de forma transparente.
+  distractores:
+    a: Un adaptador cambia la interfaz; aquí no cambia.
+    b: Una fachada simplifica un subsistema; aquí se mantiene la misma interfaz.
+    d: Builder construye objetos; no envuelve llamadas.
+  referencia: https://refactoring.guru/design-patterns/proxy
+- id: R02-027
+  dominio: 1
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué patrón aplica la biblioteca de Java en new BufferedReader(new InputStreamReader(new FileInputStream(f)))?
+  opciones:
+  - id: a
+    texto: Singleton
+  - id: b
+    texto: Template Method
+  - id: c
+    texto: Observer
+  - id: d
+    texto: Decorator
+  correctas:
+  - d
+  explicacion: Cada clase envuelve a la anterior y le añade algo (convertir bytes en caracteres, añadir un búfer y la lectura
+    por líneas). Es el ejemplo clásico de decoradores apilados.
+  distractores:
+    a: No hay una instancia única; se crean objetos nuevos.
+    b: No hay una clase base con un algoritmo y pasos abstractos.
+    c: Ningún objeto notifica cambios a suscriptores.
+  referencia: https://refactoring.guru/design-patterns/decorator
+- id: R02-028
+  dominio: 1
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: La fachada TiendaFacade ha crecido hasta tener cuarenta métodos y conocer todos los detalles de cada subsistema.
+    ¿Qué ha pasado?
+  opciones:
+  - id: a
+    texto: Que ha degenerado en un objeto dios que concentra demasiadas responsabilidades
+  - id: b
+    texto: Que se ha convertido en un Adapter
+  - id: c
+    texto: Que se ha aplicado correctamente el patrón
+  - id: d
+    texto: Que debería convertirse en Singleton
+  correctas:
+  - a
+  explicacion: Una fachada debe ofrecer unas pocas operaciones simples. Si absorbe toda la lógica, concentra responsabilidades
+    y se convierte en un objeto dios difícil de mantener.
+  distractores:
+    b: Un adaptador traduce una interfaz concreta; el problema aquí es otro.
+    c: El patrón busca simplificar, no centralizar toda la lógica.
+    d: Hacerla Singleton añadiría estado global sin resolver el problema.
+  referencia: https://refactoring.guru/design-patterns/facade
+- id: R02-029
+  dominio: 1
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué patrón aplica lista.sort(Comparator.comparing(Persona::edad))?
+  opciones:
+  - id: a
+    texto: Observer
+  - id: b
+    texto: Strategy
+  - id: c
+    texto: Singleton
+  - id: d
+    texto: Facade
+  correctas:
+  - b
+  explicacion: El algoritmo de ordenación es fijo, pero el criterio de comparación es una estrategia que se pasa como parámetro.
+  distractores:
+    a: No hay suscriptores que reaccionen a cambios.
+    c: No se limita el número de instancias.
+    d: No se simplifica ningún subsistema.
+  referencia: https://refactoring.guru/design-patterns/strategy
+- id: R02-030
+  dominio: 1
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué imprime este código?
+  codigo:
+    lenguaje: java
+    fuente: |
+      Stock s = new Stock(10);
+      s.suscribir(u -> { if (u < 5) System.out.println("Reponer: quedan " + u); });
+      s.retirar(3);
+      s.retirar(4);
+  opciones:
+  - id: a
+    texto: 'Reponer: quedan 7'
+  - id: b
+    texto: Nada
+  - id: c
+    texto: 'Reponer: quedan 3'
+  - id: d
+    texto: 'Reponer: quedan 7 y después Reponer: quedan 3'
+  correctas:
+  - c
+  explicacion: Tras retirar 3 quedan 7, que no es menor que 5. Tras retirar 4 quedan 3, y el suscriptor imprime el aviso.
+  distractores:
+    a: Con 7 unidades la condición u < 5 es falsa.
+    b: La segunda retirada sí deja menos de 5 unidades.
+    d: Solo la segunda notificación cumple la condición.
+  referencia: https://refactoring.guru/design-patterns/observer
+- id: R02-031
+  dominio: 1
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con el Editor de la lección, ¿cuál es el texto tras escribir("Hola"), escribir(" mundo") y deshacer()?
+  opciones:
+  - id: a
+    texto: '"Hola mundo"'
+  - id: b
+    texto: '" mundo"'
+  - id: c
+    texto: '""'
+  - id: d
+    texto: '"Hola"'
+  correctas:
+  - d
+  explicacion: El historial es una pila; deshacer saca el último comando (escribir " mundo") y lo revierte.
+  distractores:
+    a: deshacer() sí revierte la última escritura.
+    b: Se deshace lo último, no lo primero.
+    c: Solo se deshace un comando.
+  referencia: https://refactoring.guru/design-patterns/command
+- id: R02-032
+  dominio: 1
+  tarea: '4.3'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Para qué sirve convertir operaciones en objetos con el patrón Command?
+  opciones:
+  - id: a
+    texto: Para poder deshacerlas
+  - id: b
+    texto: Para encolarlas y ejecutarlas más tarde
+  - id: c
+    texto: Para registrarlas en un historial
+  - id: d
+    texto: Para asegurar una sola instancia del editor
+  - id: e
+    texto: Para cambiar la interfaz de una biblioteca
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Al ser objetos, las operaciones se pueden guardar en una pila de deshacer, en una cola o en un registro.
+  distractores:
+    d: Limitar instancias es Singleton.
+    e: Cambiar una interfaz es Adapter.
+  referencia: https://refactoring.guru/design-patterns/command
+- id: R02-033
+  dominio: 1
+  tarea: '4.4'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada característica con Template Method o Strategy.
+  prompts:
+  - id: '1'
+    texto: Se basa en herencia
+  - id: '2'
+    texto: Se basa en composición
+  - id: '3'
+    texto: La variante se elige al pasar un objeto en tiempo de ejecución
+  - id: '4'
+    texto: Fija el orden de los pasos en un método final
+  opciones:
+  - id: a
+    texto: Template Method
+  - id: b
+    texto: Strategy
+  - id: c
+    texto: Observer
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - b
+  - - '4'
+    - a
+  explicacion: Template Method usa herencia y fija el esqueleto; Strategy usa composición y permite elegir el algoritmo en
+    tiempo de ejecución.
+  distractores:
+    c: Observer trata de notificar cambios, no de variar un algoritmo.
+  referencia: https://refactoring.guru/design-patterns/template-method
+- id: R02-034
+  dominio: 1
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En una aplicación de larga duración, la memoria crece sin parar. Cada vez que se abre una ventana, se suscribe
+    al Stock, pero al cerrarla nadie cancela la suscripción. ¿Qué ocurre?
+  opciones:
+  - id: a
+    texto: Nada; el recolector de basura libera las ventanas cerradas
+  - id: b
+    texto: El Stock se convierte en Singleton
+  - id: c
+    texto: El Stock mantiene referencias a los suscriptores, así que las ventanas cerradas no se liberan
+  - id: d
+    texto: Las notificaciones se pierden
+  correctas:
+  - c
+  explicacion: Es el problema del oyente caducado (lapsed listener). La lista de suscriptores sigue apuntando a las ventanas,
+    así que no se pueden recoger. Hay que darse de baja al cerrar.
+  distractores:
+    a: El recolector no libera objetos que siguen referenciados desde la lista de oyentes.
+    b: El número de instancias de Stock no cambia.
+    d: Las notificaciones llegan, también a ventanas que ya no deberían recibirlas.
+  referencia: https://refactoring.guru/design-patterns/observer
+- id: R02-035
+  dominio: 1
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué devuelve iva.apply(new BigDecimal("100"), new BigDecimal("0.21"))?
+  codigo:
+    lenguaje: java
+    fuente: |
+      BiFunction<BigDecimal, BigDecimal, BigDecimal> iva = (base, tipo) -> base.multiply(tipo);
+  opciones:
+  - id: a
+    texto: '121.00'
+  - id: b
+    texto: '100.21'
+  - id: c
+    texto: '0.21'
+  - id: d
+    texto: '21.00'
+  correctas:
+  - d
+  explicacion: La función multiplica la base por el tipo, 100 × 0,21 = 21,00. BigDecimal conserva dos decimales, la suma de
+    las escalas de los operandos.
+  distractores:
+    a: Sería la base más el impuesto; la función solo calcula el impuesto.
+    b: Sería sumar en lugar de multiplicar.
+    c: Es el tipo, no el resultado.
+  referencia: https://refactoring.guru/design-patterns/strategy
+- id: R02-036
+  dominio: 1
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué mostró Peter Norvig en 1996 sobre los patrones de la GoF?
+  opciones:
+  - id: a
+    texto: Que 16 de los 23 se simplifican o desaparecen en lenguajes como Lisp o Dylan
+  - id: b
+    texto: Que los 23 patrones son igual de necesarios en Lisp que en C++
+  - id: c
+    texto: Que los patrones solo funcionan en C++
+  - id: d
+    texto: Que había que añadir 16 patrones nuevos al catálogo
+  correctas:
+  - a
+  explicacion: Norvig mostró que muchas estructuras del catálogo suplen carencias del lenguaje, y que con funciones de primera
+    clase, macros o tipado dinámico dejan de ser necesarias.
+  distractores:
+    b: Su conclusión es la contraria; muchos sobran en lenguajes más expresivos.
+    c: Los patrones se aplican en muchos lenguajes.
+    d: No propuso ampliar el catálogo.
+  referencia: https://norvig.com/design-patterns/
+- id: R02-037
+  dominio: 1
+  tarea: '5.1'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada patrón con la característica del lenguaje que suele sustituirlo.
+  prompts:
+  - id: '1'
+    texto: Strategy
+  - id: '2'
+    texto: Iterator
+  - id: '3'
+    texto: Decorator de funciones en Python
+  - id: '4'
+    texto: Singleton en Python
+  opciones:
+  - id: a
+    texto: Funciones de primera clase y lambdas
+  - id: b
+    texto: Bucles for-each y generadores
+  - id: c
+    texto: La sintaxis @decorador, como @functools.cache
+  - id: d
+    texto: Una variable a nivel de módulo
+  - id: e
+    texto: Herencia múltiple
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: Una lambda es una estrategia; el for-each y los generadores son iteradores; @ aplica decoradores a funciones;
+    y un módulo de Python se carga una sola vez, así que una variable suya es única.
+  distractores:
+    e: La herencia múltiple no sustituye a ninguno de estos patrones.
+  referencia: https://norvig.com/design-patterns/
+- id: R02-038
+  dominio: 1
+  tarea: '5.2'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué son ejemplos de antipatrones?
+  opciones:
+  - id: a
+    texto: Objeto dios, una clase que lo sabe y lo hace todo
+  - id: b
+    texto: Martillo de oro, usar la misma herramienta o patrón para todo
+  - id: c
+    texto: Singleton usado para tener acceso global cómodo
+  - id: d
+    texto: Strategy con dos algoritmos reales que se eligen en tiempo de ejecución
+  - id: e
+    texto: Adapter para integrar una biblioteca externa
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: El objeto dios, el martillo de oro y el Singleton como acceso global parecen cómodos y suelen empeorar el diseño.
+  distractores:
+    d: Es un uso justificado de Strategy.
+    e: Es justo el caso para el que existe Adapter.
+  referencia: https://en.wikipedia.org/wiki/Anti-pattern
+- id: R02-039
+  dominio: 1
+  tarea: '5.3'
+  tipo: ordering
+  dificultad: baja
+  enunciado: Ordena el camino recomendable para introducir un patrón.
+  opciones:
+  - id: a
+    texto: Escribir la solución directa
+  - id: b
+    texto: Detectar un síntoma, como un switch repetido
+  - id: c
+    texto: Identificar el patrón que resuelve ese síntoma
+  - id: d
+    texto: Refactorizar hacia el patrón con pruebas que protejan el comportamiento
+  correctas:
+  - a
+  - b
+  - c
+  - d
+  explicacion: Se parte del problema real, no del patrón. Así cada patrón del código tiene una razón visible.
+  referencia: https://martinfowler.com/bliki/Yagni.html
+- id: R02-040
+  dominio: 1
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En un proyecto nuevo hay una FabricaDeEstrategiasDeExportacion que crea una única estrategia, ExportadorCsv,
+    y nadie ha pedido otros formatos. ¿Qué harías?
+  opciones:
+  - id: a
+    texto: Simplificar a una llamada directa a ExportadorCsv y reintroducir la abstracción cuando haya otro formato
+  - id: b
+    texto: Convertir la fábrica en Singleton
+  - id: c
+    texto: Dejarla, porque los patrones mejoran el código por sí mismos
+  - id: d
+    texto: Añadir más fábricas para mantener la coherencia
+  correctas:
+  - a
+  explicacion: Sin variación, la fábrica y la estrategia son coste sin beneficio. Si llega otro formato, extraer la abstracción
+    es barato.
+  distractores:
+    b: Añadiría estado global sin resolver nada.
+    c: Un patrón sin problema que resolver añade complejidad.
+    d: Multiplica la complejidad sin necesidad.
+  referencia: https://martinfowler.com/bliki/Yagni.html
+- id: R02-041
+  dominio: 1
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Si una lambda puede hacer de Strategy, ¿sigue teniendo sentido conocer el patrón?
+  opciones:
+  - id: a
+    texto: No; los patrones están obsoletos
+  - id: b
+    texto: Sí; sirve para reconocer la estructura, nombrarla y razonar sobre sus consecuencias
+  - id: c
+    texto: Solo si se programa en C++
+  - id: d
+    texto: Solo para aprobar entrevistas
+  correctas:
+  - b
+  explicacion: La forma de escribirlo cambia, pero la idea (algoritmos intercambiables tras una interfaz) y su nombre siguen
+    siendo útiles para diseñar y comunicarse.
+  distractores:
+    a: Las ideas siguen vigentes, aunque la implementación sea más breve.
+    c: El patrón es útil en cualquier lenguaje.
+    d: Su valor principal es el diseño y la comunicación en el día a día.
+  referencia: https://norvig.com/design-patterns/
+- id: R02-042
+  dominio: 1
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es el antipatrón del martillo de oro?
+  opciones:
+  - id: a
+    texto: Un código lleno de saltos imposible de seguir
+  - id: b
+    texto: Una clase que lo sabe y lo hace todo
+  - id: c
+    texto: Usar la misma herramienta o patrón para cualquier problema, encaje o no
+  - id: d
+    texto: Una optimización prematura
+  correctas:
+  - c
+  explicacion: «Si solo tienes un martillo, todo parece un clavo». Aplicar la herramienta conocida a problemas que no encajan
+    produce soluciones forzadas.
+  distractores:
+    a: Es el código espagueti.
+    b: Es el objeto dios.
+    d: La optimización prematura es otro problema distinto.
+  referencia: https://en.wikipedia.org/wiki/Anti-pattern
