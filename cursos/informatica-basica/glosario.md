@@ -2,7 +2,7 @@
 
 Términos del curso en orden alfabético, con sus variantes en inglés y en español. **Fichero generado** con `python scripts/generar_glosario.py` a partir de `glosario.yaml`: no lo edites a mano; edita el YAML y vuelve a generarlo. Los servicios se ordenan sin los prefijos «Amazon» y «AWS» (Amazon S3 aparece en la S).
 
-Total: 584 términos.
+Total: 587 términos.
 
 ## A
 
@@ -590,6 +590,8 @@ Total: 584 términos.
   - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.management/java/lang/management/ThreadMXBean.html>
 - **Interfaz** (interfaces). *Concepto.* Contrato que declara qué operaciones ofrece un tipo sin decir cómo se implementan. En Java es la palabra clave interface; en Python se expresa con clases abstractas (abc) o con protocolos (typing.Protocol).
   - Referencia: <https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html>
+- **Interfaz TAP**. *Concepto.* Tarjeta de red virtual del núcleo cuyo otro extremo es un programa. Firecracker conecta a ella la tarjeta del invitado.
+  - Referencia: <https://github.com/firecracker-microvm/firecracker/blob/main/docs/network-setup.md>
 - **Intermediación de identidad** (identity brokering, proveedor de identidad externo). *Técnica.* Permitir que los usuarios inicien sesión en Keycloak con otro proveedor (Google, Microsoft Entra ID, otro Keycloak) mediante OIDC o SAML.
   - Referencia: <https://www.keycloak.org/docs/latest/server_admin/index.html#_identity_broker>
 - **Interruptor** (circuit breaker). *Técnica.* Componente que, tras varios fallos, deja de llamar a un servicio durante un tiempo y falla al instante, para no esperar en vano ni empeorar su situación.
@@ -716,6 +718,9 @@ Total: 584 términos.
   - Referencia: <https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md>
 - **MITRE ATLAS** (ATLAS). *Concepto.* Base de conocimiento pública de tácticas y técnicas de ataque contra sistemas de IA.
   - Referencia: <https://github.com/mitre-atlas/atlas-data>
+- **MMDS**. *Técnica.* Servicio de metadatos de Firecracker. El invitado lo consulta por HTTP en una dirección que atiende el propio VMM, sin salir a la red.
+  - No usar cuando: Secretos si el invitado ejecuta código no fiable: cualquier proceso con acceso a esa red puede pedirlos.
+  - Referencia: <https://github.com/firecracker-microvm/firecracker/blob/main/docs/mmds/mmds-user-guide.md>
 - **MockMvcTester**. *Técnica.* Cliente de pruebas de Spring con aserciones de AssertJ para lanzar peticiones a los controladores sin servidor real.
   - Referencia: <https://docs.spring.io/spring-framework/reference/testing/mockmvc/assertj.html>
 - **Model Context Protocol** (MCP). *Concepto.* Protocolo abierto para conectar aplicaciones de IA con herramientas y fuentes de datos de forma estándar, mediante servidores que exponen herramientas, recursos y prompts.
@@ -1320,6 +1325,10 @@ Total: 584 términos.
 - **Volumen** (volúmenes). *Concepto.* Almacenamiento gestionado por Docker que vive fuera del sistema de ficheros del contenedor y persiste aunque el contenedor se elimine.
   - Usar cuando: Datos que deben sobrevivir al contenedor (bases de datos, ficheros subidos).
   - Referencia: <https://docs.docker.com/engine/storage/volumes/>
+- **vsock**. *Concepto.* Canal entre anfitrión e invitado que identifica a cada extremo con un número (CID) y un puerto, sin red IP. En Firecracker, el lado del anfitrión es un socket Unix.
+  - Usar cuando: Hablar con un agente dentro de la microVM.
+  - No usar cuando: Comunicar dos microVM.
+  - Referencia: <https://github.com/firecracker-microvm/firecracker/blob/main/docs/vsock.md>
 
 ## W
 

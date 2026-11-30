@@ -2164,6 +2164,12 @@
   referencia: https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html
   alias:
   - interfaces
+- id: interfaz-tap
+  termino: Interfaz TAP
+  categoria: concepto
+  definicion: Tarjeta de red virtual del núcleo cuyo otro extremo es un programa. Firecracker conecta a ella la tarjeta del
+    invitado.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/network-setup.md
 - id: introspeccion
   termino: Introspección
   categoria: tecnica
@@ -2645,6 +2651,13 @@
   referencia: https://github.com/mitre-atlas/atlas-data
   alias:
   - ATLAS
+- id: mmds
+  termino: MMDS
+  categoria: tecnica
+  definicion: Servicio de metadatos de Firecracker. El invitado lo consulta por HTTP en una dirección que atiende el propio
+    VMM, sin salir a la red.
+  no_usar_cuando: 'Secretos si el invitado ejecuta código no fiable: cualquier proceso con acceso a esa red puede pedirlos.'
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/mmds/mmds-user-guide.md
 - id: mockmvc-tester
   termino: MockMvcTester
   categoria: tecnica
@@ -4763,6 +4776,14 @@
   referencia: https://docs.docker.com/engine/storage/volumes/
   alias:
   - volúmenes
+- id: vsock
+  termino: vsock
+  categoria: concepto
+  definicion: Canal entre anfitrión e invitado que identifica a cada extremo con un número (CID) y un puerto, sin red IP.
+    En Firecracker, el lado del anfitrión es un socket Unix.
+  usar_cuando: Hablar con un agente dentro de la microVM.
+  no_usar_cuando: Comunicar dos microVM.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/vsock.md
 - id: wal
   termino: WAL
   categoria: tecnica

@@ -147,7 +147,7 @@ Una **instantánea** guarda el estado de la microVM y su memoria; los discos los
 
 **Objetivo:** manejar Firecracker por su API. Ejecutada el 2026-11-30 con Firecracker 1.18.0.
 
-Necesitas `/dev/kvm`. Se omite el jailer por sencillez: **no lo hagas en producción**.
+Necesitas `/dev/kvm`. Se omite el jailer por sencillez: **no lo hagas en producción**. La lección 8 es un manual más largo, con disco, red y jailer.
 
 ### 1. Descargar
 

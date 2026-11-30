@@ -781,3 +781,18 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Decisión:** cada módulo importado conserva el suyo (`modulos/NN-*/glosario.yaml`) y hereda de sus requisitos solo el término principal, sin alias. Alternativa descartada: quitar alias uno a uno, porque son correctos en su tema.
 - **Efecto:** los botones de glosario del curso pasan de 4 835 a 3 138; una lección queda sin ninguno. Los diagramas dejan de redirigirse a entradas de otros temas.
 - **Pendiente:** en la página «Glosario» del curso, los ids repetidos (por ejemplo, `lsp` y `puerto`) muestran una sola definición.
+
+### Laboratorio de Firecracker (2026-11-30)
+
+**Qué se hizo.** Lección 8 de «Virtualización y aislamiento»: manual de Firecracker 1.18, del anfitrión al jailer, con limpieza y tabla de fallos.
+
+**Decisiones:**
+
+| Decisión | Por qué |
+|---|---|
+| No instalar ni ejecutar nada, y avisarlo al principio | Lo pidió el responsable; no se dan cifras medidas |
+| Lección propia y no otra práctica de la lección 5 | Se ve en el índice y no mezcla lo ejecutado con lo que no |
+| Fase 0: VM de QEMU con red de usuario; Docker solo para las fases 1 a 7 | El responsable pidió no tocar el cortafuegos; el jailer exigiría un contenedor casi privilegiado |
+| No usar `iptables -P FORWARD ACCEPT`, aunque la guía oficial lo haga | Abre el reenvío de todo el equipo |
+
+**Verificación.** Campos y rutas contrastados con la documentación y la API 1.18; sintaxis de bash y JSON comprobada sin ejecutar. **Pendiente:** ejecutarlo en un equipo de pruebas y revisión independiente.

@@ -1314,6 +1314,225 @@
   referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md
 - id: R41-054
   dominio: 7
+  tarea: '8.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué debes aportar tú para arrancar una microVM de Firecracker?
+  opciones:
+  - id: a
+    texto: Una imagen OCI y un registro
+  - id: b
+    texto: Un ISO de instalación y un BIOS
+  - id: c
+    texto: Un núcleo y un disco o initrd
+  - id: d
+    texto: Un Dockerfile y un volumen
+  correctas:
+  - c
+  explicacion: Firecracker arranca el núcleo directamente y no gestiona imágenes.
+  distractores:
+    a: No entiende imágenes OCI; habría que volcarlas a un disco y añadir un init.
+    b: 'No usa BIOS ni instala sistemas: arranca un núcleo directamente.'
+    d: Son piezas de Docker.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/getting-started.md
+- id: R41-055
+  dominio: 7
+  tarea: '8.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Arrancas Firecracker solo con `--api-sock`. ¿Qué existe en ese momento?
+  opciones:
+  - id: a
+    texto: Un servicio con varias microVM
+  - id: b
+    texto: Una microVM con valores por defecto
+  - id: c
+    texto: Una microVM en pausa
+  - id: d
+    texto: El proceso, a la espera de configuración
+  correctas:
+  - d
+  explicacion: La microVM arranca al enviar InstanceStart, después de configurarla.
+  distractores:
+    a: Cada proceso maneja una sola microVM.
+    b: Sin núcleo configurado no arranca nada.
+    c: La pausa exige una microVM arrancada.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/getting-started.md
+- id: R41-056
+  dominio: 7
+  tarea: '8.4'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena los pasos para crear una instantánea y restaurarla sin dañar el disco.
+  opciones:
+  - id: a
+    texto: Crear la instantánea
+  - id: b
+    texto: Parar el proceso y copiar los discos
+  - id: c
+    texto: Pausar la microVM
+  - id: d
+    texto: Cargar la instantánea en un proceso nuevo
+  correctas:
+  - c
+  - a
+  - b
+  - d
+  explicacion: Solo se crea en pausa, y los discos se copian antes de que nada vuelva a escribir en ellos.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md
+- id: R41-057
+  dominio: 7
+  tarea: '8.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El invitado tiene salida a Internet por NAT y nadie ha añadido más reglas. ¿Qué riesgo queda?
+  opciones:
+  - id: a
+    texto: Firecracker bloquea el DNS
+  - id: b
+    texto: Puede alcanzar la red local
+  - id: c
+    texto: La consola serie deja de funcionar
+  - id: d
+    texto: El jailer pierde sus permisos
+  correctas:
+  - b
+  explicacion: 'Firecracker no filtra el tráfico: hay que restringirlo en el anfitrión.'
+  distractores:
+    a: No inspecciona ni bloquea el DNS.
+    c: La consola no depende de la red.
+    d: El jailer no depende del NAT.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/prod-host-setup.md
+- id: R41-058
+  dominio: 7
+  tarea: '8.3'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada canal con su uso.
+  prompts:
+  - id: '1'
+    texto: Interfaz TAP
+  - id: '2'
+    texto: vsock
+  - id: '3'
+    texto: MMDS
+  opciones:
+  - id: a
+    texto: Entregar metadatos que responde el propio VMM
+  - id: b
+    texto: Dar una tarjeta de red al invitado
+  - id: c
+    texto: Hablar con un agente del invitado sin IP
+  - id: d
+    texto: Guardar los discos de la microVM
+  correctas:
+  - - '1'
+    - b
+  - - '2'
+    - c
+  - - '3'
+    - a
+  explicacion: Los tres comunican, pero solo TAP abre una red.
+  distractores:
+    d: De los discos se encarga el operador.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/vsock.md
+- id: R41-059
+  dominio: 7
+  tarea: '8.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Restauras dos veces la misma instantánea. ¿Qué no arregla VMGenID?
+  opciones:
+  - id: a
+    texto: La resiembra del generador del núcleo invitado
+  - id: b
+    texto: La copia bajo demanda de la memoria
+  - id: c
+    texto: La pausa previa a crear la instantánea
+  - id: d
+    texto: Los tokens que una aplicación guardaba en memoria
+  correctas:
+  - d
+  explicacion: Renueva el generador aleatorio de los Linux que lo admiten, pero el estado de las aplicaciones queda duplicado.
+  distractores:
+    a: Es precisamente lo que permite, en Linux 5.18 o posterior.
+    b: Es el funcionamiento normal de la carga.
+    c: La pausa es un paso del operador, sin relación.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md
+- id: R41-060
+  dominio: 7
+  tarea: '8.5'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En una celda del jailer, ¿a qué se refiere `rootfs.ext4` dentro del fichero de configuración?
+  opciones:
+  - id: a
+    texto: A la raíz de la celda
+  - id: b
+    texto: Al directorio personal de root
+  - id: c
+    texto: Al directorio desde el que se lanzó el jailer
+  - id: d
+    texto: A un volumen de Docker
+  correctas:
+  - a
+  explicacion: 'Tras el chroot, Firecracker solo ve la celda: hay que copiar o enlazar los ficheros dentro.'
+  distractores:
+    b: Firecracker ya no es root ni ve su directorio.
+    c: Ese directorio deja de ser visible.
+    d: Docker no participa.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/jailer.md
+- id: R41-061
+  dominio: 7
+  tarea: '8.5'
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: ¿Qué dos comprobaciones indican que el encierro está activo?
+  opciones:
+  - id: a
+    texto: El invitado responde a ping
+  - id: b
+    texto: El proceso no pertenece a root
+  - id: c
+    texto: El invitado tiene dos discos
+  - id: d
+    texto: 'Sus hilos muestran Seccomp: 2'
+  - id: e
+    texto: La API contesta 204
+  correctas:
+  - b
+  - d
+  explicacion: El usuario sin privilegios lo pone el jailer y los filtros los instala Firecracker.
+  distractores:
+    a: Solo demuestra que hay red.
+    c: Depende de la configuración.
+    e: También contesta sin jailer.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/jailer.md
+- id: R41-062
+  dominio: 7
+  tarea: '8.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Haces el laboratorio en una VM de QEMU con red de usuario y sin `restrict=on`. ¿Qué es cierto?
+  opciones:
+  - id: a
+    texto: La VM no puede llegar a tu red local
+  - id: b
+    texto: Hay que crear un puente en tu equipo
+  - id: c
+    texto: Las reglas de la fase 5 quedan en la VM, pero ella sí alcanza tu red
+  - id: d
+    texto: La microVM usa el núcleo de tu equipo
+  correctas:
+  - c
+  explicacion: El cortafuegos de tu equipo no cambia, pero la red de usuario no filtra el tráfico de la VM.
+  distractores:
+    a: Para aislarla hace falta `restrict=on`, que respeta las redirecciones explícitas como la de SSH.
+    b: La red de usuario es un proceso normal y no necesita puentes.
+    d: La microVM arranca su propio núcleo dentro de la VM.
+  referencia: https://www.qemu.org/docs/master/system/devices/net.html
+- id: R41-063
+  dominio: 7
   tarea: '4.1'
   tipo: completar
   dificultad: media
@@ -1332,7 +1551,7 @@
     - --mount-proc
   explicacion: '`--pid` crea el namespace, `--fork` hace que el hijo entre en él y `--mount-proc` monta un /proc propio.'
   referencia: https://man7.org/linux/man-pages/man1/unshare.1.html
-- id: R41-055
+- id: R41-064
   dominio: 7
   tarea: '6.4'
   tipo: completar
@@ -1365,7 +1584,7 @@
     - runtimeClassName
   explicacion: '`handler` apunta a la configuración del nodo y `runtimeClassName`, al objeto.'
   referencia: https://kubernetes.io/docs/concepts/containers/runtime-class/
-- id: R41-056
+- id: R41-065
   dominio: 7
   tarea: '7.1'
   tipo: completar

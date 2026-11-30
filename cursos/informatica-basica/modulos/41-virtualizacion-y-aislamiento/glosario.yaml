@@ -63,6 +63,12 @@
   definicion: Copia del estado y la memoria de una microVM que se puede restaurar en otro proceso. Duplica también semillas
     y secretos.
   referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md
+- id: interfaz-tap
+  termino: Interfaz TAP
+  categoria: concepto
+  definicion: Tarjeta de red virtual del núcleo cuyo otro extremo es un programa. Firecracker conecta a ella la tarjeta del
+    invitado.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/network-setup.md
 - id: jailer
   termino: Jailer
   categoria: tecnica
@@ -124,6 +130,13 @@
   usar_cuando: Código no fiable de muchos clientes o tareas breves.
   no_usar_cuando: 'Código propio y de confianza: usa contenedores.'
   referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md
+- id: mmds
+  termino: MMDS
+  categoria: tecnica
+  definicion: Servicio de metadatos de Firecracker. El invitado lo consulta por HTTP en una dirección que atiende el propio
+    VMM, sin salir a la red.
+  no_usar_cuando: 'Secretos si el invitado ejecuta código no fiable: cualquier proceso con acceso a esa red puede pedirlos.'
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/mmds/mmds-user-guide.md
 - id: modo-nucleo
   termino: Modo núcleo
   categoria: concepto
@@ -223,6 +236,14 @@
   definicion: 'Programa que monta una máquina virtual concreta: reserva su memoria, ofrece dispositivos virtuales y la arranca.
     QEMU y Firecracker lo son.'
   referencia: https://github.com/kata-containers/kata-containers/blob/main/docs/design/virtualization.md
+- id: vsock
+  termino: vsock
+  categoria: concepto
+  definicion: Canal entre anfitrión e invitado que identifica a cada extremo con un número (CID) y un puerto, sin red IP.
+    En Firecracker, el lado del anfitrión es un socket Unix.
+  usar_cuando: Hablar con un agente dentro de la microVM.
+  no_usar_cuando: Comunicar dos microVM.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/vsock.md
 - id: wasi
   termino: WASI
   categoria: concepto
