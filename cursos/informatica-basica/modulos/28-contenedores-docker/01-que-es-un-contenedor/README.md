@@ -23,6 +23,8 @@ Una aplicación necesita algo más que su código: una versión concreta del len
 
 No son excluyentes: en la nube, lo habitual es ejecutar contenedores **dentro** de máquinas virtuales.
 
+> Los minutos de arranque de la tabla corresponden a un sistema operativo completo: una VM mínima arranca en menos de un segundo. El tema **Virtualización y aislamiento** explica las opciones intermedias (microVM, gVisor, Kata, WebAssembly) y las compara.
+
 ## Cómo aísla Linux un proceso
 
 Un contenedor no es un objeto mágico del núcleo: es un **proceso normal** al que se le aplican dos funciones de Linux:

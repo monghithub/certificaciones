@@ -556,6 +556,11 @@
   alias:
   - anticorruption layer
   - ACL
+- id: capacidades-de-linux
+  termino: Capacidades de Linux
+  categoria: concepto
+  definicion: Partes en las que Linux divide el poder de root, como cap_chown o cap_sys_admin. No son las capacidades de WASI.
+  referencia: https://man7.org/linux/man-pages/man7/capabilities.7.html
 - id: cardinalidad
   termino: Cardinalidad
   categoria: concepto
@@ -1051,6 +1056,12 @@
   alias:
   - consumidor idempotente
   - idempotent receiver
+- id: containerd
+  termino: containerd
+  categoria: tecnica
+  definicion: Gestor del ciclo de vida de contenedores e imágenes que usan Docker y Kubernetes y que delega en un runtime
+    OCI.
+  referencia: https://docs.docker.com/engine/security/
 - id: contenedor
   termino: Contenedor
   categoria: concepto
@@ -1663,6 +1674,13 @@
   definicion: Marco operativo y práctica cultural para maximizar el valor de negocio de la tecnología con responsabilidad
     económica compartida entre ingeniería, finanzas y negocio.
   referencia: https://www.finops.org/framework/
+- id: firecracker
+  termino: Firecracker
+  categoria: tecnica
+  definicion: VMM mínimo en Rust, creado en AWS, que ejecuta una microVM por proceso y se maneja con una API por socket Unix.
+  usar_cuando: Necesitas microVM densas y controlas la integración.
+  no_usar_cuando: 'Quieres pods de Kubernetes con VM: usa Kata Containers.'
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md
 - id: firma-digital
   termino: Firma digital
   categoria: tecnica
@@ -1725,6 +1743,12 @@
   alias:
   - chunking
   - chunks
+- id: frontera-de-aislamiento
+  termino: Frontera de aislamiento
+  categoria: concepto
+  definicion: Límite que separa a un programa del resto del sistema. Su seguridad depende del guardián que la vigila y de
+    lo que se le puede pedir.
+  referencia: https://gvisor.dev/docs/architecture_guide/security/
 - id: funcion-aptitud
   termino: Función de aptitud
   categoria: tecnica
@@ -1874,6 +1898,14 @@
   - guardarraíles
   - guardrail
   - guardrails
+- id: gvisor
+  termino: gVisor
+  categoria: tecnica
+  definicion: Núcleo de aplicación en Go que atiende en espacio de usuario las llamadas al sistema de un contenedor. Su runtime
+    es runsc.
+  usar_cuando: Código no fiable sin virtualización disponible.
+  no_usar_cuando: 'Cargas con muchas llamadas al sistema: mide o usa Kata.'
+  referencia: https://gvisor.dev/docs/
 - id: happens-before
   termino: Ocurre antes
   categoria: concepto
@@ -1939,6 +1971,14 @@
   alias:
   - hilo virtual
   - virtual threads
+- id: hipervisor
+  termino: Hipervisor
+  categoria: concepto
+  definicion: Capa que reparte el hardware entre varios sistemas operativos aislados. En el uso corriente, el término incluye
+    a veces el VMM.
+  referencia: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/architecture
+  alias:
+  - hipervisores
 - id: histograma
   termino: Histograma
   categoria: metrica
@@ -2081,6 +2121,14 @@
   definicion: Objeto que define reglas de enrutado HTTP y HTTPS desde fuera del clúster hacia Services, por nombre de host
     y ruta. Necesita un controlador de Ingress instalado. La Gateway API es su evolución.
   referencia: https://kubernetes.io/docs/concepts/services-networking/ingress/
+- id: instantanea-de-microvm
+  termino: Instantánea de microVM
+  categoria: tecnica
+  definicion: Copia del estado y la memoria de una microVM que se puede restaurar en otro proceso. Duplica también semillas
+    y secretos.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md
+  alias:
+  - instantáneas de microVM
 - id: integracion-continua
   termino: Integración continua
   categoria: tecnica
@@ -2189,6 +2237,11 @@
   alias:
   - ISP
   - segregación de interfaces
+- id: jailer
+  termino: Jailer
+  categoria: tecnica
+  definicion: Programa de Firecracker que lo encierra con chroot, namespaces y cgroups y suelta los privilegios antes de ejecutarlo.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/jailer.md
 - id: jep
   termino: JEP
   categoria: concepto
@@ -2241,6 +2294,15 @@
   referencia: https://kafka.apache.org/41/getting-started/introduction/
   alias:
   - Kafka
+- id: kata-containers
+  termino: Kata Containers
+  categoria: tecnica
+  definicion: Runtime compatible con OCI que ejecuta cada pod en una máquina virtual ligera, con el VMM que se configure.
+  usar_cuando: Pods no fiables que necesitan un Linux completo.
+  no_usar_cuando: 'Nodos sin virtualización: usa gVisor.'
+  referencia: https://github.com/kata-containers/kata-containers/blob/main/docs/design/virtualization.md
+  alias:
+  - Kata
 - id: keycloak
   termino: Keycloak
   categoria: tecnica
@@ -2267,6 +2329,12 @@
   referencia: https://kubernetes.io/docs/concepts/overview/
   alias:
   - K8s
+- id: kvm
+  termino: KVM
+  categoria: tecnica
+  definicion: Parte del núcleo Linux que usa las extensiones del procesador (VT-x, AMD-V) para ejecutar máquinas virtuales.
+    Se maneja con /dev/kvm.
+  referencia: https://docs.kernel.org/virt/kvm/api.html
 - id: lag
   termino: Lag
   categoria: metrica
@@ -2358,6 +2426,14 @@
   - array dinámico
   - ArrayList
   - list
+- id: llamada-al-sistema
+  termino: Llamada al sistema
+  categoria: concepto
+  definicion: Petición de un programa en modo usuario al núcleo, por ejemplo para abrir un fichero o reservar memoria.
+  referencia: https://man7.org/linux/man-pages/man2/syscalls.2.html
+  alias:
+  - llamadas al sistema
+  - syscall
 - id: llm
   termino: Modelo de lenguaje grande
   categoria: concepto
@@ -2531,6 +2607,17 @@
   referencia: https://dora.dev/guides/dora-metrics/
   alias:
   - DORA
+- id: microkernel
+  termino: Microkernel
+  categoria: concepto
+  definicion: Núcleo con lo mínimo en modo privilegiado. Controladores, ficheros y red son procesos de usuario que se comunican
+    con mensajes. No tiene relación con las microVM.
+  usar_cuando: Sistemas críticos o de tiempo real que deben aislar los fallos.
+  no_usar_cuando: 'Servidores generales: usa Linux, que ya trae controladores y herramientas.'
+  referencia: https://sel4.systems/About/FAQ.html
+  alias:
+  - microkernels
+  - micronúcleo
 - id: microservicio
   termino: Microservicio
   categoria: concepto
@@ -2540,6 +2627,17 @@
   alias:
   - microservicios
   - arquitectura de microservicios
+- id: microvm
+  termino: MicroVM
+  categoria: concepto
+  definicion: 'Máquina virtual recortada: núcleo propio, pocos dispositivos y arranque directo. No es un microkernel ni un
+    contenedor.'
+  usar_cuando: Código no fiable de muchos clientes o tareas breves.
+  no_usar_cuando: 'Código propio y de confianza: usa contenedores.'
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md
+  alias:
+  - microVM
+  - microVMs
 - id: mitre-atlas
   termino: MITRE ATLAS
   categoria: concepto
@@ -2585,6 +2683,11 @@
   referencia: https://www.keycloak.org/server/configuration
   alias:
   - start-dev
+- id: modo-nucleo
+  termino: Modo núcleo
+  categoria: concepto
+  definicion: Modo del procesador con acceso a toda la memoria y los dispositivos. Un fallo en este modo puede hundir el sistema.
+  referencia: https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode
 - id: monolito-distribuido
   termino: Monolito distribuido
   categoria: concepto
@@ -2756,6 +2859,14 @@
   referencia: https://martinfowler.com/articles/201701-event-driven.html
   alias:
   - event notification
+- id: nucleo-monolitico
+  termino: Núcleo monolítico
+  categoria: concepto
+  definicion: Diseño en el que todo el sistema operativo, incluidos controladores y ficheros, se ejecuta en modo núcleo. Linux
+    lo es, aunque cargue módulos.
+  referencia: https://sel4.systems/About/FAQ.html
+  alias:
+  - núcleos monolíticos
 - id: 'null'
   termino: 'NULL'
   categoria: concepto
@@ -2928,6 +3039,11 @@
   - outbox
   - bandeja de salida transaccional
   - transactional outbox
+- id: overlayfs
+  termino: OverlayFS
+  categoria: tecnica
+  definicion: Sistema de ficheros de Linux que superpone capas de solo lectura y una escribible, con copia al escribir.
+  referencia: https://docs.kernel.org/filesystems/overlayfs.html
 - id: owasp-top-10
   termino: OWASP Top 10
   categoria: concepto
@@ -3407,6 +3523,14 @@
   definicion: 'Fichero estándar que describe un proyecto de Python: nombre, versión de Python requerida, dependencias y configuración
     de herramientas.'
   referencia: https://packaging.python.org/en/latest/guides/writing-pyproject-toml/
+- id: qemu
+  termino: QEMU
+  categoria: tecnica
+  definicion: VMM y emulador. Monta una máquina completa y ejecuta su CPU con un acelerador como KVM o traduciendo instrucciones
+    con TCG.
+  usar_cuando: Máquinas completas, otras arquitecturas o dispositivos variados.
+  no_usar_cuando: 'Muchas cargas Linux pequeñas y efímeras: usa una microVM.'
+  referencia: https://www.qemu.org/docs/master/system/introduction.html
 - id: quorum
   termino: Quórum
   categoria: concepto
@@ -3783,6 +3907,16 @@
   categoria: tecnica
   definicion: Analizador estático (linter) y formateador de Python escrito en Rust, muy rápido.
   referencia: https://docs.astral.sh/ruff/
+- id: runc
+  termino: runc
+  categoria: tecnica
+  definicion: 'Runtime de referencia de OCI: crea el proceso del contenedor con sus namespaces, cgroups y límites.'
+  referencia: https://github.com/opencontainers/runc
+- id: runtimeclass
+  termino: RuntimeClass
+  categoria: concepto
+  definicion: Objeto de Kubernetes que da nombre a una configuración de runtime de los nodos para que un pod la elija.
+  referencia: https://kubernetes.io/docs/concepts/containers/runtime-class/
 - id: safetensors
   termino: safetensors
   categoria: tecnica
@@ -3853,6 +3987,11 @@
   - clases selladas
   - sealed
   - permits
+- id: seccomp
+  termino: seccomp
+  categoria: tecnica
+  definicion: Filtro del núcleo Linux que limita las llamadas al sistema de un proceso según su número y sus argumentos.
+  referencia: https://docs.kernel.org/userspace-api/seccomp_filter.html
 - id: secret
   termino: Secret
   categoria: concepto
@@ -3892,6 +4031,11 @@
   alias:
   - golden signals
   - cuatro señales doradas
+- id: sentry
+  termino: Sentry
+  categoria: concepto
+  definicion: Componente de gVisor que implementa la interfaz del sistema para la aplicación y hace pocas llamadas al anfitrión.
+  referencia: https://gvisor.dev/docs/architecture_guide/security/
 - id: serena
   termino: Serena
   categoria: tecnica
@@ -4160,6 +4304,12 @@
   - core domain
   - subdominio genérico
   - subdominio de soporte
+- id: superficie-de-ataque
+  termino: Superficie de ataque
+  categoria: concepto
+  definicion: Conjunto de puntos por los que un programa puede interactuar con aquello que lo contiene y, por tanto, intentar
+    explotarlo.
+  referencia: https://gvisor.dev/docs/architecture_guide/security/
 - id: switch-expresion
   termino: Expresión switch
   categoria: concepto
@@ -4198,6 +4348,12 @@
   - hit ratio
   - acierto
   - fallo de caché
+- id: tcg
+  termino: TCG
+  categoria: tecnica
+  definicion: 'Tiny Code Generator: traductor de QEMU que emula otras CPU sin virtualización por hardware, con más coste que
+    KVM.'
+  referencia: https://www.qemu.org/docs/master/system/introduction.html
 - id: tcp
   termino: TCP
   categoria: concepto
@@ -4488,6 +4644,16 @@
   definicion: Máscara que quita permisos a los ficheros y directorios nuevos. Con 022, un fichero nuevo queda en 644 y un
     directorio en 755; con 077, solo el propietario puede acceder.
   referencia: https://man7.org/linux/man-pages/man2/umask.2.html
+- id: unikernel
+  termino: Unikernel
+  categoria: concepto
+  definicion: Imagen que une una aplicación con las partes del sistema operativo que necesita en un único espacio de direcciones.
+    Lo aísla el hipervisor que lo ejecuta.
+  usar_cuando: Un único servicio con imagen mínima.
+  no_usar_cuando: 'Necesitas varios procesos o depurar con herramientas normales: usa una microVM con Linux.'
+  referencia: https://unikraft.org/docs/concepts
+  alias:
+  - unikernels
 - id: union
   termino: Tipo unión
   categoria: concepto
@@ -4558,6 +4724,12 @@
   alias:
   - context window
   - contexto
+- id: virtio
+  termino: virtio
+  categoria: concepto
+  definicion: Estándar de dispositivos para máquinas virtuales. El invitado sabe que es una VM y se comunica mediante memoria
+    compartida.
+  referencia: https://docs.kernel.org/driver-api/virtio/virtio.html
 - id: visibilidad
   termino: Visibilidad
   categoria: concepto
@@ -4566,6 +4738,22 @@
   referencia: https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html#jls-17.4.5
   alias:
   - volatile
+- id: vm-exit
+  termino: Salida de la VM
+  categoria: concepto
+  definicion: Momento en el que el procesador deja de ejecutar al invitado y devuelve el control al hipervisor para que atienda
+    algo.
+  referencia: https://docs.kernel.org/virt/kvm/api.html
+  alias:
+  - VM exit
+- id: vmm
+  termino: Monitor de máquina virtual
+  categoria: concepto
+  definicion: 'Programa que monta una máquina virtual concreta: reserva su memoria, ofrece dispositivos virtuales y la arranca.
+    QEMU y Firecracker lo son.'
+  referencia: https://github.com/kata-containers/kata-containers/blob/main/docs/design/virtualization.md
+  alias:
+  - VMM
 - id: volumen
   termino: Volumen
   categoria: concepto
@@ -4584,6 +4772,20 @@
   alias:
   - write-ahead log
   - registro de escritura anticipada
+- id: wasi
+  termino: WASI
+  categoria: concepto
+  definicion: 'Interfaz estándar entre WebAssembly y el sistema, basada en capacidades: el anfitrión concede recursos concretos.'
+  referencia: https://wasi.dev/security
+- id: webassembly
+  termino: WebAssembly
+  categoria: tecnica
+  definicion: Formato de instrucciones que se ejecuta en un runtime con memoria comprobada y sin acceso ambiental al sistema.
+  usar_cuando: Complementos o funciones pequeñas con permisos finos.
+  no_usar_cuando: 'Binarios de Linux que no puedes recompilar: usa gVisor o una microVM.'
+  referencia: https://webassembly.org/docs/security/
+  alias:
+  - Wasm
 - id: workload-identity-federation
   termino: Federación de identidades de carga de trabajo
   categoria: tecnica

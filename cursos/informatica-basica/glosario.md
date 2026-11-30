@@ -2,7 +2,7 @@
 
 Términos del curso en orden alfabético, con sus variantes en inglés y en español. **Fichero generado** con `python scripts/generar_glosario.py` a partir de `glosario.yaml`: no lo edites a mano; edita el YAML y vuelve a generarlo. Los servicios se ordenan sin los prefijos «Amazon» y «AWS» (Amazon S3 aparece en la S).
 
-Total: 555 términos.
+Total: 584 términos.
 
 ## A
 
@@ -149,6 +149,8 @@ Total: 555 términos.
   - Referencia: <https://docs.docker.com/build/cache/>
 - **Capa anticorrupción** (anticorruption layer, ACL). *Técnica.* Capa de traducción entre el modelo propio y el de otro sistema, para que los conceptos ajenos no contaminen el dominio.
   - Referencia: <https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer>
+- **Capacidades de Linux**. *Concepto.* Partes en las que Linux divide el poder de root, como cap_chown o cap_sys_admin. No son las capacidades de WASI.
+  - Referencia: <https://man7.org/linux/man-pages/man7/capabilities.7.html>
 - **Captura de cambios de datos** (CDC, change data capture). *Técnica.* Leer los cambios de una base de datos desde su registro de transacciones para publicarlos como eventos; herramientas como Debezium lo usan para enviar la tabla outbox.
   - Referencia: <https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html>
 - **Característica preliminar** (preview, --enable-preview). *Concepto.* Funcionalidad completa pero no definitiva que se publica para recoger opiniones; hay que activarla con --enable-preview y puede cambiar o desaparecer.
@@ -273,6 +275,8 @@ Total: 555 términos.
   - Referencia: <https://docs.docker.com/build/building/multi-stage/>
 - **Consulta parametrizada** (prepared statement, parámetros enlazados). *Técnica.* Consulta en la que los valores se envían aparte del texto SQL, con marcadores como ?, de modo que nunca se interpretan como código.
   - Referencia: <https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html>
+- **containerd**. *Técnica.* Gestor del ciclo de vida de contenedores e imágenes que usan Docker y Kubernetes y que delega en un runtime OCI.
+  - Referencia: <https://docs.docker.com/engine/security/>
 - **Contenedor** (contenedores). *Concepto.* Proceso (o grupo de procesos) aislado del resto del sistema mediante funciones del núcleo Linux, con su propio sistema de ficheros tomado de una imagen. Comparte el núcleo con el anfitrión.
   - Referencia: <https://docs.docker.com/learn/content/what-is-a-container/>
 - **Content Security Policy** (CSP). *Concepto.* Cabecera HTTP que indica al navegador de qué orígenes puede cargar scripts y otros recursos, como defensa adicional contra XSS.
@@ -441,6 +445,10 @@ Total: 555 términos.
   - Referencia: <https://github.com/yamadashy/repomix>
 - **FinOps**. *Concepto.* Marco operativo y práctica cultural para maximizar el valor de negocio de la tecnología con responsabilidad económica compartida entre ingeniería, finanzas y negocio.
   - Referencia: <https://www.finops.org/framework/>
+- **Firecracker**. *Técnica.* VMM mínimo en Rust, creado en AWS, que ejecuta una microVM por proceso y se maneja con una API por socket Unix.
+  - Usar cuando: Necesitas microVM densas y controlas la integración.
+  - No usar cuando: Quieres pods de Kubernetes con VM: usa Kata Containers.
+  - Referencia: <https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md>
 - **Firma digital** (firma, Ed25519). *Técnica.* Valor que solo puede calcular quien tiene la clave privada y que cualquiera puede comprobar con la pública. Demuestra el origen y que el mensaje no se ha modificado.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc8032.html>
 - **Fixture** (fixtures). *Técnica.* En pytest, función que prepara lo que una prueba necesita (un objeto, una conexión) y lo entrega como parámetro; puede limpiar al terminar y compartirse entre pruebas.
@@ -456,6 +464,8 @@ Total: 555 términos.
   - Referencia: <https://focus.finops.org/>
 - **Fragmentación** (chunking, chunks). *Técnica.* División de los documentos en trozos de tamaño adecuado antes de calcular sus embeddings, para recuperar solo las partes relevantes.
   - Referencia: <https://arxiv.org/abs/2005.11401>
+- **Frontera de aislamiento**. *Concepto.* Límite que separa a un programa del resto del sistema. Su seguridad depende del guardián que la vigila y de lo que se le puede pedir.
+  - Referencia: <https://gvisor.dev/docs/architecture_guide/security/>
 - **Función de agregado** (GROUP BY, HAVING, agregados). *Concepto.* Función que resume varias filas en un valor (count, sum, avg, max). GROUP BY forma los grupos y HAVING filtra grupos después de agregar.
   - Referencia: <https://www.postgresql.org/docs/current/functions-aggregate.html>
 - **Función de aptitud** (fitness function). *Técnica.* Comprobación automática y repetible de una característica de la arquitectura (límites, rendimiento, dependencias) que se ejecuta, por ejemplo, en la CI.
@@ -501,6 +511,10 @@ Total: 555 términos.
   - Usar cuando: Hay que filtrar temas, contenido, datos personales o llamadas.
   - No usar cuando: Es la única barrera de una acción con consecuencias; ahí hacen falta permisos y validación en código.
   - Referencia: <https://github.com/NVIDIA/NeMo-Guardrails>
+- **gVisor**. *Técnica.* Núcleo de aplicación en Go que atiende en espacio de usuario las llamadas al sistema de un contenedor. Su runtime es runsc.
+  - Usar cuando: Código no fiable sin virtualización disponible.
+  - No usar cuando: Cargas con muchas llamadas al sistema: mide o usa Kata.
+  - Referencia: <https://gvisor.dev/docs/>
 
 ## H
 
@@ -520,6 +534,8 @@ Total: 555 términos.
   - Usar cuando: Muchas tareas concurrentes que esperan E/S, como peticiones de un servidor.
   - No usar cuando: Tareas largas intensivas de CPU; no se deben reunir en pools.
   - Referencia: <https://docs.oracle.com/en/java/javase/25/core/virtual-threads.html>
+- **Hipervisor** (hipervisores). *Concepto.* Capa que reparte el hardware entre varios sistemas operativos aislados. En el uso corriente, el término incluye a veces el VMM.
+  - Referencia: <https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/architecture>
 - **Histograma** (histogram, buckets). *Métrica.* Métrica que cuenta observaciones (como duraciones) en intervalos o buckets, de la que se calculan percentiles. Los límites de los buckets deben ajustarse a la unidad y al rango de los valores.
   - Referencia: <https://prometheus.io/docs/practices/histograms/>
 - **HMAC**. *Técnica.* Código de autenticación de mensajes calculado con una clave secreta compartida y una función hash. Lo comprueba quien tiene la misma clave; se usa en webhooks y en JWT con HS256.
@@ -566,6 +582,8 @@ Total: 555 términos.
   - Referencia: <https://github.com/infracost/infracost>
 - **Ingress**. *Concepto.* Objeto que define reglas de enrutado HTTP y HTTPS desde fuera del clúster hacia Services, por nombre de host y ruta. Necesita un controlador de Ingress instalado. La Gateway API es su evolución.
   - Referencia: <https://kubernetes.io/docs/concepts/services-networking/ingress/>
+- **Instantánea de microVM** (instantáneas de microVM). *Técnica.* Copia del estado y la memoria de una microVM que se puede restaurar en otro proceso. Duplica también semillas y secretos.
+  - Referencia: <https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md>
 - **Integración continua** (CI, continuous integration). *Técnica.* Práctica de integrar los cambios en la rama principal al menos a diario, con una compilación y unas pruebas automáticas que avisan enseguida si algo se rompe.
   - Referencia: <https://martinfowler.com/articles/continuousIntegration.html>
 - **Interbloqueo** (deadlock). *Concepto.* Dos o más hilos esperan cada uno un cerrojo que tiene otro, y ninguno avanza. Se evita tomando los cerrojos siempre en el mismo orden.
@@ -597,6 +615,8 @@ Total: 555 términos.
 
 ## J
 
+- **Jailer**. *Técnica.* Programa de Firecracker que lo encierra con chroot, namespaces y cgroups y suelta los privilegios antes de ejecutarlo.
+  - Referencia: <https://github.com/firecracker-microvm/firecracker/blob/main/docs/jailer.md>
 - **JEP** (JDK Enhancement Proposal, JEPs). *Concepto.* Propuesta de mejora del JDK. Cada cambio importante del lenguaje o la plataforma se describe y sigue en un JEP numerado en openjdk.org.
   - Referencia: <https://openjdk.org/jeps/0>
 - **JOIN** (INNER JOIN, LEFT JOIN). *Concepto.* Operación que combina filas de dos tablas según una condición. INNER JOIN devuelve solo las filas con pareja; LEFT JOIN devuelve también las de la izquierda sin pareja, con NULL en las columnas de la derecha.
@@ -610,6 +630,10 @@ Total: 555 términos.
 
 ## K
 
+- **Kata Containers** (Kata). *Técnica.* Runtime compatible con OCI que ejecuta cada pod en una máquina virtual ligera, con el VMM que se configure.
+  - Usar cuando: Pods no fiables que necesitan un Linux completo.
+  - No usar cuando: Nodos sin virtualización: usa gVisor.
+  - Referencia: <https://github.com/kata-containers/kata-containers/blob/main/docs/design/virtualization.md>
 - **Keycloak**. *Técnica.* Servidor de gestión de identidades y accesos de código abierto que implementa OpenID Connect, OAuth 2.0 y SAML: inicio de sesión único, usuarios, roles, federación y proveedores externos.
   - Referencia: <https://www.keycloak.org/documentation>
 - **kubectl**. *Técnica.* Herramienta de línea de comandos para hablar con la API de Kubernetes: aplicar manifiestos, consultar el estado, ver registros o ejecutar comandos en los pods.
@@ -618,6 +642,8 @@ Total: 555 términos.
   - Referencia: <https://kubernetes.io/docs/concepts/overview/components/>
 - **Kubernetes** (K8s). *Técnica.* Plataforma de código abierto para desplegar, escalar y gestionar aplicaciones en contenedores. Google la liberó en 2014; su nombre viene del griego «timonel».
   - Referencia: <https://kubernetes.io/docs/concepts/overview/>
+- **KVM**. *Técnica.* Parte del núcleo Linux que usa las extensiones del procesador (VT-x, AMD-V) para ejecutar máquinas virtuales. Se maneja con /dev/kvm.
+  - Referencia: <https://docs.kernel.org/virt/kvm/api.html>
 
 ## L
 
@@ -643,6 +669,8 @@ Total: 555 términos.
   - Referencia: <https://wiki.python.org/moin/TimeComplexity>
 - **Llamada a herramientas** (tool calling, function calling). *Técnica.* Capacidad del modelo de pedir, con un nombre y unos argumentos estructurados, que la aplicación ejecute una función y le devuelva el resultado.
   - Referencia: <https://docs.ollama.com/capabilities/tool-calling>
+- **Llamada al sistema** (llamadas al sistema, syscall). *Concepto.* Petición de un programa en modo usuario al núcleo, por ejemplo para abrir un fichero o reservar memoria.
+  - Referencia: <https://man7.org/linux/man-pages/man2/syscalls.2.html>
 - **Log estructurado** (structured logging, logs en JSON). *Técnica.* Registro en el que cada evento es un objeto con campos (normalmente JSON) en lugar de una línea de texto libre, para poder filtrarlo y agregarlo.
   - Referencia: <https://opentelemetry.io/docs/concepts/signals/logs/>
 - **LTS** (Long-Term Support, soporte a largo plazo). *Concepto.* Versión con soporte prolongado. Las LTS de Java son la 8, 11, 17, 21 y 25, y Oracle prevé una cada dos años (la siguiente, Java 29 en septiembre de 2027).
@@ -674,10 +702,18 @@ Total: 555 términos.
   - Referencia: <https://www.brendangregg.com/usemethod.html>
 - **Métricas DORA** (DORA). *Métrica.* Métricas de rendimiento de la entrega de software: tiempo de entrega de un cambio, frecuencia de despliegue, tiempo de recuperación de un despliegue fallido, tasa de fallo de cambios y tasa de retrabajo de despliegues.
   - Referencia: <https://dora.dev/guides/dora-metrics/>
+- **Microkernel** (microkernels, micronúcleo). *Concepto.* Núcleo con lo mínimo en modo privilegiado. Controladores, ficheros y red son procesos de usuario que se comunican con mensajes. No tiene relación con las microVM.
+  - Usar cuando: Sistemas críticos o de tiempo real que deben aislar los fallos.
+  - No usar cuando: Servidores generales: usa Linux, que ya trae controladores y herramientas.
+  - Referencia: <https://sel4.systems/About/FAQ.html>
 - **Microservicio** (microservicios, arquitectura de microservicios). *Concepto.* Estilo en el que una aplicación es un conjunto de servicios pequeños, cada uno en su proceso, organizados por capacidades de negocio, desplegables de forma independiente y comunicados por mecanismos ligeros.
   - Referencia: <https://martinfowler.com/articles/microservices.html>
 - **Microsoft Entra ID** (Entra ID, Azure AD, Azure Active Directory). *Técnica.* Servicio de identidad y acceso en la nube de Microsoft, antes llamado Azure Active Directory. Microsoft lo renombró en 2023 manteniendo las URL de inicio de sesión, las API y las bibliotecas.
   - Referencia: <https://learn.microsoft.com/en-us/entra/fundamentals/new-name>
+- **MicroVM** (microVM, microVMs). *Concepto.* Máquina virtual recortada: núcleo propio, pocos dispositivos y arranque directo. No es un microkernel ni un contenedor.
+  - Usar cuando: Código no fiable de muchos clientes o tareas breves.
+  - No usar cuando: Código propio y de confianza: usa contenedores.
+  - Referencia: <https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md>
 - **MITRE ATLAS** (ATLAS). *Concepto.* Base de conocimiento pública de tácticas y técnicas de ataque contra sistemas de IA.
   - Referencia: <https://github.com/mitre-atlas/atlas-data>
 - **MockMvcTester**. *Técnica.* Cliente de pruebas de Spring con aserciones de AssertJ para lanzar peticiones a los controladores sin servidor real.
@@ -698,6 +734,10 @@ Total: 555 términos.
   - Referencia: <https://www.keycloak.org/server/configuration>
 - **Modo ECB** (ECB). *Concepto.* Modo de cifrado por bloques que cifra cada bloque por separado, así que bloques iguales dan resultados iguales y se ven los patrones de los datos. No se debe usar.
   - Referencia: <https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html>
+- **Modo núcleo**. *Concepto.* Modo del procesador con acceso a toda la memoria y los dispositivos. Un fallo en este modo puede hundir el sistema.
+  - Referencia: <https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode>
+- **Monitor de máquina virtual** (VMM). *Concepto.* Programa que monta una máquina virtual concreta: reserva su memoria, ofrece dispositivos virtuales y la arranca. QEMU y Firecracker lo son.
+  - Referencia: <https://github.com/kata-containers/kata-containers/blob/main/docs/design/virtualization.md>
 - **Monolito distribuido** (distributed monolith). *Concepto.* Sistema partido en servicios que, por estar muy acoplados, hay que desplegar y cambiar juntos: tiene los costes de la distribución sin sus ventajas.
   - Referencia: <https://martinfowler.com/bliki/MonolithFirst.html>
 - **Monolito modular** (modular monolith, modulito). *Técnica.* Aplicación que se despliega como una unidad pero está dividida en módulos por contexto de negocio, con API públicas y detalles internos ocultos, y límites comprobados.
@@ -741,6 +781,8 @@ Total: 555 términos.
   - Referencia: <https://en.wikipedia.org/wiki/Big_O_notation>
 - **Notificación de eventos** (event notification). *Técnica.* Patrón en el que un sistema avisa de un cambio con un evento pequeño y no espera respuesta; quien necesita los detalles los consulta al emisor.
   - Referencia: <https://martinfowler.com/articles/201701-event-driven.html>
+- **Núcleo monolítico** (núcleos monolíticos). *Concepto.* Diseño en el que todo el sistema operativo, incluidos controladores y ficheros, se ejecuta en modo núcleo. Linux lo es, aunque cargue módulos.
+  - Referencia: <https://sel4.systems/About/FAQ.html>
 - **NULL**. *Concepto.* Marcador de valor desconocido o ausente. Cualquier comparación con NULL da desconocido (ni verdadero ni falso), así que se consulta con IS NULL e IS NOT NULL.
   - Referencia: <https://www.postgresql.org/docs/current/functions-comparison.html>
 - **Número mágico** (números mágicos, valor mágico, valores mágicos, magic value). *Concepto.* Literal sin nombre en el código (1.04, 50, 100) cuyo significado hay que deducir del contexto. Se sustituye por una constante con nombre.
@@ -790,6 +832,8 @@ Total: 555 términos.
   - Referencia: <https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy>
 - **Orquestación** (orchestration, orquestador). *Técnica.* Forma de coordinar una saga en la que un orquestador indica a cada servicio qué paso ejecutar y decide las compensaciones.
   - Referencia: <https://microservices.io/patterns/data/saga.html>
+- **OverlayFS**. *Técnica.* Sistema de ficheros de Linux que superpone capas de solo lectura y una escribible, con copia al escribir.
+  - Referencia: <https://docs.kernel.org/filesystems/overlayfs.html>
 - **OWASP Top 10**. *Concepto.* Lista de las diez categorías de riesgo más importantes en aplicaciones web, publicada por OWASP a partir de datos de vulnerabilidades reales. La edición vigente es la de 2025.
   - Referencia: <https://owasp.org/Top10/2025/>
 
@@ -939,6 +983,10 @@ Total: 555 términos.
 
 ## Q
 
+- **QEMU**. *Técnica.* VMM y emulador. Monta una máquina completa y ejecuta su CPU con un acelerador como KVM o traduciendo instrucciones con TCG.
+  - Usar cuando: Máquinas completas, otras arquitecturas o dispositivos variados.
+  - No usar cuando: Muchas cargas Linux pequeñas y efímeras: usa una microVM.
+  - Referencia: <https://www.qemu.org/docs/master/system/introduction.html>
 - **Quórum** (quórums, mayoría, R + W > N). *Concepto.* Número mínimo de réplicas que deben responder. Si las escrituras esperan a W réplicas y las lecturas consultan R, con R + W > N toda lectura toca al menos una réplica con la última escritura.
   - Referencia: <https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf>
 
@@ -1036,6 +1084,10 @@ Total: 555 términos.
   - Referencia: <https://www.keycloak.org/docs/latest/server_admin/index.html>
 - **Ruff**. *Técnica.* Analizador estático (linter) y formateador de Python escrito en Rust, muy rápido.
   - Referencia: <https://docs.astral.sh/ruff/>
+- **runc**. *Técnica.* Runtime de referencia de OCI: crea el proceso del contenedor con sus namespaces, cgroups y límites.
+  - Referencia: <https://github.com/opencontainers/runc>
+- **RuntimeClass**. *Concepto.* Objeto de Kubernetes que da nombre a una configuración de runtime de los nodos para que un pod la elija.
+  - Referencia: <https://kubernetes.io/docs/concepts/containers/runtime-class/>
 
 ## S
 
@@ -1045,6 +1097,8 @@ Total: 555 términos.
   - Referencia: <https://microservices.io/patterns/data/saga.html>
 - **Sal** (salt). *Concepto.* Valor aleatorio distinto para cada contraseña que se mezcla antes de calcular el hash. Hace que dos contraseñas iguales den hashes distintos e inutiliza las tablas precalculadas.
   - Referencia: <https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html>
+- **Salida de la VM** (VM exit). *Concepto.* Momento en el que el procesador deja de ejecutar al invitado y devuelve el control al hipervisor para que atienda algo.
+  - Referencia: <https://docs.kernel.org/virt/kvm/api.html>
 - **Saludo en tres pasos** (three-way handshake, SYN, SYN-ACK, ACK). *Concepto.* Intercambio SYN, SYN-ACK y ACK con el que se abre una conexión TCP. Cuesta un viaje de ida y vuelta antes de poder enviar datos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9293.html#section-3.5>
 - **SameSite**. *Concepto.* Atributo de cookie que decide si se envía en peticiones que vienen de otro sitio. Strict no la envía nunca desde otro sitio; Lax solo en navegaciones de nivel superior con métodos seguros; None siempre, y exige Secure.
@@ -1056,6 +1110,8 @@ Total: 555 términos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc6749>
 - **Scope /.default** (.default). *Concepto.* Scope especial que pide todos los permisos ya configurados para un recurso. En el flujo de credenciales de cliente es obligatorio, por ejemplo, `https://graph.microsoft.com/.default`.
   - Referencia: <https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow>
+- **seccomp**. *Técnica.* Filtro del núcleo Linux que limita las llamadas al sistema de un proceso según su número y sus argumentos.
+  - Referencia: <https://docs.kernel.org/userspace-api/seccomp_filter.html>
 - **Secret**. *Concepto.* Objeto para datos confidenciales (contraseñas, tokens). Sus valores van en base64, que es una codificación, no un cifrado; por defecto se guardan sin cifrar en etcd.
   - Referencia: <https://kubernetes.io/docs/concepts/configuration/secret/>
 - **SELECT … FOR UPDATE** (FOR UPDATE). *Técnica.* Lectura que bloquea las filas leídas hasta el final de la transacción, de modo que otras que quieran modificarlas o bloquearlas esperan.
@@ -1066,6 +1122,8 @@ Total: 555 términos.
   - Referencia: <https://man7.org/linux/man-pages/man7/signal.7.html>
 - **Señales doradas** (golden signals, cuatro señales doradas). *Métrica.* Las cuatro métricas que el libro de SRE de Google recomienda vigilar en un servicio de cara al usuario: latencia, tráfico, errores y saturación.
   - Referencia: <https://sre.google/sre-book/monitoring-distributed-systems/>
+- **Sentry**. *Concepto.* Componente de gVisor que implementa la interfaz del sistema para la aplicación y hace pocas llamadas al anfitrión.
+  - Referencia: <https://gvisor.dev/docs/architecture_guide/security/>
 - **Serena**. *Técnica.* Conjunto de herramientas MCP que da a los agentes búsqueda y edición a nivel de símbolo apoyándose en servidores de lenguaje (más de 40 lenguajes). SolidLSP tiene licencia MIT y el resto, GPL-3.0 o posterior.
   - Usar cuando: Sabes qué símbolo buscas y necesitas precisión, por ejemplo para renombrar o cambiar una firma.
   - No usar cuando: No sabes cómo se llama lo que buscas.
@@ -1141,6 +1199,8 @@ Total: 555 términos.
   - Referencia: <https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http>
 - **Subdominio** (dominio central, core domain, subdominio genérico, subdominio de soporte). *Concepto.* Parte del negocio. El central es lo que diferencia a la empresa y merece el mejor diseño; los de soporte y genéricos se resuelven de forma más sencilla o se compran.
   - Referencia: <https://www.domainlanguage.com/ddd/reference/>
+- **Superficie de ataque**. *Concepto.* Conjunto de puntos por los que un programa puede interactuar con aquello que lo contiene y, por tanto, intentar explotarlo.
+  - Referencia: <https://gvisor.dev/docs/architecture_guide/security/>
 - **systemd** (systemctl, unidad de systemd). *Técnica.* Gestor del sistema y de los servicios en la mayoría de distribuciones Linux. Cada servicio es una unidad con su configuración de arranque, reinicio, usuario y límites, y se controla con systemctl.
   - Referencia: <https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html>
 
@@ -1150,6 +1210,8 @@ Total: 555 términos.
   - Referencia: <https://en.wikipedia.org/wiki/Hash_table>
 - **Tasa de aciertos** (hit ratio, acierto, fallo de caché). *Métrica.* Proporción de lecturas que encuentra el dato en la caché. Una caché con pocos aciertos añade una consulta extra sin ahorrar casi nada.
   - Referencia: <https://redis.io/docs/latest/develop/reference/eviction/>
+- **TCG**. *Técnica.* Tiny Code Generator: traductor de QEMU que emula otras CPU sin virtualización por hardware, con más coste que KVM.
+  - Referencia: <https://www.qemu.org/docs/master/system/introduction.html>
 - **TCP** (Transmission Control Protocol). *Concepto.* Protocolo de transporte orientado a conexión que entrega un flujo de bytes fiable y en orden, con control de flujo y de congestión. Se define en el RFC 9293.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9293.html>
 - **TDD** (desarrollo guiado por pruebas, Test-Driven Development, rojo, verde, refactorizar). *Técnica.* Técnica desarrollada por Kent Beck a finales de los noventa: escribir una prueba que falla, el código mínimo para que pase y refactorizar, en ciclos cortos.
@@ -1226,6 +1288,10 @@ Total: 555 términos.
   - Referencia: <https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html>
 - **umask**. *Concepto.* Máscara que quita permisos a los ficheros y directorios nuevos. Con 022, un fichero nuevo queda en 644 y un directorio en 755; con 077, solo el propietario puede acceder.
   - Referencia: <https://man7.org/linux/man-pages/man2/umask.2.html>
+- **Unikernel** (unikernels). *Concepto.* Imagen que une una aplicación con las partes del sistema operativo que necesita en un único espacio de direcciones. Lo aísla el hipervisor que lo ejecuta.
+  - Usar cuando: Un único servicio con imagen mínima.
+  - No usar cuando: Necesitas varios procesos o depurar con herramientas normales: usa una microVM con Linux.
+  - Referencia: <https://unikraft.org/docs/concepts>
 - **Unión discriminada** (discriminated union). *Técnica.* Unión de objetos que comparten una propiedad literal (por ejemplo, tipo) cuyo valor indica de qué caso se trata.
   - Referencia: <https://www.typescriptlang.org/docs/handbook/2/narrowing.html>
 - **unittest.mock** (unittest.mock.patch, Mock()). *Técnica.* Módulo de la biblioteca estándar de Python para crear dobles (Mock) y sustituir objetos temporalmente (patch). Hay que parchear el nombre donde lo busca el código probado.
@@ -1247,6 +1313,8 @@ Total: 555 términos.
   - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html>
 - **Ventana de contexto** (context window, contexto). *Concepto.* Número máximo de tokens (instrucciones, conversación, documentos y respuesta) que el modelo puede tener en cuenta a la vez.
   - Referencia: <https://huggingface.co/Qwen/Qwen3-1.7B>
+- **virtio**. *Concepto.* Estándar de dispositivos para máquinas virtuales. El invitado sabe que es una VM y se comunica mediante memoria compartida.
+  - Referencia: <https://docs.kernel.org/driver-api/virtio/virtio.html>
 - **Visibilidad** (volatile). *Concepto.* Garantía de que lo que escribe un hilo lo ve otro. Sin una relación «ocurre antes» (volatile, synchronized, un cerrojo), un hilo puede no ver nunca el cambio.
   - Referencia: <https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html#jls-17.4.5>
 - **Volumen** (volúmenes). *Concepto.* Almacenamiento gestionado por Docker que vive fuera del sistema de ficheros del contenedor y persiste aunque el contenedor se elimine.
@@ -1257,6 +1325,12 @@ Total: 555 términos.
 
 - **WAL** (write-ahead log, registro de escritura anticipada). *Técnica.* Registro en el que la base de datos anota los cambios antes de aplicarlos a los ficheros de datos; garantiza la durabilidad y permite recuperar tras una caída.
   - Referencia: <https://www.postgresql.org/docs/current/wal-intro.html>
+- **WASI**. *Concepto.* Interfaz estándar entre WebAssembly y el sistema, basada en capacidades: el anfitrión concede recursos concretos.
+  - Referencia: <https://wasi.dev/security>
+- **WebAssembly** (Wasm). *Técnica.* Formato de instrucciones que se ejecuta en un runtime con memoria comprobada y sin acceso ambiental al sistema.
+  - Usar cuando: Complementos o funciones pequeñas con permisos finos.
+  - No usar cuando: Binarios de Linux que no puedes recompilar: usa gVisor o una microVM.
+  - Referencia: <https://webassembly.org/docs/security/>
 - **Write concern** (read concern, w majority). *Concepto.* Nivel de confirmación que se pide a una escritura en MongoDB (por ejemplo, w majority: confirmada por la mayoría de miembros). El read concern fija qué datos puede ver una lectura.
   - Referencia: <https://www.mongodb.com/docs/manual/reference/write-concern/>
 - **Write skew** (sesgo de escritura, anomalía de serialización). *Concepto.* Dos transacciones leen datos que se solapan, cada una decide según lo leído y escriben filas distintas, de modo que juntas incumplen una regla que cada una respetaba por separado.
