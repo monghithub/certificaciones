@@ -11,7 +11,7 @@ Cada curso es autocontenido en `cursos/<curso>/`, con su manifiesto, sus fuentes
 | AWS | [AWS Certified AI Practitioner (AIF-C01)](cursos/aif-c01/README.md) | Contenido completo: módulos 00 a 05 (401 preguntas de examen y 355 de repaso), simulacro rotatorio (intentos de 65 sobre un banco de 96), chuleta y glosario; pendiente la versión 1.0.0 ([#16](https://github.com/monghithub/certificaciones/issues/16)) | [cursos/aif-c01/](cursos/aif-c01/) |
 | Microsoft | [Azure AI Fundamentals (AI-901)](cursos/azure-ai-901/) | 2 módulos, 29 preguntas de examen y 20 de repaso; pendiente de revisión y sin simulacro | [cursos/azure-ai-901/](cursos/azure-ai-901/) |
 | Google Cloud | [Generative AI Leader](cursos/google-genai-leader/) | 4 módulos, 61 preguntas de examen y 36 de repaso; pendiente de revisión y sin simulacro | [cursos/google-genai-leader/](cursos/google-genai-leader/) |
-| Biblioteca de conocimiento | [Informática Básica](cursos/informatica-basica/) | 41 temas importados (202 lecciones y 1 502 preguntas de repaso) | [cursos/informatica-basica/](cursos/informatica-basica/) |
+| Biblioteca de conocimiento | [Informática Básica](cursos/informatica-basica/) | 42 temas importados (209 lecciones y 1 685 preguntas de repaso) | [cursos/informatica-basica/](cursos/informatica-basica/) |
 
 ## Estructura
 
