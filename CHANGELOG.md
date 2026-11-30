@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ### Añadido
 
+- **Despliegue reproducible** (2026-11-30): `docs/despliegue.md` (máquina nueva, servidor con Traefik, mover y actualizar), `compose.traefik.yaml` y `scripts/copia_consola.sh` (copiar, comprobar y restaurar la base).
 - **Laboratorio de Firecracker** (2026-11-30): lección 8 de «Virtualización y aislamiento», un manual paso a paso (VM que encapsula el laboratorio, anfitrión, ficheros, arranque, red, límites, vsock, MMDS, instantáneas, jailer y limpieza) con 9 preguntas de repaso y 3 términos de glosario. **Sin ejecutar**: escrito a partir de la documentación oficial de la versión 1.18.
 - **Tema «Virtualización y aislamiento» en «Informática Básica»** (2026-11-30): 7 lecciones con comparativas (núcleos y microkernels, máquinas virtuales, contenedores por dentro, microVM y Firecracker, gVisor y Kata, WebAssembly), 56 preguntas de repaso, 8 diagramas y seis prácticas ejecutadas. Kata y RuntimeClass quedan sin ejecutar.
 - **Biblioteca de conocimiento unificada en la consola** (2026-11-28): preguntas de tipo «completar» (huecos en el código) en repaso, lectura, resultado, dudas y CLI, con los 126 ejercicios que faltaban y otro que no cumplía el esquema (1 629 preguntas de repaso); 46 autores citados, pulsables en las lecciones, con biografía, enlaces y foto solo si su licencia es libre.

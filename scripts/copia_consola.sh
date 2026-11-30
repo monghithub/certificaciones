@@ -32,8 +32,12 @@ print(f"Correcta. Esquema {version[0]}; {n['usuario']} usuarios, {n['progreso_le
 PY
 }
 
-extraer() { # extraer ORDEN_DE_COMPOSE...: vuelca una copia coherente por la salida estándar
-  docker compose "$@" consola python -c '
+copiar() { # copiar DIRECTORIO
+  local destino
+  mkdir -p "$1"
+  destino=$1/consola-$(date +%Y%m%d-%H%M%S).db
+  # nombre temporal: una copia fallida nunca sustituye a una buena
+  if docker compose exec -T consola python -c '
 import os, sqlite3, sys
 o = sqlite3.connect("file:/data/app.db?mode=ro", uri=True)
 d = sqlite3.connect("/tmp/copia.db")
@@ -41,16 +45,7 @@ o.backup(d)
 d.execute("pragma journal_mode=delete")
 d.close()
 sys.stdout.buffer.write(open("/tmp/copia.db", "rb").read())
-os.unlink("/tmp/copia.db")'
-}
-
-copiar() { # copiar DIRECTORIO PREFIJO ORDEN...
-  local dir=$1 prefijo=$2 destino
-  shift 2
-  mkdir -p "$dir"
-  destino=$dir/$prefijo-$(date +%Y%m%d-%H%M%S).db
-  # nombre temporal: una copia fallida nunca sustituye a una buena
-  if extraer "$@" > "$destino.parcial" && comprobar "$destino.parcial"; then
+os.unlink("/tmp/copia.db")' > "$destino.parcial" && comprobar "$destino.parcial"; then
     mv "$destino.parcial" "$destino"
     echo "$destino"
   else
@@ -61,23 +56,31 @@ copiar() { # copiar DIRECTORIO PREFIJO ORDEN...
 
 case "$ORDEN" in
   comprobar) comprobar "$ARG" ;;
-  copiar) copiar "$ARG" consola exec -T ;;
+  copiar) copiar "$ARG" ;;
   restaurar)
     comprobar "$ARG"
+    previa=$(dirname "$ARG")/antes-de-restaurar-$(date +%Y%m%d-%H%M%S).tar
     docker compose stop consola
-    if docker compose run --rm -T --no-deps consola test -s /data/app.db </dev/null; then
-      echo "Guardo antes la base actual:"
-      copiar "$(dirname "$ARG")" antes-de-restaurar run --rm -T --no-deps ||
-        { echo "No he podido guardar la base actual: no restauro." >&2; docker compose up -d consola; exit 1; }
+    # los ficheros tal cual, para poder restaurar también sobre una base vacía o dañada
+    if ! docker compose run --rm -T --no-deps consola sh -c 'cd /data && tar -cf - $(ls -d app.db* 2>/dev/null || echo .)' </dev/null > "$previa" ||
+      ! tar -tf "$previa" >/dev/null; then
+      rm -f "$previa"
+      echo "No he podido guardar la base actual: no restauro." >&2
+      docker compose up -d consola
+      exit 1
     fi
+    echo "Base actual guardada en $previa"
     docker compose run --rm -T --no-deps consola python -c '
-import os, sqlite3, sys
+import glob, os, sqlite3, sys
 open("/tmp/restaurar.db", "wb").write(sys.stdin.buffer.read())
 s = sqlite3.connect("/tmp/restaurar.db")
-d = sqlite3.connect("/data/app.db")
+d = sqlite3.connect("/data/nueva.db")
 s.backup(d)
 assert d.execute("pragma integrity_check").fetchone()[0] == "ok"
-d.close()' < "$ARG"
+d.close()
+for f in glob.glob("/data/app.db-*"):
+    os.unlink(f)
+os.replace("/data/nueva.db", "/data/app.db")' < "$ARG"
     docker compose up -d --wait consola
     echo "Restaurada."
     ;;

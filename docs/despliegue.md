@@ -77,7 +77,7 @@ scripts/copia_consola.sh restaurar ~/copias/consola/consola-AAAAMMDD-HHMMSS.db
 - Haz una **antes de actualizar** y antes de apagar o borrar una máquina.
 - Guarda al menos una **en otro equipo**: en el mismo disco no protege de una avería.
 - Contienen usuarios y *hashes* de contraseñas. Se crean con permisos solo para ti.
-- Una copia dañada o vacía se rechaza. Al restaurar, la base actual se guarda antes en el directorio de la copia.
+- Una copia dañada o vacía se rechaza. Al restaurar, los ficheros de la base actual se guardan antes en un `.tar`, junto a la copia.
 
 ## Mover la consola a otra máquina
 
