@@ -19,9 +19,10 @@ def _ip(request: Request) -> str:
 
 @router.get("/login")
 def login_form(request: Request, db: Session = Depends(get_db)):
-    if request.session.get("uid") or usuario_acceso_libre(request, db):
+    if request.session.get("uid"):
         return RedirectResponse("/", 303)
-    return render(request, "login.html")
+    # Con acceso libre también se muestra: es la vía para entrar con otra cuenta.
+    return render(request, "login.html", libre=usuario_acceso_libre(request, db))
 
 
 @router.post("/login")

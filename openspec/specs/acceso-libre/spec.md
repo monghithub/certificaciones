@@ -11,6 +11,10 @@ Si `ACCESO_LIBRE_USUARIO` nombra un usuario activo, una petición sin sesión SH
 - **WHEN** `ACCESO_LIBRE_USUARIO=admin` y alguien abre `/` sin sesión
 - **THEN** ve «Mis cursos» como `admin`, sin pasar por `/login`
 
+#### Scenario: Cambiar de usuario
+- **WHEN** en modo libre se pulsa «Cambiar de usuario» y se entra con otra cuenta
+- **THEN** la sesión es la de esa cuenta, con sus permisos, hasta que se sale de ella
+
 #### Scenario: Por defecto
 - **WHEN** la variable no está definida y alguien abre `/` sin sesión
 - **THEN** se le redirige a `/login`
