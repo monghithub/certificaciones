@@ -774,3 +774,10 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Informática Básica:** tema nuevo (módulo 41) escrito en la biblioteca `conocimiento` e importado con `scripts/importar_conocimiento.py`. Empieza por «Quién es quién» y termina con una comparativa común, porque el objetivo es no confundir conceptos.
 - **Decisión:** las cifras de las prácticas llevan el equipo y lo que incluyen; no son pruebas generales de rendimiento.
 - **Pendiente:** revisión independiente del tema; ejecutar Kata y RuntimeClass en un clúster.
+
+### Glosario por módulo (2026-11-30)
+
+- **Problema:** el responsable preguntó si el glosario estaba al día y la comprobación encontró fichas de otros temas en las lecciones. El origen es la unión de 42 glosarios en uno.
+- **Decisión:** cada módulo importado conserva el suyo (`modulos/NN-*/glosario.yaml`) y hereda de sus requisitos solo el término principal, sin alias. Alternativa descartada: quitar alias uno a uno, porque son correctos en su tema.
+- **Efecto:** los botones de glosario del curso pasan de 4 835 a 3 138; una lección queda sin ninguno. Los diagramas dejan de redirigirse a entradas de otros temas.
+- **Pendiente:** en la página «Glosario» del curso, los ids repetidos (por ejemplo, `lsp` y `puerto`) muestran una sola definición.

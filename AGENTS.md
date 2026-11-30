@@ -30,6 +30,7 @@ cursos/<curso>/AGENTS.md      Reglas propias del curso (opcional)
 cursos/<curso>/fuentes/       dominio-N.md (objetivos oficiales literales) y otras fuentes transcritas
 cursos/<curso>/modulos/NN-*/  README.md, servicios.md, trampas.md, preguntas.yaml, laboratorio.md
 cursos/<curso>/glosario.yaml  Glosario del curso (modal de la consola)
+cursos/<curso>/modulos/NN-*/glosario.yaml  Solo en módulos importados: sus lecciones lo usan en lugar del del curso
 schemas/                      pregunta, curso y glosario (JSON Schema)
 scripts/                      validar_preguntas.py, comprobar_cobertura.py, quiz.py
 app/, curso/                  Consola web y lógica compartida
