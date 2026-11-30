@@ -42,7 +42,7 @@ flowchart LR
 
 ```nodos
 MAIN:
-  concepto: trunk-based
+  concepto: trunk-based-git
 RAMA:
   titulo: Rama de vida corta
   texto: Cuanto más dura una rama, más diverge de main y más conflictos acumula. La web de desarrollo basado en el tronco habla de un par de días como mucho.

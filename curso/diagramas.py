@@ -222,13 +222,16 @@ def validar(carpeta: Path, esquemas: Path | None = None, estilo: bool = True) ->
         texto = f.read_text(encoding="utf8")
         if "```mermaid" not in texto:
             continue
+        modulo = carpeta / "modulos" / f.relative_to(carpeta).parts[1] if f.relative_to(carpeta).parts[0] == "modulos" else None
+        propio = glosario_mod.leer(modulo, esquemas)[0] if modulo else None
+        glos_f = glosario_mod.combinar(propio, [glos] if glos else []) if propio else glos
         for d in extraer(texto):
             if not estilo and any("solo se admiten" in e for e in d.errores):
                 continue
             if not any("solo se admiten" in e for e in d.errores):  # otro tipo de diagrama: ya no se analiza más
                 if estilo:
                     _comprobar_estilo(d)
-                _comprobar_info(d, glos, carpeta)
+                _comprobar_info(d, glos_f, carpeta)
             rel = f.relative_to(carpeta.parent)
             errores += [f"{rel}: diagrama {d.indice} (línea {d.linea}): {e}" for e in d.errores]
     return errores

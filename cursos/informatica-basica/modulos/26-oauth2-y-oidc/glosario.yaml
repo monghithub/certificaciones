@@ -1,0 +1,142 @@
+- id: oauth2
+  termino: OAuth 2.0
+  alias:
+  - OAuth
+  categoria: concepto
+  definicion: Marco de autorización (RFC 6749, 2012) que permite a una aplicación obtener acceso limitado a un recurso en
+    nombre de su propietario, mediante tokens emitidos por un servidor de autorización, sin conocer su contraseña.
+  referencia: https://www.rfc-editor.org/rfc/rfc6749
+- id: oidc
+  termino: OpenID Connect
+  alias:
+  - OIDC
+  categoria: concepto
+  definicion: Capa de identidad sobre OAuth 2.0 que permite a una aplicación autenticar al usuario y obtener información básica
+    sobre él mediante un ID token y el endpoint userinfo.
+  referencia: https://openid.net/specs/openid-connect-core-1_0.html
+- id: servidor-de-autorizacion
+  termino: Servidor de autorización
+  alias:
+  - authorization server
+  - proveedor de identidad
+  - IdP
+  categoria: concepto
+  definicion: Servidor que autentica al usuario, obtiene su consentimiento y emite los tokens. Keycloak y Microsoft Entra
+    ID son ejemplos.
+  referencia: https://www.rfc-editor.org/rfc/rfc6749
+- id: servidor-de-recursos
+  termino: Servidor de recursos
+  alias:
+  - resource server
+  categoria: concepto
+  definicion: Servidor que aloja los recursos protegidos (una API) y acepta peticiones con un token de acceso válido.
+  referencia: https://www.rfc-editor.org/rfc/rfc6749
+- id: cliente-oauth
+  termino: Cliente OAuth
+  alias:
+  - cliente público
+  - cliente confidencial
+  - clientes públicos
+  - clientes confidenciales
+  categoria: concepto
+  definicion: Aplicación que pide acceso a un recurso en nombre del usuario. Es confidencial si puede guardar un secreto (un
+    backend) y pública si no puede (una SPA o una aplicación móvil).
+  referencia: https://www.rfc-editor.org/rfc/rfc6749
+- id: access-token
+  termino: Token de acceso
+  alias:
+  - access token
+  - access_token
+  categoria: concepto
+  definicion: Credencial que el cliente presenta al servidor de recursos para acceder a una API. Suele durar minutos y expresa
+    qué se puede hacer (scope) y para quién (audiencia).
+  referencia: https://www.rfc-editor.org/rfc/rfc6749
+- id: refresh-token
+  termino: Refresh token
+  alias:
+  - token de refresco
+  - refresh_token
+  categoria: concepto
+  definicion: Credencial de larga duración con la que el cliente obtiene nuevos tokens de acceso sin volver a pedir al usuario
+    que inicie sesión.
+  referencia: https://www.rfc-editor.org/rfc/rfc6749
+- id: id-token
+  termino: ID token
+  alias:
+  - id_token
+  categoria: concepto
+  definicion: JWT de OpenID Connect que dice al cliente quién se ha autenticado, cuándo y ante qué proveedor. Es para el cliente,
+    no para enviarlo a las API.
+  referencia: https://openid.net/specs/openid-connect-core-1_0.html
+- id: jwt
+  termino: JWT
+  alias:
+  - JSON Web Token
+  categoria: concepto
+  definicion: Formato compacto (RFC 7519) de tres partes en base64url (cabecera, carga y firma) para transportar afirmaciones
+    (claims) firmadas. La firma garantiza la integridad, no la confidencialidad.
+  referencia: https://www.rfc-editor.org/rfc/rfc7519
+- id: pkce
+  termino: PKCE
+  alias:
+  - Proof Key for Code Exchange
+  - code_verifier
+  - code_challenge
+  categoria: tecnica
+  definicion: Extensión (RFC 7636) del flujo de código en la que el cliente genera un secreto aleatorio por petición y envía
+    su resumen al pedir el código; al canjearlo, demuestra que lo conoce. Impide que un código interceptado sirva a otro.
+  usar_cuando: Siempre en el flujo de código; el RFC 9700 lo exige a los clientes públicos.
+  referencia: https://www.rfc-editor.org/rfc/rfc7636
+- id: scope
+  termino: Scope
+  alias:
+  - scopes
+  categoria: concepto
+  definicion: Indicador de qué acceso se pide (por ejemplo, pedidos:leer). En OpenID Connect, el scope openid activa la autenticación,
+    y profile y email piden datos del usuario.
+  referencia: https://www.rfc-editor.org/rfc/rfc6749
+- id: jwks
+  termino: JWKS
+  alias:
+  - JSON Web Key Set
+  - jwks_uri
+  categoria: concepto
+  definicion: Conjunto de claves públicas del servidor de autorización, publicado en una URL, con el que las API validan la
+    firma de los tokens.
+  referencia: https://www.rfc-editor.org/rfc/rfc7517
+- id: client-credentials
+  termino: Credenciales de cliente
+  alias:
+  - client credentials
+  - client_credentials
+  categoria: tecnica
+  definicion: Flujo en el que un cliente confidencial obtiene un token en su propio nombre, sin usuario, autenticándose con
+    su identificador y su secreto. Es el flujo de servicio a servicio.
+  referencia: https://www.rfc-editor.org/rfc/rfc6749
+- id: introspeccion
+  termino: Introspección
+  alias:
+  - introspection
+  categoria: tecnica
+  definicion: Endpoint (RFC 7662) al que un servidor de recursos pregunta si un token sigue activo y qué datos tiene. Útil
+    con tokens opacos o para detectar revocaciones.
+  referencia: https://www.rfc-editor.org/rfc/rfc7662
+- id: bcp-oauth
+  termino: RFC 9700
+  alias:
+  - BCP 240
+  - Best Current Practice for OAuth 2.0 Security
+  categoria: concepto
+  definicion: 'Buenas prácticas actuales de seguridad de OAuth 2.0 (enero de 2025): PKCE obligatorio para clientes públicos,
+    no usar el flujo implícito y prohibir el de contraseña del propietario, entre otras.'
+  referencia: https://www.rfc-editor.org/rfc/rfc9700
+- id: flujo-implicito
+  termino: Flujo implícito
+  alias:
+  - implicit grant
+  - implicit
+  categoria: tecnica
+  definicion: Flujo antiguo en el que el token se devolvía directamente en la URL de redirección. El RFC 9700 indica que los
+    clientes no deberían usarlo; se sustituye por el flujo de código con PKCE.
+  no_usar_cuando: En aplicaciones nuevas, nunca.
+  referencia: https://www.rfc-editor.org/rfc/rfc9700

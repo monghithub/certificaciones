@@ -1,0 +1,115 @@
+- id: keycloak
+  termino: Keycloak
+  categoria: tecnica
+  definicion: 'Servidor de gestión de identidades y accesos de código abierto que implementa OpenID Connect, OAuth 2.0 y SAML:
+    inicio de sesión único, usuarios, roles, federación y proveedores externos.'
+  referencia: https://www.keycloak.org/documentation
+- id: realm
+  termino: Realm
+  alias:
+  - realms
+  categoria: concepto
+  definicion: Espacio aislado de Keycloak con sus propios usuarios, clientes, roles y configuración. El realm master está
+    reservado para administrar Keycloak.
+  referencia: https://www.keycloak.org/docs/latest/server_admin/index.html
+- id: cliente-keycloak
+  termino: Cliente de Keycloak
+  alias:
+  - clientId
+  categoria: concepto
+  definicion: Aplicación o servicio registrado en un realm que puede pedir tokens o recibirlos. Se configura como público
+    o confidencial y con los flujos que tiene permitidos.
+  referencia: https://www.keycloak.org/docs/latest/server_admin/index.html
+- id: rol-de-realm
+  termino: Rol de realm
+  alias:
+  - roles de realm
+  - realm_access
+  categoria: concepto
+  definicion: Rol global del realm. En los tokens de acceso aparece en el claim realm_access.roles.
+  referencia: https://www.keycloak.org/docs/latest/server_admin/index.html
+- id: rol-de-cliente
+  termino: Rol de cliente
+  alias:
+  - roles de cliente
+  - resource_access
+  categoria: concepto
+  definicion: Rol definido dentro de un cliente concreto, normalmente la API que lo comprueba. En los tokens aparece en resource_access.<cliente>.roles.
+  referencia: https://www.keycloak.org/docs/latest/server_admin/index.html
+- id: grupo
+  termino: Grupo
+  alias:
+  - grupos
+  categoria: concepto
+  definicion: Conjunto de usuarios al que se asignan roles y atributos; los miembros los heredan. Facilita gestionar permisos
+    por equipos en lugar de usuario a usuario.
+  referencia: https://www.keycloak.org/docs/latest/server_admin/index.html
+- id: client-scope
+  termino: Client scope
+  alias:
+  - client scopes
+  categoria: concepto
+  definicion: Conjunto reutilizable de mapeadores y roles que se asocia a uno o varios clientes, y que determina qué claims
+    y roles van en sus tokens.
+  referencia: https://www.keycloak.org/docs/latest/server_admin/index.html
+- id: mapeador
+  termino: Mapeador de protocolo
+  alias:
+  - mapeadores
+  - protocol mapper
+  - mapper
+  categoria: concepto
+  definicion: Regla que añade o transforma claims en los tokens (atributos de usuario, grupos, audiencias, roles).
+  referencia: https://www.keycloak.org/docs/latest/server_admin/index.html
+- id: audience-mapper
+  termino: Mapeador de audiencia
+  alias:
+  - oidc-audience-mapper
+  - audience mapper
+  categoria: tecnica
+  definicion: Mapeador que añade un cliente al claim aud del token de acceso, para que la API que valida la audiencia lo acepte.
+  referencia: https://www.keycloak.org/docs/latest/server_admin/index.html#_audience
+- id: required-action
+  termino: Acción requerida
+  alias:
+  - acciones requeridas
+  - required actions
+  categoria: concepto
+  definicion: Tarea que el usuario debe completar en su siguiente inicio de sesión, como verificar el correo, actualizar la
+    contraseña o configurar un segundo factor.
+  referencia: https://www.keycloak.org/docs/latest/server_admin/index.html
+- id: identity-brokering
+  termino: Intermediación de identidad
+  alias:
+  - identity brokering
+  - proveedor de identidad externo
+  categoria: tecnica
+  definicion: Permitir que los usuarios inicien sesión en Keycloak con otro proveedor (Google, Microsoft Entra ID, otro Keycloak)
+    mediante OIDC o SAML.
+  referencia: https://www.keycloak.org/docs/latest/server_admin/index.html#_identity_broker
+- id: user-federation
+  termino: Federación de usuarios
+  alias:
+  - user federation
+  - LDAP
+  categoria: tecnica
+  definicion: Conectar Keycloak a un directorio existente (LDAP o Active Directory) para autenticar y sincronizar usuarios
+    sin migrarlos.
+  referencia: https://www.keycloak.org/docs/latest/server_admin/index.html#_user-storage-federation
+- id: resource-server-spring
+  termino: Servidor de recursos de Spring Security
+  alias:
+  - oauth2ResourceServer
+  - resource server
+  categoria: tecnica
+  definicion: 'Soporte de Spring Security para APIs que aceptan tokens Bearer: valida firma, emisor, caducidad y audiencia
+    de los JWT, y convierte sus claims en autoridades.'
+  referencia: https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html
+- id: modo-desarrollo
+  termino: Modo de desarrollo
+  alias:
+  - start-dev
+  categoria: concepto
+  definicion: 'Arranque de Keycloak con valores cómodos para pruebas: HTTP habilitado, resolución de hostname no estricta
+    y base de datos dev-file. No sirve para producción.'
+  referencia: https://www.keycloak.org/server/configuration

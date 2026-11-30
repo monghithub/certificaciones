@@ -1,0 +1,197 @@
+- id: arquitectura-hexagonal
+  termino: Arquitectura hexagonal
+  alias:
+  - puertos y adaptadores
+  - Ports and Adapters
+  - hexagonal
+  categoria: tecnica
+  definicion: Estilo de arquitectura, descrito por Alistair Cockburn en 2005, que separa la aplicación de su entorno con puertos
+    (interfaces definidas por la aplicación) y adaptadores (traducciones a cada tecnología), de modo que pueda funcionar igual
+    con usuarios, programas, pruebas o scripts, y sin su base de datos real.
+  usar_cuando: La lógica de negocio tiene peso propio, va a vivir años o tiene que probarse sin infraestructura.
+  no_usar_cuando: La aplicación es un CRUD fino sobre una base de datos, un script de un solo uso o un prototipo que se va
+    a tirar.
+  referencia: https://alistair.cockburn.us/hexagonal-architecture/
+- id: puerto
+  termino: Puerto
+  alias:
+  - puertos
+  categoria: concepto
+  definicion: Interfaz que define la aplicación para conversar con el exterior con un propósito concreto. La escribe la aplicación,
+    con su vocabulario, y no depende de ninguna tecnología.
+  referencia: https://alistair.cockburn.us/hexagonal-architecture/
+- id: puerto-de-entrada
+  termino: Puerto de entrada
+  alias:
+  - puertos de entrada
+  - puerto primario
+  - driving port
+  categoria: concepto
+  definicion: Puerto por el que el exterior pide algo a la aplicación (por ejemplo, «reservar una sala»). Lo implementa la
+    aplicación y lo invocan los adaptadores de entrada.
+  referencia: https://alistair.cockburn.us/hexagonal-architecture/
+- id: puerto-de-salida
+  termino: Puerto de salida
+  alias:
+  - puertos de salida
+  - puerto secundario
+  - driven port
+  categoria: concepto
+  definicion: Puerto por el que la aplicación pide algo al exterior (guardar datos, notificar, consultar otro servicio). Lo
+    define la aplicación y lo implementa un adaptador de salida.
+  referencia: https://alistair.cockburn.us/hexagonal-architecture/
+- id: adaptador
+  termino: Adaptador
+  alias:
+  - adaptadores
+  categoria: concepto
+  definicion: Pieza que traduce entre un puerto y una tecnología concreta (HTTP, SQL, una cola de mensajes, un fichero). Puede
+    haber varios adaptadores para el mismo puerto.
+  referencia: https://alistair.cockburn.us/hexagonal-architecture/
+- id: adaptador-de-entrada
+  termino: Adaptador de entrada
+  alias:
+  - adaptadores de entrada
+  - adaptador primario
+  categoria: concepto
+  definicion: Adaptador que recibe una petición de una tecnología (un controlador REST, un consumidor de mensajes, una línea
+    de comandos), la traduce y llama a un puerto de entrada. No contiene reglas de negocio.
+  referencia: https://alistair.cockburn.us/hexagonal-architecture/
+- id: adaptador-de-salida
+  termino: Adaptador de salida
+  alias:
+  - adaptadores de salida
+  - adaptador secundario
+  categoria: concepto
+  definicion: Adaptador que implementa un puerto de salida con una tecnología concreta, por ejemplo un repositorio JPA o un
+    cliente HTTP.
+  referencia: https://alistair.cockburn.us/hexagonal-architecture/
+- id: actor-primario
+  termino: Actor primario
+  alias:
+  - actores primarios
+  categoria: concepto
+  definicion: Quien pone en marcha a la aplicación para que haga una de sus funciones (un usuario, otro programa, una prueba).
+    Cockburn toma el término de los casos de uso; entra por los puertos de entrada.
+  referencia: https://alistair.cockburn.us/hexagonal-architecture/
+- id: actor-secundario
+  termino: Actor secundario
+  alias:
+  - actores secundarios
+  categoria: concepto
+  definicion: Sistema al que la aplicación pone en marcha, para obtener una respuesta o solo para notificarle (una base de
+    datos, un servicio de correo). Se alcanza por los puertos de salida.
+  referencia: https://alistair.cockburn.us/hexagonal-architecture/
+- id: dominio
+  termino: Dominio
+  alias:
+  - modelo de dominio
+  categoria: concepto
+  definicion: Parte del código que representa los conceptos y las reglas del negocio. En hexagonal no depende de frameworks,
+    bases de datos ni protocolos.
+  referencia: https://martinfowler.com/bliki/AnemicDomainModel.html
+- id: caso-de-uso
+  termino: Caso de uso
+  alias:
+  - casos de uso
+  - servicio de aplicación
+  categoria: concepto
+  definicion: Operación que la aplicación ofrece (reservar, cancelar, consultar). Orquesta el trabajo (carga, pide al dominio
+    que decida, guarda, notifica), pero no decide las reglas de negocio.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: objeto-valor
+  termino: Objeto valor
+  alias:
+  - objetos valor
+  - value object
+  categoria: tecnica
+  definicion: Objeto que se define por sus atributos y no por una identidad, y que normalmente es inmutable (una franja horaria,
+    un importe). Dos objetos valor con los mismos datos son iguales.
+  usar_cuando: Un concepto del negocio tiene reglas propias de validez o de comparación.
+  no_usar_cuando: El objeto tiene identidad propia y cambia con el tiempo; entonces es una entidad.
+  referencia: https://martinfowler.com/bliki/ValueObject.html
+- id: entidad
+  termino: Entidad
+  alias:
+  - entidades
+  categoria: concepto
+  definicion: Objeto del dominio con identidad propia que se mantiene aunque cambien sus datos (una sala, un pedido).
+  referencia: https://martinfowler.com/bliki/ValueObject.html
+- id: modelo-anemico
+  termino: Modelo anémico
+  alias:
+  - modelo de dominio anémico
+  - anemic domain model
+  categoria: concepto
+  definicion: Antipatrón en el que las clases del dominio solo tienen datos (getters y setters) y las reglas de negocio viven
+    en servicios. Pierde la principal ventaja de tener un modelo de dominio.
+  referencia: https://martinfowler.com/bliki/AnemicDomainModel.html
+- id: inversion-de-dependencias
+  termino: Inversión de dependencias
+  alias:
+  - principio de inversión de dependencias
+  - DIP
+  categoria: concepto
+  definicion: Principio según el cual los módulos de alto nivel no dependen de los de bajo nivel, sino ambos de abstracciones.
+    En hexagonal, la aplicación define la interfaz (el puerto) y la infraestructura la implementa.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: regla-de-dependencias
+  termino: Regla de dependencias
+  categoria: concepto
+  definicion: Las dependencias del código solo apuntan hacia dentro, de la infraestructura a la aplicación y de la aplicación
+    al dominio. Nada de dentro conoce a nada de fuera.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: raiz-de-composicion
+  termino: Raíz de composición
+  alias:
+  - arranque
+  - composition root
+  categoria: tecnica
+  definicion: Único lugar del programa donde se crean los adaptadores y se conectan con los casos de uso. En Spring Boot suele
+    ser una clase de configuración con métodos @Bean.
+  referencia: https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html
+- id: inyeccion-de-dependencias
+  termino: Inyección de dependencias
+  alias:
+  - inyección por constructor
+  categoria: tecnica
+  definicion: Técnica en la que un objeto recibe sus colaboradores desde fuera (normalmente por el constructor) en lugar de
+    crearlos él. Permite sustituir un adaptador por otro, por ejemplo en las pruebas.
+  referencia: https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html
+- id: doble-de-prueba
+  termino: Doble de prueba
+  alias:
+  - dobles de prueba
+  - test double
+  - stub
+  - mock
+  - fake
+  categoria: tecnica
+  definicion: Objeto que sustituye a una dependencia real en una prueba. Hay varios tipos (dummy, stub, spy, mock y fake),
+    según lo que simulen y lo que comprueben.
+  referencia: https://martinfowler.com/bliki/TestDouble.html
+- id: arquitectura-en-capas
+  termino: Arquitectura en capas
+  alias:
+  - arquitectura de tres capas
+  - capas tradicionales
+  categoria: tecnica
+  definicion: Organización en capas apiladas (presentación, negocio, datos) en la que cada capa usa la de debajo. En su forma
+    clásica, el negocio depende de la capa de datos.
+  referencia: https://martinfowler.com/bliki/PresentationDomainDataLayering.html
+- id: arquitectura-cebolla
+  termino: Arquitectura cebolla
+  alias:
+  - Onion Architecture
+  categoria: tecnica
+  definicion: Variante descrita por Jeffrey Palermo en 2008, con el modelo de dominio en el centro y anillos de servicios
+    a su alrededor; comparte con hexagonal la regla de que las dependencias apuntan hacia el centro.
+  referencia: https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/
+- id: clean-architecture
+  termino: Clean Architecture
+  alias:
+  - arquitectura limpia
+  categoria: tecnica
+  definicion: 'Síntesis de Robert C. Martin (2012) de hexagonal, cebolla y otras: círculos concéntricos (entidades, casos
+    de uso, adaptadores de interfaz, frameworks) y una regla de dependencias hacia dentro.'
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html

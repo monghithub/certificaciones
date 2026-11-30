@@ -1,0 +1,97 @@
+- id: flujo-de-trabajo
+  termino: Flujo de trabajo con LLM
+  alias:
+  - flujo de trabajo
+  - flujos de trabajo
+  categoria: tecnica
+  definicion: Sistema que orquesta LLM y herramientas por caminos fijados en el código, más predecible y fácil de probar que
+    un agente.
+  usar_cuando: Los pasos de la tarea se conocen de antemano.
+  no_usar_cuando: El camino depende de cada caso.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: agente-autonomo
+  termino: Agente autónomo
+  categoria: tecnica
+  definicion: Sistema en el que el LLM decide sus propios pasos y herramientas hasta completar la tarea, con límites de pasos
+    y coste.
+  usar_cuando: No se puede predecir el camino y se puede supervisar el resultado.
+  no_usar_cuando: Una llamada o un flujo fijo resuelven la tarea.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: anfitrion-mcp
+  termino: Anfitrión MCP
+  alias:
+  - anfitrión
+  categoria: concepto
+  definicion: Aplicación de IA que coordina uno o varios clientes MCP y decide qué contexto llega al modelo.
+  referencia: https://modelcontextprotocol.io/docs/learn/architecture
+- id: cliente-mcp
+  termino: Cliente MCP
+  categoria: concepto
+  definicion: Componente del anfitrión que mantiene la conexión con un único servidor MCP.
+  referencia: https://modelcontextprotocol.io/docs/learn/architecture
+- id: servidor-mcp
+  termino: Servidor MCP
+  alias:
+  - servidores MCP
+  categoria: concepto
+  definicion: Programa, local o remoto, que expone herramientas, recursos y prompts a los clientes MCP.
+  referencia: https://modelcontextprotocol.io/docs/learn/architecture
+- id: herramienta-mcp
+  termino: Herramienta MCP
+  categoria: concepto
+  definicion: Función que expone un servidor MCP con nombre, descripción y esquema de entrada, y que el modelo decide cuándo
+    llamar.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+- id: recurso-mcp
+  termino: Recurso MCP
+  categoria: concepto
+  definicion: Dato identificado por una URI que expone un servidor MCP y que la aplicación decide incluir como contexto.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/server/resources
+- id: prompt-mcp
+  termino: Prompt MCP
+  categoria: concepto
+  definicion: Plantilla que expone un servidor MCP y que el usuario elige de forma explícita.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/server/prompts
+- id: elicitation
+  termino: Elicitation
+  categoria: concepto
+  definicion: Función de MCP con la que un servidor pide datos al usuario a través del cliente, mediante un formulario o llevándolo
+    a una URL.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation
+- id: transporte-stdio
+  termino: Transporte stdio
+  alias:
+  - stdio
+  categoria: concepto
+  definicion: Transporte de MCP en el que el cliente arranca el servidor como subproceso y se comunican por la entrada y la
+    salida estándar, con un mensaje por línea.
+  usar_cuando: El servidor es una herramienta local.
+  no_usar_cuando: Varios clientes deben compartir el servidor.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio
+- id: streamable-http
+  termino: Streamable HTTP
+  categoria: concepto
+  definicion: Transporte de MCP con un único punto de acceso HTTP que recibe cada mensaje como una petición POST y responde
+    con JSON o con un flujo de eventos.
+  usar_cuando: El servidor es remoto o lo comparten varios clientes.
+  no_usar_cuando: Basta con un proceso local para un solo cliente.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http
+- id: mcp-inspector
+  termino: MCP Inspector
+  categoria: tecnica
+  definicion: Herramienta oficial para probar servidores MCP sin un modelo, desde la web o la terminal.
+  referencia: https://modelcontextprotocol.io/docs/tools/inspector
+- id: confused-deputy
+  termino: Confused deputy
+  categoria: concepto
+  definicion: Ataque en el que un intermediario con más privilegios que quien lo usa acaba actuando en su nombre sin el consentimiento
+    debido.
+  referencia: https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices
+- id: paso-de-tokens
+  termino: Paso de tokens
+  alias:
+  - token passthrough
+  categoria: concepto
+  definicion: Antipatrón en el que un servidor acepta o reenvía tokens que no se emitieron para él. La especificación de MCP
+    lo prohíbe.
+  referencia: https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices

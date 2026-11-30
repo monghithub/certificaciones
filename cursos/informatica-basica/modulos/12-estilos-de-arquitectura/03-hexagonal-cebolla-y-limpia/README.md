@@ -30,7 +30,7 @@ flowchart LR
 
 ```nodos
 CAP:
-  concepto: arquitectura-en-capas
+  concepto: arquitectura-capas
 P1:
   titulo: Presentación
   texto: Depende del negocio, que está debajo.

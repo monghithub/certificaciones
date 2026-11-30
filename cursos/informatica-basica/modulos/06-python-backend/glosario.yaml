@@ -1,0 +1,105 @@
+- id: uv
+  termino: uv
+  categoria: tecnica
+  definicion: 'Gestor de proyectos y dependencias de Python de Astral: crea entornos, instala versiones de Python, resuelve
+    dependencias y genera un fichero de bloqueo (uv.lock).'
+  referencia: https://docs.astral.sh/uv/concepts/projects/
+- id: pyproject
+  termino: pyproject.toml
+  categoria: tecnica
+  definicion: 'Fichero estándar que describe un proyecto de Python: nombre, versión de Python requerida, dependencias y configuración
+    de herramientas.'
+  referencia: https://packaging.python.org/en/latest/guides/writing-pyproject-toml/
+- id: lockfile
+  termino: Fichero de bloqueo
+  alias:
+  - uv.lock
+  - lockfile
+  categoria: concepto
+  definicion: Fichero que fija las versiones exactas de todas las dependencias, directas e indirectas, para que todos los
+    entornos instalen lo mismo.
+  referencia: https://docs.astral.sh/uv/concepts/projects/sync/
+- id: ruff
+  termino: Ruff
+  categoria: tecnica
+  definicion: Analizador estático (linter) y formateador de Python escrito en Rust, muy rápido.
+  referencia: https://docs.astral.sh/ruff/
+- id: mypy
+  termino: mypy
+  categoria: tecnica
+  definicion: 'Comprobador estático de tipos de Python: analiza las anotaciones sin ejecutar el código.'
+  referencia: https://mypy.readthedocs.io/en/stable/
+- id: anotacion-tipo
+  termino: Anotación de tipo
+  alias:
+  - type hints
+  - anotaciones de tipo
+  categoria: concepto
+  definicion: 'Indicación del tipo de una variable, parámetro o retorno (nombre: str). Python no la comprueba al ejecutar;
+    la usan herramientas como mypy, Pydantic o FastAPI.'
+  referencia: https://docs.python.org/3/library/typing.html
+- id: pydantic
+  termino: Pydantic
+  alias:
+  - BaseModel
+  categoria: tecnica
+  definicion: 'Biblioteca de validación de datos basada en anotaciones de tipo: convierte y valida la entrada y serializa
+    la salida.'
+  referencia: https://docs.pydantic.dev/latest/concepts/models/
+- id: pydantic-settings
+  termino: pydantic-settings
+  alias:
+  - BaseSettings
+  categoria: tecnica
+  definicion: Extensión de Pydantic para cargar la configuración desde variables de entorno y ficheros .env, con tipos y validación.
+  referencia: https://docs.pydantic.dev/latest/concepts/pydantic_settings/
+- id: fastapi
+  termino: FastAPI
+  categoria: tecnica
+  definicion: Framework web de Python que usa las anotaciones de tipo para validar peticiones con Pydantic, inyectar dependencias
+    y generar la documentación OpenAPI.
+  referencia: https://fastapi.tiangolo.com/tutorial/dependencies/
+- id: dependencia-fastapi
+  termino: Dependencia de FastAPI
+  alias:
+  - Depends
+  - dependency_overrides
+  categoria: tecnica
+  definicion: Función que FastAPI ejecuta para obtener un valor que necesita la ruta (una sesión de base de datos, el usuario
+    actual); en pruebas se sustituye con dependency_overrides.
+  referencia: https://fastapi.tiangolo.com/tutorial/dependencies/
+- id: sqlalchemy
+  termino: SQLAlchemy
+  alias:
+  - Mapped
+  - mapped_column
+  categoria: tecnica
+  definicion: Biblioteca de acceso a bases de datos de Python con un ORM; desde la versión 2.0 las clases se declaran con
+    Mapped y mapped_column, compatibles con los tipos.
+  referencia: https://docs.sqlalchemy.org/en/21/orm/quickstart.html
+- id: bucle-eventos
+  termino: Bucle de eventos
+  alias:
+  - event loop
+  - asyncio
+  categoria: concepto
+  definicion: Mecanismo de asyncio que ejecuta corrutinas en un solo hilo y cambia de una a otra cuando esperan con await.
+    Una llamada bloqueante lo detiene para todas.
+  referencia: https://docs.python.org/3/library/asyncio.html
+- id: corrutina
+  termino: Corrutina
+  alias:
+  - async def
+  - await
+  - corrutinas
+  categoria: concepto
+  definicion: Función declarada con async def que puede suspenderse con await mientras espera, cediendo el control al bucle
+    de eventos.
+  referencia: https://docs.python.org/3/library/asyncio-task.html
+- id: lazy-import
+  termino: Importación diferida
+  alias:
+  - lazy import
+  categoria: concepto
+  definicion: Importación que no carga el módulo hasta su primer uso (lazy import, PEP 810, Python 3.15); acelera el arranque.
+  referencia: https://peps.python.org/pep-0810/

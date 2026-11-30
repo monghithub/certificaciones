@@ -142,7 +142,6 @@ def main() -> int:
 
     glosario: dict[str, dict] = {}
     nombres: dict[str, str] = {}  # término o alias en minúsculas -> id de la entrada
-    redirigir: dict[str, str] = {}  # id de una entrada fusionada -> id de la que se queda
     repetidas, invalidas, total = 0, [], 0
     enunciados: set[str] = set()
     # Cada tema conserva el número que ya tenía (el progreso de lectura se guarda por módulo) y los nuevos toman los
@@ -203,18 +202,21 @@ def main() -> int:
             volcar(mod / "repaso.yaml", repaso)
         total += len(repaso)
         g = t["_dir"] / "glosario.yaml"
-        for entrada in (yaml.safe_load(g.read_text(encoding="utf8")) or []) if g.is_file() else []:
+        propio = (yaml.safe_load(g.read_text(encoding="utf8")) or []) if g.is_file() else []
+        for entrada in propio:
+            entrada["categoria"] = CATEGORIAS.get(entrada["categoria"], entrada["categoria"])
+        if propio:  # las lecciones usan el glosario de su tema; el del curso los une para la página «Glosario»
+            volcar(mod / "glosario.yaml", propio)
+        for entrada in propio:
             if entrada["id"] in glosario:
                 continue
             previo = nombres.get(entrada["termino"].lower())
             if previo:  # el mismo término en otro tema: se queda la primera entrada
-                redirigir[entrada["id"]] = previo
                 continue
             alias = [a for a in entrada.get("alias") or () if a.lower() not in nombres]
             entrada.pop("alias", None)
             if alias:
                 entrada["alias"] = alias
-            entrada["categoria"] = CATEGORIAS.get(entrada["categoria"], entrada["categoria"])
             glosario[entrada["id"]] = entrada
             for nombre in (entrada["termino"], *alias):
                 nombres[nombre.lower()] = entrada["id"]
@@ -226,12 +228,6 @@ def main() -> int:
         "dominios": [{"id": dominio_de[a], "nombre": nombre, "peso": w} for (a, nombre), w in zip(areas, pesos(cuentas))],
     })
     volcar(destino / "glosario.yaml", sorted(glosario.values(), key=lambda e: e["id"]))
-    for readme in (destino / "modulos").glob("*/*/README.md"):
-        texto = readme.read_text(encoding="utf8")
-        nuevo = re.sub(r"^(\s*concepto:\s*)([a-z0-9-]+)\s*$", lambda m: m.group(1) + redirigir.get(m.group(2), m.group(2)),
-                       texto, flags=re.M)
-        if nuevo != texto:
-            readme.write_text(nuevo, encoding="utf8")
 
     print(f"{len(temas)} temas, {sum(len([d for d in (t['_dir'] / 'lecciones').iterdir() if d.is_dir()]) for t in temas)} "
           f"lecciones, {total} preguntas de repaso, {len(glosario)} términos de glosario")

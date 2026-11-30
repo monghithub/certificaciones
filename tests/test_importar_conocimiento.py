@@ -7,6 +7,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import importar_conocimiento as ic  # noqa: E402
 from app.content import Contenido  # noqa: E402
+from curso import diagramas, glosario  # noqa: E402
 from curso.manifiesto import cargar_manifiesto  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -73,7 +74,8 @@ def test_importa_tema_como_modulo_con_lecciones_y_repaso(tmp_path, monkeypatch):
     assert ic.main() == 0
 
     mod = destino / "modulos" / "00-principios-solid"
-    assert sorted(p.name for p in mod.iterdir()) == ["01-responsabilidad-unica", "02-abierto-cerrado", "repaso.yaml", "tema.yaml"]
+    assert sorted(p.name for p in mod.iterdir()) == [
+        "01-responsabilidad-unica", "02-abierto-cerrado", "glosario.yaml", "repaso.yaml", "tema.yaml"]
     readme = (mod / "01-responsabilidad-unica" / "README.md").read_text(encoding="utf8")
     assert "seccion: 00-principios-solid/02-abierto-cerrado#el-principio" in readme
     repaso = yaml.safe_load((mod / "repaso.yaml").read_text(encoding="utf8"))
@@ -115,3 +117,48 @@ def test_anexa_practica_y_conserva_la_numeracion(tmp_path, monkeypatch):
         "00-principios-solid", "01-patrones-de-diseno", "02-algoritmos"]
     c = Contenido(cargar_manifiesto(destino, RAIZ / "schemas"), RAIZ / "schemas")
     assert list(c.modulos) == ["00-principios-solid", "01-patrones-de-diseno", "02-algoritmos"]
+
+
+def test_cada_tema_conserva_su_glosario(tmp_path, monkeypatch):
+    """Dos temas con el mismo id o alias: cada lección abre la definición del suyo, y de los requisitos solo el término."""
+    temas = tmp_path / "temas"
+    datos = {
+        "redes": ("basico", "", [
+            {"id": "puerto", "termino": "Puerto", "categoria": "protocolo", "definicion": "Número que identifica un proceso en red."},
+            {"id": "maquina", "termino": "Máquina física", "alias": ["anfitrión"], "categoria": "concepto",
+             "definicion": "El ordenador real que ejecuta las demás."}], "El puerto del anfitrión."),
+        "hexagonal": ("basico", "", [
+            {"id": "puerto", "termino": "Puerto", "categoria": "patron", "definicion": "Interfaz de la aplicación con el exterior."},
+            {"id": "mcp", "termino": "Anfitrión MCP", "alias": ["anfitrión"], "categoria": "concepto",
+             "definicion": "Aplicación de IA que coordina clientes."}], "El puerto del anfitrión."),
+        "vm": ("intermedio", "requisitos: [redes]\n", [
+            {"id": "kvm", "termino": "KVM", "categoria": "herramienta", "definicion": "Virtualización dentro del núcleo Linux."}],
+            "KVM usa un puerto en el anfitrión."),
+    }
+    for slug, (nivel, req, glos, texto) in datos.items():
+        (temas / slug / "lecciones" / "01-uno").mkdir(parents=True)
+        (temas / slug / "tema.yaml").write_text(f"slug: {slug}\ntitulo: {slug}\narea: programacion\nnivel: {nivel}\n{req}", encoding="utf8")
+        (temas / slug / "glosario.yaml").write_text(yaml.safe_dump(glos, allow_unicode=True), encoding="utf8")
+        diagrama = f"```mermaid\nflowchart LR\n    A[\"Caja\"]\n```\n\n```nodos\nA:\n  concepto: {glos[0]['id']}\n```\n"
+        (temas / slug / "lecciones" / "01-uno" / "README.md").write_text(f"# Uno\n\n{texto}\n\n{diagrama}", encoding="utf8")
+    destino = tmp_path / "cursos" / "informatica-basica"
+    monkeypatch.setattr(sys, "argv", ["x", str(temas), "--destino", str(destino)])
+    assert ic.main() == 0
+    c = Contenido(cargar_manifiesto(destino, RAIZ / "schemas"), RAIZ / "schemas")
+    assert not c.avisos and not glosario.validar(destino, RAIZ / "schemas")
+    assert not diagramas.validar(destino, RAIZ / "schemas", estilo=False)
+
+    def leccion(slug):
+        modulo = next(m for m in c.modulos if m.endswith(f"-{slug}"))
+        _, ids, cajas = c.seccion(modulo, "01-uno")
+        return ids, c.datos_pagina(ids, cajas, modulo)
+
+    ids, datos_redes = leccion("redes")
+    assert ids == {"puerto", "maquina"}
+    assert datos_redes["conceptos"]["puerto"]["texto"].startswith("Número")
+    assert datos_redes["diagramas"]["0"]["A"]["texto"].startswith("Número")
+    ids, datos_hex = leccion("hexagonal")
+    assert ids == {"puerto", "mcp"} and datos_hex["conceptos"]["puerto"]["texto"].startswith("Interfaz")
+    assert datos_hex["diagramas"]["0"]["A"]["texto"].startswith("Interfaz")
+    ids, datos_vm = leccion("vm")  # del requisito (redes) hereda el término «Puerto», pero no el alias «anfitrión»
+    assert ids == {"kvm", "puerto"} and datos_vm["conceptos"]["puerto"]["texto"].startswith("Número")

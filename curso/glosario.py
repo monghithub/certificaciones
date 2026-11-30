@@ -1,7 +1,7 @@
 """Glosario de curso (cursos/<curso>/glosario.yaml): carga, validación y búsqueda de términos en el texto."""
 import json
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import yaml
@@ -66,6 +66,19 @@ class Glosario:
 
     def id_de(self, nombre: str) -> str | None:
         return self._por_nombre.get(nombre.strip().lower())
+
+
+def combinar(propio: Glosario, requisitos: list[Glosario]) -> Glosario:
+    """Glosario de un módulo: sus términos, con todos sus nombres, y de los módulos que son sus requisitos solo el término
+    principal. Los alias de otros temas (palabras corrientes como «nodo» o «capas») no se heredan. Manda el propio."""
+    entradas = dict(propio.entradas)
+    nombres = {n.lower() for e in entradas.values() for n in e.nombres}
+    for g in requisitos:
+        for e in g.entradas.values():
+            if e.id not in entradas and e.termino.lower() not in nombres:
+                entradas[e.id] = replace(e, alias=())
+                nombres.add(e.termino.lower())
+    return Glosario(list(entradas.values()))
 
 
 def _esquema(esquemas: Path | None) -> Draft202012Validator:
@@ -145,6 +158,8 @@ def validar(carpeta: Path, esquemas: Path | None = None) -> list[str]:
             errores.append(f"{carpeta.name}/glosario.yaml: «{e.id}» tiene una referencia que no es https")
         if e.icono and not (ICONOS / e.icono).is_file():
             errores.append(f"{carpeta.name}/glosario.yaml: «{e.id}» usa el icono «{e.icono}», que no está en app/static/iconos/")
+    for f in sorted((carpeta / "modulos").glob("*/glosario.yaml")):  # glosarios propios de los módulos importados
+        errores += leer(f.parent, esquemas)[1]
     for f in sorted((carpeta / "modulos").glob("*/servicios.md")):
         for nombre in servicios_de(f.read_text(encoding="utf8")):
             if glosario.id_de(nombre) is None:

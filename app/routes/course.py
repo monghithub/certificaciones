@@ -52,7 +52,7 @@ def leer(modulo: str, seccion: str, request: Request, c: Contenido = Depends(req
     fila = _fila(db, usuario.id, c.manifiesto.slug, modulo, seccion)
     fila.actualizado = ahora()
     db.commit()
-    datos = c.datos_pagina(ids, diagramas)
+    datos = c.datos_pagina(ids, diagramas, modulo)
     if autores := c.autores_de(modulo, seccion):
         datos["autores"] = autores
     return render(request, "seccion.html", mod=mod, sec=sec, html=html, completada=fila.completada,

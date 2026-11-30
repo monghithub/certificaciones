@@ -78,7 +78,7 @@ ESC:
 LEC:
   concepto: cqrs
 CMD:
-  concepto: command
+  concepto: comando
 ES:
   concepto: event-sourcing
 PR:

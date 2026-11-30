@@ -1,0 +1,128 @@
+- id: recurso
+  termino: Recurso
+  alias:
+  - recursos
+  categoria: concepto
+  definicion: Cualquier cosa con identidad propia que una API expone con una URI, como un producto, un pedido o la colección
+    de pedidos de un cliente. Los métodos HTTP actúan sobre él.
+  referencia: https://www.rfc-editor.org/rfc/rfc9110.html#section-3.1
+- id: rest
+  termino: REST
+  alias:
+  - Representational State Transfer
+  - RESTful
+  categoria: concepto
+  definicion: Estilo de arquitectura descrito por Roy Fielding en su tesis de 2000. Recursos identificados por URI, interfaz
+    uniforme, comunicación sin estado, respuestas que se pueden cachear y enlaces entre representaciones.
+  referencia: https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm
+- id: madurez-richardson
+  termino: Modelo de madurez de Richardson
+  alias:
+  - nivel de madurez
+  categoria: concepto
+  definicion: Escala de Leonard Richardson, popularizada por Fowler, para valorar una API HTTP. Nivel 0, un único punto de
+    entrada; nivel 1, recursos; nivel 2, métodos y códigos de HTTP; nivel 3, enlaces de hipermedia.
+  referencia: https://martinfowler.com/articles/richardsonMaturityModel.html
+- id: problem-details
+  termino: Problem Details
+  alias:
+  - application/problem+json
+  - detalles del problema
+  categoria: concepto
+  definicion: Formato estándar para los errores de una API HTTP (RFC 9457), con los campos type, title, status, detail e instance,
+    más los miembros de extensión que necesite cada problema.
+  referencia: https://www.rfc-editor.org/rfc/rfc9457.html
+- id: concurrencia-optimista-http
+  termino: Concurrencia optimista
+  alias:
+  - If-Match
+  - actualización condicional
+  categoria: tecnica
+  definicion: El cliente envía con If-Match el ETag de la versión que leyó, y el servidor solo aplica el cambio si sigue siendo
+    la actual. Si no, responde 412 y el cliente vuelve a leer.
+  usar_cuando: Varios clientes pueden modificar el mismo recurso y no quieres que uno pise los cambios del otro.
+  referencia: https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1
+- id: paginacion-cursor
+  termino: Paginación por cursor
+  alias:
+  - cursor
+  - keyset
+  - paginación por clave
+  categoria: tecnica
+  definicion: Paginación en la que cada página devuelve un cursor opaco con la posición del último elemento, y la siguiente
+    continúa desde ahí. No se salta ni repite elementos si la colección cambia, a diferencia del desplazamiento.
+  usar_cuando: Colecciones grandes o que cambian a menudo, y listados infinitos.
+  no_usar_cuando: El usuario necesita saltar directamente a la página 37.
+  referencia: https://www.rfc-editor.org/rfc/rfc8288.html
+- id: clave-idempotencia
+  termino: Clave de idempotencia
+  alias:
+  - Idempotency-Key
+  categoria: tecnica
+  definicion: Identificador único que el cliente envía con una petición no idempotente, como un POST de pago. El servidor
+    guarda el resultado asociado a la clave y, si llega otra vez, devuelve el mismo en lugar de repetir la operación.
+  usar_cuando: El cliente puede reintentar una operación con efectos, como un cobro, después de un fallo de red.
+  referencia: https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/
+- id: openapi
+  termino: OpenAPI
+  alias:
+  - especificación OpenAPI
+  - Swagger
+  categoria: tecnica
+  definicion: Formato estándar, en YAML o JSON, para describir una API HTTP. Recoge rutas, parámetros, cuerpos, respuestas
+    y esquemas, y se usa para documentar, validar y generar clientes y servidores.
+  referencia: https://spec.openapis.org/oas/latest.html
+- id: contract-first
+  termino: Contrato primero
+  alias:
+  - contract-first
+  - diseño guiado por el contrato
+  categoria: tecnica
+  definicion: Escribir y acordar la especificación OpenAPI antes que el código, y generar o validar la implementación a partir
+    de ella. Lo contrario es generar el contrato desde el código.
+  usar_cuando: Varios equipos dependen de la API y quieren trabajar en paralelo.
+  referencia: https://spec.openapis.org/oas/latest.html
+- id: cambio-incompatible
+  termino: Cambio incompatible
+  alias:
+  - breaking change
+  - cambios incompatibles
+  categoria: concepto
+  definicion: Cambio en una API que rompe a clientes existentes, como quitar o renombrar un campo, cambiar su tipo, hacer
+    obligatorio un parámetro o cambiar el significado de un código.
+  referencia: https://martinfowler.com/bliki/TolerantReader.html
+- id: lector-tolerante
+  termino: Lector tolerante
+  alias:
+  - tolerant reader
+  categoria: tecnica
+  definicion: Cliente que solo lee los campos que necesita e ignora los desconocidos, para no romperse cuando la API añade
+    información.
+  referencia: https://martinfowler.com/bliki/TolerantReader.html
+- id: deprecation-sunset
+  termino: Deprecation y Sunset
+  alias:
+  - Deprecation
+  - Sunset
+  - cabecera Deprecation
+  categoria: concepto
+  definicion: Cabeceras de respuesta que anuncian que un recurso está obsoleto (Deprecation, RFC 9745) y cuándo dejará de
+    responder (Sunset, RFC 8594).
+  referencia: https://www.rfc-editor.org/rfc/rfc9745.html
+- id: grpc
+  termino: gRPC
+  categoria: tecnica
+  definicion: Marco de llamadas a procedimiento remoto sobre HTTP/2. El contrato se define con Protocol Buffers, y admite
+    llamadas unarias y streaming en cualquiera de los dos sentidos.
+  usar_cuando: Comunicación entre servicios internos con contratos estrictos, mucho tráfico o streaming.
+  no_usar_cuando: La API la consumen navegadores o terceros sin herramientas de gRPC.
+  referencia: https://grpc.io/docs/what-is-grpc/introduction/
+- id: protobuf
+  termino: Protocol Buffers
+  alias:
+  - protobuf
+  - .proto
+  categoria: tecnica
+  definicion: Lenguaje de definición de esquemas y formato binario de serialización. Cada campo tiene un número que lo identifica
+    en el mensaje, y por eso los números no se reutilizan.
+  referencia: https://protobuf.dev/programming-guides/proto3/

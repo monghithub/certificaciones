@@ -90,7 +90,7 @@ classDiagram
 Pago:
   concepto: sealed
 Tarjeta:
-  concepto: tipos-utilitarios
+  concepto: record
 Transferencia:
   titulo: Transferencia
   texto: Otro caso con sus propios datos. Los records son implícitamente final.

@@ -126,7 +126,7 @@ E2E:
   enlaces:
     - {texto: "Testing Spring Boot applications", url: "https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html"}
 ADP:
-  concepto: adapter
+  concepto: adaptador
   texto: Cada adaptador se prueba contra su tecnología (base de datos, HTTP) para comprobar la traducción.
 NUC:
   concepto: doble-de-prueba

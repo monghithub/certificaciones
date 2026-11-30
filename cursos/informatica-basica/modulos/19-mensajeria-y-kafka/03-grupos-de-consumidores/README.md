@@ -61,11 +61,11 @@ flowchart LR
 TEMA:
   concepto: tema-kafka
 P0:
-  concepto: particion-de-red
+  concepto: particion
 P1:
-  concepto: particion-de-red
+  concepto: particion
 P2:
-  concepto: particion-de-red
+  concepto: particion
 GT:
   concepto: grupo-de-consumidores
 C1:

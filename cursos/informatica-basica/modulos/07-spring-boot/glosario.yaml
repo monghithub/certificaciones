@@ -1,0 +1,119 @@
+- id: spring-boot
+  termino: Spring Boot
+  categoria: tecnica
+  definicion: Proyecto que facilita crear aplicaciones con Spring listas para producción, con dependencias agrupadas en starters,
+    autoconfiguración, servidor web integrado y funciones de operación (Actuator).
+  referencia: https://docs.spring.io/spring-boot/reference/using/auto-configuration.html
+- id: starter
+  termino: Starter
+  alias:
+  - starters
+  categoria: tecnica
+  definicion: Dependencia que agrupa lo necesario para una tecnología (por ejemplo, spring-boot-starter-webmvc). En Spring
+    Boot 4, cada starter tiene un compañero de pruebas (…-test).
+  referencia: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide
+- id: autoconfiguracion
+  termino: Autoconfiguración
+  alias:
+  - auto-configuration
+  - autoconfiguraciones
+  categoria: concepto
+  definicion: Configuración que Spring Boot aplica según lo que hay en el classpath y en las propiedades (por ejemplo, un
+    DataSource si hay un controlador de base de datos), y que se retira si defines tu propio bean.
+  referencia: https://docs.spring.io/spring-boot/reference/using/auto-configuration.html
+- id: configuration-properties
+  termino: Propiedades tipadas
+  alias:
+  - '@ConfigurationProperties'
+  - ConfigurationProperties
+  categoria: tecnica
+  definicion: Vincular un grupo de propiedades de configuración (tienda.*) a una clase o record, con validación, en lugar
+    de leerlas una a una con @Value.
+  referencia: https://docs.spring.io/spring-boot/reference/features/external-config.html
+- id: perfil
+  termino: Perfil
+  alias:
+  - perfiles
+  - profiles
+  - spring.profiles.active
+  categoria: concepto
+  definicion: Conjunto de configuración que se activa según el entorno (dev, prod), con ficheros como application-prod.yml.
+  referencia: https://docs.spring.io/spring-boot/reference/features/profiles.html
+- id: problem-details
+  termino: Problem Details
+  alias:
+  - ProblemDetail
+  - application/problem+json
+  - RFC 9457
+  categoria: concepto
+  definicion: Formato estándar (RFC 9457) para describir errores de una API HTTP en JSON, con type, title, status, detail
+    e instance.
+  referencia: https://www.rfc-editor.org/rfc/rfc9457
+- id: bean-validation
+  termino: Bean Validation
+  alias:
+  - Valid
+  - NotBlank
+  - Jakarta Validation
+  categoria: tecnica
+  definicion: Especificación para declarar restricciones con anotaciones (@NotBlank, @DecimalMin) y validarlas; Spring la
+    aplica a los cuerpos de las peticiones marcados con @Valid.
+  referencia: https://docs.spring.io/spring-boot/reference/io/validation.html
+- id: transactional
+  termino: Transactional
+  categoria: tecnica
+  definicion: Anotación que hace que un método se ejecute en una transacción. Spring la aplica con un proxy, así que solo
+    funciona en llamadas que pasan por él, no en la autoinvocación.
+  referencia: https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html
+  alias:
+  - '@Transactional'
+- id: proxy-spring
+  termino: Proxy de Spring
+  alias:
+  - proxy
+  - SpringCGLIB
+  categoria: concepto
+  definicion: Objeto que Spring pone delante de un bean para añadir comportamiento (transacciones, seguridad, caché) a las
+    llamadas que recibe desde fuera.
+  referencia: https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html
+- id: autoinvocacion
+  termino: Autoinvocación
+  alias:
+  - self-invocation
+  categoria: concepto
+  definicion: Llamada de un método de un bean a otro método del mismo bean. No pasa por el proxy, así que anotaciones como
+    @Transactional no se aplican.
+  referencia: https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html
+- id: spring-data-jpa
+  termino: Spring Data JPA
+  alias:
+  - JpaRepository
+  - consultas derivadas
+  categoria: tecnica
+  definicion: Módulo que genera repositorios JPA a partir de interfaces; las consultas se pueden derivar del nombre del método,
+    como findByPrecioLessThan.
+  referencia: https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html
+- id: test-slice
+  termino: Prueba por capa
+  alias:
+  - test slice
+  - '@WebMvcTest'
+  - '@DataJpaTest'
+  categoria: tecnica
+  definicion: Prueba que arranca solo la parte de la aplicación necesaria para una capa (la web o la persistencia), más rápida
+    que levantar todo el contexto con @SpringBootTest.
+  referencia: https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html
+- id: actuator
+  termino: Actuator
+  alias:
+  - Spring Boot Actuator
+  - /actuator/health
+  categoria: tecnica
+  definicion: Módulo que añade endpoints de operación (salud, métricas, información). Por web solo se exponen los que se indiquen.
+  referencia: https://docs.spring.io/spring-boot/reference/actuator/endpoints.html
+- id: mockmvc-tester
+  termino: MockMvcTester
+  categoria: tecnica
+  definicion: Cliente de pruebas de Spring con aserciones de AssertJ para lanzar peticiones a los controladores sin servidor
+    real.
+  referencia: https://docs.spring.io/spring-framework/reference/testing/mockmvc/assertj.html

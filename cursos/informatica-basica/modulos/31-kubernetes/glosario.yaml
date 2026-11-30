@@ -1,0 +1,148 @@
+- id: kubernetes
+  termino: Kubernetes
+  alias:
+  - K8s
+  categoria: tecnica
+  definicion: Plataforma de código abierto para desplegar, escalar y gestionar aplicaciones en contenedores. Google la liberó
+    en 2014; su nombre viene del griego «timonel».
+  referencia: https://kubernetes.io/docs/concepts/overview/
+- id: pod
+  termino: Pod
+  alias:
+  - pods
+  categoria: concepto
+  definicion: 'Unidad mínima de despliegue en Kubernetes: uno o varios contenedores que comparten red (una IP) y almacenamiento,
+    y que se planifican juntos en el mismo nodo.'
+  referencia: https://kubernetes.io/docs/concepts/workloads/pods/
+- id: deployment
+  termino: Deployment
+  alias:
+  - Deployments
+  categoria: concepto
+  definicion: Objeto que declara cuántas réplicas de un pod deben ejecutarse y con qué plantilla, y gestiona las actualizaciones
+    progresivas y las vueltas atrás mediante ReplicaSets.
+  referencia: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+- id: replicaset
+  termino: ReplicaSet
+  categoria: concepto
+  definicion: 'Controlador que mantiene un número fijo de pods idénticos. Normalmente no se crea a mano: lo gestiona un Deployment.'
+  referencia: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+- id: service
+  termino: Service
+  alias:
+  - Services
+  categoria: concepto
+  definicion: Objeto que da un nombre DNS y una IP estables a un conjunto de pods seleccionados por etiquetas y reparte el
+    tráfico entre los que están listos.
+  referencia: https://kubernetes.io/docs/concepts/services-networking/service/
+- id: ingress
+  termino: Ingress
+  categoria: concepto
+  definicion: Objeto que define reglas de enrutado HTTP y HTTPS desde fuera del clúster hacia Services, por nombre de host
+    y ruta. Necesita un controlador de Ingress instalado. La Gateway API es su evolución.
+  referencia: https://kubernetes.io/docs/concepts/services-networking/ingress/
+- id: configmap
+  termino: ConfigMap
+  categoria: concepto
+  definicion: Objeto que guarda configuración no confidencial en pares clave-valor, para inyectarla en los pods como variables
+    de entorno o ficheros.
+  referencia: https://kubernetes.io/docs/concepts/configuration/configmap/
+- id: secret
+  termino: Secret
+  alias:
+  - Secrets
+  categoria: concepto
+  definicion: Objeto para datos confidenciales (contraseñas, tokens). Sus valores van en base64, que es una codificación,
+    no un cifrado; por defecto se guardan sin cifrar en etcd.
+  referencia: https://kubernetes.io/docs/concepts/configuration/secret/
+- id: namespace-k8s
+  termino: Namespace de Kubernetes
+  alias:
+  - namespace
+  categoria: concepto
+  definicion: Partición lógica del clúster para agrupar recursos y separar equipos o entornos. Los nombres de los objetos
+    son únicos dentro de cada namespace.
+  referencia: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
+- id: etiqueta-k8s
+  termino: Etiqueta
+  alias:
+  - etiquetas
+  - label
+  - labels
+  - selector
+  categoria: concepto
+  definicion: Par clave-valor que se asigna a los objetos (app=web). Los selectores usan las etiquetas para elegir objetos,
+    por ejemplo qué pods gestiona un Deployment o a qué pods envía tráfico un Service.
+  referencia: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/
+- id: sonda
+  termino: Sonda
+  alias:
+  - sondas
+  - probe
+  - readinessProbe
+  - livenessProbe
+  - startupProbe
+  categoria: concepto
+  definicion: Comprobación periódica que hace el kubelet sobre un contenedor. La de disponibilidad (readiness) decide si recibe
+    tráfico; la de vida (liveness), si hay que reiniciarlo; la de arranque (startup) protege a las aplicaciones lentas en
+    arrancar.
+  referencia: https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/
+- id: requests-limits
+  termino: Requests y limits
+  alias:
+  - requests
+  - limits
+  categoria: concepto
+  definicion: Recursos que pide un contenedor (requests, usados por el planificador para elegir nodo) y máximos que puede
+    usar (limits). Superar el límite de memoria provoca que el contenedor muera con OOMKilled.
+  referencia: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+- id: estado-deseado
+  termino: Estado deseado
+  alias:
+  - bucle de control
+  - reconciliación
+  categoria: concepto
+  definicion: Modelo de Kubernetes en el que se declara cómo debe estar el sistema y unos controladores comparan continuamente
+    el estado real con el deseado y actúan para acercarlos.
+  referencia: https://kubernetes.io/docs/concepts/architecture/controller/
+- id: etcd
+  termino: etcd
+  categoria: tecnica
+  definicion: Almacén clave-valor distribuido y consistente donde el plano de control guarda todo el estado del clúster.
+  referencia: https://kubernetes.io/docs/concepts/overview/components/
+- id: kubelet
+  termino: kubelet
+  categoria: tecnica
+  definicion: Agente que se ejecuta en cada nodo, recibe las especificaciones de los pods asignados y se asegura de que sus
+    contenedores estén en marcha y sanos.
+  referencia: https://kubernetes.io/docs/concepts/overview/components/
+- id: pvc
+  termino: PersistentVolumeClaim
+  alias:
+  - PVC
+  - PersistentVolume
+  - PV
+  categoria: concepto
+  definicion: Petición de almacenamiento persistente que hace un pod. Kubernetes la vincula a un PersistentVolume, creado
+    a mano o de forma dinámica por una StorageClass.
+  referencia: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+- id: statefulset
+  termino: StatefulSet
+  categoria: concepto
+  definicion: Controlador para aplicaciones con estado (bases de datos) que da a cada pod una identidad estable (nombre y
+    almacenamiento propios) y un orden de arranque y parada.
+  referencia: https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/
+- id: hpa
+  termino: HorizontalPodAutoscaler
+  alias:
+  - HPA
+  - autoescalado horizontal
+  categoria: concepto
+  definicion: Objeto que ajusta automáticamente el número de réplicas de un Deployment según métricas como el uso de CPU.
+  referencia: https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/
+- id: kubectl
+  termino: kubectl
+  categoria: tecnica
+  definicion: 'Herramienta de línea de comandos para hablar con la API de Kubernetes: aplicar manifiestos, consultar el estado,
+    ver registros o ejecutar comandos en los pods.'
+  referencia: https://kubernetes.io/docs/concepts/overview/components/

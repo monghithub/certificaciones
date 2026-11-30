@@ -105,7 +105,7 @@ def _md(contenido: "Contenido | None" = None) -> MarkdownIt:
 
     def conceptos(state):
         if contenido and contenido.glosario is not None:
-            marcar_texto(state, contenido.glosario, "conceptos", _boton_concepto)
+            marcar_texto(state, state.env.get("glosario") or contenido.glosario, "conceptos", _boton_concepto)
 
     def autores(state):
         if contenido and contenido.autores:
@@ -178,6 +178,7 @@ class Contenido:
         self.glosario: glosario_mod.Glosario | None = None
         self.autores: autores_mod.Autores | None = None  # autores.yaml del curso, si lo tiene
         self._autores_usados: dict[tuple[str, str], set[str]] = {}
+        self.glosarios: dict[str, glosario_mod.Glosario] = {}  # módulo -> glosario de sus lecciones, si lo tiene propio
         self._md = _md(self)
         self._html: dict[tuple[str, str], tuple[str, set[str]]] = {}
         self.cargar()
@@ -190,6 +191,7 @@ class Contenido:
         self.autores, errores = autores_mod.leer(self.raiz, self.esquemas)
         self.avisos += errores
         self._autores_usados = {}
+        propios: dict[str, glosario_mod.Glosario] = {}
         esquema = self.esquemas / "pregunta.schema.json"
         validador = Draft202012Validator(json.loads(esquema.read_text(encoding="utf8"))) if esquema.exists() else None
         base = self.raiz / "modulos"
@@ -221,10 +223,16 @@ class Contenido:
             secciones_del_modulo = detectar_secciones(d)
             mod.secciones = [Seccion(i, t, d / f) for i, f, t in secciones_del_modulo if (d / f).is_file()]
             self.modulos[mod.id] = mod
+            propio, errores = glosario_mod.leer(d, self.esquemas)
+            self.avisos += errores
+            if propio is not None:
+                propios[mod.id] = propio
             self._cargar_preguntas(d, mod, validador)
             if not mod.es_simulacro:
                 self._cargar_preguntas(d, mod, validador, repaso=True)
             self._cargar_libros(d, mod)
+        self.glosarios = {i: glosario_mod.combinar(g, [propios[r] for r in self.modulos[i].requisitos if r in propios])
+                          for i, g in propios.items()}
         if any(m.grupo for m in self.modulos.values()):
             # Los módulos agrupados por área (tema.yaml) se muestran en el orden de los dominios del curso, y dentro de
             # cada uno por número: así un tema nuevo se añade al final sin renumerar los demás (y sin perder progreso).
@@ -326,13 +334,20 @@ class Contenido:
             return None
         return f"/c/{self.manifiesto.slug}/modulo/{modulo}/{seccion}" + (f"#{quote(ancla, safe='-_')}" if ancla else "")
 
-    def info_caja(self, entrada) -> dict | None:
+    def _entrada(self, id_, modulo: str | None = None) -> glosario_mod.Entrada | None:
+        """Entrada del glosario: la del módulo, si tiene glosario propio, o la del curso."""
+        for g in (self.glosarios.get(modulo or ""), self.glosario):
+            if g and id_ in g.entradas:
+                return g.entradas[id_]
+        return None
+
+    def info_caja(self, entrada, modulo: str | None = None) -> dict | None:
         """Información de una caja de diagrama: parte del concepto del glosario (si lo hay) y la completan o sustituyen sus propios datos."""
         if not isinstance(entrada, dict):
             return None
         info: dict = {}
-        if self.glosario and isinstance(entrada.get("concepto"), str) and entrada["concepto"] in self.glosario.entradas:
-            info = self.glosario.entradas[entrada["concepto"]].a_json()
+        if isinstance(entrada.get("concepto"), str) and (e := self._entrada(entrada["concepto"], modulo)):
+            info = e.a_json()
         for origen, destino in (("titulo", "titulo"), ("texto", "texto"), ("usar_cuando", "usar_cuando"), ("no_usar_cuando", "no_usar_cuando")):
             if isinstance(entrada.get(origen), str) and entrada[origen].strip():
                 info[destino] = entrada[origen].strip()
@@ -354,10 +369,10 @@ class Contenido:
             return None
         clave = (modulo, seccion)
         if clave not in self._html:
-            env: dict = {}
+            env: dict = {"glosario": self.glosarios.get(modulo)}
             html = self._md.render(sec.ruta.read_text(encoding="utf8"), env)
             self._autores_usados[clave] = set(env.get("autores", ()))
-            diagramas = {str(n): {str(k): i for k, v in cajas.items() if (i := self.info_caja(v))}
+            diagramas = {str(n): {str(k): i for k, v in cajas.items() if (i := self.info_caja(v, modulo))}
                          for n, cajas in env.get("nodos", {}).items()}
             self._html[clave] = (html, set(env.get("conceptos", ())), diagramas)
         return self._html[clave]
@@ -501,11 +516,9 @@ class Contenido:
             g["servicios"].append({"entrada": e, "modulos": sorted(modulos.get(e.id, []), key=lambda m: m["id"])})
         return sorted(grupos.values(), key=lambda g: (orden.index(g["clave"]) if g["clave"] in orden else len(orden) + (g["clave"] == "~fuera")))
 
-    def datos_conceptos(self, ids) -> dict:
+    def datos_conceptos(self, ids, modulo: str | None = None) -> dict:
         """Datos de los conceptos indicados, listos para incrustar como JSON en la página."""
-        if not self.glosario:
-            return {}
-        return {i: self.glosario.entradas[i].a_json() for i in sorted(ids) if i in self.glosario.entradas}
+        return {i: e.a_json() for i in sorted(ids) if (e := self._entrada(i, modulo))}
 
-    def datos_pagina(self, ids, diagramas: dict | None = None) -> dict:
-        return {"conceptos": self.datos_conceptos(ids), "diagramas": diagramas or {}}
+    def datos_pagina(self, ids, diagramas: dict | None = None, modulo: str | None = None) -> dict:
+        return {"conceptos": self.datos_conceptos(ids, modulo), "diagramas": diagramas or {}}

@@ -37,7 +37,7 @@ flowchart LR
 
 ```nodos
 OL:
-  concepto: code-smell
+  concepto: olor-de-codigo
 DEC:
   titulo: Mirar más de cerca
   texto: El olor es una pista. Hay que comprobar si de verdad dificulta entender o cambiar el código.

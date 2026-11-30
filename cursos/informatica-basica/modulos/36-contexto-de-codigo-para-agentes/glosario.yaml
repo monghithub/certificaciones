@@ -1,0 +1,159 @@
+- id: agente-de-programacion
+  termino: Agente de programación
+  alias:
+  - agentes de programación
+  - agente de código
+  categoria: concepto
+  definicion: Aplicación que usa un modelo de lenguaje para leer, buscar y modificar código con herramientas (leer ficheros,
+    buscar texto, ejecutar comandos) hasta completar una tarea, como Claude Code, Codex o Gemini CLI.
+  referencia: https://modelcontextprotocol.io/docs/getting-started/intro
+- id: servidor-mcp-de-codigo
+  termino: Servidor MCP de código
+  alias:
+  - servidores MCP de código
+  - índice del código
+  categoria: tecnica
+  definicion: Servidor del Model Context Protocol que prepara el código antes (lo empaqueta, lo analiza o lo indexa) y expone
+    herramientas para que el agente pida solo lo que necesita en lugar de leer ficheros enteros.
+  usar_cuando: El agente gasta muchos tokens explorando un repositorio mediano o grande, o lo explora de nuevo en cada sesión.
+  no_usar_cuando: El proyecto es tan pequeño que leerlo cuesta menos que mantener un índice.
+  referencia: https://modelcontextprotocol.io/docs/getting-started/intro
+- id: repomix
+  termino: Repomix
+  categoria: tecnica
+  definicion: Herramienta de línea de comandos y servidor MCP (licencia MIT) que empaqueta un repositorio en un único fichero
+    para un modelo de lenguaje, con su estructura, su contenido y el recuento de tokens.
+  usar_cuando: Hay que pasar el proyecto entero, o una parte, a un modelo que no puede leer tu disco.
+  no_usar_cuando: Necesitas referencias exactas o encontrar quién llama a una función.
+  referencia: https://github.com/yamadashy/repomix
+- id: repositorio-empaquetado
+  termino: Repositorio empaquetado
+  alias:
+  - repomix-output.xml
+  categoria: concepto
+  definicion: Fichero único con la estructura de directorios y el contenido de los ficheros elegidos de un repositorio, pensado
+    para dárselo a un modelo de una vez.
+  referencia: https://github.com/yamadashy/repomix
+- id: repomix-filtros
+  termino: Filtros de Repomix
+  alias:
+  - repomixignore
+  categoria: tecnica
+  definicion: Reglas que deciden qué entra en el paquete. Repomix respeta .gitignore, .ignore y .repomixignore, y admite patrones
+    con --include e --ignore.
+  referencia: https://github.com/yamadashy/repomix
+- id: compresion-tree-sitter
+  termino: Compresión con Tree-sitter
+  alias:
+  - --compress
+  categoria: tecnica
+  definicion: Opción de Repomix que analiza el código con Tree-sitter para conservar sus elementos clave (clases, funciones,
+    firmas) y quitar las implementaciones, de modo que se mantiene la estructura con muchos menos tokens.
+  usar_cuando: Interesa la forma del proyecto (módulos, clases, firmas).
+  no_usar_cuando: Hay que entender la lógica de una función o encontrar sus llamadas, que están en los cuerpos.
+  referencia: https://github.com/yamadashy/repomix
+- id: tree-sitter
+  termino: Tree-sitter
+  categoria: tecnica
+  definicion: Generador de analizadores sintácticos incrementales que convierte el código de muchos lenguajes en su árbol
+    sintáctico. Lo usan las herramientas del tema para comprimir, trocear o construir grafos de código.
+  referencia: https://tree-sitter.github.io/tree-sitter/
+- id: servidor-de-lenguaje
+  termino: Servidor de lenguaje
+  alias:
+  - servidores de lenguaje
+  - language server
+  categoria: tecnica
+  definicion: Proceso que analiza el código de un lenguaje y responde a preguntas sobre sus símbolos (definiciones, referencias,
+    implementaciones, errores). Es lo que usa un editor para «ir a la definición».
+  referencia: https://microsoft.github.io/language-server-protocol/
+- id: lsp
+  termino: Language Server Protocol
+  alias:
+  - LSP
+  categoria: concepto
+  definicion: Protocolo que estandariza la comunicación entre un editor (o un agente) y un servidor de lenguaje, de modo que
+    el mismo servidor sirve a cualquier cliente que lo hable.
+  referencia: https://microsoft.github.io/language-server-protocol/
+- id: serena
+  termino: Serena
+  categoria: tecnica
+  definicion: Conjunto de herramientas MCP que da a los agentes búsqueda y edición a nivel de símbolo apoyándose en servidores
+    de lenguaje (más de 40 lenguajes). SolidLSP tiene licencia MIT y el resto, GPL-3.0 o posterior.
+  usar_cuando: Sabes qué símbolo buscas y necesitas precisión, por ejemplo para renombrar o cambiar una firma.
+  no_usar_cuando: No sabes cómo se llama lo que buscas.
+  referencia: https://github.com/oraios/serena
+- id: grafo-de-codigo
+  termino: Grafo de código
+  alias:
+  - grafos de código
+  categoria: concepto
+  definicion: Representación del proyecto como nodos (ficheros, clases, funciones, rutas, tablas) y aristas (llama a, importa,
+    hereda de), construida analizando el código para responder preguntas de estructura sin abrir ficheros.
+  usar_cuando: Preguntas de estructura, arquitectura o impacto de un cambio.
+  no_usar_cuando: Hay que entender la lógica dentro de una función.
+  referencia: https://arxiv.org/abs/2603.27277
+- id: radio-de-impacto
+  termino: Radio de impacto
+  alias:
+  - blast radius
+  categoria: concepto
+  definicion: Conjunto de símbolos que pueden verse afectados por un cambio, obtenido siguiendo en el grafo quién usa lo que
+    se modifica.
+  referencia: https://github.com/DeusData/codebase-memory-mcp
+- id: codebase-memory-mcp
+  termino: codebase-memory-mcp
+  categoria: tecnica
+  definicion: Servidor MCP local (licencia MIT, un solo binario) que construye un grafo de código persistente con Tree-sitter
+    y SQLite y lo expone con herramientas como get_architecture, trace_path o detect_changes. No incluye ningún modelo.
+  referencia: https://github.com/DeusData/codebase-memory-mcp
+- id: busqueda-semantica-de-codigo
+  termino: Búsqueda semántica de código
+  categoria: tecnica
+  definicion: Búsqueda que trocea el código en fragmentos con sentido, calcula sus embeddings y devuelve los más cercanos
+    a una pregunta en lenguaje natural, aunque no compartan palabras.
+  usar_cuando: No sabes cómo se llama lo que buscas y lo describes.
+  no_usar_cuando: Buscas un identificador exacto; ahí acierta más la búsqueda por palabras.
+  referencia: https://github.com/zilliztech/claude-context
+- id: chunking-sintactico
+  termino: Troceado por árbol sintáctico
+  alias:
+  - troceado
+  categoria: tecnica
+  definicion: División del código en fragmentos que coinciden con unidades del lenguaje (funciones, clases, módulos) a partir
+    de su árbol sintáctico, para que cada fragmento tenga sentido por sí mismo.
+  referencia: https://github.com/zilliztech/claude-context
+- id: bm25
+  termino: BM25
+  categoria: tecnica
+  definicion: Función clásica de puntuación de la búsqueda por palabras que tiene en cuenta cuántas veces aparece un término
+    y lo raro que es en el conjunto. Acierta con lo literal (nombres exactos, códigos de error).
+  referencia: https://github.com/elara-labs/code-context-engine
+- id: reciprocal-rank-fusion
+  termino: Reciprocal Rank Fusion
+  alias:
+  - RRF
+  categoria: tecnica
+  definicion: Método para combinar varias listas de resultados según la posición de cada elemento en ellas, que premia lo
+    que sale arriba en todas. Se usa para fusionar la búsqueda vectorial y la de palabras.
+  referencia: https://github.com/elara-labs/code-context-engine
+- id: claude-context
+  termino: Claude Context
+  categoria: tecnica
+  definicion: Servidor MCP de Zilliz (licencia MIT) para búsqueda híbrida de código con Milvus o Zilliz Cloud y embeddings
+    de OpenAI, VoyageAI, Gemini u Ollama. Reindexa de forma incremental con árboles de Merkle.
+  referencia: https://github.com/zilliztech/claude-context
+- id: code-context-engine
+  termino: Code Context Engine
+  alias:
+  - CCE
+  categoria: tecnica
+  definicion: Servidor MCP local (licencia MIT) que guarda vectores, índice BM25 y grafo de llamadas en SQLite, calcula embeddings
+    en CPU o con Ollama y comprime los fragmentos que devuelve.
+  referencia: https://github.com/elara-labs/code-context-engine
+- id: open-codebase-index
+  termino: open-codebase-index
+  categoria: tecnica
+  definicion: Índice semántico de código con motor en Rust y Tree-sitter (licencia MIT) que combina vectores, BM25 y un grafo
+    de llamadas consultable, para Claude Code, Codex y otros clientes MCP.
+  referencia: https://github.com/Helweg/open-codebase-index

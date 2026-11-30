@@ -1,0 +1,125 @@
+- id: broker
+  termino: Broker de mensajería
+  alias:
+  - broker
+  - brokers
+  categoria: tecnica
+  definicion: Servidor intermedio que recibe mensajes de los productores, los guarda y los entrega a los consumidores, como
+    Kafka o RabbitMQ.
+  referencia: https://kafka.apache.org/41/getting-started/introduction/
+- id: punto-a-punto
+  termino: Canal punto a punto
+  alias:
+  - cola
+  - colas
+  - point-to-point
+  categoria: tecnica
+  definicion: Canal en el que cada mensaje lo procesa un solo consumidor, aunque haya varios escuchando. Sirve para repartir
+    trabajo.
+  referencia: https://www.enterpriseintegrationpatterns.com/patterns/messaging/PointToPointChannel.html
+- id: publicacion-suscripcion
+  termino: Publicación-suscripción
+  alias:
+  - publish-subscribe
+  - pub/sub
+  categoria: tecnica
+  definicion: Canal en el que cada mensaje llega a todos los suscriptores interesados. Sirve para difundir eventos a varios
+    sistemas independientes.
+  referencia: https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html
+- id: kafka
+  termino: Apache Kafka
+  alias:
+  - Kafka
+  categoria: tecnica
+  definicion: Plataforma distribuida de flujos de eventos que guarda los eventos en registros particionados y replicados,
+    de los que los consumidores leen a su ritmo. Desde la versión 4.0 solo funciona en modo KRaft, sin ZooKeeper.
+  referencia: https://kafka.apache.org/41/getting-started/introduction/
+- id: tema-kafka
+  termino: Tema
+  alias:
+  - topic
+  - topics
+  - temas de Kafka
+  categoria: concepto
+  definicion: Flujo de eventos con nombre en Kafka (por ejemplo, pedidos), dividido en particiones.
+  referencia: https://kafka.apache.org/41/getting-started/introduction/
+- id: particion
+  termino: Partición
+  alias:
+  - particiones
+  - partition
+  categoria: concepto
+  definicion: Registro ordenado y solo de añadir en el que se divide un tema. Los eventos con la misma clave van a la misma
+    partición, y dentro de ella se leen en el orden en que se escribieron.
+  referencia: https://kafka.apache.org/41/getting-started/introduction/
+- id: offset
+  termino: Offset
+  alias:
+  - offsets
+  - desplazamiento
+  categoria: concepto
+  definicion: Posición de un evento dentro de su partición. Cada grupo de consumidores guarda por partición el offset del
+    siguiente evento que debe leer.
+  referencia: https://kafka.apache.org/41/design/design/
+- id: grupo-de-consumidores
+  termino: Grupo de consumidores
+  alias:
+  - consumer group
+  - grupos de consumidores
+  categoria: concepto
+  definicion: 'Conjunto de consumidores que se reparten las particiones de un tema: cada partición la lee un solo consumidor
+    del grupo. Grupos distintos leen el tema de forma independiente.'
+  referencia: https://kafka.apache.org/41/design/design/
+- id: lag
+  termino: Lag
+  alias:
+  - retraso del consumidor
+  categoria: metrica
+  definicion: 'Diferencia entre el último offset de una partición y el offset confirmado por un grupo: cuántos eventos le
+    quedan por procesar.'
+  referencia: https://kafka.apache.org/41/design/design/
+- id: al-menos-una-vez
+  termino: Entrega al menos una vez
+  alias:
+  - at least once
+  - al menos una vez
+  categoria: concepto
+  definicion: Garantía en la que ningún mensaje se pierde, pero alguno puede entregarse más de una vez. Obliga a que el consumidor
+    sea idempotente.
+  referencia: https://kafka.apache.org/41/design/design/
+- id: consumidor-idempotente
+  termino: Receptor idempotente
+  alias:
+  - consumidor idempotente
+  - idempotent receiver
+  categoria: tecnica
+  definicion: Consumidor que puede recibir el mismo mensaje varias veces sin efectos duplicados, por ejemplo guardando el
+    identificador de los mensajes ya procesados.
+  referencia: https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html
+- id: productor-idempotente
+  termino: Productor idempotente
+  alias:
+  - enable.idempotence
+  categoria: tecnica
+  definicion: Opción del productor de Kafka (activada por defecto) que asegura que los reintentos no escriben copias duplicadas
+    de un mensaje en el registro.
+  referencia: https://kafka.apache.org/41/configuration/producer-configs/
+- id: dead-letter
+  termino: Canal de mensajes muertos
+  alias:
+  - dead letter queue
+  - DLQ
+  - cola de mensajes muertos
+  categoria: tecnica
+  definicion: Destino al que se envían los mensajes que no se pueden procesar tras varios intentos, para analizarlos sin bloquear
+    el resto.
+  referencia: https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html
+- id: retencion
+  termino: Retención
+  alias:
+  - retention
+  - log.retention.hours
+  categoria: concepto
+  definicion: Tiempo (o tamaño) durante el que Kafka conserva los eventos de un tema, se hayan consumido o no. Por defecto,
+    168 horas (7 días).
+  referencia: https://kafka.apache.org/41/configuration/broker-configs/

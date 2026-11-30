@@ -43,7 +43,7 @@ DOC:
 FR:
   concepto: fragmentacion
 EMB:
-  concepto: embeber-referenciar
+  concepto: embedding
 POR:
   concepto: rag
 PREG:

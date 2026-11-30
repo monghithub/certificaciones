@@ -63,7 +63,7 @@ A:
   texto: La abortada. La aplicación debe tratar el error como uno de serialización y reintentarla.
   seccion: 20-transacciones-y-concurrencia/04-patrones-en-la-aplicacion#reintentar
 BD:
-  concepto: interbloqueo-java
+  concepto: interbloqueo
 B:
   titulo: Transacción B
   texto: Sigue adelante cuando PostgreSQL aborta a A. Si las dos hubieran bloqueado las cuentas en el mismo orden (id ascendente), no habría ciclo.

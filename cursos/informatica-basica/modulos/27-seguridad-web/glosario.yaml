@@ -1,0 +1,116 @@
+- id: owasp-top-10
+  termino: OWASP Top 10
+  categoria: concepto
+  definicion: Lista de las diez categorías de riesgo más importantes en aplicaciones web, publicada por OWASP a partir de
+    datos de vulnerabilidades reales. La edición vigente es la de 2025.
+  referencia: https://owasp.org/Top10/2025/
+- id: idor
+  termino: IDOR
+  alias:
+  - referencia directa insegura a objetos
+  categoria: concepto
+  definicion: Fallo de control de acceso en el que basta cambiar un identificador (/pedidos/2) para acceder a datos de otro
+    usuario, porque el servidor no comprueba la propiedad.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+- id: ssrf
+  termino: SSRF
+  alias:
+  - falsificación de peticiones del lado del servidor
+  categoria: concepto
+  definicion: Ataque en el que se consigue que el servidor haga peticiones a destinos elegidos por el atacante, como servicios
+    internos. En el Top 10:2025 forma parte de A01.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
+- id: inyeccion-sql
+  termino: Inyección SQL
+  alias:
+  - SQL injection
+  - SQLi
+  categoria: concepto
+  definicion: Ataque en el que datos de entrada se interpretan como parte de la consulta SQL. Se evita con consultas parametrizadas.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+- id: consulta-parametrizada
+  termino: Consulta parametrizada
+  alias:
+  - prepared statement
+  - parámetros enlazados
+  categoria: tecnica
+  definicion: Consulta en la que los valores se envían aparte del texto SQL, con marcadores como ?, de modo que nunca se interpretan
+    como código.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+- id: xss
+  termino: XSS
+  alias:
+  - cross-site scripting
+  categoria: concepto
+  definicion: Ataque en el que se inyecta código JavaScript en una página que verán otros usuarios. Se evita escapando la
+    salida según el contexto y con CSP.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
+- id: csp
+  termino: Content Security Policy
+  alias:
+  - CSP
+  categoria: concepto
+  definicion: Cabecera HTTP que indica al navegador de qué orígenes puede cargar scripts y otros recursos, como defensa adicional
+    contra XSS.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html
+- id: csrf
+  termino: CSRF
+  alias:
+  - cross-site request forgery
+  categoria: concepto
+  definicion: Ataque que hace que el navegador de la víctima envíe una petición autenticada no deseada a otro sitio. Se mitiga
+    con SameSite en las cookies y con tokens anti-CSRF.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
+- id: argon2id
+  termino: Argon2id
+  alias:
+  - hash de contraseñas
+  - bcrypt
+  - scrypt
+  categoria: tecnica
+  definicion: Función de derivación de claves lenta y con mucha memoria, recomendada por OWASP para guardar contraseñas; incluye
+    una sal aleatoria en cada hash.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+- id: sal
+  termino: Sal
+  alias:
+  - salt
+  categoria: concepto
+  definicion: Valor aleatorio distinto para cada contraseña que se combina con ella antes de calcular el hash, para que dos
+    contraseñas iguales den hashes distintos.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+- id: atributos-cookie
+  termino: Atributos de cookie
+  alias:
+  - HttpOnly
+  - Secure
+  - SameSite
+  categoria: tecnica
+  definicion: 'Opciones de Set-Cookie que protegen la sesión: HttpOnly impide leerla desde JavaScript, Secure exige HTTPS
+    y SameSite limita su envío desde otros sitios.'
+  referencia: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie
+- id: defensa-en-profundidad
+  termino: Defensa en profundidad
+  alias:
+  - defense in depth
+  categoria: concepto
+  definicion: Varias capas de protección independientes, de modo que el fallo de una no deja el sistema expuesto.
+  referencia: https://owasp.org/Top10/2025/
+- id: fallar-cerrado
+  termino: Fallar cerrado
+  alias:
+  - fail closed
+  - fail open
+  - fallar abierto
+  categoria: concepto
+  definicion: Ante un error inesperado en un control de seguridad, denegar el acceso en lugar de permitirlo.
+  referencia: https://owasp.org/Top10/2025/A10_2025-Mishandling_of_Exceptional_Conditions/
+- id: cadena-suministro
+  termino: Cadena de suministro de software
+  alias:
+  - supply chain
+  - pip-audit
+  categoria: concepto
+  definicion: 'Todo lo que interviene en el software que se despliega además del código propio: dependencias, herramientas
+    de compilación y tuberías. Sus fallos son la categoría A03 del Top 10:2025.'
+  referencia: https://owasp.org/Top10/2025/A03_2025-Software_Supply_Chain_Failures/

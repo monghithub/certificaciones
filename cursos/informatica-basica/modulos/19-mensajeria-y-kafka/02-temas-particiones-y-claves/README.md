@@ -60,7 +60,7 @@ PROD:
 TEMA:
   concepto: tema-kafka
 P0:
-  concepto: particion-de-red
+  concepto: particion
 P1:
   titulo: Partición 1
   texto: Aquí acaban cliente-1 y cliente-2. Los pedidos de cliente-1 (A1, A2, A3) quedan en orden, intercalados con los de cliente-2. El número antes de cada evento es su offset.

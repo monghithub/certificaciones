@@ -1,0 +1,122 @@
+- id: llm
+  termino: Modelo de lenguaje grande
+  alias:
+  - LLM
+  - large language model
+  categoria: concepto
+  definicion: Red neuronal (normalmente un transformer) entrenada con enormes cantidades de texto para predecir el siguiente
+    token; de esa predicción repetida surge la generación de texto.
+  referencia: https://arxiv.org/abs/1706.03762
+- id: token
+  termino: Token
+  alias:
+  - tokens
+  - tokenizador
+  categoria: concepto
+  definicion: Fragmento de texto (una palabra, parte de una palabra o un signo) que el modelo procesa como unidad. Los límites
+    de contexto y los costes se miden en tokens.
+  referencia: https://huggingface.co/docs/tokenizers/index
+- id: ventana-contexto
+  termino: Ventana de contexto
+  alias:
+  - context window
+  - contexto
+  categoria: concepto
+  definicion: Número máximo de tokens (instrucciones, conversación, documentos y respuesta) que el modelo puede tener en cuenta
+    a la vez.
+  referencia: https://huggingface.co/Qwen/Qwen3-1.7B
+- id: temperatura
+  termino: Temperatura
+  alias:
+  - temperature
+  - seed
+  categoria: concepto
+  definicion: 'Parámetro que controla la aleatoriedad al elegir el siguiente token: baja da respuestas más previsibles; alta,
+    más variadas.'
+  referencia: https://docs.ollama.com/api
+- id: alucinacion
+  termino: Alucinación
+  alias:
+  - hallucination
+  - confabulación
+  categoria: concepto
+  definicion: Respuesta del modelo que suena plausible pero es falsa o inventada, porque genera texto probable, no comprobado.
+  referencia: https://genai.owasp.org/llm-top-10/
+- id: embedding
+  termino: Embedding
+  alias:
+  - vector
+  - embeddings
+  - representación vectorial
+  categoria: concepto
+  definicion: Vector de números que representa el significado de un texto, de modo que textos parecidos tienen vectores cercanos.
+  referencia: https://docs.ollama.com/capabilities/embeddings
+- id: similitud-coseno
+  termino: Similitud del coseno
+  alias:
+  - cosine similarity
+  categoria: metrica
+  definicion: 'Medida de lo parecidos que son dos vectores según el ángulo entre ellos: 1 si apuntan igual, 0 si no tienen
+    relación.'
+  referencia: https://docs.ollama.com/capabilities/embeddings
+- id: busqueda-semantica
+  termino: Búsqueda semántica
+  alias:
+  - semantic search
+  - base de datos vectorial
+  categoria: tecnica
+  definicion: 'Búsqueda por significado: se compara el embedding de la pregunta con los de los documentos y se devuelven los
+    más cercanos.'
+  referencia: https://huggingface.co/nomic-ai/nomic-embed-text-v1.5
+- id: rag
+  termino: RAG
+  alias:
+  - generación aumentada por recuperación
+  - retrieval-augmented generation
+  categoria: tecnica
+  definicion: Patrón que recupera documentos relevantes y los incluye en el prompt para que el modelo responda basándose en
+    ellos, con fuentes, en lugar de en su memoria.
+  referencia: https://arxiv.org/abs/2005.11401
+- id: fragmentacion
+  termino: Fragmentación
+  alias:
+  - chunking
+  - chunks
+  categoria: tecnica
+  definicion: División de los documentos en trozos de tamaño adecuado antes de calcular sus embeddings, para recuperar solo
+    las partes relevantes.
+  referencia: https://arxiv.org/abs/2005.11401
+- id: tool-calling
+  termino: Llamada a herramientas
+  alias:
+  - tool calling
+  - function calling
+  categoria: tecnica
+  definicion: Capacidad del modelo de pedir, con un nombre y unos argumentos estructurados, que la aplicación ejecute una
+    función y le devuelva el resultado.
+  referencia: https://docs.ollama.com/capabilities/tool-calling
+- id: agente
+  termino: Agente
+  alias:
+  - agent
+  - flujo de trabajo agéntico
+  categoria: concepto
+  definicion: Sistema en el que el modelo decide dinámicamente qué pasos y herramientas usar para completar una tarea; en
+    un flujo de trabajo, en cambio, los pasos los fija el código.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: mcp
+  termino: Model Context Protocol
+  alias:
+  - MCP
+  categoria: concepto
+  definicion: Protocolo abierto para conectar aplicaciones de IA con herramientas y fuentes de datos de forma estándar, mediante
+    servidores que exponen herramientas, recursos y prompts.
+  referencia: https://modelcontextprotocol.io/docs/getting-started/intro
+- id: inyeccion-prompt
+  termino: Inyección de instrucciones
+  alias:
+  - prompt injection
+  categoria: concepto
+  definicion: Ataque en el que un texto (del usuario o de un documento, web o herramienta) contiene instrucciones que el modelo
+    sigue como si fueran legítimas. Es el riesgo LLM01 del OWASP Top 10 para LLM.
+  referencia: https://genai.owasp.org/llmrisk/llm01-prompt-injection/

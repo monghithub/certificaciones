@@ -86,7 +86,7 @@ R1:
   titulo: Repositorio JPA
   texto: Clase de la capa de datos que el negocio importa directamente.
 HEX:
-  concepto: dip
+  concepto: inversion-de-dependencias
 S2:
   concepto: caso-de-uso
 P2:
