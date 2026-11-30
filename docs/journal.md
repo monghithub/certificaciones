@@ -765,3 +765,12 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Enunciado mínimo:** el esquema baja de 20 a 10 caracteres para admitir la única pregunta de repaso que quedaba fuera («¿Qué es CQRS?»).
 - **Fotos:** solo se copian las 23 con licencia libre, porque este repositorio es público; los demás autores muestran sus iniciales.
 - **No se porta:** el mapa de temas (lo cubre la guía de estudio) ni el examen de tema.
+
+## 2026-11-30
+
+### Acceso con otra cuenta y tema «Virtualización y aislamiento»
+
+- **Consola:** con acceso libre no se podía entrar con otra cuenta. Se añade «Cambiar de usuario» y se conserva el acceso libre. Los formularios no muestran la longitud mínima de contraseña cuando es 1; el valor por defecto no cambia.
+- **Informática Básica:** tema nuevo (módulo 41) escrito en la biblioteca `conocimiento` e importado con `scripts/importar_conocimiento.py`. Empieza por «Quién es quién» y termina con una comparativa común, porque el objetivo es no confundir conceptos.
+- **Decisión:** las cifras de las prácticas llevan el equipo y lo que incluyen; no son pruebas generales de rendimiento.
+- **Pendiente:** revisión independiente del tema; ejecutar Kata y RuntimeClass en un clúster.

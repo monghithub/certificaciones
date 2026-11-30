@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ### Añadido
 
+- **Tema «Virtualización y aislamiento» en «Informática Básica»** (2026-11-30): 7 lecciones con comparativas (núcleos y microkernels, máquinas virtuales, contenedores por dentro, microVM y Firecracker, gVisor y Kata, WebAssembly), 56 preguntas de repaso, 8 diagramas y seis prácticas ejecutadas. Kata y RuntimeClass quedan sin ejecutar.
 - **Biblioteca de conocimiento unificada en la consola** (2026-11-28): preguntas de tipo «completar» (huecos en el código) en repaso, lectura, resultado, dudas y CLI, con los 126 ejercicios que faltaban y otro que no cumplía el esquema (1 629 preguntas de repaso); 46 autores citados, pulsables en las lecciones, con biografía, enlaces y foto solo si su licencia es libre.
 - **Curso «Informática Básica» importado de la biblioteca de conocimiento** (2026-11-28): `scripts/importar_conocimiento.py` convierte `conocimiento/src/temas` en `cursos/informatica-basica`, sin reescribir el contenido. Cada área es un dominio (9), cada tema un módulo (36, agrupados por área en el índice) y cada lección una sección con su teoría, sus diagramas y sus cajas pulsables (179 lecciones, 130 diagramas). Los ejercicios pasan al banco de repaso de su módulo (1 315 preguntas; se omiten los 126 de tipo «completar», que la consola no tiene, 3 repetidos entre temas y 1 que no cumple el esquema) y los glosarios de los temas se unen en el del curso (499 términos; los repetidos se fusionan y los diagramas que los citan se redirigen). Sustituye a la migración anterior, que concatenaba las lecciones y dejaba el contenido sin formato.
 - **Secciones en subcarpetas del módulo** con el título de su encabezado principal y `tema.yaml` opcional en el módulo (título y área para agrupar el índice).
@@ -18,6 +19,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ### Corregido
 
+- **Cambiar de usuario con acceso libre** (2026-11-30): el menú de usuario ocultaba «Salir» y `/login` devolvía siempre al usuario libre, así que no se podía entrar con otra cuenta. Ahora hay «Cambiar de usuario» y la página de acceso es accesible.
 - **Estilos del contenido perdidos con Tailwind** (`app/static/contenido.css`): diagramas (colores, flechas, cajas), conceptos del glosario, modal, pestañas, preguntas y tipografía de la teoría (listas, títulos, tablas y código), en claro y oscuro. Los diagramas dentro de una tarjeta ya no se encogen a 300 px.
 - **Cabecera y menú**: el menú móvil y el tema no funcionaban por la política de seguridad (scripts en línea); los iconos del menú no se veían; el tema de DaisyUI sigue al de la consola; «Salir» vuelve a ser un formulario con CSRF y no aparece con el acceso libre; el modal de conceptos recupera su estructura. «Mapa» solo aparece en los cursos con servicios.
 - **Página de tests**: vuelve la versión completa (preguntas de los libros, explicación y avisos del simulacro) y solo muestra los pasos que tiene cada curso.
