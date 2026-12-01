@@ -796,3 +796,11 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 | No usar `iptables -P FORWARD ACCEPT`, aunque la guía oficial lo haga | Abre el reenvío de todo el equipo |
 
 **Verificación.** Campos y rutas contrastados con la documentación y la API 1.18; sintaxis de bash y JSON comprobada sin ejecutar. **Pendiente:** ejecutarlo en un equipo de pruebas y revisión independiente.
+
+### Despliegue reproducible (2026-11-30)
+
+- **Motivo:** son servicios personales que se levantan bajo demanda. Una caída no importa; sí poder reproducir todo desde git en una máquina nueva.
+- **Hecho:** guía de despliegue, variante para Traefik y script de copias. Propuesta OpenSpec `despliegue-atlas`, pendiente de aprobar y sin implementar.
+- **Decisión:** la base y el `.env` no se versionan, porque el repositorio es público. El avance solo se recupera de una copia.
+- **Verificación:** clon limpio, arranque y restauración de una copia real sobre base vacía y sobre base dañada; rechazo de copias vacías y dañadas. La variante de Traefik solo se ha comprobado con `docker compose config`.
+- **Pendiente:** publicarla en atlas.

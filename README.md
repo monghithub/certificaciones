@@ -49,6 +49,8 @@ cp .env.example .env   # define SECRET_KEY
 docker compose up -d --build
 ```
 
+Para instalarla en otra máquina, publicarla en un servidor o mover los datos, sigue [docs/despliegue.md](docs/despliegue.md).
+
 ## Herramientas
 
 ```bash

@@ -179,23 +179,7 @@ Con Docker, `./cursos` se monta en solo lectura en `/cursos`, así que basta con
 
 Haz siempre una copia **antes de actualizar** la imagen: el arranque aplica las migraciones de base de datos (la `0002` añadió los cursos y las matrículas; los estudiantes existentes quedan matriculados en `aif-c01`; la `0003`, las tablas de «Preguntar a Claude»).
 
-Los datos están en el volumen `datos` (`/data/app.db`). Copia consistente con la API de copia de SQLite, que es segura con la aplicación en marcha:
-
-```bash
-docker compose exec -T consola python -c "import sqlite3; o=sqlite3.connect('/data/app.db'); d=sqlite3.connect('/data/copia.db'); o.backup(d); d.close()"
-docker compose cp consola:/data/copia.db ./copia-$(date +%F).db
-```
-
-Restauración (con la aplicación parada):
-
-```bash
-docker compose stop consola
-docker compose cp ./copia-AAAA-MM-DD.db consola:/data/restaurar.db
-docker compose run --rm --no-deps consola python -c "import sqlite3; s=sqlite3.connect('file:/data/restaurar.db?mode=ro&immutable=1', uri=True); d=sqlite3.connect('/data/app.db'); s.backup(d)"
-docker compose up -d
-```
-
-No copies el fichero directamente sobre `app.db`: `docker compose cp` lo deja con propietario root y la aplicación (usuario `app`) no podría escribir. Los ficheros temporales `copia.db` y `restaurar.db` quedan en el volumen y puedes borrarlos cuando quieras.
+Los datos están en el volumen `datos` (`/data/app.db`). `scripts/copia_consola.sh` copia con la consola en marcha, comprueba y restaura; los pasos están en [despliegue.md](despliegue.md#copias-de-seguridad).
 
 ## Desarrollo local
 

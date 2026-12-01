@@ -1,0 +1,27 @@
+# Publica la consola detrás de Traefik, con HTTPS y sin puertos en el anfitrión. Se combina con compose.yaml:
+#   COMPOSE_FILE=compose.yaml:compose.traefik.yaml   (en .env, junto con DOMINIO y MIDDLEWARES)
+services:
+  consola:
+    container_name: curso
+    ports: !reset []
+    environment:
+      COOKIE_SECURE: "true"
+      ACCESO_LIBRE_USUARIO: ""   # nunca en un servidor accesible desde internet
+    networks: [proxy]
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: proxy
+      traefik.http.routers.curso.entrypoints: websecure
+      traefik.http.routers.curso.rule: "Host(`${DOMINIO:?Define DOMINIO en .env}`)"
+      traefik.http.routers.curso.tls.certresolver: ${CERTRESOLVER:-letsencrypt}
+      traefik.http.routers.curso.middlewares: ${MIDDLEWARES:?Define MIDDLEWARES en .env (autenticación previa)}
+      traefik.http.services.curso.loadbalancer.server.port: "8000"
+      homepage.group: Aplicaciones
+      homepage.name: Cursos
+      homepage.icon: mdi-school
+      homepage.href: https://${DOMINIO}
+      homepage.description: Cursos y certificaciones
+
+networks:
+  proxy:
+    external: true
