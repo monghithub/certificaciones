@@ -17,6 +17,8 @@ from sqlalchemy import and_, func, or_, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from curso.correccion import solucion
+
 from ..content import Contenido
 from ..deps import get_db, requiere_admin, requiere_curso, verificar_csrf
 from ..models import Consulta, ConsultaMensaje, Intento, IntentoRespuesta, Usuario, ahora
@@ -280,6 +282,9 @@ def _motivo(datos: dict) -> str:
 def datos_pregunta(c: Contenido, p: dict) -> dict:
     datos = {k: p.get(k) for k in ("id", "banco", "modulo", "origen", "enunciado", "tipo", "opciones", "prompts", "correctas",
                                    "explicacion", "distractores", "referencia")}
+    datos["codigo"] = p.get("codigo")
+    if p.get("huecos"):
+        datos["correctas"] = solucion(p)
     datos["teoria_url"] = c.url_teoria(p.get("objetivo"))
     datos["teoria_fichero"] = f"modulos/{p['modulo']}/README.md" if p.get("modulo") else None
     return datos

@@ -1,0 +1,260 @@
+- id: capacidades-de-linux
+  termino: Capacidades de Linux
+  categoria: concepto
+  definicion: Partes en las que Linux divide el poder de root, como cap_chown o cap_sys_admin. No son las capacidades de WASI.
+  referencia: https://man7.org/linux/man-pages/man7/capabilities.7.html
+- id: cgroups
+  termino: cgroups
+  alias:
+  - grupos de control
+  - control groups
+  categoria: concepto
+  definicion: 'Grupos de control del núcleo Linux: limitan y miden los recursos (CPU, memoria, E/S, procesos) de un grupo
+    de procesos.'
+  referencia: https://docs.kernel.org/admin-guide/cgroup-v2.html
+- id: containerd
+  termino: containerd
+  categoria: tecnica
+  definicion: Gestor del ciclo de vida de contenedores e imágenes que usan Docker y Kubernetes y que delega en un runtime
+    OCI.
+  referencia: https://docs.docker.com/engine/security/
+- id: contenedor
+  termino: Contenedor
+  alias:
+  - contenedores
+  categoria: concepto
+  definicion: Proceso (o grupo de procesos) aislado del resto del sistema mediante funciones del núcleo Linux, con su propio
+    sistema de ficheros tomado de una imagen. Comparte el núcleo con el anfitrión.
+  referencia: https://docs.docker.com/engine/security/
+- id: firecracker
+  termino: Firecracker
+  categoria: tecnica
+  definicion: VMM mínimo en Rust, creado en AWS, que ejecuta una microVM por proceso y se maneja con una API por socket Unix.
+  usar_cuando: Necesitas microVM densas y controlas la integración.
+  no_usar_cuando: 'Quieres pods de Kubernetes con VM: usa Kata Containers.'
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md
+- id: frontera-de-aislamiento
+  termino: Frontera de aislamiento
+  categoria: concepto
+  definicion: Límite que separa a un programa del resto del sistema. Su seguridad depende del guardián que la vigila y de
+    lo que se le puede pedir.
+  referencia: https://gvisor.dev/docs/architecture_guide/security/
+- id: gvisor
+  termino: gVisor
+  categoria: tecnica
+  definicion: Núcleo de aplicación en Go que atiende en espacio de usuario las llamadas al sistema de un contenedor. Su runtime
+    es runsc.
+  usar_cuando: Código no fiable sin virtualización disponible.
+  no_usar_cuando: 'Cargas con muchas llamadas al sistema: mide o usa Kata.'
+  referencia: https://gvisor.dev/docs/
+- id: hipervisor
+  termino: Hipervisor
+  alias:
+  - hipervisores
+  categoria: concepto
+  definicion: Capa que reparte el hardware entre varios sistemas operativos aislados. En el uso corriente, el término incluye
+    a veces el VMM.
+  referencia: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/architecture
+- id: instantanea-de-microvm
+  termino: Instantánea de microVM
+  alias:
+  - instantáneas de microVM
+  categoria: tecnica
+  definicion: Copia del estado y la memoria de una microVM que se puede restaurar en otro proceso. Duplica también semillas
+    y secretos.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md
+- id: interfaz-tap
+  termino: Interfaz TAP
+  categoria: concepto
+  definicion: Tarjeta de red virtual del núcleo cuyo otro extremo es un programa. Firecracker conecta a ella la tarjeta del
+    invitado.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/network-setup.md
+- id: jailer
+  termino: Jailer
+  categoria: tecnica
+  definicion: Programa de Firecracker que lo encierra con chroot, namespaces y cgroups y suelta los privilegios antes de ejecutarlo.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/jailer.md
+- id: kata-containers
+  termino: Kata Containers
+  alias:
+  - Kata
+  categoria: tecnica
+  definicion: Runtime compatible con OCI que ejecuta cada pod en una máquina virtual ligera, con el VMM que se configure.
+  usar_cuando: Pods no fiables que necesitan un Linux completo.
+  no_usar_cuando: 'Nodos sin virtualización: usa gVisor.'
+  referencia: https://github.com/kata-containers/kata-containers/blob/main/docs/design/virtualization.md
+- id: kvm
+  termino: KVM
+  categoria: tecnica
+  definicion: Parte del núcleo Linux que usa las extensiones del procesador (VT-x, AMD-V) para ejecutar máquinas virtuales.
+    Se maneja con /dev/kvm.
+  referencia: https://docs.kernel.org/virt/kvm/api.html
+- id: llamada-al-sistema
+  termino: Llamada al sistema
+  alias:
+  - llamadas al sistema
+  - syscall
+  categoria: concepto
+  definicion: Petición de un programa en modo usuario al núcleo, por ejemplo para abrir un fichero o reservar memoria.
+  referencia: https://man7.org/linux/man-pages/man2/syscalls.2.html
+- id: maquina-virtual
+  termino: Máquina virtual
+  alias:
+  - máquinas virtuales
+  - VM
+  categoria: concepto
+  definicion: Ordenador completo simulado por software, con CPU, memoria y dispositivos virtuales, en el que arranca un sistema
+    operativo invitado con su propio núcleo.
+  usar_cuando: Necesitas otro sistema operativo u otro núcleo, o una frontera fuerte.
+  no_usar_cuando: 'Solo quieres empaquetar una aplicación propia: usa un contenedor.'
+  referencia: https://www.qemu.org/docs/master/system/introduction.html
+- id: microkernel
+  termino: Microkernel
+  alias:
+  - microkernels
+  - micronúcleo
+  categoria: concepto
+  definicion: Núcleo con lo mínimo en modo privilegiado. Controladores, ficheros y red son procesos de usuario que se comunican
+    con mensajes. No tiene relación con las microVM.
+  usar_cuando: Sistemas críticos o de tiempo real que deben aislar los fallos.
+  no_usar_cuando: 'Servidores generales: usa Linux, que ya trae controladores y herramientas.'
+  referencia: https://sel4.systems/About/FAQ.html
+- id: microvm
+  termino: MicroVM
+  alias:
+  - microVM
+  - microVMs
+  categoria: concepto
+  definicion: 'Máquina virtual recortada: núcleo propio, pocos dispositivos y arranque directo. No es un microkernel ni un
+    contenedor.'
+  usar_cuando: Código no fiable de muchos clientes o tareas breves.
+  no_usar_cuando: 'Código propio y de confianza: usa contenedores.'
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md
+- id: mmds
+  termino: MMDS
+  categoria: tecnica
+  definicion: Servicio de metadatos de Firecracker. El invitado lo consulta por HTTP en una dirección que atiende el propio
+    VMM, sin salir a la red.
+  no_usar_cuando: 'Secretos si el invitado ejecuta código no fiable: cualquier proceso con acceso a esa red puede pedirlos.'
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/mmds/mmds-user-guide.md
+- id: modo-nucleo
+  termino: Modo núcleo
+  categoria: concepto
+  definicion: Modo del procesador con acceso a toda la memoria y los dispositivos. Un fallo en este modo puede hundir el sistema.
+  referencia: https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode
+- id: namespace
+  termino: Namespace
+  alias:
+  - namespaces
+  - espacios de nombres
+  categoria: concepto
+  definicion: Función del núcleo Linux que da a un proceso su propia vista de un recurso global (procesos, red, montajes,
+    usuarios…).
+  referencia: https://man7.org/linux/man-pages/man7/namespaces.7.html
+- id: nucleo-monolitico
+  termino: Núcleo monolítico
+  alias:
+  - núcleos monolíticos
+  categoria: concepto
+  definicion: Diseño en el que todo el sistema operativo, incluidos controladores y ficheros, se ejecuta en modo núcleo. Linux
+    lo es, aunque cargue módulos.
+  referencia: https://sel4.systems/About/FAQ.html
+- id: overlayfs
+  termino: OverlayFS
+  categoria: tecnica
+  definicion: Sistema de ficheros de Linux que superpone capas de solo lectura y una escribible, con copia al escribir.
+  referencia: https://docs.kernel.org/filesystems/overlayfs.html
+- id: qemu
+  termino: QEMU
+  categoria: tecnica
+  definicion: VMM y emulador. Monta una máquina completa y ejecuta su CPU con un acelerador como KVM o traduciendo instrucciones
+    con TCG.
+  usar_cuando: Máquinas completas, otras arquitecturas o dispositivos variados.
+  no_usar_cuando: 'Muchas cargas Linux pequeñas y efímeras: usa una microVM.'
+  referencia: https://www.qemu.org/docs/master/system/introduction.html
+- id: runc
+  termino: runc
+  categoria: tecnica
+  definicion: 'Runtime de referencia de OCI: crea el proceso del contenedor con sus namespaces, cgroups y límites.'
+  referencia: https://github.com/opencontainers/runc
+- id: runtimeclass
+  termino: RuntimeClass
+  categoria: concepto
+  definicion: Objeto de Kubernetes que da nombre a una configuración de runtime de los nodos para que un pod la elija.
+  referencia: https://kubernetes.io/docs/concepts/containers/runtime-class/
+- id: seccomp
+  termino: seccomp
+  categoria: tecnica
+  definicion: Filtro del núcleo Linux que limita las llamadas al sistema de un proceso según su número y sus argumentos.
+  referencia: https://docs.kernel.org/userspace-api/seccomp_filter.html
+- id: sentry
+  termino: Sentry
+  categoria: concepto
+  definicion: Componente de gVisor que implementa la interfaz del sistema para la aplicación y hace pocas llamadas al anfitrión.
+  referencia: https://gvisor.dev/docs/architecture_guide/security/
+- id: superficie-de-ataque
+  termino: Superficie de ataque
+  categoria: concepto
+  definicion: Conjunto de puntos por los que un programa puede interactuar con aquello que lo contiene y, por tanto, intentar
+    explotarlo.
+  referencia: https://gvisor.dev/docs/architecture_guide/security/
+- id: tcg
+  termino: TCG
+  categoria: tecnica
+  definicion: 'Tiny Code Generator: traductor de QEMU que emula otras CPU sin virtualización por hardware, con más coste que
+    KVM.'
+  referencia: https://www.qemu.org/docs/master/system/introduction.html
+- id: unikernel
+  termino: Unikernel
+  alias:
+  - unikernels
+  categoria: concepto
+  definicion: Imagen que une una aplicación con las partes del sistema operativo que necesita en un único espacio de direcciones.
+    Lo aísla el hipervisor que lo ejecuta.
+  usar_cuando: Un único servicio con imagen mínima.
+  no_usar_cuando: 'Necesitas varios procesos o depurar con herramientas normales: usa una microVM con Linux.'
+  referencia: https://unikraft.org/docs/concepts
+- id: virtio
+  termino: virtio
+  categoria: concepto
+  definicion: Estándar de dispositivos para máquinas virtuales. El invitado sabe que es una VM y se comunica mediante memoria
+    compartida.
+  referencia: https://docs.kernel.org/driver-api/virtio/virtio.html
+- id: vm-exit
+  termino: Salida de la VM
+  alias:
+  - VM exit
+  categoria: concepto
+  definicion: Momento en el que el procesador deja de ejecutar al invitado y devuelve el control al hipervisor para que atienda
+    algo.
+  referencia: https://docs.kernel.org/virt/kvm/api.html
+- id: vmm
+  termino: Monitor de máquina virtual
+  alias:
+  - VMM
+  categoria: concepto
+  definicion: 'Programa que monta una máquina virtual concreta: reserva su memoria, ofrece dispositivos virtuales y la arranca.
+    QEMU y Firecracker lo son.'
+  referencia: https://github.com/kata-containers/kata-containers/blob/main/docs/design/virtualization.md
+- id: vsock
+  termino: vsock
+  categoria: concepto
+  definicion: Canal entre anfitrión e invitado que identifica a cada extremo con un número (CID) y un puerto, sin red IP.
+    En Firecracker, el lado del anfitrión es un socket Unix.
+  usar_cuando: Hablar con un agente dentro de la microVM.
+  no_usar_cuando: Comunicar dos microVM.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/vsock.md
+- id: wasi
+  termino: WASI
+  categoria: concepto
+  definicion: 'Interfaz estándar entre WebAssembly y el sistema, basada en capacidades: el anfitrión concede recursos concretos.'
+  referencia: https://wasi.dev/security
+- id: webassembly
+  termino: WebAssembly
+  alias:
+  - Wasm
+  categoria: tecnica
+  definicion: Formato de instrucciones que se ejecuta en un runtime con memoria comprobada y sin acceso ambiental al sistema.
+  usar_cuando: Complementos o funciones pequeñas con permisos finos.
+  no_usar_cuando: 'Binarios de Linux que no puedes recompilar: usa gVisor o una microVM.'
+  referencia: https://webassembly.org/docs/security/

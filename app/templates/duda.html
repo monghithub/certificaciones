@@ -9,10 +9,11 @@
 <div class="card">
   <p class="suave">{{ p.id }} · {% if p.banco == 'libros' %}Pregunta de los libros{% elif p.banco == 'repaso' %}Repaso de conocimientos{% else %}Pregunta de examen · Tarea {{ p.tarea }}{% endif %}</p>
   <p>{{ p.enunciado }}</p>
+  {% if p.codigo %}<pre><code>{{ p.codigo.fuente }}</code></pre>{% endif %}
   {% if p.tipo == 'matching' %}<p><strong>Elementos:</strong></p><ul>{% for x in p.prompts %}<li>{{ x.id }}. {{ x.texto }}</li>{% endfor %}</ul>{% endif %}
-  <ul>{% for o in p.opciones %}<li><strong>{{ o.id }})</strong> {{ o.texto }}</li>{% endfor %}</ul>
+  {% if p.opciones %}<ul>{% for o in p.opciones %}<li><strong>{{ o.id }})</strong> {{ o.texto }}</li>{% endfor %}</ul>{% endif %}
   <details class="explicacion"><summary>Ver solución y explicación</summary>
-    <p><strong>Solución:</strong></p><ul class="solucion">{% for l in legible(p, p.correctas) %}<li>{{ l }}</li>{% endfor %}</ul>
+    <p><strong>Solución:</strong></p><ul class="solucion">{% for l in legible(p, solucion(p)) %}<li>{{ l }}</li>{% endfor %}</ul>
     {% if p.explicacion %}<p>{{ p.explicacion }}</p>{% endif %}
     {% if p.distractores %}<ul>{% for k, v in p.distractores.items() %}<li><strong>{{ k }})</strong> {{ v }}</li>{% endfor %}</ul>{% endif %}
     {% if teoria %}<p><a class="btn sec" href="{{ teoria }}">Repasar en la teoría</a></p>{% endif %}

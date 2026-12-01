@@ -1,0 +1,109 @@
+- id: microservicio
+  termino: Microservicio
+  alias:
+  - microservicios
+  - arquitectura de microservicios
+  categoria: concepto
+  definicion: Estilo en el que una aplicación es un conjunto de servicios pequeños, cada uno en su proceso, organizados por
+    capacidades de negocio, desplegables de forma independiente y comunicados por mecanismos ligeros.
+  referencia: https://martinfowler.com/articles/microservices.html
+- id: prima-microservicios
+  termino: Prima de los microservicios
+  alias:
+  - microservice premium
+  categoria: concepto
+  definicion: Coste adicional de complejidad operativa y de desarrollo que exigen los microservicios y que solo compensa en
+    sistemas suficientemente complejos.
+  referencia: https://martinfowler.com/bliki/MicroservicePremium.html
+- id: monolito-distribuido
+  termino: Monolito distribuido
+  alias:
+  - distributed monolith
+  categoria: concepto
+  definicion: 'Sistema partido en servicios que, por estar muy acoplados, hay que desplegar y cambiar juntos: tiene los costes
+    de la distribución sin sus ventajas.'
+  referencia: https://martinfowler.com/bliki/MonolithFirst.html
+- id: ley-conway
+  termino: Ley de Conway
+  alias:
+  - Conway's law
+  categoria: concepto
+  definicion: Las organizaciones diseñan sistemas que reproducen su estructura de comunicación; por eso los límites de los
+    servicios y de los equipos deben alinearse.
+  referencia: https://martinfowler.com/bliki/ConwaysLaw.html
+- id: timeout
+  termino: Tiempo de espera
+  alias:
+  - timeout
+  categoria: tecnica
+  definicion: Límite de lo que se espera una respuesta antes de abandonar; sin él, un servicio lento bloquea a quienes lo
+    llaman.
+  referencia: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
+- id: reintento-backoff
+  termino: Reintento con espera exponencial
+  alias:
+  - retry
+  - backoff
+  - jitter
+  categoria: tecnica
+  definicion: Repetir una llamada fallida esperando cada vez más, con una variación aleatoria, para superar fallos transitorios
+    sin saturar al servicio.
+  referencia: https://learn.microsoft.com/en-us/azure/architecture/patterns/retry
+- id: circuit-breaker
+  termino: Interruptor
+  alias:
+  - circuit breaker
+  categoria: tecnica
+  definicion: Componente que, tras varios fallos, deja de llamar a un servicio durante un tiempo y falla al instante, para
+    no esperar en vano ni empeorar su situación.
+  referencia: https://martinfowler.com/bliki/CircuitBreaker.html
+- id: idempotency-key
+  termino: Clave de idempotencia
+  alias:
+  - Idempotency-Key
+  categoria: tecnica
+  definicion: Identificador único que el cliente envía con una operación para que, si la repite, el servidor no la ejecute
+    dos veces y devuelva el resultado ya calculado.
+  referencia: https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/
+- id: bd-por-servicio
+  termino: Base de datos por servicio
+  alias:
+  - database per service
+  categoria: tecnica
+  definicion: Cada servicio es dueño de sus datos y solo él accede a su base de datos; los demás los obtienen por su API o
+    por eventos.
+  referencia: https://microservices.io/patterns/data/database-per-service.html
+- id: composicion-api
+  termino: Composición de APIs
+  alias:
+  - API composition
+  categoria: tecnica
+  definicion: Resolver una consulta que necesita datos de varios servicios llamando a cada uno y combinando las respuestas.
+  referencia: https://microservices.io/patterns/data/api-composition.html
+- id: api-gateway
+  termino: Pasarela de API
+  alias:
+  - API gateway
+  - BFF
+  - backend for frontend
+  categoria: tecnica
+  definicion: Punto de entrada único que enruta las peticiones a los servicios y concentra funciones comunes como autenticación
+    o límites; un BFF es una pasarela específica para un tipo de cliente.
+  referencia: https://microservices.io/patterns/apigateway.html
+- id: contrato-consumidor
+  termino: Pruebas de contrato
+  alias:
+  - consumer-driven contracts
+  - Pact
+  categoria: tecnica
+  definicion: Pruebas en las que el consumidor de una API define lo que espera y el proveedor verifica que lo cumple, para
+    detectar cambios incompatibles sin desplegar todo junto.
+  referencia: https://docs.pact.io/
+- id: fallo-cascada
+  termino: Fallo en cascada
+  alias:
+  - cascading failure
+  categoria: concepto
+  definicion: Situación en la que la lentitud o caída de un servicio agota los recursos de los que lo llaman y se propaga
+    por el sistema.
+  referencia: https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker

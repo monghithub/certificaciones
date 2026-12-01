@@ -4,7 +4,7 @@ import random
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import JSONResponse
 
-from curso.correccion import corregir as es_correcta
+from curso.correccion import corregir as es_correcta, solucion
 
 from ..content import Contenido, Modulo
 from ..deps import requiere_curso, verificar_csrf
@@ -68,6 +68,6 @@ async def corregir(request: Request, c: Contenido = Depends(requiere_curso)):
         r = leer_respuesta(p, form)
     except ValueError as e:
         return JSONResponse({"error": str(e)}, status_code=400)
-    return {"correcta": es_correcta(p, r), "solucion": legible(p, p["correctas"]), "respuesta": legible(p, r),
+    return {"correcta": es_correcta(p, r), "solucion": legible(p, solucion(p)), "respuesta": legible(p, r),
             "explicacion": p["explicacion"], "distractores": p.get("distractores") or {}, "referencia": p["referencia"],
             "teoria": c.url_teoria(p.get("objetivo"))}

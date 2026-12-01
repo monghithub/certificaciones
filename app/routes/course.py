@@ -1,9 +1,11 @@
 import json
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from fastapi.responses import RedirectResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+
+from curso.autores import ruta_foto
 
 from .. import stats
 from ..content import Contenido
@@ -50,8 +52,11 @@ def leer(modulo: str, seccion: str, request: Request, c: Contenido = Depends(req
     fila = _fila(db, usuario.id, c.manifiesto.slug, modulo, seccion)
     fila.actualizado = ahora()
     db.commit()
+    datos = c.datos_pagina(ids, diagramas, modulo)
+    if autores := c.autores_de(modulo, seccion):
+        datos["autores"] = autores
     return render(request, "seccion.html", mod=mod, sec=sec, html=html, completada=fila.completada,
-                  datos_conceptos=datos_json(c.datos_pagina(ids, diagramas)))
+                  datos_conceptos=datos_json(datos))
 
 
 @router.post("/modulo/{modulo}/{seccion}/completar")
@@ -65,6 +70,15 @@ def completar(modulo: str, seccion: str, c: Contenido = Depends(requiere_curso),
     return RedirectResponse(f"/c/{c.manifiesto.slug}/modulo/{modulo}/{seccion}", 303)
 
 
+@router.get("/autores/{fichero}")
+def foto_autor(fichero: str, c: Contenido = Depends(requiere_curso)):
+    """Foto de un autor. Solo nombres de fichero válidos y dentro de la carpeta autores/ del curso."""
+    ruta = ruta_foto(c.raiz, fichero)
+    if ruta is None:
+        raise HTTPException(404, "Foto no encontrada")
+    return FileResponse(ruta)
+
+
 @router.get("/mapa")
 def mapa(request: Request, c: Contenido = Depends(requiere_curso)):
     grupos = c.mapa_servicios()
@@ -74,7 +88,17 @@ def mapa(request: Request, c: Contenido = Depends(requiere_curso)):
     html, ids, diagramas = pagina if pagina else ("", set(), {})
     ids = set(ids) | {s["entrada"].id for g in grupos for s in g["servicios"]}
     return render(request, "mapa.html", grupos=grupos, html=html, total=sum(len(g["servicios"]) for g in grupos),
+                  iconos=any(s["entrada"].icono for g in grupos for s in g["servicios"]),
                   datos_conceptos=datos_json(c.datos_pagina(ids, diagramas)))
+
+
+@router.get("/guia")
+def guia(request: Request, c: Contenido = Depends(requiere_curso)):
+    pagina = c.guia()
+    if not pagina:
+        raise HTTPException(404, "Este curso no tiene guía de estudio")
+    html, ids, diagramas = pagina
+    return render(request, "guia.html", html=html, datos_conceptos=datos_json(c.datos_pagina(ids, diagramas)))
 
 
 @router.get("/glosario")

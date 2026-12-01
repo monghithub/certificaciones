@@ -3,8 +3,8 @@
 (function () {
   "use strict";
 
-  var CATEGORIAS = { servicio: "Servicio", concepto: "Concepto", tecnica: "Técnica", metrica: "Métrica" };
-  var datos = { conceptos: {}, diagramas: {} };   // datos incrustados en la página
+  var CATEGORIAS = { autor: "Autor", servicio: "Servicio", concepto: "Concepto", tecnica: "Técnica", metrica: "Métrica" };
+  var datos = { conceptos: {}, diagramas: {}, autores: {} };   // datos incrustados en la página
   var origen = null;                              // elemento que abrió el modal, para devolverle el foco
   var reducido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -13,13 +13,14 @@
 
   // ------------------------------------------------------------------ datos de la página
   function leerDatos() {
-    datos = { conceptos: {}, diagramas: {} };
+    datos = { conceptos: {}, diagramas: {}, autores: {} };
     var el = $("#datos-glosario");
     if (!el) return;
     try {
       var d = JSON.parse(el.textContent);
       datos.conceptos = d.conceptos || {};
       datos.diagramas = d.diagramas || {};
+      datos.autores = d.autores || {};
     } catch (e) { /* datos dañados: la página sigue siendo legible, sin modal */ }
   }
 
@@ -70,8 +71,39 @@
     if (info.usar_cuando) fila(extra, "Cuándo usarlo", info.usar_cuando);
     if (info.no_usar_cuando) fila(extra, "Cuándo no usarlo", info.no_usar_cuando);
     pintarEnlaces(info.enlaces);
+    pintarRetrato(info);
     if (!dlg.open) dlg.showModal();
     $("#mc-titulo").focus();
+  }
+
+  // Foto (o iniciales) y crédito de la foto: solo en los autores
+  function pintarRetrato(info) {
+    var caja = $("#mc-retrato"), credito = $("#mc-credito");
+    if (!caja || !credito) return;
+    caja.textContent = "";
+    credito.textContent = "";
+    caja.hidden = info.categoria !== "autor";
+    credito.hidden = !(info.foto && info.foto.credito);
+    if (caja.hidden) return;
+    if (info.foto && /^\/c\/[a-z0-9-]+\/autores\/[a-z0-9-]+\.(jpg|jpeg|png|webp)$/.test(info.foto.url)) {
+      var img = document.createElement("img");
+      img.src = info.foto.url;
+      img.alt = info.foto.alt || "";
+      img.width = 96; img.height = 96;
+      caja.appendChild(img);
+      if (/^https:\/\//.test(info.foto.fuente || "")) {
+        var a = document.createElement("a");
+        a.href = info.foto.fuente; a.target = "_blank"; a.rel = "noopener noreferrer";
+        a.textContent = info.foto.credito;
+        credito.appendChild(a);
+      } else credito.textContent = info.foto.credito;
+    } else {
+      var ini = document.createElement("span");
+      ini.className = "mc-iniciales";
+      ini.textContent = info.iniciales || "?";
+      ini.setAttribute("aria-hidden", "true");
+      caja.appendChild(ini);
+    }
   }
 
   function cerrar() {
@@ -98,7 +130,10 @@
       var t = ev.target;
       if (!t.closest) return;
       if (t.closest("[data-alternar-tema]")) { alternarTema(); return; }
+      if (t.closest("[data-alternar-menu]")) { alternarMenu(); return; }
       if (clicPrueba(t)) return;
+      var au = t.closest("[data-autor]");
+      if (au) { ev.preventDefault(); mostrar(datos.autores[au.getAttribute("data-autor")], au); return; }
       var c = t.closest("[data-concepto]");
       if (c) { ev.preventDefault(); mostrar(datos.conceptos[c.getAttribute("data-concepto")], c); return; }
       var caja = t.closest("[data-caja]");           // la caja más interna que se haya pulsado
@@ -179,14 +214,30 @@
     g.setAttribute("aria-label", "Ver información de " + (info.titulo || id));
   }
 
+  // Id de autor de cada elemento pulsable, según el tipo de diagrama que haya dibujado Mermaid 11
+  var PATRONES = [
+    [/^flowchart-(.+)-\d+$/, "g.node"],
+    [/^state-(.+)-\d+$/, "g.node"],
+    [/^classId-(.+)-\d+$/, "g.node"],
+    [/^entity-(.+?)-(?:\d+|[0-9a-f]{8}-[0-9a-f-]+)$/, "g[id^='entity-']"]
+  ];
+
   function prepararDiagrama(fig) {
     var indice = fig.getAttribute("data-diagrama");
-    $$("g.node", fig).forEach(function (n, i) {
-      n.style.setProperty("--i", String(i));
-      var m = /^flowchart-(.+)-\d+$/.exec(n.id || "");
-      if (m) hacerPulsable(n, indice, m[1]);
+    var vistos = {};
+    PATRONES.forEach(function (par) {
+      $$(par[1], fig).forEach(function (n) {
+        var m = par[0].exec(n.id || "");
+        if (m && !vistos[n.id]) { vistos[n.id] = true; hacerPulsable(n, indice, m[1]); }
+      });
     });
+    $$("g.node", fig).forEach(function (n, i) { n.style.setProperty("--i", String(i)); });
     $$("g.cluster", fig).forEach(function (c) { if (c.id) hacerPulsable(c, indice, c.id); });
+    // secuencia: cada participante tiene un rect con name="<id>"; se agrupa con su texto
+    $$("rect.actor[name]", fig).forEach(function (r) {
+      var g = r.parentNode;
+      if (g && g.tagName.toLowerCase() === "g" && !g.hasAttribute("data-caja")) hacerPulsable(g, indice, r.getAttribute("name"));
+    });
     if (reducido) { fig.classList.add("visible"); return; }
     fig.classList.add("anim-lista");
     if (!("IntersectionObserver" in window)) { fig.classList.add("visible"); return; }
@@ -197,16 +248,30 @@
   }
 
   function diagramas() {
-    var pendientes = $$("figure.diagrama pre.mermaid:not([data-processed])");
+    // Con hx-boost, iniciar() corre dos veces al cargar (DOMContentLoaded y htmx:load): cada diagrama se encola una sola
+    // vez y cada llamada prepara solo los suyos, para no dar por listo uno que la otra todavía está dibujando.
+    var pendientes = $$("figure.diagrama pre.mermaid:not([data-processed]):not([data-en-cola])");
     if (!window.mermaid || !pendientes.length) return;
+    pendientes.forEach(function (pre) { pre.setAttribute("data-en-cola", ""); });
     window.mermaid.initialize({
       startOnLoad: false, securityLevel: "strict", theme: "base", themeVariables: tema(),
       flowchart: { curve: "basis", htmlLabels: true, padding: 16, nodeSpacing: 40, rankSpacing: 48, useMaxWidth: true }
     });
     var ps = window.mermaid.run({ nodes: pendientes });
     (ps && ps.then ? ps : Promise.resolve()).then(function () {
-      $$("figure.diagrama").forEach(function (f) { if (!f.hasAttribute("data-lista")) { f.setAttribute("data-lista", ""); prepararDiagrama(f); } });
+      pendientes.forEach(function (pre) {
+        var f = pre.closest("figure.diagrama");
+        if (f && !f.hasAttribute("data-lista")) { f.setAttribute("data-lista", ""); prepararDiagrama(f); }
+      });
     }).catch(function () { /* un diagrama inválido no debe romper la página: se deja el código visible */ });
+  }
+
+  // ------------------------------------------------------------------ menú lateral (móvil)
+  function alternarMenu() {
+    var menu = $("#sidebar"), velo = $("#sidebar-overlay");
+    if (!menu || !velo) return;
+    ["translate-x-0", "-translate-x-full"].forEach(function (c) { menu.classList.toggle(c); });
+    ["opacity-0", "pointer-events-none"].forEach(function (c) { velo.classList.toggle(c); });
   }
 
   // ------------------------------------------------------------------ tema de color
@@ -219,6 +284,8 @@
     var orden = ["claro", "oscuro", "auto"], siguiente = orden[(orden.indexOf(temaActual()) + 1) % orden.length];
     try { localStorage.setItem("tema", siguiente); } catch (e) { /* sin almacenamiento: vale solo para esta página */ }
     document.documentElement.setAttribute("data-tema", siguiente);
+    var oscuro = siguiente === "oscuro" || (siguiente === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.setAttribute("data-theme", oscuro ? "dark" : "light");
     pintarEtiquetaTema();
     // los diagramas ya dibujados llevan sus colores incrustados: se vuelve a cargar para repintarlos con el tema nuevo
     if ($("figure.diagrama")) window.location.reload();
@@ -319,6 +386,7 @@
     if (p.reiniciado) c.appendChild(el("p", "msg", "Ya has visto todas las preguntas de este módulo: empiezan de nuevo."));
     c.appendChild(el("p", "suave", p.id + " · " + (p.tarea === "CP" ? "Conocimientos previos" : "Tarea " + p.tarea)));
     c.appendChild(el("p", "mp-enunciado", p.enunciado));
+    if (p.codigo) { var pre = el("pre"); pre.appendChild(el("code", "", p.codigo.fuente)); c.appendChild(pre); }
     var f = el("form"); f.id = "mp-form"; f.noValidate = false;
     var opciones = p.opciones || [];
     if (p.tipo === "multiple_choice" || p.tipo === "multiple_response") {
@@ -336,6 +404,13 @@
         var l = el("label", "", "Posición " + k); l.htmlFor = "mp-o" + k;
         f.appendChild(l); f.appendChild(seleccion("o" + k, "mp-o" + k, opciones));
       }
+    } else if (p.tipo === "completar") {
+      f.appendChild(el("p", "suave", "Escribe lo que falta en cada hueco del código ([[1]], [[2]]…)."));
+      (p.huecos || []).forEach(function (h) {
+        var l = el("label", "", "Hueco " + h), i = el("input"); l.htmlFor = i.id = "mp-h" + h;
+        i.name = "h_" + h; i.type = "text"; i.required = true; i.maxLength = 200; i.autocomplete = "off"; i.spellcheck = false;
+        f.appendChild(l); f.appendChild(i);
+      });
     } else {
       f.appendChild(el("p", "suave", "Empareja cada elemento con una opción."));
       (p.prompts || []).forEach(function (x) {

@@ -30,6 +30,7 @@ cursos/<curso>/AGENTS.md      Reglas propias del curso (opcional)
 cursos/<curso>/fuentes/       dominio-N.md (objetivos oficiales literales) y otras fuentes transcritas
 cursos/<curso>/modulos/NN-*/  README.md, servicios.md, trampas.md, preguntas.yaml, laboratorio.md
 cursos/<curso>/glosario.yaml  Glosario del curso (modal de la consola)
+cursos/<curso>/modulos/NN-*/glosario.yaml  Solo en módulos importados: sus lecciones lo usan en lugar del del curso
 schemas/                      pregunta, curso y glosario (JSON Schema)
 scripts/                      validar_preguntas.py, comprobar_cobertura.py, quiz.py
 app/, curso/                  Consola web y lógica compartida
@@ -89,6 +90,8 @@ Reglas surgidas de la revisión técnica de la iteración 1 de AIF-C01. Se aplic
 | `multiple_response` | ≥5 | ≥2 ids (hay que acertarlas todas) |
 | `ordering` | ≥ nº de elementos | 3–5 ids **en orden**; sin `distractores` |
 | `matching` | columna derecha; `prompts` en columna izquierda (3–7) | 3–7 pares `[prompt_id, opcion_id]`; `distractores` para las opciones sin par |
+
+Solo en bancos de repaso existe además `completar`: `codigo` con marcadores `[[1]]`, `[[2]]`… y `huecos` (`id` y `respuestas` aceptadas), sin `opciones` ni `correctas`.
 
 Los ids de `prompts` son números (`"1"`, `"2"`…, entre comillas en YAML) y los de `opciones` letras (`a`–`j`). Las opciones incorrectas de `multiple_*` y las no usadas en `matching` deben tener su explicación en `distractores`. El formato concreto de `matching` y `ordering` es una decisión de diseño de este repositorio, porque AWS no publica un formato de fichero; el responsable lo confirmó el 2026-11-18 ([issue #14](https://github.com/monghithub/certificaciones/issues/14)).
 

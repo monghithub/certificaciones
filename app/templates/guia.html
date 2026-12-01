@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block titulo %}Guía de estudio{% endblock %}
+{% block contenido %}
+<p class="suave"><a href="/">Mis cursos</a> › <a href="{{ base }}/">{{ curso.manifiesto.titulo }}</a></p>
+<h1>Guía de estudio</h1>
+<p class="suave">Cada caja es un tema y cada flecha va de un tema al que lo necesita: conviene estudiar primero el de
+  la izquierda. Pulsa una caja para ver de qué trata y empezar a leerlo.</p>
+<p class="guia-leyenda" aria-label="Leyenda">
+  <span class="guia-nivel accion">Básico</span>
+  <span class="guia-nivel proceso">Intermedio</span>
+  <span class="guia-nivel aviso">Avanzado</span>
+</p>
+<article class="card md guia">{{ html|safe }}</article>
+<script type="application/json" id="datos-glosario">{{ datos_conceptos|safe }}</script>
+{% endblock %}

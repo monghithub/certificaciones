@@ -49,7 +49,8 @@ class JournalConsultas:
         with open(self.ruta, 'w', encoding='utf-8') as f:
             json.dump(self.datos, f, indent=2, ensure_ascii=False)
 
-    def buscar_similar(self, pregunta: str, umbral: float = 0.7) -> Optional[dict]:
+    def buscar_similar(self, pregunta: str, umbral: float = 0.7, curso: Optional[str] = None,
+                       pregunta_id: Optional[str] = None, respondida: Optional[bool] = None) -> Optional[dict]:
         """
         Busca si existe una pregunta similar en el journal.
 
@@ -66,6 +67,9 @@ class JournalConsultas:
         mejor_similitud = 0.0
 
         for item in self.datos.get('preguntas', []):
+            # solo dudas sobre la misma pregunta del mismo curso y en el mismo estado (sin responder no se revela)
+            if (item.get('curso'), item.get('pregunta_id'), item.get('respondida')) != (curso, pregunta_id, respondida):
+                continue
             similitud = detectar_similitud_simple(pregunta, item['pregunta'])
 
             if similitud >= umbral and similitud > mejor_similitud:
@@ -74,7 +78,8 @@ class JournalConsultas:
 
         return mejor_match
 
-    def agregar(self, pregunta: str, respuesta: str, usuario: str, curso: str, objetivo: Optional[str] = None):
+    def agregar(self, pregunta: str, respuesta: str, usuario: str, curso: str, objetivo: Optional[str] = None,
+                pregunta_id: Optional[str] = None, respondida: Optional[bool] = None):
         """
         Agrega una pregunta y respuesta al journal.
 
@@ -91,6 +96,8 @@ class JournalConsultas:
             'usuario': usuario,
             'curso': curso,
             'objetivo': objetivo,
+            'pregunta_id': pregunta_id,
+            'respondida': respondida,
             'pregunta': pregunta,
             'respuesta': respuesta,
             'accesos': 1,  # contabilizar reutilizaciones

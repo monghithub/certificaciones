@@ -1,0 +1,108 @@
+- id: condicion-de-carrera
+  termino: Condición de carrera
+  alias:
+  - condiciones de carrera
+  - race condition
+  categoria: concepto
+  definicion: Fallo en el que el resultado depende del orden en que se intercalan los hilos. contador++ no es atómico (leer,
+    sumar, escribir), y dos hilos pueden pisarse los incrementos.
+  referencia: https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html
+- id: visibilidad
+  termino: Visibilidad
+  alias:
+  - volatile
+  categoria: concepto
+  definicion: Garantía de que lo que escribe un hilo lo ve otro. Sin una relación «ocurre antes» (volatile, synchronized,
+    un cerrojo), un hilo puede no ver nunca el cambio.
+  referencia: https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html#jls-17.4.5
+- id: happens-before
+  termino: Ocurre antes
+  alias:
+  - happens-before
+  categoria: concepto
+  definicion: Relación del modelo de memoria de Java que garantiza que las escrituras anteriores a una acción son visibles
+    tras otra, por ejemplo al liberar y tomar el mismo cerrojo o al escribir y leer una variable volatile.
+  referencia: https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html#jls-17.4.5
+- id: cerrojo
+  termino: Cerrojo
+  alias:
+  - synchronized
+  - ReentrantLock
+  - lock
+  categoria: tecnica
+  definicion: Mecanismo de exclusión mutua; solo un hilo a la vez ejecuta la sección protegida. synchronized es el integrado
+    en el lenguaje, y ReentrantLock añade intentos con plazo e interrupción.
+  referencia: https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html#jls-17.1
+- id: atomicos
+  termino: Variables atómicas
+  alias:
+  - AtomicLong
+  - LongAdder
+  - atómicos
+  categoria: tecnica
+  definicion: Clases de java.util.concurrent.atomic que hacen operaciones como incrementar en un solo paso indivisible, sin
+    cerrojos. LongAdder reparte el contador para escalar con mucha contención.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html
+- id: interbloqueo-java
+  termino: Interbloqueo
+  alias:
+  - deadlock
+  categoria: concepto
+  definicion: Dos o más hilos esperan cada uno un cerrojo que tiene otro, y ninguno avanza. Se evita tomando los cerrojos
+    siempre en el mismo orden.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.management/java/lang/management/ThreadMXBean.html
+- id: executor
+  termino: Ejecutor
+  alias:
+  - ExecutorService
+  - pool de hilos
+  categoria: tecnica
+  definicion: Servicio que ejecuta tareas en un grupo de hilos y devuelve un Future por cada una. Separa qué se hace de cómo
+    se reparte entre hilos.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ExecutorService.html
+- id: completablefuture
+  termino: CompletableFuture
+  categoria: tecnica
+  definicion: Resultado futuro que se puede componer (thenCombine, thenCompose), limitar en el tiempo (completeOnTimeout,
+    orTimeout) y recuperar de errores (exceptionally) sin bloquear.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html
+- id: concurrenthashmap
+  termino: ConcurrentHashMap
+  categoria: tecnica
+  definicion: Mapa seguro para varios hilos. Cada operación es atómica, pero una secuencia de ellas (get y después put) no;
+    para eso están merge, compute y putIfAbsent.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html
+- id: cola-bloqueante
+  termino: Cola bloqueante
+  alias:
+  - BlockingQueue
+  - productor-consumidor
+  categoria: tecnica
+  definicion: Cola que bloquea al productor cuando está llena y al consumidor cuando está vacía. Con un tamaño máximo, frena
+    al productor si el consumidor no da abasto.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/package-summary.html
+- id: pinning
+  termino: Pinning
+  alias:
+  - hilo virtual fijado
+  categoria: concepto
+  definicion: Situación en la que un hilo virtual no puede desmontarse de su hilo portador mientras espera. Hasta JDK 23 ocurría
+    dentro de synchronized; el JEP 491 lo eliminó en JDK 24.
+  referencia: https://openjdk.org/jeps/491
+- id: concurrencia-estructurada
+  termino: Concurrencia estructurada
+  alias:
+  - StructuredTaskScope
+  categoria: tecnica
+  definicion: Forma de lanzar subtareas concurrentes dentro de un ámbito, de modo que terminan todas juntas; si una falla,
+    las demás se cancelan. En noviembre de 2026 sigue en preview (séptima en JDK 27).
+  referencia: https://openjdk.org/jeps/533
+- id: scoped-values
+  termino: Valores con ámbito
+  alias:
+  - ScopedValue
+  - scoped values
+  categoria: tecnica
+  definicion: Valores inmutables que se comparten con los métodos llamados y con las subtareas durante un ámbito acotado.
+    Definitivos desde JDK 25 (JEP 506); sustituyen a ThreadLocal en muchos usos.
+  referencia: https://openjdk.org/jeps/506

@@ -1,6 +1,6 @@
 """Modo de acceso libre (ACCESO_LIBRE_USUARIO): entrar sin login con un usuario fijo, solo para redes locales."""
 import pytest
-from conftest import crear_usuario, token
+from conftest import PASSWORD, crear_usuario, token
 from fastapi.testclient import TestClient
 
 
@@ -25,9 +25,27 @@ def test_entra_sin_login_con_el_usuario_configurado(libre):
     r = c.get("/", follow_redirects=False)
     assert r.status_code in (200, 303) and "/login" not in r.headers.get("location", "")
     html = c.get("/c/aif-c01/").text
-    assert "Acceso libre (red local)" in html and "Salir" not in html and "(admin)" in html
-    assert c.get("/login", follow_redirects=False).headers["location"] == "/"
+    assert "Acceso libre (red local)" in html and "Cambiar de usuario" in html and "(admin)" in html
+    assert c.get("/login", follow_redirects=False).headers["location"] == "/"   # ya hay sesión
     assert c.get("/admin/usuarios").status_code == 200
+
+
+def test_cambiar_de_usuario(libre):
+    crear_usuario(libre, "luis")
+    c = TestClient(libre)
+    r = c.post("/logout", data={"csrf": token(c, "/c/aif-c01/")}, follow_redirects=False)
+    assert r.headers["location"] == "/login"
+    r = c.get("/login", follow_redirects=False)
+    assert r.status_code == 200 and "Entrar sin contraseña como" in r.text
+
+    r = c.post("/login", data={"username": "luis", "password": PASSWORD, "csrf": token(c, "/login")}, follow_redirects=False)
+    assert r.headers["location"] == "/"
+    assert c.get("/admin/usuarios").status_code == 403                          # no se vuelve a admin
+    html = c.get("/cuenta/password").text
+    assert "Salir" in html and "Acceso libre (red local)" not in html and "Cambiar contraseña" in html
+
+    c.post("/logout", data={"csrf": token(c, "/login")})
+    assert c.get("/admin/usuarios").status_code == 200                          # sin sesión, de nuevo el usuario libre
 
 
 def test_csrf_se_mantiene(libre):

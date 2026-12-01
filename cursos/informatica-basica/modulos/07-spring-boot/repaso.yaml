@@ -1,0 +1,999 @@
+- id: R07-001
+  dominio: 2
+  tarea: '1.1'
+  tipo: multiple_response
+  dificultad: baja
+  enunciado: ¿Qué añade Spring Boot a Spring?
+  opciones:
+  - id: a
+    texto: Starters con versiones compatibles
+  - id: b
+    texto: Autoconfiguración según el classpath y las propiedades
+  - id: c
+    texto: Un servidor web integrado para ejecutar la aplicación como un JAR
+  - id: d
+    texto: Un lenguaje de programación propio
+  - id: e
+    texto: Una base de datos propia obligatoria
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Spring Boot hace práctico Spring con dependencias agrupadas, configuración automática, servidor integrado y
+    funciones de operación.
+  distractores:
+    d: Se programa en Java (o Kotlin).
+    e: Funciona con la base de datos que se elija.
+  referencia: https://docs.spring.io/spring-boot/reference/using/auto-configuration.html
+- id: R07-002
+  dominio: 2
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Spring Boot 4, ¿qué starter sustituye a spring-boot-starter-web para Spring MVC?
+  opciones:
+  - id: a
+    texto: spring-boot-starter-webflux
+  - id: b
+    texto: spring-boot-starter-tomcat
+  - id: c
+    texto: spring-boot-starter-webmvc
+  - id: d
+    texto: Ninguno; se eliminó Spring MVC
+  correctas:
+  - c
+  explicacion: La guía de migración a Spring Boot 4 lista spring-boot-starter-web como obsoleto y spring-boot-starter-webmvc
+    como su sustituto.
+  distractores:
+    a: WebFlux es el modelo reactivo, otra tecnología.
+    b: Tomcat es el servidor, no el starter de Spring MVC.
+    d: Spring MVC sigue siendo el modelo web principal.
+  referencia: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide
+- id: R07-003
+  dominio: 2
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Spring Boot 4, ¿qué dependencia de pruebas acompaña a spring-boot-starter-data-jpa?
+  opciones:
+  - id: a
+    texto: spring-boot-starter-test sin más
+  - id: b
+    texto: junit-jupiter
+  - id: c
+    texto: No hay pruebas para JPA
+  - id: d
+    texto: spring-boot-starter-data-jpa-test
+  correctas:
+  - d
+  explicacion: Spring Boot 4 da a cada starter un compañero de pruebas que incluye las utilidades de esa tecnología, como
+    @DataJpaTest.
+  distractores:
+    a: La guía recomienda listar los starters de prueba de cada tecnología.
+    b: JUnit va incluido, pero no aporta las piezas de JPA.
+    c: Existen pruebas específicas de la capa de datos.
+  referencia: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide
+- id: R07-004
+  dominio: 2
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Spring Boot ha autoconfigurado un DataSource, pero defines tu propio bean DataSource. ¿Qué ocurre?
+  opciones:
+  - id: a
+    texto: La autoconfiguración retrocede y se usa el tuyo
+  - id: b
+    texto: Spring usa los dos a la vez
+  - id: c
+    texto: La autoconfiguración ignora tu bean
+  - id: d
+    texto: Error, porque hay dos DataSource
+  correctas:
+  - a
+  explicacion: Las autoconfiguraciones llevan condiciones como @ConditionalOnMissingBean y se retiran cuando el desarrollador
+    define el bean.
+  distractores:
+    b: Solo hay uno.
+    c: Es al revés; tu bean tiene prioridad.
+    d: La autoconfiguración no crea el suyo si ya existe uno.
+  referencia: https://docs.spring.io/spring-boot/reference/using/auto-configuration.html
+- id: R07-005
+  dominio: 2
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cómo se ve qué autoconfiguraciones se han aplicado y por qué?
+  opciones:
+  - id: a
+    texto: Leyendo el pom.xml
+  - id: b
+    texto: Arrancando con --debug, que imprime el informe de condiciones
+  - id: c
+    texto: No se puede
+  - id: d
+    texto: Con un perfil llamado auto
+  correctas:
+  - b
+  explicacion: El informe de condiciones lista las coincidencias positivas y negativas de cada autoconfiguración.
+  distractores:
+    a: El pom muestra dependencias, no la configuración aplicada.
+    c: Spring Boot ofrece el informe.
+    d: No existe ese perfil especial.
+  referencia: https://docs.spring.io/spring-boot/reference/using/auto-configuration.html
+- id: R07-006
+  dominio: 2
+  tarea: '1.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: La clase TiendaApplication está en el paquete tienda.arranque y los controladores en tienda.web. Spring no encuentra
+    los controladores. ¿Por qué?
+  opciones:
+  - id: a
+    texto: Porque faltan dependencias
+  - id: b
+    texto: Porque los controladores deben llamarse Controller
+  - id: c
+    texto: Porque @SpringBootApplication busca componentes en su paquete y subpaquetes, y tienda.web no es un subpaquete de
+      tienda.arranque
+  - id: d
+    texto: Porque Tomcat no ha arrancado
+  correctas:
+  - c
+  explicacion: La búsqueda de componentes parte del paquete de la clase anotada. Por eso se coloca en el paquete raíz.
+  distractores:
+    a: Las dependencias no deciden qué paquetes se escanean.
+    b: El nombre de la clase no importa.
+    d: Tomcat arranca aunque no haya controladores.
+  referencia: https://docs.spring.io/spring-boot/reference/using/auto-configuration.html
+- id: R07-007
+  dominio: 2
+  tarea: '1.2'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada necesidad con su starter de Spring Boot 4.
+  prompts:
+  - id: '1'
+    texto: API REST con Spring MVC
+  - id: '2'
+    texto: Validar cuerpos de petición con anotaciones
+  - id: '3'
+    texto: Endpoints de salud y métricas
+  - id: '4'
+    texto: Repositorios JPA
+  opciones:
+  - id: a
+    texto: spring-boot-starter-webmvc
+  - id: b
+    texto: spring-boot-starter-validation
+  - id: c
+    texto: spring-boot-starter-actuator
+  - id: d
+    texto: spring-boot-starter-data-jpa
+  - id: e
+    texto: spring-boot-starter-classic
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: Son los starters de la aplicación del tema.
+  distractores:
+    e: Es el starter clásico para migrar rápido, que incluye módulos sin sus dependencias.
+  referencia: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide
+- id: R07-008
+  dominio: 2
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Vas a migrar una aplicación grande de Spring Boot 3 a 4 y quieres que arranque cuanto antes. ¿Qué ofrece Spring
+    Boot 4?
+  opciones:
+  - id: a
+    texto: Starters clásicos para arrancar rápido, aunque se recomienda migrar después a los modulares
+  - id: b
+    texto: Una herramienta que traduce el código a Kotlin
+  - id: c
+    texto: Nada; hay que reescribirla
+  - id: d
+    texto: Mantener la versión 3 dentro de la 4
+  correctas:
+  - a
+  explicacion: La guía de migración ofrece los classic starters para una configuración parecida a la de la versión anterior,
+    y recomienda abandonarlos con el tiempo.
+  distractores:
+    b: No existe tal herramienta.
+    c: No hace falta reescribir la aplicación.
+    d: No se mezclan versiones.
+  referencia: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide
+- id: R07-009
+  dominio: 2
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué forma de inyección de dependencias se recomienda en Spring?
+  opciones:
+  - id: a
+    texto: '@Autowired en campos privados'
+  - id: b
+    texto: Por constructor, con las dependencias en campos final
+  - id: c
+    texto: Buscar los beans a mano en el contexto
+  - id: d
+    texto: Variables estáticas globales
+  correctas:
+  - b
+  explicacion: Por constructor, las dependencias son explícitas, inmutables y fáciles de sustituir en pruebas sin Spring.
+    Con un solo constructor no hace falta @Autowired.
+  distractores:
+    a: Oculta las dependencias y dificulta probar sin Spring.
+    c: Acopla el código al contenedor.
+    d: Rompe la gestión de beans y las pruebas.
+  referencia: https://docs.spring.io/spring-boot/reference/using/auto-configuration.html
+- id: R07-010
+  dominio: 2
+  tarea: '2.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con el record TiendaProperties validado (@PositiveOrZero en envioGratisDesde), se arranca con --tienda.envio-gratis-desde=-1.
+    ¿Qué pasó en la prueba?
+  opciones:
+  - id: a
+    texto: Arrancó y usó -1
+  - id: b
+    texto: Arrancó y usó el valor del application.yml
+  - id: c
+    texto: No arrancó; informó de la propiedad, el valor, su origen y el motivo
+  - id: d
+    texto: Arrancó y falló en la primera petición
+  correctas:
+  - c
+  explicacion: 'Spring Boot mostró APPLICATION FAILED TO START con Property: tienda.envioGratisDesde, Value: "-1", el origen
+    commandLineArgs y Reason: must be greater than or equal to 0.'
+  distractores:
+    a: La validación se aplica al vincular las propiedades.
+    b: El argumento tiene prioridad y no se ignora.
+    d: El error se detecta al arrancar, antes de atender peticiones.
+  referencia: https://docs.spring.io/spring-boot/reference/features/external-config.html
+- id: R07-011
+  dominio: 2
+  tarea: '2.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En el application.yml la propiedad es envio-gratis-desde y en el record el componente es envioGratisDesde. ¿Se
+    vinculan?
+  opciones:
+  - id: a
+    texto: No, los nombres deben coincidir exactamente
+  - id: b
+    texto: Solo en el perfil prod
+  - id: c
+    texto: Solo si se usa @Value
+  - id: d
+    texto: Sí, por la vinculación flexible de Spring Boot
+  correctas:
+  - d
+  explicacion: La vinculación flexible relaciona formas como envio-gratis-desde, envioGratisDesde o TIENDA_ENVIOGRATISDESDE.
+    En la prueba, el valor 50 llegó al record.
+  distractores:
+    a: Spring Boot admite distintas formas del mismo nombre.
+    b: No depende del perfil.
+    c: Es @Value el que exige el nombre exacto.
+  referencia: https://docs.spring.io/spring-boot/reference/features/external-config.html
+- id: R07-012
+  dominio: 2
+  tarea: '2.3'
+  tipo: ordering
+  dificultad: alta
+  enunciado: Ordena estas fuentes de configuración de menor a mayor prioridad.
+  opciones:
+  - id: a
+    texto: application.yml dentro del JAR
+  - id: b
+    texto: application-prod.yml dentro del JAR, con el perfil prod activo
+  - id: c
+    texto: Variables de entorno del sistema
+  - id: d
+    texto: Argumentos de línea de órdenes
+  correctas:
+  - a
+  - b
+  - c
+  - d
+  explicacion: Según la documentación, los ficheros de configuración van antes que las variables de entorno, y estas antes
+    que los argumentos; entre ficheros, el de perfil gana al general.
+  referencia: https://docs.spring.io/spring-boot/reference/features/external-config.html
+- id: R07-013
+  dominio: 2
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cómo se activa el perfil prod al desplegar en un contenedor?
+  opciones:
+  - id: a
+    texto: Renombrando application-prod.yml a application.yml antes de compilar
+  - id: b
+    texto: Con la variable de entorno SPRING_PROFILES_ACTIVE=prod
+  - id: c
+    texto: Con una anotación @Prod en la clase principal
+  - id: d
+    texto: No se puede en contenedores
+  correctas:
+  - b
+  explicacion: spring.profiles.active se puede dar como variable de entorno, sin recompilar.
+  distractores:
+    a: Obligaría a un artefacto distinto por entorno.
+    c: No existe esa anotación.
+    d: Las variables de entorno son la forma habitual en contenedores.
+  referencia: https://docs.spring.io/spring-boot/reference/features/profiles.html
+- id: R07-014
+  dominio: 2
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Dónde debe estar la contraseña de la base de datos de producción?
+  opciones:
+  - id: a
+    texto: En application-prod.yml, en el repositorio
+  - id: b
+    texto: En el código, como constante
+  - id: c
+    texto: En una variable de entorno o un gestor de secretos del entorno de despliegue
+  - id: d
+    texto: En el README
+  correctas:
+  - c
+  explicacion: Los secretos no se guardan en el repositorio; se inyectan en el entorno donde se ejecuta la aplicación.
+  distractores:
+    a: Cualquiera con acceso al repositorio la vería, y quedaría en el historial.
+    b: Igual de expuesta, y obliga a recompilar para cambiarla.
+    d: Es documentación pública del proyecto.
+  referencia: https://docs.spring.io/spring-boot/reference/features/external-config.html
+- id: R07-015
+  dominio: 2
+  tarea: '2.2'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué ventajas tiene @ConfigurationProperties frente a muchos @Value repartidos?
+  opciones:
+  - id: a
+    texto: Agrupa las propiedades relacionadas en un solo tipo
+  - id: b
+    texto: Permite validarlas al arrancar
+  - id: c
+    texto: Da tipos reales, como BigDecimal o Duration
+  - id: d
+    texto: Hace que las propiedades no se puedan cambiar por entorno
+  - id: e
+    texto: Elimina la necesidad del application.yml
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Un record de propiedades centraliza, tipa y valida la configuración.
+  distractores:
+    d: Se siguen pudiendo sobrescribir con perfiles, variables y argumentos.
+    e: Los valores siguen viniendo de las fuentes de configuración.
+  referencia: https://docs.spring.io/spring-boot/reference/features/external-config.html
+- id: R07-016
+  dominio: 2
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Se envía POST /productos con {"nombre":"","precio":0}. ¿Qué respondió la aplicación?
+  opciones:
+  - id: a
+    texto: 400 con application/problem+json, sin ejecutar el método del controlador
+  - id: b
+    texto: 201 con el producto creado
+  - id: c
+    texto: 500 por una excepción
+  - id: d
+    texto: 200 con un mensaje de aviso
+  correctas:
+  - a
+  explicacion: '@Valid comprobó @NotBlank y @DecimalMin("0.01") y Spring respondió 400 con title Bad Request.'
+  distractores:
+    b: El cuerpo no cumple las restricciones.
+    c: Un error de validación es un error del cliente, no del servidor.
+    d: Un cuerpo inválido no es un éxito.
+  referencia: https://docs.spring.io/spring-boot/reference/io/validation.html
+- id: R07-017
+  dominio: 2
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es Problem Details?
+  opciones:
+  - id: a
+    texto: Una herramienta de monitorización
+  - id: b
+    texto: Un formato JSON estándar (RFC 9457) para describir errores de una API HTTP
+  - id: c
+    texto: El registro de errores de Spring
+  - id: d
+    texto: Un código de estado HTTP
+  correctas:
+  - b
+  explicacion: Define campos como type, title, status, detail e instance, con el tipo application/problem+json.
+  distractores:
+    a: Es un formato de respuesta.
+    c: Es un estándar de la IETF, no algo propio de Spring.
+    d: Acompaña al código de estado, no lo sustituye.
+  referencia: https://www.rfc-editor.org/rfc/rfc9457
+- id: R07-018
+  dominio: 2
+  tarea: '3.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué el controlador devuelve ProductoDto y no la entidad Producto?
+  opciones:
+  - id: a
+    texto: Porque Spring no sabe convertir entidades a JSON
+  - id: b
+    texto: Porque los records son más rápidos
+  - id: c
+    texto: Para que el contrato de la API no dependa de la tabla y no se expongan campos internos
+  - id: d
+    texto: Por obligación de Spring Boot 4
+  correctas:
+  - c
+  explicacion: El DTO separa lo que publica la API de cómo se guarda; se pueden cambiar por separado.
+  distractores:
+    a: Sabe hacerlo, pero acopla la API a la persistencia.
+    b: La razón es de diseño, no de rendimiento.
+    d: No es obligatorio.
+  referencia: https://docs.spring.io/spring-boot/reference/web/servlet.html
+- id: R07-019
+  dominio: 2
+  tarea: '3.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Dónde debe estar la regla «el envío es gratis a partir de 50 €»?
+  opciones:
+  - id: a
+    texto: En el controlador
+  - id: b
+    texto: En el manejador de excepciones
+  - id: c
+    texto: En el JavaScript del navegador
+  - id: d
+    texto: En el servicio (Catalogo), con el umbral en las propiedades
+  correctas:
+  - d
+  explicacion: El controlador solo traduce HTTP; las reglas de negocio van en el servicio, donde se pueden reutilizar y probar.
+  distractores:
+    a: Mezclaría HTTP con el negocio.
+    b: Es para traducir errores.
+    c: El cliente se puede manipular.
+  referencia: https://docs.spring.io/spring-boot/reference/web/servlet.html
+- id: R07-020
+  dominio: 2
+  tarea: '3.1'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada anotación con lo que hace.
+  prompts:
+  - id: '1'
+    texto: '@RequestBody'
+  - id: '2'
+    texto: '@PathVariable'
+  - id: '3'
+    texto: '@ResponseStatus(HttpStatus.CREATED)'
+  - id: '4'
+    texto: '@Valid'
+  opciones:
+  - id: a
+    texto: Convierte el cuerpo JSON de la petición en el objeto
+  - id: b
+    texto: Toma un valor de la ruta, como el id de /productos/{id}
+  - id: c
+    texto: Responde 201 cuando el método termina bien
+  - id: d
+    texto: Valida el objeto con sus anotaciones antes de entrar al método
+  - id: e
+    texto: Convierte el método en transaccional
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: Son las anotaciones del controlador de la lección.
+  distractores:
+    e: Eso lo hace @Transactional.
+  referencia: https://docs.spring.io/spring-boot/reference/web/servlet.html
+- id: R07-021
+  dominio: 2
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un error inesperado se produce en producción. ¿Qué debe recibir el cliente?
+  opciones:
+  - id: a
+    texto: La traza completa de la excepción, para depurar
+  - id: b
+    texto: Un 500 con un Problem Details genérico; la traza va al registro del servidor
+  - id: c
+    texto: Un 200 con un cuerpo vacío
+  - id: d
+    texto: Nada; se cierra la conexión
+  correctas:
+  - b
+  explicacion: La traza da pistas a un atacante y no ayuda al usuario; se registra en el servidor.
+  distractores:
+    a: Expone detalles internos.
+    c: Oculta que ha habido un error.
+    d: El cliente necesita saber qué ha pasado.
+  referencia: https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html
+- id: R07-022
+  dominio: 2
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Varios controladores lanzan ProductoNoEncontrado. ¿Dónde pones el manejador para no repetirlo?
+  opciones:
+  - id: a
+    texto: En el repositorio
+  - id: b
+    texto: En la entidad Producto
+  - id: c
+    texto: En una clase con @RestControllerAdvice
+  - id: d
+    texto: En el application.yml
+  correctas:
+  - c
+  explicacion: '@RestControllerAdvice aplica sus @ExceptionHandler a todos los controladores.'
+  distractores:
+    a: El repositorio tampoco.
+    b: La entidad no conoce HTTP.
+    d: Los manejadores son código.
+  referencia: https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html
+- id: R07-023
+  dominio: 2
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Con productos de 35, 20 y 2 €, ¿qué devolvió findByPrecioLessThanOrderByPrecioAsc(30)?
+  opciones:
+  - id: a
+    texto: Error, porque falta la implementación del método
+  - id: b
+    texto: '[libro, boli]'
+  - id: c
+    texto: '[lampara]'
+  - id: d
+    texto: '[boli, libro]'
+  correctas:
+  - d
+  explicacion: Spring Data traduce el nombre a «precio menor que 30, ordenado por precio ascendente». Es el resultado de la
+    prueba con @DataJpaTest.
+  distractores:
+    a: Spring Data genera la implementación a partir del nombre.
+    b: El orden es ascendente.
+    c: 35 no es menor que 30.
+  referencia: https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html
+- id: R07-024
+  dominio: 2
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué quedó en la tabla tras llamar desde fuera a altaDoble("ok", " "), anotado con @Transactional?
+  codigo:
+    lenguaje: java
+    fuente: |
+      @Transactional
+      public void altaDoble(String a, String b) {
+          repositorio.save(new Producto(a, BigDecimal.ONE));
+          if (b.isBlank()) throw new IllegalArgumentException("Nombre vacío");
+          repositorio.save(new Producto(b, BigDecimal.ONE));
+      }
+  opciones:
+  - id: a
+    texto: 0 filas, porque la excepción deshizo la transacción
+  - id: b
+    texto: 2 filas
+  - id: c
+    texto: 1 fila, la del producto ok
+  - id: d
+    texto: 1 fila con el nombre vacío
+  correctas:
+  - a
+  explicacion: IllegalArgumentException es una RuntimeException, así que la transacción se deshizo. La prueba contó 0 filas.
+  distractores:
+    b: El segundo save no llega a ejecutarse.
+    c: Sería el resultado sin transacción.
+    d: El nombre vacío se rechaza antes de guardarlo.
+  referencia: https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html
+- id: R07-025
+  dominio: 2
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Otro método del mismo bean, sin @Transactional, llama a altaDoble("ok", " "). ¿Cuántas filas quedaron en la prueba?
+  codigo:
+    lenguaje: java
+    fuente: |
+      public void altaDobleDesdeDentro(String a, String b) {
+          altaDoble(a, b);
+      }
+  opciones:
+  - id: a
+    texto: 0, igual que antes
+  - id: b
+    texto: 1, porque la llamada interna no pasó por el proxy y no hubo transacción
+  - id: c
+    texto: '2'
+  - id: d
+    texto: Error de compilación
+  correctas:
+  - b
+  explicacion: La autoinvocación va directa al objeto, sin el proxy que abre la transacción. El primer save quedó guardado.
+  distractores:
+    a: Sería así si la llamada pasara por el proxy.
+    c: La excepción impide el segundo save.
+    d: El código compila; el problema es del comportamiento.
+  referencia: https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html
+- id: R07-026
+  dominio: 2
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En la prueba, catalogo.getClass().getName() devolvió tienda.Catalogo$$SpringCGLIB$$0. ¿Qué indica?
+  opciones:
+  - id: a
+    texto: Que hay un error de configuración
+  - id: b
+    texto: Que la clase se ha compilado dos veces
+  - id: c
+    texto: Que el bean inyectado es un proxy generado por Spring que envuelve a Catalogo
+  - id: d
+    texto: Que Catalogo es un record
+  correctas:
+  - c
+  explicacion: El proxy es la subclase que aplica @Transactional antes de llamar al método real.
+  distractores:
+    a: Es el comportamiento normal.
+    b: Es una clase generada en ejecución.
+    d: Catalogo es una clase normal.
+  referencia: https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html
+- id: R07-027
+  dominio: 2
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un método @Transactional lanza IOException (una excepción comprobada). Con la configuración por defecto, ¿qué
+    pasa con la transacción?
+  opciones:
+  - id: a
+    texto: Se deshace
+  - id: b
+    texto: Spring convierte la excepción en RuntimeException y la deshace
+  - id: c
+    texto: Se queda abierta
+  - id: d
+    texto: No se deshace; para ello hay que usar rollbackFor
+  correctas:
+  - d
+  explicacion: Por defecto, Spring solo deshace ante RuntimeException y Error.
+  distractores:
+    a: Solo las no comprobadas la deshacen por defecto.
+    b: Spring no hace esa conversión.
+    c: Se cierra al salir del método.
+  referencia: https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html
+- id: R07-028
+  dominio: 2
+  tarea: '4.3'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Cómo se evita el problema de la autoinvocación con @Transactional?
+  opciones:
+  - id: a
+    texto: Anotar el método que se llama desde fuera del bean
+  - id: b
+    texto: Mover el método transaccional a otro bean e inyectarlo
+  - id: c
+    texto: Hacer el método private
+  - id: d
+    texto: Añadir @Transactional en el repositorio y ya está
+  - id: e
+    texto: Llamarlo dos veces
+  correctas:
+  - a
+  - b
+  explicacion: La transacción debe empezar en una llamada que pase por el proxy.
+  distractores:
+    c: Un método privado tampoco pasa por el proxy.
+    d: Cada save tendría su propia transacción, y el primero no se desharía.
+    e: No cambia nada.
+  referencia: https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html
+- id: R07-029
+  dominio: 2
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿En qué capa se pone normalmente @Transactional?
+  opciones:
+  - id: a
+    texto: En el controlador
+  - id: b
+    texto: En el servicio, que sabe qué operaciones forman una unidad
+  - id: c
+    texto: En la entidad
+  - id: d
+    texto: En el application.yml
+  correctas:
+  - b
+  explicacion: El servicio orquesta los casos de uso, y cada caso de uso suele ser una unidad transaccional.
+  distractores:
+    a: El controlador solo traduce HTTP.
+    c: Las entidades no delimitan transacciones.
+    d: Las transacciones se declaran en el código.
+  referencia: https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html
+- id: R07-030
+  dominio: 2
+  tarea: '5.1'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada prueba con la anotación más adecuada.
+  prompts:
+  - id: '1'
+    texto: Que POST /productos con un nombre vacío responde 400
+  - id: '2'
+    texto: Que una consulta derivada devuelve los productos en el orden correcto
+  - id: '3'
+    texto: Que un fallo a mitad de un caso de uso deshace lo guardado
+  opciones:
+  - id: a
+    texto: '@WebMvcTest'
+  - id: b
+    texto: '@DataJpaTest'
+  - id: c
+    texto: '@SpringBootTest'
+  - id: d
+    texto: '@JsonTest'
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: La validación es de la capa web, la consulta de la capa de datos, y la transacción necesita el servicio real
+    con su proxy y la base de datos.
+  distractores:
+    d: Prueba solo la serialización JSON.
+  referencia: https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html
+- id: R07-031
+  dominio: 2
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En una prueba con @WebMvcTest, ¿para qué sirve @MockitoBean Catalogo catalogo?
+  opciones:
+  - id: a
+    texto: Para usar el Catalogo real con la base de datos
+  - id: b
+    texto: Para generar datos de prueba
+  - id: c
+    texto: Para desactivar el controlador
+  - id: d
+    texto: Para sustituir el bean Catalogo por un doble de Mockito y probar solo la capa web
+  correctas:
+  - d
+  explicacion: '@WebMvcTest no crea los servicios; el doble ocupa su lugar y se programa con given(...).'
+  distractores:
+    a: El objetivo es aislar la capa web.
+    b: Programa respuestas, no genera datos.
+    c: El controlador es lo que se prueba.
+  referencia: https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html
+- id: R07-032
+  dominio: 2
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: El servicio Catalogo tiene el error de autoinvocación con @Transactional. ¿Qué prueba lo detecta?
+  opciones:
+  - id: a
+    texto: Una de @SpringBootTest que provoca el fallo y cuenta las filas
+  - id: b
+    texto: Una unitaria con el repositorio sustituido por un doble
+  - id: c
+    texto: Una de @WebMvcTest con Catalogo sustituido por un doble
+  - id: d
+    texto: Ninguna
+  correctas:
+  - a
+  explicacion: El problema está en el proxy y la base de datos reales; solo una prueba con el contexto completo lo muestra.
+    Así se detectó en el tema.
+  distractores:
+    b: Sin Spring no hay proxy, y el doble no guarda nada.
+    c: El servicio es un doble; no hay proxy ni transacción.
+    d: La prueba de integración lo detectó.
+  referencia: https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html
+- id: R07-033
+  dominio: 2
+  tarea: '5.3'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Por defecto, ¿qué endpoints de Actuator expone Spring Boot por HTTP?
+  opciones:
+  - id: a
+    texto: Todos
+  - id: b
+    texto: Solo health
+  - id: c
+    texto: Ninguno
+  - id: d
+    texto: health, env y heapdump
+  correctas:
+  - b
+  explicacion: La documentación indica que por defecto solo se expone health, porque los endpoints pueden contener información
+    sensible.
+  distractores:
+    a: Sería peligroso.
+    c: health está expuesto.
+    d: env y heapdump son sensibles y no se exponen por defecto.
+  referencia: https://docs.spring.io/spring-boot/reference/actuator/endpoints.html
+- id: R07-034
+  dominio: 2
+  tarea: '5.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con management.endpoints.web.exposure.include=health,info, ¿qué respondió GET /actuator/env en la prueba?
+  opciones:
+  - id: a
+    texto: 200 con las variables de entorno
+  - id: b
+    texto: '401'
+  - id: c
+    texto: 404, porque no está expuesto
+  - id: d
+    texto: '500'
+  correctas:
+  - c
+  explicacion: Solo se exponen los endpoints de la lista; el resto no existe por HTTP.
+  distractores:
+    a: env no está en la lista.
+    b: No hay seguridad configurada; simplemente no existe.
+    d: No es un error del servidor.
+  referencia: https://docs.spring.io/spring-boot/reference/actuator/endpoints.html
+- id: R07-035
+  dominio: 2
+  tarea: '5.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué rutas de Actuator encajan con las sondas de Kubernetes?
+  opciones:
+  - id: a
+    texto: /actuator/env y /actuator/beans
+  - id: b
+    texto: /actuator/heapdump
+  - id: c
+    texto: /actuator/metrics
+  - id: d
+    texto: /actuator/health/liveness y /actuator/health/readiness
+  correctas:
+  - d
+  explicacion: Los grupos liveness y readiness de health reflejan los estados de disponibilidad de la aplicación. La respuesta
+    de /actuator/health los listó.
+  distractores:
+    a: Muestran configuración y beans, no la salud.
+    b: Es un volcado de memoria, y sensible.
+    c: Son métricas, no sondas.
+  referencia: https://docs.spring.io/spring-boot/reference/actuator/endpoints.html
+- id: R07-036
+  dominio: 2
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Spring Boot 4, ¿en qué paquete está @WebMvcTest?
+  opciones:
+  - id: a
+    texto: org.springframework.boot.webmvc.test.autoconfigure
+  - id: b
+    texto: org.springframework.web.test
+  - id: c
+    texto: org.junit.jupiter.api
+  - id: d
+    texto: org.springframework.boot.test.autoconfigure.web.servlet
+  correctas:
+  - a
+  explicacion: Con la modularización de Spring Boot 4, cada módulo usa su propio paquete; la clase se encontró en el JAR de
+    spring-boot-webmvc-test 4.1.2.
+  distractores:
+    b: No existe ese paquete.
+    c: Es el paquete de JUnit.
+    d: Era su paquete en Spring Boot 3.
+  referencia: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide
+- id: R07-037
+  dominio: 2
+  tarea: '2.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el record para vincular las propiedades tienda.* y validarlas.
+  codigo:
+    lenguaje: java
+    fuente: |
+      @[[1]]
+      @[[2]]("tienda")
+      public record TiendaProperties(@NotBlank String moneda, @PositiveOrZero BigDecimal envioGratisDesde) {}
+  huecos:
+  - id: '1'
+    respuestas:
+    - Validated
+  - id: '2'
+    respuestas:
+    - ConfigurationProperties
+  explicacion: '@ConfigurationProperties vincula el prefijo y @Validated activa la validación de las anotaciones.'
+  referencia: https://docs.spring.io/spring-boot/reference/features/external-config.html
+- id: R07-038
+  dominio: 2
+  tarea: '3.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el manejador para devolver 404 en formato Problem Details.
+  codigo:
+    lenguaje: java
+    fuente: |
+      @[[1]](ProductoNoEncontrado.class)
+      public ProblemDetail noEncontrado(ProductoNoEncontrado e) {
+          return ProblemDetail.forStatusAndDetail(HttpStatus.[[2]], e.getMessage());
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - ExceptionHandler
+  - id: '2'
+    respuestas:
+    - NOT_FOUND
+  explicacion: El manejador traduce la excepción de dominio al código HTTP. En la prueba devolvió 404 con detail "No existe
+    el producto 99".
+  referencia: https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html
+- id: R07-039
+  dominio: 2
+  tarea: '4.1'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa el repositorio de productos con clave Long.
+  codigo:
+    lenguaje: java
+    fuente: |
+      public interface ProductoRepository extends [[1]]<Producto, [[2]]> {
+          List<Producto> findByNombre(String nombre);
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - JpaRepository
+  - id: '2'
+    respuestas:
+    - Long
+  explicacion: JpaRepository recibe el tipo de la entidad y el de su clave.
+  referencia: https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html
+- id: R07-040
+  dominio: 2
+  tarea: '5.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la prueba para comprobar el 404.
+  codigo:
+    lenguaje: java
+    fuente: |
+      given(catalogo.buscar(99)).willThrow(new ProductoNoEncontrado(99));
+      assertThat(mvc.[[1]]().uri("/productos/99")).hasStatus(HttpStatus.[[2]]);
+  huecos:
+  - id: '1'
+    respuestas:
+    - get
+  - id: '2'
+    respuestas:
+    - NOT_FOUND
+  explicacion: MockMvcTester construye la petición y permite aserciones de AssertJ sobre la respuesta.
+  referencia: https://docs.spring.io/spring-framework/reference/testing/mockmvc/assertj.html

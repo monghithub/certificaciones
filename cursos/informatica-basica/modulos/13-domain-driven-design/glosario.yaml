@@ -1,0 +1,110 @@
+- id: ddd
+  termino: Domain-Driven Design
+  alias:
+  - DDD
+  - diseño guiado por el dominio
+  categoria: tecnica
+  definicion: Enfoque de Eric Evans en su libro de 2004 que centra el diseño del software en un modelo del dominio del negocio,
+    construido junto con los expertos y expresado en su lenguaje.
+  referencia: https://martinfowler.com/bliki/DomainDrivenDesign.html
+- id: lenguaje-ubicuo
+  termino: Lenguaje ubicuo
+  alias:
+  - ubiquitous language
+  categoria: concepto
+  definicion: Vocabulario común y preciso que comparten expertos del negocio y desarrolladores dentro de un contexto, y que
+    aparece tal cual en el código.
+  referencia: https://martinfowler.com/bliki/UbiquitousLanguage.html
+- id: subdominio
+  termino: Subdominio
+  alias:
+  - dominio central
+  - core domain
+  - subdominio genérico
+  - subdominio de soporte
+  categoria: concepto
+  definicion: Parte del negocio. El central es lo que diferencia a la empresa y merece el mejor diseño; los de soporte y genéricos
+    se resuelven de forma más sencilla o se compran.
+  referencia: https://www.domainlanguage.com/ddd/reference/
+- id: contexto-delimitado
+  termino: Contexto delimitado
+  alias:
+  - bounded context
+  categoria: tecnica
+  definicion: Límite dentro del cual un modelo y su lenguaje son coherentes; la misma palabra puede significar cosas distintas
+    en contextos distintos.
+  referencia: https://martinfowler.com/bliki/BoundedContext.html
+- id: mapa-de-contextos
+  termino: Mapa de contextos
+  alias:
+  - context map
+  categoria: tecnica
+  definicion: Representación de los contextos delimitados de un sistema y de las relaciones entre ellos (socios, núcleo compartido,
+    cliente-proveedor, conformista, capa anticorrupción…).
+  referencia: https://github.com/ddd-crew/context-mapping
+- id: agregado
+  termino: Agregado
+  alias:
+  - aggregate
+  - raíz del agregado
+  categoria: tecnica
+  definicion: Grupo de objetos del dominio que se trata como una unidad de consistencia, con una raíz que es el único punto
+    de acceso y que garantiza sus invariantes. Se carga y se guarda entero.
+  referencia: https://martinfowler.com/bliki/DDD_Aggregate.html
+- id: invariante
+  termino: Invariante
+  alias:
+  - regla de consistencia
+  categoria: concepto
+  definicion: Regla del negocio que debe cumplirse siempre dentro de un agregado, como «el total de un pedido no supera 1000
+    €».
+  referencia: https://martinfowler.com/bliki/DDD_Aggregate.html
+- id: evento-dominio
+  termino: Evento de dominio
+  alias:
+  - domain event
+  categoria: tecnica
+  definicion: Hecho relevante para el negocio que ya ha ocurrido (PedidoConfirmado), emitido por un agregado para que otras
+    partes reaccionen.
+  referencia: https://martinfowler.com/eaaDev/DomainEvent.html
+- id: repositorio-ddd
+  termino: Repositorio
+  alias:
+  - repository
+  categoria: tecnica
+  definicion: Abstracción con aspecto de colección para obtener y guardar agregados completos, uno por tipo de agregado.
+  referencia: https://www.domainlanguage.com/ddd/reference/
+- id: servicio-dominio
+  termino: Servicio de dominio
+  alias:
+  - domain service
+  categoria: tecnica
+  definicion: Operación del dominio que no pertenece de forma natural a ninguna entidad ni objeto valor, como calcular un
+    precio que depende de varios agregados.
+  referencia: https://www.domainlanguage.com/ddd/reference/
+- id: modelo-anemico
+  termino: Modelo anémico
+  alias:
+  - anemic domain model
+  categoria: concepto
+  definicion: Antipatrón en el que los objetos del dominio solo tienen datos y getters y setters, y toda la lógica está en
+    servicios externos que pueden saltarse las reglas.
+  referencia: https://martinfowler.com/bliki/AnemicDomainModel.html
+- id: capa-anticorrupcion
+  termino: Capa anticorrupción
+  alias:
+  - anticorruption layer
+  - ACL
+  categoria: tecnica
+  definicion: Capa de traducción entre el modelo propio y el de otro sistema, para que los conceptos ajenos no contaminen
+    el dominio.
+  referencia: https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer
+- id: concurrencia-optimista
+  termino: Concurrencia optimista
+  alias:
+  - optimistic locking
+  - versión
+  categoria: tecnica
+  definicion: Detectar escrituras concurrentes sobre un agregado comparando la versión leída con la guardada, y rechazar la
+    que llegue tarde.
+  referencia: https://martinfowler.com/bliki/DDD_Aggregate.html

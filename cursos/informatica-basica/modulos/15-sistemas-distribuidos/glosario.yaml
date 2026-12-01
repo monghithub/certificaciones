@@ -1,0 +1,115 @@
+- id: fallo-parcial
+  termino: Fallo parcial
+  alias:
+  - fallos parciales
+  categoria: concepto
+  definicion: Una parte del sistema falla mientras el resto sigue funcionando. Quien espera una respuesta no puede distinguir
+    un nodo caído de uno lento o de una red que pierde mensajes.
+  referencia: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
+- id: clave-de-idempotencia
+  termino: Clave de idempotencia
+  alias:
+  - idempotency key
+  categoria: tecnica
+  definicion: Identificador que el cliente manda con cada operación y repite en los reintentos, para que el servidor reconozca
+    la repetición y no la aplique dos veces.
+  referencia: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
+- id: reloj-monotonico
+  termino: Reloj monótono
+  alias:
+  - monotonic
+  - time.monotonic
+  categoria: concepto
+  definicion: Reloj que solo avanza, sin saltos por ajustes de hora. Sirve para medir duraciones y timeouts; no dice la hora
+    del día.
+  referencia: https://docs.python.org/3/library/time.html
+- id: reloj-de-lamport
+  termino: Reloj de Lamport
+  alias:
+  - relojes lógicos
+  - reloj lógico
+  categoria: concepto
+  definicion: Contador que cada proceso incrementa en cada evento y que, al recibir un mensaje, salta por encima del valor
+    recibido. Si un evento causa otro, el primero tiene un valor menor.
+  referencia: https://lamport.azurewebsites.net/pubs/time-clocks.pdf
+- id: ultima-escritura-gana
+  termino: Última escritura gana
+  alias:
+  - last write wins
+  - LWW
+  categoria: tecnica
+  definicion: Resolver escrituras en conflicto quedándose con la de marca de tiempo mayor. Con relojes desajustados puede
+    descartar la escritura que de verdad fue posterior.
+  referencia: https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html
+- id: quorum
+  termino: Quórum
+  alias:
+  - quórums
+  - mayoría
+  - R + W > N
+  categoria: concepto
+  definicion: Número mínimo de réplicas que deben responder. Si las escrituras esperan a W réplicas y las lecturas consultan
+    R, con R + W > N toda lectura toca al menos una réplica con la última escritura.
+  referencia: https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf
+- id: linealizabilidad
+  termino: Linealizabilidad
+  alias:
+  - linearizable
+  - lectura linealizable
+  categoria: concepto
+  definicion: Garantía de que el sistema se comporta como una sola copia, y cada lectura ve la última escritura confirmada.
+    Es la consistencia más fuerte para un solo objeto.
+  referencia: https://jepsen.io/consistency
+- id: consenso
+  termino: Consenso
+  categoria: concepto
+  definicion: Que varios nodos acuerden un mismo valor, o la misma secuencia de operaciones, aunque algunos fallen. Necesita
+    una mayoría disponible.
+  referencia: https://raft.github.io/
+- id: raft
+  termino: Raft
+  alias:
+  - líder
+  - término
+  - term
+  categoria: concepto
+  definicion: Algoritmo de consenso con un líder elegido por mayoría en cada término. El líder replica un registro de operaciones
+    y una entrada se confirma cuando la tiene la mayoría. Lo usan etcd y Consul.
+  referencia: https://raft.github.io/
+- id: lease
+  termino: Lease
+  alias:
+  - concesión
+  - arrendamiento
+  categoria: concepto
+  definicion: Derecho con caducidad que hay que renovar. Si el dueño deja de renovarlo, porque cayó o quedó aislado, caduca
+    y otro puede tomarlo.
+  referencia: https://etcd.io/docs/v3.6/dev-guide/interacting_v3/
+- id: token-de-fencing
+  termino: Token de fencing
+  alias:
+  - fencing token
+  - fencing
+  categoria: tecnica
+  definicion: Número que crece cada vez que se concede un cerrojo. El recurso protegido rechaza las peticiones con un número
+    menor que el último visto, de modo que un antiguo dueño que se creía con el cerrojo no puede escribir.
+  referencia: https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html
+- id: particion-de-red
+  termino: Partición de red
+  alias:
+  - partición
+  - split brain
+  categoria: concepto
+  definicion: La red se divide y unos nodos no pueden hablar con otros, aunque todos sigan funcionando. En etcd solo el lado
+    con mayoría sigue aceptando escrituras.
+  referencia: https://etcd.io/docs/v3.6/op-guide/failures/
+- id: hashing-consistente
+  termino: Hashing consistente
+  alias:
+  - consistent hashing
+  - anillo
+  - nodos virtuales
+  categoria: tecnica
+  definicion: Reparto de claves en un anillo de hash en el que, al añadir o quitar un nodo, solo se mueven las claves de su
+    tramo. Con nodos virtuales el reparto queda equilibrado.
+  referencia: https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf

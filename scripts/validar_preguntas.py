@@ -15,6 +15,7 @@ from jsonschema import Draft202012Validator
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
+from curso.correccion import HUECO  # noqa: E402
 from curso import diagramas, glosario, simulacro as composicion  # noqa: E402
 from curso.manifiesto import Manifiesto, descubrir  # noqa: E402
 
@@ -86,6 +87,13 @@ def comprobar_pregunta(p: dict, curso: Manifiesto, tareas: dict[int, set[str]], 
         errs.append("ids de opciones duplicados")
     if len(pro) != len(p.get("prompts") or []):
         errs.append("ids de prompts duplicados")
+    if tipo == "completar":  # los marcadores [[n]] y los huecos coinciden uno a uno y en orden
+        marcas = HUECO.findall((p.get("codigo") or {}).get("fuente", ""))
+        huecos = ids_de(p.get("huecos"))
+        if marcas != huecos or huecos != [str(k) for k in range(1, len(huecos) + 1)]:
+            errs.append(f"los marcadores del código {marcas} no coinciden con los huecos {huecos}, numerados 1, 2, 3… en orden")
+        if not repaso:
+            errs.append("el tipo completar solo se admite en bancos de repaso")
     if tipo in ("multiple_choice", "multiple_response", "ordering"):
         faltan = [c for c in cor if c not in opc]
         if faltan:
@@ -130,7 +138,7 @@ def comprobar_pregunta(p: dict, curso: Manifiesto, tareas: dict[int, set[str]], 
         d = None
     if isinstance(d, int) and d not in curso.dominios:
         errs.append(f"dominio {d} no declarado en curso.yaml de {curso.slug}")
-    elif isinstance(t, str) and isinstance(d, int):
+    elif isinstance(t, str) and isinstance(d, int) and (curso.carpeta / "fuentes").is_dir():  # sin guía oficial no hay trazabilidad
         if not t.startswith(f"{d}."):
             errs.append(f"tarea '{t}' no pertenece al dominio {d}")
         elif d in tareas and t not in tareas[d]:
@@ -303,7 +311,8 @@ def validar(raiz: Path, minimos: bool = True, cursos: list[str] | None = None, i
         manifiestos = {k: v for k, v in manifiestos.items() if k in cursos}
     for curso in manifiestos.values():
         e, a, r = _validar_curso(raiz, curso, validador, minimos, info)
-        errores += e + glosario.validar(curso.carpeta, raiz / "schemas") + diagramas.validar(curso.carpeta, raiz / "schemas")
+        errores += e + glosario.validar(curso.carpeta, raiz / "schemas") + diagramas.validar(
+            curso.carpeta, raiz / "schemas", estilo=(curso.carpeta / "fuentes").is_dir())
         avisos += a
         resumen.update(r)
     return errores, avisos, resumen

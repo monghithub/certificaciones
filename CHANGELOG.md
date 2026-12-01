@@ -2,6 +2,34 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [Sin publicar]
+
+### Añadido
+
+- **Laboratorio de Firecracker** (2026-11-30): lección 8 de «Virtualización y aislamiento», un manual paso a paso (VM que encapsula el laboratorio, anfitrión, ficheros, arranque, red, límites, vsock, MMDS, instantáneas, jailer y limpieza) con 9 preguntas de repaso y 3 términos de glosario. **Sin ejecutar**: escrito a partir de la documentación oficial de la versión 1.18.
+- **Tema «Virtualización y aislamiento» en «Informática Básica»** (2026-11-30): 7 lecciones con comparativas (núcleos y microkernels, máquinas virtuales, contenedores por dentro, microVM y Firecracker, gVisor y Kata, WebAssembly), 56 preguntas de repaso, 8 diagramas y seis prácticas ejecutadas. Kata y RuntimeClass quedan sin ejecutar.
+- **Biblioteca de conocimiento unificada en la consola** (2026-11-28): preguntas de tipo «completar» (huecos en el código) en repaso, lectura, resultado, dudas y CLI, con los 126 ejercicios que faltaban y otro que no cumplía el esquema (1 629 preguntas de repaso); 46 autores citados, pulsables en las lecciones, con biografía, enlaces y foto solo si su licencia es libre.
+- **Curso «Informática Básica» importado de la biblioteca de conocimiento** (2026-11-28): `scripts/importar_conocimiento.py` convierte `conocimiento/src/temas` en `cursos/informatica-basica`, sin reescribir el contenido. Cada área es un dominio (9), cada tema un módulo (36, agrupados por área en el índice) y cada lección una sección con su teoría, sus diagramas y sus cajas pulsables (179 lecciones, 130 diagramas). Los ejercicios pasan al banco de repaso de su módulo (1 315 preguntas; se omiten los 126 de tipo «completar», que la consola no tiene, 3 repetidos entre temas y 1 que no cumple el esquema) y los glosarios de los temas se unen en el del curso (499 términos; los repetidos se fusionan y los diagramas que los citan se redirigen). Sustituye a la migración anterior, que concatenaba las lecciones y dejaba el contenido sin formato.
+- **Secciones en subcarpetas del módulo** con el título de su encabezado principal y `tema.yaml` opcional en el módulo (título y área para agrupar el índice).
+- **Fragmento de código en las preguntas** (`codigo: {lenguaje, fuente}` en el esquema): se muestra en el test, en «Ponme a prueba», en el resultado y en las dudas.
+- **Cajas pulsables en diagramas de clases, estados, ER y secuencia**, no solo en los flowchart.
+- **Curso «Google Cloud Generative AI Leader»**: guía oficial transcrita (61 objetivos), 4 módulos con teoría y trampas, 61 preguntas de examen, 36 de repaso y glosario. Sin simulacro todavía.
+- **Curso «Microsoft Azure AI Fundamentals (AI-901)»**: guía oficial transcrita (29 objetivos, vigentes desde el 15-04-2026), 2 módulos con teoría y trampas, laboratorio en contenedor, 29 preguntas de examen, 20 de repaso y glosario. Sin simulacro todavía.
+- **Cinco temas nuevos en «Informática Básica»**: Contexto de código para agentes, Agentes y MCP, Seguridad de la IA, FinOps e Ingeniería de plataformas (23 lecciones), con prácticas en contenedor. El importador anexa a cada lección sus ejemplos, errores y práctica, y conserva el número de los temas existentes.
+- **Guía de estudio** (`/c/<curso>/guia`, enlace «Guía de estudio» en el menú): árbol de los temas según sus requisitos (`requisitos` en `tema.yaml`, que el importador toma de la biblioteca). Una rama por grupo de temas relacionados, con color por nivel y cajas pulsables (resumen, requisitos y enlace a la primera lección), y la lista de temas independientes. En Informática Básica: 3 ramas (22, 3 y 4 temas, 28 relaciones) y 7 temas independientes. Solo aparece en los cursos con requisitos.
+
+### Corregido
+
+- **Fichas de glosario de otro tema en «Informática Básica»** (2026-11-30): al unir los glosarios, palabras corrientes abrían fichas ajenas («anfitrión» → MCP, «nodo» → grafo) y de los ids repetidos solo quedaba una definición («LSP» abría *Liskov* y «puerto» de red, el de arquitectura hexagonal). Cada módulo importado conserva su `glosario.yaml`; sus lecciones y diagramas usan sus términos y, de sus requisitos, solo el término principal. La página «Glosario» sigue reuniendo todos.
+- **Cambiar de usuario con acceso libre** (2026-11-30): el menú de usuario ocultaba «Salir» y `/login` devolvía siempre al usuario libre, así que no se podía entrar con otra cuenta. Ahora hay «Cambiar de usuario» y la página de acceso es accesible.
+- **Estilos del contenido perdidos con Tailwind** (`app/static/contenido.css`): diagramas (colores, flechas, cajas), conceptos del glosario, modal, pestañas, preguntas y tipografía de la teoría (listas, títulos, tablas y código), en claro y oscuro. Los diagramas dentro de una tarjeta ya no se encogen a 300 px.
+- **Cabecera y menú**: el menú móvil y el tema no funcionaban por la política de seguridad (scripts en línea); los iconos del menú no se veían; el tema de DaisyUI sigue al de la consola; «Salir» vuelve a ser un formulario con CSRF y no aparece con el acceso libre; el modal de conceptos recupera su estructura. «Mapa» solo aparece en los cursos con servicios.
+- **Página de tests**: vuelve la versión completa (preguntas de los libros, explicación y avisos del simulacro) y solo muestra los pasos que tiene cada curso.
+- **«Preguntar a Claude»**: el filtro de ámbito solo admitía vocabulario de AWS y rechazaba dudas como «¿por qué la B no es la correcta?» («corre» dentro de «correcta»). Ahora valida contra la pregunta consultada y el glosario del curso, y las órdenes solo al inicio de la frase. La caché de respuestas queda por curso, pregunta y estado (sin responder no reutiliza respuestas que revelen la solución) y en el directorio del trabajador. El mensaje de sistema ya no presenta todos los cursos como la certificación de AWS.
+- **Validadores**: la trazabilidad de tareas con la guía oficial y el estilo de diagramas del proyecto (emoji, clases y solo flowchart) se exigen a los cursos con `fuentes/`; las cajas pueden enlazar a secciones en subcarpeta; la flecha `-.-x` ya no crea una caja fantasma.
+- **Diagramas sin cajas pulsables al azar**: con `hx-boost`, la consola se inicia dos veces al cargar y la primera tanda de Mermaid daba por listos diagramas que la segunda aún dibujaba; en páginas con varios diagramas, alguno quedaba sin cajas pulsables. Ahora cada tanda prepara solo los suyos.
+- **Pruebas**: los 75 fallos que había en `main` tras el rediseño quedan resueltos (1 447 pruebas en verde).
+
 ## [1.0.0] - 2026-11-22
 
 Versión estable: curso **completo AIF-C01**, todas las iteraciones implementadas, contenido y consola verificados contra documentación oficial de AWS. Simulacro rotatorio operativo, revisiones con libros de estudio integradas, «Preguntar a Claude» implementado y desplegado en producción.

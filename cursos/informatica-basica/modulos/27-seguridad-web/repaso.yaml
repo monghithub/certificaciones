@@ -1,0 +1,1004 @@
+- id: R27-001
+  dominio: 6
+  tarea: '1.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué categoría encabeza el OWASP Top 10:2025?
+  opciones:
+  - id: a
+    texto: Inyección
+  - id: b
+    texto: Control de acceso roto
+  - id: c
+    texto: Fallos criptográficos
+  - id: d
+    texto: Configuración incorrecta
+  correctas:
+  - b
+  explicacion: A01:2025 es Broken Access Control, que además incorpora SSRF y CSRF.
+  distractores:
+    a: Es la A05 en 2025.
+    c: Es la A04.
+    d: Es la A02.
+  referencia: https://owasp.org/Top10/2025/
+- id: R27-002
+  dominio: 6
+  tarea: '1.1'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué categorías son nuevas o se han ampliado en el Top 10:2025?
+  opciones:
+  - id: a
+    texto: Fallos en la cadena de suministro de software (A03)
+  - id: b
+    texto: Mala gestión de condiciones excepcionales (A10)
+  - id: c
+    texto: Inyección SQL como categoría propia
+  - id: d
+    texto: Uso de Internet Explorer
+  - id: e
+    texto: Desbordamientos de búfer
+  correctas:
+  - a
+  - b
+  explicacion: A03 amplía la antigua categoría de componentes vulnerables a toda la cadena de suministro, y A10 es nueva en
+    2025.
+  distractores:
+    c: La inyección SQL sigue dentro de A05 Injection.
+    d: No es una categoría.
+    e: No figura en la lista web.
+  referencia: https://owasp.org/Top10/2025/A10_2025-Mishandling_of_Exceptional_Conditions/
+- id: R27-003
+  dominio: 6
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El formulario oculta el botón Borrar a quien no es administrador. ¿Protege eso la operación?
+  opciones:
+  - id: a
+    texto: Sí, porque el usuario no ve el botón
+  - id: b
+    texto: Sí, si además se valida con JavaScript
+  - id: c
+    texto: Solo en móviles
+  - id: d
+    texto: No; cualquiera puede enviar la petición directamente, así que el servidor debe comprobar el permiso
+  correctas:
+  - d
+  explicacion: Lo que hace el navegador es comodidad; la seguridad se comprueba en el servidor.
+  distractores:
+    a: La petición se puede construir sin el botón.
+    b: El código del navegador lo controla el usuario.
+    c: Afecta a cualquier cliente.
+  referencia: https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/
+- id: R27-004
+  dominio: 6
+  tarea: '1.2'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada principio con su ejemplo.
+  prompts:
+  - id: '1'
+    texto: Mínimo privilegio
+  - id: '2'
+    texto: Denegar por defecto
+  - id: '3'
+    texto: Defensa en profundidad
+  - id: '4'
+    texto: No confiar en la entrada
+  opciones:
+  - id: a
+    texto: El servicio de informes usa un usuario de base de datos de solo lectura
+  - id: b
+    texto: Si una ruta no tiene una regla de acceso, se rechaza
+  - id: c
+    texto: Escapar la salida y, además, enviar una cabecera CSP
+  - id: d
+    texto: Tratar el parámetro q como dato en una consulta parametrizada
+  - id: e
+    texto: Guardar las contraseñas en un fichero oculto
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: Son los principios que sostienen casi todas las categorías del Top 10.
+  distractores:
+    e: Ocultar no es proteger.
+  referencia: https://owasp.org/Top10/2025/
+- id: R27-005
+  dominio: 6
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: La tienda acepta el precio que envía el navegador al pagar. ¿Qué tipo de fallo es?
+  opciones:
+  - id: a
+    texto: Un error de rendimiento
+  - id: b
+    texto: 'Diseño inseguro: el sistema confía en un dato que el cliente controla'
+  - id: c
+    texto: Un fallo criptográfico
+  - id: d
+    texto: No es un fallo
+  correctas:
+  - b
+  explicacion: Es un fallo de diseño (A06) que ninguna revisión de código detecta si nadie se pregunta qué puede manipular
+    el cliente.
+  distractores:
+    a: Es de seguridad.
+    c: No interviene ningún cifrado.
+    d: Un atacante pagaría lo que quisiera.
+  referencia: https://owasp.org/Top10/2025/A06_2025-Insecure_Design/
+- id: R27-006
+  dominio: 6
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cuándo se hace el modelado de amenazas?
+  opciones:
+  - id: a
+    texto: Solo en auditorías anuales
+  - id: b
+    texto: Después de un ataque
+  - id: c
+    texto: Al diseñar, preguntando qué puede salir mal y quién querría abusar del sistema
+  - id: d
+    texto: Solo en proyectos grandes
+  correctas:
+  - c
+  explicacion: Detectar un fallo de diseño antes de construir es mucho más barato que después.
+  distractores:
+    a: Es demasiado esporádico.
+    b: Llega tarde.
+    d: Se adapta al tamaño del proyecto, pero conviene en cualquiera.
+  referencia: https://owasp.org/Top10/2025/A06_2025-Insecure_Design/
+- id: R27-007
+  dominio: 6
+  tarea: '1.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En el Top 10:2025, ¿dónde está la falsificación de peticiones del lado del servidor (SSRF)?
+  opciones:
+  - id: a
+    texto: Es la A10
+  - id: b
+    texto: Ha desaparecido
+  - id: c
+    texto: En A05, inyección
+  - id: d
+    texto: Dentro de A01, control de acceso roto
+  correctas:
+  - d
+  explicacion: La página de A01:2025 incluye SSRF (CWE-918) y CSRF (CWE-352) entre sus CWE.
+  distractores:
+    a: A10 es la mala gestión de condiciones excepcionales.
+    b: Sigue en la lista, dentro de A01.
+    c: No está en inyección.
+  referencia: https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/
+- id: R27-008
+  dominio: 6
+  tarea: '1.3'
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada momento del desarrollo con una práctica de seguridad.
+  prompts:
+  - id: '1'
+    texto: Diseño
+  - id: '2'
+    texto: Integración continua
+  - id: '3'
+    texto: Producción
+  opciones:
+  - id: a
+    texto: Modelado de amenazas
+  - id: b
+    texto: Análisis de dependencias vulnerables y de secretos
+  - id: c
+    texto: Registro de eventos de seguridad y alertas
+  - id: d
+    texto: Desactivar las pruebas
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: La seguridad acompaña todo el ciclo, no solo el final.
+  distractores:
+    d: No es una práctica de seguridad.
+  referencia: https://owasp.org/www-project-application-security-verification-standard/
+- id: R27-009
+  dominio: 6
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Ana, autenticada, pide GET /v/pedidos/2, que es de Luis. ¿Qué respondió la ruta vulnerable?
+  opciones:
+  - id: a
+    texto: '401'
+  - id: b
+    texto: Los datos del pedido de Luis, con un total de 350
+  - id: c
+    texto: '404'
+  - id: d
+    texto: '403'
+  correctas:
+  - b
+  explicacion: La ruta comprueba que hay sesión, pero no de quién es el pedido. Es una IDOR.
+  distractores:
+    a: Ana está autenticada.
+    c: El pedido existe y no se filtra por propietario.
+    d: La ruta no comprueba permisos.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+- id: R27-010
+  dominio: 6
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Basta con usar UUID aleatorios en lugar de ids consecutivos para evitar una IDOR?
+  opciones:
+  - id: a
+    texto: Sí, porque nadie los puede adivinar
+  - id: b
+    texto: Sí, si además se cifran
+  - id: c
+    texto: No; dificultan adivinarlos, pero un UUID filtrado sigue dando acceso si el servidor no comprueba la propiedad
+  - id: d
+    texto: Solo en APIs REST
+  correctas:
+  - c
+  explicacion: Los identificadores aparecen en enlaces, registros y capturas. La comprobación de propiedad es imprescindible.
+  distractores:
+    a: Pueden filtrarse.
+    b: Cifrarlos tampoco comprueba permisos.
+    d: Afecta a cualquier interfaz.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+- id: R27-011
+  dominio: 6
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué la ruta segura responde 404, y no 403, cuando el pedido es de otro?
+  opciones:
+  - id: a
+    texto: Por error
+  - id: b
+    texto: Porque 403 no existe en HTTP
+  - id: c
+    texto: Porque es más rápido
+  - id: d
+    texto: Para no confirmar que ese pedido existe
+  correctas:
+  - d
+  explicacion: Un 403 revela que el recurso existe y permite enumerarlos.
+  distractores:
+    a: Es intencionado.
+    b: 403 existe.
+    c: No cambia la velocidad.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+- id: R27-012
+  dominio: 6
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué devolvió GET /v/previsualizar?url=http://127.0.0.1:18202/admin?
+  opciones:
+  - id: a
+    texto: El contenido del panel interno, con sus claves
+  - id: b
+    texto: Un error, porque es una dirección interna
+  - id: c
+    texto: Una página vacía
+  - id: d
+    texto: '400'
+  correctas:
+  - a
+  explicacion: El servidor alcanza servicios internos que el atacante no ve. Es una SSRF.
+  distractores:
+    b: La ruta vulnerable no comprueba el destino.
+    c: Devolvió el texto del panel.
+    d: Eso hizo la ruta corregida.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
+- id: R27-013
+  dominio: 6
+  tarea: '2.3'
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: ¿Qué medidas protegen una función que descarga URL indicadas por el usuario?
+  opciones:
+  - id: a
+    texto: Una lista de dominios y esquemas permitidos
+  - id: b
+    texto: No seguir redirecciones
+  - id: c
+    texto: Limitar por red a dónde puede conectar el servidor
+  - id: d
+    texto: Una lista de direcciones prohibidas como 127.0.0.1
+  - id: e
+    texto: Ocultar el parámetro url en la interfaz
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Se permite solo lo conocido, se evitan los saltos por redirección y se añade una capa de red.
+  distractores:
+    d: Hay muchas formas de escribir una dirección interna; las listas de prohibidos se esquivan.
+    e: El atacante puede enviar el parámetro directamente.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
+- id: R27-014
+  dominio: 6
+  tarea: '2.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué hace SameSite=Lax en la cookie de sesión frente a CSRF?
+  opciones:
+  - id: a
+    texto: Cifra la cookie
+  - id: b
+    texto: Impide leer la cookie desde JavaScript
+  - id: c
+    texto: Que el navegador no la envíe en peticiones iniciadas desde otros sitios, salvo navegaciones de nivel superior
+  - id: d
+    texto: Obliga a usar HTTPS
+  correctas:
+  - c
+  explicacion: Según MDN, Lax solo la envía entre sitios en navegaciones de nivel superior; fetch, imágenes o iframes de otro
+    sitio no la llevan.
+  distractores:
+    a: No cifra.
+    b: Eso es HttpOnly.
+    d: Eso es Secure.
+  referencia: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie
+- id: R27-015
+  dominio: 6
+  tarea: '2.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una API se autentica solo con un token en la cabecera Authorization. ¿Es vulnerable a CSRF?
+  opciones:
+  - id: a
+    texto: Sí, igual que una que usa cookies
+  - id: b
+    texto: Solo si usa HTTPS
+  - id: c
+    texto: Solo con GET
+  - id: d
+    texto: No por ese mecanismo; el navegador no añade la cabecera Authorization por su cuenta, como sí hace con las cookies
+  correctas:
+  - d
+  explicacion: CSRF se aprovecha de credenciales que el navegador adjunta solo, como las cookies.
+  distractores:
+    a: Depende de cómo se autentique.
+    b: HTTPS no tiene relación con CSRF.
+    c: El método no es lo que decide.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
+- id: R27-016
+  dominio: 6
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué devolvió la búsqueda vulnerable con q igual a ' or 1=1 --?
+  codigo:
+    lenguaje: python
+    fuente: |
+      sql = f"select nombre from productos where oculto = 0 and nombre like '%{q}%'"
+  opciones:
+  - id: a
+    texto: Todos los productos, incluido el prototipo secreto oculto
+  - id: b
+    texto: Un error de sintaxis
+  - id: c
+    texto: Una lista vacía
+  - id: d
+    texto: Solo el libro
+  correctas:
+  - a
+  explicacion: La comilla cierra el texto, or 1=1 hace cierta la condición y -- comenta el resto. El filtro de ocultos se
+    anula.
+  distractores:
+    b: La consulta resultante es válida.
+    c: Es lo que devolvió la versión parametrizada.
+    d: Sería con una búsqueda normal.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+- id: R27-017
+  dominio: 6
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿Qué permitió el ataque con UNION SELECT en el laboratorio?
+  opciones:
+  - id: a
+    texto: Borrar la tabla de productos
+  - id: b
+    texto: Leer los nombres y las claves de la tabla de usuarios desde la búsqueda de productos
+  - id: c
+    texto: Nada, porque UNION no funciona en SQLite
+  - id: d
+    texto: Cambiar el precio de un producto
+  correctas:
+  - b
+  explicacion: UNION añade al resultado filas de otra consulta; la respuesta fue ana:hash-de-ana y luis:hash-de-luis.
+  distractores:
+    a: Ese ataque solo leía.
+    c: Funcionó.
+    d: Fue una lectura.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+- id: R27-018
+  dominio: 6
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Necesitas ordenar por la columna que elija el usuario (nombre o precio). Los marcadores no sirven para nombres
+    de columna. ¿Qué haces?
+  opciones:
+  - id: a
+    texto: Concatenar el valor y escapar las comillas
+  - id: b
+    texto: Confiar en que la interfaz solo ofrece dos opciones
+  - id: c
+    texto: Comprobar el valor contra una lista de columnas permitidas
+  - id: d
+    texto: Usar una expresión regular de caracteres prohibidos
+  correctas:
+  - c
+  explicacion: Lo que no se puede parametrizar se limita a valores conocidos.
+  distractores:
+    a: Escapar a mano no es fiable.
+    b: La petición se puede manipular.
+    d: Las listas de prohibidos se esquivan.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+- id: R27-019
+  dominio: 6
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué devolvió la ruta segura con nombre igual a <script>alert(1)</script>?
+  opciones:
+  - id: a
+    texto: <p>Hola, </p>
+  - id: b
+    texto: <p>Hola, <script>alert(1)</script></p>
+  - id: c
+    texto: Un error 400
+  - id: d
+    texto: <p>Hola, &lt;script&gt;alert(1)&lt;/script&gt;</p>
+  correctas:
+  - d
+  explicacion: html.escape convierte los caracteres especiales en entidades; el navegador muestra el texto en vez de ejecutarlo.
+  distractores:
+    a: No borra el contenido.
+    b: Es la salida de la ruta vulnerable.
+    c: No rechaza la entrada; la muestra de forma segura.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
+- id: R27-020
+  dominio: 6
+  tarea: '3.3'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué construcciones desactivan el escape automático y exigen especial cuidado?
+  opciones:
+  - id: a
+    texto: dangerouslySetInnerHTML en React
+  - id: b
+    texto: th:utext en Thymeleaf
+  - id: c
+    texto: El filtro safe en Jinja2
+  - id: d
+    texto: Mostrar una variable con {{ nombre }} en Jinja2 con el escape activo
+  - id: e
+    texto: Asignar texto con textContent en JavaScript
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Insertan HTML sin escapar. Las otras dos tratan el valor como texto.
+  distractores:
+    d: Escapa por defecto.
+    e: textContent no interpreta HTML.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
+- id: R27-021
+  dominio: 6
+  tarea: '3.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué papel tiene la cabecera Content-Security-Policy default-src 'self'?
+  opciones:
+  - id: a
+    texto: Sustituye al escape de la salida
+  - id: b
+    texto: 'Es una segunda capa: impide ejecutar scripts en línea o de otros orígenes si algo escapa al primer control'
+  - id: c
+    texto: Cifra la página
+  - id: d
+    texto: Evita la inyección SQL
+  correctas:
+  - b
+  explicacion: Es defensa en profundidad; el escape sigue siendo la protección principal.
+  distractores:
+    a: No lo sustituye.
+    c: No cifra nada.
+    d: Actúa en el navegador, no en la base de datos.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html
+- id: R27-022
+  dominio: 6
+  tarea: '3.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué tienen en común la inyección SQL y el XSS?
+  opciones:
+  - id: a
+    texto: Que solo afectan a PHP
+  - id: b
+    texto: Que se evitan con HTTPS
+  - id: c
+    texto: Que un dato de entrada acaba interpretado como código por otro intérprete
+  - id: d
+    texto: Que solo afectan a bases de datos
+  correctas:
+  - c
+  explicacion: La base de datos interpreta SQL y el navegador interpreta HTML y JavaScript. La solución es mantener los datos
+    separados del código.
+  distractores:
+    a: Afectan a cualquier lenguaje.
+    b: HTTPS cifra el transporte, no separa datos y código.
+    d: El XSS afecta al navegador.
+  referencia: https://owasp.org/Top10/2025/A05_2025-Injection/
+- id: R27-023
+  dominio: 6
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En el laboratorio, ¿cuántos intentos por segundo permitía SHA-256 frente a Argon2id en esa máquina?
+  opciones:
+  - id: a
+    texto: Unos 100 frente a unos 50
+  - id: b
+    texto: Los mismos
+  - id: c
+    texto: 27 frente a 4 millones
+  - id: d
+    texto: Unos 4 millones frente a unos 27
+  correctas:
+  - d
+  explicacion: SHA-256 está hecho para ser rápido y Argon2id para ser lento y consumir memoria, unas 150 000 veces más caro
+    por intento.
+  distractores:
+    a: Las cifras medidas son muy distintas.
+    b: La diferencia es enorme.
+    c: Es al revés.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+- id: R27-024
+  dominio: 6
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué dos usuarios con la contraseña secreto tienen hashes Argon2id distintos?
+  opciones:
+  - id: a
+    texto: Porque cada hash incluye una sal aleatoria propia, guardada en el propio hash
+  - id: b
+    texto: Porque se cifran con claves distintas
+  - id: c
+    texto: Por un error
+  - id: d
+    texto: Porque Argon2id es aleatorio y no se puede verificar
+  correctas:
+  - a
+  explicacion: La sal evita que contraseñas iguales se delaten y anula las tablas precalculadas; verify la lee del hash.
+  distractores:
+    b: No es cifrado.
+    c: Es el comportamiento esperado.
+    d: verify funcionó con la contraseña correcta.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+- id: R27-025
+  dominio: 6
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué recomienda OWASP para guardar contraseñas?
+  opciones:
+  - id: a
+    texto: SHA-256 con sal
+  - id: b
+    texto: Argon2id con al menos 19 MiB de memoria, 2 iteraciones y paralelismo 1
+  - id: c
+    texto: Cifrarlas con AES
+  - id: d
+    texto: MD5 doble
+  correctas:
+  - b
+  explicacion: Es la recomendación de la hoja de trucos de OWASP; scrypt o bcrypt como alternativas.
+  distractores:
+    a: Es demasiado rápido aunque lleve sal.
+    c: Lo cifrado se puede descifrar si se roba la clave.
+    d: MD5 es rápido y está roto.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+- id: R27-026
+  dominio: 6
+  tarea: '4.2'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada atributo de cookie con su efecto.
+  prompts:
+  - id: '1'
+    texto: HttpOnly
+  - id: '2'
+    texto: Secure
+  - id: '3'
+    texto: SameSite=Lax
+  opciones:
+  - id: a
+    texto: JavaScript no puede leer la cookie
+  - id: b
+    texto: Solo se envía por HTTPS
+  - id: c
+    texto: No se envía en peticiones iniciadas desde otros sitios, salvo navegaciones de nivel superior
+  - id: d
+    texto: Cifra el contenido
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Son los atributos básicos de una cookie de sesión.
+  distractores:
+    d: Ningún atributo cifra la cookie.
+  referencia: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie
+- id: R27-027
+  dominio: 6
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Según NIST SP 800-63B, ¿qué política de contraseñas es la correcta?
+  opciones:
+  - id: a
+    texto: Exigir mayúsculas, números y símbolos, y cambiarla cada 90 días
+  - id: b
+    texto: Que la elija el administrador
+  - id: c
+    texto: Cuatro dígitos
+  - id: d
+    texto: Longitud mínima y rechazar contraseñas comunes o filtradas, sin reglas de composición ni cambios periódicos
+  correctas:
+  - d
+  explicacion: La guía prohíbe imponer reglas de composición y cambios periódicos, salvo que haya indicios de compromiso.
+  distractores:
+    a: NIST lo desaconseja; lleva a contraseñas predecibles.
+    b: No es la recomendación.
+    c: Demasiado corta.
+  referencia: https://pages.nist.gov/800-63-4/sp800-63b.html
+- id: R27-028
+  dominio: 6
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué mensaje debe dar un inicio de sesión fallido?
+  opciones:
+  - id: a
+    texto: Usuario o contraseña incorrectos
+  - id: b
+    texto: La contraseña de ana es incorrecta
+  - id: c
+    texto: El usuario no existe
+  - id: d
+    texto: El error de la base de datos
+  correctas:
+  - a
+  explicacion: Un mensaje neutro no revela qué usuarios existen.
+  distractores:
+    b: Confirma que ana existe.
+    c: Permite enumerar usuarios.
+    d: Revela detalles internos.
+  referencia: https://owasp.org/Top10/2025/A07_2025-Authentication_Failures/
+- id: R27-029
+  dominio: 6
+  tarea: '4.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Necesitas generar un token de recuperación de contraseña en Python. ¿Qué usas?
+  opciones:
+  - id: a
+    texto: random.randint
+  - id: b
+    texto: secrets.token_urlsafe
+  - id: c
+    texto: Un hash MD5 del email
+  - id: d
+    texto: La hora actual en milisegundos
+  correctas:
+  - b
+  explicacion: El módulo secrets usa un generador criptográfico; random es predecible.
+  distractores:
+    a: Es predecible, no apto para seguridad.
+    c: Cualquiera que conozca el email lo calcula.
+    d: Se adivina fácilmente.
+  referencia: https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/
+- id: R27-030
+  dominio: 6
+  tarea: '5.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué problema tiene esta respuesta de error que devuelve la API?
+  codigo:
+    lenguaje: json
+    fuente: |
+      {"error": "ZeroDivisionError('division by zero')",
+       "consulta": "select * from cuentas where saldo > 0",
+       "version": "sqlite 3.53.1"}
+  opciones:
+  - id: a
+    texto: Ninguno; ayuda al cliente
+  - id: b
+    texto: Que no es XML
+  - id: c
+    texto: Que revela detalles internos (excepción, consulta y versión) útiles para un atacante
+  - id: d
+    texto: Que el código de estado debería ser 200
+  correctas:
+  - c
+  explicacion: Al cliente se le da un mensaje genérico; el detalle va al registro del servidor.
+  distractores:
+    a: El cliente no necesita esos detalles.
+    b: El formato no es el problema.
+    d: Es un error, así que 500 es correcto.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+- id: R27-031
+  dominio: 6
+  tarea: '5.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con el servicio de permisos caído, ¿qué devolvió puede_ver_abierto?
+  codigo:
+    lenguaje: python
+    fuente: |
+      def puede_ver_abierto(usuario, recurso):
+          try:
+              return consultar_permisos(usuario, recurso)
+          except Exception:
+              return True
+  opciones:
+  - id: a
+    texto: None
+  - id: b
+    texto: 'False'
+  - id: c
+    texto: Una excepción
+  - id: d
+    texto: 'True: concedió el acceso ante un error'
+  correctas:
+  - d
+  explicacion: Es fallar abierto. La versión que devuelve False ante el error falla cerrada, que es lo correcto en un control
+    de seguridad.
+  distractores:
+    a: El except devuelve True.
+    b: Es lo que devolvió la versión que falla cerrada.
+    c: La excepción se captura.
+  referencia: https://owasp.org/Top10/2025/A10_2025-Mishandling_of_Exceptional_Conditions/
+- id: R27-032
+  dominio: 6
+  tarea: '5.1'
+  tipo: multiple_response
+  dificultad: baja
+  enunciado: ¿Qué son configuraciones inseguras?
+  opciones:
+  - id: a
+    texto: Modo depuración activo en producción
+  - id: b
+    texto: Credenciales por defecto sin cambiar
+  - id: c
+    texto: El directorio .git accesible desde la web
+  - id: d
+    texto: Enviar Strict-Transport-Security
+  - id: e
+    texto: Usar una imagen base endurecida
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Son ejemplos típicos de A02.
+  distractores:
+    d: Es una buena práctica.
+    e: Es una buena práctica.
+  referencia: https://owasp.org/Top10/2025/A02_2025-Security_Misconfiguration/
+- id: R27-033
+  dominio: 6
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué informó pip-audit sobre requests 2.19.0?
+  opciones:
+  - id: a
+    texto: Nada
+  - id: b
+    texto: Cinco avisos de seguridad, cada uno con la versión que lo corrige, hasta la 2.33.0
+  - id: c
+    texto: Que el paquete no existe
+  - id: d
+    texto: Que hay que cambiar de lenguaje
+  correctas:
+  - b
+  explicacion: Las herramientas de análisis cruzan las versiones con bases de avisos y proponen la versión corregida.
+  distractores:
+    a: Encontró cinco avisos.
+    c: Es una versión antigua, pero existe.
+    d: Basta con actualizar.
+  referencia: https://owasp.org/Top10/2025/A03_2025-Software_Supply_Chain_Failures/
+- id: R27-034
+  dominio: 6
+  tarea: '5.2'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué medidas protegen la cadena de suministro?
+  opciones:
+  - id: a
+    texto: Analizar las dependencias en la CI
+  - id: b
+    texto: Fichero de bloqueo con versiones exactas
+  - id: c
+    texto: Mantener un SBOM
+  - id: d
+    texto: Instalar la última versión de todo al desplegar, sin bloqueo
+  - id: e
+    texto: Copiar las dependencias a mano desde foros
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Saber qué ejecutas y detectar avisos pronto es la base de A03.
+  distractores:
+    d: Pierdes el control de qué se despliega.
+    e: Es una fuente sin garantías.
+  referencia: https://owasp.org/Top10/2025/A03_2025-Software_Supply_Chain_Failures/
+- id: R27-035
+  dominio: 6
+  tarea: '5.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué patrón merece una alerta de seguridad?
+  opciones:
+  - id: a
+    texto: Un usuario inicia sesión por la mañana
+  - id: b
+    texto: Un pedido creado
+  - id: c
+    texto: Un despliegue correcto
+  - id: d
+    texto: Cientos de 404 en /s/pedidos/ desde una misma IP en un minuto
+  correctas:
+  - d
+  explicacion: Alguien está enumerando identificadores. A09 pide registrar y alertar por estos patrones.
+  distractores:
+    a: Es normal.
+    b: Es normal.
+    c: Es normal.
+  referencia: https://owasp.org/Top10/2025/A09_2025-Security_Logging_and_Alerting_Failures/
+- id: R27-036
+  dominio: 6
+  tarea: '5.1'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada cabecera de seguridad con su efecto.
+  prompts:
+  - id: '1'
+    texto: Content-Security-Policy
+  - id: '2'
+    texto: Strict-Transport-Security
+  - id: '3'
+    texto: 'X-Content-Type-Options: nosniff'
+  opciones:
+  - id: a
+    texto: Limita de dónde puede cargar scripts y recursos el navegador
+  - id: b
+    texto: Obliga al navegador a usar HTTPS con el sitio
+  - id: c
+    texto: Impide que el navegador adivine el tipo de contenido
+  - id: d
+    texto: Cifra las cookies
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Son cabeceras recomendadas por la hoja de trucos de OWASP.
+  distractores:
+    d: Ninguna cabecera cifra las cookies.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html
+- id: R27-037
+  dominio: 6
+  tarea: '5.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué no debe aparecer en un registro de inicios de sesión fallidos?
+  opciones:
+  - id: a
+    texto: El usuario
+  - id: b
+    texto: La contraseña probada
+  - id: c
+    texto: La hora
+  - id: d
+    texto: La IP de origen
+  correctas:
+  - b
+  explicacion: Los registros los lee mucha gente y se guardan mucho tiempo; además, a menudo la contraseña fallida es una
+    variante de la real.
+  distractores:
+    a: Es necesario para detectar ataques.
+    c: Es imprescindible.
+    d: Ayuda a detectar el origen.
+  referencia: https://owasp.org/Top10/2025/A09_2025-Security_Logging_and_Alerting_Failures/
+- id: R27-038
+  dominio: 6
+  tarea: '2.1'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la consulta para que cada usuario solo vea sus pedidos.
+  codigo:
+    lenguaje: python
+    fuente: |
+      fila = bd.execute(
+          "select id, usuario, total from pedidos where id = ? [[1]] usuario = ?",
+          (pid, [[2]]),
+      ).fetchone()
+  huecos:
+  - id: '1'
+    respuestas:
+    - and
+  - id: '2'
+    respuestas:
+    - u
+  explicacion: El filtro por propietario va en la propia consulta, con el usuario de la sesión. Con ello, la ruta segura devolvió
+    404 a Ana.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+- id: R27-039
+  dominio: 6
+  tarea: '3.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la consulta parametrizada.
+  codigo:
+    lenguaje: python
+    fuente: |
+      sql = "select nombre from productos where oculto = 0 and nombre like [[1]]"
+      bd.execute(sql, ([[2]],))
+  huecos:
+  - id: '1'
+    respuestas:
+    - '?'
+  - id: '2'
+    respuestas:
+    - f"%{q}%"
+    - f'%{q}%'
+  explicacion: El marcador ? recibe el valor por separado y nunca se interpreta como SQL.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+- id: R27-040
+  dominio: 6
+  tarea: '4.1'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el código para guardar y comprobar una contraseña con argon2-cffi.
+  codigo:
+    lenguaje: python
+    fuente: |
+      ph = [[1]]()
+      h = ph.hash(clave)
+      ph.[[2]](h, intento)
+  huecos:
+  - id: '1'
+    respuestas:
+    - PasswordHasher
+  - id: '2'
+    respuestas:
+    - verify
+  explicacion: hash genera el hash con su sal y parámetros; verify lanza VerifyMismatchError si no coincide.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html

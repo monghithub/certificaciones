@@ -1,0 +1,985 @@
+- id: R17-001
+  dominio: 4
+  tarea: '1.1'
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada necesidad con la familia NoSQL que mejor encaja.
+  prompts:
+  - id: '1'
+    texto: Caché de sesiones con latencia de microsegundos
+  - id: '2'
+    texto: Recomendar amigos de amigos que compraron lo mismo
+  - id: '3'
+    texto: Catálogo de productos con atributos distintos según la categoría
+  - id: '4'
+    texto: Millones de lecturas de sensores por minuto, consultadas por sensor y fecha
+  opciones:
+  - id: a
+    texto: Clave-valor
+  - id: b
+    texto: Grafos
+  - id: c
+    texto: Documentos
+  - id: d
+    texto: Columna ancha
+  - id: e
+    texto: Hoja de cálculo
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: Cada familia está pensada para un patrón de acceso distinto.
+  distractores:
+    e: No es una base de datos.
+  referencia: https://martinfowler.com/bliki/PolyglotPersistence.html
+- id: R17-002
+  dominio: 4
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una aplicación de gestión tiene informes que cambian cada mes, con joins entre muchas tablas y transacciones.
+    ¿Qué base elegirías?
+  opciones:
+  - id: a
+    texto: Cassandra
+  - id: b
+    texto: Redis
+  - id: c
+    texto: Una relacional, como PostgreSQL
+  - id: d
+    texto: Un grafo
+  correctas:
+  - c
+  explicacion: Consultas imprevistas, joins y transacciones son el punto fuerte del modelo relacional.
+  distractores:
+    a: Exige conocer las consultas al diseñar las tablas.
+    b: Solo accede por clave.
+    d: Encaja con relaciones profundas, no con informes generales.
+  referencia: https://martinfowler.com/bliki/PolyglotPersistence.html
+- id: R17-003
+  dominio: 4
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cuál es la pregunta correcta para elegir entre relacional y NoSQL?
+  opciones:
+  - id: a
+    texto: ¿Cuál está de moda?
+  - id: b
+    texto: ¿Cuál es más rápida en general?
+  - id: c
+    texto: ¿Cuál es gratuita?
+  - id: d
+    texto: ¿Qué patrones de acceso a los datos tendrá la aplicación?
+  correctas:
+  - d
+  explicacion: Cada modelo es rápido para unos accesos y torpe para otros.
+  distractores:
+    a: No es un criterio técnico.
+    b: Depende del acceso.
+    c: Hay opciones libres de todos los tipos.
+  referencia: https://martinfowler.com/bliki/PolyglotPersistence.html
+- id: R17-004
+  dominio: 4
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo elige MongoDB «porque escala» para una aplicación con 50 000 registros y muchos joins. ¿Qué problema
+    hay?
+  opciones:
+  - id: a
+    texto: Que no necesita esa escala y pierde la comodidad de los joins y las transacciones relacionales
+  - id: b
+    texto: Que MongoDB no admite 50 000 documentos
+  - id: c
+    texto: Que MongoDB no tiene índices
+  - id: d
+    texto: Ninguno
+  correctas:
+  - a
+  explicacion: Se elige una ventaja que no se necesita a cambio de perder otra que sí.
+  distractores:
+    b: Admite muchísimos más.
+    c: Tiene índices.
+    d: El modelo no encaja con sus accesos.
+  referencia: https://martinfowler.com/bliki/PolyglotPersistence.html
+- id: R17-005
+  dominio: 4
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es la persistencia políglota?
+  opciones:
+  - id: a
+    texto: Guardar los datos en varios idiomas
+  - id: b
+    texto: Usar en un mismo sistema varios tipos de base de datos, cada uno para lo que mejor encaja
+  - id: c
+    texto: Una base de datos que admite SQL y JavaScript
+  - id: d
+    texto: Replicar los datos en varios países
+  correctas:
+  - b
+  explicacion: Por ejemplo, PostgreSQL para pedidos, Redis para sesiones y un motor de búsqueda para el catálogo.
+  distractores:
+    a: No tiene relación con los idiomas.
+    c: Es una característica de algunos productos, no el concepto.
+    d: Es replicación geográfica.
+  referencia: https://martinfowler.com/bliki/PolyglotPersistence.html
+- id: R17-006
+  dominio: 4
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué coste tiene añadir una base de datos más al sistema?
+  opciones:
+  - id: a
+    texto: Ninguno si es de código abierto
+  - id: b
+    texto: Solo el del servidor
+  - id: c
+    texto: Operarla, vigilarla, hacer copias, actualizarla y mantener sus datos coherentes con el resto
+  - id: d
+    texto: Que hay que usar el mismo lenguaje
+  correctas:
+  - c
+  explicacion: Por eso cada base de la persistencia políglota debe justificarse.
+  distractores:
+    a: La licencia es solo una parte.
+    b: El mayor coste suele ser la operación.
+    d: No tiene relación.
+  referencia: https://martinfowler.com/bliki/PolyglotPersistence.html
+- id: R17-007
+  dominio: 4
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Necesitas guardar algo de JSON variable junto a tablas relacionales en PostgreSQL. ¿Hace falta una base de documentos?
+  opciones:
+  - id: a
+    texto: Sí, PostgreSQL no admite JSON
+  - id: b
+    texto: Solo con Oracle
+  - id: c
+    texto: Sí, por ley
+  - id: d
+    texto: No necesariamente; PostgreSQL tiene el tipo jsonb, con operadores e índices
+  correctas:
+  - d
+  explicacion: Para un uso moderado de JSON, jsonb evita añadir otra base al sistema.
+  distractores:
+    a: Lo admite desde hace años.
+    b: PostgreSQL lo resuelve.
+    c: No hay tal obligación.
+  referencia: https://martinfowler.com/bliki/PolyglotPersistence.html
+- id: R17-008
+  dominio: 4
+  tarea: '1.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué familia usa Redis?
+  opciones:
+  - id: a
+    texto: Clave-valor, con estructuras de datos en memoria
+  - id: b
+    texto: Columna ancha
+  - id: c
+    texto: Relacional
+  - id: d
+    texto: Grafos
+  correctas:
+  - a
+  explicacion: Redis guarda claves con valores que pueden ser cadenas, listas, hashes, conjuntos o conjuntos ordenados.
+  distractores:
+    b: Cassandra es un ejemplo de columna ancha.
+    c: No tiene tablas ni SQL.
+    d: Neo4j es un ejemplo de grafos.
+  referencia: https://redis.io/docs/latest/develop/data-types/
+- id: R17-009
+  dominio: 4
+  tarea: '2.2'
+  tipo: matching
+  dificultad: media
+  enunciado: En una tienda con MongoDB, ¿embeber o referenciar?
+  prompts:
+  - id: '1'
+    texto: Las líneas de un pedido
+  - id: '2'
+    texto: Los datos del cliente que hace el pedido
+  - id: '3'
+    texto: Los comentarios de un producto muy popular, que crecen sin límite
+  opciones:
+  - id: a
+    texto: Embeber
+  - id: b
+    texto: 'Referenciar: es una entidad con vida propia'
+  - id: c
+    texto: 'Referenciar: crece sin límite y rompería el límite de 16 MiB'
+  - id: d
+    texto: Guardar en un fichero de texto
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Se embebe lo contenido y acotado; se referencia lo que tiene vida propia o crece sin límite.
+  distractores:
+    d: No es una opción de modelado.
+  referencia: https://www.mongodb.com/docs/manual/data-modeling/embedding/
+- id: R17-010
+  dominio: 4
+  tarea: '2.2'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cuál es el tamaño máximo de un documento en MongoDB?
+  opciones:
+  - id: a
+    texto: 1 KiB
+  - id: b
+    texto: Ilimitado
+  - id: c
+    texto: Menos de 16 MiB
+  - id: d
+    texto: 1 GiB
+  correctas:
+  - c
+  explicacion: La documentación fija el límite en 16 MiB; para ficheros grandes existe GridFS.
+  distractores:
+    a: Es mucho mayor.
+    b: Tiene un límite.
+    d: Es mucho menor.
+  referencia: https://www.mongodb.com/docs/manual/data-modeling/embedding/
+- id: R17-011
+  dominio: 4
+  tarea: '2.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El pedido copia el nombre y el precio del producto en cada línea. ¿Cuándo es lo correcto?
+  opciones:
+  - id: a
+    texto: Es un error de modelado; hay que referenciar
+  - id: b
+    texto: Cuando el precio cambia cada segundo y debe verse el actual
+  - id: c
+    texto: Solo si el producto no existe
+  - id: d
+    texto: Cuando el pedido debe conservar el nombre y el precio del momento de la compra
+  correctas:
+  - d
+  explicacion: La desnormalización es una decisión de modelo; aquí refleja un hecho histórico que no debe cambiar.
+  distractores:
+    a: A veces copiar es lo que pide el negocio.
+    b: En ese caso conviene referenciar.
+    c: No tiene relación.
+  referencia: https://www.mongodb.com/docs/manual/data-modeling/embedding/
+- id: R17-012
+  dominio: 4
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué ventaja da tener las líneas dentro del documento del pedido al añadir una línea y sumar su importe?
+  opciones:
+  - id: a
+    texto: Que se puede hacer en una sola operación atómica, con $push e $inc
+  - id: b
+    texto: Que no hace falta índice
+  - id: c
+    texto: Que ocupa menos
+  - id: d
+    texto: Ninguna
+  correctas:
+  - a
+  explicacion: La actualización de un solo documento es atómica; en el laboratorio el total pasó de 33,71 a 43,21 y las líneas
+    de 2 a 3 en una operación.
+  distractores:
+    b: Los índices son otra cuestión.
+    c: No es la ventaja principal.
+    d: Evita una transacción entre documentos.
+  referencia: https://www.mongodb.com/docs/manual/data-modeling/embedding/
+- id: R17-013
+  dominio: 4
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: La colección clientes exige nombre y email con JSON Schema. ¿Qué pasó al insertar un cliente sin email?
+  opciones:
+  - id: a
+    texto: Se insertó con email vacío
+  - id: b
+    texto: 'WriteError: Document failed validation'
+  - id: c
+    texto: Se insertó y se registró un aviso
+  - id: d
+    texto: Se ignoró sin error
+  correctas:
+  - b
+  explicacion: El validador rechaza los documentos que no cumplen el esquema.
+  distractores:
+    a: No completa campos.
+    c: El nivel de validación por defecto rechaza la escritura.
+    d: Devolvió un error.
+  referencia: https://www.mongodb.com/docs/manual/core/schema-validation/
+- id: R17-014
+  dominio: 4
+  tarea: '2.4'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena las etapas para obtener los tres productos más vendidos en pedidos pagados.
+  opciones:
+  - id: a
+    texto: $match por estado pagado
+  - id: b
+    texto: $unwind de las líneas
+  - id: c
+    texto: $group por producto sumando cantidades
+  - id: d
+    texto: $sort por unidades descendente
+  - id: e
+    texto: $limit 3
+  correctas:
+  - a
+  - b
+  - c
+  - d
+  - e
+  explicacion: Se filtra primero para procesar menos documentos, se separan las líneas, se agrupa, se ordena y se corta.
+  referencia: https://www.mongodb.com/docs/manual/aggregation/
+- id: R17-015
+  dominio: 4
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Casi todas las consultas principales de tu aplicación necesitan varios $lookup. ¿Qué indica?
+  opciones:
+  - id: a
+    texto: Que todo va bien
+  - id: b
+    texto: Que hay que añadir más índices y nada más
+  - id: c
+    texto: Que MongoDB está mal instalado
+  - id: d
+    texto: Que el modelo no sigue los patrones de acceso, o que los datos son relacionales y encajarían mejor en una base
+      relacional
+  correctas:
+  - d
+  explicacion: En documentos se modela para leer junto lo que se usa junto; los joins constantes son una señal de alarma.
+  distractores:
+    a: Es una señal de alarma.
+    b: Los índices ayudan, pero no arreglan el modelo.
+    c: No es un problema de instalación.
+  referencia: https://www.mongodb.com/docs/manual/data-modeling/
+- id: R17-016
+  dominio: 4
+  tarea: '3.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Un plan muestra SORT <- COLLSCAN con 200 000 documentos examinados para devolver 7. ¿Qué significa?
+  opciones:
+  - id: a
+    texto: Que se recorrió toda la colección y luego se ordenó en memoria
+  - id: b
+    texto: Que se usó un índice
+  - id: c
+    texto: Que la consulta falló
+  - id: d
+    texto: Que la colección tiene 7 documentos
+  correctas:
+  - a
+  explicacion: COLLSCAN es un recorrido completo; SORT, una ordenación en memoria.
+  distractores:
+    b: Un índice aparecería como IXSCAN.
+    c: Devolvió resultados.
+    d: Tiene 200 000.
+  referencia: https://www.mongodb.com/docs/manual/reference/explain-results/
+- id: R17-017
+  dominio: 4
+  tarea: '3.2'
+  tipo: ordering
+  dificultad: media
+  enunciado: 'Según la regla ESR, ordena los campos del índice para la consulta: cliente igual a X, total mayor que 100, ordenado
+    por fecha.'
+  opciones:
+  - id: a
+    texto: cliente_id (igualdad)
+  - id: b
+    texto: fecha (ordenación)
+  - id: c
+    texto: total (rango)
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Igualdad, luego ordenación y por último rango.
+  referencia: https://www.mongodb.com/docs/manual/tutorial/equality-sort-range-guideline/
+- id: R17-018
+  dominio: 4
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con el índice (cliente_id, estado, fecha descendente), ¿qué cambió en el plan respecto al índice solo sobre cliente_id?
+  opciones:
+  - id: a
+    texto: Nada
+  - id: b
+    texto: Pasó a COLLSCAN
+  - id: c
+    texto: Examinó exactamente los 7 documentos devueltos y desapareció la etapa SORT
+  - id: d
+    texto: Examinó 200 000 documentos
+  correctas:
+  - c
+  explicacion: El índice resuelve el filtro completo y entrega los resultados ya ordenados por fecha.
+  distractores:
+    a: El plan mejoró.
+    b: Usó el índice.
+    d: Fue lo que ocurrió sin índices.
+  referencia: https://www.mongodb.com/docs/manual/tutorial/equality-sort-range-guideline/
+- id: R17-019
+  dominio: 4
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Existe el índice (cliente_id, estado, fecha). ¿Qué plan obtuvo find estado igual a pagado, ordenado por fecha?
+  opciones:
+  - id: a
+    texto: IXSCAN con el índice compuesto
+  - id: b
+    texto: LIMIT <- IXSCAN con 7 documentos
+  - id: c
+    texto: Un error
+  - id: d
+    texto: SORT <- COLLSCAN sobre 200 000 documentos, porque estado no es prefijo del índice
+  correctas:
+  - d
+  explicacion: Un índice compuesto solo sirve para consultas sobre sus campos iniciales; esta consulta necesitaría su propio
+    índice.
+  distractores:
+    a: El índice empieza por cliente_id.
+    b: Fue el plan de la consulta que sí usaba el prefijo.
+    c: La consulta funciona, aunque lenta.
+  referencia: https://www.mongodb.com/docs/manual/core/indexes/index-types/index-compound/
+- id: R17-020
+  dominio: 4
+  tarea: '3.3'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Para qué consultas sirve el índice (cliente_id, estado, fecha)?
+  opciones:
+  - id: a
+    texto: cliente_id igual a X
+  - id: b
+    texto: cliente_id igual a X y estado igual a Y
+  - id: c
+    texto: cliente_id, estado y orden por fecha
+  - id: d
+    texto: Solo estado igual a Y
+  - id: e
+    texto: Solo fecha mayor que Z
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Sirve para los prefijos del índice.
+  distractores:
+    d: estado no es el primer campo.
+    e: fecha es el último.
+  referencia: https://www.mongodb.com/docs/manual/core/indexes/index-types/index-compound/
+- id: R17-021
+  dominio: 4
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué coste tiene crear un índice para cada campo por si acaso?
+  opciones:
+  - id: a
+    texto: Ninguno
+  - id: b
+    texto: Que cada escritura debe actualizar todos los índices y estos ocupan memoria
+  - id: c
+    texto: Que MongoDB deja de usar índices
+  - id: d
+    texto: Que las lecturas son más lentas
+  correctas:
+  - b
+  explicacion: Los índices se crean para las consultas reales; se revisan con $indexStats y explain.
+  distractores:
+    a: Frenan las escrituras.
+    c: Los sigue usando.
+    d: Las lecturas no empeoran.
+  referencia: https://www.mongodb.com/docs/manual/core/indexes/index-types/index-compound/
+- id: R17-022
+  dominio: 4
+  tarea: '3.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué significa FETCH <- IXSCAN en un plan?
+  opciones:
+  - id: a
+    texto: Que el índice se reconstruye
+  - id: b
+    texto: Que se descarga la colección
+  - id: c
+    texto: Que se recorre el índice y luego se traen los documentos encontrados
+  - id: d
+    texto: Que la consulta se reintenta
+  correctas:
+  - c
+  explicacion: IXSCAN localiza las claves en el índice y FETCH lee los documentos completos.
+  distractores:
+    a: No se reconstruye.
+    b: Solo trae los documentos que coinciden.
+    d: No es un reintento.
+  referencia: https://www.mongodb.com/docs/manual/reference/explain-results/
+- id: R17-023
+  dominio: 4
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Ocho hilos hacen 1 000 incrementos cada uno con GET y luego SET. ¿Qué valor quedó?
+  codigo:
+    lenguaje: python
+    fuente: |
+      v = int(r.get("visitas"))
+      r.set("visitas", v + 1)
+  opciones:
+  - id: a
+    texto: '8000'
+  - id: b
+    texto: Error de concurrencia
+  - id: c
+    texto: '0'
+  - id: d
+    texto: '1645: se perdieron incrementos porque dos hilos leían el mismo valor'
+  correctas:
+  - d
+  explicacion: Leer y escribir por separado deja una ventana de carrera; INCR, en cambio, dio 8000.
+  distractores:
+    a: Fue el resultado con INCR.
+    b: Redis no detecta este problema; simplemente se pierden escrituras.
+    c: Algunos incrementos se aplicaron.
+  referencia: https://redis.io/docs/latest/commands/incr/
+- id: R17-024
+  dominio: 4
+  tarea: '4.1'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada necesidad con la estructura de Redis adecuada.
+  prompts:
+  - id: '1'
+    texto: Ranking de jugadores por puntuación
+  - id: '2'
+    texto: Usuarios conectados, sin repetidos
+  - id: '3'
+    texto: Contador de visitas
+  - id: '4'
+    texto: Una sesión con varios campos
+  opciones:
+  - id: a
+    texto: Conjunto ordenado
+  - id: b
+    texto: Conjunto
+  - id: c
+    texto: Cadena con INCR
+  - id: d
+    texto: Hash
+  - id: e
+    texto: Tabla relacional
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: Cada estructura trae operaciones específicas para su uso.
+  distractores:
+    e: Redis no tiene tablas.
+  referencia: https://redis.io/docs/latest/develop/data-types/
+- id: R17-025
+  dominio: 4
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: En el patrón cache-aside, ¿qué pasa cuando la clave no está en la caché?
+  opciones:
+  - id: a
+    texto: Se devuelve un error
+  - id: b
+    texto: La aplicación lee del origen, lo guarda en la caché con caducidad y lo devuelve
+  - id: c
+    texto: Redis consulta la base de datos por su cuenta
+  - id: d
+    texto: Se devuelve vacío
+  correctas:
+  - b
+  explicacion: La aplicación gestiona la caché; Redis no conoce el origen.
+  distractores:
+    a: El fallo de caché es normal.
+    c: Redis no sabe de dónde vienen los datos.
+    d: Se busca en el origen.
+  referencia: https://redis.io/docs/latest/develop/use/patterns/
+- id: R17-026
+  dominio: 4
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En el laboratorio, ¿cuánto tardó obtener(7) desde el origen y desde la caché?
+  opciones:
+  - id: a
+    texto: 1 ms desde el origen y 53 ms desde la caché
+  - id: b
+    texto: Lo mismo en ambos casos
+  - id: c
+    texto: Unos 53 ms desde el origen y menos de 1 ms desde la caché
+  - id: d
+    texto: Unos 5 segundos
+  correctas:
+  - c
+  explicacion: El origen simulaba 50 ms; la caché respondió en 0,2 a 0,6 ms.
+  distractores:
+    a: Es al revés.
+    b: La diferencia fue de dos órdenes de magnitud.
+    d: Nada tardó tanto.
+  referencia: https://redis.io/docs/latest/develop/use/patterns/
+- id: R17-027
+  dominio: 4
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Ya borras la clave al modificar el producto. ¿Por qué ponerle además caducidad?
+  opciones:
+  - id: a
+    texto: No hace falta
+  - id: b
+    texto: Para que vaya más rápido
+  - id: c
+    texto: Porque Redis lo exige
+  - id: d
+    texto: Para limitar el daño si alguna vez se olvida invalidar, y para liberar memoria de claves que ya no se piden
+  correctas:
+  - d
+  explicacion: Una invalidación olvidada sin caducidad deja datos antiguos para siempre.
+  distractores:
+    a: Es una red de seguridad barata.
+    b: No acelera las lecturas.
+    c: No es obligatorio.
+  referencia: https://redis.io/docs/latest/commands/expire/
+- id: R17-028
+  dominio: 4
+  tarea: '4.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: El contenedor oficial de Redis 8.10 tenía maxmemory 0 y maxmemory-policy noeviction. ¿Qué implica si lo usas
+    como caché?
+  opciones:
+  - id: a
+    texto: Que no tiene límite de memoria y, si se fija uno, rechaza escrituras al llenarse; para caché conviene un límite
+      y allkeys-lru
+  - id: b
+    texto: Que los datos se guardan en disco al instante
+  - id: c
+    texto: Que no puede guardar más de 1 000 claves
+  - id: d
+    texto: Que descarta solo las claves menos usadas
+  correctas:
+  - a
+  explicacion: noeviction no descarta claves; una caché debe poder desalojar las menos usadas.
+  distractores:
+    b: La persistencia es otra configuración.
+    c: No hay tal límite.
+    d: Eso hace allkeys-lru.
+  referencia: https://redis.io/docs/latest/develop/reference/eviction/
+- id: R17-029
+  dominio: 4
+  tarea: '4.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con la persistencia por defecto (instantáneas RDB periódicas, appendonly no), ¿qué pasa si Redis se cae?
+  opciones:
+  - id: a
+    texto: No se pierde nada
+  - id: b
+    texto: Se pueden perder las escrituras posteriores a la última instantánea
+  - id: c
+    texto: Se pierde todo
+  - id: d
+    texto: Redis no puede volver a arrancar
+  correctas:
+  - b
+  explicacion: Para más durabilidad existe AOF (appendonly yes).
+  distractores:
+    a: Las instantáneas son periódicas.
+    c: Se recupera la última instantánea.
+    d: Arranca con la instantánea.
+  referencia: https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/
+- id: R17-030
+  dominio: 4
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: En un conjunto de réplicas de MongoDB, ¿quién recibe las escrituras?
+  opciones:
+  - id: a
+    texto: El miembro más cercano al cliente
+  - id: b
+    texto: Los secundarios, por turnos
+  - id: c
+    texto: El primario; los secundarios replican sus operaciones
+  - id: d
+    texto: El cliente las reparte
+  correctas:
+  - c
+  explicacion: Un único primario ordena las escrituras; los secundarios las copian de forma asíncrona.
+  distractores:
+    a: Solo el primario acepta escrituras, esté donde esté.
+    b: No hay turnos.
+    d: El controlador las envía al primario.
+  referencia: https://www.mongodb.com/docs/manual/replication/
+- id: R17-031
+  dominio: 4
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El primario deja de responder. ¿Cuándo convoca un secundario una elección, con la configuración por defecto?
+  opciones:
+  - id: a
+    texto: Al instante
+  - id: b
+    texto: A los 10 minutos
+  - id: c
+    texto: Hay que hacerlo a mano
+  - id: d
+    texto: Tras 10 segundos sin comunicación (electionTimeoutMillis)
+  correctas:
+  - d
+  explicacion: La documentación indica 10 s por defecto y una mediana de elección que no suele superar los 12 s.
+  distractores:
+    a: Espera para no confundir un retraso con una caída.
+    b: Es mucho menos.
+    c: La conmutación es automática.
+  referencia: https://www.mongodb.com/docs/manual/replication/
+- id: R17-032
+  dominio: 4
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué garantiza w majority frente a w 1?
+  opciones:
+  - id: a
+    texto: Que la escritura confirmada está en la mayoría de miembros y no se pierde si cambia el primario
+  - id: b
+    texto: Que la escritura es más rápida
+  - id: c
+    texto: Que se escribe en cada uno de los miembros
+  - id: d
+    texto: Que las lecturas desde los secundarios están al día
+  correctas:
+  - a
+  explicacion: Con w 1, una escritura confirmada por el primario puede perderse si este cae antes de replicarla.
+  distractores:
+    b: Es algo más lenta.
+    c: Basta la mayoría.
+    d: La lectura depende de la read preference y el read concern.
+  referencia: https://www.mongodb.com/docs/manual/reference/write-concern/
+- id: R17-033
+  dominio: 4
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un usuario cambia su dirección y la página siguiente, que lee de un secundario, muestra la antigua. ¿Por qué?
+  opciones:
+  - id: a
+    texto: Por un error de MongoDB
+  - id: b
+    texto: Porque la replicación es asíncrona y el secundario aún no tenía el cambio
+  - id: c
+    texto: Porque la escritura falló
+  - id: d
+    texto: Porque los secundarios no replican direcciones
+  correctas:
+  - b
+  explicacion: La documentación advierte que los modos de lectura distintos de primary pueden devolver datos antiguos.
+  distractores:
+    a: Es el comportamiento documentado.
+    c: Se guardó en el primario.
+    d: Replican todo.
+  referencia: https://www.mongodb.com/docs/manual/core/read-preference/
+- id: R17-034
+  dominio: 4
+  tarea: '5.2'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Cómo se consigue que un usuario lea siempre sus propias escrituras?
+  opciones:
+  - id: a
+    texto: Leer del primario (read preference primary)
+  - id: b
+    texto: Usar sesiones causalmente consistentes
+  - id: c
+    texto: Leer del secundario más cercano
+  - id: d
+    texto: Usar w 0
+  - id: e
+    texto: Desactivar la replicación
+  correctas:
+  - a
+  - b
+  explicacion: El primario tiene todas las escrituras; las sesiones causales garantizan ver lo que la propia sesión escribió.
+  distractores:
+    c: Puede estar desfasado.
+    d: Ni siquiera espera confirmación.
+    e: Pierde la alta disponibilidad.
+  referencia: https://www.mongodb.com/docs/manual/core/read-preference/
+- id: R17-035
+  dominio: 4
+  tarea: '5.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué es la consistencia eventual?
+  opciones:
+  - id: a
+    texto: Que los datos solo son correctos a veces
+  - id: b
+    texto: Que no hay réplicas
+  - id: c
+    texto: Que las escrituras tardan un día
+  - id: d
+    texto: Que si dejan de llegar escrituras, todas las réplicas acaban con el mismo valor, aunque mientras tanto una lectura
+      pueda ser antigua
+  correctas:
+  - d
+  explicacion: Es la garantía descrita por Werner Vogels; las réplicas convergen, pero no al instante.
+  distractores:
+    a: Los datos convergen al valor correcto.
+    b: Se refiere justamente a réplicas.
+    c: El retraso suele ser de milisegundos o segundos.
+  referencia: https://www.allthingsdistributed.com/2008/12/eventually_consistent.html
+- id: R17-036
+  dominio: 4
+  tarea: '5.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Según el teorema CAP, ¿qué hay que elegir ante una partición de red?
+  opciones:
+  - id: a
+    texto: Entre consistencia y disponibilidad
+  - id: b
+    texto: Entre SQL y NoSQL
+  - id: c
+    texto: Entre velocidad y coste
+  - id: d
+    texto: Nada; se pueden tener las tres propiedades a la vez
+  correctas:
+  - a
+  explicacion: Con la red partida, o se rechazan operaciones para no dar datos incoherentes o se responde con datos posiblemente
+    desfasados.
+  distractores:
+    b: CAP no trata del modelo de datos.
+    c: No son las propiedades de CAP.
+    d: Ante una partición no se pueden tener las tres.
+  referencia: https://www.allthingsdistributed.com/2008/12/eventually_consistent.html
+- id: R17-037
+  dominio: 4
+  tarea: '5.3'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada dato con la consistencia que necesita.
+  prompts:
+  - id: '1'
+    texto: Contador de «me gusta» de una foto
+  - id: '2'
+    texto: Saldo de una cuenta bancaria antes de una transferencia
+  - id: '3'
+    texto: Lista de productos recomendados
+  opciones:
+  - id: a
+    texto: Tolera datos de hace unos segundos
+  - id: b
+    texto: Necesita el valor actual y confirmado
+  - id: c
+    texto: Tolera datos algo antiguos sin problema
+  - id: d
+    texto: No necesita guardarse
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: La consistencia se elige según el coste de mostrar un dato antiguo.
+  distractores:
+    d: Todos se guardan.
+  referencia: https://www.allthingsdistributed.com/2008/12/eventually_consistent.html
+- id: R17-038
+  dominio: 4
+  tarea: '2.4'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la etapa que une cada pedido con su cliente.
+  codigo:
+    lenguaje: python
+    fuente: |
+      {"[[1]]": {"from": "clientes", "localField": "cliente_id",
+                 "foreignField": "[[2]]", "as": "cliente"}}
+  huecos:
+  - id: '1'
+    respuestas:
+    - $lookup
+  - id: '2'
+    respuestas:
+    - _id
+  explicacion: $lookup busca en clientes los documentos cuyo _id coincide con el cliente_id del pedido.
+  referencia: https://www.mongodb.com/docs/manual/aggregation/
+- id: R17-039
+  dominio: 4
+  tarea: '3.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el índice compuesto siguiendo la regla ESR para filtrar por cliente y estado y ordenar por fecha descendente.
+  codigo:
+    lenguaje: python
+    fuente: |
+      db.pedidos.create_index([("cliente_id", 1), ("[[1]]", 1), ("fecha", [[2]])])
+  huecos:
+  - id: '1'
+    respuestas:
+    - estado
+  - id: '2'
+    respuestas:
+    - '-1'
+  explicacion: Primero los campos de igualdad y después el de ordenación, en el sentido en que se ordena.
+  referencia: https://www.mongodb.com/docs/manual/tutorial/equality-sort-range-guideline/
+- id: R17-040
+  dominio: 4
+  tarea: '4.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el limitador de 5 peticiones por segundo.
+  codigo:
+    lenguaje: python
+    fuente: |
+      clave = f"limite:{usuario}:{int(time.time())}"
+      n = r.[[1]](clave)
+      if n == 1:
+          r.[[2]](clave, 2)
+      return n <= 5
+  huecos:
+  - id: '1'
+    respuestas:
+    - incr
+  - id: '2'
+    respuestas:
+    - expire
+  explicacion: INCR cuenta de forma atómica y EXPIRE borra la clave cuando ya no hace falta. Siete peticiones seguidas dieron
+    cinco True y dos False.
+  referencia: https://redis.io/docs/latest/commands/incr/

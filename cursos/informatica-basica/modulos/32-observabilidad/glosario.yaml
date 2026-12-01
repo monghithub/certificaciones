@@ -1,0 +1,128 @@
+- id: observabilidad
+  termino: Observabilidad
+  alias:
+  - observability
+  categoria: concepto
+  definicion: Capacidad de entender el estado interno de un sistema a partir de lo que emite (logs, métricas y trazas), incluso
+    ante problemas que no se habían previsto.
+  referencia: https://opentelemetry.io/docs/concepts/observability-primer/
+- id: senales-doradas
+  termino: Señales doradas
+  alias:
+  - golden signals
+  - cuatro señales doradas
+  categoria: metrica
+  definicion: 'Las cuatro métricas que el libro de SRE de Google recomienda vigilar en un servicio de cara al usuario: latencia,
+    tráfico, errores y saturación.'
+  referencia: https://sre.google/sre-book/monitoring-distributed-systems/
+- id: metodo-red
+  termino: Método RED
+  alias:
+  - RED
+  categoria: tecnica
+  definicion: Para cada servicio, medir la tasa de peticiones (Rate), los errores (Errors) y la duración (Duration).
+  referencia: https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/
+- id: metodo-use
+  termino: Método USE
+  alias:
+  - USE
+  categoria: tecnica
+  definicion: Para cada recurso (CPU, memoria, disco, red), medir su utilización (Utilization), saturación (Saturation) y
+    errores (Errors).
+  referencia: https://www.brendangregg.com/usemethod.html
+- id: sli-slo
+  termino: SLI y SLO
+  alias:
+  - SLI
+  - SLO
+  - objetivo de nivel de servicio
+  categoria: metrica
+  definicion: Un SLI es una medida del servicio tal como lo percibe el usuario (por ejemplo, la proporción de peticiones correctas);
+    un SLO es el objetivo para ese indicador (por ejemplo, el 99,9 % en 30 días).
+  referencia: https://sre.google/sre-book/service-level-objectives/
+- id: log-estructurado
+  termino: Log estructurado
+  alias:
+  - structured logging
+  - logs en JSON
+  categoria: tecnica
+  definicion: Registro en el que cada evento es un objeto con campos (normalmente JSON) en lugar de una línea de texto libre,
+    para poder filtrarlo y agregarlo.
+  referencia: https://opentelemetry.io/docs/concepts/signals/logs/
+- id: cardinalidad
+  termino: Cardinalidad
+  alias:
+  - cardinality
+  categoria: concepto
+  definicion: Número de combinaciones distintas de valores de etiquetas de una métrica. Cada combinación es una serie temporal;
+    etiquetas como el id de usuario la disparan.
+  referencia: https://prometheus.io/docs/practices/naming/
+- id: histograma
+  termino: Histograma
+  alias:
+  - histogram
+  - buckets
+  categoria: metrica
+  definicion: Métrica que cuenta observaciones (como duraciones) en intervalos o buckets, de la que se calculan percentiles.
+    Los límites de los buckets deben ajustarse a la unidad y al rango de los valores.
+  referencia: https://prometheus.io/docs/practices/histograms/
+- id: promql
+  termino: PromQL
+  alias:
+  - rate
+  - histogram_quantile
+  categoria: concepto
+  definicion: Lenguaje de consulta de Prometheus, con funciones como rate (ritmo por segundo de un contador) o histogram_quantile
+    (percentil de un histograma).
+  referencia: https://prometheus.io/docs/prometheus/latest/querying/functions/
+- id: traza
+  termino: Traza
+  alias:
+  - trace
+  - traza distribuida
+  categoria: concepto
+  definicion: Recorrido de una petición por todos los servicios que atraviesa, formado por spans con un mismo identificador
+    de traza.
+  referencia: https://opentelemetry.io/docs/concepts/signals/traces/
+- id: span
+  termino: Span
+  alias:
+  - spans
+  categoria: concepto
+  definicion: Unidad de trabajo dentro de una traza, con nombre, inicio, duración, atributos, estado y el span padre del que
+    depende.
+  referencia: https://opentelemetry.io/docs/concepts/signals/traces/
+- id: traceparent
+  termino: traceparent
+  alias:
+  - W3C Trace Context
+  - propagación de contexto
+  categoria: concepto
+  definicion: Cabecera HTTP del estándar W3C Trace Context que transmite la versión, el identificador de traza, el del span
+    padre y los indicadores, para continuar la traza en otro servicio.
+  referencia: https://www.w3.org/TR/trace-context-2/
+- id: opentelemetry
+  termino: OpenTelemetry
+  alias:
+  - OTel
+  - OTLP
+  categoria: tecnica
+  definicion: Estándar abierto, con API, SDK y protocolo (OTLP), para generar y enviar trazas, métricas y logs sin depender
+    de un proveedor concreto.
+  referencia: https://opentelemetry.io/docs/concepts/signals/
+- id: collector
+  termino: OpenTelemetry Collector
+  alias:
+  - Collector
+  categoria: tecnica
+  definicion: Servicio que recibe telemetría, la procesa (lotes, filtros, muestreo) y la exporta a uno o varios destinos mediante
+    tuberías de receptores, procesadores y exportadores.
+  referencia: https://opentelemetry.io/docs/collector/configuration/
+- id: muestreo
+  termino: Muestreo
+  alias:
+  - sampling
+  categoria: tecnica
+  definicion: Guardar solo una parte de las trazas para reducir el coste. Puede decidirse al empezar la traza (head) o al
+    terminar, viendo su resultado (tail).
+  referencia: https://opentelemetry.io/docs/concepts/sampling/

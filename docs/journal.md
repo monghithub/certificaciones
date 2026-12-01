@@ -724,3 +724,75 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Pendiente:**
   - #11 (preentrenamiento continuado en Bedrock) y, por dependencia, #16 (versión `aif-c01-v1.0.0`): aparcadas; se retoman solo a petición del responsable.
   - Ideas propuestas, sin empezar: gráfica de la evolución de los simulacros en Estadísticas, y un aviso del validador cuando dos preguntas del mismo dominio se dan pistas entre sí.
+
+### Importación de la biblioteca de conocimiento y recuperación de estilos (2026-11-28)
+
+- **Qué pasaba:** la migración anterior de «Informática Básica» se hizo en otra copia del repositorio (`~/Cursos/certificaciones`), no en `~/Sistema`, que es la que monta el contenedor; además concatenaba las lecciones de cada tema en un solo README con un título roto. Y el rediseño con Tailwind había sustituido `app.css` por la salida de Tailwind, sin las reglas de diagramas, conceptos, modales, pestañas ni tipografía: la teoría se veía sin listas ni títulos y los flowchart sin colores, también en AIF-C01.
+- **Decisión de estructura:** se respeta la unidad didáctica de la biblioteca. Área → dominio, tema → módulo (agrupados por área en el índice con `tema.yaml`), lección → sección. Alternativa descartada: un curso por área (diez cursos en el listado) o temas como secciones de módulos por área (lecciones de 500 a 1 400 líneas en una sola página).
+- **Decisión de contenido:** el contenido se importa tal cual con un script reutilizable (`scripts/importar_conocimiento.py`), no se reescribe. Por eso el estilo de diagramas del proyecto (emoji, diez clases, solo flowchart) se exige solo a los cursos con guía oficial (`fuentes/`); los de la biblioteca usan sus propias clases (`componente`, `actor`, `foco`…) y diagramas de secuencia, de clases y de estados, y la consola los pinta y los hace pulsables. Lo único que se transforma: ids y dominio de las preguntas, posición de la respuesta correcta (para no superar el 40 % en una misma letra), enlaces de cajas a otra lección y entradas del glosario repetidas entre temas.
+- **Estilos:** en lugar de mezclar las reglas antiguas en el `input.css` de Tailwind se cargan aparte (`contenido.css`) tras `app.css`, con las reglas que podrían pisar DaisyUI acotadas con `:where()`. Así no hace falta recompilar Tailwind.
+- **«Preguntar a Claude»:** el filtro de ámbito por palabras de AWS impedía usarlo en otros cursos y rechazaba dudas legítimas; ahora se valida contra la pregunta consultada y el glosario del curso. La caché que se había añadido nunca llegaba a usarse (llamaba a `respuesta()` con un argumento inexistente y no guardaba nada); se arregla y se acota por curso, pregunta y estado para no revelar soluciones.
+- **Verificación:** validadores del repositorio, 1 447 pruebas, mermaid (47 + 130 diagramas) y markdownlint en verde; recorrido con Playwright en `cursos.titan` de las 179 secciones y las 24 de AIF-C01 (sin errores de consola, todos los diagramas dibujados), conceptos, cajas, «Ponme a prueba», tests, glosario, menú móvil y modo oscuro.
+- **Pendiente:** los 126 ejercicios de tipo «completar» necesitarían un tipo de pregunta nuevo en la consola; el diagrama de jerarquías de IA del módulo 01 de AIF-C01 solapa etiquetas de grupos (ya pasaba con la hoja de estilos original). La copia `~/Cursos/certificaciones` tiene en `origin/main` el commit `55daeb9` con la migración concatenada, que esta rama sustituye.
+
+### Guía de estudio de Informática Básica (2026-11-28)
+
+- **Qué:** página «Guía de estudio» con el árbol de temas para planificar el estudio. Cada caja es un tema y cada flecha va de un requisito al tema que lo necesita. Las cajas tienen color por nivel y abren una ficha con el resumen, los requisitos y el enlace a la primera lección.
+- **De dónde salen las relaciones:** del campo `requisitos` de cada `tema.yaml` de la biblioteca. No se inventa ninguna. El importador las traduce a ids de módulo y descarta las que apuntan a temas solo planificados (`mapa.yaml`).
+- **Decisión de forma:** un único diagrama de 36 temas cruzaba muchas flechas, así que se dibuja una rama por componente conexa y los temas sin relaciones van aparte, en una lista. La rama grande mide 1 853 px: en vertical crecía a 2 377 px, así que se queda en horizontal con un ancho mínimo legible (1 300 px) y se desplaza dentro de su marco, sin desbordar la página.
+- **Fallo encontrado al verificar:** con `hx-boost`, `iniciar()` corre en `DOMContentLoaded` y en `htmx:load`. Las dos tandas de `mermaid.run` se solapaban, y la primera marcaba como listo un diagrama que la segunda aún dibujaba, que se quedaba sin cajas pulsables. Fallaba de forma intermitente en cualquier página con varios diagramas. Ahora cada diagrama se encola una vez y cada tanda prepara solo los suyos.
+- **Verificación:** 1 449 pruebas y validadores en verde. En Playwright, sobre `cursos.titan`, todo comprobado tres veces seguidas:
+  - 3 ramas con 29 cajas pulsables, 28 flechas y 7 temas independientes, 36 en total.
+  - La ficha con sus requisitos y el enlace a la lección.
+  - Modo oscuro y móvil sin desbordar.
+  - Sin errores de consola.
+  - AIF-C01 no muestra la guía.
+
+  El recorrido completo de los dos cursos sigue en verde.
+
+### Temas de tendencias y certificaciones de Azure y Google (2026-11-28)
+
+- **Qué:** a petición del responsable, las herramientas de contexto de código y las tendencias de 2026 son temas de la biblioteca de conocimiento (rama `temas/lote-12` de su repositorio) importados en Informática Básica, y las certificaciones equivalentes a AIF-C01 son cursos propios.
+- **Fuentes:** documentación oficial consultada el 2026-11-28. Las guías de los exámenes están transcritas en `fuentes/`. La de Google es el PDF oficial, y la de AI-901, la versión vigente desde el 15 de abril de 2026.
+- **Decisiones:** las prácticas y el laboratorio no se han ejecutado, porque el responsable indicó que hacerlo forma parte del aprendizaje; cada uno lo avisa. Los bancos tienen una pregunta de examen por objetivo como mínimo y no hay simulacro: para uno realista haría falta un banco mucho mayor. Los pesos de AI-901 son el punto medio de sus horquillas. Los módulos conservan su número al importar, porque el progreso se guarda por módulo. No se siguió la propuesta previa de OpenSpec: el alcance se acordó en la conversación.
+- **Nombres vigentes:** el examen de Google cita Imagen, pero Imagen 4 está cerrado en AI Studio; dall-e-3 está retirado, Image Analysis 4.0 está obsoleto y varias funciones de Azure Language son heredadas. La teoría lo avisa.
+- **Pendiente:** revisión independiente, simulacros, más preguntas por objetivo y los marcadores `PENDIENTE DE VERIFICAR` (herramientas por etapa en Google y la ruta de Content Understanding).
+
+### Una sola aplicación para cursos y biblioteca (2026-11-28)
+
+- **Petición:** el responsable quiere que quede una sola aplicación con todo. Se conserva la consola de certificaciones y se portan las dos cosas que solo tenía la biblioteca: los ejercicios «completar» y los autores citados.
+- **Ids estables:** los «completar» se numeran al final de cada módulo, así que ninguna pregunta existente cambia de id y los intentos guardados siguen siendo válidos.
+- **Enunciado mínimo:** el esquema baja de 20 a 10 caracteres para admitir la única pregunta de repaso que quedaba fuera («¿Qué es CQRS?»).
+- **Fotos:** solo se copian las 23 con licencia libre, porque este repositorio es público; los demás autores muestran sus iniciales.
+- **No se porta:** el mapa de temas (lo cubre la guía de estudio) ni el examen de tema.
+
+## 2026-11-30
+
+### Acceso con otra cuenta y tema «Virtualización y aislamiento»
+
+- **Consola:** con acceso libre no se podía entrar con otra cuenta. Se añade «Cambiar de usuario» y se conserva el acceso libre. Los formularios no muestran la longitud mínima de contraseña cuando es 1; el valor por defecto no cambia.
+- **Informática Básica:** tema nuevo (módulo 41) escrito en la biblioteca `conocimiento` e importado con `scripts/importar_conocimiento.py`. Empieza por «Quién es quién» y termina con una comparativa común, porque el objetivo es no confundir conceptos.
+- **Decisión:** las cifras de las prácticas llevan el equipo y lo que incluyen; no son pruebas generales de rendimiento.
+- **Pendiente:** revisión independiente del tema; ejecutar Kata y RuntimeClass en un clúster.
+
+### Glosario por módulo (2026-11-30)
+
+- **Problema:** el responsable preguntó si el glosario estaba al día y la comprobación encontró fichas de otros temas en las lecciones. El origen es la unión de 42 glosarios en uno.
+- **Decisión:** cada módulo importado conserva el suyo (`modulos/NN-*/glosario.yaml`) y hereda de sus requisitos solo el término principal, sin alias. Alternativa descartada: quitar alias uno a uno, porque son correctos en su tema.
+- **Efecto:** los botones de glosario del curso pasan de 4 835 a 3 138; una lección queda sin ninguno. Los diagramas dejan de redirigirse a entradas de otros temas.
+- **Pendiente:** en la página «Glosario» del curso, los ids repetidos (por ejemplo, `lsp` y `puerto`) muestran una sola definición.
+
+### Laboratorio de Firecracker (2026-11-30)
+
+**Qué se hizo.** Lección 8 de «Virtualización y aislamiento»: manual de Firecracker 1.18, del anfitrión al jailer, con limpieza y tabla de fallos.
+
+**Decisiones:**
+
+| Decisión | Por qué |
+|---|---|
+| No instalar ni ejecutar nada, y avisarlo al principio | Lo pidió el responsable; no se dan cifras medidas |
+| Lección propia y no otra práctica de la lección 5 | Se ve en el índice y no mezcla lo ejecutado con lo que no |
+| Fase 0: VM de QEMU con red de usuario; Docker solo para las fases 1 a 7 | El responsable pidió no tocar el cortafuegos; el jailer exigiría un contenedor casi privilegiado |
+| No usar `iptables -P FORWARD ACCEPT`, aunque la guía oficial lo haga | Abre el reenvío de todo el equipo |
+
+**Verificación.** Campos y rutas contrastados con la documentación y la API 1.18; sintaxis de bash y JSON comprobada sin ejecutar. **Pendiente:** ejecutarlo en un equipo de pruebas y revisión independiente.

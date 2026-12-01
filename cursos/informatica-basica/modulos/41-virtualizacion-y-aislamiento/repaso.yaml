@@ -1,0 +1,1602 @@
+- id: R41-001
+  dominio: 7
+  tarea: '1.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué vigila la frontera de un contenedor normal?
+  opciones:
+  - id: a
+    texto: Un hipervisor
+  - id: b
+    texto: El núcleo del anfitrión
+  - id: c
+    texto: El Sentry
+  - id: d
+    texto: El runtime de WebAssembly
+  correctas:
+  - b
+  explicacion: Las llamadas al sistema del contenedor las atiende el núcleo compartido, que es quien aplica los límites.
+  distractores:
+    a: Es el guardián de una máquina virtual.
+    c: Es de gVisor, no de un contenedor normal.
+    d: Vigila módulos Wasm.
+  referencia: https://docs.docker.com/engine/security/
+- id: R41-002
+  dominio: 7
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué pieza ocupa el lugar de QEMU cuando se usa Firecracker?
+  opciones:
+  - id: a
+    texto: El núcleo invitado
+  - id: b
+    texto: KVM
+  - id: c
+    texto: El VMM
+  - id: d
+    texto: El runtime de contenedores
+  correctas:
+  - c
+  explicacion: 'QEMU y Firecracker son VMM: montan la máquina y piden al hipervisor que ejecute sus CPU.'
+  distractores:
+    a: Sigue existiendo, normalmente un Linux.
+    b: Firecracker se apoya en él en el caso habitual.
+    d: Firecracker no crea contenedores OCI.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md
+- id: R41-003
+  dominio: 7
+  tarea: '1.4'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada tecnología con el núcleo que atiende al programa.
+  prompts:
+  - id: '1'
+    texto: Contenedor con runc
+  - id: '2'
+    texto: gVisor
+  - id: '3'
+    texto: MicroVM
+  - id: '4'
+    texto: Unikernel
+  opciones:
+  - id: a
+    texto: Un Linux invitado propio
+  - id: b
+    texto: El del anfitrión, compartido
+  - id: c
+    texto: Uno fundido con la aplicación
+  - id: d
+    texto: Uno en espacio de usuario
+  correctas:
+  - - '1'
+    - b
+  - - '2'
+    - d
+  - - '3'
+    - a
+  - - '4'
+    - c
+  explicacion: La pregunta «qué núcleo me atiende» distingue estas tecnologías mejor que su nombre.
+  referencia: https://gvisor.dev/docs/
+- id: R41-004
+  dominio: 7
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un compañero dice que «Firecracker usa un microkernel, por eso son microVM». ¿Qué le corriges?
+  opciones:
+  - id: a
+    texto: «Micro» se refiere a la máquina virtual recortada; el invitado suele ser Linux, monolítico
+  - id: b
+    texto: Firecracker comparte el núcleo, así que no hay ninguno dentro
+  - id: c
+    texto: El microkernel es KVM
+  - id: d
+    texto: Firecracker es un unikernel
+  correctas:
+  - a
+  explicacion: Microkernel es un diseño de núcleo; microVM, una máquina virtual con pocos dispositivos.
+  distractores:
+    b: Cada microVM arranca su propio núcleo.
+    c: KVM forma parte de Linux, que es monolítico.
+    d: Es un VMM que arranca un núcleo aparte.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md
+- id: R41-005
+  dominio: 7
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿En qué se diferencian gVisor y seccomp?
+  opciones:
+  - id: a
+    texto: gVisor es un perfil de seccomp más estricto
+  - id: b
+    texto: seccomp decide si deja pasar la llamada; gVisor la atiende él mismo
+  - id: c
+    texto: seccomp necesita virtualización por hardware
+  - id: d
+    texto: gVisor arranca un Linux invitado
+  correctas:
+  - b
+  explicacion: El filtro deja que el núcleo del anfitrión atienda lo permitido; gVisor interpone otro núcleo.
+  distractores:
+    a: gVisor usa seccomp como refuerzo, pero es un núcleo de aplicación.
+    c: Es un filtro del núcleo y no la necesita.
+    d: No hay Linux invitado ni hardware virtual.
+  referencia: https://gvisor.dev/docs/
+- id: R41-006
+  dominio: 7
+  tarea: '1.2'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Cuáles de estos son VMM?
+  opciones:
+  - id: a
+    texto: QEMU
+  - id: b
+    texto: runc
+  - id: c
+    texto: Firecracker
+  - id: d
+    texto: seL4
+  - id: e
+    texto: Cloud Hypervisor
+  correctas:
+  - a
+  - c
+  - e
+  explicacion: Los tres montan máquinas virtuales. «Hipervisor» se usa a veces también para ellos.
+  distractores:
+    b: Es un runtime de contenedores.
+    d: Es un microkernel.
+  referencia: https://github.com/kata-containers/kata-containers/blob/main/docs/hypervisors.md
+- id: R41-007
+  dominio: 7
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué es WSL 2?
+  opciones:
+  - id: a
+    texto: Un microkernel que sustituye al de Windows
+  - id: b
+    texto: Contenedores que comparten el núcleo de Windows
+  - id: c
+    texto: Una traducción de llamadas de Linux a Windows
+  - id: d
+    texto: Un Linux dentro de una VM ligera gestionada por Windows
+  correctas:
+  - d
+  explicacion: WSL 2 ejecuta un núcleo Linux real en una VM gestionada; las distribuciones son contenedores dentro.
+  distractores:
+    a: El núcleo de Windows sigue ahí.
+    b: Usan el núcleo Linux de la VM.
+    c: Eso describe el enfoque de WSL 1.
+  referencia: https://learn.microsoft.com/en-us/windows/wsl/compare-versions
+- id: R41-008
+  dominio: 7
+  tarea: '1.1'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Dos equipos discuten si su servicio está «mejor aislado» en una VM con una carpeta del anfitrión compartida y
+    en modo escritura, o en un contenedor sin privilegios, sin red y sin montajes. ¿Qué criterio es correcto?
+  opciones:
+  - id: a
+    texto: Comparar el guardián y lo que cada carga puede pedirle en esa configuración concreta
+  - id: b
+    texto: Gana el contenedor, porque consume menos
+  - id: c
+    texto: Gana la VM, porque tiene núcleo propio
+  - id: d
+    texto: Son iguales, porque las dos usan Linux
+  correctas:
+  - a
+  explicacion: 'La etiqueta orienta, pero la configuración decide: cada acceso concedido amplía la superficie de ataque.'
+  distractores:
+    b: El consumo no mide el aislamiento.
+    c: La carpeta compartida abre un camino al anfitrión que hay que valorar.
+    d: El núcleo que las atiende y su superficie son distintos.
+  referencia: https://gvisor.dev/docs/architecture_guide/security/
+- id: R41-009
+  dominio: 7
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es una llamada al sistema?
+  opciones:
+  - id: a
+    texto: Una función de una biblioteca
+  - id: b
+    texto: Una petición de un programa en modo usuario al núcleo
+  - id: c
+    texto: Un mensaje entre dos procesos
+  - id: d
+    texto: Una interrupción del hardware
+  correctas:
+  - b
+  explicacion: Es la puerta entre el programa y el núcleo, y la que vigilan seccomp y gVisor.
+  distractores:
+    a: Puede acabar en una llamada al sistema, pero no lo es.
+    c: Eso es comunicación entre procesos.
+    d: La provoca un dispositivo, no el programa.
+  referencia: https://man7.org/linux/man-pages/man2/syscalls.2.html
+- id: R41-010
+  dominio: 7
+  tarea: '2.2'
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada diseño con su rasgo.
+  prompts:
+  - id: '1'
+    texto: Monolítico
+  - id: '2'
+    texto: Microkernel
+  - id: '3'
+    texto: Unikernel
+  opciones:
+  - id: a
+    texto: Controladores como procesos de usuario
+  - id: b
+    texto: Aplicación y sistema en un mismo espacio
+  - id: c
+    texto: Todo el sistema en modo núcleo
+  - id: d
+    texto: Sin ningún código en modo núcleo
+  correctas:
+  - - '1'
+    - c
+  - - '2'
+    - a
+  - - '3'
+    - b
+  explicacion: La diferencia está en cuánto código se ejecuta en modo núcleo.
+  distractores:
+    d: Todo sistema con modos necesita código privilegiado.
+  referencia: https://sel4.systems/About/FAQ.html
+- id: R41-011
+  dominio: 7
+  tarea: '2.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Linux permite cargar controladores sin reiniciar. ¿Qué tipo de núcleo es?
+  opciones:
+  - id: a
+    texto: Microkernel, porque los módulos están separados
+  - id: b
+    texto: Unikernel, porque se compone a medida
+  - id: c
+    texto: Híbrido, porque los módulos son procesos
+  - id: d
+    texto: Monolítico modular
+  correctas:
+  - d
+  explicacion: 'Cargar código en marcha no cambia dónde se ejecuta: en modo núcleo.'
+  distractores:
+    a: El módulo cargado tiene los mismos privilegios que el resto.
+    b: Un unikernel une la aplicación con el sistema.
+    c: Los módulos no son procesos.
+  referencia: https://man7.org/linux/man-pages/man8/lsmod.8.html
+- id: R41-012
+  dominio: 7
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué gana un sistema con microkernel cuando falla el controlador de red?
+  opciones:
+  - id: a
+    texto: El fallo queda en un proceso que se puede reiniciar
+  - id: b
+    texto: El controlador se repara al volver a compilar el núcleo
+  - id: c
+    texto: La red sigue funcionando sin controlador
+  - id: d
+    texto: El hipervisor restaura la máquina
+  correctas:
+  - a
+  explicacion: 'El controlador es un proceso de usuario: su caída no arrastra al núcleo.'
+  distractores:
+    b: El controlador no está en el núcleo.
+    c: Se pierde hasta que se reinicie.
+    d: Un microkernel no implica un hipervisor.
+  referencia: https://www.minix3.org/
+- id: R41-013
+  dominio: 7
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué coste tiene construir un sistema sobre un microkernel como seL4?
+  opciones:
+  - id: a
+    texto: Se necesita una GPU
+  - id: b
+    texto: Hay que aportar controladores, ficheros y red
+  - id: c
+    texto: No se pueden aislar procesos
+  - id: d
+    texto: Exige ejecutarlo dentro de Linux
+  correctas:
+  - b
+  explicacion: El núcleo da lo mínimo; su documentación advierte que hay más infraestructura que construir.
+  distractores:
+    a: No tiene relación.
+    c: El aislamiento es su objetivo.
+    d: Se ejecuta sobre el hardware.
+  referencia: https://sel4.systems/About/FAQ.html
+- id: R41-014
+  dominio: 7
+  tarea: '2.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Quién aísla a un unikernel de otras cargas?
+  opciones:
+  - id: a
+    texto: Su propio modo usuario
+  - id: b
+    texto: Los namespaces del invitado
+  - id: c
+    texto: El hipervisor que lo ejecuta
+  - id: d
+    texto: El runtime OCI
+  correctas:
+  - c
+  explicacion: 'Dentro no hay frontera entre aplicación y sistema: la pone el hipervisor.'
+  distractores:
+    a: No separa usuario y núcleo.
+    b: No tiene procesos que separar.
+    d: Un unikernel no es un contenedor OCI.
+  referencia: https://unikraft.org/docs/concepts
+- id: R41-015
+  dominio: 7
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: 'Un proveedor afirma: «como seL4 está verificado, nuestro sistema completo no tiene fallos». ¿Cuál es el error?'
+  opciones:
+  - id: a
+    texto: La verificación solo mide el rendimiento
+  - id: b
+    texto: La verificación caduca con cada arranque
+  - id: c
+    texto: La verificación se refiere a Linux
+  - id: d
+    texto: La prueba cubre el núcleo en configuraciones y con supuestos concretos, no todo lo demás
+  correctas:
+  - d
+  explicacion: Controladores, aplicaciones y el acceso directo a memoria quedan fuera o requieren asegurarse aparte.
+  distractores:
+    a: Demuestra propiedades de corrección.
+    b: No depende de los arranques.
+    c: Se refiere a seL4.
+  referencia: https://sel4.systems/Verification/
+- id: R41-016
+  dominio: 7
+  tarea: '2.1'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: En Windows, ¿qué es cierto sobre los modos de ejecución?
+  opciones:
+  - id: a
+    texto: Un controlador en modo núcleo que falla puede hundir el sistema
+  - id: b
+    texto: El código en modo núcleo comparte un espacio de direcciones
+  - id: c
+    texto: Una aplicación en modo usuario ve la memoria de las demás
+  - id: d
+    texto: Los controladores van sin excepción en modo núcleo
+  - id: e
+    texto: Cada aplicación se ejecuta aislada de las otras
+  correctas:
+  - a
+  - b
+  - e
+  explicacion: Es la razón por la que sacar código del modo núcleo mejora el aislamiento de fallos.
+  distractores:
+    c: Cada proceso tiene su espacio privado.
+    d: Algunos pueden ir en modo usuario.
+  referencia: https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode
+- id: R41-017
+  dominio: 7
+  tarea: '3.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué permiten las extensiones VT-x y AMD-V?
+  opciones:
+  - id: a
+    texto: Traducir instrucciones de ARM a x86
+  - id: b
+    texto: Ejecutar el código del invitado directamente en la CPU
+  - id: c
+    texto: Descargar imágenes OCI
+  - id: d
+    texto: Compartir el núcleo entre invitados
+  correctas:
+  - b
+  explicacion: El procesador ejecuta al invitado hasta que hace falta que intervenga el hipervisor.
+  distractores:
+    a: Eso es emulación.
+    c: No tiene relación con la CPU.
+    d: Cada invitado tiene su núcleo.
+  referencia: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/architecture
+- id: R41-018
+  dominio: 7
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cómo se reparten el trabajo KVM y QEMU?
+  opciones:
+  - id: a
+    texto: Son alternativas y no pueden usarse juntos
+  - id: b
+    texto: QEMU es el núcleo y KVM, el disco
+  - id: c
+    texto: KVM ejecuta las CPU virtuales y QEMU monta la máquina
+  - id: d
+    texto: KVM emula los dispositivos y QEMU las CPU
+  correctas:
+  - c
+  explicacion: QEMU es un proceso que abre /dev/kvm y pide ejecutar las CPU.
+  distractores:
+    a: Lo habitual es usarlos juntos.
+    b: Ninguno hace ese papel.
+    d: La mayor parte de los dispositivos los emula QEMU.
+  referencia: https://www.qemu.org/docs/master/system/introduction.html
+- id: R41-019
+  dominio: 7
+  tarea: '3.4'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada técnica con lo que hace.
+  prompts:
+  - id: '1'
+    texto: Emulación (TCG)
+  - id: '2'
+    texto: Virtualización asistida (KVM)
+  - id: '3'
+    texto: Paravirtualización (virtio)
+  opciones:
+  - id: a
+    texto: El invitado usa dispositivos pensados para VM
+  - id: b
+    texto: Traduce las instrucciones
+  - id: c
+    texto: Ejecuta las instrucciones en la CPU real
+  - id: d
+    texto: Comparte el núcleo del anfitrión
+  correctas:
+  - - '1'
+    - b
+  - - '2'
+    - c
+  - - '3'
+    - a
+  explicacion: 'Suelen combinarse: KVM para la CPU y virtio para los dispositivos.'
+  distractores:
+    d: Eso lo hace un contenedor.
+  referencia: https://docs.kernel.org/driver-api/virtio/virtio.html
+- id: R41-020
+  dominio: 7
+  tarea: '3.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Necesitas probar un programa de ARM en un portátil x86. ¿Qué usas?
+  opciones:
+  - id: a
+    texto: QEMU con TCG
+  - id: b
+    texto: QEMU con KVM
+  - id: c
+    texto: Un contenedor con límites de CPU
+  - id: d
+    texto: Firecracker
+  correctas:
+  - a
+  explicacion: Cambiar de arquitectura exige traducir instrucciones, con su coste.
+  distractores:
+    b: KVM ejecuta instrucciones de la misma arquitectura.
+    c: Los límites no traducen instrucciones.
+    d: Se apoya en la virtualización de la CPU del anfitrión.
+  referencia: https://www.qemu.org/docs/master/system/introduction.html
+- id: R41-021
+  dominio: 7
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿Por qué es discutible clasificar KVM como tipo 1 o tipo 2?
+  opciones:
+  - id: a
+    texto: Porque no usa el procesador
+  - id: b
+    texto: Está en el núcleo, sobre el hardware, pero ese núcleo es un sistema operativo general
+  - id: c
+    texto: Porque solo funciona dentro de otra VM
+  - id: d
+    texto: Porque emula las instrucciones
+  correctas:
+  - b
+  explicacion: La clasificación es anterior a este diseño. La documentación de Kata lo trata como tipo 2; otros, como tipo
+    1.
+  distractores:
+    a: Usa sus extensiones de virtualización.
+    c: Lo normal es usarlo en la máquina física.
+    d: KVM las ejecuta; quien traduce es TCG.
+  referencia: https://github.com/kata-containers/kata-containers/blob/main/docs/design/virtualization.md
+- id: R41-022
+  dominio: 7
+  tarea: '3.1'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena lo que ocurre cuando el invitado accede a un dispositivo emulado.
+  opciones:
+  - id: a
+    texto: El hipervisor recibe el control (salida de la VM)
+  - id: b
+    texto: El invitado ejecuta la instrucción de E/S
+  - id: c
+    texto: El invitado continúa
+  - id: d
+    texto: El VMM atiende la operación
+  correctas:
+  - b
+  - a
+  - d
+  - c
+  explicacion: Cada salida tiene un coste, y virtio existe para reducirlo.
+  referencia: https://docs.kernel.org/virt/kvm/api.html
+- id: R41-023
+  dominio: 7
+  tarea: '3.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En la medición de la lección, ¿por qué el invitado con TCG ve una CPU llamada «QEMU Virtual CPU»?
+  opciones:
+  - id: a
+    texto: Porque tiene menos memoria
+  - id: b
+    texto: Porque comparte el núcleo del anfitrión
+  - id: c
+    texto: Porque se usó virtio
+  - id: d
+    texto: Sus instrucciones se traducen para una CPU inventada
+  correctas:
+  - d
+  explicacion: Con KVM y `-cpu host` se expone la CPU real; TCG ofrece un modelo emulado.
+  distractores:
+    a: Las dos pruebas usaban la misma.
+    b: Cada VM arranca su núcleo.
+    c: virtio no define el modelo de CPU.
+  referencia: https://www.qemu.org/docs/master/system/introduction.html
+- id: R41-024
+  dominio: 7
+  tarea: '3.3'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué hace un programa que usa la API de KVM?
+  opciones:
+  - id: a
+    texto: Abre /dev/kvm
+  - id: b
+    texto: Crea la VM y sus CPU con ioctl
+  - id: c
+    texto: Instala un módulo en el invitado
+  - id: d
+    texto: Ejecuta las CPU con KVM_RUN
+  - id: e
+    texto: Crea un namespace de núcleo
+  correctas:
+  - a
+  - b
+  - d
+  explicacion: La API es un conjunto de ioctl sobre descriptores de fichero.
+  distractores:
+    c: El invitado no necesita ningún módulo de KVM.
+    e: No existe ese namespace.
+  referencia: https://docs.kernel.org/virt/kvm/api.html
+- id: R41-025
+  dominio: 7
+  tarea: '4.2'
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada pieza con lo que controla.
+  prompts:
+  - id: '1'
+    texto: Namespaces
+  - id: '2'
+    texto: cgroups
+  - id: '3'
+    texto: Capacidades
+  - id: '4'
+    texto: seccomp
+  opciones:
+  - id: a
+    texto: Las llamadas que puede hacer
+  - id: b
+    texto: Lo que gasta
+  - id: c
+    texto: Lo que el proceso ve
+  - id: d
+    texto: La parte de root que tiene
+  correctas:
+  - - '1'
+    - c
+  - - '2'
+    - b
+  - - '3'
+    - d
+  - - '4'
+    - a
+  explicacion: Un contenedor es un proceso con todas estas piezas a la vez.
+  referencia: https://docs.docker.com/engine/security/
+- id: R41-026
+  dominio: 7
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Dentro de un contenedor, `uname -r` muestra la versión del anfitrión. ¿Por qué?
+  opciones:
+  - id: a
+    texto: Porque la imagen se construyó en esa máquina
+  - id: b
+    texto: Porque falta activar el namespace UTS
+  - id: c
+    texto: 'No existe un namespace de núcleo: se comparte'
+  - id: d
+    texto: Porque el contenedor es privilegiado
+  correctas:
+  - c
+  explicacion: Todos los contenedores del anfitrión usan el mismo núcleo.
+  distractores:
+    a: Las imágenes no incluyen un núcleo en ejecución.
+    b: UTS cambia el nombre de máquina, no el núcleo.
+    d: Ocurre también sin privilegios.
+  referencia: https://man7.org/linux/man-pages/man7/namespaces.7.html
+- id: R41-027
+  dominio: 7
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un contenedor con `--memory 64m` termina con el código 137. ¿Qué es lo más probable?
+  opciones:
+  - id: a
+    texto: seccomp bloqueó una llamada
+  - id: b
+    texto: El disco estaba lleno
+  - id: c
+    texto: Faltaba una capacidad
+  - id: d
+    texto: El núcleo lo mató con SIGKILL al superar el límite
+  correctas:
+  - d
+  explicacion: 137 es 128 más 9, la señal SIGKILL; el OOM killer la envía si no se puede recuperar memoria.
+  distractores:
+    a: Suele devolver un error o matar con otra señal.
+    b: Daría un error de escritura.
+    c: Daría «operación no permitida».
+  referencia: https://docs.kernel.org/admin-guide/cgroup-v2.html
+- id: R41-028
+  dominio: 7
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué papel tiene runc?
+  opciones:
+  - id: a
+    texto: Crear el proceso con sus piezas de aislamiento según OCI
+  - id: b
+    texto: Repartir pods entre nodos
+  - id: c
+    texto: Construir imágenes a partir de un Dockerfile
+  - id: d
+    texto: Emular dispositivos
+  correctas:
+  - a
+  explicacion: Por eso se puede sustituir por otro runtime compatible, como el de gVisor o el de Kata.
+  distractores:
+    b: Es tarea del planificador de Kubernetes.
+    c: Eso lo hace la herramienta de construcción.
+    d: Eso lo hace un VMM.
+  referencia: https://github.com/opencontainers/runc
+- id: R41-029
+  dominio: 7
+  tarea: '4.4'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué configuraciones debilitan mucho el aislamiento?
+  opciones:
+  - id: a
+    texto: '`--privileged`'
+  - id: b
+    texto: Montar el socket de Docker
+  - id: c
+    texto: '`--cap-drop ALL`'
+  - id: d
+    texto: '`--pid=host`'
+  - id: e
+    texto: '`--read-only`'
+  correctas:
+  - a
+  - b
+  - d
+  explicacion: Las tres quitan barreras o dan control sobre el anfitrión.
+  distractores:
+    c: 'Quita capacidades: refuerza.'
+    e: 'Impide escribir en la raíz: refuerza.'
+  referencia: https://docs.docker.com/engine/security/
+- id: R41-030
+  dominio: 7
+  tarea: '4.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un contenedor necesita acceder solo a `/dev/kvm`. ¿Qué es lo adecuado?
+  opciones:
+  - id: a
+    texto: '`--privileged`'
+  - id: b
+    texto: Montar `/dev` entero
+  - id: c
+    texto: '`--device /dev/kvm`'
+  - id: d
+    texto: '`--network host`'
+  correctas:
+  - c
+  explicacion: Se concede el recurso concreto, sin abrir el resto.
+  distractores:
+    a: Abre los dispositivos y desactiva protecciones.
+    b: Expone más dispositivos de los necesarios.
+    d: No concede dispositivos.
+  referencia: https://docs.docker.com/engine/security/
+- id: R41-031
+  dominio: 7
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Se borra un fichero de una capa inferior dentro de un contenedor. ¿Qué ocurre en OverlayFS?
+  opciones:
+  - id: a
+    texto: Falla, porque la capa es de solo lectura
+  - id: b
+    texto: Se borra de la imagen
+  - id: c
+    texto: Se copia el fichero a cada capa inferior
+  - id: d
+    texto: Se crea una marca de borrado en la capa superior y el original sigue abajo
+  correctas:
+  - d
+  explicacion: La marca (whiteout) oculta el fichero; por eso borrar no reduce la imagen.
+  distractores:
+    a: La vista permite borrar gracias a la marca.
+    b: Las capas inferiores son de solo lectura.
+    c: La copia hacia arriba ocurre al modificar, y en la superior.
+  referencia: https://docs.kernel.org/filesystems/overlayfs.html
+- id: R41-032
+  dominio: 7
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué tiene una microVM que no tiene un contenedor?
+  opciones:
+  - id: a
+    texto: Un núcleo propio
+  - id: b
+    texto: Una imagen OCI
+  - id: c
+    texto: Límites de memoria
+  - id: d
+    texto: Una red virtual
+  correctas:
+  - a
+  explicacion: La separa la virtualización por hardware, no el núcleo compartido.
+  distractores:
+    b: Firecracker no las usa directamente.
+    c: Los contenedores también los tienen.
+    d: Los contenedores también la tienen.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md
+- id: R41-033
+  dominio: 7
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cómo se configura una microVM de Firecracker?
+  opciones:
+  - id: a
+    texto: Con un Dockerfile
+  - id: b
+    texto: Con una API HTTP sobre un socket Unix
+  - id: c
+    texto: Con un manifiesto de Kubernetes
+  - id: d
+    texto: Con un menú del BIOS
+  correctas:
+  - b
+  explicacion: También admite un fichero de configuración, pero la interfaz principal es la API.
+  distractores:
+    a: Firecracker no construye imágenes.
+    c: Haría falta otra pieza, como Kata.
+    d: Arranca el núcleo directamente.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md
+- id: R41-034
+  dominio: 7
+  tarea: '5.2'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena el arranque de una microVM.
+  opciones:
+  - id: a
+    texto: Enviar InstanceStart
+  - id: b
+    texto: Iniciar el proceso de Firecracker
+  - id: c
+    texto: Configurar núcleo, disco y memoria
+  - id: d
+    texto: El invitado ejecuta init
+  correctas:
+  - b
+  - c
+  - a
+  - d
+  explicacion: Primero se configura y después se arranca.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md
+- id: R41-035
+  dominio: 7
+  tarea: '5.3'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada capa con lo que hace.
+  prompts:
+  - id: '1'
+    texto: KVM
+  - id: '2'
+    texto: Filtros seccomp
+  - id: '3'
+    texto: Jailer
+  opciones:
+  - id: a
+    texto: Limitan las llamadas de Firecracker
+  - id: b
+    texto: Encierra el proceso y suelta privilegios
+  - id: c
+    texto: Separa al invitado con el procesador
+  - id: d
+    texto: Filtra el tráfico de red del invitado
+  correctas:
+  - - '1'
+    - c
+  - - '2'
+    - a
+  - - '3'
+    - b
+  explicacion: Son defensas en profundidad, de dentro afuera.
+  distractores:
+    d: 'Firecracker no lo hace: corresponde al anfitrión.'
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md
+- id: R41-036
+  dominio: 7
+  tarea: '5.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Restauras la misma instantánea en diez microVM. ¿Qué riesgo aparece?
+  opciones:
+  - id: a
+    texto: Comparten semillas aleatorias y secretos que estaban en memoria
+  - id: b
+    texto: Sus escrituras en memoria se mezclan
+  - id: c
+    texto: Arrancan más despacio que desde cero
+  - id: d
+    texto: Comparten el núcleo del anfitrión
+  correctas:
+  - a
+  explicacion: El estado se clona tal cual, así que lo que debía ser único deja de serlo.
+  distractores:
+    b: La memoria se copia al escribir.
+    c: Restaurar suele ser mucho más rápido.
+    d: Cada una ejecuta su propio núcleo.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md
+- id: R41-037
+  dominio: 7
+  tarea: '5.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Protege el CRC de una instantánea frente a un atacante que la modifique?
+  opciones:
+  - id: a
+    texto: Sí, porque usa 64 bits
+  - id: b
+    texto: 'No: detecta corrupción accidental; hay que cifrar y autenticar'
+  - id: c
+    texto: Sí, si se usa el jailer
+  - id: d
+    texto: No, porque el CRC está desactivado
+  correctas:
+  - b
+  explicacion: El proyecto considera fiables los ficheros y deja su protección al usuario.
+  distractores:
+    a: El tamaño no lo convierte en una firma.
+    c: El jailer no autentica los ficheros.
+    d: Se comprueba, pero no sirve contra ataques.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md
+- id: R41-038
+  dominio: 7
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué es el tipo de máquina `microvm` de QEMU?
+  opciones:
+  - id: a
+    texto: Firecracker dentro de QEMU
+  - id: b
+    texto: Un microkernel
+  - id: c
+    texto: Una máquina mínima inspirada en Firecracker
+  - id: d
+    texto: Un modo para ejecutar contenedores
+  correctas:
+  - c
+  explicacion: Es un tipo sin PCI ni ACPI, pensado para invitados breves.
+  distractores:
+    a: Es otra implementación.
+    b: Es un modelo de máquina.
+    d: Ejecuta máquinas virtuales.
+  referencia: https://www.qemu.org/docs/master/system/i386/microvm.html
+- id: R41-039
+  dominio: 7
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una prueba muestra que el proceso de Firecracker ocupa 58 MB con una microVM de 128 MiB. ¿Incumple los 5 MiB
+    de la especificación?
+  opciones:
+  - id: a
+    texto: Sí, porque 58 es mayor que 5
+  - id: b
+    texto: No, porque el límite es por host
+  - id: c
+    texto: Sí, porque el invitado no cuenta
+  - id: d
+    texto: 'No se deduce: los 58 MB incluyen la memoria que usa el invitado'
+  correctas:
+  - d
+  explicacion: La especificación se refiere a la memoria añadida por los hilos del VMM.
+  distractores:
+    a: Compara cifras distintas.
+    b: La cifra es por VMM.
+    c: Precisamente está incluido en la medida.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/SPECIFICATION.md
+- id: R41-040
+  dominio: 7
+  tarea: '6.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es gVisor?
+  opciones:
+  - id: a
+    texto: Un núcleo de aplicación en espacio de usuario
+  - id: b
+    texto: Un perfil de seccomp
+  - id: c
+    texto: Una máquina virtual ligera
+  - id: d
+    texto: Un VMM en Rust
+  correctas:
+  - a
+  explicacion: Implementa una interfaz como la de Linux y atiende las llamadas del programa.
+  distractores:
+    b: Usa seccomp, pero atiende él las llamadas.
+    c: No arranca un Linux invitado.
+    d: Está escrito en Go y no monta máquinas.
+  referencia: https://gvisor.dev/docs/
+- id: R41-041
+  dominio: 7
+  tarea: '6.2'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: En Kata Containers, ¿qué corresponde a un pod?
+  opciones:
+  - id: a
+    texto: Un proceso del anfitrión sin VM
+  - id: b
+    texto: Una máquina virtual
+  - id: c
+    texto: Un clúster
+  - id: d
+    texto: Un módulo Wasm
+  correctas:
+  - b
+  explicacion: Los contenedores del pod se ejecutan dentro de esa VM, separados con namespaces y cgroups.
+  distractores:
+    a: La VM es lo que lo distingue.
+    c: Un pod es la unidad mínima de Kubernetes.
+    d: Kata ejecuta contenedores Linux.
+  referencia: https://github.com/kata-containers/kata-containers/blob/main/docs/design/virtualization.md
+- id: R41-042
+  dominio: 7
+  tarea: '6.3'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada opción con el núcleo que atiende las llamadas.
+  prompts:
+  - id: '1'
+    texto: runc
+  - id: '2'
+    texto: gVisor
+  - id: '3'
+    texto: Kata
+  opciones:
+  - id: a
+    texto: Un Linux invitado
+  - id: b
+    texto: El Sentry
+  - id: c
+    texto: El del anfitrión
+  - id: d
+    texto: Un unikernel
+  correctas:
+  - - '1'
+    - c
+  - - '2'
+    - b
+  - - '3'
+    - a
+  explicacion: Es la diferencia esencial; el resto son consecuencias.
+  distractores:
+    d: Ninguno de los tres lo usa.
+  referencia: https://gvisor.dev/docs/architecture_guide/security/
+- id: R41-043
+  dominio: 7
+  tarea: '6.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un pod pide una RuntimeClass que el nodo no puede ejecutar. ¿Qué ocurre?
+  opciones:
+  - id: a
+    texto: Se convierte en un Job
+  - id: b
+    texto: Se ejecuta con runc
+  - id: c
+    texto: Se instala el runtime en el nodo
+  - id: d
+    texto: El pod pasa a Failed
+  correctas:
+  - d
+  explicacion: Así no se pierde el aislamiento sin que nadie se entere.
+  distractores:
+    a: No cambia de tipo.
+    b: No se degrada en silencio.
+    c: Hay que instalarlo antes.
+  referencia: https://kubernetes.io/docs/concepts/containers/runtime-class/
+- id: R41-044
+  dominio: 7
+  tarea: '6.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un servicio hace muchísimas llamadas al sistema pequeñas. ¿Qué opción lo penaliza más?
+  opciones:
+  - id: a
+    texto: gVisor
+  - id: b
+    texto: runc
+  - id: c
+    texto: runc con seccomp
+  - id: d
+    texto: Kata
+  correctas:
+  - a
+  explicacion: En gVisor cada llamada pasa por el Sentry; el cálculo puro apenas cambia.
+  distractores:
+    b: Las llamadas van directas al núcleo.
+    c: El filtro añade poco en comparación.
+    d: Las atiende el Linux invitado dentro de la VM.
+  referencia: https://gvisor.dev/docs/architecture_guide/performance/
+- id: R41-045
+  dominio: 7
+  tarea: '6.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Tus nodos son VM en la nube sin virtualización anidada y quieres reforzar pods no fiables. ¿Qué encaja?
+  opciones:
+  - id: a
+    texto: Kata con QEMU
+  - id: b
+    texto: gVisor con la plataforma systrap
+  - id: c
+    texto: gVisor con la plataforma KVM
+  - id: d
+    texto: Kata con Firecracker
+  correctas:
+  - b
+  explicacion: systrap se basa en seccomp y no exige virtualización por hardware.
+  distractores:
+    a: Necesita virtualización en el nodo.
+    c: Necesita /dev/kvm.
+    d: También necesita virtualización.
+  referencia: https://gvisor.dev/docs/architecture_guide/platforms/
+- id: R41-046
+  dominio: 7
+  tarea: '6.2'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué es cierto sobre Kata Containers?
+  opciones:
+  - id: a
+    texto: Es compatible con OCI
+  - id: b
+    texto: Puede usar QEMU o Firecracker
+  - id: c
+    texto: Comparte el núcleo del anfitrión
+  - id: d
+    texto: Los contenedores de un pod comparten la VM
+  - id: e
+    texto: Exige reconstruir las imágenes en otro formato
+  correctas:
+  - a
+  - b
+  - d
+  explicacion: 'Es un runtime, no un hipervisor: integra uno.'
+  distractores:
+    c: Cada VM tiene su núcleo.
+    e: Usa imágenes OCI.
+  referencia: https://github.com/kata-containers/kata-containers/blob/main/docs/hypervisors.md
+- id: R41-047
+  dominio: 7
+  tarea: '7.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué puede hacer un módulo Wasm al que no se concede nada?
+  opciones:
+  - id: a
+    texto: Leer los ficheros del usuario que lo lanza
+  - id: b
+    texto: Hacer llamadas al sistema directamente
+  - id: c
+    texto: Ver la memoria del runtime
+  - id: d
+    texto: Calcular en su memoria, sin acceso a ficheros ni red
+  correctas:
+  - d
+  explicacion: El anfitrión decide qué funciones y recursos le da.
+  distractores:
+    a: No hay acceso ambiental.
+    b: Solo llama a funciones importadas.
+    c: Sus accesos se comprueban contra su memoria.
+  referencia: https://wasi.dev/security
+- id: R41-048
+  dominio: 7
+  tarea: '7.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿En qué se diferencian las capacidades de WASI y las de Linux?
+  opciones:
+  - id: a
+    texto: Las de WASI son permisos sobre un recurso entregado; las de Linux, partes del poder de root
+  - id: b
+    texto: Son lo mismo con otro nombre
+  - id: c
+    texto: Las de Linux solo existen en VM
+  - id: d
+    texto: Las de WASI las concede el núcleo invitado
+  correctas:
+  - a
+  explicacion: Comparten nombre y causan confusión, pero son mecanismos distintos.
+  distractores:
+    b: Comparten la palabra, no el mecanismo.
+    c: Existen en procesos normales.
+    d: Las concede el anfitrión del módulo.
+  referencia: https://wasi.dev/security
+- id: R41-049
+  dominio: 7
+  tarea: '7.3'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada caso con la opción que mejor encaja.
+  prompts:
+  - id: '1'
+    texto: API propia en Kubernetes
+  - id: '2'
+    texto: Aplicación antigua de Windows
+  - id: '3'
+    texto: Complementos de usuarios en tu programa
+  - id: '4'
+    texto: Código ajeno con Linux completo y /dev/kvm
+  opciones:
+  - id: a
+    texto: VM completa
+  - id: b
+    texto: MicroVM
+  - id: c
+    texto: Contenedor con runc
+  - id: d
+    texto: WebAssembly
+  correctas:
+  - - '1'
+    - c
+  - - '2'
+    - a
+  - - '3'
+    - d
+  - - '4'
+    - b
+  explicacion: 'Decide la restricción de cada caso: confianza, sistema operativo, permisos finos o compatibilidad.'
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md
+- id: R41-050
+  dominio: 7
+  tarea: '7.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un agente de IA ejecuta órdenes de Linux en un servidor sin `/dev/kvm`. ¿Qué eliges?
+  opciones:
+  - id: a
+    texto: Firecracker
+  - id: b
+    texto: WebAssembly
+  - id: c
+    texto: gVisor, sin red y con límites
+  - id: d
+    texto: runc con `--privileged`
+  correctas:
+  - c
+  explicacion: La falta de virtualización descarta las VM y la compatibilidad descarta Wasm.
+  distractores:
+    a: Necesita virtualización disponible.
+    b: Las órdenes de Linux no son módulos Wasm.
+    d: Quita protecciones a un código no fiable.
+  referencia: https://gvisor.dev/docs/architecture_guide/platforms/
+- id: R41-051
+  dominio: 7
+  tarea: '7.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué describe mejor a Firecracker con jailer?
+  opciones:
+  - id: a
+    texto: Un contenedor que sustituye a la VM
+  - id: b
+    texto: Un unikernel con varios procesos
+  - id: c
+    texto: Un módulo Wasm con red
+  - id: d
+    texto: Una VM cuyo proceso está dentro de las piezas de un contenedor
+  correctas:
+  - d
+  explicacion: chroot, namespaces y cgroups protegen al anfitrión si el VMM se ve comprometido.
+  distractores:
+    a: La VM sigue siendo la primera frontera.
+    b: El invitado es un sistema con núcleo propio.
+    c: No tiene relación.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/jailer.md
+- id: R41-052
+  dominio: 7
+  tarea: '7.2'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En la tabla de la lección, `docker run` tarda 350 ms y `unshare` menos de 10 ms. ¿Qué se concluye?
+  opciones:
+  - id: a
+    texto: El aislamiento es barato; tarda lo que lo rodea
+  - id: b
+    texto: Docker usa una máquina virtual en Linux
+  - id: c
+    texto: El contenedor emula la CPU
+  - id: d
+    texto: unshare aísla mejor
+  correctas:
+  - a
+  explicacion: Cliente, demonio, red y capas explican la diferencia.
+  distractores:
+    b: En Linux ejecuta procesos del anfitrión.
+    c: Las instrucciones se ejecutan directamente.
+    d: Solo crea algunas de las piezas.
+  referencia: https://github.com/opencontainers/runc
+- id: R41-053
+  dominio: 7
+  tarea: '7.4'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Una tarea no fiable corre en una microVM. ¿Qué riesgos siguen abiertos?
+  opciones:
+  - id: a
+    texto: Una clave con demasiados permisos dentro de ella
+  - id: b
+    texto: Salida a la red sin filtrar
+  - id: c
+    texto: Compartir directamente el núcleo del anfitrión
+  - id: d
+    texto: Canales laterales del procesador compartido
+  - id: e
+    texto: Ver los procesos del anfitrión con ps
+  correctas:
+  - a
+  - b
+  - d
+  explicacion: Aislar el cómputo no limita los permisos concedidos ni la red.
+  distractores:
+    c: La microVM tiene el suyo.
+    e: El invitado no ve esos procesos.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md
+- id: R41-054
+  dominio: 7
+  tarea: '8.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué debes aportar tú para arrancar una microVM de Firecracker?
+  opciones:
+  - id: a
+    texto: Una imagen OCI y un registro
+  - id: b
+    texto: Un ISO de instalación y un BIOS
+  - id: c
+    texto: Un núcleo y un disco o initrd
+  - id: d
+    texto: Un Dockerfile y un volumen
+  correctas:
+  - c
+  explicacion: Firecracker arranca el núcleo directamente y no gestiona imágenes.
+  distractores:
+    a: No entiende imágenes OCI; habría que volcarlas a un disco y añadir un init.
+    b: 'No usa BIOS ni instala sistemas: arranca un núcleo directamente.'
+    d: Son piezas de Docker.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/getting-started.md
+- id: R41-055
+  dominio: 7
+  tarea: '8.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Arrancas Firecracker solo con `--api-sock`. ¿Qué existe en ese momento?
+  opciones:
+  - id: a
+    texto: Un servicio con varias microVM
+  - id: b
+    texto: Una microVM con valores por defecto
+  - id: c
+    texto: Una microVM en pausa
+  - id: d
+    texto: El proceso, a la espera de configuración
+  correctas:
+  - d
+  explicacion: La microVM arranca al enviar InstanceStart, después de configurarla.
+  distractores:
+    a: Cada proceso maneja una sola microVM.
+    b: Sin núcleo configurado no arranca nada.
+    c: La pausa exige una microVM arrancada.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/getting-started.md
+- id: R41-056
+  dominio: 7
+  tarea: '8.4'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena los pasos para crear una instantánea y restaurarla sin dañar el disco.
+  opciones:
+  - id: a
+    texto: Crear la instantánea
+  - id: b
+    texto: Parar el proceso y copiar los discos
+  - id: c
+    texto: Pausar la microVM
+  - id: d
+    texto: Cargar la instantánea en un proceso nuevo
+  correctas:
+  - c
+  - a
+  - b
+  - d
+  explicacion: Solo se crea en pausa, y los discos se copian antes de que nada vuelva a escribir en ellos.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md
+- id: R41-057
+  dominio: 7
+  tarea: '8.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El invitado tiene salida a Internet por NAT y nadie ha añadido más reglas. ¿Qué riesgo queda?
+  opciones:
+  - id: a
+    texto: Firecracker bloquea el DNS
+  - id: b
+    texto: Puede alcanzar la red local
+  - id: c
+    texto: La consola serie deja de funcionar
+  - id: d
+    texto: El jailer pierde sus permisos
+  correctas:
+  - b
+  explicacion: 'Firecracker no filtra el tráfico: hay que restringirlo en el anfitrión.'
+  distractores:
+    a: No inspecciona ni bloquea el DNS.
+    c: La consola no depende de la red.
+    d: El jailer no depende del NAT.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/prod-host-setup.md
+- id: R41-058
+  dominio: 7
+  tarea: '8.3'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada canal con su uso.
+  prompts:
+  - id: '1'
+    texto: Interfaz TAP
+  - id: '2'
+    texto: vsock
+  - id: '3'
+    texto: MMDS
+  opciones:
+  - id: a
+    texto: Entregar metadatos que responde el propio VMM
+  - id: b
+    texto: Dar una tarjeta de red al invitado
+  - id: c
+    texto: Hablar con un agente del invitado sin IP
+  - id: d
+    texto: Guardar los discos de la microVM
+  correctas:
+  - - '1'
+    - b
+  - - '2'
+    - c
+  - - '3'
+    - a
+  explicacion: Los tres comunican, pero solo TAP abre una red.
+  distractores:
+    d: De los discos se encarga el operador.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/vsock.md
+- id: R41-059
+  dominio: 7
+  tarea: '8.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Restauras dos veces la misma instantánea. ¿Qué no arregla VMGenID?
+  opciones:
+  - id: a
+    texto: La resiembra del generador del núcleo invitado
+  - id: b
+    texto: La copia bajo demanda de la memoria
+  - id: c
+    texto: La pausa previa a crear la instantánea
+  - id: d
+    texto: Los tokens que una aplicación guardaba en memoria
+  correctas:
+  - d
+  explicacion: Renueva el generador aleatorio de los Linux que lo admiten, pero el estado de las aplicaciones queda duplicado.
+  distractores:
+    a: Es precisamente lo que permite, en Linux 5.18 o posterior.
+    b: Es el funcionamiento normal de la carga.
+    c: La pausa es un paso del operador, sin relación.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md
+- id: R41-060
+  dominio: 7
+  tarea: '8.5'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En una celda del jailer, ¿a qué se refiere `rootfs.ext4` dentro del fichero de configuración?
+  opciones:
+  - id: a
+    texto: A la raíz de la celda
+  - id: b
+    texto: Al directorio personal de root
+  - id: c
+    texto: Al directorio desde el que se lanzó el jailer
+  - id: d
+    texto: A un volumen de Docker
+  correctas:
+  - a
+  explicacion: 'Tras el chroot, Firecracker solo ve la celda: hay que copiar o enlazar los ficheros dentro.'
+  distractores:
+    b: Firecracker ya no es root ni ve su directorio.
+    c: Ese directorio deja de ser visible.
+    d: Docker no participa.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/jailer.md
+- id: R41-061
+  dominio: 7
+  tarea: '8.5'
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: ¿Qué dos comprobaciones indican que el encierro está activo?
+  opciones:
+  - id: a
+    texto: El invitado responde a ping
+  - id: b
+    texto: El proceso no pertenece a root
+  - id: c
+    texto: El invitado tiene dos discos
+  - id: d
+    texto: 'Sus hilos muestran Seccomp: 2'
+  - id: e
+    texto: La API contesta 204
+  correctas:
+  - b
+  - d
+  explicacion: El usuario sin privilegios lo pone el jailer y los filtros los instala Firecracker.
+  distractores:
+    a: Solo demuestra que hay red.
+    c: Depende de la configuración.
+    e: También contesta sin jailer.
+  referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/jailer.md
+- id: R41-062
+  dominio: 7
+  tarea: '8.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Haces el laboratorio en una VM de QEMU con red de usuario y sin `restrict=on`. ¿Qué es cierto?
+  opciones:
+  - id: a
+    texto: La VM no puede llegar a tu red local
+  - id: b
+    texto: Hay que crear un puente en tu equipo
+  - id: c
+    texto: Las reglas de la fase 5 quedan en la VM, pero ella sí alcanza tu red
+  - id: d
+    texto: La microVM usa el núcleo de tu equipo
+  correctas:
+  - c
+  explicacion: El cortafuegos de tu equipo no cambia, pero la red de usuario no filtra el tráfico de la VM.
+  distractores:
+    a: Para aislarla hace falta `restrict=on`, que respeta las redirecciones explícitas como la de SSH.
+    b: La red de usuario es un proceso normal y no necesita puentes.
+    d: La microVM arranca su propio núcleo dentro de la VM.
+  referencia: https://www.qemu.org/docs/master/system/devices/net.html
+- id: R41-063
+  dominio: 7
+  tarea: '4.1'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la orden para que el proceso sea PID 1 en su propio namespace de procesos y `ps` lo muestre bien.
+  codigo:
+    lenguaje: bash
+    fuente: |
+      unshare [[1]] --fork [[2]] bash
+  huecos:
+  - id: '1'
+    respuestas:
+    - --pid
+    - -p
+  - id: '2'
+    respuestas:
+    - --mount-proc
+  explicacion: '`--pid` crea el namespace, `--fork` hace que el hijo entre en él y `--mount-proc` monta un /proc propio.'
+  referencia: https://man7.org/linux/man-pages/man1/unshare.1.html
+- id: R41-064
+  dominio: 7
+  tarea: '6.4'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el manifiesto para que el pod use la clase declarada.
+  codigo:
+    lenguaje: yaml
+    fuente: |
+      apiVersion: node.k8s.io/v1
+      kind: [[1]]
+      metadata:
+        name: gvisor
+      handler: runsc
+      ---
+      apiVersion: v1
+      kind: Pod
+      metadata:
+        name: no-fiable
+      spec:
+        [[2]]: gvisor
+        containers:
+          - name: web
+            image: nginx
+  huecos:
+  - id: '1'
+    respuestas:
+    - RuntimeClass
+  - id: '2'
+    respuestas:
+    - runtimeClassName
+  explicacion: '`handler` apunta a la configuración del nodo y `runtimeClassName`, al objeto.'
+  referencia: https://kubernetes.io/docs/concepts/containers/runtime-class/
+- id: R41-065
+  dominio: 7
+  tarea: '7.1'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa la orden para conceder al módulo acceso al directorio /datos.
+  codigo:
+    lenguaje: bash
+    fuente: |
+      wasmtime run [[1]] /datos programa.wasm
+  huecos:
+  - id: '1'
+    respuestas:
+    - --dir
+  explicacion: Sin esa concesión, el módulo no tiene ningún descriptor de directorio que usar.
+  referencia: https://docs.wasmtime.dev/security.html

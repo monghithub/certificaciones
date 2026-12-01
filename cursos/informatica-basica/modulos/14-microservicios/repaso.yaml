@@ -1,0 +1,981 @@
+- id: R14-001
+  dominio: 3
+  tarea: '1.1'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Según Lewis y Fowler, ¿qué caracteriza a los microservicios?
+  opciones:
+  - id: a
+    texto: Cada servicio corre en su propio proceso
+  - id: b
+    texto: Se organizan alrededor de capacidades de negocio
+  - id: c
+    texto: Se despliegan de forma independiente
+  - id: d
+    texto: Comparten una única base de datos
+  - id: e
+    texto: Deben escribirse en el mismo lenguaje
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: La independencia de despliegue es lo central; la gestión centralizada es mínima.
+  distractores:
+    d: Cada servicio gestiona sus datos.
+    e: Pueden usar lenguajes distintos.
+  referencia: https://martinfowler.com/articles/microservices.html
+- id: R14-002
+  dominio: 3
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué es la prima de los microservicios?
+  opciones:
+  - id: a
+    texto: Un bono para los equipos que los usan
+  - id: b
+    texto: La licencia de un producto
+  - id: c
+    texto: El coste adicional de complejidad que exigen, que solo compensa en sistemas suficientemente complejos
+  - id: d
+    texto: El ahorro en servidores
+  correctas:
+  - c
+  explicacion: Fowler la describe como un sobrecoste de productividad que se paga hasta que el sistema es lo bastante complejo.
+  distractores:
+    a: No es un incentivo económico.
+    b: No es un producto.
+    d: Es un coste, no un ahorro.
+  referencia: https://martinfowler.com/bliki/MicroservicePremium.html
+- id: R14-003
+  dominio: 3
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una startup de cuatro personas empieza un producto nuevo. ¿Qué arquitectura le recomendarías?
+  opciones:
+  - id: a
+    texto: Veinte microservicios desde el principio
+  - id: b
+    texto: Funciones sin servidor para cada endpoint
+  - id: c
+    texto: Un servicio por cada tabla
+  - id: d
+    texto: Un monolito modular, extrayendo servicios cuando haya motivos concretos
+  correctas:
+  - d
+  explicacion: Fowler observa que casi todos los éxitos empezaron como monolito; al principio los límites correctos no se
+    conocen.
+  distractores:
+    a: Pagaría la prima sin necesitarla.
+    b: Fragmenta sin límites de negocio.
+    c: Acopla los servicios por los datos y los multiplica sin sentido.
+  referencia: https://martinfowler.com/bliki/MonolithFirst.html
+- id: R14-004
+  dominio: 3
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Para publicar un cambio, el equipo debe desplegar a la vez seis servicios en un orden concreto. ¿Qué tiene?
+  opciones:
+  - id: a
+    texto: 'Un monolito distribuido: los costes de la red sin la independencia'
+  - id: b
+    texto: Una arquitectura sin servidor
+  - id: c
+    texto: Un monolito modular
+  - id: d
+    texto: Microservicios bien diseñados
+  correctas:
+  - a
+  explicacion: Si no se pueden desplegar de forma independiente, se ha perdido la ventaja principal.
+  distractores:
+    b: No tiene relación.
+    c: Un monolito modular se despliega como una unidad, sin red entre módulos.
+    d: Les falta la independencia.
+  referencia: https://martinfowler.com/bliki/MonolithFirst.html
+- id: R14-005
+  dominio: 3
+  tarea: '1.2'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué requisitos previos cita Fowler antes de adoptar microservicios?
+  opciones:
+  - id: a
+    texto: Poder crear entornos rápidamente
+  - id: b
+    texto: Monitorización básica
+  - id: c
+    texto: Despliegue rápido y automatizado
+  - id: d
+    texto: Tener más de cien desarrolladores
+  - id: e
+    texto: Usar Kubernetes obligatoriamente
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Con muchos servicios, sin automatización ni visibilidad, la operación se vuelve inmanejable.
+  distractores:
+    d: No pone un número.
+    e: No exige una tecnología concreta.
+  referencia: https://martinfowler.com/bliki/MicroservicePrerequisites.html
+- id: R14-006
+  dominio: 3
+  tarea: '1.2'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada ventaja con el coste que trae.
+  prompts:
+  - id: '1'
+    texto: Despliegue independiente por equipo
+  - id: '2'
+    texto: Escalar cada servicio por separado
+  - id: '3'
+    texto: Cada servicio con sus datos
+  opciones:
+  - id: a
+    texto: Contratos entre servicios que no se pueden romper
+  - id: b
+    texto: Llamadas por red con latencia y fallos parciales
+  - id: c
+    texto: Consistencia eventual entre servicios
+  - id: d
+    texto: Menos servidores
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Cada ventaja de la independencia tiene un coste asociado.
+  distractores:
+    d: No es un coste, y además no suele ser cierto.
+  referencia: https://martinfowler.com/articles/microservices.html
+- id: R14-007
+  dominio: 3
+  tarea: '1.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es lo más importante que aporta un microservicio bien diseñado?
+  opciones:
+  - id: a
+    texto: Que tiene pocas líneas de código
+  - id: b
+    texto: Que usa contenedores
+  - id: c
+    texto: Que usa el lenguaje más moderno
+  - id: d
+    texto: Que un equipo puede cambiarlo y desplegarlo sin coordinarse con los demás
+  correctas:
+  - d
+  explicacion: El tamaño y la tecnología son secundarios; la independencia es el objetivo.
+  distractores:
+    a: El tamaño no es el criterio.
+    b: Es una forma de desplegar, no la esencia.
+    c: No es lo que aporta.
+  referencia: https://martinfowler.com/articles/microservices.html
+- id: R14-008
+  dominio: 3
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cuándo tiene sentido extraer un módulo del monolito modular a un servicio?
+  opciones:
+  - id: a
+    texto: 'Cuando hay un motivo concreto: escala muy distinta, un equipo independiente o un ritmo de despliegue propio'
+  - id: b
+    texto: Cuando lo pide un artículo de moda
+  - id: c
+    texto: Cuando el módulo tiene más de cinco clases
+  - id: d
+    texto: Al llegar el viernes
+  correctas:
+  - a
+  explicacion: Separar tiene un coste; debe compensarlo una necesidad real.
+  distractores:
+    b: No es un motivo técnico.
+    c: El tamaño no basta.
+    d: No es un criterio.
+  referencia: https://martinfowler.com/bliki/MonolithFirst.html
+- id: R14-009
+  dominio: 3
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un sistema se parte en servicio-api, servicio-logica y servicio-datos. ¿Qué problema tiene?
+  opciones:
+  - id: a
+    texto: Ninguno; es una separación clara
+  - id: b
+    texto: 'Parte por capas técnicas: cualquier funcionalidad atraviesa los tres y los cambios obligan a desplegarlos juntos'
+  - id: c
+    texto: Que son demasiados
+  - id: d
+    texto: Que no usa contenedores
+  correctas:
+  - b
+  explicacion: Los límites deben seguir capacidades de negocio, con datos, reglas y API de punta a punta.
+  distractores:
+    a: Separa la tecnología, no el negocio.
+    c: El número no es el problema.
+    d: No tiene relación.
+  referencia: https://martinfowler.com/articles/microservices.html
+- id: R14-010
+  dominio: 3
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué suele ser un buen límite para un microservicio?
+  opciones:
+  - id: a
+    texto: Una clase
+  - id: b
+    texto: Una tabla de la base de datos
+  - id: c
+    texto: Una capacidad de negocio, que suele coincidir con un contexto delimitado
+  - id: d
+    texto: Un endpoint
+  correctas:
+  - c
+  explicacion: Pedidos, Pagos o Envíos contienen sus datos, sus reglas y su API.
+  distractores:
+    a: Es demasiado pequeño.
+    b: Un servicio por tabla multiplica el acoplamiento.
+    d: Fragmenta sin sentido de negocio.
+  referencia: https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis
+- id: R14-011
+  dominio: 3
+  tarea: '2.2'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué síntomas indican límites equivocados?
+  opciones:
+  - id: a
+    texto: Casi todos los cambios tocan varios servicios
+  - id: b
+    texto: Dos servicios escriben en las mismas tablas
+  - id: c
+    texto: Una petición genera una cadena larga de llamadas síncronas entre servicios
+  - id: d
+    texto: Cada servicio tiene su propio repositorio de código
+  - id: e
+    texto: Cada servicio tiene un equipo dueño
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Indican que un mismo contexto está repartido o que varios están mezclados.
+  distractores:
+    d: Es una práctica habitual y sana.
+    e: Es lo deseable.
+  referencia: https://martinfowler.com/articles/microservices.html
+- id: R14-012
+  dominio: 3
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué dice la ley de Conway?
+  opciones:
+  - id: a
+    texto: Que los sistemas reproducen la estructura de comunicación de la organización que los diseña
+  - id: b
+    texto: Que el software duplica su complejidad cada dos años
+  - id: c
+    texto: Que añadir personas a un proyecto retrasado lo retrasa más
+  - id: d
+    texto: Que todo servicio acaba fallando
+  correctas:
+  - a
+  explicacion: Fowler la ilustra con un compilador de una pasada con un equipo y de dos pasadas con dos equipos.
+  distractores:
+    b: No es lo que dice.
+    c: Es la ley de Brooks.
+    d: No es la ley de Conway.
+  referencia: https://martinfowler.com/bliki/ConwaysLaw.html
+- id: R14-013
+  dominio: 3
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿Qué es la maniobra inversa de Conway?
+  opciones:
+  - id: a
+    texto: Deshacer un despliegue
+  - id: b
+    texto: Organizar los equipos según la arquitectura que se quiere obtener
+  - id: c
+    texto: Juntar los servicios en uno solo
+  - id: d
+    texto: Ignorar la estructura de la organización
+  correctas:
+  - b
+  explicacion: Si los sistemas copian a las organizaciones, se puede actuar sobre la organización para guiar el diseño.
+  distractores:
+    a: No tiene relación con los despliegues.
+    c: No es eso.
+    d: Es justo lo contrario.
+  referencia: https://martinfowler.com/bliki/ConwaysLaw.html
+- id: R14-014
+  dominio: 3
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo crea servicio-cliente, servicio-direccion y servicio-telefono. ¿Qué pasará?
+  opciones:
+  - id: a
+    texto: Mejor escalabilidad
+  - id: b
+    texto: Nada
+  - id: c
+    texto: 'Muchas llamadas entre servicios para cualquier operación y un acoplamiento alto: son demasiado pequeños'
+  - id: d
+    texto: Que no podrán usar bases de datos
+  correctas:
+  - c
+  explicacion: Partir por entidades fragmenta una sola capacidad en varios servicios que siempre cambian juntos.
+  distractores:
+    a: El cuello de botella pasa a ser la red.
+    b: La fragmentación tiene costes.
+    d: Pueden, pero no es el problema.
+  referencia: https://martinfowler.com/articles/microservices.html
+- id: R14-015
+  dominio: 3
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Tres equipos modifican a la vez el mismo servicio cada semana. ¿Qué indica?
+  opciones:
+  - id: a
+    texto: Buena colaboración
+  - id: b
+    texto: Que hay que añadir más equipos
+  - id: c
+    texto: Que el servicio es pequeño
+  - id: d
+    texto: 'Un problema de límites o de organización: un servicio debería tener un equipo dueño'
+  correctas:
+  - d
+  explicacion: La propiedad compartida obliga a coordinarse y anula la independencia.
+  distractores:
+    a: Es coordinación que la arquitectura debería evitar.
+    b: Empeoraría la situación.
+    c: Más bien lo contrario.
+  referencia: https://martinfowler.com/bliki/ConwaysLaw.html
+- id: R14-016
+  dominio: 3
+  tarea: '2.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué conviene descubrir los límites dentro de un monolito modular?
+  opciones:
+  - id: a
+    texto: Porque corregir un límite equivocado allí es una refactorización, y entre servicios es una migración
+  - id: b
+    texto: Porque los monolitos no tienen límites
+  - id: c
+    texto: Porque es obligatorio
+  - id: d
+    texto: Porque los servicios no se pueden cambiar
+  correctas:
+  - a
+  explicacion: Los límites se aprenden con el uso; equivocarse dentro de un despliegue único sale mucho más barato.
+  distractores:
+    b: Un monolito modular tiene límites explícitos.
+    c: Es una recomendación, no una obligación.
+    d: Se pueden cambiar, pero cuesta más.
+  referencia: https://martinfowler.com/bliki/MonolithFirst.html
+- id: R14-017
+  dominio: 3
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con inventario tardando 5 s y pedidos llamándolo sin tiempo de espera, ¿qué se midió con 20 peticiones simultáneas?
+  opciones:
+  - id: a
+    texto: Fallaron al instante
+  - id: b
+    texto: 'Tardaron unos 5,09 s: cada petición quedó retenida esperando'
+  - id: c
+    texto: Tardaron 0,10 s
+  - id: d
+    texto: Respondieron 503
+  correctas:
+  - b
+  explicacion: Sin tiempo de espera, la lentitud de inventario se traslada a pedidos y retiene sus recursos.
+  distractores:
+    a: Sin protección, esperaron.
+    c: Fue el tiempo con inventario sano.
+    d: Eso pasó con el interruptor abierto.
+  referencia: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
+- id: R14-018
+  dominio: 3
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué un servicio lento puede tumbar también a quien lo llama, incluso en funciones que no lo necesitan?
+  opciones:
+  - id: a
+    texto: Porque comparten el código
+  - id: b
+    texto: Porque el servicio lento envía virus
+  - id: c
+    texto: 'Porque las peticiones retenidas agotan las conexiones y la memoria del que llama: un fallo en cascada'
+  - id: d
+    texto: No puede pasar
+  correctas:
+  - c
+  explicacion: Los recursos son compartidos; si se agotan esperando, no queda nada para el resto.
+  distractores:
+    a: Pueden ser servicios totalmente distintos.
+    b: No tiene relación.
+    d: Es un fallo muy habitual.
+  referencia: https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker
+- id: R14-019
+  dominio: 3
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con tiempo de espera de 0,5 s y el interruptor abierto tras 3 fallos, ¿cuánto tardaron en fallar las tandas siguientes?
+  opciones:
+  - id: a
+    texto: No fallaron
+  - id: b
+    texto: Unos 5 s
+  - id: c
+    texto: Unos 0,5 s cada una
+  - id: d
+    texto: Unos 0,02 s, con 503 y sin llamar a inventario
+  correctas:
+  - d
+  explicacion: El interruptor abierto falla al instante y deja respirar al servicio enfermo.
+  distractores:
+    a: Inventario seguía lento.
+    b: Sería sin ninguna protección.
+    c: Fue la primera tanda, antes de abrirse.
+  referencia: https://martinfowler.com/bliki/CircuitBreaker.html
+- id: R14-020
+  dominio: 3
+  tarea: '3.2'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena los estados de un interruptor durante una avería y su recuperación.
+  opciones:
+  - id: a
+    texto: 'Cerrado: las llamadas pasan'
+  - id: b
+    texto: 'Abierto: tras varios fallos, se falla al instante'
+  - id: c
+    texto: 'Semiabierto: pasado un tiempo, se deja pasar una prueba'
+  - id: d
+    texto: 'Cerrado de nuevo: la prueba fue bien'
+  correctas:
+  - a
+  - b
+  - c
+  - d
+  explicacion: El interruptor se abre para proteger y comprueba de vez en cuando si el servicio se ha recuperado.
+  referencia: https://martinfowler.com/bliki/CircuitBreaker.html
+- id: R14-021
+  dominio: 3
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un cliente reintentó un cobro tres veces tras otros tantos timeouts, sin clave de idempotencia. ¿Cuántos cobros
+    se hicieron?
+  opciones:
+  - id: a
+    texto: Ninguno, porque hubo timeout
+  - id: b
+    texto: 'Tres: el servidor cobraba en cada intento aunque la respuesta no llegara a tiempo'
+  - id: c
+    texto: Uno
+  - id: d
+    texto: Seis
+  correctas:
+  - b
+  explicacion: Un timeout no significa que la operación no se hiciera. Con Idempotency-Key, el mismo escenario hizo un único
+    cobro.
+  distractores:
+    a: El timeout era del cliente; el servidor siguió trabajando.
+    c: Fue el resultado con la clave de idempotencia.
+    d: Hubo tres intentos.
+  referencia: https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/
+- id: R14-022
+  dominio: 3
+  tarea: '3.3'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué reglas hacen seguros los reintentos?
+  opciones:
+  - id: a
+    texto: Espera exponencial con variación aleatoria
+  - id: b
+    texto: Un límite de intentos
+  - id: c
+    texto: Reintentar solo errores transitorios y operaciones idempotentes
+  - id: d
+    texto: Reintentar al instante y sin límite hasta que funcione
+  - id: e
+    texto: Reintentar también los errores 400
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Así se superan fallos pasajeros sin saturar al servicio ni duplicar operaciones.
+  distractores:
+    d: Saturaría a un servicio que intenta recuperarse.
+    e: Un 400 se repetiría igual.
+  referencia: https://learn.microsoft.com/en-us/azure/architecture/patterns/retry
+- id: R14-023
+  dominio: 3
+  tarea: '3.1'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada necesidad con el tipo de comunicación.
+  prompts:
+  - id: '1'
+    texto: Mostrar el stock de un producto en la página
+  - id: '2'
+    texto: Avisar a Envíos y Facturación de que se confirmó un pedido
+  - id: '3'
+    texto: Generar un informe que tarda diez minutos
+  opciones:
+  - id: a
+    texto: Síncrona, con tiempo de espera
+  - id: b
+    texto: Asíncrona, con un evento
+  - id: c
+    texto: 'Asíncrona: se encarga y se avisa al terminar'
+  - id: d
+    texto: Compartiendo la base de datos
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Las consultas inmediatas son síncronas; los avisos y procesos largos, asíncronos.
+  distractores:
+    d: Acopla los servicios por los datos.
+  referencia: https://martinfowler.com/articles/microservices.html
+- id: R14-024
+  dominio: 3
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El servicio de Informes lee directamente las tablas del servicio de Pedidos. ¿Qué riesgo hay?
+  opciones:
+  - id: a
+    texto: Que un cambio de esquema en Pedidos rompe Informes sin que nadie se entere hasta producción, y que ya no son independientes
+  - id: b
+    texto: Que el informe va más lento
+  - id: c
+    texto: Ninguno, si solo lee
+  - id: d
+    texto: Que se pierden datos
+  correctas:
+  - a
+  explicacion: El esquema pasa a ser un contrato oculto; Informes debería usar la API o los eventos de Pedidos.
+  distractores:
+    b: El problema es el acoplamiento.
+    c: Leer también acopla al esquema interno.
+    d: No es el riesgo principal.
+  referencia: https://microservices.io/patterns/data/database-per-service.html
+- id: R14-025
+  dominio: 3
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Exige la base de datos por servicio un servidor de base de datos distinto para cada servicio?
+  opciones:
+  - id: a
+    texto: Sí
+  - id: b
+    texto: No; puede ser un esquema propio en un servidor compartido, siempre que solo el dueño acceda a él
+  - id: c
+    texto: Solo en la nube
+  - id: d
+    texto: Solo con NoSQL
+  correctas:
+  - b
+  explicacion: Lo esencial es la propiedad exclusiva de los datos, no la máquina.
+  distractores:
+    a: Es una opción, no un requisito.
+    c: No depende del entorno.
+    d: No depende del tipo de base.
+  referencia: https://microservices.io/patterns/data/database-per-service.html
+- id: R14-026
+  dominio: 3
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Crear un pedido implica reservar stock en Inventario y cobrar en Pagos. ¿Cómo se mantiene la consistencia?
+  opciones:
+  - id: a
+    texto: Con una transacción distribuida que bloquee las tres bases
+  - id: b
+    texto: No hace falta consistencia
+  - id: c
+    texto: 'Con una saga: transacciones locales en cada servicio y acciones compensatorias si algo falla'
+  - id: d
+    texto: Compartiendo la base de datos
+  correctas:
+  - c
+  explicacion: Si el cobro falla, se compensa liberando la reserva. Se practica en el tema de arquitectura dirigida por eventos.
+  distractores:
+    a: Bloquea recursos y depende de que todos estén disponibles.
+    b: Un pedido cobrado sin stock es un problema real.
+    d: Rompe la independencia.
+  referencia: https://microservices.io/patterns/data/database-per-service.html
+- id: R14-027
+  dominio: 3
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué resuelve el patrón outbox?
+  opciones:
+  - id: a
+    texto: Borrar datos antiguos
+  - id: b
+    texto: Enviar correos
+  - id: c
+    texto: Cifrar los eventos
+  - id: d
+    texto: Guardar el cambio y el evento en la misma transacción local, para no perder el evento si el proceso cae antes de
+      publicarlo
+  correctas:
+  - d
+  explicacion: Un proceso aparte publica los eventos guardados, con entrega al menos una vez.
+  distractores:
+    a: No es su propósito.
+    b: No tiene relación con el correo.
+    c: No cifra nada.
+  referencia: https://martinfowler.com/articles/microservices.html
+- id: R14-028
+  dominio: 3
+  tarea: '4.3'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada patrón de datos entre servicios con su característica.
+  prompts:
+  - id: '1'
+    texto: Composición de APIs
+  - id: '2'
+    texto: Vista de lectura alimentada por eventos (CQRS)
+  - id: '3'
+    texto: Saga
+  opciones:
+  - id: a
+    texto: Sencilla, pero suma latencias y falla si falla cualquiera de los servicios
+  - id: b
+    texto: Rápida y disponible, con datos eventualmente al día
+  - id: c
+    texto: Transacciones locales encadenadas, con compensaciones si algo falla
+  - id: d
+    texto: Una consulta SQL con join entre las bases de los servicios
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Las dos primeras responden consultas que cruzan servicios; la saga mantiene la consistencia de las escrituras.
+  distractores:
+    d: Rompe la propiedad de los datos.
+  referencia: https://microservices.io/patterns/data/api-composition.html
+- id: R14-029
+  dominio: 3
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un servicio guarda una copia del nombre del cliente que recibe por eventos. ¿Es correcto?
+  opciones:
+  - id: a
+    texto: No; duplicar datos está prohibido
+  - id: b
+    texto: Sí, es normal, siempre que haya un único dueño del dato y la copia se derive de sus eventos
+  - id: c
+    texto: Solo si comparten la base de datos
+  - id: d
+    texto: Solo si es una copia de seguridad
+  correctas:
+  - b
+  explicacion: Las copias derivadas permiten responder sin depender del otro servicio.
+  distractores:
+    a: Es habitual en esta arquitectura.
+    c: Es justo lo que se evita.
+    d: Es una copia de trabajo, no de seguridad.
+  referencia: https://microservices.io/patterns/data/database-per-service.html
+- id: R14-030
+  dominio: 3
+  tarea: '4.2'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Por qué se evitan las transacciones distribuidas (2PC) entre microservicios?
+  opciones:
+  - id: a
+    texto: Bloquean recursos mientras se coordinan
+  - id: b
+    texto: Necesitan que todos los participantes estén disponibles
+  - id: c
+    texto: Acoplan los servicios en el tiempo
+  - id: d
+    texto: Porque no existen
+  - id: e
+    texto: Porque SQL no las admite
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Contradicen la independencia que se busca con los microservicios.
+  distractores:
+    d: Existen.
+    e: Algunas bases las admiten; el problema es otro.
+  referencia: https://microservices.io/patterns/data/database-per-service.html
+- id: R14-031
+  dominio: 3
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué los consumidores de eventos deben ser idempotentes?
+  opciones:
+  - id: a
+    texto: No hace falta
+  - id: b
+    texto: Porque es más rápido
+  - id: c
+    texto: Porque los eventos se pierden
+  - id: d
+    texto: Porque la entrega suele ser al menos una vez y un evento puede llegar repetido
+  correctas:
+  - d
+  explicacion: Procesar dos veces el mismo evento no debe duplicar el efecto.
+  distractores:
+    a: Sin idempotencia, una repetición duplica efectos.
+    b: No es un tema de velocidad.
+    c: Con outbox no se pierden, pero se pueden repetir.
+  referencia: https://martinfowler.com/articles/microservices.html
+- id: R14-032
+  dominio: 3
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué no debe contener una pasarela de API?
+  opciones:
+  - id: a
+    texto: Lógica de negocio, como las reglas de precios
+  - id: b
+    texto: Autenticación
+  - id: c
+    texto: Límites de peticiones
+  - id: d
+    texto: Enrutamiento
+  correctas:
+  - a
+  explicacion: Con lógica de negocio, la pasarela se convierte en un monolito en la puerta.
+  distractores:
+    b: Es una función común habitual.
+    c: Es una función común habitual.
+    d: Es su función principal.
+  referencia: https://microservices.io/patterns/apigateway.html
+- id: R14-033
+  dominio: 3
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué es un BFF (Backend for Frontend)?
+  opciones:
+  - id: a
+    texto: Una base de datos para el frontend
+  - id: b
+    texto: Una pasarela específica para un tipo de cliente, que agrega lo que esa interfaz necesita
+  - id: c
+    texto: Un framework de JavaScript
+  - id: d
+    texto: Un servicio de autenticación
+  correctas:
+  - b
+  explicacion: La aplicación móvil y la web pueden necesitar datos y formas distintas.
+  distractores:
+    a: No es una base de datos.
+    c: No es un framework.
+    d: Puede apoyarse en la autenticación, pero no es eso.
+  referencia: https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends
+- id: R14-034
+  dominio: 3
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: En Kubernetes, ¿cómo encuentra el servicio de pedidos al de inventario?
+  opciones:
+  - id: a
+    texto: Con la IP fija de un pod
+  - id: b
+    texto: Con un fichero de configuración que se edita a mano en cada despliegue
+  - id: c
+    texto: Con el nombre DNS estable de un Service, que reparte entre las réplicas sanas
+  - id: d
+    texto: Preguntando al usuario
+  correctas:
+  - c
+  explicacion: El Service da descubrimiento y balanceo; las IP de los pods cambian.
+  distractores:
+    a: Cambia con cada reinicio.
+    b: Frágil y manual.
+    d: No tiene sentido.
+  referencia: https://kubernetes.io/docs/concepts/services-networking/service/
+- id: R14-035
+  dominio: 3
+  tarea: '5.2'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada cambio en una API con su tipo.
+  prompts:
+  - id: '1'
+    texto: Añadir un campo opcional a la respuesta
+  - id: '2'
+    texto: Renombrar un campo que usan los clientes
+  - id: '3'
+    texto: Añadir un endpoint nuevo
+  opciones:
+  - id: a
+    texto: Compatible
+  - id: b
+    texto: 'Incompatible: necesita una versión nueva que conviva con la antigua'
+  - id: c
+    texto: Compatible, sin afectar a nadie
+  - id: d
+    texto: Prohibido en cualquier caso
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Se puede añadir sin romper; quitar o cambiar significados exige versionar.
+  distractores:
+    d: Se puede hacer con una versión nueva.
+  referencia: https://martinfowler.com/articles/microservices.html
+- id: R14-036
+  dominio: 3
+  tarea: '5.3'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena el flujo de las pruebas de contrato dirigidas por el consumidor.
+  opciones:
+  - id: a
+    texto: El consumidor define en sus pruebas las peticiones y las respuestas que espera
+  - id: b
+    texto: Se publica el contrato resultante
+  - id: c
+    texto: El proveedor verifica en su CI que cumple los contratos
+  - id: d
+    texto: Si rompe alguno, la CI del proveedor falla antes de desplegar
+  correctas:
+  - a
+  - b
+  - c
+  - d
+  explicacion: Cada servicio se prueba por separado sin levantar el sistema completo.
+  referencia: https://docs.pact.io/
+- id: R14-037
+  dominio: 3
+  tarea: '5.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué problema evitan las pruebas de contrato frente a un entorno con todos los servicios levantados?
+  opciones:
+  - id: a
+    texto: Que haya que escribir pruebas
+  - id: b
+    texto: La lentitud y fragilidad de los entornos completos, y volver a acoplar los despliegues
+  - id: c
+    texto: Los errores de compilación
+  - id: d
+    texto: La necesidad de una API
+  correctas:
+  - b
+  explicacion: Detectan incompatibilidades manteniendo los despliegues independientes.
+  distractores:
+    a: Siguen siendo pruebas.
+    c: No tiene relación.
+    d: Prueban justo la API.
+  referencia: https://docs.pact.io/
+- id: R14-038
+  dominio: 3
+  tarea: '5.4'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué observabilidad mínima exige un sistema de microservicios?
+  opciones:
+  - id: a
+    texto: Trazas distribuidas que propaguen el contexto entre servicios
+  - id: b
+    texto: Logs estructurados con el trace_id
+  - id: c
+    texto: Métricas por servicio y alertas por SLO
+  - id: d
+    texto: Un único fichero de log en el servidor de la pasarela
+  - id: e
+    texto: Revisar los servidores a mano cada mañana
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Sin ellas, un fallo que cruza varios servicios es imposible de diagnosticar.
+  distractores:
+    d: No ve lo que pasa dentro de los servicios.
+    e: No escala ni detecta los problemas a tiempo.
+  referencia: https://martinfowler.com/bliki/MicroservicePrerequisites.html
+- id: R14-039
+  dominio: 3
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un consumidor falla porque la respuesta trae un campo nuevo que no conoce. ¿Qué debería hacer el consumidor?
+  opciones:
+  - id: a
+    texto: Exigir al proveedor que no añada campos
+  - id: b
+    texto: Copiar el código del proveedor
+  - id: c
+    texto: Rechazar la respuesta ante un cambio
+  - id: d
+    texto: Ignorar los campos que no conoce (ser tolerante)
+  correctas:
+  - d
+  explicacion: La tolerancia del consumidor permite que el proveedor evolucione con cambios compatibles.
+  distractores:
+    a: Impediría evolucionar la API.
+    b: Acopla a la implementación.
+    c: Rompe ante cambios compatibles.
+  referencia: https://martinfowler.com/articles/microservices.html
+- id: R14-040
+  dominio: 3
+  tarea: '3.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el reintento seguro de un cobro.
+  codigo:
+    lenguaje: python
+    fuente: |
+      clave = str(uuid.uuid4())          # una por operación, no por intento
+      for intento in range(3):
+          try:
+              return c.post("/cobros", headers={"[[1]]": clave}, timeout=0.3)
+          except httpx.TimeoutException:
+              time.sleep(0.1 * 2 ** intento + random.random() * 0.1)   # espera [[2]] con variación
+  huecos:
+  - id: '1'
+    respuestas:
+    - Idempotency-Key
+  - id: '2'
+    respuestas:
+    - exponencial
+  explicacion: La misma clave en cada reintento evita duplicar el cobro; la espera crece y lleva algo de azar.
+  referencia: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/

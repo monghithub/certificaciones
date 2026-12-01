@@ -1,0 +1,119 @@
+- id: nosql
+  termino: NoSQL
+  categoria: concepto
+  definicion: 'Bases de datos que no siguen el modelo relacional de tablas: de documentos, clave-valor, columna ancha o grafos.
+    Suelen priorizar la escala horizontal o un modelo de datos concreto.'
+  referencia: https://martinfowler.com/bliki/PolyglotPersistence.html
+- id: persistencia-poliglota
+  termino: Persistencia políglota
+  alias:
+  - polyglot persistence
+  categoria: tecnica
+  definicion: Usar varios tipos de base de datos en un mismo sistema, cada uno para los datos y accesos que mejor encajan.
+  referencia: https://martinfowler.com/bliki/PolyglotPersistence.html
+- id: documento
+  termino: Base de datos de documentos
+  alias:
+  - MongoDB
+  - documento BSON
+  categoria: tecnica
+  definicion: Base de datos que guarda documentos con estructura anidada (como JSON) y permite consultar e indexar sus campos.
+    MongoDB es la más extendida.
+  referencia: https://www.mongodb.com/docs/manual/core/document/
+- id: embeber-referenciar
+  termino: Embeber o referenciar
+  alias:
+  - embedding
+  - referencing
+  - desnormalización
+  categoria: tecnica
+  definicion: 'Decisión de modelado en bases de documentos: incluir los datos relacionados dentro del documento (se leen juntos)
+    o guardarlos aparte con una referencia (crecen o se usan por separado).'
+  referencia: https://www.mongodb.com/docs/manual/data-modeling/embedding/
+- id: lookup
+  termino: Tubería de agregación
+  alias:
+  - $lookup
+  - aggregation pipeline
+  categoria: tecnica
+  definicion: Secuencia de etapas de MongoDB ($match, $group, $sort…) que transforma documentos; la etapa $lookup une documentos
+    de otra colección, similar a un join.
+  referencia: https://www.mongodb.com/docs/manual/aggregation/
+- id: indice-compuesto
+  termino: Índice compuesto
+  alias:
+  - compound index
+  - prefijo de índice
+  categoria: tecnica
+  definicion: Índice sobre varios campos en un orden; sirve para consultas que usan sus campos iniciales (su prefijo).
+  referencia: https://www.mongodb.com/docs/manual/core/indexes/index-types/index-compound/
+- id: regla-esr
+  termino: Regla ESR
+  alias:
+  - igualdad, orden, rango
+  categoria: tecnica
+  definicion: 'Guía de MongoDB para ordenar los campos de un índice compuesto: primero los de igualdad, luego los de ordenación
+    y por último los de rango.'
+  referencia: https://www.mongodb.com/docs/manual/tutorial/equality-sort-range-guideline/
+- id: collscan
+  termino: COLLSCAN
+  alias:
+  - IXSCAN
+  - explain
+  categoria: concepto
+  definicion: Etapa de un plan de MongoDB que recorre toda la colección; IXSCAN recorre un índice. explain() muestra el plan
+    y cuántos documentos y claves se examinaron.
+  referencia: https://www.mongodb.com/docs/manual/reference/explain-results/
+- id: redis
+  termino: Redis
+  alias:
+  - Valkey
+  categoria: tecnica
+  definicion: Almacén de estructuras de datos en memoria (cadenas, listas, conjuntos, hashes, conjuntos ordenados…) con operaciones
+    atómicas, muy usado como caché. Valkey es una bifurcación comunitaria.
+  referencia: https://redis.io/docs/latest/develop/data-types/
+- id: cache-aside
+  termino: Cache-aside
+  alias:
+  - caché perezosa
+  - lazy loading
+  categoria: tecnica
+  definicion: La aplicación busca primero en la caché; si no está, lee del origen, lo guarda en la caché con una caducidad
+    y lo devuelve. Al modificar el dato, se invalida.
+  referencia: https://redis.io/docs/latest/develop/use/patterns/
+- id: ttl
+  termino: TTL
+  alias:
+  - caducidad
+  - EXPIRE
+  categoria: concepto
+  definicion: Tiempo de vida de una clave; al cumplirse, la clave se elimina sola.
+  referencia: https://redis.io/docs/latest/commands/expire/
+- id: replica-set
+  termino: Conjunto de réplicas
+  alias:
+  - replica set
+  - primario
+  - secundario
+  categoria: concepto
+  definicion: 'Grupo de servidores de MongoDB con los mismos datos: un primario recibe las escrituras y los secundarios las
+    replican; si el primario cae, se elige otro.'
+  referencia: https://www.mongodb.com/docs/manual/replication/
+- id: write-concern
+  termino: Write concern
+  alias:
+  - read concern
+  - w majority
+  categoria: concepto
+  definicion: 'Nivel de confirmación que se pide a una escritura en MongoDB (por ejemplo, w majority: confirmada por la mayoría
+    de miembros). El read concern fija qué datos puede ver una lectura.'
+  referencia: https://www.mongodb.com/docs/manual/reference/write-concern/
+- id: consistencia-eventual
+  termino: Consistencia eventual
+  alias:
+  - eventual consistency
+  - teorema CAP
+  categoria: concepto
+  definicion: Garantía de que, si no hay escrituras nuevas, todas las réplicas acabarán con el mismo valor, aunque mientras
+    tanto una lectura pueda devolver datos antiguos.
+  referencia: https://www.allthingsdistributed.com/2008/12/eventually_consistent.html

@@ -1,0 +1,146 @@
+- id: modelo-tcp-ip
+  termino: Modelo TCP/IP
+  alias:
+  - pila TCP/IP
+  - capas de red
+  categoria: concepto
+  definicion: Organización de las redes en capas, cada una apoyada en la de debajo. Enlace (Ethernet, wifi), internet (IP),
+    transporte (TCP, UDP, QUIC) y aplicación (HTTP, DNS).
+  referencia: https://www.rfc-editor.org/rfc/rfc1122.html
+- id: direccion-ip
+  termino: Dirección IP
+  alias:
+  - direcciones IP
+  - IPv4
+  - IPv6
+  categoria: concepto
+  definicion: Identificador de una interfaz de red. IPv4 usa 32 bits (192.168.1.10) e IPv6, 128 bits (2a04:4e42:600::347).
+  referencia: https://www.rfc-editor.org/rfc/rfc791.html
+- id: cidr
+  termino: CIDR
+  alias:
+  - notación CIDR
+  - prefijo de red
+  categoria: concepto
+  definicion: Notación que indica una red con su dirección y el número de bits fijos del prefijo. 192.168.1.0/24 son las 256
+    direcciones de 192.168.1.0 a 192.168.1.255.
+  referencia: https://www.rfc-editor.org/rfc/rfc4632.html
+- id: nat
+  termino: NAT
+  alias:
+  - traducción de direcciones
+  categoria: tecnica
+  definicion: Traducción que hace un router entre direcciones privadas de una red interna y su dirección pública, para que
+    muchos equipos compartan una sola IP pública.
+  referencia: https://www.rfc-editor.org/rfc/rfc1918.html
+- id: puerto
+  termino: Puerto
+  alias:
+  - puertos
+  categoria: concepto
+  definicion: Número de 16 bits que identifica, dentro de un equipo, a qué proceso va una conexión TCP o un datagrama UDP.
+    Un servidor escucha en un puerto conocido (443 para HTTPS).
+  referencia: https://www.rfc-editor.org/rfc/rfc9293.html
+- id: tcp
+  termino: TCP
+  alias:
+  - Transmission Control Protocol
+  categoria: concepto
+  definicion: Protocolo de transporte orientado a conexión que entrega un flujo de bytes fiable y en orden, con control de
+    flujo y de congestión. Se define en el RFC 9293.
+  referencia: https://www.rfc-editor.org/rfc/rfc9293.html
+- id: saludo-tcp
+  termino: Saludo en tres pasos
+  alias:
+  - three-way handshake
+  - SYN, SYN-ACK, ACK
+  categoria: concepto
+  definicion: Intercambio SYN, SYN-ACK y ACK con el que se abre una conexión TCP. Cuesta un viaje de ida y vuelta antes de
+    poder enviar datos.
+  referencia: https://www.rfc-editor.org/rfc/rfc9293.html#section-3.5
+- id: udp
+  termino: UDP
+  alias:
+  - User Datagram Protocol
+  categoria: concepto
+  definicion: Protocolo de transporte sin conexión. Envía datagramas independientes sin saludo, sin garantía de entrega ni
+    de orden. Lo usan DNS y QUIC.
+  referencia: https://www.rfc-editor.org/rfc/rfc768.html
+- id: time-wait
+  termino: TIME_WAIT
+  categoria: concepto
+  definicion: Estado en el que queda durante un tiempo el extremo que cierra primero una conexión TCP, para que los paquetes
+    retrasados de esa conexión no se confundan con los de una nueva.
+  referencia: https://www.rfc-editor.org/rfc/rfc9293.html#section-3.6
+- id: dns
+  termino: DNS
+  alias:
+  - Domain Name System
+  - sistema de nombres de dominio
+  categoria: concepto
+  definicion: Base de datos distribuida y jerárquica que traduce nombres (curl.se) a datos como direcciones IP. La raíz delega
+    en los dominios de primer nivel y estos en los servidores autoritativos de cada dominio.
+  referencia: https://www.rfc-editor.org/rfc/rfc1034.html
+- id: resolvedor
+  termino: Resolvedor recursivo
+  alias:
+  - resolvedor
+  - resolver
+  categoria: concepto
+  definicion: Servidor DNS que hace por el cliente todas las consultas, desde la raíz hasta el servidor autoritativo, y guarda
+    las respuestas en caché durante su TTL.
+  referencia: https://www.rfc-editor.org/rfc/rfc1034.html#section-2.4
+- id: registro-dns
+  termino: Registro DNS
+  alias:
+  - registros DNS
+  - registro A
+  - registro CNAME
+  categoria: concepto
+  definicion: Cada dato asociado a un nombre, con su tipo y su TTL. A (IPv4), AAAA (IPv6), CNAME (alias de otro nombre), MX
+    (correo), TXT (texto), NS (servidores autoritativos).
+  referencia: https://www.rfc-editor.org/rfc/rfc1035.html#section-3.2.2
+- id: ttl-dns
+  termino: TTL
+  alias:
+  - tiempo de vida
+  categoria: concepto
+  definicion: Segundos durante los que un resolvedor puede guardar en caché un registro DNS. Un TTL alto ahorra consultas,
+    pero retrasa la propagación de un cambio.
+  referencia: https://www.rfc-editor.org/rfc/rfc1035.html#section-3.2.1
+- id: tls
+  termino: TLS
+  alias:
+  - Transport Layer Security
+  - TLS 1.3
+  categoria: concepto
+  definicion: Protocolo que cifra y autentica una conexión. En el saludo, el servidor demuestra su identidad con un certificado
+    y ambos extremos acuerdan las claves. La versión actual es TLS 1.3 (RFC 8446).
+  referencia: https://www.rfc-editor.org/rfc/rfc8446.html
+- id: certificado
+  termino: Certificado X.509
+  alias:
+  - certificado
+  - certificados
+  categoria: concepto
+  definicion: Documento firmado que vincula una clave pública con unos nombres (en la extensión Subject Alternative Name),
+    con un periodo de validez y la firma de quien lo emite.
+  referencia: https://www.rfc-editor.org/rfc/rfc5280.html
+- id: autoridad-certificacion
+  termino: Autoridad de certificación
+  alias:
+  - CA
+  - autoridades de certificación
+  - cadena de confianza
+  categoria: concepto
+  definicion: Entidad que firma certificados. El cliente confía en un conjunto de raíces y acepta un certificado si puede
+    construir una cadena de firmas, a través de intermedios, hasta una de ellas.
+  referencia: https://letsencrypt.org/certificates/
+- id: sni
+  termino: SNI
+  alias:
+  - Server Name Indication
+  categoria: concepto
+  definicion: Extensión de TLS con la que el cliente indica el nombre del servidor al que quiere llegar, para que una misma
+    IP pueda servir varios sitios con certificados distintos.
+  referencia: https://www.rfc-editor.org/rfc/rfc6066.html#section-3

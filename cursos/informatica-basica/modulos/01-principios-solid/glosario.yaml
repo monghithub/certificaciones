@@ -1,0 +1,132 @@
+- id: solid
+  termino: SOLID
+  categoria: concepto
+  definicion: Acrónimo de cinco principios de diseño orientado a objetos (responsabilidad única, abierto/cerrado, sustitución
+    de Liskov, segregación de interfaces e inversión de dependencias). Robert C. Martin los reunió en 2000 y Michael Feathers
+    acuñó el acrónimo hacia 2004.
+  referencia: https://en.wikipedia.org/wiki/SOLID
+- id: srp
+  termino: Principio de responsabilidad única
+  alias:
+  - SRP
+  - responsabilidad única
+  categoria: concepto
+  definicion: 'Un módulo debe tener una, y solo una, razón para cambiar. Robert C. Martin lo precisa así: las peticiones de
+    cambio de un módulo deben venir de un único actor, es decir, de una persona o un grupo con una misma función de negocio.'
+  usar_cuando: Una clase mezcla código que cambia por peticiones de áreas distintas (cálculo, presentación, persistencia).
+  no_usar_cuando: Se trocea una clase en muchas diminutas sin que haya motivos de cambio distintos.
+  referencia: https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html
+- id: ocp
+  termino: Principio abierto/cerrado
+  alias:
+  - OCP
+  - abierto/cerrado
+  categoria: concepto
+  definicion: 'Un módulo debe estar abierto a la extensión y cerrado a la modificación: se puede añadir comportamiento nuevo
+    sin cambiar el código que ya funciona. Lo formuló Bertrand Meyer en 1988.'
+  usar_cuando: Hay un punto de variación que crece con frecuencia (tipos de descuento, formatos de exportación).
+  no_usar_cuando: Se preparan extensiones para variaciones que no existen y quizá nunca existan.
+  referencia: https://blog.cleancoder.com/uncle-bob/2014/05/12/TheOpenClosedPrinciple.html
+- id: lsp
+  termino: Principio de sustitución de Liskov
+  alias:
+  - LSP
+  - sustitución de Liskov
+  categoria: concepto
+  definicion: Los objetos de un subtipo deben poder usarse donde se espera el tipo base sin que el programa deje de ser correcto.
+    Barbara Liskov lo presentó en 1987 y lo formalizó con Jeannette Wing en 1994.
+  referencia: https://en.wikipedia.org/wiki/Liskov_substitution_principle
+- id: isp
+  termino: Principio de segregación de interfaces
+  alias:
+  - ISP
+  - segregación de interfaces
+  categoria: concepto
+  definicion: Ningún cliente debe verse obligado a depender de métodos que no usa. Es preferible tener varias interfaces pequeñas
+    y específicas a una grande y general.
+  referencia: https://en.wikipedia.org/wiki/Interface_segregation_principle
+- id: dip
+  termino: Principio de inversión de dependencias
+  alias:
+  - DIP
+  - inversión de dependencias
+  categoria: concepto
+  definicion: Los módulos de alto nivel no deben depender de los de bajo nivel; ambos deben depender de abstracciones. Y las
+    abstracciones no deben depender de los detalles, sino los detalles de las abstracciones.
+  referencia: https://en.wikipedia.org/wiki/Dependency_inversion_principle
+- id: inyeccion-de-dependencias
+  termino: Inyección de dependencias
+  alias:
+  - inyección por constructor
+  categoria: tecnica
+  definicion: Técnica en la que un objeto recibe sus colaboradores desde fuera (normalmente por el constructor) en lugar de
+    crearlos. Es una forma habitual de aplicar la inversión de dependencias, pero no son lo mismo.
+  referencia: https://en.wikipedia.org/wiki/Dependency_injection
+- id: acoplamiento
+  termino: Acoplamiento
+  categoria: metrica
+  definicion: Grado en que un módulo depende de otros. Con un acoplamiento alto, un cambio en un módulo obliga a cambiar los
+    que dependen de él.
+  referencia: https://en.wikipedia.org/wiki/Coupling_(computer_programming)
+- id: cohesion
+  termino: Cohesión
+  categoria: metrica
+  definicion: Grado en que los elementos de un módulo están relacionados entre sí y sirven a un mismo propósito. Se busca
+    alta cohesión y bajo acoplamiento.
+  referencia: https://en.wikipedia.org/wiki/Cohesion_(computer_science)
+- id: polimorfismo
+  termino: Polimorfismo
+  categoria: concepto
+  definicion: Capacidad de tratar objetos de tipos distintos a través de una misma interfaz, de modo que cada uno responda
+    a la misma llamada con su propio comportamiento.
+  referencia: https://en.wikipedia.org/wiki/Polymorphism_(computer_science)
+- id: interfaz
+  termino: Interfaz
+  alias:
+  - interfaces
+  categoria: concepto
+  definicion: Contrato que declara qué operaciones ofrece un tipo sin decir cómo se implementan. En Java es la palabra clave
+    interface; en Python se expresa con clases abstractas (abc) o con protocolos (typing.Protocol).
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html
+- id: protocolo-python
+  termino: Protocolo
+  alias:
+  - typing.Protocol
+  - Protocol
+  categoria: concepto
+  definicion: 'Tipo de Python que define una interfaz estructural: cualquier clase con los métodos indicados lo cumple, sin
+    necesidad de heredar de él. Lo comprueban los verificadores de tipos estáticos.'
+  referencia: https://docs.python.org/3/library/typing.html#typing.Protocol
+- id: precondicion
+  termino: Precondición
+  alias:
+  - precondiciones
+  categoria: concepto
+  definicion: Condición que debe cumplirse antes de llamar a una operación. Según Liskov, un subtipo no puede exigir precondiciones
+    más fuertes que su tipo base.
+  referencia: https://en.wikipedia.org/wiki/Liskov_substitution_principle
+- id: postcondicion
+  termino: Postcondición
+  alias:
+  - postcondiciones
+  categoria: concepto
+  definicion: Condición que una operación garantiza al terminar. Un subtipo no puede ofrecer postcondiciones más débiles que
+    su tipo base.
+  referencia: https://en.wikipedia.org/wiki/Liskov_substitution_principle
+- id: yagni
+  termino: YAGNI
+  alias:
+  - You Aren't Gonna Need It
+  categoria: concepto
+  definicion: 'Principio de la programación extrema: no añadir funcionalidad ni flexibilidad hasta que haga falta de verdad.
+    Equilibra la tentación de aplicar SOLID por adelantado.'
+  referencia: https://martinfowler.com/bliki/Yagni.html
+- id: code-smell
+  termino: Code smell
+  alias:
+  - olor de código
+  - code smells
+  categoria: concepto
+  definicion: Síntoma superficial en el código que suele indicar un problema de diseño más profundo, como una clase enorme
+    o un switch sobre tipos repetido en varios sitios.
+  referencia: https://martinfowler.com/bliki/CodeSmell.html

@@ -1,0 +1,118 @@
+- id: transaccion
+  termino: Transacción
+  alias:
+  - transacciones
+  categoria: concepto
+  definicion: 'Conjunto de operaciones que la base de datos trata como una unidad: o se aplican todas (COMMIT) o ninguna (ROLLBACK).'
+  referencia: https://www.postgresql.org/docs/current/tutorial-transactions.html
+- id: acid
+  termino: ACID
+  categoria: concepto
+  definicion: 'Las cuatro garantías de una transacción: atomicidad (todo o nada), consistencia (respeta las reglas), aislamiento
+    (las transacciones concurrentes no se pisan) y durabilidad (lo confirmado no se pierde).'
+  referencia: https://en.wikipedia.org/wiki/ACID
+- id: nivel-de-aislamiento
+  termino: Nivel de aislamiento
+  alias:
+  - niveles de aislamiento
+  - isolation level
+  - READ COMMITTED
+  - REPEATABLE READ
+  - SERIALIZABLE
+  categoria: concepto
+  definicion: Grado en que una transacción ve los cambios de otras concurrentes. El estándar SQL define cuatro; en PostgreSQL
+    hay tres efectivos, y el predeterminado es READ COMMITTED.
+  referencia: https://www.postgresql.org/docs/current/transaction-iso.html
+- id: lectura-sucia
+  termino: Lectura sucia
+  alias:
+  - dirty read
+  categoria: concepto
+  definicion: Leer datos que otra transacción ha escrito pero aún no ha confirmado. PostgreSQL no la permite en ningún nivel.
+  referencia: https://www.postgresql.org/docs/current/transaction-iso.html
+- id: lectura-no-repetible
+  termino: Lectura no repetible
+  alias:
+  - non-repeatable read
+  categoria: concepto
+  definicion: Leer dos veces la misma fila dentro de una transacción y obtener valores distintos porque otra transacción la
+    cambió y confirmó entre medias.
+  referencia: https://www.postgresql.org/docs/current/transaction-iso.html
+- id: lectura-fantasma
+  termino: Lectura fantasma
+  alias:
+  - phantom read
+  - fantasma
+  categoria: concepto
+  definicion: Repetir una consulta con una condición y obtener otro conjunto de filas porque otra transacción insertó o borró
+    filas que la cumplen.
+  referencia: https://www.postgresql.org/docs/current/transaction-iso.html
+- id: actualizacion-perdida
+  termino: Actualización perdida
+  alias:
+  - lost update
+  categoria: concepto
+  definicion: Dos transacciones leen un valor, lo modifican en la aplicación y lo escriben; la segunda escritura borra la
+    primera.
+  referencia: https://en.wikipedia.org/wiki/Isolation_(database_systems)
+- id: write-skew
+  termino: Write skew
+  alias:
+  - sesgo de escritura
+  - anomalía de serialización
+  categoria: concepto
+  definicion: Dos transacciones leen datos que se solapan, cada una decide según lo leído y escriben filas distintas, de modo
+    que juntas incumplen una regla que cada una respetaba por separado.
+  referencia: https://www.postgresql.org/docs/current/transaction-iso.html
+- id: mvcc
+  termino: MVCC
+  alias:
+  - control de concurrencia multiversión
+  categoria: tecnica
+  definicion: Técnica en la que la base de datos guarda varias versiones de cada fila y cada transacción lee una instantánea
+    coherente, de modo que las lecturas no bloquean a las escrituras ni al revés.
+  referencia: https://www.postgresql.org/docs/current/mvcc-intro.html
+- id: select-for-update
+  termino: SELECT … FOR UPDATE
+  alias:
+  - FOR UPDATE
+  categoria: tecnica
+  definicion: Lectura que bloquea las filas leídas hasta el final de la transacción, de modo que otras que quieran modificarlas
+    o bloquearlas esperan.
+  referencia: https://www.postgresql.org/docs/current/sql-select.html
+- id: interbloqueo
+  termino: Interbloqueo
+  alias:
+  - deadlock
+  - interbloqueos
+  categoria: concepto
+  definicion: Situación en la que dos o más transacciones esperan cada una un bloqueo que tiene la otra. PostgreSQL lo detecta
+    y aborta una de ellas.
+  referencia: https://www.postgresql.org/docs/current/explicit-locking.html
+- id: bloqueo-optimista
+  termino: Bloqueo optimista
+  alias:
+  - optimistic locking
+  - columna de versión
+  categoria: tecnica
+  definicion: 'Detectar conflictos al escribir en lugar de bloquear al leer: se guarda un número de versión y la actualización
+    solo se aplica si la versión no ha cambiado desde la lectura.'
+  referencia: https://en.wikipedia.org/wiki/Optimistic_concurrency_control
+- id: error-de-serializacion
+  termino: Error de serialización
+  alias:
+  - serialization failure
+  - could not serialize access
+  categoria: concepto
+  definicion: Error que PostgreSQL devuelve en REPEATABLE READ o SERIALIZABLE cuando confirmar la transacción violaría el
+    aislamiento. La aplicación debe repetir la transacción.
+  referencia: https://www.postgresql.org/docs/current/transaction-iso.html
+- id: wal
+  termino: WAL
+  alias:
+  - write-ahead log
+  - registro de escritura anticipada
+  categoria: tecnica
+  definicion: Registro en el que la base de datos anota los cambios antes de aplicarlos a los ficheros de datos; garantiza
+    la durabilidad y permite recuperar tras una caída.
+  referencia: https://www.postgresql.org/docs/current/wal-intro.html

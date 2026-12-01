@@ -9,7 +9,7 @@
 <div class="alert alert-info mb-8">
   <svg class="stroke-current shrink-0 h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
   <div>
-    <h3 class="font-bold">Continúa donde lo dejaste</h3>
+    <h3 class="font-bold">Continuar donde lo dejaste</h3>
     <a href="{{ base }}/modulo/{{ continuar.modulo.id }}/{{ continuar.seccion.id }}" class="link link-primary">
       {{ continuar.modulo.numero }} · {{ continuar.modulo.titulo }} — {{ continuar.seccion.titulo }}
     </a>
@@ -33,6 +33,9 @@
     </thead>
     <tbody>
       {% for f in progreso %}{% set m = f.modulo %}
+      {% if m.grupo and (loop.first or progreso[loop.index0 - 1].modulo.grupo != m.grupo) %}
+      <tr><th colspan="5" class="bg-base-200 text-base">{{ m.grupo }}</th></tr>
+      {% endif %}
       <tr class="hover">
         <td>
           <div>
@@ -55,13 +58,7 @@
           </div>
         </td>
         <td>
-          {% if f.estado == 'completado' %}
-            <span class="badge badge-success">✓ Completado</span>
-          {% elif f.estado == 'en curso' %}
-            <span class="badge badge-info">⏳ En curso</span>
-          {% else %}
-            <span class="badge badge-ghost">— No iniciado</span>
-          {% endif %}
+          <span class="badge {{ 'badge-success' if f.estado == 'completado' else 'badge-info' if f.estado == 'en curso' else 'badge-ghost' }}">{{ f.estado }}</span>
         </td>
         <td>
           {% if f.total %}
@@ -69,9 +66,9 @@
             <progress class="progress progress-primary w-24 h-2" value="{{ f.hechas }}" max="{{ f.total }}"></progress>
             <span class="text-sm font-semibold">{{ (100 * f.hechas / f.total)|round|int }}%</span>
           </div>
-          <p class="text-xs text-gray-500 mt-1">{{ f.hechas }}/{{ f.total }} secciones</p>
+          <p class="text-xs text-gray-500 mt-1">{{ f.hechas }} de {{ f.total }} secciones completadas</p>
           {% else %}
-          <span class="text-gray-400">Sin contenido</span>
+          <span class="text-gray-400">Sin contenido todavía.</span>
           {% endif %}
         </td>
         <td>

@@ -63,11 +63,11 @@ def test_selector_con_dos_cursos(app_dos):
     assert "Mis cursos" in html and "AWS Certified AI Practitioner" in html and "Curso de prueba" in html
 
 
-def test_un_solo_curso_entra_directo(app_dos):
+def test_un_solo_curso_se_lista(app_dos):
     crear_usuario(app_dos, "ana", cursos=("otro-curso",))
     c = entrar(app_dos, "ana")
     r = c.get("/", follow_redirects=False)
-    assert r.status_code == 303 and r.headers["location"] == f"{B}/"
+    assert r.status_code == 200 and f'href="{B}/"' in r.text
 
 
 def test_estudiante_sin_cursos_ve_aviso(app_dos):

@@ -1,0 +1,128 @@
+- id: funcion-hash
+  termino: Función hash
+  alias:
+  - hash
+  - resumen
+  - SHA-256
+  categoria: concepto
+  definicion: Función que convierte cualquier dato en un resumen de tamaño fijo. Las criptográficas, como SHA-256, hacen inviable
+    encontrar dos entradas con el mismo resumen o recuperar la entrada a partir de él.
+  referencia: https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+- id: hash-de-contrasenas
+  termino: Hash de contraseñas
+  alias:
+  - argon2id
+  - bcrypt
+  - scrypt
+  categoria: tecnica
+  definicion: Función deliberadamente lenta y con mucha memoria (argon2id, scrypt, bcrypt) para guardar contraseñas, de modo
+    que probar millones de candidatas cueste caro.
+  usar_cuando: Guardas contraseñas de usuarios.
+  no_usar_cuando: Necesitas un resumen rápido de datos; para eso está SHA-256.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+- id: sal
+  termino: Sal
+  alias:
+  - salt
+  categoria: concepto
+  definicion: Valor aleatorio distinto para cada contraseña que se mezcla antes de calcular el hash. Hace que dos contraseñas
+    iguales den hashes distintos e inutiliza las tablas precalculadas.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+- id: cifrado-autenticado
+  termino: Cifrado autenticado
+  alias:
+  - AEAD
+  - AES-GCM
+  - ChaCha20-Poly1305
+  categoria: tecnica
+  definicion: Cifrado que además de ocultar el contenido detecta cualquier modificación, con una etiqueta de autenticación.
+    AES-GCM y ChaCha20-Poly1305 son los habituales.
+  usar_cuando: Cifras datos con una clave simétrica; es la opción por defecto.
+  referencia: https://cryptography.io/en/latest/hazmat/primitives/aead/
+- id: nonce
+  termino: Nonce
+  alias:
+  - IV
+  - vector de inicialización
+  categoria: concepto
+  definicion: Valor que se usa una sola vez con una misma clave. En AES-GCM, reutilizarlo revela la relación entre los mensajes
+    y rompe la autenticación.
+  referencia: https://csrc.nist.gov/pubs/sp/800/38/d/final
+- id: ecb
+  termino: Modo ECB
+  alias:
+  - ECB
+  categoria: concepto
+  definicion: Modo de cifrado por bloques que cifra cada bloque por separado, así que bloques iguales dan resultados iguales
+    y se ven los patrones de los datos. No se debe usar.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
+- id: criptografia-asimetrica
+  termino: Criptografía de clave pública
+  alias:
+  - clave pública
+  - clave privada
+  - asimétrica
+  categoria: concepto
+  definicion: Criptografía con un par de claves. La privada se guarda y la pública se reparte. Sirve para firmar, cifrar para
+    alguien o acordar un secreto común sin haberlo compartido antes.
+  referencia: https://www.rfc-editor.org/rfc/rfc8032.html
+- id: firma-digital
+  termino: Firma digital
+  alias:
+  - firma
+  - Ed25519
+  categoria: tecnica
+  definicion: Valor que solo puede calcular quien tiene la clave privada y que cualquiera puede comprobar con la pública.
+    Demuestra el origen y que el mensaje no se ha modificado.
+  referencia: https://www.rfc-editor.org/rfc/rfc8032.html
+- id: hmac
+  termino: HMAC
+  categoria: tecnica
+  definicion: Código de autenticación de mensajes calculado con una clave secreta compartida y una función hash. Lo comprueba
+    quien tiene la misma clave; se usa en webhooks y en JWT con HS256.
+  referencia: https://www.rfc-editor.org/rfc/rfc2104.html
+- id: intercambio-de-claves
+  termino: Acuerdo de claves
+  alias:
+  - Diffie-Hellman
+  - X25519
+  - ECDH
+  categoria: tecnica
+  definicion: Protocolo con el que dos partes obtienen el mismo secreto intercambiando solo sus claves públicas. TLS lo usa
+    en cada conexión.
+  referencia: https://www.rfc-editor.org/rfc/rfc7748.html
+- id: jwt-cripto
+  termino: JWT
+  alias:
+  - JSON Web Token
+  categoria: concepto
+  definicion: Token con una cabecera, una carga y una firma, codificadas en Base64URL. La carga se lee sin clave; la firma
+    solo garantiza que nadie la ha modificado.
+  referencia: https://www.rfc-editor.org/rfc/rfc8725.html
+- id: csr
+  termino: Solicitud de firma de certificado
+  alias:
+  - CSR
+  categoria: concepto
+  definicion: Petición que se envía a una CA con la clave pública y los datos del certificado, firmada con la clave privada,
+    que no sale del servidor.
+  referencia: https://docs.openssl.org/3.5/man1/openssl-req/
+- id: csprng
+  termino: Generador aleatorio criptográfico
+  alias:
+  - CSPRNG
+  - secrets
+  categoria: tecnica
+  definicion: Generador de números aleatorios cuyas salidas no se pueden predecir. En Python es el módulo secrets; el módulo
+    random no sirve para seguridad.
+  referencia: https://docs.python.org/3/library/secrets.html
+- id: gestion-de-secretos
+  termino: Gestión de secretos
+  alias:
+  - gestor de secretos
+  - vault
+  - rotación de secretos
+  categoria: tecnica
+  definicion: Guardar, repartir, auditar y rotar las contraseñas, claves y tokens de las aplicaciones fuera del código, con
+    acceso mínimo y caducidad.
+  referencia: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html

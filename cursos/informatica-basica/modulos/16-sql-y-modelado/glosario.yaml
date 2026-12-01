@@ -1,0 +1,127 @@
+- id: modelo-relacional
+  termino: Modelo relacional
+  categoria: concepto
+  definicion: Modelo de datos propuesto por Edgar F. Codd en 1970 en el que los datos se organizan en relaciones (tablas)
+    de tuplas (filas) con atributos (columnas), y se consultan con operaciones sobre conjuntos.
+  referencia: https://en.wikipedia.org/wiki/Relational_model
+- id: clave-primaria
+  termino: Clave primaria
+  alias:
+  - PRIMARY KEY
+  - claves primarias
+  categoria: concepto
+  definicion: Columna o conjunto de columnas que identifica de forma única cada fila de una tabla. No admite duplicados ni
+    NULL.
+  referencia: https://www.postgresql.org/docs/current/ddl-constraints.html
+- id: clave-foranea
+  termino: Clave foránea
+  alias:
+  - FOREIGN KEY
+  - REFERENCES
+  - claves foráneas
+  categoria: concepto
+  definicion: Columna que hace referencia a la clave primaria de otra tabla. La base de datos impide guardar valores que no
+    existan en la tabla referenciada (integridad referencial).
+  referencia: https://www.postgresql.org/docs/current/ddl-constraints.html
+- id: join
+  termino: JOIN
+  alias:
+  - INNER JOIN
+  - LEFT JOIN
+  categoria: concepto
+  definicion: Operación que combina filas de dos tablas según una condición. INNER JOIN devuelve solo las filas con pareja;
+    LEFT JOIN devuelve también las de la izquierda sin pareja, con NULL en las columnas de la derecha.
+  referencia: https://www.postgresql.org/docs/current/tutorial-join.html
+- id: 'null'
+  termino: 'NULL'
+  categoria: concepto
+  definicion: Marcador de valor desconocido o ausente. Cualquier comparación con NULL da desconocido (ni verdadero ni falso),
+    así que se consulta con IS NULL e IS NOT NULL.
+  referencia: https://www.postgresql.org/docs/current/functions-comparison.html
+- id: agregacion
+  termino: Función de agregado
+  alias:
+  - GROUP BY
+  - HAVING
+  - agregados
+  categoria: concepto
+  definicion: Función que resume varias filas en un valor (count, sum, avg, max). GROUP BY forma los grupos y HAVING filtra
+    grupos después de agregar.
+  referencia: https://www.postgresql.org/docs/current/functions-aggregate.html
+- id: cte
+  termino: CTE
+  alias:
+  - WITH
+  - expresión de tabla común
+  categoria: concepto
+  definicion: Consulta con nombre definida con WITH que se usa como una tabla dentro de la consulta principal. Hace legibles
+    las consultas complejas y permite consultas recursivas.
+  referencia: https://www.postgresql.org/docs/current/queries-with.html
+- id: funcion-de-ventana
+  termino: Función de ventana
+  alias:
+  - OVER
+  - funciones de ventana
+  - window function
+  categoria: concepto
+  definicion: Función que calcula un valor para cada fila a partir de un conjunto de filas relacionadas (su ventana) sin agruparlas,
+    como totales acumulados o rankings.
+  referencia: https://www.postgresql.org/docs/current/tutorial-window.html
+- id: normalizacion
+  termino: Normalización
+  alias:
+  - forma normal
+  - formas normales
+  - 1FN
+  - 2FN
+  - 3FN
+  categoria: tecnica
+  definicion: Proceso de organizar las tablas para eliminar la redundancia y las anomalías de inserción, actualización y borrado,
+    siguiendo las formas normales (1FN, 2FN, 3FN…).
+  referencia: https://en.wikipedia.org/wiki/Database_normalization
+- id: desnormalizacion
+  termino: Desnormalización
+  categoria: tecnica
+  definicion: Introducir redundancia de forma deliberada (copiar datos o guardar valores calculados) para acelerar lecturas,
+    a cambio de tener que mantenerla coherente.
+  referencia: https://en.wikipedia.org/wiki/Database_normalization
+- id: indice
+  termino: Índice
+  alias:
+  - índices
+  - CREATE INDEX
+  categoria: concepto
+  definicion: Estructura adicional (normalmente un árbol B) que permite encontrar filas sin recorrer toda la tabla. Acelera
+    las lecturas que lo aprovechan y ralentiza las escrituras, que deben mantenerlo.
+  referencia: https://www.postgresql.org/docs/current/indexes-types.html
+- id: explain
+  termino: EXPLAIN
+  categoria: tecnica
+  definicion: Orden que muestra el plan con el que el motor ejecutará una consulta (recorrido secuencial, uso de índices,
+    costes estimados). EXPLAIN ANALYZE además la ejecuta y mide.
+  referencia: https://www.postgresql.org/docs/current/using-explain.html
+- id: selectividad
+  termino: Selectividad
+  categoria: metrica
+  definicion: Proporción de filas que cumple una condición. Una condición muy selectiva (pocas filas) suele aprovechar un
+    índice; una poco selectiva suele resolverse más rápido recorriendo la tabla.
+  referencia: https://www.postgresql.org/docs/current/using-explain.html
+- id: upsert
+  termino: Upsert
+  alias:
+  - ON CONFLICT
+  categoria: tecnica
+  definicion: Inserción que, si choca con una restricción de unicidad, actualiza la fila existente en lugar de fallar. En
+    PostgreSQL se escribe INSERT … ON CONFLICT … DO UPDATE.
+  referencia: https://www.postgresql.org/docs/current/sql-insert.html
+- id: restriccion
+  termino: Restricción
+  alias:
+  - restricciones
+  - CHECK
+  - NOT NULL
+  - UNIQUE
+  categoria: concepto
+  definicion: Regla que la base de datos hace cumplir a los datos (NOT NULL, UNIQUE, CHECK, claves primarias y foráneas).
+    Rechaza cualquier escritura que la incumpla, venga de donde venga.
+  referencia: https://www.postgresql.org/docs/current/ddl-constraints.html

@@ -1,0 +1,141 @@
+- id: http
+  termino: HTTP
+  alias:
+  - Hypertext Transfer Protocol
+  categoria: concepto
+  definicion: Protocolo de aplicación sin estado basado en peticiones y respuestas. Su semántica (métodos, códigos de estado,
+    cabeceras) es común a todas las versiones y se define en el RFC 9110.
+  referencia: https://www.rfc-editor.org/rfc/rfc9110
+- id: metodo-http
+  termino: Método HTTP
+  alias:
+  - métodos HTTP
+  - método
+  - verbo HTTP
+  categoria: concepto
+  definicion: La acción que pide la petición sobre el recurso, como GET, POST, PUT, DELETE o PATCH. Cada método tiene una
+    semántica definida, y de ella depende si es seguro o idempotente.
+  referencia: https://www.rfc-editor.org/rfc/rfc9110#section-9
+- id: metodo-seguro
+  termino: Método seguro
+  alias:
+  - métodos seguros
+  - seguro
+  categoria: concepto
+  definicion: Método cuya semántica es de solo lectura, como GET, HEAD u OPTIONS. El cliente no pide ningún cambio en el servidor
+    al usarlo.
+  usar_cuando: Lees un recurso; los navegadores, rastreadores y cachés pueden repetir la petición sin riesgo.
+  no_usar_cuando: La petición cambia estado; nunca debe hacerlo un GET.
+  referencia: https://www.rfc-editor.org/rfc/rfc9110#section-9.2.1
+- id: idempotencia
+  termino: Idempotencia
+  alias:
+  - idempotente
+  - idempotentes
+  categoria: concepto
+  definicion: Propiedad de un método por la que repetir la misma petición varias veces tiene el mismo efecto en el servidor
+    que hacerla una vez. Son idempotentes los métodos seguros, PUT y DELETE; POST no lo es.
+  usar_cuando: Hay que decidir si un cliente puede reintentar automáticamente una petición que falló a medias.
+  referencia: https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2
+- id: codigo-de-estado
+  termino: Código de estado
+  alias:
+  - códigos de estado
+  - status code
+  categoria: concepto
+  definicion: Número de tres cifras de la respuesta que indica el resultado. La primera cifra da la clase, 1xx informativo,
+    2xx éxito, 3xx redirección, 4xx error del cliente y 5xx error del servidor.
+  referencia: https://www.rfc-editor.org/rfc/rfc9110#section-15
+- id: cache-control
+  termino: Cache-Control
+  categoria: concepto
+  definicion: Cabecera con las directivas que controlan si una respuesta se puede guardar en caché, durante cuánto tiempo
+    y en qué cachés (max-age, no-cache, no-store, private, public…).
+  referencia: https://www.rfc-editor.org/rfc/rfc9111#section-5.2
+- id: etag
+  termino: ETag
+  alias:
+  - etiqueta de entidad
+  categoria: concepto
+  definicion: Identificador de una versión concreta de una representación. El cliente lo reenvía en If-None-Match, y el servidor
+    responde 304 si no ha cambiado.
+  referencia: https://www.rfc-editor.org/rfc/rfc9110#section-8.8.3
+- id: peticion-condicional
+  termino: Petición condicional
+  alias:
+  - peticiones condicionales
+  - revalidación
+  - revalidar
+  categoria: tecnica
+  definicion: Petición con una condición sobre el estado del recurso (If-None-Match, If-Modified-Since). Si la copia del cliente
+    sigue valiendo, el servidor responde 304 Not Modified sin cuerpo.
+  usar_cuando: Una respuesta en caché ha caducado y quieres saber si sigue siendo válida sin descargarla otra vez.
+  referencia: https://www.rfc-editor.org/rfc/rfc9110#section-13
+- id: cookie
+  termino: Cookie
+  alias:
+  - cookies
+  categoria: concepto
+  definicion: Dato que el servidor pide guardar al navegador con Set-Cookie y que este reenvía en la cabecera Cookie de las
+    peticiones siguientes. Da estado a un protocolo que no lo tiene.
+  referencia: https://www.rfc-editor.org/rfc/rfc6265
+- id: samesite
+  termino: SameSite
+  categoria: concepto
+  definicion: Atributo de cookie que decide si se envía en peticiones que vienen de otro sitio. Strict no la envía nunca desde
+    otro sitio; Lax solo en navegaciones de nivel superior con métodos seguros; None siempre, y exige Secure.
+  usar_cuando: Proteges una cookie de sesión frente a CSRF; Lax es un buen punto de partida.
+  referencia: https://datatracker.ietf.org/doc/draft-ietf-httpbis-rfc6265bis/
+- id: origen
+  termino: Origen
+  alias:
+  - origin
+  - mismo origen
+  categoria: concepto
+  definicion: La combinación de esquema, host y puerto de una URL. Dos URL son del mismo origen solo si coinciden en los tres.
+  referencia: https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy
+- id: politica-mismo-origen
+  termino: Política del mismo origen
+  alias:
+  - same-origin policy
+  categoria: concepto
+  definicion: Regla de seguridad del navegador por la que el código de una página no puede leer las respuestas de otro origen
+    salvo que este lo permita.
+  referencia: https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy
+- id: cors
+  termino: CORS
+  alias:
+  - Cross-Origin Resource Sharing
+  categoria: concepto
+  definicion: Protocolo, definido en el estándar Fetch, con el que un servidor indica mediante cabeceras qué otros orígenes
+    pueden leer sus respuestas y con qué métodos y cabeceras.
+  referencia: https://fetch.spec.whatwg.org/#http-cors-protocol
+- id: preflight
+  termino: Petición de verificación previa
+  alias:
+  - preflight
+  - verificación previa
+  categoria: tecnica
+  definicion: Petición OPTIONS que el navegador envía antes de una petición entre orígenes que no es simple (otro método o
+    cabeceras propias), para preguntar si el servidor la acepta.
+  referencia: https://fetch.spec.whatwg.org/#cors-preflight-fetch
+- id: http2
+  termino: HTTP/2
+  categoria: concepto
+  definicion: Versión binaria de HTTP que multiplexa muchas peticiones como flujos dentro de una sola conexión TCP y comprime
+    las cabeceras con HPACK. Se define en el RFC 9113.
+  referencia: https://www.rfc-editor.org/rfc/rfc9113
+- id: http3
+  termino: HTTP/3
+  categoria: concepto
+  definicion: HTTP sobre QUIC, un transporte sobre UDP con TLS 1.3 integrado. Evita que la pérdida de un paquete bloquee los
+    demás flujos. Se define en el RFC 9114.
+  referencia: https://www.rfc-editor.org/rfc/rfc9114
+- id: alpn
+  termino: ALPN
+  alias:
+  - Application-Layer Protocol Negotiation
+  categoria: concepto
+  definicion: Extensión de TLS con la que cliente y servidor acuerdan, durante el saludo, qué protocolo de aplicación usarán
+    sobre la conexión (h2 o http/1.1).
+  referencia: https://www.rfc-editor.org/rfc/rfc7301

@@ -1,0 +1,126 @@
+- id: blob
+  termino: Blob
+  alias:
+  - blobs
+  categoria: concepto
+  definicion: Objeto de Git que guarda el contenido de un fichero, sin su nombre. Su identificador es el hash de ese contenido,
+    así que dos ficheros iguales comparten blob.
+  referencia: https://git-scm.com/book/en/v2/Git-Internals-Git-Objects
+- id: tree
+  termino: Árbol
+  alias:
+  - tree
+  - árboles
+  categoria: concepto
+  definicion: Objeto de Git que representa un directorio. Lista nombres, permisos y el hash del blob o del árbol de cada entrada.
+  referencia: https://git-scm.com/book/en/v2/Git-Internals-Git-Objects
+- id: commit-git
+  termino: Commit
+  alias:
+  - commits
+  categoria: concepto
+  definicion: Objeto de Git con un árbol (la instantánea completa del proyecto), uno o varios padres, el autor, el confirmador,
+    las fechas y el mensaje. Cambiar cualquiera de esos datos cambia su hash.
+  referencia: https://git-scm.com/book/en/v2/Git-Internals-Git-Objects
+- id: referencia-git
+  termino: Referencia
+  alias:
+  - referencias
+  - ref
+  - refs
+  categoria: concepto
+  definicion: Nombre que apunta a un commit. Una rama es una referencia en refs/heads que avanza con cada commit; una etiqueta
+    es una referencia fija.
+  referencia: https://git-scm.com/docs/gitglossary
+- id: head
+  termino: HEAD
+  alias:
+  - HEAD separado
+  - detached HEAD
+  categoria: concepto
+  definicion: Referencia a lo que tienes desplegado. Normalmente apunta a una rama; si apunta directamente a un commit, se
+    dice que HEAD está separado y los commits nuevos no pertenecen a ninguna rama.
+  referencia: https://git-scm.com/docs/gitglossary
+- id: indice-git
+  termino: Índice
+  alias:
+  - área de preparación
+  - staging area
+  categoria: concepto
+  definicion: La instantánea que se está preparando para el próximo commit. git add copia ahí el contenido de un fichero,
+    y ya lo guarda como blob.
+  referencia: https://git-scm.com/docs/gitglossary
+- id: fast-forward
+  termino: Avance rápido
+  alias:
+  - fast-forward
+  categoria: concepto
+  definicion: Fusión en la que la rama destino no tiene commits propios desde que se separaron, así que basta con mover su
+    referencia hacia delante. No crea commit de fusión.
+  referencia: https://git-scm.com/docs/git-merge
+- id: merge-commit
+  termino: Commit de fusión
+  alias:
+  - fusión de tres vías
+  - merge commit
+  categoria: concepto
+  definicion: Commit con dos o más padres que une historias que han divergido. Git lo calcula a partir del ancestro común
+    y las dos puntas.
+  referencia: https://git-scm.com/docs/git-merge
+- id: rebase
+  termino: Rebase
+  alias:
+  - rebasar
+  categoria: tecnica
+  definicion: Volver a aplicar una serie de commits sobre otra base. Crea commits nuevos, con otros hashes, y deja una historia
+    lineal.
+  usar_cuando: Pones al día una rama tuya que nadie más usa antes de integrarla.
+  no_usar_cuando: Los commits ya están publicados y otros trabajan sobre ellos.
+  referencia: https://git-scm.com/docs/git-rebase
+- id: force-with-lease
+  termino: Push forzado con concesión
+  alias:
+  - force-with-lease
+  - force-if-includes
+  categoria: tecnica
+  definicion: Push forzado que solo sustituye la rama remota si sigue donde la viste por última vez (--force-with-lease).
+    Con --force-if-includes, además exige que tu rama incluya lo que trajiste con fetch.
+  usar_cuando: Tienes que publicar una rama reescrita con rebase.
+  referencia: https://git-scm.com/docs/git-push
+- id: reflog
+  termino: Reflog
+  categoria: tecnica
+  definicion: Registro local de por dónde ha pasado HEAD y cada rama. Permite recuperar commits tras un reset o un rebase
+    mientras no caduquen sus entradas (90 días, o 30 si son inalcanzables, por defecto).
+  referencia: https://git-scm.com/docs/git-reflog
+- id: revert
+  termino: Revert
+  alias:
+  - git revert
+  categoria: tecnica
+  definicion: Crea un commit nuevo que deshace los cambios de otro. No reescribe la historia, así que es seguro en ramas compartidas.
+  referencia: https://git-scm.com/docs/git-revert
+- id: bisect
+  termino: Bisect
+  alias:
+  - git bisect
+  - búsqueda binaria
+  categoria: tecnica
+  definicion: Búsqueda binaria en la historia para encontrar el commit que introdujo un fallo. Con git bisect run, una prueba
+    automática decide en cada paso.
+  referencia: https://git-scm.com/docs/git-bisect
+- id: trunk-based-git
+  termino: Desarrollo basado en el tronco
+  alias:
+  - trunk-based development
+  - trunk-based
+  categoria: tecnica
+  definicion: Flujo en el que todos integran cambios pequeños en la rama principal con frecuencia, al menos a diario, con
+    ramas de vida corta o sin ellas.
+  referencia: https://trunkbaseddevelopment.com/
+- id: conventional-commits
+  termino: Conventional Commits
+  categoria: tecnica
+  definicion: Convención para los mensajes de commit, con un tipo y un ámbito opcional delante (feat(api), fix, docs…), que
+    permite generar cambios de versión y notas de publicación de forma automática.
+  referencia: https://www.conventionalcommits.org/en/v1.0.0/

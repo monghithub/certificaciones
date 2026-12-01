@@ -1,0 +1,122 @@
+- id: jep
+  termino: JEP
+  alias:
+  - JDK Enhancement Proposal
+  - JEPs
+  categoria: concepto
+  definicion: Propuesta de mejora del JDK. Cada cambio importante del lenguaje o la plataforma se describe y sigue en un JEP
+    numerado en openjdk.org.
+  referencia: https://openjdk.org/jeps/0
+- id: lts
+  termino: LTS
+  alias:
+  - Long-Term Support
+  - soporte a largo plazo
+  categoria: concepto
+  definicion: Versión con soporte prolongado. Las LTS de Java son la 8, 11, 17, 21 y 25, y Oracle prevé una cada dos años
+    (la siguiente, Java 29 en septiembre de 2027).
+  referencia: https://www.oracle.com/java/technologies/java-se-support-roadmap.html
+- id: preview
+  termino: Característica preliminar
+  alias:
+  - preview
+  - --enable-preview
+  categoria: concepto
+  definicion: Funcionalidad completa pero no definitiva que se publica para recoger opiniones; hay que activarla con --enable-preview
+    y puede cambiar o desaparecer.
+  referencia: https://openjdk.org/jeps/12
+- id: record
+  termino: Record
+  alias:
+  - records
+  categoria: concepto
+  definicion: 'Clase inmutable y transparente para datos (JEP 395, Java 16): el compilador genera constructor, accesores,
+    equals, hashCode y toString a partir de sus componentes.'
+  referencia: https://openjdk.org/jeps/395
+- id: sealed
+  termino: Clase sellada
+  alias:
+  - clases selladas
+  - sealed
+  - permits
+  categoria: concepto
+  definicion: Clase o interfaz que declara qué tipos pueden extenderla o implementarla (JEP 409, Java 17). El compilador conoce
+    todas las variantes.
+  referencia: https://openjdk.org/jeps/409
+- id: pattern-matching
+  termino: Coincidencia de patrones
+  alias:
+  - pattern matching
+  categoria: concepto
+  definicion: Comprobar la forma de un valor y extraer sus partes en un solo paso, con instanceof (JEP 394), switch (JEP 441)
+    y patrones de record (JEP 440).
+  referencia: https://openjdk.org/jeps/441
+- id: switch-expresion
+  termino: Expresión switch
+  alias:
+  - switch expressions
+  categoria: concepto
+  definicion: switch que devuelve un valor, con etiquetas case -> sin caídas entre casos (JEP 361, Java 14). Con tipos sellados,
+    el compilador exige cubrir todos los casos.
+  referencia: https://openjdk.org/jeps/361
+- id: record-pattern
+  termino: Patrón de record
+  alias:
+  - record patterns
+  - deconstrucción
+  categoria: concepto
+  definicion: Patrón que descompone un record en sus componentes, por ejemplo case Tarjeta(var numero, var importe) (JEP 440,
+    Java 21).
+  referencia: https://openjdk.org/jeps/440
+- id: hilos-virtuales
+  termino: Hilos virtuales
+  alias:
+  - hilo virtual
+  - virtual threads
+  categoria: concepto
+  definicion: Hilos ligeros gestionados por la JVM (JEP 444, Java 21) que permiten millones de tareas concurrentes que pasan
+    la mayor parte del tiempo esperando E/S, con código bloqueante normal.
+  usar_cuando: Muchas tareas concurrentes que esperan E/S, como peticiones de un servidor.
+  no_usar_cuando: Tareas largas intensivas de CPU; no se deben reunir en pools.
+  referencia: https://docs.oracle.com/en/java/javase/25/core/virtual-threads.html
+- id: colecciones-secuenciadas
+  termino: Colecciones secuenciadas
+  alias:
+  - SequencedCollection
+  - sequenced collections
+  categoria: concepto
+  definicion: Interfaces (JEP 431, Java 21) para colecciones con orden definido, con métodos comunes como getFirst, getLast
+    y reversed.
+  referencia: https://openjdk.org/jeps/431
+- id: gatherers
+  termino: Stream gatherers
+  alias:
+  - Gatherers
+  - gather
+  categoria: concepto
+  definicion: Operaciones intermedias personalizadas para streams (JEP 485, Java 24), con gatherers predefinidos como windowFixed.
+  referencia: https://openjdk.org/jeps/485
+- id: text-blocks
+  termino: Bloque de texto
+  alias:
+  - bloques de texto
+  - text blocks
+  categoria: concepto
+  definicion: Literal de cadena de varias líneas delimitado por tres comillas (JEP 378, Java 15), útil para JSON, SQL o HTML.
+  referencia: https://openjdk.org/jeps/378
+- id: fichero-compacto
+  termino: Fichero fuente compacto
+  alias:
+  - ficheros compactos
+  - compact source files
+  - void main()
+  categoria: concepto
+  definicion: Programa sin declarar la clase, con un método main de instancia (JEP 512, Java 25), pensado para empezar a programar
+    y para scripts.
+  referencia: https://openjdk.org/jeps/512
+- id: var
+  termino: var
+  categoria: concepto
+  definicion: 'Inferencia de tipo para variables locales (JEP 286, Java 10): el compilador deduce el tipo a partir del valor
+    inicial.'
+  referencia: https://openjdk.org/jeps/286

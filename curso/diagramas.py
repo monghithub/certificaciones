@@ -26,7 +26,7 @@ _NODO = re.compile(rf'(?<![\w|"-])([A-Za-z_][\w-]*)\s*{_ABRE}\s*"([^"]*)"\s*{_CI
 _SUBGRUPO = re.compile(r'^\s*subgraph\s+([A-Za-z_][\w-]*)\s*\[\s*"([^"]*)"\s*\]\s*$')
 _SUBGRUPO_SIN_ETIQUETA = re.compile(r"^\s*subgraph\s+([A-Za-z_][\w-]*)\s*$")
 _CLASE = re.compile(r"^\s*class\s+([\w,\s-]+?)\s+([\w-]+)\s*;?\s*$")
-_FLECHA = re.compile(r"(?:<?[-=]{2,}[->ox]?|-\.+->?)")
+_FLECHA = re.compile(r"(?:<?[-=]{2,}[->ox]?|-\.+-[>ox]?)")
 _PALABRAS = {"end", "direction", "subgraph", "class", "flowchart", "graph", "TB", "TD", "BT", "RL", "LR", "style", "linkStyle", "click"}
 
 
@@ -203,16 +203,18 @@ def _comprobar_seccion(d: Diagrama, nid: str, destino, carpeta: Path):
         d.errores.append(f"«{nid}»: «seccion» debe ser «modulo/seccion» o «modulo/seccion#ancla» ({destino})")
         return
     modulo, seccion, ancla = m.groups()
-    fichero = FICHERO_DE.get(seccion)
-    ruta = carpeta / "modulos" / modulo / fichero if fichero else None
-    if not ruta or not ruta.is_file():
+    fichero = FICHERO_DE.get(seccion, f"{seccion}/README.md")  # sección clásica o subcarpeta del módulo
+    ruta = carpeta / "modulos" / modulo / fichero
+    if not ruta.is_file():
         d.errores.append(f"«{nid}»: la sección «{modulo}/{seccion}» no existe")
     elif ancla and ancla not in anclas_de(ruta.read_text(encoding="utf8")):
         d.errores.append(f"«{nid}»: el ancla «#{ancla}» no existe en «{modulo}/{seccion}»")
 
 
-def validar(carpeta: Path, esquemas: Path | None = None) -> list[str]:
-    """Errores de estilo e información de todos los diagramas de los Markdown de un curso."""
+def validar(carpeta: Path, esquemas: Path | None = None, estilo: bool = True) -> list[str]:
+    """Errores de estilo e información de todos los diagramas de los Markdown de un curso.
+
+    Con `estilo=False` (contenido importado con su propio estilo) no se exigen emoji, clases ni solo flowchart."""
     carpeta = Path(carpeta)
     glos, _ = glosario_mod.leer(carpeta, esquemas)
     errores = []
@@ -220,10 +222,16 @@ def validar(carpeta: Path, esquemas: Path | None = None) -> list[str]:
         texto = f.read_text(encoding="utf8")
         if "```mermaid" not in texto:
             continue
+        modulo = carpeta / "modulos" / f.relative_to(carpeta).parts[1] if f.relative_to(carpeta).parts[0] == "modulos" else None
+        propio = glosario_mod.leer(modulo, esquemas)[0] if modulo else None
+        glos_f = glosario_mod.combinar(propio, [glos] if glos else []) if propio else glos
         for d in extraer(texto):
+            if not estilo and any("solo se admiten" in e for e in d.errores):
+                continue
             if not any("solo se admiten" in e for e in d.errores):  # otro tipo de diagrama: ya no se analiza más
-                _comprobar_estilo(d)
-                _comprobar_info(d, glos, carpeta)
+                if estilo:
+                    _comprobar_estilo(d)
+                _comprobar_info(d, glos_f, carpeta)
             rel = f.relative_to(carpeta.parent)
             errores += [f"{rel}: diagrama {d.indice} (línea {d.linea}): {e}" for e in d.errores]
     return errores
