@@ -1,0 +1,7 @@
+# Usa la imagen publicada por la CI, con los cursos dentro, en vez de construirla. Va al final de COMPOSE_FILE.
+services:
+  consola:
+    build: !reset null
+    image: ${IMAGEN:?Define IMAGEN en .env (ghcr.io/…@sha256:…)}
+    volumes: !override
+      - datos:/data

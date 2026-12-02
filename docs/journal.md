@@ -804,3 +804,15 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Decisión:** la base y el `.env` no se versionan, porque el repositorio es público. El avance solo se recupera de una copia.
 - **Verificación:** clon limpio, arranque y restauración de una copia real sobre base vacía y sobre base dañada; rechazo de copias vacías y dañadas. La variante de Traefik solo se ha comprobado con `docker compose config`.
 - **Pendiente:** publicarla en atlas.
+
+## 2026-12-01
+
+### Consola en atlas, despliegue continuo y copias diarias
+
+- **Hecho:** fusionados #62, #63, `conocimiento` #22 y `atlas` #27 sin revisión independiente, por decisión del responsable. Consola instalada en atlas (`curso.atlas.monghit.com`, detrás de Google y sin acceso libre) y avance restaurado de titan. El responsable entró con `monghit`; después se paró la consola de titan, tras comprobar que las dos bases solo diferían en el último acceso.
+- **Migración:** el avance de `admin` pasó a `monghit`, que es administrador: 251 lecturas (2 estaban en los dos usuarios), 18 intentos, 4 matrículas y 1 duda.
+- **Decisión:** copias una vez al día en atlas, no cada hora; titan trae las que falten cuando está encendido y nunca borra. Lo pidió el responsable: un día de pérdida es aceptable en un servicio personal.
+- **Decisión:** la imagen publicada se usa con `compose.imagen.yaml` sobre la instalación de la guía, en vez de un compose aparte para atlas.
+- **Decisión:** en el reintento de la comprobación de enlaces, un 503 no bloquea; los 503 de GitHub fallaban la CI casi a diario.
+- **Verificación:** pruebas de los scripts con `docker`, `ssh` y `scp` falsos (vuelta atrás, restauración tras migrar, copia vacía, retención, servidor apagado); imagen publicada construida sin `libros.yaml`, bases ni `.env`; `actionlint` y `shellcheck` sin avisos.
+- **Pendiente:** primer despliegue desde la CI y archivar el cambio `despliegue-atlas`.

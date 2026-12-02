@@ -9,9 +9,9 @@ El responsable aclara (2026-11-30) que son servicios personales que se levantan 
 - **Imagen publicada** en GHCR desde `main`, con los cursos dentro. La imagen local de titan no cambia.
 - **Despliegue automático** en atlas tras una CI en verde, por SSH con una clave que solo ejecuta el script de despliegue. Desactivado hasta definir la variable `DESPLIEGUE_ATLAS`.
 - **Vuelta atrás** si la versión nueva no responde, con la base anterior si hubo migración.
-- **Copias** cada hora y antes de cada despliegue, comprobadas y con retención. Titan se trae una copia cuando está encendido.
+- **Copias** una vez al día en atlas (si está encendido) y antes de cada despliegue, comprobadas y con retención. Titan, cuando está encendido, trae las que le falten.
 - **Acceso:** Google delante (`auth-admins`) y, además, el usuario de la consola. **Sin acceso libre.**
-- **Migración única** del avance: lo de `admin` pasa a `monghit`.
+- **Migración única** del avance: lo de `admin` pasa a `monghit`, que pasa a administrador.
 - **Fuera de este cambio:** «Preguntar a Claude» en atlas, más usuarios y una copia en otra nube.
 
 ## Capabilities
@@ -25,8 +25,8 @@ El responsable aclara (2026-11-30) que son servicios personales que se levantan 
 
 ## Impact
 
-- Repositorio: `Dockerfile`, `.dockerignore`, `.github/workflows/ci.yml`, `ops/atlas/`, `ops/titan/`, pruebas y `docs/consola.md`. Sin migración de base de datos.
+- Repositorio: `Dockerfile`, `.dockerignore`, `compose.imagen.yaml`, `.github/workflows/ci.yml`, `ops/`, `scripts/pasar_avance.py`, pruebas y `docs/despliegue.md`. Sin migración de base de datos.
 - GitHub: entorno `atlas` (solo `main`), sus secretos y el paquete público de la imagen. El contenido ya es público.
-- Atlas: aplicación nueva en `/home/deploy/apps/curso`, un script y una clave restringida.
+- Atlas: aplicación en `/home/deploy/apps/curso`, un script, una clave restringida y una tarea de cron.
 - Titan: la consola se para tras la migración y se conserva como respaldo.
 - Requisito: fusionar antes el PR #62 en `main`.

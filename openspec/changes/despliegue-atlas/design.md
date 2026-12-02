@@ -19,9 +19,11 @@ El repositorio es **público**: ni direcciones, ni dominios, ni correos, ni clav
 | Job en `ci.yml` con `needs` de los demás | Workflow aparte | No se despliega nada sin todas las comprobaciones |
 | Clave con `restrict` y orden forzada, que solo acepta un resumen válido | Clave normal de `deploy` | `deploy` está en el grupo `docker`, que equivale a root |
 | El script de atlas se instala a mano desde `ops/` | Que la CI lo actualice | Quien comprometa la CI no puede cambiar lo que se ejecuta como `deploy` |
-| Copia en línea de SQLite, con `integrity_check` | Copiar el fichero, o Litestream | Coherente y sin cortes; 1 hora de pérdida máxima es aceptable |
+| Copia en línea de SQLite, con `integrity_check`, una al día | Copias cada hora, o Litestream | Lo pidió el responsable (2026-12-01): un día de pérdida máxima es aceptable en un servicio personal |
 | Titan **tira** de las copias | Que atlas las envíe | Si atlas se ve comprometido, no puede borrar las de titan |
-| Retención: 24 horarias, 30 diarias y 12 mensuales | Una sola copia que se sobrescribe | Una copia vacía no puede pisar la última buena |
+| Cron cada hora que solo copia si no hay copia de hoy | Una hora fija | Atlas puede estar apagado a esa hora |
+| Retención: 30 diarias y 12 mensuales, contando copias y no tiempo; titan no borra | Una sola copia que se sobrescribe | Una copia vacía no puede pisar la última buena, y si dejan de hacerse no se borra nada |
+| Imagen por `compose.imagen.yaml` sobre la instalación de la guía | `ops/atlas/compose.yaml` aparte | Un solo juego de ficheros de Compose para todas las instalaciones |
 | Comprobar contenido, no solo que el fichero exista | Fiarse del código de salida | Una copia vacía puede «terminar bien» |
 
 ### Copia válida
@@ -47,6 +49,7 @@ Se ejecuta sobre una **copia**: pasa a `monghit` las lecturas, los intentos y la
 - [Versión con migración defectuosa] → copia previa y restauración. Se pierde lo escrito en esos segundos.
 - [Atlas y titan se pierden a la vez] → no cubierto; una copia cifrada en otra nube queda para otro cambio.
 - [Titan apagado muchos días] → no hay réplica reciente.
+- [Atlas apagado] → no hay copia ese día; tampoco hay cambios que copiar.
 
 ## Migration Plan
 
@@ -59,4 +62,4 @@ Se ejecuta sobre una **copia**: pasa a `monghit` las lecturas, los intentos y la
 
 ## Open Questions
 
-- ¿`monghit` pasa a `admin`?
+Ninguna. El responsable aprobó la propuesta y que `monghit` pase a `admin` (2026-12-01).
