@@ -1,0 +1,250 @@
+- id: R45-001
+  dominio: 4
+  tarea: '4.5'
+  objetivo: 4.5.1
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada pieza del modelo de dominio con su definición.
+  prompts:
+  - id: '1'
+    texto: Objeto de valor
+  - id: '2'
+    texto: Entidad
+  - id: '3'
+    texto: Agregado
+  opciones:
+  - id: a
+    texto: Grupo de objetos con una raíz que protege sus invariantes
+  - id: b
+    texto: Con identidad que se mantiene aunque cambien sus datos
+  - id: c
+    texto: Definido por sus valores e inmutable
+  - id: d
+    texto: Servicio
+  correctas:
+  - - '1'
+    - c
+  - - '2'
+    - b
+  - - '3'
+    - a
+  explicacion: Son las tres piezas básicas del diseño guiado por el dominio.
+  distractores:
+    d: Coordina operaciones; no es ninguna de las tres definiciones.
+  referencia: https://dev.java/learn/records/
+- id: R45-002
+  dominio: 4
+  tarea: '4.5'
+  objetivo: 4.5.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué papel tiene la raíz de un agregado?
+  opciones:
+  - id: a
+    texto: Guardar los datos en la base de datos
+  - id: b
+    texto: Ser el objeto más pequeño del agregado
+  - id: c
+    texto: Ser la única puerta de entrada y proteger los invariantes del conjunto
+  - id: d
+    texto: Contener la interfaz gráfica
+  correctas:
+  - c
+  explicacion: Desde fuera solo se tiene referencia a la raíz; todo cambio pasa por ella.
+  distractores:
+    a: Lo hace un repositorio.
+    b: Es el que lo representa.
+    d: No tiene relación.
+  referencia: https://dev.java/learn/records/
+- id: R45-003
+  dominio: 4
+  tarea: '4.5'
+  objetivo: 4.5.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cómo debe un pedido referirse al cliente, que es otro agregado?
+  opciones:
+  - id: a
+    texto: Con una referencia al objeto Cliente
+  - id: b
+    texto: Copiando los datos del cliente en el pedido
+  - id: c
+    texto: Heredando de Cliente
+  - id: d
+    texto: Por su identificador
+  correctas:
+  - d
+  explicacion: Los agregados se referencian por id para mantenerlos pequeños e independientes.
+  distractores:
+    a: Uniría dos agregados en uno.
+    b: Solo se copian los datos históricos necesarios.
+    c: Un pedido no es un cliente.
+  referencia: https://dev.java/learn/records/
+- id: R45-004
+  dominio: 4
+  tarea: '4.5'
+  objetivo: 4.5.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué regla debe proteger el agregado pedido y no cada línea por separado?
+  opciones:
+  - id: a
+    texto: Que el total no supere el límite
+  - id: b
+    texto: Que las unidades de una línea sean positivas
+  - id: c
+    texto: Que el precio no sea negativo
+  - id: d
+    texto: Que el artículo tenga nombre
+  correctas:
+  - a
+  explicacion: 'La regla abarca a todas las líneas: solo la raíz la puede comprobar.'
+  distractores:
+    b: Podría comprobarla la propia línea.
+    c: Lo protege el objeto de valor Dinero.
+    d: Es una regla de un solo valor.
+  referencia: https://dev.java/learn/records/
+- id: R45-005
+  dominio: 4
+  tarea: '4.5'
+  objetivo: 4.5.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué conviene en el tamaño de un agregado?
+  opciones:
+  - id: a
+    texto: Que incluya los objetos relacionados
+  - id: b
+    texto: 'Que sea pequeño: solo lo que debe ser consistente a la vez'
+  - id: c
+    texto: Que tenga una sola clase
+  - id: d
+    texto: Que coincida con una tabla de la base de datos
+  correctas:
+  - b
+  explicacion: Agregados grandes generan bloqueos y conflictos al modificarse.
+  distractores:
+    a: Lo haría enorme.
+    c: Puede tener varias.
+    d: No es el criterio.
+  referencia: https://dev.java/learn/records/
+- id: R45-006
+  dominio: 4
+  tarea: '4.5'
+  objetivo: 4.5.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es un modelo anémico?
+  opciones:
+  - id: a
+    texto: Un modelo con pocas clases
+  - id: b
+    texto: Un modelo sin base de datos
+  - id: c
+    texto: Clases del dominio con solo datos y las reglas en servicios aparte
+  - id: d
+    texto: Un modelo inmutable
+  correctas:
+  - c
+  explicacion: Las reglas quedan lejos de los datos y cualquiera puede saltárselas con los setters.
+  distractores:
+    a: No depende del número de clases.
+    b: No tiene relación.
+    d: No tiene relación.
+  referencia: https://dev.java/learn/oop/
+- id: R45-007
+  dominio: 4
+  tarea: '4.5'
+  objetivo: 4.5.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué indica un servicio largo lleno de getX() y setX() sobre una entidad?
+  opciones:
+  - id: a
+    texto: Un buen uso de la encapsulación
+  - id: b
+    texto: Que falta una base de datos
+  - id: c
+    texto: Que hay que añadir más servicios
+  - id: d
+    texto: 'Un modelo anémico: las reglas deberían estar en la entidad'
+  correctas:
+  - d
+  explicacion: Es el síntoma típico; la solución es mover las reglas a donde están los datos.
+  distractores:
+    a: Es lo contrario.
+    b: No tiene relación.
+    c: Empeoraría.
+  referencia: https://dev.java/learn/oop/
+- id: R45-008
+  dominio: 4
+  tarea: '4.5'
+  objetivo: 4.5.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué debe hacer un servicio de aplicación en un modelo rico?
+  opciones:
+  - id: a
+    texto: 'Coordinar: cargar el agregado, pedirle la operación y guardarlo'
+  - id: b
+    texto: Contener las reglas del dominio
+  - id: c
+    texto: Sustituir a las entidades
+  - id: d
+    texto: Modificar los atributos de la entidad con setters
+  correctas:
+  - a
+  explicacion: Las reglas siguen en el agregado; el servicio orquesta y habla con el exterior.
+  distractores:
+    b: Eso es el modelo anémico.
+    c: No las sustituye.
+    d: Saltaría las reglas.
+  referencia: https://dev.java/learn/oop/
+- id: R45-009
+  dominio: 4
+  tarea: '4.5'
+  objetivo: 4.5.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cuándo no es un problema un modelo de datos simple, sin reglas en las clases?
+  opciones:
+  - id: a
+    texto: En aplicaciones con muchas reglas de negocio
+  - id: b
+    texto: En aplicaciones que solo guardan y muestran datos, sin reglas de negocio
+  - id: c
+    texto: Cuando el equipo es grande
+  - id: d
+    texto: Cuando se usa Python
+  correctas:
+  - b
+  explicacion: El modelo rico paga cuando hay reglas que proteger.
+  distractores:
+    a: Es donde más falta hace el modelo rico.
+    c: No depende del equipo.
+    d: No depende del lenguaje.
+  referencia: https://dev.java/learn/oop/
+- id: R45-010
+  dominio: 4
+  tarea: '4.5'
+  objetivo: 4.5.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En la práctica, ¿qué pasa al añadir otra taza a un pedido que ya tiene tazas?
+  opciones:
+  - id: a
+    texto: Se crea una segunda línea
+  - id: b
+    texto: Se lanza una excepción
+  - id: c
+    texto: Se suman las unidades a la línea existente
+  - id: d
+    texto: Se sustituye la línea
+  correctas:
+  - c
+  explicacion: 'La raíz comprueba el artículo repetido: resultado, una sola línea de tres tazas.'
+  distractores:
+    a: La regla lo impide.
+    b: No es un error.
+    d: Se suma.
+  referencia: https://dev.java/learn/records/

@@ -1,0 +1,150 @@
+- id: D4-013
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En un diamante de Python, Registrable llama a Base.etiqueta(self) en lugar de super().etiqueta(), y al usar Informe(Registrable,
+    Exportable) la parte de Exportable no aparece. ¿Por qué?
+  opciones:
+  - id: a
+    texto: Exportable no hereda de Base
+  - id: b
+    texto: El MRO pone Base primero
+  - id: c
+    texto: Python no permite diamantes
+  - id: d
+    texto: La llamada directa a Base se salta la siguiente clase del MRO, que era Exportable
+  correctas:
+  - d
+  explicacion: super() coopera con el MRO; nombrar la base rompe la cadena.
+  distractores:
+    a: Sí hereda.
+    b: Base va al final.
+    c: Los permite.
+  referencia: https://docs.python.org/3/howto/mro.html
+- id: D4-014
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo combina dos clases de bibliotecas distintas por herencia múltiple y cada __init__ espera parámetros
+    diferentes; al crear el objeto falla con TypeError. ¿Qué diseño lo evita?
+  opciones:
+  - id: a
+    texto: __init__ cooperativos que acepten y reenvíen **kwargs con super()
+  - id: b
+    texto: Llamar a cada __init__ por su nombre
+  - id: c
+    texto: Quitar los __init__
+  - id: d
+    texto: Invertir el orden de herencia
+  correctas:
+  - a
+  explicacion: Cada clase toma sus parámetros y pasa el resto a la siguiente del MRO.
+  distractores:
+    b: Rompe la cooperación y puede ejecutar la base dos veces.
+    c: Perdería la inicialización.
+    d: No resuelve la incompatibilidad.
+  referencia: https://docs.python.org/3/howto/mro.html
+- id: D4-015
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Hay que añadir un método a una interfaz pública de Java implementada por cientos de clases de otros equipos,
+    sin romperlas. ¿Qué es lo adecuado?
+  opciones:
+  - id: a
+    texto: Añadirlo como abstracto
+  - id: b
+    texto: Añadirlo como método default
+  - id: c
+    texto: Crear una clase abstracta nueva
+  - id: d
+    texto: Duplicar la interfaz
+  correctas:
+  - b
+  explicacion: Las clases existentes lo heredan sin cambios.
+  distractores:
+    a: Rompería todas las implementaciones.
+    c: Las clases tendrían que cambiar de superclase.
+    d: Divide a los usuarios.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/defaultmethods.html
+- id: D4-016
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una clase Java implementa Exportable y Auditable, y las dos traen un default descripcion(). El compilador rechaza
+    la clase. ¿Qué solución conserva el comportamiento de las dos?
+  opciones:
+  - id: a
+    texto: Renombrar uno de los dos métodos en la clase
+  - id: b
+    texto: Declarar la clase final
+  - id: c
+    texto: Sobrescribir descripcion() y combinar Exportable.super.descripcion() y Auditable.super.descripcion()
+  - id: d
+    texto: Quitar @Override
+  correctas:
+  - c
+  explicacion: La clase debe resolver el conflicto y puede reutilizar ambas versiones.
+  distractores:
+    a: No resuelve el conflicto heredado.
+    b: No afecta al conflicto.
+    d: No es la causa.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/defaultmethods.html
+- id: D4-017
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Varias clases de modelo de Python sin relación entre sí necesitan la misma representación para depurar, generada
+    a partir de sus atributos. ¿Qué es lo MÁS sencillo?
+  opciones:
+  - id: a
+    texto: Una superclase común con los atributos de cada modelo
+  - id: b
+    texto: Copiar __repr__ en cada clase
+  - id: c
+    texto: Una metaclase
+  - id: d
+    texto: Un ReprMixin sin estado que se añade a cada clase
+  correctas:
+  - d
+  explicacion: 'Comportamiento pequeño, sin estado y transversal: el caso ideal del mixin.'
+  distractores:
+    a: Fuerza una relación «es un» inexistente.
+    b: Duplica código.
+    c: Es demasiado para este problema.
+  referencia: https://docs.python.org/3/tutorial/classes.html#multiple-inheritance
+- id: D4-018
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un CacheMixin guarda un diccionario propio y un __init__ con un parámetro tamano obligatorio. Al mezclarlo con
+    otras clases aparecen errores de inicialización. ¿Qué recomendación es la adecuada?
+  opciones:
+  - id: a
+    texto: 'Sustituirlo por composición: un objeto Cache que la clase tenga y use'
+  - id: b
+    texto: Ponerlo el último en la lista de herencia
+  - id: c
+    texto: Hacer opcional el parámetro y seguir igual
+  - id: d
+    texto: Usar una metaclase
+  correctas:
+  - a
+  explicacion: Un comportamiento con estado y parámetros propios encaja mejor como colaborador que como mixin.
+  distractores:
+    b: No resuelve el estado ni los parámetros.
+    c: Mitiga, pero el estado sigue chocando.
+    d: Complica más.
+  referencia: https://docs.python.org/3/tutorial/classes.html#multiple-inheritance

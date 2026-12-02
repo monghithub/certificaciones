@@ -1,0 +1,100 @@
+- id: D4-025
+  dominio: 4
+  tarea: '4.5'
+  objetivo: 4.5.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En un sistema de reservas, un servicio modifica directamente las plazas de un Vuelo a través de su lista pública
+    de asientos y a veces se venden más plazas que asientos. ¿Qué diseño lo impide?
+  opciones:
+  - id: a
+    texto: Que Vuelo sea la raíz de su agregado y ofrezca reservarAsiento, que compruebe la capacidad
+  - id: b
+    texto: Validar la capacidad en el servicio
+  - id: c
+    texto: Un proceso nocturno que corrija los excesos
+  - id: d
+    texto: Hacer la lista de asientos más grande
+  correctas:
+  - a
+  explicacion: Si los asientos solo cambian a través de la raíz, la regla de capacidad se cumple siempre.
+  distractores:
+    b: Otros caminos seguirían pudiendo saltársela.
+    c: Lo detecta tarde.
+    d: No es una regla.
+  referencia: https://dev.java/learn/records/
+- id: D4-026
+  dominio: 4
+  tarea: '4.5'
+  objetivo: 4.5.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El agregado Pedido incluye el objeto Cliente completo y, al guardar un pedido, se bloquea la ficha del cliente
+    y fallan otras operaciones. ¿Qué cambio es el adecuado?
+  opciones:
+  - id: a
+    texto: Bloquear menos tiempo
+  - id: b
+    texto: Que el pedido guarde solo el identificador del cliente
+  - id: c
+    texto: Unir Pedido y Cliente en una tabla
+  - id: d
+    texto: Copiar el cliente en cada operación
+  correctas:
+  - b
+  explicacion: Cada agregado se modifica por separado y se referencian por id.
+  distractores:
+    a: No resuelve el acoplamiento.
+    c: Agranda el agregado.
+    d: No resuelve los bloqueos.
+  referencia: https://dev.java/learn/records/
+- id: D4-027
+  dominio: 4
+  tarea: '4.5'
+  objetivo: 4.5.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Las reglas de confirmación de un pedido están repetidas en cinco servicios distintos y cada uno las aplica con
+    matices. ¿Qué cambio es el adecuado?
+  opciones:
+  - id: a
+    texto: Crear un sexto servicio común
+  - id: b
+    texto: Documentar la regla en una wiki
+  - id: c
+    texto: Mover la regla a un método confirmar() del propio pedido
+  - id: d
+    texto: Añadir setters con validación a cada campo
+  correctas:
+  - c
+  explicacion: Con un modelo rico, la regla vive en un sitio y nadie puede saltársela.
+  distractores:
+    a: Sigue lejos de los datos y se puede eludir.
+    b: No la garantiza.
+    d: No expresa la regla de confirmación.
+  referencia: https://dev.java/learn/oop/
+- id: D4-028
+  dominio: 4
+  tarea: '4.5'
+  objetivo: 4.5.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una aplicación interna solo permite dar de alta, consultar y borrar contactos, sin reglas de negocio. Un arquitecto
+    propone agregados, entidades ricas y servicios de dominio. ¿Qué recomendación es la adecuada?
+  opciones:
+  - id: a
+    texto: Aplicar el diseño completo por si aparecen reglas
+  - id: b
+    texto: Usar herencia múltiple
+  - id: c
+    texto: Prohibir los setters
+  - id: d
+    texto: 'Un modelo de datos simple basta: no hay reglas que proteger'
+  correctas:
+  - d
+  explicacion: El modelo rico paga cuando hay reglas; aquí añadiría estructura sin beneficio.
+  distractores:
+    a: Es diseño especulativo.
+    b: No tiene relación.
+    c: No aporta en un CRUD.
+  referencia: https://dev.java/learn/oop/

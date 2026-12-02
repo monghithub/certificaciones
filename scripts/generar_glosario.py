@@ -30,8 +30,8 @@ def _clave(texto: str) -> str:
 
 
 def _md(texto: str) -> str:
-    """Escapa los guiones bajos para que nombres como __eq__ no se lean como negrita en Markdown."""
-    return texto.replace("_", "\\_")
+    """Escapa guiones bajos y asteriscos para que __eq__ o x * 2 no se lean como énfasis en Markdown."""
+    return texto.replace("_", "\\_").replace("*", "\\*")
 
 
 def generar(curso: Path) -> str:

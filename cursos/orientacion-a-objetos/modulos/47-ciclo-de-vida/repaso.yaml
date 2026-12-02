@@ -1,0 +1,240 @@
+- id: R47-001
+  dominio: 4
+  tarea: '4.7'
+  objetivo: 4.7.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué hace System.gc() en Java?
+  opciones:
+  - id: a
+    texto: Pide a la JVM que recolecte; no lo garantiza
+  - id: b
+    texto: Libera de inmediato los objetos sin uso
+  - id: c
+    texto: Desactiva el recolector
+  - id: d
+    texto: Llama a finalize de cada objeto
+  correctas:
+  - a
+  explicacion: La JVM decide cuándo recolectar.
+  distractores:
+    b: No está garantizado.
+    c: No lo desactiva; solo pide una recolección.
+    d: No llama a finalize de forma garantizada.
+  referencia: https://docs.oracle.com/en/java/javase/25/gctuning/
+- id: R47-002
+  dominio: 4
+  tarea: '4.7'
+  objetivo: 4.7.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cómo libera la memoria CPython?
+  opciones:
+  - id: a
+    texto: Solo con un recolector por trazado, como Java
+  - id: b
+    texto: Cuenta referencias y libera al llegar a cero; un recolector aparte se encarga de los ciclos
+  - id: c
+    texto: Con llamadas explícitas a free
+  - id: d
+    texto: Al terminar el programa
+  correctas:
+  - b
+  explicacion: La liberación es inmediata salvo en ciclos, que recoge el módulo gc.
+  distractores:
+    a: CPython usa conteo de referencias.
+    c: Python no las tiene.
+    d: Libera mucho antes.
+  referencia: https://docs.python.org/3/library/gc.html
+- id: R47-003
+  dominio: 4
+  tarea: '4.7'
+  objetivo: 4.7.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿En qué situación queda un objeto en memoria en CPython aunque nadie lo use?
+  opciones:
+  - id: a
+    texto: Si es inmutable
+  - id: b
+    texto: Si tiene métodos
+  - id: c
+    texto: Si forma parte de un ciclo de referencias, hasta que actúe el recolector de ciclos
+  - id: d
+    texto: Si se creó dentro de una función
+  correctas:
+  - c
+  explicacion: El contador de un ciclo nunca llega a cero.
+  distractores:
+    a: No tiene relación.
+    b: No tiene relación.
+    d: Se libera al dejar de usarse.
+  referencia: https://docs.python.org/3/library/gc.html
+- id: R47-004
+  dominio: 4
+  tarea: '4.7'
+  objetivo: 4.7.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué estado tiene finalize() en Java?
+  opciones:
+  - id: a
+    texto: Es la forma recomendada de cerrar recursos
+  - id: b
+    texto: Se ejecuta justo al quitar la última referencia
+  - id: c
+    texto: Lo introdujo Java 25
+  - id: d
+    texto: Obsoleto y marcado para eliminar desde Java 18 (JEP 421)
+  correctas:
+  - d
+  explicacion: No se sabe cuándo se ejecuta ni si se ejecuta.
+  distractores:
+    a: Lo recomendado es cerrar explícitamente.
+    b: No hay garantía de cuándo.
+    c: Existe desde el principio y está en retirada.
+  referencia: https://openjdk.org/jeps/421
+- id: R47-005
+  dominio: 4
+  tarea: '4.7'
+  objetivo: 4.7.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cómo se deben liberar ficheros y conexiones?
+  opciones:
+  - id: a
+    texto: Cerrándolos explícitamente con try-with-resources o with
+  - id: b
+    texto: Esperando al recolector de basura
+  - id: c
+    texto: Con finalize o __del__
+  - id: d
+    texto: Reiniciando el programa
+  correctas:
+  - a
+  explicacion: La recolección de basura no garantiza cuándo pasará.
+  distractores:
+    b: No hay garantía de cuándo.
+    c: Son poco fiables.
+    d: No es una solución.
+  referencia: https://docs.oracle.com/en/java/javase/25/gctuning/
+- id: R47-006
+  dominio: 4
+  tarea: '4.7'
+  objetivo: 4.7.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es una referencia débil?
+  opciones:
+  - id: a
+    texto: Una referencia a un objeto inmutable
+  - id: b
+    texto: Una referencia que no impide que el objeto se libere
+  - id: c
+    texto: Una variable sin tipo
+  - id: d
+    texto: Una referencia que se copia al asignar
+  correctas:
+  - b
+  explicacion: Cuando solo quedan referencias débiles, el objeto se puede liberar y la referencia devuelve null o None.
+  distractores:
+    a: No tiene relación.
+    c: No tiene relación.
+    d: No es la definición.
+  referencia: https://docs.python.org/3/library/weakref.html
+- id: R47-007
+  dominio: 4
+  tarea: '4.7'
+  objetivo: 4.7.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Para qué sirve weakref.WeakValueDictionary?
+  opciones:
+  - id: a
+    texto: Para ordenar diccionarios
+  - id: b
+    texto: Para diccionarios inmutables
+  - id: c
+    texto: Para una caché que no mantenga vivos los objetos
+  - id: d
+    texto: Para cifrar valores
+  correctas:
+  - c
+  explicacion: Las entradas desaparecen cuando el objeto se libera.
+  distractores:
+    a: No ordena.
+    b: No es inmutable.
+    d: No cifra.
+  referencia: https://docs.python.org/3/library/weakref.html
+- id: R47-008
+  dominio: 4
+  tarea: '4.7'
+  objetivo: 4.7.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué condición debe cumplir la acción registrada en un Cleaner de Java?
+  opciones:
+  - id: a
+    texto: Ser una clase abstracta
+  - id: b
+    texto: Lanzar una excepción
+  - id: c
+    texto: Ejecutarse varias veces
+  - id: d
+    texto: No referenciar al objeto que limpia
+  correctas:
+  - d
+  explicacion: Si lo referenciara, el objeto nunca sería inalcanzable y la limpieza no actuaría.
+  distractores:
+    a: No es un requisito.
+    b: No debe.
+    c: Se ejecuta como mucho una.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/Cleaner.html
+- id: R47-009
+  dominio: 4
+  tarea: '4.7'
+  objetivo: 4.7.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué recomienda la documentación de Python en lugar de __del__ para la limpieza?
+  opciones:
+  - id: a
+    texto: weakref.finalize
+  - id: b
+    texto: gc.disable()
+  - id: c
+    texto: sys.exit()
+  - id: d
+    texto: Un decorador @property
+  correctas:
+  - a
+  explicacion: __del__ se ejecuta en momentos poco predecibles y sus excepciones se ignoran.
+  distractores:
+    b: No sustituye a nada.
+    c: No tiene relación.
+    d: No tiene relación.
+  referencia: https://docs.python.org/3/library/weakref.html
+- id: R47-010
+  dominio: 4
+  tarea: '4.7'
+  objetivo: 4.7.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué devuelve una WeakReference de Java mientras exista una referencia fuerte al objeto?
+  opciones:
+  - id: a
+    texto: 'null'
+  - id: b
+    texto: El objeto
+  - id: c
+    texto: Una copia del objeto
+  - id: d
+    texto: Una excepción
+  correctas:
+  - b
+  explicacion: Solo cuando no quedan referencias fuertes el recolector puede liberarlo; entonces get() devuelve null.
+  distractores:
+    a: Solo después de liberarse.
+    c: Devuelve el mismo objeto.
+    d: No lanza.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/WeakReference.html

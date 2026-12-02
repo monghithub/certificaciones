@@ -1,0 +1,99 @@
+- id: D4-029
+  dominio: 4
+  tarea: '4.6'
+  objetivo: 4.6.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: 'En Python, una interfaz gráfica crea botones en un bucle con on_click=lambda: borrar(i) y todos borran el último
+    elemento. ¿Qué lo corrige?'
+  opciones:
+  - id: a
+    texto: 'Fijar el valor con lambda i=i: borrar(i)'
+  - id: b
+    texto: Usar una lista en lugar de range
+  - id: c
+    texto: Declarar i como global
+  - id: d
+    texto: Llamar a borrar(i) dentro del bucle
+  correctas:
+  - a
+  explicacion: Las lambdas capturan la variable, no su valor; el argumento por defecto fija el valor en cada vuelta.
+  distractores:
+    b: No cambia la captura.
+    c: Empeora el problema.
+    d: Borraría al crear los botones.
+  referencia: https://docs.python.org/3/howto/functional.html
+- id: D4-030
+  dominio: 4
+  tarea: '4.6'
+  objetivo: 4.6.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Java, un equipo crea una clase anónima de 10 líneas para cada comparador de una lista. ¿Qué lo simplifica?
+  opciones:
+  - id: a
+    texto: Una jerarquía de comparadores
+  - id: b
+    texto: Lambdas o Comparator.comparing con referencias a métodos
+  - id: c
+    texto: Reflexión
+  - id: d
+    texto: Ordenar a mano con bucles
+  correctas:
+  - b
+  explicacion: Comparator es una interfaz funcional; una lambda o una referencia la implementan en una línea.
+  distractores:
+    a: Aumenta el código.
+    c: No tiene relación.
+    d: Más código y más errores.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/package-summary.html
+- id: D4-031
+  dominio: 4
+  tarea: '4.6'
+  objetivo: 4.6.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un informe filtra, agrupa y suma ventas inmutables. Un desarrollador propone una clase CalculadoraDeInforme con
+    estado que va acumulando. ¿Qué alternativa es más sencilla y segura?
+  opciones:
+  - id: a
+    texto: Varias clases con herencia por tipo de informe
+  - id: b
+    texto: Variables globales acumuladoras
+  - id: c
+    texto: Una tubería de funciones sobre los datos inmutables
+  - id: d
+    texto: Un objeto dios de informes
+  correctas:
+  - c
+  explicacion: Para transformar datos sin estado, el estilo funcional evita estados intermedios.
+  distractores:
+    a: Añade estructura sin beneficio.
+    b: Estado compartido difícil de probar.
+    d: Es un antipatrón.
+  referencia: https://docs.python.org/3/howto/functional.html
+- id: D4-032
+  dominio: 4
+  tarea: '4.6'
+  objetivo: 4.6.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un sistema añade cada mes un tipo de documento nuevo con las mismas operaciones (imprimir, firmar, archivar).
+    ¿Qué estilo facilita más los cambios?
+  opciones:
+  - id: a
+    texto: Funciones con match sobre los tipos
+  - id: b
+    texto: Un visitante por operación
+  - id: c
+    texto: Un switch en un servicio central
+  - id: d
+    texto: 'Orientado a objetos: una clase por tipo con sus métodos'
+  correctas:
+  - d
+  explicacion: Añadir tipos es fácil con polimorfismo; en el estilo funcional habría que tocar cada función.
+  distractores:
+    a: Cada tipo nuevo obliga a tocar cada función.
+    b: Cada tipo nuevo toca todos los visitantes.
+    c: Concentra los cambios en un sitio frágil.
+  referencia: https://dev.java/learn/oop/

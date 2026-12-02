@@ -1,0 +1,243 @@
+- id: R43-001
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es el MRO en Python?
+  opciones:
+  - id: a
+    texto: Un tipo de excepción
+  - id: b
+    texto: La memoria reservada por un objeto
+  - id: c
+    texto: El orden en que Python busca los métodos en la jerarquía
+  - id: d
+    texto: Un decorador
+  correctas:
+  - c
+  explicacion: Se calcula con el algoritmo C3 y se ve en Clase.__mro__.
+  distractores:
+    a: No lo es.
+    b: No tiene relación.
+    d: No lo es.
+  referencia: https://docs.python.org/3/howto/mro.html
+- id: R43-002
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿A quién llama super() dentro de un método en Python?
+  opciones:
+  - id: a
+    texto: A la superclase directa de la clase donde está escrito
+  - id: b
+    texto: A object
+  - id: c
+    texto: A la propia clase
+  - id: d
+    texto: A la siguiente clase del MRO del objeto
+  correctas:
+  - d
+  explicacion: 'No es necesariamente la superclase directa: en un diamante puede ser una clase hermana.'
+  distractores:
+    a: Sigue el MRO del objeto.
+    b: Solo al final del MRO.
+    c: Eso provocaría una recursión infinita.
+  referencia: https://docs.python.org/3/howto/mro.html
+- id: R43-003
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué pasa al definir class Z(X, Y) si Y hereda de X?
+  opciones:
+  - id: a
+    texto: 'TypeError: no se puede crear un MRO consistente'
+  - id: b
+    texto: Funciona y X va primero
+  - id: c
+    texto: Funciona y Python reordena
+  - id: d
+    texto: Se ignora X
+  correctas:
+  - a
+  explicacion: Z pide X antes que Y, pero Y debe ir antes que su superclase X.
+  distractores:
+    b: C3 lo rechaza.
+    c: 'No reordena: lanza TypeError.'
+    d: No se ignora.
+  referencia: https://docs.python.org/3/howto/mro.html
+- id: R43-004
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es un método default en Java?
+  opciones:
+  - id: a
+    texto: Un método que se ejecuta si no hay otro
+  - id: b
+    texto: Un método con cuerpo en una interfaz
+  - id: c
+    texto: Un constructor sin parámetros
+  - id: d
+    texto: Un método estático de una clase
+  correctas:
+  - b
+  explicacion: Existen desde Java 8 para ampliar interfaces sin romper a quien las implementa.
+  distractores:
+    a: No es la definición.
+    c: Es otra cosa.
+    d: Los estáticos no son métodos default.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/defaultmethods.html
+- id: R43-005
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Si una clase implementa dos interfaces con el mismo método default, ¿qué debe hacer?
+  opciones:
+  - id: a
+    texto: 'Nada: Java usa el de la primera interfaz'
+  - id: b
+    texto: Declarar la clase abstracta
+  - id: c
+    texto: Sobrescribirlo; puede llamar a Interfaz.super.metodo()
+  - id: d
+    texto: Quitar una de las interfaces
+  correctas:
+  - c
+  explicacion: Sin hacerlo, el compilador da «types … are incompatible».
+  distractores:
+    a: No elige por ti.
+    b: No resuelve el conflicto de una clase concreta.
+    d: Es una opción, pero no la que permite el lenguaje para resolverlo.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/defaultmethods.html
+- id: R43-006
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una clase hereda un método de su superclase y el mismo método default de una interfaz. ¿Cuál gana?
+  opciones:
+  - id: a
+    texto: El de la interfaz
+  - id: b
+    texto: 'Ninguno: no compila'
+  - id: c
+    texto: El que se declaró antes
+  - id: d
+    texto: El de la clase
+  correctas:
+  - d
+  explicacion: La clase gana a la interfaz; entre interfaces, la más específica.
+  distractores:
+    a: La clase tiene prioridad.
+    b: Compila.
+    c: No depende del orden.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/defaultmethods.html
+- id: R43-007
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es un mixin?
+  opciones:
+  - id: a
+    texto: Una clase pequeña que aporta un comportamiento por herencia múltiple y no se usa sola
+  - id: b
+    texto: Una clase abstracta con todo el código del sistema
+  - id: c
+    texto: Un patrón para crear objetos
+  - id: d
+    texto: Un tipo de excepción
+  correctas:
+  - a
+  explicacion: Expresa «además sabe…», no «es un».
+  distractores:
+    b: Es lo contrario de pequeño.
+    c: No lo es.
+    d: No lo es.
+  referencia: https://docs.python.org/3/tutorial/classes.html#multiple-inheritance
+- id: R43-008
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.3
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué reglas siguen los buenos mixins? (elige tres)
+  opciones:
+  - id: a
+    texto: Un único propósito
+  - id: b
+    texto: Muchos atributos propios
+  - id: c
+    texto: Poco o ningún estado propio
+  - id: d
+    texto: Un __init__ con parámetros obligatorios
+  - id: e
+    texto: Llamar a super() si sobrescriben un método
+  correctas:
+  - a
+  - c
+  - e
+  explicacion: Así se combinan sin conflictos y respetan el MRO.
+  distractores:
+    b: Generan conflictos.
+    d: Complica la cooperación en el MRO.
+  referencia: https://docs.python.org/3/tutorial/classes.html#multiple-inheritance
+- id: R43-009
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Dónde se coloca un mixin en la lista de herencia de Python?
+  opciones:
+  - id: a
+    texto: Después que la clase base principal
+  - id: b
+    texto: Antes que la clase base principal
+  - id: c
+    texto: Fuera de la lista, como atributo
+  - id: d
+    texto: Da igual
+  correctas:
+  - b
+  explicacion: Así su método se busca antes en el MRO.
+  distractores:
+    a: Sus métodos quedarían tapados.
+    c: Eso sería composición.
+    d: El orden decide el MRO.
+  referencia: https://docs.python.org/3/howto/mro.html
+- id: R43-010
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué usa Java para algo parecido a un mixin sin estado?
+  opciones:
+  - id: a
+    texto: Herencia múltiple de clases
+  - id: b
+    texto: Un record
+  - id: c
+    texto: Una interfaz con métodos default
+  - id: d
+    texto: Una anotación
+  correctas:
+  - c
+  explicacion: Aporta comportamiento a quien la implemente, sin estado de instancia.
+  distractores:
+    a: Java no la tiene.
+    b: No aporta comportamiento a otras clases.
+    d: No aporta código por sí sola.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/defaultmethods.html

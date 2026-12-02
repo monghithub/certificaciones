@@ -1,0 +1,150 @@
+- id: D4-001
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una clase CuentaAhorro hereda de Cuenta y sobrescribe retirar para lanzar una excepción si es fin de semana.
+    El código que procesa cuentas empieza a fallar los sábados. ¿Qué principio se viola?
+  opciones:
+  - id: a
+    texto: Responsabilidad única
+  - id: b
+    texto: 'Sustitución de Liskov: la subclase exige una precondición más fuerte'
+  - id: c
+    texto: Inversión de dependencias
+  - id: d
+    texto: Ley de Deméter
+  correctas:
+  - b
+  explicacion: Quien usa Cuenta no espera esa restricción; la subclase no es sustituible.
+  distractores:
+    a: No es el problema descrito.
+    c: No hay dependencias en juego.
+    d: No hay cadenas de llamadas.
+  referencia: https://dev.java/learn/inheritance/polymorphism/
+- id: D4-002
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo quiere detectar automáticamente qué subclases de Repositorio rompen su contrato. ¿Qué es lo MÁS eficaz?
+  opciones:
+  - id: a
+    texto: Revisar que cada subclase compila
+  - id: b
+    texto: Marcar las subclases como final
+  - id: c
+    texto: Ejecutar la misma batería de pruebas del contrato contra cada subclase
+  - id: d
+    texto: Prohibir la herencia
+  correctas:
+  - c
+  explicacion: Las pruebas del contrato de la superclase, ejecutadas con cada implementación, detectan las violaciones de
+    Liskov.
+  distractores:
+    a: Compilar no garantiza la sustitución.
+    b: No comprueba nada.
+    d: Elimina el problema sin detectarlo.
+  referencia: https://dev.java/learn/inheritance/polymorphism/
+- id: D4-003
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un método Java copia elementos de una lista origen a una lista destino de cualquier tipo compatible. ¿Qué firma
+    es la más flexible y correcta?
+  opciones:
+  - id: a
+    texto: <T> void copiar(List<T> origen, List<T> destino)
+  - id: b
+    texto: void copiar(List<?> origen, List<?> destino)
+  - id: c
+    texto: <T> void copiar(List<? super T> origen, List<? extends T> destino)
+  - id: d
+    texto: <T> void copiar(List<? extends T> origen, List<? super T> destino)
+  correctas:
+  - d
+  explicacion: El origen produce (extends) y el destino consume (super).
+  distractores:
+    a: Exige el mismo tipo exacto en las dos.
+    b: No se podría escribir en el destino.
+    c: Está al revés.
+  referencia: https://docs.oracle.com/javase/tutorial/java/generics/wildcardGuidelines.html
+- id: D4-004
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Python, una función recibe list[Animal] y solo la recorre. mypy rechaza pasarle una list[Perro]. ¿Qué cambio
+    es el adecuado?
+  opciones:
+  - id: a
+    texto: Anotar el parámetro como Sequence[Animal]
+  - id: b
+    texto: Convertir la lista con list(perros)
+  - id: c
+    texto: Quitar la anotación
+  - id: d
+    texto: 'Usar # type: ignore'
+  correctas:
+  - a
+  explicacion: Sequence es covariante porque es de solo lectura; list es invariante.
+  distractores:
+    b: Sigue siendo list[Perro] para el verificador.
+    c: Pierde la comprobación.
+    d: Oculta el problema.
+  referencia: https://docs.python.org/3/library/typing.html#typing.TypeVar
+- id: D4-005
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una función de Python debe aceptar objetos de una biblioteca externa con un método leer(), sin poder modificar
+    esa biblioteca, y comprobarlo con mypy. ¿Qué tipo de subtipado necesita?
+  opciones:
+  - id: a
+    texto: Nominal, con una clase base de abc
+  - id: b
+    texto: Estructural, con un Protocol
+  - id: c
+    texto: 'Ninguno: basta con object'
+  - id: d
+    texto: Herencia múltiple
+  correctas:
+  - b
+  explicacion: El protocolo acepta clases ajenas que tienen el método sin declararlo.
+  distractores:
+    a: Exigiría que las clases ajenas heredaran.
+    c: Perdería la comprobación.
+    d: No resuelve el problema.
+  referencia: https://peps.python.org/pep-0544/
+- id: D4-006
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En un sistema de Python, un Protocol Cerrable con cerrar() acepta por error una clase Puerta con un método cerrar()
+    que no tiene nada que ver con recursos. ¿Qué alternativa hace explícita la intención?
+  opciones:
+  - id: a
+    texto: Renombrar el método de Puerta
+  - id: b
+    texto: Añadir @runtime_checkable
+  - id: c
+    texto: Una clase base abstracta de abc de la que hereden los recursos
+  - id: d
+    texto: Usar duck typing sin anotaciones
+  correctas:
+  - c
+  explicacion: Con subtipado nominal, solo las clases que lo declaran cumplen el tipo.
+  distractores:
+    a: Corrige este caso, no el problema.
+    b: Sigue siendo estructural.
+    d: Empeora la detección.
+  referencia: https://docs.python.org/3/library/collections.abc.html

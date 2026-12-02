@@ -1,0 +1,245 @@
+- id: R44-001
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué permite la reflexión de Java?
+  opciones:
+  - id: a
+    texto: Inspeccionar y usar al ejecutar clases, campos y métodos que no se conocen al compilar
+  - id: b
+    texto: Compilar más rápido
+  - id: c
+    texto: Crear interfaces sin métodos
+  - id: d
+    texto: Evitar la recolección de basura
+  correctas:
+  - a
+  explicacion: Es la base de marcos de inyección, serialización y pruebas.
+  distractores:
+    b: No tiene relación.
+    c: No tiene relación.
+    d: No tiene relación.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/reflect/package-summary.html
+- id: R44-002
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.1
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué riesgos tiene la reflexión? (elige tres)
+  opciones:
+  - id: a
+    texto: Impide usar genéricos
+  - id: b
+    texto: Rompe la encapsulación
+  - id: c
+    texto: Solo funciona con clases abstractas
+  - id: d
+    texto: Es más lenta que una llamada directa
+  - id: e
+    texto: Los errores aparecen al ejecutar
+  correctas:
+  - b
+  - d
+  - e
+  explicacion: Además, el orden de getDeclaredFields no está garantizado.
+  distractores:
+    a: No los impide.
+    c: Funciona con cualquiera.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/reflect/package-summary.html
+- id: R44-003
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué pasa en Java 25 al hacer setAccessible(true) sobre el campo interno value de String?
+  opciones:
+  - id: a
+    texto: Funciona sin problema
+  - id: b
+    texto: Lanza InaccessibleObjectException
+  - id: c
+    texto: No compila
+  - id: d
+    texto: Devuelve null
+  correctas:
+  - b
+  explicacion: Desde Java 17, los internos del JDK están cerrados a la reflexión (JEP 403).
+  distractores:
+    a: Ya no se permite.
+    c: Compila; falla al ejecutar.
+    d: Lanza la excepción.
+  referencia: https://openjdk.org/jeps/403
+- id: R44-004
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es un descriptor en Python?
+  opciones:
+  - id: a
+    texto: Un comentario de documentación
+  - id: b
+    texto: Un tipo de excepción
+  - id: c
+    texto: Un objeto con __get__, __set__ o __delete__ que controla un atributo desde la clase
+  - id: d
+    texto: Un fichero de configuración
+  correctas:
+  - c
+  explicacion: property, classmethod y staticmethod son descriptores.
+  distractores:
+    a: Eso es una docstring.
+    b: No lo es.
+    d: No lo es.
+  referencia: https://docs.python.org/3/howto/descriptor.html
+- id: R44-005
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué hace __set_name__ en un descriptor?
+  opciones:
+  - id: a
+    texto: Cambia el nombre de la clase
+  - id: b
+    texto: Asigna el valor del atributo
+  - id: c
+    texto: Borra el atributo
+  - id: d
+    texto: Recibe el nombre del atributo en que se ha puesto el descriptor
+  correctas:
+  - d
+  explicacion: Así un mismo descriptor sabe si es precio o stock.
+  distractores:
+    a: No interviene en el nombre de la clase.
+    b: Eso es __set__.
+    c: Eso es __delete__.
+  referencia: https://docs.python.org/3/howto/descriptor.html
+- id: R44-006
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.2
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena de más sencilla a más potente las herramientas para intervenir al crear una clase en Python.
+  opciones:
+  - id: a
+    texto: Metaclase
+  - id: b
+    texto: __init_subclass__
+  - id: c
+    texto: Decorador de clase
+  correctas:
+  - b
+  - c
+  - a
+  explicacion: Usa la más sencilla que baste; las metaclases, solo si nada más sirve.
+  referencia: https://docs.python.org/3/reference/datamodel.html#metaclasses
+- id: R44-007
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué devuelve type(int) en Python?
+  opciones:
+  - id: a
+    texto: type
+  - id: b
+    texto: int
+  - id: c
+    texto: object
+  - id: d
+    texto: class
+  correctas:
+  - a
+  explicacion: Las clases son objetos creados por una metaclase, type por defecto.
+  distractores:
+    b: Es la clase, no su tipo.
+    c: Es la raíz de la jerarquía de clases, no la metaclase.
+    d: No es un objeto de Python.
+  referencia: https://docs.python.org/3/reference/datamodel.html#metaclasses
+- id: R44-008
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué hace por sí sola una anotación de Java como @Columna?
+  opciones:
+  - id: a
+    texto: Genera los getters del campo
+  - id: b
+    texto: 'Nada: es un metadato que alguien tiene que leer'
+  - id: c
+    texto: Valida el valor del campo
+  - id: d
+    texto: Hace público el campo
+  correctas:
+  - b
+  explicacion: La lee un procesador al compilar o el programa por reflexión al ejecutar.
+  distractores:
+    a: No genera nada por sí sola.
+    c: No valida nada por sí sola.
+    d: No cambia la visibilidad.
+  referencia: https://docs.oracle.com/javase/tutorial/java/annotations/
+- id: R44-009
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.3
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada retención de anotación con quién la lee.
+  prompts:
+  - id: '1'
+    texto: SOURCE
+  - id: '2'
+    texto: CLASS
+  - id: '3'
+    texto: RUNTIME
+  opciones:
+  - id: a
+    texto: El compilador, y se descarta
+  - id: b
+    texto: Herramientas que procesan .class
+  - id: c
+    texto: El programa por reflexión
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: '@Override es SOURCE; @Test de JUnit es RUNTIME.'
+  referencia: https://docs.oracle.com/javase/tutorial/java/annotations/
+- id: R44-010
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué diferencia hay entre una anotación de Java y un decorador de clase de Python?
+  opciones:
+  - id: a
+    texto: Son lo mismo con otra sintaxis
+  - id: b
+    texto: El decorador solo documenta
+  - id: c
+    texto: La anotación es un metadato; el decorador es una función que se ejecuta y puede cambiar la clase
+  - id: d
+    texto: La anotación se ejecuta al importar
+  correctas:
+  - c
+  explicacion: '@dataclass genera métodos al definir la clase; @Columna solo marca un campo.'
+  distractores:
+    a: Funcionan de forma muy distinta.
+    b: Ejecuta código.
+    d: No se ejecuta.
+  referencia: https://docs.python.org/3/glossary.html#term-decorator

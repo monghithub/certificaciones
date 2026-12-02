@@ -1,0 +1,283 @@
+- id: R41-001
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué exige el principio de sustitución de Liskov?
+  opciones:
+  - id: a
+    texto: Que un subtipo pueda usarse donde se espera su tipo base sin romper lo que este promete
+  - id: b
+    texto: Que una subclase no añada métodos
+  - id: c
+    texto: Que la superclase sea abstracta
+  - id: d
+    texto: Que el subtipo tenga los mismos atributos
+  correctas:
+  - a
+  explicacion: 'No basta con que compile: el subtipo debe respetar el contrato del tipo base.'
+  distractores:
+    b: Puede añadirlos.
+    c: No es un requisito.
+    d: Habla de comportamiento, no de atributos.
+  referencia: https://dev.java/learn/inheritance/polymorphism/
+- id: R41-002
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.1
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada parte del contrato con su significado.
+  prompts:
+  - id: '1'
+    texto: Precondición
+  - id: '2'
+    texto: Postcondición
+  - id: '3'
+    texto: Invariante
+  opciones:
+  - id: a
+    texto: Lo que el método exige al llamarlo
+  - id: b
+    texto: Lo que garantiza al terminar
+  - id: c
+    texto: Lo que el objeto cumple siempre
+  - id: d
+    texto: Firma
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Una subclase no puede exigir más, garantizar menos ni romper los invariantes.
+  distractores:
+    d: Es el nombre y los parámetros, no una parte del contrato de comportamiento.
+  referencia: https://dev.java/learn/inheritance/polymorphism/
+- id: R41-003
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.1
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué no puede hacer una subclase al sobrescribir un método para respetar Liskov? (elige dos)
+  opciones:
+  - id: a
+    texto: Aceptar más valores de entrada
+  - id: b
+    texto: Devolver un subtipo del tipo de retorno
+  - id: c
+    texto: Garantizar postcondiciones más débiles
+  - id: d
+    texto: Añadir métodos nuevos
+  - id: e
+    texto: Exigir precondiciones más fuertes
+  correctas:
+  - c
+  - e
+  explicacion: Debe aceptar al menos lo mismo y garantizar al menos lo mismo.
+  distractores:
+    a: Debilitar la precondición es correcto.
+    b: 'Es compatible: garantiza al menos lo mismo.'
+    d: No afecta a los existentes.
+  referencia: https://dev.java/learn/inheritance/polymorphism/
+- id: R41-004
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué un cuadrado inmutable sí puede ser un rectángulo inmutable válido?
+  opciones:
+  - id: a
+    texto: Porque Java lo permite
+  - id: b
+    texto: Porque sin métodos que cambien el estado no hay postcondiciones que romper
+  - id: c
+    texto: Porque los dos tienen área
+  - id: d
+    texto: Porque los objetos inmutables no tienen contrato
+  correctas:
+  - b
+  explicacion: El problema del cuadrado aparece con setAncho, que promete no tocar el alto.
+  distractores:
+    a: Que compile no garantiza la sustitución.
+    c: Tener los mismos métodos no basta.
+    d: Tienen contrato, pero sin cambios que lo rompan.
+  referencia: https://dev.java/learn/inheritance/polymorphism/
+- id: R41-005
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.2
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada varianza con lo que permite.
+  prompts:
+  - id: '1'
+    texto: Covariante
+  - id: '2'
+    texto: Contravariante
+  - id: '3'
+    texto: Invariante
+  opciones:
+  - id: a
+    texto: 'Escribir: G<Animal> vale como G<Perro>'
+  - id: b
+    texto: 'Leer: G<Perro> vale como G<Animal>'
+  - id: c
+    texto: Ni una cosa ni la otra
+  correctas:
+  - - '1'
+    - b
+  - - '2'
+    - a
+  - - '3'
+    - c
+  explicacion: La varianza depende de si el tipo genérico produce o consume valores.
+  referencia: https://docs.oracle.com/javase/tutorial/java/generics/inheritance.html
+- id: R41-006
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué comodín de Java permite leer Number de una lista de Integer o de Double?
+  opciones:
+  - id: a
+    texto: List<? super Number>
+  - id: b
+    texto: List<Number>
+  - id: c
+    texto: List<? extends Number>
+  - id: d
+    texto: List<Object>
+  correctas:
+  - c
+  explicacion: 'Productor: extends. Se puede leer como Number, pero no añadir elementos.'
+  distractores:
+    a: Es para escribir Number.
+    b: 'Es invariante: no acepta List<Integer>.'
+    d: Tampoco acepta List<Integer>.
+  referencia: https://docs.oracle.com/javase/tutorial/java/generics/wildcards.html
+- id: R41-007
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué pasa en Java al ejecutar Animal[] a = new Perro[1]; a[0] = new Gato();?
+  opciones:
+  - id: a
+    texto: No compila
+  - id: b
+    texto: Guarda el gato sin problema
+  - id: c
+    texto: Convierte el gato en perro
+  - id: d
+    texto: Lanza ArrayStoreException
+  correctas:
+  - d
+  explicacion: Los arrays de Java son covariantes y comprueban el tipo al guardar, al ejecutar.
+  distractores:
+    a: 'Compila: los arrays son covariantes.'
+    b: La comprobación al ejecutar lo impide.
+    c: No convierte nada.
+  referencia: https://docs.oracle.com/javase/tutorial/java/generics/inheritance.html
+- id: R41-008
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Python, ¿qué tipo es covariante y sirve para aceptar una lista de Perro donde se piden animales para leer?
+  opciones:
+  - id: a
+    texto: Sequence[Animal]
+  - id: b
+    texto: list[Animal]
+  - id: c
+    texto: dict[str, Animal]
+  - id: d
+    texto: set[Animal]
+  correctas:
+  - a
+  explicacion: Sequence es de solo lectura; list es invariante. mypy lo sugiere en su mensaje.
+  distractores:
+    b: Es invariante.
+    c: Es invariante en sus valores.
+    d: Es mutable e invariante.
+  referencia: https://docs.python.org/3/library/typing.html#typing.TypeVar
+- id: R41-009
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es el subtipado estructural?
+  opciones:
+  - id: a
+    texto: Ser subtipo por declararlo con extends o implements
+  - id: b
+    texto: Ser subtipo por tener los métodos, sin declararlo
+  - id: c
+    texto: Ser subtipo por tener los mismos atributos privados
+  - id: d
+    texto: Heredar de varias clases
+  correctas:
+  - b
+  explicacion: Es el modelo de los protocolos de Python y del duck typing.
+  distractores:
+    a: Eso es el nominal.
+    c: No es la definición.
+    d: Es herencia múltiple.
+  referencia: https://peps.python.org/pep-0544/
+- id: R41-010
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué riesgo tiene el subtipado estructural?
+  opciones:
+  - id: a
+    texto: Que no permite clases ajenas
+  - id: b
+    texto: Que obliga a heredar
+  - id: c
+    texto: Que dos tipos con métodos iguales por casualidad pasen por compatibles
+  - id: d
+    texto: Que el compilador de Java lo rechaza
+  correctas:
+  - c
+  explicacion: El nominal hace explícita la intención; el estructural acepta cualquier cosa que encaje.
+  distractores:
+    a: Es justo su ventaja.
+    b: No obliga.
+    d: Java es nominal; no se aplica.
+  referencia: https://peps.python.org/pep-0544/
+- id: R41-011
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué pieza de Java se acerca más al subtipado estructural?
+  opciones:
+  - id: a
+    texto: Una clase abstracta
+  - id: b
+    texto: Un record
+  - id: c
+    texto: Una enumeración
+  - id: d
+    texto: Una lambda o referencia a método, que encaja en cualquier interfaz funcional con firma compatible
+  correctas:
+  - d
+  explicacion: String::toUpperCase vale como Function<String, String> sin declarar nada.
+  distractores:
+    a: Es nominal.
+    b: Es nominal.
+    c: Es nominal.
+  referencia: https://dev.java/learn/lambdas/

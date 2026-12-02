@@ -940,7 +940,7 @@ Total: 587 términos.
   - Referencia: <https://github.com/promptfoo/promptfoo>
 - **PromQL** (rate, histogram\_quantile). *Concepto.* Lenguaje de consulta de Prometheus, con funciones como rate (ritmo por segundo de un contador) o histogram\_quantile (percentil de un histograma).
   - Referencia: <https://prometheus.io/docs/prometheus/latest/querying/functions/>
-- **Propiedades tipadas** (@ConfigurationProperties, ConfigurationProperties). *Técnica.* Vincular un grupo de propiedades de configuración (tienda.*) a una clase o record, con validación, en lugar de leerlas una a una con @Value.
+- **Propiedades tipadas** (@ConfigurationProperties, ConfigurationProperties). *Técnica.* Vincular un grupo de propiedades de configuración (tienda.\*) a una clase o record, con validación, en lugar de leerlas una a una con @Value.
   - Referencia: <https://docs.spring.io/spring-boot/reference/features/external-config.html>
 - **Protocol Buffers** (protobuf, .proto). *Técnica.* Lenguaje de definición de esquemas y formato binario de serialización. Cada campo tiene un número que lo identifica en el mensaje, y por eso los números no se reutilizan.
   - Referencia: <https://protobuf.dev/programming-guides/proto3/>

@@ -1,0 +1,239 @@
+- id: R42-001
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué despacho tienen Java y Python?
+  opciones:
+  - id: a
+    texto: 'Múltiple: por la clase real de cada argumento'
+  - id: b
+    texto: 'Simple: por la clase real del receptor'
+  - id: c
+    texto: 'Ninguno: todo se resuelve al compilar'
+  - id: d
+    texto: Por el tipo declarado del receptor
+  correctas:
+  - b
+  explicacion: El despacho múltiple, por todos los argumentos, lo tienen lenguajes como Julia o CLOS.
+  distractores:
+    a: No lo tienen.
+    c: Hay despacho dinámico por el receptor.
+    d: Es la clase real.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html
+- id: R42-002
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué la sobrecarga de Java no es despacho múltiple?
+  opciones:
+  - id: a
+    texto: Porque solo admite un argumento
+  - id: b
+    texto: Porque no existe en Java
+  - id: c
+    texto: Porque elige por los tipos declarados de los argumentos, al compilar
+  - id: d
+    texto: Porque elige al azar
+  correctas:
+  - c
+  explicacion: El despacho múltiple elegiría por las clases reales al ejecutar.
+  distractores:
+    a: Admite varios.
+    b: Existe la sobrecarga.
+    d: Es determinista.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html
+- id: R42-003
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué elige functools.singledispatch la implementación?
+  opciones:
+  - id: a
+    texto: Por el tipo declarado del primer argumento, al compilar
+  - id: b
+    texto: Por la clase de cada argumento
+  - id: c
+    texto: Por el valor devuelto
+  - id: d
+    texto: Por la clase real del primer argumento, al ejecutar
+  correctas:
+  - d
+  explicacion: Permite añadir operaciones a clases ajenas sin tocarlas.
+  distractores:
+    a: Python no compila aparte.
+    b: Solo por el primero.
+    c: No interviene.
+  referencia: https://docs.python.org/3/library/functools.html#functools.singledispatch
+- id: R42-004
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué resuelve el patrón visitante?
+  opciones:
+  - id: a
+    texto: Añadir operaciones a una jerarquía estable sin tocar sus clases
+  - id: b
+    texto: Añadir clases sin tocar las operaciones
+  - id: c
+    texto: Crear objetos complejos
+  - id: d
+    texto: Avisar de eventos
+  correctas:
+  - a
+  explicacion: Cada operación es un visitante con un método por tipo.
+  distractores:
+    b: Eso lo facilita el polimorfismo normal.
+    c: Es el constructor.
+    d: Es el observador.
+  referencia: https://dev.java/learn/interfaces/
+- id: R42-005
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.2
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena lo que ocurre con forma.aceptar(json) cuando forma es un Rect.
+  opciones:
+  - id: a
+    texto: Dentro, se llama a v.visitar(this) con this de tipo Rect
+  - id: b
+    texto: Se ejecuta AJson.visitar(Rect)
+  - id: c
+    texto: 'Se despacha visitar por la clase real del visitante: AJson'
+  - id: d
+    texto: 'Se despacha aceptar por la clase real de la forma: Rect.aceptar'
+  correctas:
+  - d
+  - a
+  - c
+  - b
+  explicacion: 'Son dos despachos seguidos: por la forma y por el visitante.'
+  referencia: https://dev.java/learn/interfaces/
+- id: R42-006
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cuál es el inconveniente del visitante?
+  opciones:
+  - id: a
+    texto: No permite añadir operaciones
+  - id: b
+    texto: Cada clase nueva de la jerarquía obliga a tocar todos los visitantes
+  - id: c
+    texto: Solo funciona en Python
+  - id: d
+    texto: Rompe la encapsulación
+  correctas:
+  - b
+  explicacion: Conviene cuando la jerarquía es estable y se añaden operaciones.
+  distractores:
+    a: Es justo lo que facilita.
+    c: Funciona en cualquier lenguaje orientado a objetos.
+    d: No necesariamente.
+  referencia: https://dev.java/learn/interfaces/
+- id: R42-007
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué hace sealed interface Forma permits Rect, Circulo, Tri?
+  opciones:
+  - id: a
+    texto: Impide crear objetos de Forma
+  - id: b
+    texto: Hace inmutables a las tres
+  - id: c
+    texto: Limita las implementaciones de Forma a esas tres
+  - id: d
+    texto: Oculta Forma fuera del paquete
+  correctas:
+  - c
+  explicacion: Con un switch de patrones, el compilador exige cubrirlas todas.
+  distractores:
+    a: Las interfaces ya no se instancian.
+    b: La inmutabilidad la dan los record.
+    d: No es un modificador de visibilidad.
+  referencia: https://openjdk.org/jeps/409
+- id: R42-008
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué mensaje da Java 25 si a un switch sobre una interfaz sellada le falta un caso?
+  opciones:
+  - id: a
+    texto: unreported exception
+  - id: b
+    texto: incompatible types
+  - id: c
+    texto: 'Ninguno: devuelve null'
+  - id: d
+    texto: the switch expression does not cover all possible input values
+  correctas:
+  - d
+  explicacion: La exhaustividad la comprueba el compilador.
+  distractores:
+    a: Es de excepciones comprobadas.
+    b: Es otro error.
+    c: No compila.
+  referencia: https://openjdk.org/jeps/441
+- id: R42-009
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Python, ¿quién comprueba que un match cubre todos los tipos de una unión?
+  opciones:
+  - id: a
+    texto: Un verificador de tipos como mypy
+  - id: b
+    texto: El intérprete al ejecutar
+  - id: c
+    texto: El propio match lanza una excepción
+  - id: d
+    texto: 'Nadie: no es posible'
+  correctas:
+  - a
+  explicacion: El intérprete no lo comprueba; sin caso, la función devolvería None.
+  distractores:
+    b: No lo comprueba.
+    c: No la lanza.
+    d: Los verificadores lo hacen.
+  referencia: https://docs.python.org/3/tutorial/controlflow.html#match-statements
+- id: R42-010
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué hace la guarda when a == h en case Rect(int a, int h) when a == h?
+  opciones:
+  - id: a
+    texto: Compara la identidad de dos objetos
+  - id: b
+    texto: Aplica el caso solo si se cumple la condición
+  - id: c
+    texto: Ordena los casos
+  - id: d
+    texto: Lanza una excepción si no se cumple
+  correctas:
+  - b
+  explicacion: Distingue el cuadrado del rectángulo dentro del mismo tipo.
+  distractores:
+    a: Compara valores extraídos.
+    c: No ordena nada.
+    d: Pasa al siguiente caso.
+  referencia: https://openjdk.org/jeps/441
