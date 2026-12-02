@@ -828,3 +828,11 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Pendiente:** probar con una duda real cuando el responsable deje el token en atlas.
 - **Puesta en marcha:** el responsable dejó el token en atlas (la primera vez se copió el código de autorización del navegador en lugar del token, y Anthropic respondió 401). Al arrancar, el trabajador quedó «unhealthy» porque heredaba la comprobación de salud de la consola; con él así, el siguiente despliegue habría fallado en `--wait` y se habría deshecho. Se desactiva para el trabajador.
 - **Prueba real:** dos mensajes en una pregunta de AIF-C01, respondidos en 9,8 s y 3,5 s (0,045 USD en total). Una duda ajena a la pregunta (la raíz de 2) se responde reconduciendo al tema, como está previsto. Cambio `consultas-en-atlas` archivado.
+
+### Revisión y borrado de dudas
+
+- **Motivo:** el responsable detectó dudas sin sentido («son basura») y pidió poder revisarlas y borrarlas como administrador.
+- **Hecho:** página «Dudas» en la administración con todas las conversaciones, filtros, detalle de solo lectura y borrado con confirmación (un `<details>`, porque la CSP no admite `confirm()` en línea).
+- **Decisión:** se borra la conversación entera, no mensajes sueltos: Claude seguiría recordándolos en su sesión. No hay papelera; queda la copia diaria.
+- **Decisión:** borrar en la base no basta, porque el trabajador guarda las respuestas en una caché y podría reutilizar una borrada con otra duda parecida. La consola anota cada borrado (`consulta_olvido`) y el trabajador, en cada ciclo, quita esas respuestas de su caché y borra la sesión de Claude; las entradas antiguas de la caché, sin id de conversación, se reconocen por curso, pregunta y texto. Los ids de la caché ya no se calculan con `len + 1`, que los repetiría tras olvidar.
+- **Verificación:** pruebas de la página, los filtros, los permisos, el borrado (también con una duda en curso), la redirección solo dentro de la página, la API de olvidos y el olvido en el trabajador; 1531 pruebas en verde.

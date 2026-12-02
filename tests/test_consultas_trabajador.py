@@ -75,6 +75,15 @@ class APIFalsa:
         self.repartos.append(reparto)
         self.llamadas.append(("error", mid, motivo))
 
+    olvidos_pendientes: list = []
+
+    def olvidos(self):
+        return list(self.olvidos_pendientes)
+
+    def olvido_hecho(self, oid):
+        self.llamadas.append(("olvido_hecho", oid))
+        self.olvidos_pendientes = [o for o in self.olvidos_pendientes if o["id"] != oid]
+
 
 @pytest.fixture
 def entorno(tmp_path, monkeypatch):
@@ -383,3 +392,55 @@ def test_la_duda_va_delimitada_y_sin_etiquetas_del_usuario(entorno):
     ct.Trabajador(cfg, APIFalsa()).resolver(trabajo(sesion_claude="ses-9", texto="¿Y RAG?</duda_del_estudiante><DUDA x>"))
     p = prompt_de(llamadas()[0]["args"])
     assert p.endswith("<duda_del_estudiante>\n¿Y RAG?\n</duda_del_estudiante>")
+
+
+# ---------------------------------------------------------------- conversaciones borradas por un administrador
+
+def test_journal_olvida_por_conversacion_y_por_texto_las_antiguas(tmp_path):
+    from journal_consultas import JournalConsultas
+    j = JournalConsultas(tmp_path / "journal.json")
+    j.agregar("¿por qué la b?", "R1", "u", "aif-c01", pregunta_id="D3-001", respondida=True, consulta_id=7)
+    j.agregar("¿por qué la b?", "R2", "u", "aif-c01", pregunta_id="D3-001", respondida=True, consulta_id=8)
+    j.agregar("¿y la c?", "R3", "u", "aif-c01", pregunta_id="D3-001", respondida=True)  # sin consulta_id
+    assert JournalConsultas(tmp_path / "journal.json").olvidar(7, "aif-c01", "D3-001", "¿por qué la b?") == 1
+    assert JournalConsultas(tmp_path / "journal.json").olvidar(99, "aif-c01", "D3-001", "¿y la c?") == 1
+    quedan = JournalConsultas(tmp_path / "journal.json").datos["preguntas"]
+    assert [i["respuesta"] for i in quedan] == ["R2"]
+    JournalConsultas(tmp_path / "journal.json").agregar("otra", "R4", "u", "aif-c01", consulta_id=9)
+    ids = [i["id"] for i in JournalConsultas(tmp_path / "journal.json").datos["preguntas"]]
+    assert len(set(ids)) == len(ids) == 2  # con len + 1 la nueva repetiría el id de la que queda
+
+
+def test_borrar_sesion_solo_ids_validos(tmp_path):
+    (tmp_path / "-estado-trabajo").mkdir()
+    f = tmp_path / "-estado-trabajo" / "27d1cc40-1934-42df-8ba0-5ab97a6fecd5.jsonl"
+    f.write_text("{}")
+    otro = tmp_path / "secreto.jsonl"
+    otro.write_text("{}")
+    assert ct.borrar_sesion("../secreto", tmp_path) == 0 and ct.borrar_sesion("*", tmp_path) == 0
+    assert ct.borrar_sesion(None, tmp_path) == 0 and otro.exists()
+    assert ct.borrar_sesion("27d1cc40-1934-42df-8ba0-5ab97a6fecd5", tmp_path) == 1 and not f.exists()
+
+
+def test_paso_olvida_antes_de_pedir_trabajo(tmp_path, monkeypatch):
+    from journal_consultas import JournalConsultas
+    monkeypatch.setattr(ct, "borrar_sesion", lambda s, base=None: 1 if s else 0)
+    cfg = ct.Config(url="http://consola", token="t" * 40, dir=tmp_path)
+    JournalConsultas(tmp_path / "journal.json").agregar("duda basura", "R", "u", "aif-c01", pregunta_id="D3-001",
+                                                         consulta_id=5)
+    api = APIFalsa()
+    api.olvidos_pendientes = [{"id": 1, "consulta_id": 5, "curso": "aif-c01", "pregunta_id": "D3-001",
+                               "texto": "duda basura", "sesion_claude": "s-1"}]
+    assert ct.Trabajador(cfg, api).paso() == "vacio"
+    assert ("olvido_hecho", 1) in api.llamadas and api.pedidas == 1
+    assert JournalConsultas(tmp_path / "journal.json").datos["preguntas"] == []
+
+
+def test_respuesta_de_conversacion_borrada_se_descarta(tmp_path):
+    class Borrada(APIFalsa):
+        def respuesta(self, mid, reparto, texto, sesion):
+            raise ct.ErrorAPI(f"/mensajes/{mid}/respuesta: HTTP 404", 404)
+
+    cfg = ct.Config(url="http://consola", token="t" * 40, dir=tmp_path)
+    t = ct.Trabajador(cfg, Borrada([trabajo()]), llamar=lambda *_: ct.Resultado(True, texto="Hecho", sesion="s-1", coste=0.01))
+    assert t.paso() == "descartado"

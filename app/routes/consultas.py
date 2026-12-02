@@ -1,8 +1,9 @@
 """«Preguntar a Claude»: dudas en conversación sobre las preguntas de los tests, resueltas en segundo plano.
 
-Dos routers, que `app.main` solo registra si hay `CONSULTAS_TOKEN`:
+Tres routers, que `app.main` solo registra si hay `CONSULTAS_TOKEN`:
 
 - `router`: páginas y fragmentos htmx del navegador (solo `admin`, con CSRF de la sesión).
+- `revision`: revisión y borrado de las conversaciones de todos los usuarios, en la administración.
 - `api`: API interna del trabajador (`scripts/consultas_trabajador.py`), con `Authorization: Bearer <CONSULTAS_TOKEN>`,
   sin cookie ni CSRF. Sin el token correcto responde 404, para no revelar que existe.
 """
@@ -13,7 +14,7 @@ from datetime import timedelta
 from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import JSONResponse, RedirectResponse, Response
 from markdown_it import MarkdownIt
-from sqlalchemy import and_, func, or_, select, update
+from sqlalchemy import and_, delete, func, or_, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -21,11 +22,12 @@ from curso.correccion import solucion
 
 from ..content import Contenido
 from ..deps import get_db, requiere_admin, requiere_curso, verificar_csrf
-from ..models import Consulta, ConsultaMensaje, Intento, IntentoRespuesta, Usuario, ahora
+from ..models import Consulta, ConsultaMensaje, ConsultaOlvido, Intento, IntentoRespuesta, Usuario, ahora
 from ..security import token_csrf
 from ..web import flash, plantillas, render
 
 router = APIRouter(prefix="/c/{curso}", dependencies=[Depends(verificar_csrf)])
+revision = APIRouter(prefix="/admin/dudas", dependencies=[Depends(verificar_csrf), Depends(requiere_admin)])
 api = APIRouter(prefix="/api/consultas")
 
 MAX_TEXTO = 2000
@@ -240,6 +242,72 @@ def duda(cid: int, request: Request, c: Contenido = Depends(requiere_curso), usu
     return render(request, "duda.html", consulta=k, p=p, teoria=c.url_teoria(p.get("objetivo")) if p else None, **ctx)
 
 
+# ---------------------------------------------------------------- revisión por los administradores
+
+def _primer_mensaje(k: Consulta) -> ConsultaMensaje | None:
+    return next((m for m in k.mensajes if m.rol == "usuario"), None)
+
+
+@revision.get("")
+def revisar(request: Request, curso: str = "", usuario: str = "", estado: str = "", db: Session = Depends(get_db)):
+    """Todas las conversaciones de todos los usuarios, la más reciente primero, con filtros."""
+    catalogo = request.app.state.catalogo
+    q = select(Consulta, Usuario).join(Usuario, Consulta.usuario_id == Usuario.id)
+    if curso:
+        q = q.where(Consulta.curso == curso)
+    if usuario:
+        q = q.where(Usuario.username == usuario)
+    filas = []
+    for k, u in db.execute(q.order_by(Consulta.actualizada.desc(), Consulta.id.desc())).all():
+        e = _estado_consulta(k)
+        if estado and e != estado:
+            continue
+        c = catalogo.get(k.curso)
+        p = c.preguntas.get(k.pregunta_id) if c else None
+        primero = _primer_mensaje(k)
+        filas.append({"id": k.id, "usuario": u.username, "curso": k.curso, "pid": k.pregunta_id,
+                      "enunciado": p["enunciado"] if p else None, "primero": primero.texto if primero else "",
+                      "n": len(k.mensajes), "estado": e, "etiqueta": ESTADOS.get(e, e), "actualizada": k.actualizada})
+    cursos = sorted(db.execute(select(Consulta.curso).distinct()).scalars())
+    usuarios = sorted(db.execute(select(Usuario.username).join(Consulta, Consulta.usuario_id == Usuario.id).distinct()).scalars())
+    return render(request, "admin_dudas.html", filas=filas, cursos=cursos, usuarios=usuarios, estados=ESTADOS,
+                  filtro={"curso": curso, "usuario": usuario, "estado": estado})
+
+
+def _consulta_admin(db: Session, cid: int) -> Consulta:
+    k = db.get(Consulta, cid)
+    if not k:
+        raise HTTPException(404, "Conversación no encontrada")
+    return k
+
+
+@revision.get("/{cid}")
+def revisar_una(cid: int, request: Request, db: Session = Depends(get_db)):
+    k = _consulta_admin(db, cid)
+    c = request.app.state.catalogo.get(k.curso)
+    p = c.preguntas.get(k.pregunta_id) if c else None
+    return render(request, "admin_duda.html", consulta=k, autor=db.get(Usuario, k.usuario_id), p=p, mensajes=_mensajes(k))
+
+
+@revision.post("/{cid}/borrar")
+def borrar(cid: int, request: Request, volver: str = Form(""), db: Session = Depends(get_db)):
+    """Borra la conversación entera y anota lo necesario para que el trabajador la olvide (caché y sesión). Una
+    respuesta que llegue después de una duda en curso se descarta (404 en la API)."""
+    k = _consulta_admin(db, cid)
+    primero = _primer_mensaje(k)
+    if primero:  # sin mensajes no hay nada en el trabajador
+        db.add(ConsultaOlvido(consulta_id=k.id, curso=k.curso, pregunta_id=k.pregunta_id, texto=primero.texto,
+                              sesion_claude=k.sesion_claude))
+    # En una sola sentencia: las respuestas apuntan a la duda que responden (respondida_por) y SQLite comprueba las
+    # claves ajenas al final de cada sentencia.
+    db.execute(delete(ConsultaMensaje).where(ConsultaMensaje.consulta_id == k.id).execution_options(synchronize_session=False))
+    db.execute(delete(Consulta).where(Consulta.id == k.id).execution_options(synchronize_session=False))
+    db.commit()
+    flash(request, f"Conversación sobre {k.pregunta_id} borrada.", "ok")
+    seguro = volver.startswith("/admin/dudas") and "//" not in volver and "\\" not in volver  # solo dentro de esta página
+    return RedirectResponse(volver if seguro else "/admin/dudas", 303)
+
+
 # ---------------------------------------------------------------- API interna del trabajador
 
 def requiere_token(request: Request):
@@ -366,5 +434,20 @@ async def error_api(mid: int, request: Request, db: Session = Depends(get_db)):
     m = _mensaje_en_curso(db, mid, datos)
     m.estado, m.error, m.actualizado = "error", _motivo(datos), ahora()
     m.consulta.actualizada = ahora()
+    db.commit()
+    return {"ok": True}
+
+
+@api.post("/olvidos", dependencies=[Depends(requiere_token)])
+def olvidos(db: Session = Depends(get_db)):
+    """Conversaciones borradas que el trabajador debe quitar de su caché y de sus sesiones."""
+    filas = db.execute(select(ConsultaOlvido).order_by(ConsultaOlvido.id).limit(100)).scalars().all()
+    return {"olvidos": [{"id": o.id, "consulta_id": o.consulta_id, "curso": o.curso, "pregunta_id": o.pregunta_id,
+                         "texto": o.texto, "sesion_claude": o.sesion_claude} for o in filas]}
+
+
+@api.post("/olvidos/{oid}/hecho", dependencies=[Depends(requiere_token)])
+def olvido_hecho(oid: int, db: Session = Depends(get_db)):
+    db.execute(delete(ConsultaOlvido).where(ConsultaOlvido.id == oid))
     db.commit()
     return {"ok": True}

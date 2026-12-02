@@ -71,6 +71,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.include_router(r)
     if settings.consultas_token:  # «Preguntar a Claude»: sin token no existen ni el panel ni la API interna
         app.include_router(consultas.router)
+        app.include_router(consultas.revision)
         app.include_router(consultas.api)
 
     @app.exception_handler(Redireccion)

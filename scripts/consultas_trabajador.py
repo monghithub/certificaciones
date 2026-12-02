@@ -126,7 +126,9 @@ def log(*partes):
 # ---------------------------------------------------------------- API de la consola
 
 class ErrorAPI(Exception):
-    pass
+    def __init__(self, mensaje: str, codigo: int | None = None):
+        super().__init__(mensaje)
+        self.codigo = codigo  # estado HTTP, o None si la consola no respondió
 
 
 class API:
@@ -143,7 +145,7 @@ class API:
                 cuerpo = r.read()
                 return r.status, (json.loads(cuerpo) if cuerpo else None)
         except urllib.error.HTTPError as e:
-            raise ErrorAPI(f"{ruta}: HTTP {e.code}") from None
+            raise ErrorAPI(f"{ruta}: HTTP {e.code}", e.code) from None
         except (urllib.error.URLError, OSError, ValueError) as e:
             raise ErrorAPI(f"{ruta}: {e}") from None
 
@@ -160,6 +162,14 @@ class API:
 
     def error(self, mid: int, reparto: int, motivo: str):
         self._post(f"/mensajes/{mid}/error", {"reparto": reparto, "motivo": motivo})
+
+    # conversaciones borradas por un administrador, que hay que quitar de la caché y de las sesiones
+    def olvidos(self) -> list[dict]:
+        _, datos = self._post("/olvidos")
+        return (datos or {}).get("olvidos") or []
+
+    def olvido_hecho(self, oid: int):
+        self._post(f"/olvidos/{oid}/hecho")
 
 
 # ---------------------------------------------------------------- prompt
@@ -362,6 +372,24 @@ def llamar_claude(cfg: Config, prompt: str, curso: str, sesion: str | None) -> R
 
 # ---------------------------------------------------------------- bucle
 
+SESION_RE = re.compile(r"^[0-9a-fA-F-]{8,64}$")
+
+
+def borrar_sesion(sesion: str | None, base: Path | None = None) -> int:
+    """Borra el historial de una sesión de Claude (~/.claude/projects/*/<sesion>.jsonl). Devuelve cuántos ficheros."""
+    if not sesion or not SESION_RE.match(sesion):
+        return 0
+    base = base or Path.home() / ".claude" / "projects"
+    n = 0
+    for f in base.glob(f"*/{sesion}.jsonl"):
+        try:
+            f.unlink()
+            n += 1
+        except OSError as e:
+            log(f"no se pudo borrar la sesión {f}: {e}")
+    return n
+
+
 class Trabajador:
     def __init__(self, cfg: Config, api: API | None = None, llamar=llamar_claude):
         self.cfg = cfg
@@ -447,7 +475,8 @@ class Trabajador:
                     JournalConsultas(self.cfg.dir / "journal.json").agregar(
                         pregunta=sanitizar_pregunta(trabajo.get("texto", "")), respuesta=r.texto,
                         usuario=str(trabajo.get("usuario", "")), curso=curso, objetivo=pregunta.get("objetivo"),
-                        pregunta_id=pregunta.get("id"), respondida=bool(trabajo.get("respondida")))
+                        pregunta_id=pregunta.get("id"), respondida=bool(trabajo.get("respondida")),
+                        consulta_id=trabajo.get("consulta_id"))
                 except Exception as e:
                     log(f"mensaje {mid}: error guardando en la caché de consultas (continúa): {e}")
 
@@ -472,16 +501,32 @@ class Trabajador:
             f" en {duracion:.1f} s, coste {coste}" + ("" if r.ok else f" — {r.motivo[:200]}"))
         return resultado
 
+    def olvidar(self):
+        """Quita de la caché y de las sesiones de Claude las conversaciones que un administrador ha borrado."""
+        for o in self.api.olvidos():
+            quitadas = JournalConsultas(self.cfg.dir / "journal.json").olvidar(
+                consulta_id=o.get("consulta_id"), curso=o.get("curso"), pregunta_id=o.get("pregunta_id"),
+                pregunta=sanitizar_pregunta(o.get("texto") or ""))
+            sesiones = borrar_sesion(o.get("sesion_claude"))
+            self.api.olvido_hecho(o["id"])
+            log(f"consulta {o.get('consulta_id')} borrada por un administrador: {quitadas} respuesta(s) fuera de la caché,"
+                f" {sesiones} sesión(es) borrada(s)")
+
     def paso(self) -> str:
-        """Un ciclo: pide trabajo y lo resuelve. Devuelve vacio | respondido | reintentar | cuota | error | api | tope."""
-        if self.tope_alcanzado():  # no se toma ninguna duda: siguen en cola hasta mañana
-            return "tope"
+        """Un ciclo: olvida lo borrado, pide trabajo y lo resuelve.
+        Devuelve vacio | respondido | reintentar | cuota | error | descartado | api | tope."""
         try:
+            self.olvidar()
+            if self.tope_alcanzado():  # no se toma ninguna duda: siguen en cola hasta mañana
+                return "tope"
             trabajo = self.api.siguiente()
             if not trabajo:
                 return "vacio"
             return self.resolver(trabajo)
         except ErrorAPI as e:
+            if e.codigo in (404, 409):  # la conversación se borró o el mensaje cambió de manos mientras se resolvía
+                log(f"respuesta descartada por la consola: {e}")
+                return "descartado"
             log(f"consola no disponible: {e}")
             return "api"
 

@@ -79,7 +79,7 @@ class JournalConsultas:
         return mejor_match
 
     def agregar(self, pregunta: str, respuesta: str, usuario: str, curso: str, objetivo: Optional[str] = None,
-                pregunta_id: Optional[str] = None, respondida: Optional[bool] = None):
+                pregunta_id: Optional[str] = None, respondida: Optional[bool] = None, consulta_id: Optional[int] = None):
         """
         Agrega una pregunta y respuesta al journal.
 
@@ -91,13 +91,14 @@ class JournalConsultas:
             objetivo: Objetivo oficial relacionado (ej: 1.2.3), opcional
         """
         item = {
-            'id': len(self.datos['preguntas']) + 1,
+            'id': max((i.get('id', 0) for i in self.datos['preguntas']), default=0) + 1,  # len + 1 repetiría ids tras olvidar
             'fecha': datetime.now().isoformat(),
             'usuario': usuario,
             'curso': curso,
             'objetivo': objetivo,
             'pregunta_id': pregunta_id,
             'respondida': respondida,
+            'consulta_id': consulta_id,
             'pregunta': pregunta,
             'respuesta': respuesta,
             'accesos': 1,  # contabilizar reutilizaciones
@@ -113,6 +114,22 @@ class JournalConsultas:
 
         self._guardar()
         return item
+
+    def olvidar(self, consulta_id: Optional[int], curso: Optional[str], pregunta_id: Optional[str], pregunta: str) -> int:
+        """Quita las respuestas de una conversación borrada. Las entradas anteriores a guardar `consulta_id` se
+        reconocen por curso, pregunta del curso y texto. Devuelve cuántas se quitaron."""
+        def es_suya(item: dict) -> bool:
+            if item.get('consulta_id') is not None:
+                return item.get('consulta_id') == consulta_id
+            return (item.get('curso'), item.get('pregunta_id'), item.get('pregunta')) == (curso, pregunta_id, pregunta)
+
+        antes = self.datos.get('preguntas', [])
+        quedan = [i for i in antes if not es_suya(i)]
+        if len(quedan) != len(antes):
+            self.datos['preguntas'] = quedan
+            self.datos.setdefault('estadisticas', {})['total_preguntas'] = len(quedan)
+            self._guardar()
+        return len(antes) - len(quedan)
 
     def reutilizar(self, item_id: int):
         """Registra que una respuesta se reutilizó."""

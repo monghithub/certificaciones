@@ -355,3 +355,77 @@ def test_tope_de_dudas_en_espera_y_por_dia(app_c):
             m.creado = ahora() - timedelta(hours=25)
         db.commit()
     assert "En cola" in enviar(c, pid="D3-004").text
+
+
+# ---------------------------------------------------------------- revisión y borrado por los administradores
+
+def test_revision_desactivada_sin_token_y_prohibida_a_estudiantes(app, app_c):
+    c = admin(app)
+    assert c.get("/admin/dudas").status_code == 404 and "/admin/dudas" not in c.get("/").text
+    crear_usuario(app_c)
+    e = entrar(app_c)
+    assert e.get("/admin/dudas").status_code == 403
+    assert e.post("/admin/dudas/1/borrar", data={"csrf": token(e, "/")}).status_code == 403
+
+
+def test_revision_lista_las_dudas_de_todos_con_filtros(app_c):
+    crear_usuario(app_c, "eva", rol="admin")
+    eva = entrar(app_c, "eva")
+    enviar(eva, "D3-001", "¿Qué es basura?")
+    c = admin(app_c)
+    enviar(c, "D3-002", "Duda de root")
+    html = c.get("/admin/dudas").text
+    assert "¿Qué es basura?" in html and "Duda de root" in html and "eva" in html
+    assert 'href="/admin/dudas"' in c.get("/").text  # enlace en el menú
+    filtrado = c.get("/admin/dudas?usuario=eva").text
+    assert "¿Qué es basura?" in filtrado and "Duda de root" not in filtrado
+    assert "Duda de root" not in c.get("/admin/dudas?estado=respondido").text
+    with app_c.state.sesiones() as db:
+        cid = db.query(Consulta).filter_by(pregunta_id="D3-001").one().id
+    detalle = c.get(f"/admin/dudas/{cid}").text
+    assert "¿Qué es basura?" in detalle and "eva" in detalle and 'name="texto"' not in detalle  # solo lectura
+    assert c.get("/admin/dudas/9999").status_code == 404
+
+
+def test_borrar_quita_la_conversacion_y_avisa_al_trabajador(app_c):
+    from app.models import ConsultaOlvido
+    c = admin(app_c)
+    enviar(c, "D3-001", "pregunta basura")
+    t = api(c, "/siguiente").json()
+    assert api(c, f"/mensajes/{t['mensaje_id']}/respuesta", texto="Respuesta", sesion_claude="s-9",
+               reparto=t["reparto"]).status_code == 200
+    enviar(c, "D3-001", "otra en curso")
+    t2 = api(c, "/siguiente").json()
+    cid = t["consulta_id"]
+    r = c.post(f"/admin/dudas/{cid}/borrar", data={"csrf": token(c, "/admin/dudas"), "volver": "/admin/dudas?usuario=root"},
+               follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"] == "/admin/dudas?usuario=root"
+    with app_c.state.sesiones() as db:
+        assert db.query(Consulta).count() == 0 and db.query(ConsultaMensaje).count() == 0
+        assert db.query(ConsultaOlvido).count() == 1
+    # la respuesta de la duda que estaba en curso llega tarde: se descarta
+    assert api(c, f"/mensajes/{t2['mensaje_id']}/respuesta", texto="Tarde", reparto=t2["reparto"]).status_code == 404
+    olvidos = api(c, "/olvidos").json()["olvidos"]
+    assert olvidos == [{"id": olvidos[0]["id"], "consulta_id": cid, "curso": "aif-c01", "pregunta_id": "D3-001",
+                        "texto": "pregunta basura", "sesion_claude": "s-9"}]
+    assert api(c, "/olvidos", cabeceras={}).status_code == 404  # API interna: sin token no existe
+    assert api(c, f"/olvidos/{olvidos[0]['id']}/hecho").status_code == 200
+    assert api(c, "/olvidos").json()["olvidos"] == []
+    assert "pregunta basura" not in c.get(f"{BASE}/dudas").text
+
+
+def test_borrar_no_redirige_fuera_de_la_pagina(app_c):
+    c = admin(app_c)
+    enviar(c)
+    with app_c.state.sesiones() as db:
+        cid = db.query(Consulta).one().id
+    r = c.post(f"/admin/dudas/{cid}/borrar", data={"csrf": token(c, "/admin/dudas"), "volver": "//malo.example/admin/dudas"},
+               follow_redirects=False)
+    assert r.headers["location"] == "/admin/dudas"
+    assert c.post(f"/admin/dudas/{cid}/borrar", data={"csrf": token(c, "/admin/dudas")}).status_code == 404
+    enviar(c, "D3-002", "otra")
+    with app_c.state.sesiones() as db:
+        cid = db.query(Consulta).one().id
+    c.post(f"/admin/dudas/{cid}/borrar", data={}, follow_redirects=False)  # sin CSRF no se borra nada
+    with app_c.state.sesiones() as db:
+        assert db.query(Consulta).count() == 1
