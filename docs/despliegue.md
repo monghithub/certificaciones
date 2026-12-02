@@ -105,6 +105,30 @@ Como el usuario `deploy`, con la instalación de [Publicarla en un servidor con 
 
 Si se cambia `desplegar.sh` en el repositorio, repite el paso 2 tras `git pull` en `~/apps/curso`. Para desplegar una versión anterior a mano: `~/bin/curso-desplegar sha256:<resumen>`.
 
+## «Preguntar a Claude» en el servidor
+
+El trabajador corre en un contenedor junto a la consola, con la misma imagen (que incluye Claude Code), así que se despliega y vuelve atrás con ella. No tiene puertos ni acceso a Docker; habla con la consola por una red interna, sin pasar por Traefik. Funcionamiento y límites: [consola.md](consola.md#preguntar-a-claude-en-los-tests).
+
+1. En titan (o donde tengas sesión de Claude Code con tu cuenta), en tu terminal: `claude setup-token`. Inicia sesión en el navegador y copia el token.
+2. Guárdalo en el `.env` del servidor sin que quede en el historial:
+
+   ```bash
+   ssh -t atlas-deploy 'read -rsp "Token: " T && echo && echo "CLAUDE_CODE_OAUTH_TOKEN=$T" >> ~/apps/curso/.env && echo guardado'
+   ```
+
+3. Añade al `.env`, si no están, el token de la API interna y la carpeta de libros (puede estar vacía):
+
+   ```text
+   CONSULTAS_TOKEN=<openssl rand -hex 32>
+   LIBROS_DIR=/home/deploy/apps/curso-libros
+   COMPOSE_FILE=compose.yaml:compose.traefik.yaml:compose.imagen.yaml:compose.consultas.yaml
+   ```
+
+4. Los libros (Markdown, material de terceros) se copian a mano y **nunca** van a git ni a la imagen, que son públicos. El contenedor lee con otro usuario, así que la carpeta debe ser legible por todos (`chmod -R a+rX`); queda protegida porque `~/apps` no lo es.
+5. `docker compose up -d --wait` y, para ver lo que hace, `docker compose logs -f trabajador`.
+
+El token caduca al año o cuando lo revoques en tu cuenta de Claude: cámbialo en `.env` y vuelve a arrancar. Para desactivar el trabajador, quita `compose.consultas.yaml` de `COMPOSE_FILE` y arranca de nuevo.
+
 ## Copias de seguridad
 
 ### Automáticas

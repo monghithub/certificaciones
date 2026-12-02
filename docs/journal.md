@@ -816,3 +816,13 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Decisión:** en el reintento de la comprobación de enlaces solo bloquea un enlace roto (4xx); un 503 o un corte de red queda como aviso. Los fallos de webs ajenas paraban la CI casi a diario, y el primer despliegue se bloqueó por un corte de conexión con otra web.
 - **Verificación:** pruebas de los scripts con `docker`, `ssh` y `scp` falsos (vuelta atrás, restauración tras migrar, copia vacía, retención, servidor apagado); imagen publicada construida sin `libros.yaml`, bases ni `.env`; `actionlint` y `shellcheck` sin avisos.
 - **Puesta en marcha (2026-12-02):** entorno `atlas` de GitHub limitado a `main`, clave restringida, copia diaria en cron y temporizador en titan. El paquete de GHCR hereda la visibilidad pública del repositorio, así que atlas descarga sin credenciales. El primer despliegue desde la CI falló como se esperaba, porque `.env` aún no tenía `IMAGEN`; se puso a mano y el reintento desplegó. Cambio `despliegue-atlas` archivado.
+
+## 2026-12-02
+
+### «Preguntar a Claude» en atlas y filtro de inyecciones
+
+- **Motivo:** la consola está en atlas y el trabajador seguía en titan, apagado casi siempre. El responsable pidió pasarlo a atlas con los libros y un filtro contra inyecciones.
+- **Hecho:** el trabajador corre en un contenedor con la imagen publicada, sin puertos ni acceso a Docker, por una red interna. La credencial es un token de `claude setup-token`, solo en el `.env` de atlas. Los libros se copian al servidor y se montan en solo lectura; no entran en git ni en la imagen.
+- **Decisión:** Claude Code va dentro de la imagen publicada como binario nativo (no hace falta Node.js). Una sola imagen permite desplegar y volver atrás consola y trabajador juntos, sin tocar el script de despliegue ni la clave restringida.
+- **Filtro:** antes solo se revisaba el primer mensaje. Ahora se revisan todos, con el texto normalizado, y la duda va delimitada en el prompt como datos. Se quitaron patrones que bloqueaban dudas reales de los cursos («¿qué es el system prompt?», «¿el ALB actúa como proxy?», contraseñas o variables de entorno). Se descartó un segundo modelo que revise cada duda, porque gasta cuota en cada pregunta.
+- **Pendiente:** probar con una duda real cuando el responsable deje el token en atlas.

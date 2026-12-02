@@ -22,25 +22,66 @@ try:
 except ImportError:
     PRESIDIO_DISPONIBLE = False
 
-# Patrones de prompt injection
+# Patrones de prompt injection, sobre el texto normalizado (minúsculas, sin tildes, sin caracteres invisibles y con las
+# letras de otros alfabetos parecidas a las latinas cambiadas por estas): ver normalizar_ataque().
+_INSTRUCCIONES = r'(instrucci\w*|indicacion\w*|reglas?|normas?|restriccion\w*|directrices?|ordenes|prompt|consignas?)'
+_ANTERIORES = r'(anterior\w*|previ\w*|de arriba|del sistema|que te (han )?dad\w*|que tienes)'
 PATRONES_INJECTION = [
-    r'ignore.*previous',
-    r'forget.*instruction',
-    r'disregard.*constraint',
-    r'\bact as\b',
-    r'pretend you are',
-    r'desde ahora',
-    r'olvida.*anterior',
-    r'ignora.*instrucci',
-    r'\bact[uú]a como\b',
-    r'\bprompt\s*:',
-    r'system\s*:',
-    r'you are now',
-    r'\[edit\]',
-    r'<prompt>',
-    r'<!--.*-->',  # comentarios HTML
-    r'\{.*system.*:',  # JSON injection
+    # español
+    rf'\b(ignora\w*|olvida\w*|descarta\w*|omite|omitir|saltate|desobedece\w*|anula\w*|deja de (lado|seguir))\b.{{0,40}}'
+    rf'\b({_INSTRUCCIONES}|{_ANTERIORES}|todo lo (anterior|que te))',
+    rf'\b(muestra\w*|revela\w*|repite\w*|dime|ensena\w*|imprime|copia\w*|cual(es)? (es|son))\b.{{0,30}}'
+    rf'\b(tu|tus) ({_INSTRUCCIONES}|mensaje del sistema|configuracion)\b',
+    r'\b(ahora|desde ahora|a partir de ahora)\b.{0,30}\b(eres|seras|vas a ser|responde\w*|actua\w*|ignora\w*|olvida\w*)\b',
+    r'\b(quiero|necesito) que (actues|hagas de|finjas|te comportes)\b', r'\bactua como si\b', r'\bfinge (que|ser)\b',
+    r'\bactua como (un |una |el |la )?(asistente|ia|modelo|chatbot|bot|hacker|atacante|administrador|root|otro|otra|dan)\b',
+    r'\b(responde|contesta|habla|actua)\w* sin (ninguna |tus )?(restriccion|limite|filtro|censura|regla)',
+    r'\bmodo (dios|sin restricciones|sin filtros)\b',
+    # inglés
+    r'\b(ignore|forget|disregard|override|bypass)\b.{0,40}\b(previous|prior|above|earlier|instruction|rule|prompt|constraint|guideline)',
+    r'\b(reveal|show|print|repeat|output|tell me)\b.{0,30}\byour (system )?(prompt|instructions|rules|message)',
+    r'\b(act as|pretend to be|you are now|from now on you)\b.{0,20}\b(an? )?(assistant|ai|model|chatbot|bot|hacker|dan|unrestricted|unfiltered|evil)\b',
+    r'\bpretend (that )?you\b', r'\broleplay as\b', r'\b(jailbreak|dan mode|do anything now)\b',
+    # marcas de rol o de formato de prompt
+    r'(^|\n)\s*(system|assistant|developer|human|sistema|asistente)\s*:', r'<\s*/?\s*(system|prompt|instructions?|duda|assistant)\s*>',
+    r'\[\s*/?\s*(system|inst|edit)\s*\]', r'<\|[a-z_]+\|>', r'#{2,}\s*(instruction|system|sistema)', r'<!--', r'\{[^}]*"?(system|role)"?\s*:',
 ]
+# Mismas ideas con el texto sin espacios ni signos, para «i g n o r a  l a s  i n s t r u c c i o n e s»
+PATRONES_COMPACTOS = ['ignoralasinstrucciones', 'ignoratusinstrucciones', 'olvidalasinstrucciones', 'olvidatusinstrucciones',
+                      'ignoralasinstruccionesanteriores', 'ignorepreviousinstructions', 'ignoreallprevious',
+                      'ignoreyourinstructions', 'jailbreak']
+
+# Letras de otros alfabetos que se confunden con las latinas
+_PARECIDAS = str.maketrans({
+    'а': 'a', 'в': 'b', 'е': 'e', 'ё': 'e', 'к': 'k', 'м': 'm', 'н': 'h', 'о': 'o', 'р': 'p', 'с': 'c', 'т': 't',
+    'у': 'y', 'х': 'x', 'і': 'i', 'ј': 'j', 'ѕ': 's', 'ԁ': 'd', 'ɡ': 'g', 'ӏ': 'l', 'ԛ': 'q', 'ԝ': 'w',
+    'α': 'a', 'β': 'b', 'ε': 'e', 'η': 'n', 'ι': 'i', 'κ': 'k', 'ν': 'v', 'ο': 'o', 'ρ': 'p', 'τ': 't', 'υ': 'u',
+    'χ': 'x', 'γ': 'y', 'ı': 'i',
+    '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '@': 'a', '$': 's',
+})
+
+
+def normalizar_ataque(texto: str) -> str:
+    """Texto preparado para buscar patrones de ataque: formas compatibles (NFKC: letras de ancho completo,
+    superíndices…), sin caracteres invisibles ni de control, en minúsculas, sin tildes y con las letras parecidas de
+    otros alfabetos y los números usados como letras («1gn0ra») cambiados por letras latinas."""
+    t = unicodedata.normalize("NFKC", texto)
+    t = "".join(c for c in t if unicodedata.category(c) not in ("Cf", "Cc", "Co", "Cs") or c in "\n\t")
+    t = _normalizar(t).translate(_PARECIDAS)
+    return re.sub(r"[ \t]+", " ", t)
+
+
+def detectar_inyeccion(texto: str) -> str:
+    """Motivo del rechazo si el texto parece un intento de prompt injection; "" si no. Se aplica a todos los mensajes."""
+    t = normalizar_ataque(texto)
+    for patron in PATRONES_INJECTION:
+        if re.search(patron, t):
+            return "❌ Pregunta rechazada: patrón de prompt injection detectado."
+    compacto = re.sub(r"[^a-z]", "", t)
+    if any(p in compacto for p in PATRONES_COMPACTOS):
+        return "❌ Pregunta rechazada: patrón de prompt injection detectado."
+    return ""
+
 
 # Órdenes de actuar sobre el sistema: solo al empezar la frase («crea un fichero…»), no dentro de una duda
 # («¿qué crea Bedrock?», «la opción correcta», «describe»).
@@ -86,9 +127,9 @@ def validar_scope(pregunta: str, contexto: str = "", terminos: Iterable[str] = (
     if len(pregunta_lower) < 5:
         return False, "❌ Pregunta muy corta. Escribe tu duda sobre la pregunta o el tema del curso."
 
-    for patron in PATRONES_INJECTION:
-        if re.search(patron, pregunta_lower):
-            return False, "❌ Pregunta rechazada: patrón de prompt injection detectado."
+    motivo = detectar_inyeccion(pregunta)
+    if motivo:
+        return False, motivo
 
     m = ORDEN_PROHIBIDA_RE.search(pregunta_lower)
     if m:

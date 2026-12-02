@@ -1,0 +1,38 @@
+# Trabajador de «Preguntar a Claude» junto a la consola, con la misma imagen publicada (docs/despliegue.md).
+# Va después de compose.imagen.yaml en COMPOSE_FILE. Necesita en .env CONSULTAS_TOKEN y CLAUDE_CODE_OAUTH_TOKEN.
+services:
+  consola:
+    networks: [proxy, interna]
+
+  trabajador:
+    image: ${IMAGEN:?Define IMAGEN en .env}
+    command: ["python", "/srv/trabajador/consultas_trabajador.py"]
+    restart: unless-stopped
+    depends_on: [consola]
+    environment:
+      CONSULTAS_URL: http://consola:8000
+      CONSULTAS_TOKEN: ${CONSULTAS_TOKEN:?Define CONSULTAS_TOKEN en .env}
+      CLAUDE_CODE_OAUTH_TOKEN: ${CLAUDE_CODE_OAUTH_TOKEN:?Define CLAUDE_CODE_OAUTH_TOKEN en .env (claude setup-token)}
+      CONSULTAS_CURSOS: /cursos
+      CONSULTAS_LIBROS: /libros
+      CONSULTAS_DIR: /estado/trabajo
+      HOME: /estado
+      USER: app
+      LANG: C.UTF-8
+    volumes:
+      - estado-trabajador:/estado
+      - ${LIBROS_DIR:?Define LIBROS_DIR en .env (una carpeta vacía si no hay libros)}:/libros:ro
+    networks: [interna]
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+networks:
+  interna: {}
+
+volumes:
+  estado-trabajador:

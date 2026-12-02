@@ -24,6 +24,17 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=15s \
     CMD python -c "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/login', timeout=3)" || exit 1
 CMD ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
 
-# Imagen publicada: la consola con los cursos dentro (docs/despliegue.md). La instalación local usa la etapa «consola».
+# Claude Code, con versión fija, para el trabajador de «Preguntar a Claude» (compose.consultas.yaml)
+FROM node:22-bookworm-slim AS claude
+RUN npm install -g --omit=dev @anthropic-ai/claude-code@2.1.333 && npm cache clean --force
+
+# Imagen publicada: la consola con los cursos dentro y el trabajador (docs/despliegue.md). La instalación local usa la
+# etapa «consola». Los libros de estudio nunca entran: se montan en el servidor.
 FROM consola AS publicada
+USER root
+# Claude Code es un binario nativo: no necesita Node.js en la imagen
+COPY --from=claude /usr/local/lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe /usr/local/bin/claude
+RUN mkdir /estado && chown app /estado
+COPY scripts/consultas_trabajador.py scripts/validador_scope.py scripts/journal_consultas.py /srv/trabajador/
 COPY cursos /cursos
+USER app
