@@ -207,5 +207,5 @@ def test_titan_con_servidor_apagado(entorno, servidor):
 
 def test_la_imagen_publicada_excluye_material_privado():
     ignorados = (RAIZ / ".dockerignore").read_text().split()
-    assert {"**/libros.yaml", "**/.env", "**/*.db*", ".env"} <= set(ignorados)
+    assert {"**/libros.yaml", "**/libros-md", "**/.env", "**/*.db*", ".env"} <= set(ignorados)
     assert "cursos" not in ignorados  # los cursos van dentro de la imagen publicada
