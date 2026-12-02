@@ -10,9 +10,9 @@
 
 - [x] 2.1 Token generado por el responsable en el `.env` de atlas
 - [x] 2.2 Libros copiados a atlas, si se aprueba
-- [ ] 2.3 Duda real respondida en atlas
+- [x] 2.3 Duda real respondida en atlas
 
 ## 3. Cierre
 
 - [x] 3.1 `docs/despliegue.md`, `docs/consola.md`, CHANGELOG y journal
-- [ ] 3.2 PR, CI y archivo del cambio
+- [x] 3.2 PR, CI y archivo del cambio
