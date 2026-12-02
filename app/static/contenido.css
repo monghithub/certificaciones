@@ -312,3 +312,16 @@ button.concepto.autor { text-decoration: underline dotted color-mix(in srgb, cur
 .mc-cat.cat-autor { color: var(--acento-fuerte); }
 .mc-credito { margin: -4px 0 8px; font-size: .78rem; } .mc-credito a { color: inherit; }
 @media (max-width: 480px) { .mc-retrato { width: 64px; height: 64px; } .mc-iniciales { font-size: 1.4rem; } }
+
+/* Pestañas de código (```java pestaña + ```python pestaña consecutivos), solo con CSS */
+.pestanas-codigo { margin: 12px 0; }
+.pestanas-codigo > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pestanas-codigo > label { display: inline-block; padding: 4px 14px; margin: 0 4px 6px 0; border: 1px solid var(--borde); border-radius: 99px; cursor: pointer; color: var(--suave); background: var(--panel); font-size: .9rem; }
+.pestanas-codigo > input:checked + label { background: var(--acento-bg); color: var(--acento-fuerte); border-color: var(--acento-borde); font-weight: 600; }
+.pestanas-codigo > input:focus-visible + label { outline: 2px solid var(--acento-fuerte); outline-offset: 2px; }
+.pestanas-codigo > .pestana { display: none; }
+.pestanas-codigo > .pestana > pre { margin-top: 0; }
+.pestanas-codigo > input:nth-of-type(1):checked ~ .pestana:nth-of-type(1),
+.pestanas-codigo > input:nth-of-type(2):checked ~ .pestana:nth-of-type(2),
+.pestanas-codigo > input:nth-of-type(3):checked ~ .pestana:nth-of-type(3),
+.pestanas-codigo > input:nth-of-type(4):checked ~ .pestana:nth-of-type(4) { display: block; }

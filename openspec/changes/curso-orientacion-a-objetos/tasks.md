@@ -1,10 +1,10 @@
 ## 1. Etapa 1: curso e Iniciación
 
-- [ ] 1.1 Comprobar las versiones vigentes de Java (LTS) y Python y fijar las imágenes de las prácticas
-- [ ] 1.2 `curso.yaml`, `AGENTS.md` del curso, `fuentes/dominio-1.md` y tabla del `README.md`
-- [ ] 1.3 Módulos del nivel 1 con teoría, diagramas, pestañas Java | Python y prácticas ejecutadas
-- [ ] 1.4 Banco de repaso, preguntas de escenario y glosario del nivel 1
-- [ ] 1.5 Validación (preguntas, cobertura, glosario, Mermaid, markdownlint, pytest) y revisión independiente
+- [x] 1.1 Comprobar las versiones vigentes de Java (LTS) y Python y fijar las imágenes de las prácticas
+- [x] 1.2 `curso.yaml`, `AGENTS.md` del curso, `fuentes/dominio-1.md` y tabla del `README.md`
+- [x] 1.3 Módulos del nivel 1 con teoría, diagramas, pestañas Java | Python y prácticas ejecutadas
+- [x] 1.4 Banco de repaso, preguntas de escenario y glosario del nivel 1
+- [x] 1.5 Validación (preguntas, cobertura, glosario, Mermaid, markdownlint, pytest) y revisión independiente
 
 ## 2. Etapa 2: Básico
 

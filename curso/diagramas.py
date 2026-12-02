@@ -19,7 +19,7 @@ from .secciones import FICHERO_DE
 CLASES = ("ia", "ml", "dl", "gen", "dato", "proceso", "servicio", "accion", "aviso", "decision")
 CAMPOS_CAJA = {"concepto", "titulo", "texto", "usar_cuando", "no_usar_cuando", "enlaces", "seccion"}
 
-_FENCE = re.compile(r"^(\s*)(`{3,})\s*([\w-]*)\s*$")
+_FENCE = re.compile(r"^(\s*)(`{3,})\s*([\w-]*)(?:\s+[^`]*)?$")  # info: primera palabra («java pestaña» → java)
 _ABRE = r"(?:\(\[|\[\(|\(\(|\[\[|\{\{|\[|\(|\{)"
 _CIERRA = r"(?:\]\)|\)\]|\)\)|\]\]|\}\}|\]|\)|\})"
 _NODO = re.compile(rf'(?<![\w|"-])([A-Za-z_][\w-]*)\s*{_ABRE}\s*"([^"]*)"\s*{_CIERRA}')

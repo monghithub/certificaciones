@@ -1,0 +1,201 @@
+- id: D1-007
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una tienda online tiene 3 000 productos. Un compañero propone escribir una clase distinta por producto (Producto1,
+    Producto2…). ¿Qué es lo correcto?
+  opciones:
+  - id: a
+    texto: Una clase por producto, como propone
+  - id: b
+    texto: Una sola instancia con una lista de nombres
+  - id: c
+    texto: Una clase Producto y una instancia por producto
+  - id: d
+    texto: Ninguna clase, solo variables sueltas
+  correctas:
+  - c
+  explicacion: La clase define qué datos y comportamiento comparten; cada producto es una instancia con su propio estado.
+  distractores:
+    a: Repite la misma definición miles de veces.
+    b: Mezcla todos los productos en un objeto sin identidad propia.
+    d: Vuelve a los problemas de los datos sin dueño.
+  referencia: https://dev.java/learn/classes-objects/creating-objects/
+- id: D1-008
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: 'En Python, este método no suma el ingreso y lanza UnboundLocalError: def ingresar(self, cantidad): saldo +=
+    cantidad. ¿Cuál es la causa?'
+  opciones:
+  - id: a
+    texto: Falta el tipo de cantidad
+  - id: b
+    texto: El método debería llamarse __ingresar__
+  - id: c
+    texto: Python no permite += en métodos
+  - id: d
+    texto: Falta self. delante de saldo
+  correctas:
+  - d
+  explicacion: Sin self., saldo es una variable local sin valor; el atributo se usa con self.saldo.
+  distractores:
+    a: Las anotaciones son opcionales en Python.
+    b: Los dobles guiones bajos son para métodos especiales.
+    c: Sí lo permite sobre el atributo correcto.
+  referencia: https://docs.python.org/3/tutorial/classes.html#random-remarks
+- id: D1-009
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.2
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: Un equipo migra una clase de Java a Python. ¿Qué diferencias deben tener en cuenta? (elige dos)
+  opciones:
+  - id: a
+    texto: Java no permite atributos de instancia
+  - id: b
+    texto: Python no admite métodos en las clases
+  - id: c
+    texto: En Python el método recibe el objeto como primer parámetro explícito
+  - id: d
+    texto: En Python los atributos toman 0 por defecto
+  - id: e
+    texto: En Python los atributos se crean al asignarlos en self
+  correctas:
+  - c
+  - e
+  explicacion: Java declara los campos y usa this implícito; Python crea atributos al asignarlos y pasa self de forma explícita.
+  distractores:
+    a: Los llama campos y son lo habitual.
+    b: Sí los admite, con self como primer parámetro.
+    d: 'No hay valores por defecto: el atributo no existe hasta asignarlo.'
+  referencia: https://docs.python.org/3/tutorial/classes.html#method-objects
+- id: D1-010
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una clase Pedido se crea vacía y después varios sitios rellenan cliente y fecha. A veces se guarda un pedido
+    sin cliente. ¿Qué cambio lo evita con el MENOR esfuerzo?
+  opciones:
+  - id: a
+    texto: Pedir cliente y fecha en el constructor
+  - id: b
+    texto: Comprobar el cliente antes de cada guardado
+  - id: c
+    texto: Añadir un comentario en la clase
+  - id: d
+    texto: Dar un cliente ficticio por defecto
+  correctas:
+  - a
+  explicacion: Si el constructor exige los datos obligatorios, no puede existir un pedido sin cliente.
+  distractores:
+    b: Repite la comprobación y llega tarde.
+    c: No impide nada.
+    d: Crea datos falsos en lugar de exigir los reales.
+  referencia: https://dev.java/learn/classes-objects/calling-methods-constructors/
+- id: D1-011
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En Python, una clase Reserva necesita crearse con o sin número de personas (2 por defecto). ¿Qué solución es
+    la idiomática?
+  opciones:
+  - id: a
+    texto: Dos __init__, uno con personas y otro sin él
+  - id: b
+    texto: 'Un único __init__ con personas: int = 2'
+  - id: c
+    texto: Un __init__ sin parámetros y asignar personas después
+  - id: d
+    texto: Una clase ReservaDePareja aparte
+  correctas:
+  - b
+  explicacion: Python no tiene sobrecarga; un valor por defecto cubre los dos casos.
+  distractores:
+    a: El segundo sustituiría al primero.
+    c: Deja objetos a medias.
+    d: Duplica la clase por un valor por defecto.
+  referencia: https://docs.python.org/3/reference/datamodel.html#object.__init__
+- id: D1-012
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.4
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un método recibe una Cuenta, le cambia el titular para un informe y la devuelve. Después la cuenta original aparece
+    con el titular cambiado. ¿Por qué?
+  opciones:
+  - id: a
+    texto: Java y Python copian el objeto al pasarlo
+  - id: b
+    texto: El constructor se ejecutó dos veces
+  - id: c
+    texto: El método recibió una referencia al mismo objeto
+  - id: d
+    texto: El informe borró la cuenta
+  correctas:
+  - c
+  explicacion: 'Pasar un objeto a un método comparte la referencia: los cambios se ven fuera.'
+  distractores:
+    a: Copian la referencia, no el objeto.
+    b: No se ha creado ninguna cuenta nueva.
+    d: La cuenta sigue existiendo, con el cambio.
+  referencia: https://docs.python.org/3/tutorial/classes.html#a-word-about-names-and-objects
+- id: D1-013
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.4
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: 'Un programa Java falla con: Cannot invoke "Cliente.getNombre()" because "cliente" is null. ¿Qué indica?'
+  opciones:
+  - id: a
+    texto: La clase Cliente no tiene el método getNombre
+  - id: b
+    texto: El nombre del cliente está vacío
+  - id: c
+    texto: Falta memoria
+  - id: d
+    texto: La variable cliente no apuntaba a ningún objeto al enviarle el mensaje
+  correctas:
+  - d
+  explicacion: 'Es una NullPointerException: se envió un mensaje a una variable con null.'
+  distractores:
+    a: Eso sería un error de compilación.
+    b: Un texto vacío es un objeto; el problema es null.
+    c: Sería un OutOfMemoryError.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/NullPointerException.html
+- id: D1-014
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.4
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: La clase Envio tiene un atributo direccion que a veces vale None y provoca AttributeError en varios sitios. La
+    dirección es obligatoria para enviar. ¿Qué solución ataja el problema en su origen?
+  opciones:
+  - id: a
+    texto: Exigir la dirección en __init__
+  - id: b
+    texto: Rodear cada uso con try/except AttributeError
+  - id: c
+    texto: Comprobar is not None antes de cada uso
+  - id: d
+    texto: Poner direccion = '' por defecto
+  correctas:
+  - a
+  explicacion: Si el dato es obligatorio, el objeto no debe poder existir sin él.
+  distractores:
+    b: Oculta el error en lugar de evitarlo.
+    c: Sirve cuando la ausencia es normal, no si es obligatoria.
+    d: Cambia un error claro por datos falsos.
+  referencia: https://docs.python.org/3/reference/datamodel.html#object.__init__

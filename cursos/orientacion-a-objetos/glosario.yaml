@@ -1,0 +1,117 @@
+- id: programacion-orientada-a-objetos
+  termino: Programación orientada a objetos
+  alias: [POO, orientación a objetos]
+  categoria: tecnica
+  definicion: Forma de organizar un programa en objetos que reúnen datos y el código que trabaja con ellos, y que colaboran
+    enviándose mensajes.
+  usar_cuando: El dominio tiene entidades con estado que cambian con el tiempo y conviene proteger sus reglas.
+  no_usar_cuando: El problema es una transformación de datos sin estado; basta una función o un estilo funcional.
+  referencia: https://dev.java/learn/oop/
+- id: programacion-estructurada
+  termino: Programación estructurada
+  categoria: tecnica
+  definicion: Estilo que organiza el programa en secuencias, condiciones, bucles y funciones, con los datos separados del
+    código que los usa.
+  usar_cuando: Scripts y programas pequeños con pocos datos compartidos.
+  no_usar_cuando: Muchas funciones tocan los mismos datos y sus reglas se dispersan; agrúpalos en objetos.
+  referencia: https://docs.python.org/3/tutorial/controlflow.html
+- id: objeto
+  termino: Objeto
+  alias: [objetos]
+  categoria: concepto
+  definicion: Unidad del programa con estado (sus datos), comportamiento (lo que sabe hacer) e identidad (es ese y no otro,
+    aunque haya otro igual).
+  referencia: https://docs.oracle.com/javase/tutorial/java/concepts/object.html
+- id: estado-de-un-objeto
+  termino: Estado de un objeto
+  categoria: concepto
+  definicion: Valores de los atributos de un objeto en un momento dado. Cambia cuando el objeto ejecuta métodos que lo
+    modifican.
+  referencia: https://docs.oracle.com/javase/tutorial/java/concepts/object.html
+- id: comportamiento-de-un-objeto
+  termino: Comportamiento de un objeto
+  categoria: concepto
+  definicion: Lo que un objeto sabe hacer, expresado en sus métodos. Puede consultar o cambiar su estado y pedir cosas a
+    otros objetos.
+  referencia: https://docs.oracle.com/javase/tutorial/java/concepts/object.html
+- id: identidad-de-un-objeto
+  termino: Identidad de un objeto
+  categoria: concepto
+  definicion: Propiedad por la que un objeto es distinto de cualquier otro aunque tengan el mismo estado. Se compara con
+    `==` en Java y con `is` en Python.
+  referencia: https://docs.python.org/3/reference/datamodel.html#objects-values-and-types
+- id: mensaje
+  termino: Mensaje
+  alias: [mensajes]
+  categoria: concepto
+  definicion: Petición que un objeto hace a otro para que ejecute uno de sus métodos. En Java y Python se escribe como una
+    llamada `objeto.metodo(argumentos)`.
+  referencia: https://docs.oracle.com/javase/tutorial/java/concepts/object.html
+- id: clase
+  termino: Clase
+  alias: [clases]
+  categoria: concepto
+  definicion: Definición de un tipo de objeto, con sus atributos y métodos. A partir de una clase se crean tantas
+    instancias como haga falta.
+  referencia: https://dev.java/learn/classes-objects/creating-classes/
+- id: instancia
+  termino: Instancia
+  alias: [instancias]
+  categoria: concepto
+  definicion: Objeto concreto creado a partir de una clase. Cada instancia tiene su propio estado.
+  referencia: https://docs.python.org/3/tutorial/classes.html#instance-objects
+- id: atributo
+  termino: Atributo
+  alias: [atributos, campo, campos]
+  categoria: concepto
+  definicion: Variable que pertenece a un objeto y guarda parte de su estado. En Java se llama campo (*field*); en Python,
+    atributo de instancia.
+  referencia: https://dev.java/learn/classes-objects/creating-classes/
+- id: metodo
+  termino: Método
+  alias: [métodos]
+  categoria: concepto
+  definicion: Función definida en una clase que trabaja sobre una instancia. Recibe el objeto de forma implícita (`this`
+    en Java) o explícita (`self` en Python).
+  referencia: https://dev.java/learn/classes-objects/defining-methods/
+- id: this-self
+  termino: this y self
+  categoria: concepto
+  definicion: Referencia al objeto que está ejecutando el método. En Java es la palabra reservada `this` y es implícita; en
+    Python es el primer parámetro del método, llamado `self` por convención.
+  referencia: https://docs.python.org/3/tutorial/classes.html#random-remarks
+- id: constructor
+  termino: Constructor
+  alias: [constructores]
+  categoria: concepto
+  definicion: Código que se ejecuta al crear un objeto para darle un estado inicial válido. En Java tiene el nombre de la
+    clase; en Python es el método `__init__`.
+  referencia: https://dev.java/learn/classes-objects/calling-methods-constructors/
+- id: referencia
+  termino: Referencia
+  alias: [referencias]
+  categoria: concepto
+  definicion: Valor que señala a un objeto. Una variable de tipo objeto guarda una referencia, no el objeto, así que
+    asignarla a otra variable no copia el objeto.
+  referencia: https://dev.java/learn/classes-objects/creating-objects/
+- id: alias-de-referencias
+  termino: Alias de referencias
+  categoria: concepto
+  definicion: Situación en la que dos variables apuntan al mismo objeto. Un cambio hecho a través de una se ve desde la
+    otra.
+  referencia: https://docs.python.org/3/tutorial/classes.html#a-word-about-names-and-objects
+- id: null-none
+  termino: null y None
+  categoria: concepto
+  definicion: Valor que indica que una variable no apunta a ningún objeto (`null` en Java, `None` en Python). Enviarle un
+    mensaje provoca `NullPointerException` en Java y `AttributeError` en Python.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/NullPointerException.html
+- id: depurador
+  termino: Depurador
+  alias: [depuradores]
+  categoria: tecnica
+  definicion: Herramienta que detiene un programa en un punto (punto de ruptura) para inspeccionar variables y avanzar
+    paso a paso. Python incluye `pdb`; Java, `jdb`, y los IDE ofrecen el suyo.
+  usar_cuando: El estado de un objeto no es el que esperas y no sabes en qué paso cambia.
+  no_usar_cuando: Basta ver un valor una vez; un `print` o un registro es más rápido.
+  referencia: https://docs.python.org/3/library/pdb.html
