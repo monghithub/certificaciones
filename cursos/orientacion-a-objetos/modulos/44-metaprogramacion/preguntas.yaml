@@ -1,0 +1,149 @@
+- id: D4-019
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El código de una aplicación llama a métodos de sus propias clases con getMethod("calcular").invoke(...). Tras
+    renombrar el método con el IDE, falla en producción. ¿Qué recomendación es la adecuada?
+  opciones:
+  - id: a
+    texto: Capturar NoSuchMethodException
+  - id: b
+    texto: 'Llamar al método directamente: la reflexión solo para código genérico que no conoce las clases'
+  - id: c
+    texto: Prohibir renombrar métodos
+  - id: d
+    texto: Usar setAccessible(true)
+  correctas:
+  - b
+  explicacion: La reflexión pierde las comprobaciones del compilador y del IDE.
+  distractores:
+    a: Oculta el error.
+    c: No es razonable.
+    d: No tiene relación.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/reflect/package-summary.html
+- id: D4-020
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un exportador genérico de Java recorre getDeclaredFields() y genera columnas; en otra versión de la JVM el orden
+    de las columnas cambia y rompe un proceso que lee el CSV. ¿Qué lo corrige?
+  opciones:
+  - id: a
+    texto: Usar getFields()
+  - id: b
+    texto: Volver a la versión anterior de la JVM
+  - id: c
+    texto: Ordenar los campos de forma explícita (por nombre o por un atributo de la anotación)
+  - id: d
+    texto: Declarar los campos en otro orden
+  correctas:
+  - c
+  explicacion: La documentación no garantiza el orden de getDeclaredFields.
+  distractores:
+    a: Tampoco garantiza el orden y solo da los públicos.
+    b: No resuelve la dependencia.
+    d: El orden de declaración no está garantizado en el resultado.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/reflect/package-summary.html
+- id: D4-021
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Python, doce atributos de varias clases deben ser enteros positivos con el mismo mensaje de error. Hoy hay
+    doce property casi iguales. ¿Qué lo simplifica?
+  opciones:
+  - id: a
+    texto: Una metaclase que valide todo
+  - id: b
+    texto: Validar en cada método que usa los atributos
+  - id: c
+    texto: Una función de validación llamada en cada setter
+  - id: d
+    texto: Un descriptor Positivo reutilizado en cada atributo
+  correctas:
+  - d
+  explicacion: Un descriptor encapsula la regla una vez y se pone donde haga falta.
+  distractores:
+    a: Es más complejo de lo necesario.
+    b: Reparte la regla.
+    c: Sigue habiendo doce property.
+  referencia: https://docs.python.org/3/howto/descriptor.html
+- id: D4-022
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un sistema de plugins en Python necesita que cada subclase de Plugin se registre automáticamente con un nombre
+    al definirse. ¿Qué es lo MÁS sencillo?
+  opciones:
+  - id: a
+    texto: __init_subclass__ en Plugin con un parámetro nombre
+  - id: b
+    texto: Una metaclase propia
+  - id: c
+    texto: Registrar cada plugin a mano
+  - id: d
+    texto: Recorrer los módulos con reflexión al arrancar
+  correctas:
+  - a
+  explicacion: La superclase se entera de cada subclase sin necesidad de metaclase.
+  distractores:
+    b: Funciona, pero es más compleja y choca con otras metaclases.
+    c: Es lo que se quiere evitar.
+    d: Es más frágil.
+  referencia: https://docs.python.org/3/reference/datamodel.html#object.__init_subclass__
+- id: D4-023
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un marco de Java debe saber qué campos de una entidad se guardan en la base de datos y con qué nombre de columna,
+    sin que la entidad dependa del marco más que por un metadato. ¿Qué es lo adecuado?
+  opciones:
+  - id: a
+    texto: Un método getColumnas() en cada entidad
+  - id: b
+    texto: Una anotación con retención RUNTIME leída por reflexión
+  - id: c
+    texto: Un fichero de texto con los nombres
+  - id: d
+    texto: Una anotación con retención SOURCE
+  correctas:
+  - b
+  explicacion: El metadato queda junto al campo y el marco lo lee al ejecutar.
+  distractores:
+    a: Acopla cada entidad a la lógica del marco.
+    c: Se desincroniza del código.
+    d: No estaría disponible al ejecutar.
+  referencia: https://docs.oracle.com/javase/tutorial/java/annotations/
+- id: D4-024
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Python, varias clases de datos repiten __init__, __repr__ y __eq__ escritos a mano. ¿Qué es lo idiomático?
+  opciones:
+  - id: a
+    texto: Una metaclase propia que los genere
+  - id: b
+    texto: Heredar de una clase base con esos métodos
+  - id: c
+    texto: Decorarlas con @dataclass
+  - id: d
+    texto: Seguir escribiéndolos a mano
+  correctas:
+  - c
+  explicacion: Es un decorador de clase de la biblioteca estándar que genera esos métodos a partir de las anotaciones de tipo.
+  distractores:
+    a: Reinventa lo que ya existe.
+    b: No conocería los atributos de cada clase.
+    d: Duplica código.
+  referencia: https://docs.python.org/3/library/dataclasses.html

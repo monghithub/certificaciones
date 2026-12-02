@@ -1,0 +1,100 @@
+- id: D4-037
+  dominio: 4
+  tarea: '4.8'
+  objetivo: 4.8.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una clase Utilidades de 4 000 líneas contiene cálculos de impuestos, formateo de fechas y envío de correos, y
+    todo el proyecto depende de ella. ¿Qué antipatrón es y qué se recomienda?
+  opciones:
+  - id: a
+    texto: 'Objeto dios: repartirla por responsabilidades en clases cohesionadas'
+  - id: b
+    texto: 'Modelo anémico: añadir setters'
+  - id: c
+    texto: 'Herencia por conveniencia: hacerla abstracta'
+  - id: d
+    texto: 'Obsesión por los primitivos: usar más int'
+  correctas:
+  - a
+  explicacion: Cada parte cambiará por un motivo y tendrá menos dependencias.
+  distractores:
+    b: No es el problema.
+    c: No es el problema.
+    d: No es el problema.
+  referencia: https://dev.java/learn/oop/
+- id: D4-038
+  dominio: 4
+  tarea: '4.8'
+  objetivo: 4.8.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una clase Pila hereda de ArrayList para reutilizar su almacenamiento y los usuarios insertan elementos en medio
+    con add(int, E). ¿Qué antipatrón es?
+  opciones:
+  - id: a
+    texto: Objeto dios
+  - id: b
+    texto: 'Herencia por conveniencia: debería componer una lista privada'
+  - id: c
+    texto: Abstracción especulativa
+  - id: d
+    texto: Estado global mutable
+  correctas:
+  - b
+  explicacion: Heredar solo para reutilizar expone operaciones que rompen las reglas de la pila.
+  distractores:
+    a: No es el caso.
+    c: No es el caso.
+    d: No es el caso.
+  referencia: https://dev.java/learn/oop/
+- id: D4-039
+  dominio: 4
+  tarea: '4.8'
+  objetivo: 4.8.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una biblioteca publica un método procesar() que devuelve boolean y quiere pasar a lanzar excepciones con más
+    detalle. Miles de usuarios dependen de él. ¿Qué es lo adecuado?
+  opciones:
+  - id: a
+    texto: Cambiar procesar() directamente
+  - id: b
+    texto: Quitar procesar() en la siguiente versión sin aviso
+  - id: c
+    texto: Añadir un método nuevo con el comportamiento nuevo y marcar el antiguo con @Deprecated
+  - id: d
+    texto: Hacer que procesar() devuelva Object
+  correctas:
+  - c
+  explicacion: Cambiar el contrato de un método publicado rompe a quien lo usa; se evoluciona añadiendo.
+  distractores:
+    a: Rompe a los usuarios.
+    b: Rompe a los usuarios.
+    d: Rompe y pierde información.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Deprecated.html
+- id: D4-040
+  dominio: 4
+  tarea: '4.8'
+  objetivo: 4.8.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un método comprobarYReservar(hora) de una agenda responde si la hora está libre y, de paso, la reserva. Otros
+    equipos lo llaman solo para preguntar y crean reservas sin querer. ¿Qué cambio es el adecuado?
+  opciones:
+  - id: a
+    texto: Documentar que también reserva
+  - id: b
+    texto: Añadir un parámetro booleano soloPreguntar
+  - id: c
+    texto: Hacerlo estático
+  - id: d
+    texto: Separarlo en libre(hora), que solo consulta, y reservar(hora), que cambia el estado
+  correctas:
+  - d
+  explicacion: Separar consultas de órdenes evita efectos inesperados.
+  distractores:
+    a: Sigue siendo fácil de usar mal.
+    b: Complica la API.
+    c: No resuelve el problema.
+  referencia: https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html

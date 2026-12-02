@@ -18,10 +18,10 @@
 
 ## 4. Etapa 4: Experto
 
-- [ ] 4.1 `fuentes/dominio-4.md` y módulos del nivel 4, con enlaces a DDD y código limpio
-- [ ] 4.2 Validación y revisión independiente
+- [x] 4.1 `fuentes/dominio-4.md` y módulos del nivel 4, con enlaces a DDD y código limpio
+- [x] 4.2 Validación y revisión independiente
 
 ## 5. Cierre
 
-- [ ] 5.1 CHANGELOG y journal en cada etapa; PR, CI y despliegue en atlas por etapa
-- [ ] 5.2 Archivo del cambio al cerrar el nivel Experto
+- [x] 5.1 CHANGELOG y journal en cada etapa; PR, CI y despliegue en atlas por etapa
+- [x] 5.2 Archivo del cambio al cerrar el nivel Experto

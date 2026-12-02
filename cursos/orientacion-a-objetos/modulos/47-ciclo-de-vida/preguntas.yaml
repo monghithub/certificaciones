@@ -1,0 +1,100 @@
+- id: D4-033
+  dominio: 4
+  tarea: '4.7'
+  objetivo: 4.7.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un servicio Java cierra sus ficheros en finalize() y en producción se agotan los descriptores de fichero bajo
+    carga. ¿Qué cambio es el adecuado?
+  opciones:
+  - id: a
+    texto: Implementar AutoCloseable y cerrar con try-with-resources
+  - id: b
+    texto: Llamar a System.gc() más a menudo
+  - id: c
+    texto: Aumentar el límite de descriptores
+  - id: d
+    texto: Reiniciar el servicio cada hora
+  correctas:
+  - a
+  explicacion: finalize no garantiza cuándo se ejecuta y está obsoleto.
+  distractores:
+    b: Solo es una petición.
+    c: Retrasa el fallo.
+    d: Esconde el problema.
+  referencia: https://openjdk.org/jeps/421
+- id: D4-034
+  dominio: 4
+  tarea: '4.7'
+  objetivo: 4.7.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: La memoria de una aplicación Java crece sin parar. Un análisis muestra una lista estática de suscriptores a la
+    que se añaden pantallas que nunca se dan de baja. ¿Qué ocurre?
+  opciones:
+  - id: a
+    texto: El recolector de basura está roto
+  - id: b
+    texto: 'Una fuga: las pantallas siguen alcanzables desde la lista y no se liberan'
+  - id: c
+    texto: Hace falta más memoria
+  - id: d
+    texto: Las pantallas son inmutables
+  correctas:
+  - b
+  explicacion: El recolector solo libera lo inalcanzable; la lista estática es una raíz.
+  distractores:
+    a: Funciona como debe.
+    c: Solo retrasa el problema.
+    d: No tiene relación.
+  referencia: https://docs.oracle.com/en/java/javase/25/gctuning/
+- id: D4-035
+  dominio: 4
+  tarea: '4.7'
+  objetivo: 4.7.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una caché en Python guarda imágenes por id y mantiene en memoria imágenes que ya no usa nadie. ¿Qué estructura
+    lo evita?
+  opciones:
+  - id: a
+    texto: Un dict normal
+  - id: b
+    texto: Una lista
+  - id: c
+    texto: weakref.WeakValueDictionary
+  - id: d
+    texto: functools.lru_cache sin límite
+  correctas:
+  - c
+  explicacion: Las entradas desaparecen cuando la imagen deja de estar referenciada en otro sitio.
+  distractores:
+    a: Es lo que mantiene vivas las imágenes.
+    b: Tampoco las libera.
+    d: Las mantiene vivas.
+  referencia: https://docs.python.org/3/library/weakref.html
+- id: D4-036
+  dominio: 4
+  tarea: '4.7'
+  objetivo: 4.7.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una clase Java registra en un Cleaner una lambda que usa this.conexion para cerrarla, y la limpieza nunca actúa.
+    ¿Por qué?
+  opciones:
+  - id: a
+    texto: Cleaner solo funciona con records
+  - id: b
+    texto: Falta llamar a System.gc()
+  - id: c
+    texto: La lambda debería lanzar una excepción
+  - id: d
+    texto: La acción referencia al propio objeto, que así nunca se vuelve inalcanzable
+  correctas:
+  - d
+  explicacion: La acción de limpieza debe guardar solo lo necesario, en un objeto aparte.
+  distractores:
+    a: No es un requisito.
+    b: No garantiza nada.
+    c: No tiene relación.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/Cleaner.html

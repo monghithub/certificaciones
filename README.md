@@ -12,7 +12,7 @@ Cada curso es autocontenido en `cursos/<curso>/`, con su manifiesto, sus fuentes
 | Microsoft | [Azure AI Fundamentals (AI-901)](cursos/azure-ai-901/) | 2 módulos, 29 preguntas de examen y 20 de repaso; pendiente de revisión y sin simulacro | [cursos/azure-ai-901/](cursos/azure-ai-901/) |
 | Google Cloud | [Generative AI Leader](cursos/google-genai-leader/) | 4 módulos, 61 preguntas de examen y 36 de repaso; pendiente de revisión y sin simulacro | [cursos/google-genai-leader/](cursos/google-genai-leader/) |
 | Biblioteca de conocimiento | [Informática Básica](cursos/informatica-basica/) | 42 temas importados (210 lecciones y 1 694 preguntas de repaso) | [cursos/informatica-basica/](cursos/informatica-basica/) |
-| Temario propio | [Programación orientada a objetos](cursos/orientacion-a-objetos/) | Cuatro niveles (Iniciación, Básico, Medio y Experto) con ejemplos en Java y Python; hechos: Iniciación, Básico y Medio | [cursos/orientacion-a-objetos/](cursos/orientacion-a-objetos/) |
+| Temario propio | [Programación orientada a objetos](cursos/orientacion-a-objetos/) | Cuatro niveles (Iniciación, Básico, Medio y Experto), 24 módulos, 99 lecciones, 24 prácticas en Java y Python y 388 preguntas; sin revisión independiente | [cursos/orientacion-a-objetos/](cursos/orientacion-a-objetos/) |
 
 ## Estructura
 

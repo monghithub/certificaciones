@@ -1,0 +1,150 @@
+- id: D4-007
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un juego necesita que la colisión entre asteroide y nave, nave y nave, y asteroide y asteroide tenga efectos
+    distintos, según la clase real de los dos objetos. ¿Qué técnica encaja en Java?
+  opciones:
+  - id: a
+    texto: Sobrecargar colisionar por tipos
+  - id: b
+    texto: Un método colisionar en la superclase
+  - id: c
+    texto: Doble despacho o coincidencia de patrones sobre los dos valores
+  - id: d
+    texto: Usar reflexión en cada colisión
+  correctas:
+  - c
+  explicacion: Java solo despacha por el receptor; el múltiple se simula.
+  distractores:
+    a: La sobrecarga elige por tipos declarados al compilar.
+    b: Solo despacha por un objeto.
+    d: Es frágil y lento.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html
+- id: D4-008
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo de Python debe añadir una operación exportar a clases de una biblioteca que no puede modificar. ¿Qué
+    es lo MÁS sencillo?
+  opciones:
+  - id: a
+    texto: Heredar de cada clase para añadir el método
+  - id: b
+    texto: Modificar la biblioteca
+  - id: c
+    texto: Una cadena de isinstance
+  - id: d
+    texto: functools.singledispatch con una implementación registrada por clase
+  correctas:
+  - d
+  explicacion: Despacha por el tipo del argumento sin tocar las clases.
+  distractores:
+    a: Multiplica clases.
+    b: No es posible.
+    c: Funciona, pero se repite y no se amplía bien.
+  referencia: https://docs.python.org/3/library/functools.html#functools.singledispatch
+- id: D4-009
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un compilador tiene una jerarquía estable de nodos del árbol sintáctico y se añaden operaciones nuevas cada mes
+    (comprobar tipos, optimizar, generar código). ¿Qué patrón encaja?
+  opciones:
+  - id: a
+    texto: Visitante
+  - id: b
+    texto: Observador
+  - id: c
+    texto: Decorador
+  - id: d
+    texto: Constructor
+  correctas:
+  - a
+  explicacion: 'Jerarquía estable y operaciones nuevas frecuentes: cada operación es un visitante.'
+  distractores:
+    b: No añade operaciones.
+    c: Añade comportamiento a un objeto, no operaciones a una jerarquía.
+    d: Sirve para crear objetos.
+  referencia: https://dev.java/learn/interfaces/
+- id: D4-010
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un sistema usa un visitante sobre 3 tipos de documento, pero cada mes se añade un tipo nuevo y hay que tocar
+    12 visitantes. ¿Qué recomendación es la adecuada?
+  opciones:
+  - id: a
+    texto: Añadir más visitantes
+  - id: b
+    texto: Pasar a métodos polimórficos en los documentos
+  - id: c
+    texto: Hacer abstractos los visitantes
+  - id: d
+    texto: Sellar la jerarquía
+  correctas:
+  - b
+  explicacion: Si se añaden tipos a menudo, el polimorfismo normal hace que añadir uno sea escribir una clase.
+  distractores:
+    a: Empeora el problema.
+    c: No reduce el número de cambios.
+    d: Exige revisar igualmente cada operación.
+  referencia: https://dev.java/learn/interfaces/
+- id: D4-011
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El resultado de una operación de pago puede ser Aprobado, Rechazado o Pendiente, y nunca habrá otros. Quieren
+    que el compilador avise si se olvida un caso. ¿Qué es lo adecuado en Java 21+?
+  opciones:
+  - id: a
+    texto: Una interfaz abierta con tres clases
+  - id: b
+    texto: Constantes de texto
+  - id: c
+    texto: Una interfaz sellada con tres record y switch con patrones
+  - id: d
+    texto: Un booleano y un texto
+  correctas:
+  - c
+  explicacion: El compilador exige cubrir todos los casos de la jerarquía sellada.
+  distractores:
+    a: El compilador no puede comprobar la exhaustividad.
+    b: No se comprueban.
+    d: No representa tres estados con datos.
+  referencia: https://openjdk.org/jeps/409
+- id: D4-012
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo de Python 3.15 usa match sobre una unión de dataclasses y quiere detectar antes de ejecutar los casos
+    que faltan. ¿Qué hace falta?
+  opciones:
+  - id: a
+    texto: 'Nada: el intérprete lanza un error al ejecutar'
+  - id: b
+    texto: Un case _ que no haga nada
+  - id: c
+    texto: Cambiar match por if
+  - id: d
+    texto: Anotar el tipo de la unión y pasar mypy, que avisa de los caminos sin retorno
+  correctas:
+  - d
+  explicacion: El intérprete no comprueba la exhaustividad; el verificador sí.
+  distractores:
+    a: No lo lanza; devuelve None.
+    b: Silencia el problema.
+    c: No añade comprobación.
+  referencia: https://docs.python.org/3/tutorial/controlflow.html#match-statements

@@ -1,0 +1,253 @@
+- id: R46-001
+  dominio: 4
+  tarea: '4.6'
+  objetivo: 4.6.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: En Java, ¿qué implementa una lambda?
+  opciones:
+  - id: a
+    texto: Una clase abstracta
+  - id: b
+    texto: Un record
+  - id: c
+    texto: Una anotación
+  - id: d
+    texto: Una interfaz funcional
+  correctas:
+  - d
+  explicacion: Una interfaz con un solo método abstracto, como Function, Predicate o Runnable.
+  distractores:
+    a: No puede implementar clases abstractas.
+    b: No tiene relación.
+    c: No tiene relación.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/package-summary.html
+- id: R46-002
+  dominio: 4
+  tarea: '4.6'
+  objetivo: 4.6.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué es un cierre léxico?
+  opciones:
+  - id: a
+    texto: Una función que recuerda las variables del entorno en que se creó
+  - id: b
+    texto: Cerrar un recurso con try-with-resources
+  - id: c
+    texto: Una clase final
+  - id: d
+    texto: Una función sin parámetros
+  correctas:
+  - a
+  explicacion: conIva(21) devuelve una función que recuerda el 21.
+  distractores:
+    b: Es otro sentido de «cierre».
+    c: No tiene relación.
+    d: No es la definición.
+  referencia: https://docs.python.org/3/howto/functional.html
+- id: R46-003
+  dominio: 4
+  tarea: '4.6'
+  objetivo: 4.6.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué no compila int contador = 0; Runnable r = () -> contador++; en Java?
+  opciones:
+  - id: a
+    texto: Runnable no admite lambdas
+  - id: b
+    texto: Las variables capturadas por una lambda deben ser efectivamente finales
+  - id: c
+    texto: contador debería ser static
+  - id: d
+    texto: Falta un return
+  correctas:
+  - b
+  explicacion: El mensaje es «local variables referenced from a lambda expression must be final or effectively final».
+  distractores:
+    a: Sí las admite.
+    c: No es la causa.
+    d: No es la causa.
+  referencia: https://dev.java/learn/lambdas/
+- id: R46-004
+  dominio: 4
+  tarea: '4.6'
+  objetivo: 4.6.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: '¿Qué devuelve [f() for f in [lambda: i for i in range(3)]] en Python?'
+  opciones:
+  - id: a
+    texto: '[0, 1, 2]'
+  - id: b
+    texto: Un error
+  - id: c
+    texto: '[2, 2, 2]'
+  - id: d
+    texto: '[None, None, None]'
+  correctas:
+  - c
+  explicacion: 'Las lambdas capturan la variable i, no su valor; al llamarlas, i vale 2. Con lambda i=i: i se obtiene [0,
+    1, 2].'
+  distractores:
+    a: 'Sería con lambda i=i: i.'
+    b: Funciona.
+    d: Devuelven el valor de i.
+  referencia: https://docs.python.org/3/howto/functional.html
+- id: R46-005
+  dominio: 4
+  tarea: '4.6'
+  objetivo: 4.6.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cómo se escribe en Java una referencia al método importe de Venta?
+  opciones:
+  - id: a
+    texto: Venta.importe
+  - id: b
+    texto: Venta->importe
+  - id: c
+    texto: '&Venta.importe'
+  - id: d
+    texto: Venta::importe
+  correctas:
+  - d
+  explicacion: Las referencias a métodos son una forma corta de lambda.
+  distractores:
+    a: Así se accedería a un campo estático.
+    b: No es sintaxis válida.
+    c: No es sintaxis de Java.
+  referencia: https://dev.java/learn/lambdas/
+- id: R46-006
+  dominio: 4
+  tarea: '4.6'
+  objetivo: 4.6.2
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada situación con el estilo que mejor encaja.
+  prompts:
+  - id: '1'
+    texto: Estado que cambia con reglas
+  - id: '2'
+    texto: Transformar datos sin estado
+  - id: '3'
+    texto: Muchas operaciones sobre tipos cerrados
+  - id: '4'
+    texto: Muchos tipos con las mismas operaciones
+  opciones:
+  - id: a
+    texto: Funciones sobre datos inmutables
+  - id: b
+    texto: Polimorfismo
+  - id: c
+    texto: Datos y coincidencia de patrones
+  - id: d
+    texto: Objeto que lo encapsule
+  correctas:
+  - - '1'
+    - d
+  - - '2'
+    - a
+  - - '3'
+    - c
+  - - '4'
+    - b
+  explicacion: Los dos estilos se combinan; cada uno encaja mejor en unos casos.
+  referencia: https://docs.python.org/3/howto/functional.html
+- id: R46-007
+  dominio: 4
+  tarea: '4.6'
+  objetivo: 4.6.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué facilita la orientación a objetos frente al estilo funcional?
+  opciones:
+  - id: a
+    texto: Añadir tipos nuevos
+  - id: b
+    texto: Añadir operaciones nuevas
+  - id: c
+    texto: Evitar el estado
+  - id: d
+    texto: Componer funciones
+  correctas:
+  - a
+  explicacion: Con polimorfismo, un tipo nuevo es una clase; añadir operaciones obliga a tocar todas las clases.
+  distractores:
+    b: Eso lo facilita el estilo funcional.
+    c: Es lo propio del estilo funcional.
+    d: No es lo característico.
+  referencia: https://dev.java/learn/oop/
+- id: R46-008
+  dominio: 4
+  tarea: '4.6'
+  objetivo: 4.6.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué conviene para un comportamiento intercambiable de un solo método sin estado?
+  opciones:
+  - id: a
+    texto: Una jerarquía de clases
+  - id: b
+    texto: Una función o lambda
+  - id: c
+    texto: Una metaclase
+  - id: d
+    texto: Un singleton
+  correctas:
+  - b
+  explicacion: Es la estrategia con menos ceremonia.
+  distractores:
+    a: Es más de lo necesario.
+    c: No tiene relación.
+    d: No hace falta.
+  referencia: https://dev.java/learn/lambdas/
+- id: R46-009
+  dominio: 4
+  tarea: '4.6'
+  objetivo: 4.6.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué combinación es la habitual en Java y Python modernos?
+  opciones:
+  - id: a
+    texto: Solo objetos
+  - id: b
+    texto: Solo funciones
+  - id: c
+    texto: Objetos para el dominio y funciones para transformar datos
+  - id: d
+    texto: Objetos para transformar datos y funciones para el dominio
+  correctas:
+  - c
+  explicacion: Los dos lenguajes combinan los estilos.
+  distractores:
+    a: Se pierden las ventajas de las funciones.
+    b: Se pierde la encapsulación del estado.
+    d: Es al revés.
+  referencia: https://docs.python.org/3/howto/functional.html
+- id: R46-010
+  dominio: 4
+  tarea: '4.6'
+  objetivo: 4.6.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué tipo se usa en Python para anotar un parámetro que es una función de str a str?
+  opciones:
+  - id: a
+    texto: Function[str, str]
+  - id: b
+    texto: lambda[str, str]
+  - id: c
+    texto: def[str] -> str
+  - id: d
+    texto: Callable[[str], str]
+  correctas:
+  - d
+  explicacion: Callable describe los argumentos y el retorno.
+  distractores:
+    a: Es la interfaz de Java.
+    b: No es un tipo.
+    c: No es sintaxis válida.
+  referencia: https://docs.python.org/3/howto/functional.html
