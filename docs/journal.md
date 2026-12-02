@@ -856,3 +856,12 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Verificación:** antes de escribirlo se ejecutó lo que afirman las lecciones: la sobrecarga de Java se resuelve con el tipo declarado (`f(o)` con `Object o = "hola"` llama a `f(Object)`), los mensajes reales de clase abstracta (`is abstract; cannot be instantiated`, `TypeError: Can't instantiate abstract class…`) y de `@Override` sin método que sobrescribir, `__hash__ = None` al definir `__eq__`, el *name mangling*, `isinstance` con un `Protocol` `@runtime_checkable`, y la igualdad y el texto de `record` y `dataclass`.
 - **Hallazgo:** en el glosario, definiciones con «: » rompían el YAML (se entrecomillan) y el generador de `glosario.md` convertía `__eq__` en negrita (se escapan los guiones bajos; regenera también el de «Informática Básica»).
 - **Siguiente:** nivel 3 (Medio).
+
+### Curso «Programación orientada a objetos»: nivel 3 (Medio)
+
+- **Hecho:** temario del nivel 3 (`fuentes/dominio-3.md`, 21 objetivos), 7 módulos con 28 lecciones, 7 prácticas, bancos (70 de repaso y 42 de escenario, todos los objetivos cubiertos) y 25 términos de glosario.
+- **Decisión:** ejemplo propio de herencia frágil (una agenda que pasa los nombres a minúsculas heredando de `HashMap`/`dict`), en lugar del clásico de los libros. Comprobado: `putAll` y `update` no pasan por el método sobrescrito, y `collections.UserDict` sí.
+- **Decisión:** las pruebas de Java usan JUnit 6.1.3 (última estable en Maven Central; necesita Java 17). `ejecutar.sh` lo descarga una vez en `practicas/.cache/` y comprueba su SHA-256 contra la suma publicada; las prácticas pueden traer `java.sh` o `python.sh` con su propia orden. De la salida de JUnit y `unittest` se quita la línea del tiempo, que cambia en cada ejecución.
+- **Decisión:** los enlaces a «Informática Básica» usan la ruta de la consola (`/c/informatica-basica/modulo/...`), porque la consola no reescribe enlaces relativos entre cursos. Fuente oficial nueva: `junit.org`.
+- **Verificación:** errores reales de compilación (excepción comprobada sin tratar, `List<int>`, `new T()`), orden de cierre de `try-with-resources`, `raise … from`, vista frente a copia (`unmodifiableList` frente a `List.copyOf`), `FrozenInstanceError`, PEP 695 y 696 en Python 3.15, `mypy` 2.4.1 sobre la práctica de genéricos, y los fragmentos de constructor, adaptador y reloj inyectado.
+- **Siguiente:** nivel 4 (Experto).

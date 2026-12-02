@@ -243,3 +243,174 @@
   categoria: concepto
   definicion: "Atributo o método que pertenece a la clase y no a cada instancia. En Java se marca con static; en Python son los atributos definidos en la clase y los métodos con @classmethod o @staticmethod."
   referencia: https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html
+- id: herencia-fragil
+  termino: "Herencia frágil"
+  categoria: concepto
+  definicion: "Problema de heredar de una clase cuyo funcionamiento interno no controlas: un cambio o un detalle de la superclase rompe la subclase, como un método masivo que no pasa por el que sobrescribiste."
+  referencia: https://dev.java/learn/inheritance/
+- id: delegacion
+  termino: "Delegación"
+  alias: ["delegar"]
+  categoria: tecnica
+  definicion: "Reutilizar comportamiento guardando un objeto y pasándole el trabajo, en lugar de heredar de su clase. Es la forma habitual de composición."
+  usar_cuando: "Quieres reutilizar parte del comportamiento de otra clase sin aceptar toda su interfaz."
+  no_usar_cuando: "El objeto es de verdad un caso particular del otro y debe poder usarse en su lugar; hereda."
+  referencia: https://dev.java/learn/inheritance/
+- id: cohesion
+  termino: "Cohesión"
+  categoria: metrica
+  definicion: "Grado en que lo que hay dentro de una clase trabaja junto con un mismo propósito. Alta cohesión: sus métodos usan sus atributos y cambian por el mismo motivo."
+  referencia: https://dev.java/learn/oop/
+- id: acoplamiento
+  termino: "Acoplamiento"
+  categoria: metrica
+  definicion: "Grado en que una clase depende de los detalles de otras. Con bajo acoplamiento, cambiar una clase obliga a tocar pocas más."
+  referencia: https://dev.java/learn/oop/
+- id: ley-de-demeter
+  termino: "Ley de Deméter"
+  alias: ["Deméter"]
+  categoria: tecnica
+  definicion: "Regla de diseño: un método solo habla con su propio objeto, sus atributos, sus parámetros y los objetos que crea, no con los objetos que estos devuelven (evita cadenas como a.b().c().d())."
+  usar_cuando: "Una cadena de llamadas atraviesa varios objetos para llegar a un dato."
+  no_usar_cuando: "La cadena recorre objetos de valor o una API fluida pensada para encadenar; no hay acoplamiento que evitar."
+  referencia: https://dev.java/learn/oop/
+- id: pide-no-preguntes
+  termino: "Pide, no preguntes"
+  alias: ["Tell, don't ask"]
+  categoria: tecnica
+  definicion: "Idea de diseño: en lugar de pedir datos a un objeto para decidir fuera, pídele que haga el trabajo o que responda la pregunta concreta, porque tiene los datos."
+  referencia: https://dev.java/learn/oop/
+- id: solid
+  termino: "SOLID"
+  categoria: tecnica
+  definicion: "Cinco principios de diseño orientado a objetos: responsabilidad única, abierto/cerrado, sustitución de Liskov, segregación de interfaces e inversión de dependencias. Se tratan a fondo en «Informática Básica»."
+  referencia: https://dev.java/learn/oop/
+- id: inmutabilidad
+  termino: "Inmutabilidad"
+  alias: ["inmutable", "inmutables"]
+  categoria: concepto
+  definicion: "Propiedad de un objeto cuyo estado no cambia después de construirlo. Para «cambiarlo» se crea otro objeto con los valores nuevos."
+  usar_cuando: "El objeto representa un valor, se comparte entre partes del programa o se usa como clave."
+  no_usar_cuando: "El objeto debe evolucionar con identidad propia (una cuenta, un pedido); usa una entidad con métodos que validen."
+  referencia: https://dev.java/learn/records/
+- id: objeto-de-valor
+  termino: "Objeto de valor"
+  alias: ["objetos de valor", "value object"]
+  categoria: concepto
+  definicion: "Objeto definido solo por sus valores, sin identidad propia: dos objetos de 5 € son intercambiables. Suele ser inmutable y comparar por valor."
+  referencia: https://dev.java/learn/records/
+- id: entidad
+  termino: "Entidad"
+  alias: ["entidades"]
+  categoria: concepto
+  definicion: "Objeto con identidad que se mantiene aunque cambien sus datos, como un cliente o un pedido. Se compara por su identificador, no por sus valores."
+  referencia: https://dev.java/learn/records/
+- id: copia-defensiva
+  termino: "Copia defensiva"
+  alias: ["copias defensivas"]
+  categoria: tecnica
+  definicion: "Copiar un objeto mutable al recibirlo o al devolverlo, para que nadie de fuera pueda cambiar el estado interno a través de una referencia compartida."
+  usar_cuando: "Un objeto recibe o expone listas, fechas u otros objetos mutables."
+  no_usar_cuando: "Lo recibido ya es inmutable (List.copyOf, tuple, frozenset); copiarlo no aporta."
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html
+- id: record-java
+  termino: "record"
+  alias: ["records"]
+  categoria: concepto
+  definicion: "Clase de Java (desde Java 16) para datos inmutables: declara sus componentes y el compilador genera constructor, accesores, equals, hashCode y toString."
+  usar_cuando: "Modelas un objeto de valor o datos que viajan entre capas."
+  no_usar_cuando: "Necesitas estado que cambie o herencia de implementación; usa una clase normal."
+  referencia: https://dev.java/learn/records/
+- id: dataclass
+  termino: "dataclass"
+  alias: ["dataclasses"]
+  categoria: concepto
+  definicion: "Decorador de Python que genera __init__, __repr__ y __eq__ a partir de los atributos anotados. Con frozen=True impide asignar y genera __hash__."
+  usar_cuando: "Clases que sobre todo guardan datos."
+  no_usar_cuando: "La clase tiene reglas complejas de construcción o mucho comportamiento; escríbela a mano."
+  referencia: https://docs.python.org/3/library/dataclasses.html
+- id: excepcion-comprobada
+  termino: "Excepción comprobada"
+  alias: ["excepciones comprobadas", "checked exception"]
+  categoria: concepto
+  definicion: "En Java, excepción que el compilador obliga a capturar o declarar con throws (subclases de Exception que no lo son de RuntimeException). Python no tiene esta distinción."
+  referencia: https://dev.java/learn/exceptions/
+- id: gestor-de-recursos
+  termino: "try-with-resources y with"
+  alias: ["try-with-resources", "gestor de contexto"]
+  categoria: tecnica
+  definicion: "Construcciones que cierran un recurso al salir del bloque, haya error o no: try-with-resources con AutoCloseable en Java y with con un gestor de contexto (__enter__ y __exit__) en Python."
+  usar_cuando: "El objeto abre algo que hay que cerrar: ficheros, conexiones, bloqueos."
+  no_usar_cuando: "El objeto no reserva nada que haya que liberar."
+  referencia: https://docs.python.org/3/reference/datamodel.html#context-managers
+- id: genericos
+  termino: "Genéricos"
+  alias: ["genérico", "genérica", "parámetro de tipo"]
+  categoria: concepto
+  definicion: "Clases y métodos con parámetros de tipo (Pila<T>, Pila[T]) que trabajan con cualquier tipo manteniendo la comprobación de tipos."
+  referencia: https://dev.java/learn/generics/
+- id: borrado-de-tipos
+  termino: "Borrado de tipos"
+  alias: ["type erasure"]
+  categoria: concepto
+  definicion: "En Java, el compilador comprueba los parámetros de tipo y después los elimina: en ejecución, Pila<String> y Pila<Integer> son la misma clase."
+  referencia: https://docs.oracle.com/javase/tutorial/java/generics/erasure.html
+- id: patron-de-diseno
+  termino: "Patrón de diseño"
+  alias: ["patrones de diseño", "patrón"]
+  categoria: tecnica
+  definicion: "Solución con nombre para un problema de diseño que se repite, descrita de forma que se pueda adaptar. El catálogo clásico es el de Gamma, Helm, Johnson y Vlissides (1994)."
+  referencia: https://dev.java/learn/oop/
+- id: patron-estrategia
+  termino: "Estrategia"
+  alias: ["patrón estrategia"]
+  categoria: tecnica
+  definicion: "Patrón que encapsula un algoritmo intercambiable detrás de una interfaz, para elegir cuál usar sin cambiar a quien lo usa."
+  usar_cuando: "Hay varias formas de hacer lo mismo y se elige al ejecutar."
+  no_usar_cuando: "Solo hay una forma y no se prevé otra; una función basta."
+  referencia: https://dev.java/learn/interfaces/
+- id: patron-fabrica
+  termino: "Fábrica"
+  alias: ["patrón fábrica", "método de fábrica"]
+  categoria: tecnica
+  definicion: "Patrón que aparta la decisión de qué clase concreta crear: quien pide el objeto no usa new ni conoce la clase."
+  usar_cuando: "La clase concreta depende de datos (una configuración, un nombre)."
+  no_usar_cuando: "Siempre se crea la misma clase; un constructor basta."
+  referencia: https://dev.java/learn/interfaces/
+- id: patron-observador
+  termino: "Observador"
+  alias: ["patrón observador"]
+  categoria: tecnica
+  definicion: "Patrón en el que un objeto avisa a sus suscriptores cuando ocurre algo, sin conocerlos."
+  usar_cuando: "Varias partes deben reaccionar a un evento sin que el emisor dependa de ellas."
+  no_usar_cuando: "Hay un único receptor fijo; una llamada directa es más clara."
+  referencia: https://dev.java/learn/interfaces/
+- id: patron-decorador
+  termino: "Decorador (patrón)"
+  alias: ["patrón decorador"]
+  categoria: tecnica
+  definicion: "Patrón que añade comportamiento a un objeto envolviéndolo en otro con la misma interfaz. No confundir con los decoradores de Python (@), aunque se parecen en la idea."
+  usar_cuando: "Quieres combinar comportamientos opcionales sin crear una subclase por combinación."
+  no_usar_cuando: "Solo hay una variante; añádela a la clase."
+  referencia: https://dev.java/learn/interfaces/
+- id: prueba-unitaria
+  termino: "Prueba unitaria"
+  alias: ["pruebas unitarias"]
+  categoria: tecnica
+  definicion: "Prueba automática de una clase o un método aislados, rápida y sin dependencias externas. En Java se suele escribir con JUnit; en Python, con unittest o pytest."
+  referencia: https://docs.junit.org/current/user-guide/
+- id: doble-de-prueba
+  termino: "Doble de prueba"
+  alias: ["dobles de prueba", "canal falso"]
+  categoria: tecnica
+  definicion: "Objeto que sustituye a una dependencia real en una prueba (por ejemplo, un canal que guarda los mensajes en lugar de enviarlos)."
+  usar_cuando: "La dependencia es lenta, tiene efectos externos o es difícil de preparar."
+  no_usar_cuando: "La dependencia es un objeto de valor o rápida y sin efectos; usa la real."
+  referencia: https://docs.python.org/3/library/unittest.mock.html
+- id: inyeccion-de-dependencias
+  termino: "Inyección de dependencias"
+  categoria: tecnica
+  definicion: "Dar a un objeto sus dependencias desde fuera (normalmente en el constructor) en lugar de que las cree él, para poder cambiarlas, también en las pruebas."
+  usar_cuando: "Una clase necesita colaboradores que pueden cambiar o que hay que sustituir al probar."
+  no_usar_cuando: "La dependencia es un detalle interno que nunca cambia, como una lista propia."
+  referencia: https://dev.java/learn/interfaces/

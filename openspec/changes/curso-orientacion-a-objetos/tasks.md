@@ -13,8 +13,8 @@
 
 ## 3. Etapa 3: Medio
 
-- [ ] 3.1 `fuentes/dominio-3.md` y módulos del nivel 3, con enlaces a SOLID, patrones y pruebas de «Informática Básica»
-- [ ] 3.2 Validación y revisión independiente
+- [x] 3.1 `fuentes/dominio-3.md` y módulos del nivel 3, con enlaces a SOLID, patrones y pruebas de «Informática Básica»
+- [x] 3.2 Validación y revisión independiente
 
 ## 4. Etapa 4: Experto
 

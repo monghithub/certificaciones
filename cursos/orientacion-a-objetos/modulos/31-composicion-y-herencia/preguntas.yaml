@@ -1,0 +1,152 @@
+- id: D3-001
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo crea ListaConAuditoria extends ArrayList y sobrescribe add para registrar cada alta. En producción
+    faltan registros de altas hechas con addAll. ¿Cuál es la causa?
+  opciones:
+  - id: a
+    texto: El registro está mal configurado
+  - id: b
+    texto: addAll de ArrayList no pasa por el add sobrescrito
+  - id: c
+    texto: ArrayList no permite sobrescribir add
+  - id: d
+    texto: Falta @Override
+  correctas:
+  - b
+  explicacion: 'La subclase depende de cómo está hecha por dentro la superclase: es herencia frágil.'
+  distractores:
+    a: El problema aparece solo con addAll.
+    c: Lo permite.
+    d: La anotación no cambia qué llama addAll.
+  referencia: https://dev.java/learn/inheritance/
+- id: D3-002
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: 'En Python, ConfigSegura(dict) sobrescribe __setitem__ para rechazar claves vacías, pero dict(a=1, **{"": 2})
+    pasado a update las acepta. ¿Qué cambio es el MÁS sencillo para que la regla se aplique siempre?'
+  opciones:
+  - id: a
+    texto: Sobrescribir solo update
+  - id: b
+    texto: Validar las claves fuera de la clase
+  - id: c
+    texto: Heredar de collections.UserDict en lugar de dict
+  - id: d
+    texto: Convertir la clase en un dataclass
+  correctas:
+  - c
+  explicacion: UserDict hace pasar update y los demás métodos por __setitem__. Componer un diccionario privado también lo
+    resolvería, con más código.
+  distractores:
+    a: Quedan setdefault y otros métodos.
+    b: Reparte la regla.
+    d: No resuelve las inserciones.
+  referencia: https://docs.python.org/3/library/collections.html#collections.UserDict
+- id: D3-003
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una clase Carrito hereda de ArrayList<Linea> para reutilizar la lista, y otros equipos acaban usando remove(int)
+    y clear() saltándose el recálculo del total. ¿Qué diseño lo evita?
+  opciones:
+  - id: a
+    texto: Sobrescribir remove y clear
+  - id: b
+    texto: Documentar que no se usen esos métodos
+  - id: c
+    texto: Hacer final el carrito
+  - id: d
+    texto: Que Carrito tenga una lista privada y ofrezca solo anadir, quitar y total
+  correctas:
+  - d
+  explicacion: Con composición, el carrito decide qué operaciones existen y todas mantienen el total.
+  distractores:
+    a: Quedan más métodos heredados por cubrir.
+    b: No impide usarlos.
+    c: No limita los métodos heredados.
+  referencia: https://dev.java/learn/inheritance/
+- id: D3-004
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un servicio necesita la caché de una biblioteca, pero solo sus operaciones obtener y guardar, y añadir un registro
+    de aciertos. ¿Qué es lo adecuado?
+  opciones:
+  - id: a
+    texto: Una clase propia que tenga la caché y delegue en ella, añadiendo el registro
+  - id: b
+    texto: Heredar de la caché de la biblioteca
+  - id: c
+    texto: Modificar el código de la biblioteca
+  - id: d
+    texto: Copiar la caché en el proyecto
+  correctas:
+  - a
+  explicacion: La delegación reutiliza solo lo que hace falta y añade el comportamiento propio.
+  distractores:
+    b: Se heredarían todas sus operaciones y su fragilidad.
+    c: No es tuyo y se perdería al actualizar.
+    d: Duplica código ajeno.
+  referencia: https://dev.java/learn/inheritance/
+- id: D3-005
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En un dominio propio, Rectangulo tiene setAncho y setAlto. Alguien propone Cuadrado extends Rectangulo. Al usar
+    un cuadrado donde se espera un rectángulo, cambiar el ancho cambia también el alto. ¿Qué pregunta del criterio falla?
+  opciones:
+  - id: a
+    texto: La de si controlas la superclase
+  - id: b
+    texto: La de si la subclase se puede usar en lugar de la superclase sin sorpresas
+  - id: c
+    texto: La de si Java permite la herencia
+  - id: d
+    texto: 'Ninguna: la herencia es correcta'
+  correctas:
+  - b
+  explicacion: Matemáticamente un cuadrado es un rectángulo, pero no se comporta como el rectángulo mutable que espera quien
+    lo usa.
+  distractores:
+    a: Es una clase propia.
+    c: La permite.
+    d: Rompe lo que espera quien usa un rectángulo.
+  referencia: https://dev.java/learn/inheritance/
+- id: D3-006
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Empleado y Responsable son clases del propio equipo; un responsable es un empleado y puede usarse en cualquier
+    listado de empleados. ¿Qué relación es la adecuada?
+  opciones:
+  - id: a
+    texto: 'Composición: Responsable tiene un Empleado'
+  - id: b
+    texto: Ninguna relación
+  - id: c
+    texto: 'Herencia: Responsable extends Empleado'
+  - id: d
+    texto: Una interfaz con los métodos de Empleado
+  correctas:
+  - c
+  explicacion: Hay «es un» real, la sustitución funciona y la superclase es propia.
+  distractores:
+    a: Sería posible, pero no aprovecha una relación «es un» real.
+    b: Perdería el código común.
+    d: Duplica la implementación en cada clase.
+  referencia: https://dev.java/learn/inheritance/

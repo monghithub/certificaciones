@@ -1,0 +1,148 @@
+- id: D3-025
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una clase Java Cache guarda Object y cada uso hace conversiones; un error de tipo saltó en producción con ClassCastException.
+    ¿Qué cambio lo habría detectado antes?
+  opciones:
+  - id: a
+    texto: Capturar ClassCastException
+  - id: b
+    texto: Hacer la caché genérica, Cache<K, V>
+  - id: c
+    texto: Documentar el tipo esperado
+  - id: d
+    texto: Usar String para todo
+  correctas:
+  - b
+  explicacion: El compilador comprobaría cada uso y no harían falta conversiones.
+  distractores:
+    a: Lo detecta tarde.
+    c: No se comprueba.
+    d: Pierde los tipos.
+  referencia: https://dev.java/learn/generics/
+- id: D3-026
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un método genérico necesita crear instancias de T y no compila con new T(). ¿Qué solución es la habitual?
+  opciones:
+  - id: a
+    texto: Usar T.class.newInstance()
+  - id: b
+    texto: Hacer T estático
+  - id: c
+    texto: Recibir una fábrica, como Supplier<T>
+  - id: d
+    texto: Quitar el genérico y usar Object
+  correctas:
+  - c
+  explicacion: Por el borrado de tipos no se sabe qué es T en ejecución; la fábrica la aporta quien llama.
+  distractores:
+    a: T.class no existe por el borrado.
+    b: No es posible.
+    d: Pierde la comprobación de tipos.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html
+- id: D3-027
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En un proyecto de Python con mypy, una función devuelve el primer elemento de una lista y el editor pierde el
+    tipo del resultado. ¿Qué firma lo conserva?
+  opciones:
+  - id: a
+    texto: 'def primero(valores: list) -> object'
+  - id: b
+    texto: 'def primero(valores: list[object]) -> object'
+  - id: c
+    texto: def primero(valores) -> any
+  - id: d
+    texto: 'def primero[T](valores: list[T]) -> T'
+  correctas:
+  - d
+  explicacion: El parámetro de tipo enlaza el tipo de la lista con el del resultado.
+  distractores:
+    a: Pierde el tipo.
+    b: Pierde el tipo concreto.
+    c: any no es un tipo válido y pierde la información.
+  referencia: https://peps.python.org/pep-0695/
+- id: D3-028
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo de Python 3.15 mantiene código con T = TypeVar("T") y class Pila(Generic[T]). Quieren la forma actual.
+    ¿Qué escriben?
+  opciones:
+  - id: a
+    texto: 'class Pila[T]:'
+  - id: b
+    texto: 'class Pila<T>:'
+  - id: c
+    texto: 'class Pila(T):'
+  - id: d
+    texto: '@generic class Pila:'
+  correctas:
+  - a
+  explicacion: La PEP 695 (Python 3.12) declara el parámetro de tipo en la propia clase.
+  distractores:
+    b: Es la sintaxis de Java.
+    c: Heredaría de T.
+    d: No existe ese decorador.
+  referencia: https://peps.python.org/pep-0695/
+- id: D3-029
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un método Java debe devolver el mayor de una lista de cualquier tipo que se pueda comparar. ¿Qué firma es correcta?
+  opciones:
+  - id: a
+    texto: static <T> T mayor(List<T> valores)
+  - id: b
+    texto: static <T extends Comparable<T>> T mayor(List<T> valores)
+  - id: c
+    texto: static Comparable mayor(List valores)
+  - id: d
+    texto: static <T implements Comparable> T mayor(List<T> valores)
+  correctas:
+  - b
+  explicacion: El límite permite usar compareTo dentro del método.
+  distractores:
+    a: Sin límite no se puede llamar a compareTo.
+    c: Pierde los tipos.
+    d: En los límites se usa extends también para interfaces.
+  referencia: https://docs.oracle.com/javase/tutorial/java/generics/bounded.html
+- id: D3-030
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un desarrollador escribe dos métodos procesar(List<Pedido>) y procesar(List<Cliente>) en la misma clase Java
+    y no compila. ¿Por qué?
+  opciones:
+  - id: a
+    texto: Java no permite listas de objetos propios
+  - id: b
+    texto: Falta @Override
+  - id: c
+    texto: Tras el borrado de tipos, los dos quedan como procesar(List)
+  - id: d
+    texto: Pedido y Cliente deben ser interfaces
+  correctas:
+  - c
+  explicacion: Tienen la misma firma una vez borrados los parámetros de tipo; hay que darles nombres distintos.
+  distractores:
+    a: Las permite.
+    b: No es una sobrescritura.
+    d: No tiene relación.
+  referencia: https://docs.oracle.com/javase/tutorial/java/generics/erasure.html

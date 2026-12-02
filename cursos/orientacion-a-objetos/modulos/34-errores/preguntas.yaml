@@ -1,0 +1,150 @@
+- id: D3-019
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un método transferir lanza RuntimeException("error") en cualquier fallo. Quien llama no puede distinguir un saldo
+    insuficiente de una cuenta bloqueada. ¿Qué mejora es la adecuada?
+  opciones:
+  - id: a
+    texto: Un mensaje de texto más detallado
+  - id: b
+    texto: Devolver un código numérico
+  - id: c
+    texto: Capturar el error dentro y no lanzar nada
+  - id: d
+    texto: Excepciones propias con nombre y datos para cada situación del negocio
+  correctas:
+  - d
+  explicacion: Una excepción con nombre dice qué pasó y puede llevar los datos para tratarlo.
+  distractores:
+    a: Quien llama tendría que analizar el texto.
+    b: Pierde la información y obliga a comprobar en cada llamada.
+    c: Oculta el fallo.
+  referencia: https://dev.java/learn/exceptions/
+- id: D3-020
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un lector de ficheros en Python captura ValueError al convertir datos y lanza ErrorFormato, pero en los registros
+    solo aparece ErrorFormato sin saber qué línea falló. ¿Qué cambio lo arregla?
+  opciones:
+  - id: a
+    texto: Lanzar ErrorFormato(...) from e para conservar la causa
+  - id: b
+    texto: Capturar Exception en lugar de ValueError
+  - id: c
+    texto: Imprimir el error y continuar
+  - id: d
+    texto: Quitar la excepción propia
+  correctas:
+  - a
+  explicacion: La causa queda en __cause__ y la traza muestra el ValueError original.
+  distractores:
+    b: Captura de más sin conservar la causa.
+    c: Oculta el fallo.
+    d: Pierde el nombre de dominio.
+  referencia: https://docs.python.org/3/tutorial/errors.html
+- id: D3-021
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una biblioteca Java declara throws ConfigException (comprobada) en un método que solo falla si el programador
+    pasa una clave mal escrita. Los usuarios llenan su código de catch vacíos. ¿Qué cambio es el adecuado?
+  opciones:
+  - id: a
+    texto: Declarar throws Exception
+  - id: b
+    texto: Hacer ConfigException no comprobada, heredando de RuntimeException
+  - id: c
+    texto: Envolverla en otra comprobada
+  - id: d
+    texto: Devolver null si falla
+  correctas:
+  - b
+  explicacion: Es un error de programación con el que quien llama no puede hacer nada útil.
+  distractores:
+    a: Empeora el problema.
+    c: Sigue obligando a capturarla.
+    d: Oculta el error.
+  referencia: https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html
+- id: D3-022
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo migra a Python un servicio Java con varias excepciones comprobadas. ¿Qué deben hacer para mantener
+    el contrato?
+  opciones:
+  - id: a
+    texto: Declararlas en las anotaciones de tipo
+  - id: b
+    texto: Usar un decorador throws
+  - id: c
+    texto: Documentar en la docstring qué excepciones lanza cada método y probarlas
+  - id: d
+    texto: Capturarlas todas dentro de cada método
+  correctas:
+  - c
+  explicacion: Python no obliga a capturar nada; el contrato se documenta y se comprueba con pruebas.
+  distractores:
+    a: Las anotaciones no expresan excepciones.
+    b: No existe en el lenguaje.
+    d: Las ocultaría.
+  referencia: https://docs.python.org/3/tutorial/errors.html
+- id: D3-023
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una clase Conexion de Java se cierra con close() al final del método, pero si hay una excepción a mitad la conexión
+    queda abierta y el servidor se queda sin conexiones. ¿Qué es lo MÁS adecuado?
+  opciones:
+  - id: a
+    texto: Llamar a close() también en cada catch
+  - id: b
+    texto: Confiar en la recolección de basura
+  - id: c
+    texto: Abrir más conexiones
+  - id: d
+    texto: Que Conexion implemente AutoCloseable y usarla en try-with-resources
+  correctas:
+  - d
+  explicacion: El cierre queda garantizado haya error o no.
+  distractores:
+    a: Es fácil olvidar un camino.
+    b: No se sabe cuándo pasará.
+    c: No arregla la fuga.
+  referencia: https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html
+- id: D3-024
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Python, un gestor de contexto devuelve True en __exit__ y los errores de la base de datos desaparecen sin
+    rastro. ¿Por qué?
+  opciones:
+  - id: a
+    texto: Devolver True en __exit__ suprime la excepción
+  - id: b
+    texto: with no deja pasar excepciones
+  - id: c
+    texto: __enter__ las captura
+  - id: d
+    texto: La base de datos no lanza excepciones
+  correctas:
+  - a
+  explicacion: Para que la excepción siga su camino, __exit__ debe devolver None o False.
+  distractores:
+    b: Las deja pasar si __exit__ no las suprime.
+    c: No interviene.
+    d: Las lanza; se están suprimiendo.
+  referencia: https://docs.python.org/3/reference/datamodel.html#context-managers

@@ -1,0 +1,259 @@
+- id: R32-001
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué combinación de cohesión y acoplamiento se busca en un diseño?
+  opciones:
+  - id: a
+    texto: Baja cohesión y bajo acoplamiento
+  - id: b
+    texto: Alta cohesión y alto acoplamiento
+  - id: c
+    texto: Alta cohesión y bajo acoplamiento
+  - id: d
+    texto: Baja cohesión y alto acoplamiento
+  correctas:
+  - c
+  explicacion: Cada clase con un propósito claro y pocas dependencias de los detalles de otras.
+  distractores:
+    a: Clases que mezclan responsabilidades acaban dependiendo de mucho.
+    b: Cada cambio se propagaría a muchas clases.
+    d: 'Es el peor caso: clases que lo hacen todo y dependen de todo.'
+  referencia: https://dev.java/learn/oop/
+- id: R32-002
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Los métodos de una clase se reparten en dos grupos que no comparten atributos. ¿Qué indica?
+  opciones:
+  - id: a
+    texto: Alta cohesión
+  - id: b
+    texto: Bajo acoplamiento
+  - id: c
+    texto: Un buen uso de la herencia
+  - id: d
+    texto: 'Baja cohesión: probablemente son dos clases'
+  correctas:
+  - d
+  explicacion: Cada grupo trabaja con sus propios datos; se pueden separar.
+  distractores:
+    a: Es lo contrario.
+    b: Habla de la relación entre clases, no de dentro.
+    c: No tiene relación.
+  referencia: https://dev.java/learn/oop/
+- id: R32-003
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿De qué conviene depender para reducir el acoplamiento?
+  opciones:
+  - id: a
+    texto: 'De lo estable: interfaces y objetos de valor'
+  - id: b
+    texto: De las clases concretas con más lógica
+  - id: c
+    texto: De variables globales
+  - id: d
+    texto: De todo lo posible, para reutilizar
+  correctas:
+  - a
+  explicacion: Depender de contratos estables limita el efecto de los cambios.
+  distractores:
+    b: Son las que más cambian.
+    c: Aumentan el acoplamiento.
+    d: Más dependencias, más acoplamiento.
+  referencia: https://dev.java/learn/oop/
+- id: R32-004
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué dice la ley de Deméter?
+  opciones:
+  - id: a
+    texto: Un método no puede tener más de un parámetro
+  - id: b
+    texto: Un método solo habla con su objeto, sus atributos, sus parámetros y lo que crea
+  - id: c
+    texto: Las clases no pueden tener más de tres atributos
+  - id: d
+    texto: Hay que usar getters para cada atributo
+  correctas:
+  - b
+  explicacion: No envía mensajes a los objetos que estos le devuelven. Se resume como «un solo punto».
+  distractores:
+    a: No limita parámetros.
+    c: No limita atributos.
+    d: Es casi lo contrario.
+  referencia: https://dev.java/learn/oop/
+- id: R32-005
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué propone «pide, no preguntes»?
+  opciones:
+  - id: a
+    texto: Leer los datos del objeto y decidir fuera
+  - id: b
+    texto: No hacer preguntas en los métodos booleanos
+  - id: c
+    texto: Pedir al objeto que tiene los datos que haga el trabajo o responda la pregunta concreta
+  - id: d
+    texto: Usar excepciones en lugar de valores de retorno
+  correctas:
+  - c
+  explicacion: Así la decisión vive junto a los datos y no se reparte por el código que los lee.
+  distractores:
+    a: Es lo que se quiere evitar.
+    b: Los métodos de consulta concretos están bien.
+    d: No tiene relación.
+  referencia: https://dev.java/learn/oop/
+- id: R32-006
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿En qué caso una cadena de llamadas no incumple el espíritu de Deméter?
+  opciones:
+  - id: a
+    texto: En pedido.getCliente().getDireccion().getCiudad()
+  - id: b
+    texto: Cuando la cadena es muy larga
+  - id: c
+    texto: Cuando los atributos son públicos
+  - id: d
+    texto: En una API fluida pensada para encadenar, como stream().filter().map()
+  correctas:
+  - d
+  explicacion: Cada llamada devuelve objetos del mismo vocabulario; no acopla con estructuras internas.
+  distractores:
+    a: Es el ejemplo típico que la incumple.
+    b: La longitud no la justifica.
+    c: Empeora el acoplamiento.
+  referencia: https://dev.java/learn/oop/
+- id: R32-007
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.3
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada principio SOLID con su idea.
+  prompts:
+  - id: '1'
+    texto: Responsabilidad única
+  - id: '2'
+    texto: Abierto/cerrado
+  - id: '3'
+    texto: Sustitución de Liskov
+  - id: '4'
+    texto: Segregación de interfaces
+  - id: '5'
+    texto: Inversión de dependencias
+  opciones:
+  - id: a
+    texto: Los subtipos sustituyen al tipo base
+  - id: b
+    texto: Ampliar sin modificar
+  - id: c
+    texto: Interfaces pequeñas
+  - id: d
+    texto: Un solo motivo para cambiar
+  - id: e
+    texto: Depender de abstracciones
+  correctas:
+  - - '1'
+    - d
+  - - '2'
+    - b
+  - - '3'
+    - a
+  - - '4'
+    - c
+  - - '5'
+    - e
+  explicacion: Los cinco persiguen alta cohesión y bajo acoplamiento.
+  referencia: https://dev.java/learn/oop/
+- id: R32-008
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El Avisador depende de la interfaz Canal y recibe los canales en el constructor. ¿Qué principio ilustra sobre
+    todo?
+  opciones:
+  - id: a
+    texto: Inversión de dependencias
+  - id: b
+    texto: Responsabilidad única
+  - id: c
+    texto: Sustitución de Liskov
+  - id: d
+    texto: Segregación de interfaces
+  correctas:
+  - a
+  explicacion: Lo importante (el avisador) depende de una abstracción, y los detalles (correo, SMS) se le pasan desde fuera.
+  distractores:
+    b: No es el foco del ejemplo.
+    c: Habla de subtipos, no de dependencias.
+    d: Canal ya es pequeña, pero no es lo que ilustra.
+  referencia: https://dev.java/learn/interfaces/
+- id: R32-009
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cuándo conviene aplicar un principio SOLID?
+  opciones:
+  - id: a
+    texto: Desde la primera línea, en cada clase
+  - id: b
+    texto: Cuando aparece el coste de no hacerlo
+  - id: c
+    texto: Solo en proyectos de Java
+  - id: d
+    texto: Solo al final del proyecto
+  correctas:
+  - b
+  explicacion: 'Son heurísticas: aplicadas de más producen abstracciones sin propósito.'
+  distractores:
+    a: Lleva a interfaces y capas innecesarias.
+    c: Valen para cualquier lenguaje orientado a objetos.
+    d: Se aplican cuando hacen falta, no en una fase.
+  referencia: https://dev.java/learn/oop/
+- id: R32-010
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué nombre de clase suele indicar baja cohesión?
+  opciones:
+  - id: a
+    texto: Pedido
+  - id: b
+    texto: LineaDePedido
+  - id: c
+    texto: GestorDePedidosYFacturasYCorreos
+  - id: d
+    texto: Dinero
+  correctas:
+  - c
+  explicacion: Los nombres con «y» o los «Gestor» genéricos suelen reunir varias responsabilidades.
+  distractores:
+    a: Un nombre de concepto concreto.
+    b: Un nombre concreto y acotado.
+    d: Un objeto de valor bien delimitado.
+  referencia: https://dev.java/learn/oop/

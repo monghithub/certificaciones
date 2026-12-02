@@ -13,10 +13,18 @@ CURSO = PRACTICAS.parent
 MARCA = re.compile(r"(\[//\]: # \(practica:([\w-]+)\)\n)(.*?)(\[//\]: # \(/practica\))", re.S)
 
 
+def _ficheros(d: Path, patron: str, comentario: str) -> str:
+    """El código de la práctica; si hay varios ficheros, todos, cada uno precedido de su nombre."""
+    ficheros = sorted(d.glob(patron))
+    if len(ficheros) == 1:
+        return ficheros[0].read_text(encoding="utf8").rstrip()
+    return "\n\n".join(f"{comentario} ---- {f.name} ----\n" + f.read_text(encoding="utf8").rstrip() for f in ficheros)
+
+
 def bloque(nombre: str) -> str:
     d = PRACTICAS / nombre
-    java = (d / "Main.java").read_text(encoding="utf8").rstrip()
-    python = (d / "main.py").read_text(encoding="utf8").rstrip()
+    java = _ficheros(d, "*.java", "//")
+    python = _ficheros(d, "*.py", "#")
     codigo = f"\n```java pestaña\n{java}\n```\n\n```python pestaña\n{python}\n```\n\n"
     if (d / "salida.txt").exists():
         salida = (d / "salida.txt").read_text(encoding="utf8").rstrip()

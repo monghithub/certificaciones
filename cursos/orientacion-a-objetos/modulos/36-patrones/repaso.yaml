@@ -1,0 +1,250 @@
+- id: R36-001
+  dominio: 3
+  tarea: '3.6'
+  objetivo: 3.6.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué resuelve el patrón estrategia?
+  opciones:
+  - id: a
+    texto: Elegir al ejecutar entre varios algoritmos intercambiables
+  - id: b
+    texto: Crear objetos complejos paso a paso
+  - id: c
+    texto: Avisar a varios objetos de un evento
+  - id: d
+    texto: Adaptar una interfaz ajena
+  correctas:
+  - a
+  explicacion: Cada algoritmo cumple una interfaz común y quien lo usa recibe el que toque.
+  distractores:
+    b: Es el patrón constructor.
+    c: Es el observador.
+    d: Es el adaptador.
+  referencia: https://dev.java/learn/interfaces/
+- id: R36-002
+  dominio: 3
+  tarea: '3.6'
+  objetivo: 3.6.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué diferencia hay entre estrategia y método plantilla?
+  opciones:
+  - id: a
+    texto: Son el mismo patrón
+  - id: b
+    texto: Estrategia compone un objeto; plantilla hereda y sobrescribe un paso
+  - id: c
+    texto: Plantilla usa interfaces y estrategia clases abstractas
+  - id: d
+    texto: Estrategia solo existe en Python
+  correctas:
+  - b
+  explicacion: La estrategia se elige al ejecutar; la plantilla, al escribir la subclase.
+  distractores:
+    a: Resuelven problemas parecidos con mecanismos distintos.
+    c: Es al revés.
+    d: Existe en los dos.
+  referencia: https://dev.java/learn/inheritance/abstract-classes/
+- id: R36-003
+  dominio: 3
+  tarea: '3.6'
+  objetivo: 3.6.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Si una estrategia no tiene estado, ¿qué basta en Java y Python?
+  opciones:
+  - id: a
+    texto: Una clase abstracta
+  - id: b
+    texto: Un singleton
+  - id: c
+    texto: Una función o lambda
+  - id: d
+    texto: Una excepción
+  correctas:
+  - c
+  explicacion: Es el mismo patrón con menos ceremonia.
+  distractores:
+    a: Es más de lo necesario.
+    b: No hace falta.
+    d: No tiene relación.
+  referencia: https://dev.java/learn/interfaces/
+- id: R36-004
+  dominio: 3
+  tarea: '3.6'
+  objetivo: 3.6.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué hace el patrón fábrica?
+  opciones:
+  - id: a
+    texto: Copia objetos existentes
+  - id: b
+    texto: Envuelve objetos para añadir comportamiento
+  - id: c
+    texto: Construye objetos paso a paso
+  - id: d
+    texto: Aparta la decisión de qué clase concreta crear
+  correctas:
+  - d
+  explicacion: Quien pide el objeto solo conoce la interfaz.
+  distractores:
+    a: Es otro patrón (prototipo).
+    b: Es el decorador.
+    c: Es el constructor.
+  referencia: https://dev.java/learn/interfaces/
+- id: R36-005
+  dominio: 3
+  tarea: '3.6'
+  objetivo: 3.6.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué el patrón constructor (builder) casi nunca hace falta en Python?
+  opciones:
+  - id: a
+    texto: Por los argumentos con nombre y los valores por defecto
+  - id: b
+    texto: Porque Python no tiene constructores
+  - id: c
+    texto: Porque Python no permite objetos inmutables
+  - id: d
+    texto: Porque está prohibido en PEP 8
+  correctas:
+  - a
+  explicacion: Correo(para=..., asunto=..., urgente=True) ya es legible y admite opcionales.
+  distractores:
+    b: Tiene __init__.
+    c: Los permite, con dataclass(frozen=True).
+    d: PEP 8 no lo menciona.
+  referencia: https://docs.python.org/3/tutorial/controlflow.html#keyword-arguments
+- id: R36-006
+  dominio: 3
+  tarea: '3.6'
+  objetivo: 3.6.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En un builder de Java, ¿por qué cada método devuelve this?
+  opciones:
+  - id: a
+    texto: Para que el objeto sea inmutable
+  - id: b
+    texto: Para poder encadenar las llamadas
+  - id: c
+    texto: Para validar los datos
+  - id: d
+    texto: Porque lo exige el compilador
+  correctas:
+  - b
+  explicacion: Correo.para(...).asunto(...).urgente().construir().
+  distractores:
+    a: La inmutabilidad la da el objeto construido.
+    c: La validación va en construir().
+    d: Es una decisión de diseño.
+  referencia: https://dev.java/learn/oop/
+- id: R36-007
+  dominio: 3
+  tarea: '3.6'
+  objetivo: 3.6.3
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada patrón con lo que hace.
+  prompts:
+  - id: '1'
+    texto: Observador
+  - id: '2'
+    texto: Decorador
+  - id: '3'
+    texto: Adaptador
+  opciones:
+  - id: a
+    texto: Hace que una clase ajena cumpla tu interfaz
+  - id: b
+    texto: Avisa a sus suscriptores de un evento
+  - id: c
+    texto: Fábrica
+  - id: d
+    texto: Envuelve un objeto para añadir comportamiento
+  correctas:
+  - - '1'
+    - b
+  - - '2'
+    - d
+  - - '3'
+    - a
+  explicacion: Los tres se apoyan en composición e interfaces.
+  distractores:
+    c: Decide qué clase crear; no corresponde a ninguna descripción.
+  referencia: https://dev.java/learn/interfaces/
+- id: R36-008
+  dominio: 3
+  tarea: '3.6'
+  objetivo: 3.6.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Son lo mismo el patrón decorador y los decoradores de Python (@)?
+  opciones:
+  - id: a
+    texto: Sí, son exactamente lo mismo
+  - id: b
+    texto: Los de Python solo sirven para propiedades
+  - id: c
+    texto: 'No: los de Python son una construcción del lenguaje; comparten la idea de envolver'
+  - id: d
+    texto: El patrón no existe en Python
+  correctas:
+  - c
+  explicacion: El patrón envuelve objetos con la misma interfaz; @ envuelve funciones o clases al definirlas.
+  distractores:
+    a: Se parecen en la idea, pero no son el patrón.
+    b: Sirven para muchas cosas.
+    d: Existe y se usa.
+  referencia: https://docs.python.org/3/glossary.html#term-decorator
+- id: R36-009
+  dominio: 3
+  tarea: '3.6'
+  objetivo: 3.6.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué riesgo tiene el patrón observador?
+  opciones:
+  - id: a
+    texto: Que el emisor conoce a cada suscriptor concreto
+  - id: b
+    texto: Que no admite más de un suscriptor
+  - id: c
+    texto: Que obliga a usar herencia
+  - id: d
+    texto: Un suscriptor que falla puede impedir que avisen los siguientes
+  correctas:
+  - d
+  explicacion: Además, un suscriptor que no se da de baja mantiene vivo su objeto.
+  distractores:
+    a: Precisamente no los conoce.
+    b: Admite varios.
+    c: Se basa en interfaces.
+  referencia: https://dev.java/learn/interfaces/
+- id: R36-010
+  dominio: 3
+  tarea: '3.6'
+  objetivo: 3.6.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es un patrón de diseño?
+  opciones:
+  - id: a
+    texto: Una solución con nombre para un problema de diseño que se repite
+  - id: b
+    texto: Una biblioteca que hay que instalar
+  - id: c
+    texto: Una regla obligatoria del lenguaje
+  - id: d
+    texto: Un tipo de diagrama UML
+  correctas:
+  - a
+  explicacion: Se adapta al caso; no es código para copiar.
+  distractores:
+    b: No es código listo para usar.
+    c: Es opcional.
+    d: No es una notación.
+  referencia: https://dev.java/learn/oop/

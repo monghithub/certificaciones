@@ -2,7 +2,7 @@
 
 Términos del curso en orden alfabético, con sus variantes en inglés y en español. **Fichero generado** con `python scripts/generar_glosario.py` a partir de `glosario.yaml`: no lo edites a mano; edita el YAML y vuelve a generarlo. Los servicios se ordenan sin los prefijos «Amazon» y «AWS» (Amazon S3 aparece en la S).
 
-Total: 41 términos.
+Total: 66 términos.
 
 ## Símbolos
 
@@ -11,6 +11,8 @@ Total: 41 términos.
 
 ## A
 
+- **Acoplamiento**. *Métrica.* Grado en que una clase depende de los detalles de otras. Con bajo acoplamiento, cambiar una clase obliga a tocar pocas más.
+  - Referencia: <https://dev.java/learn/oop/>
 - **Agregación**. *Concepto.* Asociación de tipo «todo-parte» en la que las partes existen por su cuenta y pueden pertenecer a varios todos, como un equipo y sus miembros.
   - Referencia: <https://dev.java/learn/classes-objects/creating-classes/>
 - **Alias de referencias**. *Concepto.* Situación en la que dos variables apuntan al mismo objeto. Un cambio hecho a través de una se ve desde la otra.
@@ -20,6 +22,11 @@ Total: 41 términos.
 - **Atributo** (atributos, campo, campos). *Concepto.* Variable que pertenece a un objeto y guarda parte de su estado. En Java se llama campo (*field*); en Python, atributo de instancia.
   - Referencia: <https://dev.java/learn/classes-objects/creating-classes/>
 
+## B
+
+- **Borrado de tipos** (type erasure). *Concepto.* En Java, el compilador comprueba los parámetros de tipo y después los elimina: en ejecución, Pila<String> y Pila<Integer> son la misma clase.
+  - Referencia: <https://docs.oracle.com/javase/tutorial/java/generics/erasure.html>
+
 ## C
 
 - **Clase** (clases). *Concepto.* Definición de un tipo de objeto, con sus atributos y métodos. A partir de una clase se crean tantas instancias como haga falta.
@@ -28,6 +35,8 @@ Total: 41 términos.
   - Usar cuando: Varias subclases comparten código y solo difieren en algunos pasos.
   - No usar cuando: Solo quieres fijar un contrato sin código común; usa una interfaz o un protocolo.
   - Referencia: <https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html>
+- **Cohesión**. *Métrica.* Grado en que lo que hay dentro de una clase trabaja junto con un mismo propósito. Alta cohesión: sus métodos usan sus atributos y cambian por el mismo motivo.
+  - Referencia: <https://dev.java/learn/oop/>
 - **Comportamiento de un objeto**. *Concepto.* Lo que un objeto sabe hacer, expresado en sus métodos. Puede consultar o cambiar su estado y pedir cosas a otros objetos.
   - Referencia: <https://docs.oracle.com/javase/tutorial/java/concepts/object.html>
 - **Composición**. *Concepto.* Relación «todo-parte» fuerte en la que el todo crea y posee sus partes, que no tienen sentido fuera de él, como un pedido y sus líneas.
@@ -36,15 +45,35 @@ Total: 41 términos.
   - Referencia: <https://dev.java/learn/classes-objects/creating-classes/>
 - **Constructor** (constructores). *Concepto.* Código que se ejecuta al crear un objeto para darle un estado inicial válido. En Java tiene el nombre de la clase; en Python es el método `\_\_init\_\_`.
   - Referencia: <https://dev.java/learn/classes-objects/calling-methods-constructors/>
+- **Copia defensiva** (copias defensivas). *Técnica.* Copiar un objeto mutable al recibirlo o al devolverlo, para que nadie de fuera pueda cambiar el estado interno a través de una referencia compartida.
+  - Usar cuando: Un objeto recibe o expone listas, fechas u otros objetos mutables.
+  - No usar cuando: Lo recibido ya es inmutable (List.copyOf, tuple, frozenset); copiarlo no aporta.
+  - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html>
 
 ## D
 
+- **dataclass** (dataclasses). *Concepto.* Decorador de Python que genera \_\_init\_\_, \_\_repr\_\_ y \_\_eq\_\_ a partir de los atributos anotados. Con frozen=True impide asignar y genera \_\_hash\_\_.
+  - Usar cuando: Clases que sobre todo guardan datos.
+  - No usar cuando: La clase tiene reglas complejas de construcción o mucho comportamiento; escríbela a mano.
+  - Referencia: <https://docs.python.org/3/library/dataclasses.html>
+- **Decorador (patrón)** (patrón decorador). *Técnica.* Patrón que añade comportamiento a un objeto envolviéndolo en otro con la misma interfaz. No confundir con los decoradores de Python (@), aunque se parecen en la idea.
+  - Usar cuando: Quieres combinar comportamientos opcionales sin crear una subclase por combinación.
+  - No usar cuando: Solo hay una variante; añádela a la clase.
+  - Referencia: <https://dev.java/learn/interfaces/>
+- **Delegación** (delegar). *Técnica.* Reutilizar comportamiento guardando un objeto y pasándole el trabajo, en lugar de heredar de su clase. Es la forma habitual de composición.
+  - Usar cuando: Quieres reutilizar parte del comportamiento de otra clase sin aceptar toda su interfaz.
+  - No usar cuando: El objeto es de verdad un caso particular del otro y debe poder usarse en su lugar; hereda.
+  - Referencia: <https://dev.java/learn/inheritance/>
 - **Depurador** (depuradores). *Técnica.* Herramienta que detiene un programa en un punto (punto de ruptura) para inspeccionar variables y avanzar paso a paso. Python incluye `pdb`; Java, `jdb`, y los IDE ofrecen el suyo.
   - Usar cuando: El estado de un objeto no es el que esperas y no sabes en qué paso cambia.
   - No usar cuando: Basta ver un valor una vez; un `print` o un registro es más rápido.
   - Referencia: <https://docs.python.org/3/library/pdb.html>
 - **Despacho dinámico**. *Concepto.* Elección, al ejecutar, del método que corresponde a la clase real del objeto que recibe el mensaje, no al tipo declarado de la variable.
   - Referencia: <https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html>
+- **Doble de prueba** (dobles de prueba, canal falso). *Técnica.* Objeto que sustituye a una dependencia real en una prueba (por ejemplo, un canal que guarda los mensajes en lugar de enviarlos).
+  - Usar cuando: La dependencia es lenta, tiene efectos externos o es difícil de preparar.
+  - No usar cuando: La dependencia es un objeto de valor o rápida y sin efectos; usa la real.
+  - Referencia: <https://docs.python.org/3/library/unittest.mock.html>
 - **Duck typing**. *Concepto.* Estilo de Python en el que importa si un objeto tiene los métodos que se usan, no de qué clase es: «si camina como un pato y grazna como un pato, es un pato».
   - Referencia: <https://docs.python.org/3/glossary.html#term-duck-typing>
 
@@ -54,10 +83,30 @@ Total: 41 términos.
   - Usar cuando: El objeto tiene reglas sobre sus datos (invariantes) que nadie de fuera debe poder saltarse.
   - No usar cuando: Es un simple contenedor de datos sin reglas; usa un record o una dataclass.
   - Referencia: <https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html>
+- **Entidad** (entidades). *Concepto.* Objeto con identidad que se mantiene aunque cambien sus datos, como un cliente o un pedido. Se compara por su identificador, no por sus valores.
+  - Referencia: <https://dev.java/learn/records/>
 - **equals y hashCode** (equals, hashCode). *Concepto.* Métodos de Object en Java que definen la igualdad de valor y el número para tablas hash. Si dos objetos son iguales según equals, deben dar el mismo hashCode.
   - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html>
 - **Estado de un objeto**. *Concepto.* Valores de los atributos de un objeto en un momento dado. Cambia cuando el objeto ejecuta métodos que lo modifican.
   - Referencia: <https://docs.oracle.com/javase/tutorial/java/concepts/object.html>
+- **Estrategia** (patrón estrategia). *Técnica.* Patrón que encapsula un algoritmo intercambiable detrás de una interfaz, para elegir cuál usar sin cambiar a quien lo usa.
+  - Usar cuando: Hay varias formas de hacer lo mismo y se elige al ejecutar.
+  - No usar cuando: Solo hay una forma y no se prevé otra; una función basta.
+  - Referencia: <https://dev.java/learn/interfaces/>
+- **Excepción comprobada** (excepciones comprobadas, checked exception). *Concepto.* En Java, excepción que el compilador obliga a capturar o declarar con throws (subclases de Exception que no lo son de RuntimeException). Python no tiene esta distinción.
+  - Referencia: <https://dev.java/learn/exceptions/>
+
+## F
+
+- **Fábrica** (patrón fábrica, método de fábrica). *Técnica.* Patrón que aparta la decisión de qué clase concreta crear: quien pide el objeto no usa new ni conoce la clase.
+  - Usar cuando: La clase concreta depende de datos (una configuración, un nombre).
+  - No usar cuando: Siempre se crea la misma clase; un constructor basta.
+  - Referencia: <https://dev.java/learn/interfaces/>
+
+## G
+
+- **Genéricos** (genérico, genérica, parámetro de tipo). *Concepto.* Clases y métodos con parámetros de tipo (Pila<T>, Pila[T]) que trabajan con cualquier tipo manteniendo la comprobación de tipos.
+  - Referencia: <https://dev.java/learn/generics/>
 
 ## H
 
@@ -65,11 +114,17 @@ Total: 41 términos.
   - Usar cuando: La subclase es de verdad un caso particular de la superclase y puede usarse en su lugar.
   - No usar cuando: Solo quieres reutilizar código; usa composición.
   - Referencia: <https://dev.java/learn/inheritance/>
+- **Herencia frágil**. *Concepto.* Problema de heredar de una clase cuyo funcionamiento interno no controlas: un cambio o un detalle de la superclase rompe la subclase, como un método masivo que no pasa por el que sobrescribiste.
+  - Referencia: <https://dev.java/learn/inheritance/>
 
 ## I
 
 - **Identidad de un objeto**. *Concepto.* Propiedad por la que un objeto es distinto de cualquier otro aunque tengan el mismo estado. Se compara con `==` en Java y con `is` en Python.
   - Referencia: <https://docs.python.org/3/reference/datamodel.html#objects-values-and-types>
+- **Inmutabilidad** (inmutable, inmutables). *Concepto.* Propiedad de un objeto cuyo estado no cambia después de construirlo. Para «cambiarlo» se crea otro objeto con los valores nuevos.
+  - Usar cuando: El objeto representa un valor, se comparte entre partes del programa o se usa como clave.
+  - No usar cuando: El objeto debe evolucionar con identidad propia (una cuenta, un pedido); usa una entidad con métodos que validen.
+  - Referencia: <https://dev.java/learn/records/>
 - **Instancia** (instancias). *Concepto.* Objeto concreto creado a partir de una clase. Cada instancia tiene su propio estado.
   - Referencia: <https://docs.python.org/3/tutorial/classes.html#instance-objects>
 - **Interfaz** (interfaces, interface). *Concepto.* Contrato que enumera métodos sin fijar cómo se hacen. Una clase de Java declara que lo cumple con implements y puede cumplir varios.
@@ -78,6 +133,17 @@ Total: 41 términos.
   - Referencia: <https://dev.java/learn/interfaces/>
 - **Invariante** (invariantes). *Concepto.* Condición que el estado de un objeto cumple siempre que se observa desde fuera, como «el saldo nunca es negativo». La comprueban el constructor y los métodos que cambian el estado.
   - Referencia: <https://dev.java/learn/classes-objects/creating-classes/>
+- **Inyección de dependencias**. *Técnica.* Dar a un objeto sus dependencias desde fuera (normalmente en el constructor) en lugar de que las cree él, para poder cambiarlas, también en las pruebas.
+  - Usar cuando: Una clase necesita colaboradores que pueden cambiar o que hay que sustituir al probar.
+  - No usar cuando: La dependencia es un detalle interno que nunca cambia, como una lista propia.
+  - Referencia: <https://dev.java/learn/interfaces/>
+
+## L
+
+- **Ley de Deméter** (Deméter). *Técnica.* Regla de diseño: un método solo habla con su propio objeto, sus atributos, sus parámetros y los objetos que crea, no con los objetos que estos devuelven (evita cadenas como a.b().c().d()).
+  - Usar cuando: Una cadena de llamadas atraviesa varios objetos para llegar a un dato.
+  - No usar cuando: La cadena recorre objetos de valor o una API fluida pensada para encadenar; no hay acoplamiento que evitar.
+  - Referencia: <https://dev.java/learn/oop/>
 
 ## M
 
@@ -101,9 +167,19 @@ Total: 41 términos.
 
 - **Objeto** (objetos). *Concepto.* Unidad del programa con estado (sus datos), comportamiento (lo que sabe hacer) e identidad (es ese y no otro, aunque haya otro igual).
   - Referencia: <https://docs.oracle.com/javase/tutorial/java/concepts/object.html>
+- **Objeto de valor** (objetos de valor, value object). *Concepto.* Objeto definido solo por sus valores, sin identidad propia: dos objetos de 5 € son intercambiables. Suele ser inmutable y comparar por valor.
+  - Referencia: <https://dev.java/learn/records/>
+- **Observador** (patrón observador). *Técnica.* Patrón en el que un objeto avisa a sus suscriptores cuando ocurre algo, sin conocerlos.
+  - Usar cuando: Varias partes deben reaccionar a un evento sin que el emisor dependa de ellas.
+  - No usar cuando: Hay un único receptor fijo; una llamada directa es más clara.
+  - Referencia: <https://dev.java/learn/interfaces/>
 
 ## P
 
+- **Patrón de diseño** (patrones de diseño, patrón). *Técnica.* Solución con nombre para un problema de diseño que se repite, descrita de forma que se pueda adaptar. El catálogo clásico es el de Gamma, Helm, Johnson y Vlissides (1994).
+  - Referencia: <https://dev.java/learn/oop/>
+- **Pide, no preguntes** (Tell, don't ask). *Técnica.* Idea de diseño: en lugar de pedir datos a un objeto para decidir fuera, pídele que haga el trabajo o que responda la pregunta concreta, porque tiene los datos.
+  - Referencia: <https://dev.java/learn/oop/>
 - **Polimorfismo**. *Concepto.* Capacidad de tratar objetos de clases distintas a través de una misma interfaz, de modo que cada uno responde al mensaje a su manera.
   - Referencia: <https://dev.java/learn/inheritance/polymorphism/>
 - **Programación estructurada**. *Técnica.* Estilo que organiza el programa en secuencias, condiciones, bucles y funciones, con los datos separados del código que los usa.
@@ -120,9 +196,15 @@ Total: 41 términos.
   - Referencia: <https://docs.python.org/3/library/functions.html#property>
 - **Protocolo de Python** (Protocol, protocolos). *Concepto.* Clase de typing.Protocol que describe los métodos que debe tener un objeto. Cualquier clase con esos métodos lo cumple sin declararlo (subtipado estructural).
   - Referencia: <https://peps.python.org/pep-0544/>
+- **Prueba unitaria** (pruebas unitarias). *Técnica.* Prueba automática de una clase o un método aislados, rápida y sin dependencias externas. En Java se suele escribir con JUnit; en Python, con unittest o pytest.
+  - Referencia: <https://docs.junit.org/current/user-guide/>
 
 ## R
 
+- **record** (records). *Concepto.* Clase de Java (desde Java 16) para datos inmutables: declara sus componentes y el compilador genera constructor, accesores, equals, hashCode y toString.
+  - Usar cuando: Modelas un objeto de valor o datos que viajan entre capas.
+  - No usar cuando: Necesitas estado que cambie o herencia de implementación; usa una clase normal.
+  - Referencia: <https://dev.java/learn/records/>
 - **Referencia** (referencias). *Concepto.* Valor que señala a un objeto. Una variable de tipo objeto guarda una referencia, no el objeto, así que asignarla a otra variable no copia el objeto.
   - Referencia: <https://dev.java/learn/classes-objects/creating-objects/>
 - **Representación textual** (toString, \_\_repr\_\_, \_\_str\_\_). *Concepto.* Texto que describe un objeto. En Java lo da toString(); en Python, \_\_repr\_\_ (para programadores) y \_\_str\_\_ (para usuarios; si falta, se usa \_\_repr\_\_).
@@ -134,6 +216,8 @@ Total: 41 términos.
   - Referencia: <https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html>
 - **Sobrescritura** (sobrescribir, override). *Técnica.* Redefinir en una subclase un método heredado con la misma firma para cambiar su comportamiento. En Java se marca con @Override.
   - Referencia: <https://docs.oracle.com/javase/tutorial/java/IandI/override.html>
+- **SOLID**. *Técnica.* Cinco principios de diseño orientado a objetos: responsabilidad única, abierto/cerrado, sustitución de Liskov, segregación de interfaces e inversión de dependencias. Se tratan a fondo en «Informática Básica».
+  - Referencia: <https://dev.java/learn/oop/>
 - **super**. *Concepto.* Forma de llamar desde una subclase al constructor o a un método de su superclase. En Java, super(...) y super.metodo(); en Python, super().\_\_init\_\_(...) y super().metodo().
   - Referencia: <https://docs.python.org/3/library/functions.html#super>
 - **Superclase** (superclases, clase base, subclase, subclases). *Concepto.* Clase de la que hereda otra (la subclase). En Java se indica con extends; en Python, entre paréntesis tras el nombre de la clase.
@@ -143,6 +227,10 @@ Total: 41 términos.
 
 - **this y self**. *Concepto.* Referencia al objeto que está ejecutando el método. En Java es la palabra reservada `this` y es implícita; en Python es el primer parámetro del método, llamado `self` por convención.
   - Referencia: <https://docs.python.org/3/tutorial/classes.html#random-remarks>
+- **try-with-resources y with** (try-with-resources, gestor de contexto). *Técnica.* Construcciones que cierran un recurso al salir del bloque, haya error o no: try-with-resources con AutoCloseable en Java y with con un gestor de contexto (\_\_enter\_\_ y \_\_exit\_\_) en Python.
+  - Usar cuando: El objeto abre algo que hay que cerrar: ficheros, conexiones, bloqueos.
+  - No usar cuando: El objeto no reserva nada que haya que liberar.
+  - Referencia: <https://docs.python.org/3/reference/datamodel.html#context-managers>
 
 ## U
 

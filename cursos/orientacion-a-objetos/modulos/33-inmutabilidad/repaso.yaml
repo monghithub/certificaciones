@@ -1,0 +1,246 @@
+- id: R33-001
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.1
+  tipo: multiple_response
+  dificultad: baja
+  enunciado: ¿Qué genera el compilador para un record de Java? (elige tres)
+  opciones:
+  - id: a
+    texto: toString
+  - id: b
+    texto: Un constructor sin parámetros obligatorio
+  - id: c
+    texto: Constructor y accesores
+  - id: d
+    texto: Setters para cada componente
+  - id: e
+    texto: equals y hashCode
+  correctas:
+  - a
+  - c
+  - e
+  explicacion: Además, los campos son private final y la clase es final.
+  distractores:
+    b: El constructor recibe los componentes.
+    d: Un record no tiene setters.
+  referencia: https://dev.java/learn/records/
+- id: R33-002
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Dónde se valida un record de Java?
+  opciones:
+  - id: a
+    texto: En un setter
+  - id: b
+    texto: En toString
+  - id: c
+    texto: No se puede validar
+  - id: d
+    texto: En el constructor compacto
+  correctas:
+  - d
+  explicacion: Record Dinero(...) { Dinero { if (...) throw ...; } } valida antes de asignar los campos.
+  distractores:
+    a: No hay setters.
+    b: No es su propósito.
+    c: Sí se puede, en el constructor.
+  referencia: https://openjdk.org/jeps/395
+- id: R33-003
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué pasa al asignar un atributo de una dataclass(frozen=True)?
+  opciones:
+  - id: a
+    texto: Lanza FrozenInstanceError, una subclase de AttributeError
+  - id: b
+    texto: Se asigna sin problema
+  - id: c
+    texto: Lanza TypeError
+  - id: d
+    texto: Crea una copia con el valor nuevo
+  correctas:
+  - a
+  explicacion: frozen=True impide asignar después del __init__ generado.
+  distractores:
+    b: Eso pasa sin frozen=True.
+    c: Es otra excepción.
+    d: No crea nada; lanza la excepción.
+  referencia: https://docs.python.org/3/library/dataclasses.html
+- id: R33-004
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Dónde se valida una dataclass?
+  opciones:
+  - id: a
+    texto: Escribiendo a mano el __init__
+  - id: b
+    texto: En __post_init__
+  - id: c
+    texto: En __repr__
+  - id: d
+    texto: En __hash__
+  correctas:
+  - b
+  explicacion: Se ejecuta justo después del __init__ generado.
+  distractores:
+    a: Se puede, pero __post_init__ conserva el generado.
+    c: No es su propósito.
+    d: No es su propósito.
+  referencia: https://docs.python.org/3/library/dataclasses.html
+- id: R33-005
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es una copia defensiva?
+  opciones:
+  - id: a
+    texto: Una copia de seguridad de la base de datos
+  - id: b
+    texto: Clonar el objeto antes de cada método
+  - id: c
+    texto: Copiar un objeto mutable al recibirlo o devolverlo para no compartir el estado interno
+  - id: d
+    texto: Hacer final cada atributo
+  correctas:
+  - c
+  explicacion: Evita que quien pasó o recibió la referencia cambie el estado del objeto por fuera.
+  distractores:
+    a: No tiene relación.
+    b: Solo se copian las referencias mutables que entran o salen.
+    d: final impide reasignar, no que cambie el contenido.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html
+- id: R33-006
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Java, tras añadir un elemento a la lista original, ¿qué muestra Collections.unmodifiableList(original)?
+  opciones:
+  - id: a
+    texto: La lista sin el elemento nuevo
+  - id: b
+    texto: Lanza una excepción
+  - id: c
+    texto: Una lista vacía
+  - id: d
+    texto: El elemento nuevo, porque es una vista
+  correctas:
+  - d
+  explicacion: La vista impide modificar a través de ella, pero refleja los cambios de la original. List.copyOf no los refleja.
+  distractores:
+    a: Eso hace List.copyOf.
+    b: Leer la vista funciona.
+    c: Muestra los elementos de la original.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collections.html
+- id: R33-007
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué tipo de Python conviene guardar en una dataclass(frozen=True) para que una colección sea de verdad inmutable?
+  opciones:
+  - id: a
+    texto: Una tupla
+  - id: b
+    texto: Una lista
+  - id: c
+    texto: Un diccionario
+  - id: d
+    texto: Un set
+  correctas:
+  - a
+  explicacion: Una lista seguiría pudiendo cambiar por dentro; la tupla no.
+  distractores:
+    b: frozen=True no impide cambiarla por dentro.
+    c: También es mutable.
+    d: Es mutable; frozenset sí serviría.
+  referencia: https://docs.python.org/3/library/dataclasses.html
+- id: R33-008
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.3
+  tipo: multiple_response
+  dificultad: baja
+  enunciado: ¿Cuáles de estos objetos son entidades? (elige dos)
+  opciones:
+  - id: a
+    texto: Dinero
+  - id: b
+    texto: Pedido
+  - id: c
+    texto: Color
+  - id: d
+    texto: Cliente
+  - id: e
+    texto: Dirección
+  correctas:
+  - b
+  - d
+  explicacion: Tienen identidad y ciclo de vida; los demás se definen solo por sus valores.
+  distractores:
+    a: 'Es un objeto de valor: dos importes iguales son intercambiables.'
+    c: Es un objeto de valor definido por sus componentes.
+    e: 'Es un objeto de valor: al mudarse se sustituye por otra.'
+  referencia: https://dev.java/learn/records/
+- id: R33-009
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cómo se comparan dos entidades?
+  opciones:
+  - id: a
+    texto: Por todos sus atributos
+  - id: b
+    texto: Por su identificador
+  - id: c
+    texto: Por su posición en memoria
+  - id: d
+    texto: No se pueden comparar
+  correctas:
+  - b
+  explicacion: Dos clientes llamados Ana son personas distintas; los distingue su id.
+  distractores:
+    a: Así se comparan los valores.
+    c: Eso es la identidad del objeto en el programa, no la de negocio.
+    d: Se comparan por identificador.
+  referencia: https://dev.java/learn/records/
+- id: R33-010
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un cliente se muda. ¿Cómo cambia una entidad con un objeto de valor Direccion?
+  opciones:
+  - id: a
+    texto: Cambiando la calle dentro de la dirección
+  - id: b
+    texto: Creando un cliente nuevo
+  - id: c
+    texto: Sustituyendo la dirección entera por otra
+  - id: d
+    texto: Borrando la dirección
+  correctas:
+  - c
+  explicacion: El valor no cambia; la entidad pasa a apuntar a otro valor.
+  distractores:
+    a: La dirección es inmutable.
+    b: El cliente mantiene su identidad.
+    d: Se sustituye, no se borra.
+  referencia: https://dev.java/learn/records/
