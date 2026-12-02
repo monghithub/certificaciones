@@ -1,0 +1,156 @@
+- id: D1-001
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un programa de domótica guarda el estado de cada luz en un diccionario global y cinco funciones lo modifican.
+    La regla «no encender de día» está copiada en tres funciones y una se quedó sin actualizar. ¿Qué cambio resuelve el problema
+    de raíz?
+  opciones:
+  - id: a
+    texto: Crear un objeto lámpara con un método encender que aplique la regla
+  - id: b
+    texto: Añadir una cuarta copia de la regla
+  - id: c
+    texto: Renombrar el diccionario global
+  - id: d
+    texto: Pasar el diccionario como parámetro a las funciones
+  correctas:
+  - a
+  explicacion: 'La regla debe vivir junto a los datos que protege: si solo la lámpara cambia su estado, la regla está en un
+    sitio.'
+  distractores:
+    b: 'Multiplica el problema: más sitios que mantener.'
+    c: No cambia quién puede modificarlo.
+    d: Las funciones siguen pudiendo cambiar los datos sin la regla.
+  referencia: https://dev.java/learn/oop/
+- id: D1-002
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Hay que escribir un script que lee un CSV, convierte las fechas a otro formato y escribe otro CSV. No hay estado
+    que conservar entre ejecuciones. ¿Qué enfoque es MÁS sencillo?
+  opciones:
+  - id: a
+    texto: Una jerarquía de clases para cada tipo de columna
+  - id: b
+    texto: Unas pocas funciones que transformen cada fila
+  - id: c
+    texto: Un objeto por cada fila con métodos propios
+  - id: d
+    texto: Una clase GestorCsv que lo haga todo
+  correctas:
+  - b
+  explicacion: Sin estado ni reglas que proteger, los objetos añaden estructura sin beneficio.
+  distractores:
+    a: Es diseño de más para una transformación simple.
+    c: No hay comportamiento que justifique objetos.
+    d: Una clase que lo hace todo no aporta frente a funciones.
+  referencia: https://dev.java/learn/oop/
+- id: D1-003
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.2
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: Una aplicación crea dos objetos Cuenta para la misma persona, ambos con saldo 0. ¿Qué afirmaciones son ciertas?
+    (elige dos)
+  opciones:
+  - id: a
+    texto: Comparadas por identidad, son distintas
+  - id: b
+    texto: Comparten el atributo saldo
+  - id: c
+    texto: Son el mismo objeto porque tienen el mismo titular
+  - id: d
+    texto: Ingresar en una no cambia el saldo de la otra
+  - id: e
+    texto: La segunda sustituye a la primera
+  correctas:
+  - a
+  - d
+  explicacion: Cada objeto tiene su estado y su identidad, aunque los valores coincidan.
+  distractores:
+    b: Cada instancia tiene sus propios atributos.
+    c: La identidad no depende del estado.
+    e: Las dos existen a la vez.
+  referencia: https://docs.python.org/3/reference/datamodel.html#objects-values-and-types
+- id: D1-004
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En Python, una función compara dos objetos Pedido con == y devuelve True aunque sean objetos diferentes. El equipo
+    necesita saber si son el MISMO objeto. ¿Qué debe usar?
+  opciones:
+  - id: a
+    texto: a == b
+  - id: b
+    texto: str(a) == str(b)
+  - id: c
+    texto: a is b
+  - id: d
+    texto: type(a) == type(b)
+  correctas:
+  - c
+  explicacion: is compara identidades. == compara valores y la clase puede redefinir qué significa.
+  distractores:
+    a: 'Ya ha dado True con objetos distintos: compara valores.'
+    b: Compara descripciones, no identidades.
+    d: Solo dice si son de la misma clase.
+  referencia: https://docs.python.org/3/reference/datamodel.html#objects-values-and-types
+- id: D1-005
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un TermostatoInteligente necesita que la Caldera se encienda cuando hace frío. El equipo duda entre dejar que
+    el termostato cambie el atributo encendida de la caldera o enviarle un mensaje. ¿Qué opción mantiene el cambio de la caldera
+    en un solo sitio?
+  opciones:
+  - id: a
+    texto: Que el termostato escriba caldera.encendida = true
+  - id: b
+    texto: Copiar la lógica de encendido en el termostato
+  - id: c
+    texto: Que la caldera lea los atributos del termostato
+  - id: d
+    texto: Que el termostato llame a caldera.encender()
+  correctas:
+  - d
+  explicacion: Con el mensaje, la caldera decide cómo encenderse; si añade comprobaciones de seguridad, el termostato no cambia.
+  distractores:
+    a: Salta las reglas de la caldera y las reparte.
+    b: Duplica la regla en dos clases.
+    c: Invierte la responsabilidad sin resolverla.
+  referencia: https://docs.oracle.com/javase/tutorial/java/concepts/object.html
+- id: D1-006
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un objeto Carrito calcula el total pidiendo a cada Producto su precio, su descuento y su IVA y operando con ellos.
+    Cada cambio en la fiscalidad obliga a tocar Carrito. ¿Qué mejora sigue la idea de enviar mensajes?
+  opciones:
+  - id: a
+    texto: Pedir a cada producto su precio final con un método del propio producto
+  - id: b
+    texto: Hacer públicos los atributos del producto
+  - id: c
+    texto: Copiar los datos del producto en el carrito
+  - id: d
+    texto: Calcular el IVA en el programa principal
+  correctas:
+  - a
+  explicacion: Si el producto sabe calcular su precio final, la regla fiscal vive en él y el carrito solo suma.
+  distractores:
+    b: Facilita leerlos, pero deja la regla en el carrito.
+    c: Duplica datos sin mover la regla.
+    d: Aleja aún más la regla de sus datos.
+  referencia: https://docs.oracle.com/javase/tutorial/java/concepts/object.html

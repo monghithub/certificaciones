@@ -1,0 +1,354 @@
+- id: R12-001
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es una instancia?
+  opciones:
+  - id: a
+    texto: La definición de un tipo de objeto
+  - id: b
+    texto: Un objeto concreto creado a partir de una clase
+  - id: c
+    texto: Un método de la clase
+  - id: d
+    texto: Una variable global
+  correctas:
+  - b
+  explicacion: La clase define; cada instancia es un objeto con su propio estado.
+  distractores:
+    a: Eso es la clase.
+    c: Los métodos son el comportamiento, no los objetos.
+    d: Una instancia es un objeto, no una variable global.
+  referencia: https://dev.java/learn/classes-objects/creating-objects/
+- id: R12-002
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.1
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada elemento con lo que es.
+  prompts:
+  - id: '1'
+    texto: Cuenta
+  - id: '2'
+    texto: La cuenta de Ana con 65 €
+  - id: '3'
+    texto: ingresar
+  opciones:
+  - id: a
+    texto: Constructor
+  - id: b
+    texto: Método
+  - id: c
+    texto: Clase
+  - id: d
+    texto: Instancia
+  correctas:
+  - - '1'
+    - c
+  - - '2'
+    - d
+  - - '3'
+    - b
+  explicacion: Cuenta es la definición; la cuenta de Ana, un objeto concreto; ingresar, una operación de la clase.
+  distractores:
+    a: El constructor inicializa; ninguno de los elementos lo es.
+  referencia: https://docs.python.org/3/tutorial/classes.html#instance-objects
+- id: R12-003
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cómo se crea una instancia de Cuenta en Python?
+  opciones:
+  - id: a
+    texto: new Cuenta()
+  - id: b
+    texto: Cuenta.new()
+  - id: c
+    texto: Cuenta()
+  - id: d
+    texto: create Cuenta
+  correctas:
+  - c
+  explicacion: En Python se llama a la clase como a una función. Java usa new Cuenta().
+  distractores:
+    a: Es la sintaxis de Java.
+    b: No existe en Python.
+    d: No es una sintaxis válida.
+  referencia: https://docs.python.org/3/tutorial/classes.html#class-objects
+- id: R12-004
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué convención de nombres siguen las clases en Java y Python?
+  opciones:
+  - id: a
+    texto: snake_case, como lista_de_tareas
+  - id: b
+    texto: camelCase, como listaDeTareas
+  - id: c
+    texto: MAYÚSCULAS, como LISTA_DE_TAREAS
+  - id: d
+    texto: PascalCase, como ListaDeTareas
+  correctas:
+  - d
+  explicacion: Las dos comunidades nombran las clases con cada palabra en mayúscula inicial.
+  distractores:
+    a: Es la convención de funciones y variables en Python.
+    b: Es la convención de variables y métodos en Java.
+    c: Se usa para constantes.
+  referencia: https://peps.python.org/pep-0008/#naming-conventions
+- id: R12-005
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: En Java, ¿qué valor tiene un campo int que no se inicializa?
+  opciones:
+  - id: a
+    texto: '0'
+  - id: b
+    texto: 'null'
+  - id: c
+    texto: Un valor aleatorio
+  - id: d
+    texto: Error de compilación
+  correctas:
+  - a
+  explicacion: 'Java da a los campos su valor por defecto: 0 para números, false para boolean y null para objetos.'
+  distractores:
+    b: Es el valor por defecto de los campos de tipo objeto, no de int.
+    c: Java no deja campos sin valor.
+    d: Con campos no es un error; sí lo es con variables locales sin asignar.
+  referencia: https://dev.java/learn/classes-objects/creating-classes/
+- id: R12-006
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Python, ¿cuándo existe un atributo de instancia?
+  opciones:
+  - id: a
+    texto: Desde que se declara con su tipo en la clase
+  - id: b
+    texto: Cuando se le asigna un valor, normalmente en __init__
+  - id: c
+    texto: Cuando se importa el módulo
+  - id: d
+    texto: Al llamar a print sobre el objeto
+  correctas:
+  - b
+  explicacion: Python crea el atributo al asignar self.nombre = valor. No hay declaración previa ni valor por defecto.
+  distractores:
+    a: Así funciona Java, no Python.
+    c: Los atributos de instancia pertenecen a cada objeto.
+    d: Imprimir no crea atributos.
+  referencia: https://docs.python.org/3/tutorial/classes.html#instance-objects
+- id: R12-007
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: 'En Python, ana.ingresar(1500) equivale a:'
+  opciones:
+  - id: a
+    texto: ingresar(1500, ana)
+  - id: b
+    texto: Cuenta.ingresar(1500)
+  - id: c
+    texto: Cuenta.ingresar(ana, 1500)
+  - id: d
+    texto: ana.Cuenta.ingresar(1500)
+  correctas:
+  - c
+  explicacion: El objeto se pasa como primer argumento, que dentro del método se llama self.
+  distractores:
+    a: self va primero y la función está en la clase.
+    b: Falta el objeto sobre el que trabaja.
+    d: No es una forma válida.
+  referencia: https://docs.python.org/3/tutorial/classes.html#method-objects
+- id: R12-008
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.2
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa el método para que use el atributo del objeto.
+  codigo:
+    lenguaje: python
+    fuente: |
+      class Cuenta:
+          def ingresar([[1]], cantidad: int) -> None:
+              [[2]].saldo += cantidad
+  huecos:
+  - id: '1'
+    respuestas:
+    - self
+  - id: '2'
+    respuestas:
+    - self
+  explicacion: En Python el objeto llega como primer parámetro, self, y los atributos se usan con self.nombre.
+  referencia: https://docs.python.org/3/tutorial/classes.html#random-remarks
+- id: R12-009
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cómo se llama el método que inicializa un objeto en Python?
+  opciones:
+  - id: a
+    texto: constructor
+  - id: b
+    texto: __new__
+  - id: c
+    texto: init
+  - id: d
+    texto: __init__
+  correctas:
+  - d
+  explicacion: __init__ recibe self y los argumentos de la llamada y deja el objeto en un estado inicial.
+  distractores:
+    a: No es un nombre especial en Python.
+    b: Existe, pero crea el objeto; la inicialización habitual va en __init__.
+    c: Sin los dobles guiones bajos es un método normal.
+  referencia: https://docs.python.org/3/reference/datamodel.html#object.__init__
+- id: R12-010
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.3
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el constructor sin parámetro de saldo para que delegue en el principal.
+  codigo:
+    lenguaje: java
+    fuente: |
+      class Cuenta {
+          Cuenta(String titular, int saldoInicial) { /* ... */ }
+
+          Cuenta(String titular) {
+              [[1]](titular, 0);
+          }
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - this
+  explicacion: this(...) llama a otro constructor de la misma clase. Debe ser la primera sentencia.
+  referencia: https://dev.java/learn/classes-objects/calling-methods-constructors/
+- id: R12-011
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué pasa en Python si una clase define dos métodos __init__?
+  opciones:
+  - id: a
+    texto: El segundo sustituye al primero
+  - id: b
+    texto: Python elige según los argumentos
+  - id: c
+    texto: Da error de sintaxis
+  - id: d
+    texto: Se ejecutan los dos en orden
+  correctas:
+  - a
+  explicacion: 'Python no tiene sobrecarga: la clase conserva la última definición con ese nombre. Para parámetros opcionales
+    se usan valores por defecto.'
+  distractores:
+    b: Eso es la sobrecarga de Java; Python no la tiene.
+    c: Es válido; simplemente se pierde el primero.
+    d: Solo existe el último.
+  referencia: https://docs.python.org/3/reference/datamodel.html#object.__init__
+- id: R12-012
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.4
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué guarda una variable de tipo objeto?
+  opciones:
+  - id: a
+    texto: Una copia completa del objeto
+  - id: b
+    texto: Una referencia al objeto
+  - id: c
+    texto: El código de la clase
+  - id: d
+    texto: Solo el primer atributo
+  correctas:
+  - b
+  explicacion: La variable apunta al objeto; asignarla a otra copia la referencia, no el objeto.
+  distractores:
+    a: Por eso dos variables pueden ser alias del mismo objeto.
+    c: La clase existe aparte; la variable apunta a una instancia.
+    d: Apunta al objeto entero.
+  referencia: https://dev.java/learn/classes-objects/creating-objects/
+- id: R12-013
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.4
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: b = a, con a una Cuenta. Después b.ingresar(500). ¿Qué pasa con a?
+  opciones:
+  - id: a
+    texto: No cambia, porque b es una copia
+  - id: b
+    texto: Pasa a valer null
+  - id: c
+    texto: Su saldo también sube 500, porque es el mismo objeto
+  - id: d
+    texto: Da error, porque una cuenta solo admite una variable
+  correctas:
+  - c
+  explicacion: 'a y b son alias: dos nombres para el mismo objeto.'
+  distractores:
+    a: Asignar copia la referencia, no el objeto.
+    b: Asignar no anula la variable original.
+    d: Puede haber tantas referencias como quieras.
+  referencia: https://docs.python.org/3/tutorial/classes.html#a-word-about-names-and-objects
+- id: R12-014
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.4
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada situación con su resultado.
+  prompts:
+  - id: '1'
+    texto: Enviar un mensaje a null en Java
+  - id: '2'
+    texto: Enviar un mensaje a None en Python
+  - id: '3'
+    texto: Comparar dos alias con is
+  opciones:
+  - id: a
+    texto: NullPointerException
+  - id: b
+    texto: 'True'
+  - id: c
+    texto: SyntaxError
+  - id: d
+    texto: AttributeError
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - d
+  - - '3'
+    - b
+  explicacion: Sin objeto no hay método que ejecutar; dos alias son el mismo objeto.
+  distractores:
+    c: El código es sintácticamente correcto; el fallo ocurre al ejecutar.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/NullPointerException.html

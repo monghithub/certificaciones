@@ -836,3 +836,14 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Decisión:** se borra la conversación entera, no mensajes sueltos: Claude seguiría recordándolos en su sesión. No hay papelera; queda la copia diaria.
 - **Decisión:** borrar en la base no basta, porque el trabajador guarda las respuestas en una caché y podría reutilizar una borrada con otra duda parecida. La consola anota cada borrado (`consulta_olvido`) y el trabajador, en cada ciclo, quita esas respuestas de su caché y borra la sesión de Claude; las entradas antiguas de la caché, sin id de conversación, se reconocen por curso, pregunta y texto. Los ids de la caché ya no se calculan con `len + 1`, que los repetiría tras olvidar.
 - **Verificación:** pruebas de la página, los filtros, los permisos, el borrado (también con una duda en curso), la redirección solo dentro de la página, la API de olvidos y el olvido en el trabajador; 1531 pruebas en verde.
+
+### Curso «Programación orientada a objetos»: nivel 1 (Iniciación)
+
+- **Motivo:** el responsable pidió un curso de orientación a objetos «con varios niveles: iniciación, básico, medio y experto», con ejemplos en Java y Python y como curso nuevo. Aprobó la propuesta (`openspec/changes/curso-orientacion-a-objetos`) y pidió hacer los cuatro niveles seguidos.
+- **Hecho:** manifiesto, reglas del curso, temario del nivel 1 en `fuentes/dominio-1.md` (declarado como temario propio, no guía oficial), 3 módulos con 15 lecciones, 3 prácticas, bancos y glosario.
+- **Decisión:** versiones fijas Java 25 LTS (`eclipse-temurin:25.0.5.1_2-jdk`) y Python 3.15 (`python:3.15.2-slim`), comprobadas descargando las imágenes; JEP 512 consta como entregado en Java 25 en openjdk.org.
+- **Decisión:** las prácticas viven en `practicas/<módulo>/` con `salida.txt`; `ejecutar.sh` las ejecuta en los dos lenguajes y compara, e `incrustar.py` copia código y salida en la lección para que no se desincronicen. Las marcas son definiciones de enlace `[//]: #`, porque la consola no muestra HTML y un comentario `<!-- -->` se vería como texto.
+- **Decisión:** pestañas de código solo con CSS (radios y etiquetas), porque la CSP no admite JavaScript en línea. Comprobado con una captura en una consola local: Java por defecto y Python al pulsar.
+- **Hallazgo:** el validador de diagramas no reconocía bloques con cabecera de varias palabras (```` ```java pestaña ````) y habría desalineado los diagramas siguientes; corregido con su prueba.
+- **Verificación:** sesiones reales de `pdb` y `jdb` y mensajes reales de `NullPointerException` (con y sin `javac -g`) y `AttributeError`, copiados en las lecciones; validador sin avisos, 7/7 diagramas, markdownlint y 1535 pruebas en verde.
+- **Siguiente:** nivel 2 (Básico).

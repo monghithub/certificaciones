@@ -75,7 +75,10 @@ def _md(contenido: "Contenido | None" = None) -> MarkdownIt:
             return ""
         lang = tok.info.strip().split(" ")[0]
         clase = f' class="language-{_escapar(lang)}"' if lang else ""
-        return f"<pre><code{clase}>{_escapar(tok.content)}</code></pre>\n"
+        bloque = f"<pre><code{clase}>{_escapar(tok.content)}</code></pre>\n"
+        if not _es_pestana(tok):
+            return bloque
+        return _pestana(tokens, idx, bloque, env)
 
     md.add_render_rule("fence", fence)
 
@@ -157,6 +160,41 @@ def _texto(s: str):
     tk = Token("text", "", 0)
     tk.content = s
     return tk
+
+
+NOMBRES_LENGUAJE = {"java": "Java", "python": "Python", "py": "Python", "ts": "TypeScript", "typescript": "TypeScript",
+                    "js": "JavaScript", "javascript": "JavaScript", "kotlin": "Kotlin", "cpp": "C++", "text": "Salida"}
+
+
+def _es_pestana(tok) -> bool:
+    """Bloque de código con «pestaña» en la cabecera (```java pestaña): los consecutivos se muestran en pestañas."""
+    return tok.type == "fence" and "pestaña" in tok.info.split()[1:]
+
+
+def _pestana(tokens, idx: int, bloque: str, env) -> str:
+    """Pestañas solo con CSS (radios y etiquetas), sin JavaScript: el primero del grupo abre el contenedor y pone las
+    etiquetas de todo el grupo; el último lo cierra."""
+    primero = not (idx > 0 and _es_pestana(tokens[idx - 1]))
+    ultimo = not (idx + 1 < len(tokens) and _es_pestana(tokens[idx + 1]))
+    salida = ""
+    if primero:
+        n = env.get("n_pestanas", 0)
+        env["n_pestanas"] = n + 1
+        grupo = []
+        j = idx
+        while j < len(tokens) and _es_pestana(tokens[j]):
+            grupo.append(tokens[j].info.split()[0] if tokens[j].info.split() else "")
+            j += 1
+        salida = '<div class="pestanas-codigo">'
+        for k, lang in enumerate(grupo):
+            nombre = NOMBRES_LENGUAJE.get(lang.lower(), lang or f"Código {k + 1}")
+            marcado = " checked" if k == 0 else ""
+            salida += (f'<input type="radio" name="pc{n}" id="pc{n}-{k}"{marcado}>'
+                       f'<label for="pc{n}-{k}">{_escapar(nombre)}</label>')
+    salida += f'<div class="pestana">{bloque}</div>'
+    if ultimo:
+        salida += "</div>\n"
+    return salida
 
 
 def _escapar(s: str) -> str:

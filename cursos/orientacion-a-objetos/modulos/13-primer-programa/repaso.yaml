@@ -1,0 +1,321 @@
+- id: R13-001
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.1
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada parte del texto del problema con lo que suele dar en el código.
+  prompts:
+  - id: '1'
+    texto: Sustantivo con comportamiento propio
+  - id: '2'
+    texto: Dato de ese sustantivo
+  - id: '3'
+    texto: Verbo
+  opciones:
+  - id: a
+    texto: Clase
+  - id: b
+    texto: Paquete
+  - id: c
+    texto: Método
+  - id: d
+    texto: Atributo
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - d
+  - - '3'
+    - c
+  explicacion: Los sustantivos con reglas son candidatos a clase; sus datos, a atributos; los verbos, a métodos.
+  distractores:
+    b: Agrupa clases; no sale de una palabra del problema.
+  referencia: https://dev.java/learn/oop/
+- id: R13-002
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿En qué clase va el método que cuenta las tareas pendientes?
+  opciones:
+  - id: a
+    texto: En Tarea, porque las tareas son las pendientes
+  - id: b
+    texto: En el programa principal
+  - id: c
+    texto: En una clase ContadorDeTareas aparte
+  - id: d
+    texto: En ListaDeTareas, porque conoce todas las tareas
+  correctas:
+  - d
+  explicacion: 'Cada método va en la clase que tiene los datos necesarios: la lista conoce sus tareas.'
+  distractores:
+    a: Una tarea solo se conoce a sí misma.
+    b: Saca la regla de la clase que tiene los datos.
+    c: Separa el cálculo de los datos que necesita.
+  referencia: https://dev.java/learn/oop/
+- id: R13-003
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El título de una tarea es un texto sin reglas propias. ¿Cómo se modela al empezar?
+  opciones:
+  - id: a
+    texto: Como un atributo de Tarea
+  - id: b
+    texto: Como una clase Titulo
+  - id: c
+    texto: Como un método de ListaDeTareas
+  - id: d
+    texto: Como una variable global
+  correctas:
+  - a
+  explicacion: Un dato sin comportamiento propio es un atributo; se convierte en clase si gana reglas.
+  distractores:
+    b: Una clase que solo guarda un texto no aporta.
+    c: Es un dato de la tarea, no una operación de la lista.
+    d: Perdería su dueño.
+  referencia: https://dev.java/learn/oop/
+- id: R13-004
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué problema tiene una clase GestorDeTareas con listas, tareas, menús y ficheros?
+  opciones:
+  - id: a
+    texto: Tiene un nombre demasiado largo
+  - id: b
+    texto: Hace demasiadas cosas en una sola clase
+  - id: c
+    texto: No puede tener métodos
+  - id: d
+    texto: Python no admite clases tan grandes
+  correctas:
+  - b
+  explicacion: Una clase que lo hace todo mezcla responsabilidades; conviene una clase por sustantivo con comportamiento.
+  distractores:
+    a: El problema no es el nombre, sino lo que reúne.
+    c: Puede; el problema es que tiene de más.
+    d: Las admite, pero cuesta mantenerlas.
+  referencia: https://dev.java/learn/oop/
+- id: R13-005
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.2
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada concepto con su forma en Python.
+  prompts:
+  - id: '1'
+    texto: Constructor
+  - id: '2'
+    texto: El propio objeto
+  - id: '3'
+    texto: Sin objeto
+  opciones:
+  - id: a
+    texto: __init__
+  - id: b
+    texto: new
+  - id: c
+    texto: self
+  - id: d
+    texto: None
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - c
+  - - '3'
+    - d
+  explicacion: En Java serían el método con el nombre de la clase, this y null.
+  distractores:
+    b: Es la palabra de Java para crear objetos; Python no la usa.
+  referencia: https://docs.python.org/3/tutorial/classes.html
+- id: R13-006
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: '¿Qué hace Python con la anotación titulo: str en un parámetro?'
+  opciones:
+  - id: a
+    texto: Impide llamar al método con un número
+  - id: b
+    texto: Convierte el argumento a texto
+  - id: c
+    texto: Documenta el tipo; el intérprete no lo comprueba al ejecutar
+  - id: d
+    texto: Es obligatoria en los métodos públicos
+  correctas:
+  - c
+  explicacion: Las anotaciones las comprueban herramientas aparte, como mypy. Java, en cambio, comprueba los tipos al compilar.
+  distractores:
+    a: El intérprete no impone las anotaciones.
+    b: No convierte nada.
+    d: Las anotaciones son opcionales.
+  referencia: https://peps.python.org/pep-0484/
+- id: R13-007
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué diferencia hay entre private en Java y el guion bajo en Python?
+  opciones:
+  - id: a
+    texto: Son equivalentes en los dos lenguajes
+  - id: b
+    texto: El guion bajo cifra el atributo
+  - id: c
+    texto: private solo afecta a los métodos
+  - id: d
+    texto: private lo impone el compilador; _nombre es una convención
+  correctas:
+  - d
+  explicacion: En Java otra clase no puede acceder a un campo private. En Python, _nombre avisa de que es interno, pero no
+    lo impide.
+  distractores:
+    a: Solo Java impone la restricción.
+    b: No cifra nada.
+    c: Afecta también a los campos.
+  referencia: https://dev.java/learn/classes-objects/creating-classes/
+- id: R13-008
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cómo se nombraría en Python el método estaHecha de Java?
+  opciones:
+  - id: a
+    texto: esta_hecha
+  - id: b
+    texto: EstaHecha
+  - id: c
+    texto: esta-hecha
+  - id: d
+    texto: estaHecha, igual que en Java
+  correctas:
+  - a
+  explicacion: Python usa snake_case para funciones y métodos; Java, camelCase.
+  distractores:
+    b: PascalCase es para clases.
+    c: 'El guion no es válido en un nombre de Python: se leería como una resta.'
+    d: Funcionaría, pero no sigue la convención de Python.
+  referencia: https://peps.python.org/pep-0008/#naming-conventions
+- id: R13-009
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.3
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena los pasos para ver el estado de una tarea antes y después de completarla con pdb.
+  opciones:
+  - id: a
+    texto: Arrancar con python -m pdb main.py
+  - id: b
+    texto: Imprimir el atributo y avanzar una línea
+  - id: c
+    texto: Continuar hasta el punto de ruptura
+  - id: d
+    texto: Poner un punto de ruptura en la línea de completar
+  correctas:
+  - a
+  - d
+  - c
+  - b
+  explicacion: Primero se arranca el depurador, se marca dónde parar, se llega allí y se inspecciona antes y después de la
+    línea.
+  referencia: https://docs.python.org/3/library/pdb.html
+- id: R13-010
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.3
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada orden de pdb con su equivalente en jdb.
+  prompts:
+  - id: '1'
+    texto: b 37
+  - id: '2'
+    texto: n
+  - id: '3'
+    texto: p expresión
+  opciones:
+  - id: a
+    texto: run Main.java
+  - id: b
+    texto: print expresión
+  - id: c
+    texto: stop at Main:64
+  - id: d
+    texto: next
+  correctas:
+  - - '1'
+    - c
+  - - '2'
+    - d
+  - - '3'
+    - b
+  explicacion: 'Las dos herramientas ofrecen lo mismo: puntos de ruptura, avanzar e inspeccionar.'
+  distractores:
+    a: jdb arranca con run, sin el fichero fuente; no equivale a ninguna de las tres.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/specs/man/jdb.html
+- id: R13-011
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué hace java Main.java en Java 25?
+  opciones:
+  - id: a
+    texto: Solo comprueba la sintaxis
+  - id: b
+    texto: Compila el fichero en memoria y lo ejecuta
+  - id: c
+    texto: Genera Main.class en la carpeta
+  - id: d
+    texto: 'Falla: antes hay que compilar con javac'
+  correctas:
+  - b
+  explicacion: Desde Java 11 se puede lanzar un fichero fuente directamente (JEP 330).
+  distractores:
+    a: También lo ejecuta.
+    c: Lo compila en memoria, sin dejar ficheros.
+    d: Ya no hace falta para un programa sencillo.
+  referencia: https://openjdk.org/jeps/330
+- id: R13-012
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué debes usar al compilar en Java para que el depurador y los errores muestren los nombres de las variables
+    locales?
+  opciones:
+  - id: a
+    texto: java -debug
+  - id: b
+    texto: javac -verbose
+  - id: c
+    texto: javac -g
+  - id: d
+    texto: jdb -names
+  correctas:
+  - c
+  explicacion: -g añade la información de depuración. Sin ella, el mensaje de NullPointerException muestra <local1> en lugar
+    del nombre.
+  distractores:
+    a: No es la opción que añade esa información.
+    b: Muestra lo que hace el compilador, no añade nombres.
+    d: No existe esa opción.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html
