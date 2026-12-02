@@ -8,8 +8,8 @@
 
 ## 2. Puesta en marcha (con el responsable)
 
-- [ ] 2.1 Token generado por el responsable en el `.env` de atlas
-- [ ] 2.2 Libros copiados a atlas, si se aprueba
+- [x] 2.1 Token generado por el responsable en el `.env` de atlas
+- [x] 2.2 Libros copiados a atlas, si se aprueba
 - [ ] 2.3 Duda real respondida en atlas
 
 ## 3. Cierre
