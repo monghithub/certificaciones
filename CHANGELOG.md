@@ -23,6 +23,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ### Corregido
 
+- **Salud del trabajador** (2026-12-02): el trabajador heredaba de la imagen la comprobación de salud de la consola (puerto 8000), que no sirve, y quedaba siempre «unhealthy»; eso hacía fallar el `--wait` del despliegue y lo deshacía. Ahora la tiene desactivada.
 - **Fichas de glosario de otro tema en «Informática Básica»** (2026-11-30): al unir los glosarios, palabras corrientes abrían fichas ajenas («anfitrión» → MCP, «nodo» → grafo) y de los ids repetidos solo quedaba una definición («LSP» abría *Liskov* y «puerto» de red, el de arquitectura hexagonal). Cada módulo importado conserva su `glosario.yaml`; sus lecciones y diagramas usan sus términos y, de sus requisitos, solo el término principal. La página «Glosario» sigue reuniendo todos.
 - **Cambiar de usuario con acceso libre** (2026-11-30): el menú de usuario ocultaba «Salir» y `/login` devolvía siempre al usuario libre, así que no se podía entrar con otra cuenta. Ahora hay «Cambiar de usuario» y la página de acceso es accesible.
 - **Estilos del contenido perdidos con Tailwind** (`app/static/contenido.css`): diagramas (colores, flechas, cajas), conceptos del glosario, modal, pestañas, preguntas y tipografía de la teoría (listas, títulos, tablas y código), en claro y oscuro. Los diagramas dentro de una tarjeta ya no se encogen a 300 px.

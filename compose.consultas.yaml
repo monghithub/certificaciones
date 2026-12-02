@@ -9,6 +9,8 @@ services:
     command: ["python", "/srv/trabajador/consultas_trabajador.py"]
     restart: unless-stopped
     depends_on: [consola]
+    healthcheck:
+      disable: true  # la imagen trae la comprobación de la consola (puerto 8000), que el trabajador no sirve
     environment:
       CONSULTAS_URL: http://consola:8000
       CONSULTAS_TOKEN: ${CONSULTAS_TOKEN:?Define CONSULTAS_TOKEN en .env}
