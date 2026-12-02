@@ -17,9 +17,13 @@ def bloque(nombre: str) -> str:
     d = PRACTICAS / nombre
     java = (d / "Main.java").read_text(encoding="utf8").rstrip()
     python = (d / "main.py").read_text(encoding="utf8").rstrip()
-    salida = (d / "salida.txt").read_text(encoding="utf8").rstrip()
-    return (f"\n```java pestaña\n{java}\n```\n\n```python pestaña\n{python}\n```\n\n"
-            f"Salida (la misma en los dos lenguajes):\n\n```text\n{salida}\n```\n\n")
+    codigo = f"\n```java pestaña\n{java}\n```\n\n```python pestaña\n{python}\n```\n\n"
+    if (d / "salida.txt").exists():
+        salida = (d / "salida.txt").read_text(encoding="utf8").rstrip()
+        return codigo + f"Salida (la misma en los dos lenguajes):\n\n```text\n{salida}\n```\n\n"
+    sj = (d / "salida-java.txt").read_text(encoding="utf8").rstrip()
+    sp = (d / "salida-python.txt").read_text(encoding="utf8").rstrip()
+    return codigo + f"Salida:\n\n```java pestaña\n{sj}\n```\n\n```python pestaña\n{sp}\n```\n\n"
 
 
 def main(comprobar: bool) -> int:

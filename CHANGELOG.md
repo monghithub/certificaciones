@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ### Añadido
 
+- **«Programación orientada a objetos», nivel 2: Básico** (2026-12-02): 6 módulos (encapsulación, herencia, polimorfismo, abstracción, relaciones entre clases, identidad e igualdad) con 21 lecciones, 10 diagramas, 6 prácticas ejecutadas en Java 25 y Python 3.15, 63 preguntas de repaso, 34 de escenario y 24 términos de glosario nuevos. Fuente oficial nueva: la especificación UML del OMG. Las prácticas admiten una salida por lenguaje cuando difieren (`salida-java.txt`, `salida-python.txt`).
 - **Curso «Programación orientada a objetos», nivel 1: Iniciación** (2026-12-02): curso nuevo con temario propio en cuatro niveles. Esta etapa trae el nivel de Iniciación: 3 módulos (por qué objetos; clases y objetos; primer programa) con 15 lecciones, 7 diagramas, ejemplos en Java 25 y Python 3.15, 3 prácticas ejecutadas en contenedores (`practicas/ejecutar.sh`, con la salida comprobada), 38 preguntas de repaso, 20 de escenario y 17 términos de glosario.
 - **Pestañas de código en la consola** (2026-12-02): los bloques consecutivos ```` ```java pestaña ```` y ```` ```python pestaña ```` se muestran en pestañas, solo con CSS. El validador de diagramas acepta ya cabeceras de bloque con más de una palabra.
 - **Revisión y borrado de dudas** (2026-12-02): «Dudas» en la administración (`/admin/dudas`) reúne las conversaciones con Claude de todos los usuarios y cursos, con filtros y detalle de solo lectura, y permite borrarlas. Al borrar una, el trabajador quita su respuesta de la caché y su sesión de Claude, y descarta la respuesta si la duda estaba en curso. Migración `0004` (tabla `consulta_olvido`).
@@ -26,6 +27,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ### Corregido
 
+- **Glosarios generados** (2026-12-02): `generar_glosario.py` escapa los guiones bajos (`__eq__` se leía como negrita) y agrupa los términos que no empiezan por letra en «Símbolos» en lugar de «#».
 - **Salud del trabajador** (2026-12-02): el trabajador heredaba de la imagen la comprobación de salud de la consola (puerto 8000), que no sirve, y quedaba siempre «unhealthy»; eso hacía fallar el `--wait` del despliegue y lo deshacía. Ahora la tiene desactivada.
 - **Fichas de glosario de otro tema en «Informática Básica»** (2026-11-30): al unir los glosarios, palabras corrientes abrían fichas ajenas («anfitrión» → MCP, «nodo» → grafo) y de los ids repetidos solo quedaba una definición («LSP» abría *Liskov* y «puerto» de red, el de arquitectura hexagonal). Cada módulo importado conserva su `glosario.yaml`; sus lecciones y diagramas usan sus términos y, de sus requisitos, solo el término principal. La página «Glosario» sigue reuniendo todos.
 - **Cambiar de usuario con acceso libre** (2026-11-30): el menú de usuario ocultaba «Salir» y `/login` devolvía siempre al usuario libre, así que no se podía entrar con otra cuenta. Ahora hay «Cambiar de usuario» y la página de acceso es accesible.

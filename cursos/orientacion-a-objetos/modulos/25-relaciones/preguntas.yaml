@@ -1,0 +1,101 @@
+- id: D2-025
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una factura guarda una referencia al objeto Cliente. Meses después el cliente cambia de dirección y las facturas
+    antiguas muestran la nueva, lo que no es legal. ¿Qué cambio lo corrige?
+  opciones:
+  - id: a
+    texto: Hacer privada la referencia al cliente
+  - id: b
+    texto: Copiar en la factura los datos del cliente al emitirla
+  - id: c
+    texto: Convertir Factura en subclase de Cliente
+  - id: d
+    texto: Prohibir que los clientes cambien de dirección
+  correctas:
+  - b
+  explicacion: Con la referencia compartida, la factura ve los cambios; el dato histórico debe copiarse.
+  distractores:
+    a: Sigue apuntando al mismo objeto, que cambia.
+    c: Una factura no es un cliente.
+    d: Rompe el negocio en lugar de modelarlo.
+  referencia: https://docs.python.org/3/tutorial/classes.html#a-word-about-names-and-objects
+- id: D2-026
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un Pedido expone getLineas() devolviendo su lista interna. Otro módulo añade líneas con ella y el total guardado
+    del pedido deja de cuadrar. ¿Qué cambio mantiene la composición?
+  opciones:
+  - id: a
+    texto: Hacer pública la lista
+  - id: b
+    texto: Recalcular el total en el otro módulo
+  - id: c
+    texto: Devolver una copia o una vista de solo lectura de las líneas
+  - id: d
+    texto: Convertir las líneas en una agregación
+  correctas:
+  - c
+  explicacion: En la composición, el todo controla sus partes; entregar la lista interna permite cambiarlas por la puerta
+    de atrás.
+  distractores:
+    a: Empeora el problema.
+    b: Reparte la regla.
+    d: Las líneas no tienen sentido fuera del pedido.
+  referencia: https://dev.java/learn/classes-objects/creating-classes/
+- id: D2-027
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En un diagrama de clases, Pedido aparece unido a Linea con un rombo relleno del lado de Pedido y multiplicidad
+    1..* del lado de Linea. ¿Qué indica?
+  opciones:
+  - id: a
+    texto: Que una línea hereda de pedido
+  - id: b
+    texto: Que un pedido puede no tener líneas
+  - id: c
+    texto: Que las líneas se comparten entre pedidos
+  - id: d
+    texto: Que un pedido se compone de una o más líneas que no viven sin él
+  correctas:
+  - d
+  explicacion: El rombo relleno es composición y 1..* significa al menos una.
+  distractores:
+    a: La herencia se dibuja con un triángulo hueco.
+    b: Sería 0..* o *.
+    c: Eso sería agregación o asociación.
+  referencia: https://www.omg.org/spec/UML/
+- id: D2-028
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un arquitecto prepara un diagrama para explicar a negocio cómo se relacionan Cliente, Pedido y Factura. ¿Qué
+    nivel de detalle es el adecuado?
+  opciones:
+  - id: a
+    texto: Las tres clases y sus relaciones con multiplicidad
+  - id: b
+    texto: Cada atributo con su tipo
+  - id: c
+    texto: Los getters y setters de cada clase
+  - id: d
+    texto: El código fuente junto al diagrama
+  correctas:
+  - a
+  explicacion: Para explicar, bastan las clases y las relaciones; los atributos y métodos distraen.
+  distractores:
+    b: Es demasiado detalle para el propósito.
+    c: Ocultan lo importante.
+    d: No es lo que necesita negocio.
+  referencia: https://www.omg.org/spec/UML/

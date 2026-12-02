@@ -1,0 +1,151 @@
+- id: D2-013
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un módulo de nóminas calcula el sueldo con una cadena de if/else según el tipo de empleado y hay que tocarla
+    con cada tipo nuevo. ¿Qué cambio la elimina?
+  opciones:
+  - id: a
+    texto: Añadir un else final por defecto
+  - id: b
+    texto: Mover la cadena a otra clase
+  - id: c
+    texto: Convertir la cadena en un switch
+  - id: d
+    texto: Que cada clase de empleado sobrescriba un método sueldo() y el módulo lo llame
+  correctas:
+  - d
+  explicacion: Con polimorfismo, cada clase aporta su cálculo y el módulo no cambia al añadir tipos.
+  distractores:
+    a: Sigue habiendo que tocar la cadena.
+    b: Traslada el problema sin resolverlo.
+    c: Cambia la sintaxis, no la necesidad de tocarla.
+  referencia: https://dev.java/learn/inheritance/polymorphism/
+- id: D2-014
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En Java, Triangulo tiene hipotenusa() y Figura no. Con Figura f = new Triangulo(3, 4), el compilador rechaza
+    f.hipotenusa(). ¿Por qué?
+  opciones:
+  - id: a
+    texto: El compilador solo admite los métodos del tipo declarado
+  - id: b
+    texto: El objeto no es un Triangulo
+  - id: c
+    texto: hipotenusa() debería ser static
+  - id: d
+    texto: Java no permite métodos propios en subclases
+  correctas:
+  - a
+  explicacion: El despacho elige entre métodos que el tipo declarado conoce; hipotenusa() no está en Figura.
+  distractores:
+    b: Sí lo es; el problema es el tipo de la variable.
+    c: No cambia nada.
+    d: Los permite.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html
+- id: D2-015
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un servicio Java tiene notificar(Cliente c) y notificar(ClienteVip c). Un lote declarado como List<Cliente> contiene
+    clientes VIP, pero siempre se ejecuta notificar(Cliente). ¿Por qué?
+  opciones:
+  - id: a
+    texto: ClienteVip no hereda de Cliente
+  - id: b
+    texto: La sobrecarga se elige al compilar por el tipo declarado, que es Cliente
+  - id: c
+    texto: Java elige la sobrecarga al azar
+  - id: d
+    texto: Falta @Override en notificar(ClienteVip)
+  correctas:
+  - b
+  explicacion: 'Para elegir según la clase real hay que usar sobrescritura: un método en Cliente que ClienteVip redefina.'
+  distractores:
+    a: Si no heredara, no podría estar en la lista.
+    c: La elección es determinista.
+    d: No es una sobrescritura, sino una sobrecarga.
+  referencia: https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html
+- id: D2-016
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: 'Un equipo de Python escribió dos métodos exportar(self, datos: dict) y exportar(self, datos: list) y solo funciona
+    el de listas. ¿Qué solución es la idiomática?'
+  opciones:
+  - id: a
+    texto: Cambiar el orden de los dos métodos
+  - id: b
+    texto: Añadir anotaciones de tipo más precisas
+  - id: c
+    texto: Un único exportar con functools.singledispatchmethod y una implementación por tipo
+  - id: d
+    texto: Marcar el primero con @staticmethod
+  correctas:
+  - c
+  explicacion: 'Python no tiene sobrecarga: el segundo método sustituye al primero. singledispatchmethod elige por tipo al
+    ejecutar.'
+  distractores:
+    a: Quedaría solo el de diccionarios.
+    b: Las anotaciones no cambian qué método existe.
+    d: No impide la sustitución.
+  referencia: https://docs.python.org/3/library/functools.html#functools.singledispatchmethod
+- id: D2-017
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una función de Python calcula el área total de una lista de figuras. Hay que incluir parcelas de otra biblioteca,
+    que tienen area() pero no heredan de Figura. ¿Qué hace falta?
+  opciones:
+  - id: a
+    texto: Que Parcela herede de Figura
+  - id: b
+    texto: Copiar el código de la biblioteca
+  - id: c
+    texto: Convertir cada parcela en Figura
+  - id: d
+    texto: 'Nada: por duck typing basta con que tengan area()'
+  correctas:
+  - d
+  explicacion: La función solo envía area(); cualquier objeto que lo tenga sirve.
+  distractores:
+    a: No hace falta en Python.
+    b: No es necesario.
+    c: No hace falta conversión.
+  referencia: https://docs.python.org/3/glossary.html#term-duck-typing
+- id: D2-018
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un proyecto Python grande sufre AttributeError en producción porque se pasan objetos sin los métodos esperados.
+    Quieren detectarlo antes de ejecutar sin obligar a heredar. ¿Qué es lo MÁS adecuado?
+  opciones:
+  - id: a
+    texto: Declarar un Protocol con los métodos y comprobarlo con un verificador de tipos
+  - id: b
+    texto: Obligar a heredar de una clase base
+  - id: c
+    texto: Rodear cada llamada con try/except
+  - id: d
+    texto: Comprobar hasattr antes de cada llamada
+  correctas:
+  - a
+  explicacion: Los protocolos mantienen el duck typing y permiten que mypy o pyright detecten el error antes de ejecutar.
+  distractores:
+    b: Funciona, pero el enunciado pide no obligar a heredar.
+    c: Detecta al ejecutar, no antes.
+    d: Sigue siendo al ejecutar.
+  referencia: https://peps.python.org/pep-0544/

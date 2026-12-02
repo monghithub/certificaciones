@@ -1,0 +1,302 @@
+- id: R22-001
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué relación expresa la herencia?
+  opciones:
+  - id: a
+    texto: «Tiene un»
+  - id: b
+    texto: «Usa un»
+  - id: c
+    texto: «Es un»
+  - id: d
+    texto: «Conoce a»
+  correctas:
+  - c
+  explicacion: 'Una subclase es un caso particular de su superclase: un responsable es un empleado.'
+  distractores:
+    a: Es la relación de composición o asociación.
+    b: Es una dependencia.
+    d: Es una asociación.
+  referencia: https://dev.java/learn/inheritance/
+- id: R22-002
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Java, ¿dónde debe ir la llamada super(...) dentro de un constructor?
+  opciones:
+  - id: a
+    texto: En la última sentencia
+  - id: b
+    texto: Donde se prefiera dentro del constructor
+  - id: c
+    texto: En un método aparte
+  - id: d
+    texto: En la primera sentencia
+  correctas:
+  - d
+  explicacion: La parte de la superclase se construye antes que la de la subclase.
+  distractores:
+    a: Java exige que vaya al principio.
+    b: En Python sí, pero en Java no.
+    c: Solo puede ir en un constructor.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/super.html
+- id: R22-003
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Python, ¿qué pasa si la subclase define __init__ y no llama a super().__init__?
+  opciones:
+  - id: a
+    texto: No se crean los atributos que inicializa la superclase
+  - id: b
+    texto: Python lo llama automáticamente
+  - id: c
+    texto: Error de sintaxis
+  - id: d
+    texto: La subclase deja de heredar los métodos
+  correctas:
+  - a
+  explicacion: Python no llama solo al __init__ de la superclase; el error aparece al usar uno de sus atributos.
+  distractores:
+    b: No lo hace si la subclase define su propio __init__.
+    c: Es código válido.
+    d: Los métodos se heredan igual.
+  referencia: https://docs.python.org/3/library/functions.html#super
+- id: R22-004
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.1
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa la subclase para que herede de Empleado e inicialice su parte.
+  codigo:
+    lenguaje: java
+    fuente: |
+      class Responsable [[1]] Empleado {
+          Responsable(String nombre, int base, int complemento) {
+              [[2]](nombre, base);
+              this.complemento = complemento;
+          }
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - extends
+  - id: '2'
+    respuestas:
+    - super
+  explicacion: extends declara la superclase y super(...) llama a su constructor.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/super.html
+- id: R22-005
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es sobrescribir un método?
+  opciones:
+  - id: a
+    texto: Definir dos métodos con el mismo nombre y distintos parámetros
+  - id: b
+    texto: Redefinir en la subclase un método heredado con el mismo nombre y parámetros
+  - id: c
+    texto: Borrar un método de la superclase
+  - id: d
+    texto: Llamar a un método dos veces
+  correctas:
+  - b
+  explicacion: La versión de la subclase sustituye a la heredada para los objetos de la subclase.
+  distractores:
+    a: Eso es sobrecarga.
+    c: La superclase no cambia.
+    d: No tiene relación.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/override.html
+- id: R22-006
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué hace el compilador de Java si un método marcado con @Override no sobrescribe nada?
+  opciones:
+  - id: a
+    texto: Lo ignora
+  - id: b
+    texto: Lo convierte en sobrecarga
+  - id: c
+    texto: Da un error de compilación
+  - id: d
+    texto: Avisa solo al ejecutar
+  correctas:
+  - c
+  explicacion: El mensaje es «method does not override or implement a method from a supertype». Sin la anotación, se crearía
+    un método nuevo en silencio.
+  distractores:
+    a: La anotación existe precisamente para detectarlo.
+    b: No cambia el código.
+    d: La comprobación es al compilar.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/override.html
+- id: R22-007
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Para qué sirve super().sueldo() dentro de Responsable.sueldo()?
+  opciones:
+  - id: a
+    texto: Para llamar al método de la propia subclase
+  - id: b
+    texto: Para crear un Empleado nuevo
+  - id: c
+    texto: Para impedir que se sobrescriba
+  - id: d
+    texto: Para reutilizar el cálculo de la superclase y ampliarlo
+  correctas:
+  - d
+  explicacion: 'Así la subclase no copia el cálculo: si cambia en la superclase, la subclase lo recibe.'
+  distractores:
+    a: Eso sería self.sueldo(), y se llamaría a sí mismo.
+    b: No crea objetos.
+    c: Eso lo hace final en Java.
+  referencia: https://docs.python.org/3/library/functions.html#super
+- id: R22-008
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Java, ¿qué impide que una subclase sobrescriba un método?
+  opciones:
+  - id: a
+    texto: Declararlo final
+  - id: b
+    texto: Declararlo private en la subclase
+  - id: c
+    texto: Declararlo protected
+  - id: d
+    texto: Añadir @Override
+  correctas:
+  - a
+  explicacion: Un método final no se puede sobrescribir; una clase final no se puede heredar.
+  distractores:
+    b: La visibilidad no se reduce al sobrescribir.
+    c: Se puede sobrescribir igual.
+    d: La anotación comprueba que sí se sobrescribe.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/override.html
+- id: R22-009
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿De qué clase hereda una clase de Java que no declara extends?
+  opciones:
+  - id: a
+    texto: De ninguna
+  - id: b
+    texto: java.lang.Object
+  - id: c
+    texto: De java.lang.Class
+  - id: d
+    texto: De la última clase del mismo fichero
+  correctas:
+  - b
+  explicacion: Todas las clases de Java tienen Object como raíz.
+  distractores:
+    a: Siempre hay una raíz.
+    c: Class representa clases, no es la raíz.
+    d: No existe esa regla.
+  referencia: https://dev.java/learn/inheritance/objects/
+- id: R22-010
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.3
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja lo que ofrece la raíz de Java con su equivalente en Python.
+  prompts:
+  - id: '1'
+    texto: toString()
+  - id: '2'
+    texto: equals(Object)
+  - id: '3'
+    texto: hashCode()
+  - id: '4'
+    texto: getClass()
+  opciones:
+  - id: a
+    texto: type(objeto)
+  - id: b
+    texto: __repr__()
+  - id: c
+    texto: __eq__()
+  - id: d
+    texto: __hash__()
+  correctas:
+  - - '1'
+    - b
+  - - '2'
+    - c
+  - - '3'
+    - d
+  - - '4'
+    - a
+  explicacion: Object (Java) y object (Python) aportan los mismos servicios con nombres distintos.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html
+- id: R22-011
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué muestra Responsable.__mro__ en Python?
+  opciones:
+  - id: a
+    texto: Los métodos sobrescritos
+  - id: b
+    texto: Las instancias creadas
+  - id: c
+    texto: El orden de clases en que Python busca los métodos
+  - id: d
+    texto: Los atributos privados
+  correctas:
+  - c
+  explicacion: 'Va de la clase más concreta a object: Responsable, Empleado, object.'
+  distractores:
+    a: Muestra clases, no métodos.
+    b: No guarda instancias.
+    d: No tiene relación.
+  referencia: https://docs.python.org/3/howto/mro.html
+- id: R22-012
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Responsable hereda de Empleado. ¿Qué devuelve isinstance(raul, Empleado) si raul es un Responsable?
+  opciones:
+  - id: a
+    texto: 'False'
+  - id: b
+    texto: Un error
+  - id: c
+    texto: None
+  - id: d
+    texto: 'True'
+  correctas:
+  - d
+  explicacion: Un objeto de una subclase es también de su superclase.
+  distractores:
+    a: isinstance considera también las superclases.
+    b: Es una comprobación válida.
+    c: Devuelve un booleano.
+  referencia: https://docs.python.org/3/library/functions.html#isinstance

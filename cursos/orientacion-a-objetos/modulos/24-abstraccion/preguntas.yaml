@@ -1,0 +1,150 @@
+- id: D2-019
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Tres clases de informes repiten la cabecera y el pie y solo cambian el cuerpo. ¿Qué diseño reúne lo común con
+    el MENOR código duplicado?
+  opciones:
+  - id: a
+    texto: Una clase abstracta con la cabecera y el pie, y un método abstracto para el cuerpo
+  - id: b
+    texto: Una interfaz con tres métodos
+  - id: c
+    texto: Copiar la cabecera y el pie en una cuarta clase
+  - id: d
+    texto: Una sola clase con un if por tipo de informe
+  correctas:
+  - a
+  explicacion: La clase abstracta comparte el código común y obliga a cada subclase a aportar el cuerpo.
+  distractores:
+    b: 'Una interfaz no comparte código: cada clase repetiría cabecera y pie.'
+    c: Sigue habiendo duplicación.
+    d: Vuelve a la cadena de condiciones.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html
+- id: D2-020
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En Python, una clase Exportador tiene un método marcado con @abstractmethod, pero el equipo ha podido instanciarla
+    sin error. ¿Qué falta?
+  opciones:
+  - id: a
+    texto: Que el método lance NotImplementedError
+  - id: b
+    texto: Que Exportador herede de abc.ABC
+  - id: c
+    texto: Escribir abstract delante de class
+  - id: d
+    texto: Instalar un paquete externo
+  correctas:
+  - b
+  explicacion: Sin la metaclase de ABC, el decorador no impide instanciar.
+  distractores:
+    a: Solo fallaría al llamarlo.
+    c: No es sintaxis de Python.
+    d: abc está en la biblioteca estándar.
+  referencia: https://docs.python.org/3/library/abc.html
+- id: D2-021
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un sistema Java necesita tratar igual a Factura y a Empleado para exportarlos a CSV. No tienen nada en común.
+    ¿Qué es lo adecuado?
+  opciones:
+  - id: a
+    texto: Que Empleado herede de Factura
+  - id: b
+    texto: Una superclase común Exportable con estado
+  - id: c
+    texto: Una interfaz ExportableCsv que las dos implementen
+  - id: d
+    texto: Duplicar el exportador para cada clase
+  correctas:
+  - c
+  explicacion: Una interfaz da un tipo común a clases sin relación, sin forzar herencia.
+  distractores:
+    a: No hay relación «es un».
+    b: Java solo permite una superclase y no hay código común que compartir.
+    d: Duplica código.
+  referencia: https://dev.java/learn/interfaces/
+- id: D2-022
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En Python, un equipo quiere que su función acepte objetos de bibliotecas externas que no pueden modificar, siempre
+    que tengan leer() y cerrar(), y que mypy lo compruebe. ¿Qué usan?
+  opciones:
+  - id: a
+    texto: Una clase abstracta de abc de la que hereden
+  - id: b
+    texto: isinstance con las clases concretas
+  - id: c
+    texto: Una interfaz de Java
+  - id: d
+    texto: Un Protocol con leer() y cerrar()
+  correctas:
+  - d
+  explicacion: El subtipado estructural acepta clases que no declaran nada, y mypy lo comprueba.
+  distractores:
+    a: No pueden modificar esas bibliotecas para que hereden.
+    b: Ata la función a clases concretas.
+    c: No existe en Python.
+  referencia: https://peps.python.org/pep-0544/
+- id: D2-023
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un servicio de pedidos crea dentro un ClienteSmtp para enviar correos, y las pruebas mandan correos reales. ¿Qué
+    cambio lo evita?
+  opciones:
+  - id: a
+    texto: Recibir en el constructor un objeto que cumpla una interfaz de envío
+  - id: b
+    texto: Desactivar la red al probar
+  - id: c
+    texto: Cambiar ClienteSmtp por ClienteHttp
+  - id: d
+    texto: Hacer static el método de envío
+  correctas:
+  - a
+  explicacion: Con inyección de dependencias, las pruebas pasan un envío falso.
+  distractores:
+    b: Las pruebas fallarían en lugar de comprobar el servicio.
+    c: Sigue creando un cliente real.
+    d: Lo hace aún más difícil de sustituir.
+  referencia: https://dev.java/learn/interfaces/
+- id: D2-024
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un método Java recibe ArrayList<Pedido> y solo lo recorre. Otro equipo tiene los pedidos en un LinkedList y no
+    puede llamarlo. ¿Qué cambio es el adecuado?
+  opciones:
+  - id: a
+    texto: Que el otro equipo copie a un ArrayList
+  - id: b
+    texto: Declarar el parámetro como List<Pedido> o Collection<Pedido>
+  - id: c
+    texto: Sobrecargar el método para LinkedList
+  - id: d
+    texto: Declarar el parámetro como Object
+  correctas:
+  - b
+  explicacion: El tipo más abstracto que basta acepta más implementaciones sin cambiar el método.
+  distractores:
+    a: Traslada el problema a cada llamada.
+    c: Duplica código por cada implementación.
+    d: Pierde la información de tipo.
+  referencia: https://docs.python.org/3/library/collections.abc.html

@@ -1,0 +1,153 @@
+- id: D2-007
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: 'En Python, Responsable define __init__ para guardar el complemento, pero al imprimirlo falla con AttributeError:
+    ''Responsable'' object has no attribute ''_nombre''. ¿Cuál es la causa MÁS probable?'
+  opciones:
+  - id: a
+    texto: Falta @Override
+  - id: b
+    texto: _nombre debería llamarse __nombre
+  - id: c
+    texto: Falta la llamada a super().__init__ en el constructor de Responsable
+  - id: d
+    texto: Python no permite herencia con constructores
+  correctas:
+  - c
+  explicacion: Sin esa llamada no se ejecuta el __init__ de Empleado y sus atributos no existen.
+  distractores:
+    a: Python no tiene esa anotación en el lenguaje.
+    b: El renombrado lo empeoraría.
+    d: Sí la permite.
+  referencia: https://docs.python.org/3/library/functions.html#super
+- id: D2-008
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo quiere que Coche herede de Motor para reutilizar arrancar() y detener(). ¿Qué objeción es la correcta?
+  opciones:
+  - id: a
+    texto: Java no permite heredar métodos públicos
+  - id: b
+    texto: Motor debería heredar de Coche
+  - id: c
+    texto: Hay que copiar los métodos en Coche
+  - id: d
+    texto: 'Un coche no es un motor: debería tener un motor'
+  correctas:
+  - d
+  explicacion: La herencia expresa «es un». Para reutilizar código de algo que el objeto tiene, se usa composición.
+  distractores:
+    a: Los permite.
+    b: Tampoco es cierto que un motor sea un coche.
+    c: Duplicar código no es la alternativa.
+  referencia: https://dev.java/learn/inheritance/
+- id: D2-009
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una subclase de Java debía sobrescribir calcularTotal() pero el método se escribió calcularTota(). Las pruebas
+    siguen usando el cálculo de la superclase sin errores de compilación. ¿Qué habría detectado el fallo al compilar?
+  opciones:
+  - id: a
+    texto: Marcar el método con @Override
+  - id: b
+    texto: Declarar el método final
+  - id: c
+    texto: Hacer abstracta la subclase
+  - id: d
+    texto: Usar super.calcularTotal()
+  correctas:
+  - a
+  explicacion: Con la anotación, el compilador comprueba que el método sobrescribe uno de la superclase.
+  distractores:
+    b: Impediría sobrescribirlo, que es lo contrario.
+    c: No comprueba el nombre.
+    d: No detecta el error tipográfico.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/override.html
+- id: D2-010
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: PrecioConIva sobrescribe calcular() copiando el código de Precio.calcular() y sumando el IVA. Al corregir un
+    redondeo en Precio, PrecioConIva sigue con el error. ¿Qué cambio lo evita?
+  opciones:
+  - id: a
+    texto: Copiar también la corrección
+  - id: b
+    texto: Que PrecioConIva llame a la versión de la superclase con super y le sume el IVA
+  - id: c
+    texto: Hacer final el método de Precio
+  - id: d
+    texto: Quitar la herencia y duplicar la clase
+  correctas:
+  - b
+  explicacion: Ampliar en lugar de copiar hace que la corrección de la superclase llegue a la subclase.
+  distractores:
+    a: Mantiene la duplicación.
+    c: Impediría sobrescribirlo.
+    d: Duplica más.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/super.html
+- id: D2-011
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.3
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Una clase Java Factura no declara superclase y nadie ha escrito su toString. ¿Qué afirmaciones son ciertas? (elige
+    dos)
+  opciones:
+  - id: a
+    texto: toString devuelve la clase y un identificador interno
+  - id: b
+    texto: Factura no tiene método equals
+  - id: c
+    texto: Factura no se puede imprimir
+  - id: d
+    texto: toString lanza una excepción
+  - id: e
+    texto: Factura hereda de java.lang.Object
+  correctas:
+  - a
+  - e
+  explicacion: Object es la raíz y su toString muestra el nombre de la clase y un código hexadecimal.
+  distractores:
+    b: Lo hereda de Object, que compara identidades.
+    c: Se imprime con el toString heredado.
+    d: Object ofrece una implementación.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html
+- id: D2-012
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: 'Una jerarquía tiene cinco niveles: Documento → Comercial → Factura → FacturaIntracomunitaria → FacturaRectificativaIntracomunitaria.
+    Cada cambio arriba rompe algo abajo. ¿Qué recomendación es la adecuada?'
+  opciones:
+  - id: a
+    texto: Añadir un sexto nivel para aislar los cambios
+  - id: b
+    texto: Marcar abstractas las clases intermedias
+  - id: c
+    texto: Reducir niveles y usar herencia solo donde la relación «es un» sea real
+  - id: d
+    texto: Copiar el código de cada nivel en el siguiente
+  correctas:
+  - c
+  explicacion: 'Las jerarquías profundas son frágiles: cada nivel depende de todos los de arriba. La composición, que se ve
+    en el nivel Medio, suele sustituir niveles.'
+  distractores:
+    a: Hace la jerarquía aún más frágil.
+    b: No reduce la dependencia entre niveles.
+    d: Elimina la herencia duplicando código.
+  referencia: https://dev.java/learn/inheritance/

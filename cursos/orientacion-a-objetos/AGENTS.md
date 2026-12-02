@@ -5,7 +5,7 @@ Completan las reglas comunes de [AGENTS.md](../../AGENTS.md). Propuesta: `opensp
 ## Temario y fuentes
 
 - **No hay guía oficial de examen.** `fuentes/dominio-N.md` es el temario propio de cada nivel, con el formato de las guías (`Task Statement N.M`, objetivos `N.M.K`) para trazar preguntas y lecciones.
-- **Fuentes oficiales:** documentación de Java (`dev.java`, `docs.oracle.com`, JEP en `openjdk.org`) y de Python (`docs.python.org`, PEP en `peps.python.org`). Los libros clásicos se citan como lectura, sin copiar ejemplos ni ejercicios.
+- **Fuentes oficiales:** documentación de Java (`dev.java`, `docs.oracle.com`, JEP en `openjdk.org`) y de Python (`docs.python.org`, PEP en `peps.python.org`). Para UML, la especificación del OMG (`omg.org`). Los libros clásicos se citan como lectura, sin copiar ejemplos ni ejercicios.
 
 ## Niveles
 

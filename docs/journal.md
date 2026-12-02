@@ -847,3 +847,12 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Hallazgo:** el validador de diagramas no reconocía bloques con cabecera de varias palabras (```` ```java pestaña ````) y habría desalineado los diagramas siguientes; corregido con su prueba.
 - **Verificación:** sesiones reales de `pdb` y `jdb` y mensajes reales de `NullPointerException` (con y sin `javac -g`) y `AttributeError`, copiados en las lecciones; validador sin avisos, 7/7 diagramas, markdownlint y 1535 pruebas en verde.
 - **Siguiente:** nivel 2 (Básico).
+
+### Curso «Programación orientada a objetos»: nivel 2 (Básico)
+
+- **Hecho:** temario del nivel 2 (`fuentes/dominio-2.md`, 17 objetivos), 6 módulos con 21 lecciones, 6 prácticas, bancos (63 de repaso y 34 de escenario, todos los objetivos cubiertos) y 24 términos de glosario.
+- **Decisión:** las prácticas admiten `salida-java.txt` y `salida-python.txt` cuando la diferencia es parte de la lección (`Object` frente a `object`, `true` frente a `True`).
+- **Decisión:** UML no está en la documentación de Java ni de Python; se añade `omg.org` a las fuentes oficiales del curso. El diagrama de clases va en texto con notación UML, porque el estilo del proyecto solo admite `flowchart` en Mermaid.
+- **Verificación:** antes de escribirlo se ejecutó lo que afirman las lecciones: la sobrecarga de Java se resuelve con el tipo declarado (`f(o)` con `Object o = "hola"` llama a `f(Object)`), los mensajes reales de clase abstracta (`is abstract; cannot be instantiated`, `TypeError: Can't instantiate abstract class…`) y de `@Override` sin método que sobrescribir, `__hash__ = None` al definir `__eq__`, el *name mangling*, `isinstance` con un `Protocol` `@runtime_checkable`, y la igualdad y el texto de `record` y `dataclass`.
+- **Hallazgo:** en el glosario, definiciones con «: » rompían el YAML (se entrecomillan) y el generador de `glosario.md` convertía `__eq__` en negrita (se escapan los guiones bajos; regenera también el de «Informática Básica»).
+- **Siguiente:** nivel 3 (Medio).

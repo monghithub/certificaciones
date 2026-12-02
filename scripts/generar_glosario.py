@@ -29,6 +29,11 @@ def _clave(texto: str) -> str:
     return clave
 
 
+def _md(texto: str) -> str:
+    """Escapa los guiones bajos para que nombres como __eq__ no se lean como negrita en Markdown."""
+    return texto.replace("_", "\\_")
+
+
 def generar(curso: Path) -> str:
     entradas = yaml.safe_load((curso / "glosario.yaml").read_text(encoding="utf8")) or []
     titulo = curso.name
@@ -48,19 +53,19 @@ def generar(curso: Path) -> str:
     letra_actual = None
     for e in sorted(entradas, key=lambda e: _clave(e["termino"])):
         inicial = _clave(e["termino"])[:1].upper()
-        letra = inicial if inicial.isalpha() else "#"
+        letra = inicial if inicial.isalpha() else "Símbolos"  # «## #» se leería como un encabezado cerrado
         if letra != letra_actual:
             lineas += ["", f"## {letra}", ""]
             letra_actual = letra
-        cabecera = f"- **{e['termino']}**"
+        cabecera = f"- **{_md(e['termino'])}**"
         if e.get("alias"):
-            cabecera += " (" + ", ".join(e["alias"]) + ")"
-        cabecera += f". *{CATEGORIAS.get(e['categoria'], e['categoria'])}.* {e['definicion']}"
+            cabecera += " (" + ", ".join(_md(a) for a in e["alias"]) + ")"
+        cabecera += f". *{CATEGORIAS.get(e['categoria'], e['categoria'])}.* {_md(e['definicion'])}"
         lineas.append(cabecera)
         if e.get("usar_cuando"):
-            lineas.append(f"  - Usar cuando: {e['usar_cuando']}")
+            lineas.append(f"  - Usar cuando: {_md(e['usar_cuando'])}")
         if e.get("no_usar_cuando"):
-            lineas.append(f"  - No usar cuando: {e['no_usar_cuando']}")
+            lineas.append(f"  - No usar cuando: {_md(e['no_usar_cuando'])}")
         if e.get("referencia"):
             lineas.append(f"  - Referencia: <{e['referencia']}>")
     return "\n".join(lineas) + "\n"

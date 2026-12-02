@@ -1,0 +1,253 @@
+- id: R24-001
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.1
+  tipo: multiple_response
+  dificultad: baja
+  enunciado: ¿Qué caracteriza a una clase abstracta? (elige dos)
+  opciones:
+  - id: a
+    texto: No puede tener subclases
+  - id: b
+    texto: No se puede instanciar
+  - id: c
+    texto: No puede tener atributos
+  - id: d
+    texto: Todos sus métodos deben ser abstractos
+  - id: e
+    texto: Puede dejar métodos sin implementar para las subclases
+  correctas:
+  - b
+  - e
+  explicacion: También puede tener código común completo.
+  distractores:
+    a: Existe precisamente para tenerlas.
+    c: Puede tener atributos y estado.
+    d: Puede mezclar métodos completos y abstractos.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html
+- id: R24-002
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Python, ¿qué hace falta para que @abstractmethod impida instanciar la clase?
+  opciones:
+  - id: a
+    texto: 'Nada más: el decorador basta'
+  - id: b
+    texto: Declarar la clase con abstract class
+  - id: c
+    texto: Que la clase herede de abc.ABC
+  - id: d
+    texto: Que el método lance NotImplementedError
+  correctas:
+  - c
+  explicacion: La comprobación la hace la metaclase de ABC al crear el objeto; sin ella, @abstractmethod no impide nada.
+  distractores:
+    a: Sin ABC, el decorador no se comprueba.
+    b: Esa sintaxis es de Java.
+    d: Eso falla al llamar, no al instanciar.
+  referencia: https://docs.python.org/3/library/abc.html
+- id: R24-003
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cuándo detecta Java que se intenta instanciar una clase abstracta?
+  opciones:
+  - id: a
+    texto: Al ejecutar, con una excepción
+  - id: b
+    texto: 'No lo detecta: Java lo permite'
+  - id: c
+    texto: Al cargar la clase
+  - id: d
+    texto: Al compilar
+  correctas:
+  - d
+  explicacion: El mensaje es «is abstract; cannot be instantiated». Python lo detecta al ejecutar, con TypeError.
+  distractores:
+    a: Es lo que hace Python.
+    b: No lo permite.
+    c: Se detecta antes, al compilar.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html
+- id: R24-004
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cómo declara una clase de Java que cumple una interfaz?
+  opciones:
+  - id: a
+    texto: Con implements
+  - id: b
+    texto: Con extends
+  - id: c
+    texto: Teniendo los métodos, sin declararlo
+  - id: d
+    texto: Con @Interface
+  correctas:
+  - a
+  explicacion: 'Java usa subtipado nominal: la clase lo declara y el compilador lo comprueba.'
+  distractores:
+    b: extends es para heredar de una clase (o entre interfaces).
+    c: Así funcionan los protocolos de Python.
+    d: No existe esa anotación para esto.
+  referencia: https://dev.java/learn/interfaces/
+- id: R24-005
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué tipo de subtipado usan los protocolos de Python?
+  opciones:
+  - id: a
+    texto: 'Nominal: hay que heredar del protocolo'
+  - id: b
+    texto: 'Estructural: basta con tener los métodos'
+  - id: c
+    texto: 'Ninguno: solo son comentarios'
+  - id: d
+    texto: 'Dinámico: lo comprueba el intérprete en cada llamada'
+  correctas:
+  - b
+  explicacion: Una clase cumple el protocolo sin declararlo, si tiene sus métodos con firmas compatibles.
+  distractores:
+    a: No hace falta heredar.
+    c: Los comprueban los verificadores de tipos.
+    d: El intérprete no los comprueba.
+  referencia: https://peps.python.org/pep-0544/
+- id: R24-006
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué hace falta para usar isinstance(x, Canal) si Canal es un Protocol?
+  opciones:
+  - id: a
+    texto: Que x herede de Canal
+  - id: b
+    texto: 'Nada más: basta con que sea un Protocol'
+  - id: c
+    texto: Decorar el protocolo con @runtime_checkable
+  - id: d
+    texto: Que Canal sea una clase abstracta
+  correctas:
+  - c
+  explicacion: Sin el decorador, isinstance con un protocolo lanza TypeError.
+  distractores:
+    a: No es necesario con @runtime_checkable.
+    b: Hace falta el decorador; sin él, isinstance lanza TypeError.
+    d: Es otra opción, pero no es un protocolo.
+  referencia: https://docs.python.org/3/library/typing.html#typing.Protocol
+- id: R24-007
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.2
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada necesidad con la herramienta.
+  prompts:
+  - id: '1'
+    texto: Contrato para clases sin relación
+  - id: '2'
+    texto: Compartir código entre subclases
+  - id: '3'
+    texto: Ampliar una interfaz sin romper a quien la implementa
+  opciones:
+  - id: a
+    texto: Interfaz o protocolo
+  - id: b
+    texto: Clase abstracta
+  - id: c
+    texto: Método default
+  - id: d
+    texto: Método static
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Interfaz para el contrato, clase abstracta para el código común y default para evolucionar interfaces en Java.
+  distractores:
+    d: Pertenece a la clase; no sirve para ninguno de estos fines.
+  referencia: https://dev.java/learn/interfaces/
+- id: R24-008
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es recibir las dependencias en el constructor en lugar de crearlas dentro?
+  opciones:
+  - id: a
+    texto: Herencia múltiple
+  - id: b
+    texto: Sobrecarga de constructores
+  - id: c
+    texto: Encapsulación
+  - id: d
+    texto: Inyección de dependencias
+  correctas:
+  - d
+  explicacion: Quien crea el objeto decide qué implementación pasarle, también en las pruebas.
+  distractores:
+    a: No tiene relación.
+    b: Es otra cosa.
+    c: Es un concepto distinto, aunque compatible.
+  referencia: https://dev.java/learn/interfaces/
+- id: R24-009
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué tipo es mejor para un parámetro que solo recorre elementos en Python?
+  opciones:
+  - id: a
+    texto: Iterable[Linea]
+  - id: b
+    texto: list[Linea]
+  - id: c
+    texto: ArrayList[Linea]
+  - id: d
+    texto: dict[str, Linea]
+  correctas:
+  - a
+  explicacion: 'Acepta listas, tuplas o generadores: el tipo más abstracto que basta.'
+  distractores:
+    b: Excluye tuplas y generadores sin necesidad.
+    c: No existe en Python.
+    d: No encaja con recorrer elementos.
+  referencia: https://docs.python.org/3/library/collections.abc.html
+- id: R24-010
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cuándo conviene crear una interfaz?
+  opciones:
+  - id: a
+    texto: Para cada clase del proyecto
+  - id: b
+    texto: Cuando hay una segunda implementación o hace falta para probar
+  - id: c
+    texto: Solo en proyectos de más de cien clases
+  - id: d
+    texto: Solo en Java, no en Python
+  correctas:
+  - b
+  explicacion: Una interfaz con una sola implementación y sin perspectivas de otra es ceremonia.
+  distractores:
+    a: Añade abstracciones sin beneficio.
+    c: El tamaño no es el criterio.
+    d: Python tiene protocolos y clases abstractas.
+  referencia: https://dev.java/learn/interfaces/

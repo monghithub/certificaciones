@@ -149,7 +149,7 @@ Total: 587 términos.
   - Referencia: <https://docs.docker.com/build/cache/>
 - **Capa anticorrupción** (anticorruption layer, ACL). *Técnica.* Capa de traducción entre el modelo propio y el de otro sistema, para que los conceptos ajenos no contaminen el dominio.
   - Referencia: <https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer>
-- **Capacidades de Linux**. *Concepto.* Partes en las que Linux divide el poder de root, como cap_chown o cap_sys_admin. No son las capacidades de WASI.
+- **Capacidades de Linux**. *Concepto.* Partes en las que Linux divide el poder de root, como cap\_chown o cap\_sys\_admin. No son las capacidades de WASI.
   - Referencia: <https://man7.org/linux/man-pages/man7/capabilities.7.html>
 - **Captura de cambios de datos** (CDC, change data capture). *Técnica.* Leer los cambios de una base de datos desde su registro de transacciones para publicarlos como eventos; herramientas como Debezium lo usan para enviar la tabla outbox.
   - Referencia: <https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html>
@@ -207,7 +207,7 @@ Total: 587 términos.
   - Referencia: <https://github.com/elara-labs/code-context-engine>
 - **Code smell** (olor de código, code smells). *Concepto.* Síntoma superficial en el código que suele indicar un problema de diseño más profundo, como una clase enorme o un switch sobre tipos repetido en varios sitios.
   - Referencia: <https://martinfowler.com/bliki/CodeSmell.html>
-- **codebase-memory-mcp**. *Técnica.* Servidor MCP local (licencia MIT, un solo binario) que construye un grafo de código persistente con Tree-sitter y SQLite y lo expone con herramientas como get_architecture, trace_path o detect_changes. No incluye ningún modelo.
+- **codebase-memory-mcp**. *Técnica.* Servidor MCP local (licencia MIT, un solo binario) que construye un grafo de código persistente con Tree-sitter y SQLite y lo expone con herramientas como get\_architecture, trace\_path o detect\_changes. No incluye ningún modelo.
   - Referencia: <https://github.com/DeusData/codebase-memory-mcp>
 - **Código de estado** (códigos de estado, status code). *Concepto.* Número de tres cifras de la respuesta que indica el resultado. La primera cifra da la clase, 1xx informativo, 2xx éxito, 3xx redirección, 4xx error del cliente y 5xx error del servidor.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9110#section-15>
@@ -308,7 +308,7 @@ Total: 587 términos.
   - Usar cuando: Las lecturas y las escrituras tienen necesidades muy distintas y la complejidad compensa.
   - No usar cuando: La mayoría de los sistemas, donde un único modelo basta.
   - Referencia: <https://martinfowler.com/bliki/CQRS.html>
-- **Credenciales de cliente** (client credentials, client_credentials). *Técnica.* Flujo en el que un cliente confidencial obtiene un token en su propio nombre, sin usuario, autenticándose con su identificador y su secreto. Es el flujo de servicio a servicio.
+- **Credenciales de cliente** (client credentials, client\_credentials). *Técnica.* Flujo en el que un cliente confidencial obtiene un token en su propio nombre, sin usuario, autenticándose con su identificador y su secreto. Es el flujo de servicio a servicio.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc6749>
 - **Criptografía de clave pública** (clave pública, clave privada, asimétrica). *Concepto.* Criptografía con un par de claves. La privada se guarda y la pública se reparte. Sirve para firmar, cifrar para alguien o acordar un secreto común sin haberlo compartido antes.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc8032.html>
@@ -324,7 +324,7 @@ Total: 587 términos.
   - Referencia: <https://refactoring.guru/design-patterns/decorator>
 - **Defensa en profundidad** (defense in depth). *Concepto.* Varias capas de protección independientes, de modo que el fallo de una no deja el sistema expuesto.
   - Referencia: <https://owasp.org/Top10/2025/>
-- **Dependencia de FastAPI** (Depends, dependency_overrides). *Técnica.* Función que FastAPI ejecuta para obtener un valor que necesita la ruta (una sesión de base de datos, el usuario actual); en pruebas se sustituye con dependency_overrides.
+- **Dependencia de FastAPI** (Depends, dependency\_overrides). *Técnica.* Función que FastAPI ejecuta para obtener un valor que necesita la ruta (una sesión de base de datos, el usuario actual); en pruebas se sustituye con dependency\_overrides.
   - Referencia: <https://fastapi.tiangolo.com/tutorial/dependencies/>
 - **Deployment** (Deployments). *Concepto.* Objeto que declara cuántas réplicas de un pod deben ejecutarse y con qué plantilla, y gestiona las actualizaciones progresivas y las vueltas atrás mediante ReplicaSets.
   - Referencia: <https://kubernetes.io/docs/concepts/workloads/controllers/deployment/>
@@ -489,7 +489,7 @@ Total: 587 términos.
   - Referencia: <https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html>
 - **GitHub Actions** (workflow, flujo de trabajo). *Técnica.* Plataforma de CI/CD de GitHub: flujos de trabajo en YAML dentro de .github/workflows, con trabajos y pasos que se ejecutan ante eventos del repositorio.
   - Referencia: <https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax>
-- **GITHUB_TOKEN** (permissions). *Técnica.* Credencial temporal que GitHub da a cada ejecución de un flujo de trabajo; sus permisos se limitan con la clave permissions.
+- **GITHUB\_TOKEN** (permissions). *Técnica.* Credencial temporal que GitHub da a cada ejecución de un flujo de trabajo; sus permisos se limitan con la clave permissions.
   - Referencia: <https://docs.github.com/en/actions/tutorials/authenticate-with-github_token>
 - **GitOps**. *Técnica.* Gestión de sistemas en la que el estado deseado se declara y versiona en Git, y unos agentes lo traen y reconcilian continuamente con el estado real.
   - Referencia: <https://opengitops.dev/>
@@ -553,14 +553,14 @@ Total: 587 términos.
 
 ## I
 
-- **ID token** (id_token). *Concepto.* JWT de OpenID Connect que dice al cliente quién se ha autenticado, cuándo y ante qué proveedor. Es para el cliente, no para enviarlo a las API.
+- **ID token** (id\_token). *Concepto.* JWT de OpenID Connect que dice al cliente quién se ha autenticado, cuándo y ante qué proveedor. Es para el cliente, no para enviarlo a las API.
   - Referencia: <https://openid.net/specs/openid-connect-core-1_0.html>
 - **Idempotencia** (idempotente, idempotentes). *Concepto.* Propiedad de un método por la que repetir la misma petición varias veces tiene el mismo efecto en el servidor que hacerla una vez. Son idempotentes los métodos seguros, PUT y DELETE; POST no lo es.
   - Usar cuando: Hay que decidir si un cliente puede reintentar automáticamente una petición que falló a medias.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2>
 - **Identidad administrada** (identidades administradas, managed identity, managed identities). *Concepto.* Identidad que Azure gestiona para un recurso (una máquina virtual, una app de App Service), sin credenciales que el desarrollador tenga que guardar ni rotar. Puede ser asignada por el sistema o por el usuario.
   - Referencia: <https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview>
-- **Identificador de cliente** (client ID, application ID, appId). *Concepto.* GUID único global que identifica un registro de aplicación. Es el client_id de OAuth.
+- **Identificador de cliente** (client ID, application ID, appId). *Concepto.* GUID único global que identifica un registro de aplicación. Es el client\_id de OAuth.
   - Referencia: <https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals>
 - **IDOR** (referencia directa insegura a objetos). *Concepto.* Fallo de control de acceso en el que basta cambiar un identificador (/pedidos/2) para acceder a datos de otro usuario, porque el servidor no comprueba la propiedad.
   - Referencia: <https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html>
@@ -625,7 +625,7 @@ Total: 587 términos.
   - Referencia: <https://www.postgresql.org/docs/current/tutorial-join.html>
 - **journald** (journalctl, diario de systemd). *Técnica.* Servicio que recoge los registros del sistema y de los servicios. journalctl los consulta por unidad, fecha o prioridad.
   - Referencia: <https://www.freedesktop.org/software/systemd/man/latest/journalctl.html>
-- **JWKS** (JSON Web Key Set, jwks_uri). *Concepto.* Conjunto de claves públicas del servidor de autorización, publicado en una URL, con el que las API validan la firma de los tokens.
+- **JWKS** (JSON Web Key Set, jwks\_uri). *Concepto.* Conjunto de claves públicas del servidor de autorización, publicado en una URL, con el que las API validan la firma de los tokens.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc7517>
 - **JWT** (JSON Web Token). *Concepto.* Token con una cabecera, una carga y una firma, codificadas en Base64URL. La carga se lee sin clave; la firma solo garantiza que nadie la ha modificado.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc8725.html>
@@ -893,7 +893,7 @@ Total: 587 términos.
   - Referencia: <https://tiswww.case.edu/php/chet/bash/bashref.html#The-Set-Builtin>
 - **Pirámide de pruebas** (test pyramid). *Concepto.* Modelo que recomienda muchas pruebas unitarias rápidas, menos de integración y muy pocas de extremo a extremo. La popularizó Mike Cohn en Succeeding with Agile (2009).
   - Referencia: <https://martinfowler.com/bliki/TestPyramid.html>
-- **PKCE** (Proof Key for Code Exchange, code_verifier, code_challenge). *Técnica.* Extensión (RFC 7636) del flujo de código en la que el cliente genera un secreto aleatorio por petición y envía su resumen al pedir el código; al canjearlo, demuestra que lo conoce. Impide que un código interceptado sirva a otro.
+- **PKCE** (Proof Key for Code Exchange, code\_verifier, code\_challenge). *Técnica.* Extensión (RFC 7636) del flujo de código en la que el cliente genera un secreto aleatorio por petición y envía su resumen al pedir el código; al canjearlo, demuestra que lo conoce. Impide que un código interceptado sirva a otro.
   - Usar cuando: Siempre en el flujo de código; el RFC 9700 lo exige a los clientes públicos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc7636>
 - **Plataforma interna** (plataformas internas). *Concepto.* Colección integrada de capacidades, definida y presentada según las necesidades de los equipos que la usan.
@@ -938,7 +938,7 @@ Total: 587 términos.
   - Referencia: <https://modelcontextprotocol.io/specification/2026-07-28/server/prompts>
 - **promptfoo**. *Técnica.* Herramienta abierta (MIT) para evaluar prompts y aplicaciones con LLM, con un modo de red teaming que genera ataques adaptados.
   - Referencia: <https://github.com/promptfoo/promptfoo>
-- **PromQL** (rate, histogram_quantile). *Concepto.* Lenguaje de consulta de Prometheus, con funciones como rate (ritmo por segundo de un contador) o histogram_quantile (percentil de un histograma).
+- **PromQL** (rate, histogram\_quantile). *Concepto.* Lenguaje de consulta de Prometheus, con funciones como rate (ritmo por segundo de un contador) o histogram\_quantile (percentil de un histograma).
   - Referencia: <https://prometheus.io/docs/prometheus/latest/querying/functions/>
 - **Propiedades tipadas** (@ConfigurationProperties, ConfigurationProperties). *Técnica.* Vincular un grupo de propiedades de configuración (tienda.*) a una clase o record, con validación, en lugar de leerlas una a una con @Value.
   - Referencia: <https://docs.spring.io/spring-boot/reference/features/external-config.html>
@@ -1033,7 +1033,7 @@ Total: 587 términos.
   - Referencia: <https://git-scm.com/docs/gitglossary>
 - **Reflog**. *Técnica.* Registro local de por dónde ha pasado HEAD y cada rama. Permite recuperar commits tras un reset o un rebase mientras no caduquen sus entradas (90 días, o 30 si son inalcanzables, por defecto).
   - Referencia: <https://git-scm.com/docs/git-reflog>
-- **Refresh token** (token de refresco, refresh_token). *Concepto.* Credencial de larga duración con la que el cliente obtiene nuevos tokens de acceso sin volver a pedir al usuario que inicie sesión.
+- **Refresh token** (token de refresco, refresh\_token). *Concepto.* Credencial de larga duración con la que el cliente obtiene nuevos tokens de acceso sin volver a pedir al usuario que inicie sesión.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc6749>
 - **Registro de aplicación** (registros de aplicación, app registration, objeto de aplicación). *Concepto.* Definición global de una aplicación en su tenant de origen: identificador de cliente, URI de redirección, credenciales, permisos que pide y API que expone.
   - Referencia: <https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals>
@@ -1083,9 +1083,9 @@ Total: 587 términos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9700>
 - **Rol de aplicación** (roles de aplicación, app roles, app role). *Concepto.* Rol definido en el registro de una aplicación o API, que se asigna a usuarios, grupos o entidades de servicio. Entra ID lo incluye en el claim roles del token.
   - Referencia: <https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-app-roles-in-apps>
-- **Rol de cliente** (roles de cliente, resource_access). *Concepto.* Rol definido dentro de un cliente concreto, normalmente la API que lo comprueba. En los tokens aparece en resource_access.<cliente>.roles.
+- **Rol de cliente** (roles de cliente, resource\_access). *Concepto.* Rol definido dentro de un cliente concreto, normalmente la API que lo comprueba. En los tokens aparece en resource\_access.<cliente>.roles.
   - Referencia: <https://www.keycloak.org/docs/latest/server_admin/index.html>
-- **Rol de realm** (roles de realm, realm_access). *Concepto.* Rol global del realm. En los tokens de acceso aparece en el claim realm_access.roles.
+- **Rol de realm** (roles de realm, realm\_access). *Concepto.* Rol global del realm. En los tokens de acceso aparece en el claim realm\_access.roles.
   - Referencia: <https://www.keycloak.org/docs/latest/server_admin/index.html>
 - **Ruff**. *Técnica.* Analizador estático (linter) y formateador de Python escrito en Rust, muy rápido.
   - Referencia: <https://docs.astral.sh/ruff/>
@@ -1183,7 +1183,7 @@ Total: 587 términos.
   - Referencia: <https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html>
 - **Spring Modulith** (ApplicationModules). *Técnica.* Proyecto de Spring que trata cada paquete de primer nivel como un módulo y verifica que no se usan tipos internos de otros módulos ni hay ciclos entre ellos.
   - Referencia: <https://docs.spring.io/spring-modulith/reference/verification.html>
-- **SQLAlchemy** (Mapped, mapped_column). *Técnica.* Biblioteca de acceso a bases de datos de Python con un ORM; desde la versión 2.0 las clases se declaran con Mapped y mapped_column, compatibles con los tipos.
+- **SQLAlchemy** (Mapped, mapped\_column). *Técnica.* Biblioteca de acceso a bases de datos de Python con un ORM; desde la versión 2.0 las clases se declaran con Mapped y mapped\_column, compatibles con los tipos.
   - Referencia: <https://docs.sqlalchemy.org/en/21/orm/quickstart.html>
 - **SSRF** (falsificación de peticiones del lado del servidor). *Concepto.* Ataque en el que se consigue que el servidor haga peticiones a destinos elegidos por el atacante, como servicios internos. En el Top 10:2025 forma parte de A01.
   - Referencia: <https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html>
@@ -1234,7 +1234,7 @@ Total: 587 términos.
   - Referencia: <https://testcontainers.com/>
 - **Tiempo de espera** (timeout). *Técnica.* Límite de lo que se espera una respuesta antes de abandonar; sin él, un servicio lento bloquea a quienes lo llaman.
   - Referencia: <https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/>
-- **TIME_WAIT**. *Concepto.* Estado en el que queda durante un tiempo el extremo que cierra primero una conexión TCP, para que los paquetes retrasados de esa conexión no se confundan con los de una nueva.
+- **TIME\_WAIT**. *Concepto.* Estado en el que queda durante un tiempo el extremo que cierra primero una conexión TCP, para que los paquetes retrasados de esa conexión no se confundan con los de una nueva.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9293.html#section-3.6>
 - **Tipado estructural** (structural typing). *Concepto.* Dos tipos son compatibles si tienen la misma forma (las mismas propiedades), sin importar su nombre ni si se declararon relacionados.
   - Referencia: <https://www.typescriptlang.org/docs/handbook/type-compatibility.html>
@@ -1246,7 +1246,7 @@ Total: 587 términos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc8446.html>
 - **Token** (tokens, tokenizador). *Concepto.* Fragmento de texto (una palabra, parte de una palabra o un signo) que el modelo procesa como unidad. Los límites de contexto y los costes se miden en tokens.
   - Referencia: <https://huggingface.co/docs/tokenizers/index>
-- **Token de acceso** (access token, access_token). *Concepto.* Credencial que el cliente presenta al servidor de recursos para acceder a una API. Suele durar minutos y expresa qué se puede hacer (scope) y para quién (audiencia).
+- **Token de acceso** (access token, access\_token). *Concepto.* Credencial que el cliente presenta al servidor de recursos para acceder a una API. Suele durar minutos y expresa qué se puede hacer (scope) y para quién (audiencia).
   - Referencia: <https://www.rfc-editor.org/rfc/rfc6749>
 - **Token de fencing** (fencing token, fencing). *Técnica.* Número que crece cada vez que se concede un cerrojo. El recurso protegido rechaza las peticiones con un número menor que el último visto, de modo que un antiguo dueño que se creía con el cerrojo no puede escribir.
   - Referencia: <https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html>

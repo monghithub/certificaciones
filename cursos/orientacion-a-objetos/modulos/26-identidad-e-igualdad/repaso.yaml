@@ -1,0 +1,273 @@
+- id: R26-001
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué compara equals en Java si la clase no lo redefine?
+  opciones:
+  - id: a
+    texto: La identidad, igual que ==
+  - id: b
+    texto: Los campos, uno a uno
+  - id: c
+    texto: El texto de toString
+  - id: d
+    texto: El hashCode
+  correctas:
+  - a
+  explicacion: Object.equals compara referencias; hay que redefinirlo para comparar valores.
+  distractores:
+    b: Solo lo hacen los record o una implementación propia.
+    c: No interviene.
+    d: El hash no decide la igualdad.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html
+- id: R26-002
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué exige el contrato entre igualdad y hash?
+  opciones:
+  - id: a
+    texto: Que dos objetos con el mismo hash sean iguales
+  - id: b
+    texto: Que dos objetos iguales tengan el mismo hash
+  - id: c
+    texto: Que el hash sea un número positivo
+  - id: d
+    texto: Que el hash cambie con cada llamada
+  correctas:
+  - b
+  explicacion: Las tablas hash buscan primero por el hash; si dos objetos iguales tuvieran hash distinto, no se encontrarían.
+  distractores:
+    a: Dos objetos distintos pueden coincidir en hash.
+    c: Puede ser negativo.
+    d: Debe ser consistente.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html
+- id: R26-003
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Python, ¿qué pasa al definir __eq__ sin __hash__?
+  opciones:
+  - id: a
+    texto: Python genera el hash a partir de __eq__
+  - id: b
+    texto: Se usa el hash de identidad de object
+  - id: c
+    texto: La clase queda sin hash y sus objetos no pueden ir en conjuntos
+  - id: d
+    texto: Error de sintaxis
+  correctas:
+  - c
+  explicacion: Python pone __hash__ a None para no romper el contrato.
+  distractores:
+    a: No lo genera.
+    b: Python lo desactiva.
+    d: Es código válido.
+  referencia: https://docs.python.org/3/reference/datamodel.html#object.__hash__
+- id: R26-004
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué debe devolver __eq__ si recibe un objeto de otra clase con el que no sabe compararse?
+  opciones:
+  - id: a
+    texto: 'False'
+  - id: b
+    texto: None
+  - id: c
+    texto: Lanzar TypeError
+  - id: d
+    texto: NotImplemented
+  correctas:
+  - d
+  explicacion: Así Python prueba la comparación del otro objeto y, si tampoco sabe, usa la identidad.
+  distractores:
+    a: Impide que el otro objeto intente la comparación.
+    b: No es el valor convenido.
+    c: No es lo que espera el protocolo de comparación.
+  referencia: https://docs.python.org/3/reference/datamodel.html#object.__eq__
+- id: R26-005
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué usa print(objeto) en Python si la clase solo define __repr__?
+  opciones:
+  - id: a
+    texto: __repr__
+  - id: b
+    texto: La representación por defecto de object
+  - id: c
+    texto: Un error
+  - id: d
+    texto: toString
+  correctas:
+  - a
+  explicacion: print usa __str__ y, si no existe, __repr__.
+  distractores:
+    b: Solo si tampoco hay __repr__.
+    c: Funciona.
+    d: Es el método de Java.
+  referencia: https://docs.python.org/3/reference/datamodel.html#object.__str__
+- id: R26-006
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué no debe incluir toString o __repr__?
+  opciones:
+  - id: a
+    texto: El nombre de la clase
+  - id: b
+    texto: Contraseñas, tokens o datos personales
+  - id: c
+    texto: Los campos que identifican el estado
+  - id: d
+    texto: Paréntesis
+  correctas:
+  - b
+  explicacion: El texto de un objeto acaba en registros que lee mucha gente.
+  distractores:
+    a: Es útil incluirlo.
+    c: Es justo lo que debe incluir.
+    d: No hay ninguna regla en contra.
+  referencia: https://docs.python.org/3/reference/datamodel.html#object.__repr__
+- id: R26-007
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.2
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada método con su propósito.
+  prompts:
+  - id: '1'
+    texto: toString()
+  - id: '2'
+    texto: __repr__
+  - id: '3'
+    texto: __str__
+  opciones:
+  - id: a
+    texto: __format__
+  - id: b
+    texto: Texto del objeto en Java
+  - id: c
+    texto: Texto para usuarios en Python
+  - id: d
+    texto: Texto para programadores en Python
+  correctas:
+  - - '1'
+    - b
+  - - '2'
+    - d
+  - - '3'
+    - c
+  explicacion: Java tiene un método; Python distingue el texto técnico del texto para el usuario.
+  distractores:
+    a: Sirve para especificaciones de formato; no es ninguno de los tres propósitos.
+  referencia: https://docs.python.org/3/reference/datamodel.html#object.__repr__
+- id: R26-008
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cómo se declara en Java un atributo que comparten todas las instancias?
+  opciones:
+  - id: a
+    texto: Con final
+  - id: b
+    texto: Con protected
+  - id: c
+    texto: Con static
+  - id: d
+    texto: Con this
+  correctas:
+  - c
+  explicacion: Un atributo static pertenece a la clase, no a cada instancia.
+  distractores:
+    a: final impide reasignar, no comparte.
+    b: Es un modificador de acceso.
+    d: this se refiere a la instancia.
+  referencia: https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html
+- id: R26-009
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Python, ¿qué hace self.creados += 1 si creados es un atributo de clase?
+  opciones:
+  - id: a
+    texto: Incrementa el atributo de la clase
+  - id: b
+    texto: Lanza AttributeError
+  - id: c
+    texto: Convierte el atributo en constante
+  - id: d
+    texto: Crea un atributo de instancia que tapa al de la clase
+  correctas:
+  - d
+  explicacion: Para cambiar el de la clase hay que escribir Clase.creados o type(self).creados.
+  distractores:
+    a: Lee el de la clase pero asigna en la instancia.
+    b: Funciona, pero no hace lo esperado.
+    c: No tiene relación.
+  referencia: https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables
+- id: R26-010
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué recibe como primer parámetro un método decorado con @classmethod?
+  opciones:
+  - id: a
+    texto: La clase (cls)
+  - id: b
+    texto: La instancia (self)
+  - id: c
+    texto: Nada
+  - id: d
+    texto: El módulo
+  correctas:
+  - a
+  explicacion: 'Por eso sirve para métodos de fábrica: cls(...) crea una instancia, también de una subclase.'
+  distractores:
+    b: Eso es un método normal.
+    c: Eso es @staticmethod.
+    d: No recibe el módulo.
+  referencia: https://docs.python.org/3/library/functions.html#classmethod
+- id: R26-011
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.3
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el método de fábrica.
+  codigo:
+    lenguaje: python
+    fuente: |
+      class Dinero:
+          [[1]]
+          def euros([[2]], euros: int) -> "Dinero":
+              return cls(euros * 100, "EUR")
+  huecos:
+  - id: '1'
+    respuestas:
+    - '@classmethod'
+  - id: '2'
+    respuestas:
+    - cls
+  explicacion: Un método de clase recibe la clase y la usa para construir la instancia.
+  referencia: https://docs.python.org/3/library/functions.html#classmethod
