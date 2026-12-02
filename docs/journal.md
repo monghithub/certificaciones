@@ -813,6 +813,6 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Migración:** el avance de `admin` pasó a `monghit`, que es administrador: 251 lecturas (2 estaban en los dos usuarios), 18 intentos, 4 matrículas y 1 duda.
 - **Decisión:** copias una vez al día en atlas, no cada hora; titan trae las que falten cuando está encendido y nunca borra. Lo pidió el responsable: un día de pérdida es aceptable en un servicio personal.
 - **Decisión:** la imagen publicada se usa con `compose.imagen.yaml` sobre la instalación de la guía, en vez de un compose aparte para atlas.
-- **Decisión:** en el reintento de la comprobación de enlaces, un 503 no bloquea; los 503 de GitHub fallaban la CI casi a diario.
+- **Decisión:** en el reintento de la comprobación de enlaces solo bloquea un enlace roto (4xx); un 503 o un corte de red queda como aviso. Los fallos de webs ajenas paraban la CI casi a diario, y el primer despliegue se bloqueó por un corte de conexión con otra web.
 - **Verificación:** pruebas de los scripts con `docker`, `ssh` y `scp` falsos (vuelta atrás, restauración tras migrar, copia vacía, retención, servidor apagado); imagen publicada construida sin `libros.yaml`, bases ni `.env`; `actionlint` y `shellcheck` sin avisos.
 - **Pendiente:** primer despliegue desde la CI y archivar el cambio `despliegue-atlas`.
