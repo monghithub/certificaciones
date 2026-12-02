@@ -16,10 +16,20 @@ jobs:
       - name: markdownlint
         uses: DavidAnson/markdownlint-cli2-action@v19
 
+      # GitHub y otros sitios responden 503 a ratos: se reintenta tras una pausa y, en el reintento, un 503 solo avisa
       - name: Comprobar enlaces
+        id: enlaces
+        continue-on-error: true
         uses: lycheeverse/lychee-action@v2
         with:
           args: --config .lychee.toml --no-progress '**/*.md'
+          fail: true
+
+      - name: Comprobar enlaces (reintento)
+        if: steps.enlaces.outcome == 'failure'
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --config .lychee.toml --no-progress --accept 200,206,429,503 '**/*.md'
           fail: true
 
       - uses: actions/setup-python@v5
@@ -56,4 +66,55 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Construir imagen de la consola
-        run: docker build -t certificaciones-consola .
+        run: docker build --target consola -t certificaciones-consola .
+
+  # Solo en main: publica la imagen con los cursos y la despliega en el servidor (docs/despliegue.md)
+  publicar:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DESPLIEGUE_ATLAS == 'true'
+    needs: [comprobaciones, contenedor]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      resumen: ${{ steps.imagen.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v3
+      - id: imagen
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: publicada
+          push: true
+          provenance: false
+          tags: |
+            ghcr.io/${{ github.repository }}:${{ github.sha }}
+            ghcr.io/${{ github.repository }}:main
+
+  desplegar:
+    needs: publicar
+    runs-on: ubuntu-latest
+    environment: atlas
+    concurrency:
+      group: desplegar-atlas
+      cancel-in-progress: false
+    steps:
+      - name: Desplegar por SSH (la clave solo puede lanzar el script de despliegue)
+        env:
+          CLAVE: ${{ secrets.ATLAS_SSH_KEY }}
+          HUELLAS: ${{ secrets.ATLAS_KNOWN_HOSTS }}
+          ANFITRION: ${{ secrets.ATLAS_HOST }}
+          RESUMEN: ${{ needs.publicar.outputs.resumen }}
+        run: |
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$CLAVE" > ~/.ssh/despliegue
+          printf '%s\n' "$HUELLAS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/despliegue -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes \
+            "deploy@$ANFITRION" "$RESUMEN"

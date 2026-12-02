@@ -66,7 +66,72 @@ La consola queda en <http://127.0.0.1:8000>. Las demás opciones están en [cons
 
 > **Cuidado:** este modo desactiva siempre el acceso libre. Mantén `MIDDLEWARES` con una autenticación previa: si usas contraseñas cortas, es la única protección real frente a internet.
 
+## Despliegue automático (atlas)
+
+Con cada `push` a `main` y la CI en verde, la CI publica la imagen con los cursos dentro (`ghcr.io/monghithub/certificaciones`) y la despliega por SSH. Se activa con la variable del repositorio `DESPLIEGUE_ATLAS=true`; sin ella, la CI no publica ni despliega.
+
+En el servidor, `ops/atlas/desplegar.sh`:
+
+1. Solo acepta un resumen `sha256:…`: la clave de la CI no puede lanzar nada más.
+2. Se niega si el `.env` define `ACCESO_LIBRE_USUARIO`.
+3. Hace una copia previa en `~/copias/curso/despliegues`. Sin copia válida no despliega.
+4. Arranca la versión nueva. Si no está sana en 120 s, vuelve a la anterior y, si la base cambió de versión, restaura la copia previa. El job falla.
+
+### Instalarlo en un servidor nuevo
+
+Como el usuario `deploy`, con la instalación de [Publicarla en un servidor con Traefik](#publicarla-en-un-servidor-con-traefik) en `~/apps/curso`:
+
+1. En `.env`, añade `compose.imagen.yaml` al final de `COMPOSE_FILE` y la imagen publicada:
+
+   ```text
+   COMPOSE_FILE=compose.yaml:compose.traefik.yaml:compose.imagen.yaml
+   IMAGEN=ghcr.io/monghithub/certificaciones@sha256:<resumen>
+   ```
+
+   El resumen de la última imagen sale con `docker buildx imagetools inspect ghcr.io/monghithub/certificaciones:main`. Después, `docker compose up -d --wait`.
+2. Instala el script **copiándolo**; la CI no puede cambiar esta copia:
+
+   ```bash
+   install -m 755 ~/apps/curso/ops/atlas/desplegar.sh ~/bin/curso-desplegar
+   ```
+
+3. Crea una clave para la CI y autorízala solo para ese script, en `~/.ssh/authorized_keys`:
+
+   ```text
+   restrict,command="/home/deploy/bin/curso-desplegar" ssh-ed25519 AAAA… ci-curso
+   ```
+
+4. En GitHub, crea el entorno `atlas`, limitado a la rama `main`, con los secretos `ATLAS_SSH_KEY` (clave privada), `ATLAS_HOST` (dirección del servidor) y `ATLAS_KNOWN_HOSTS` (salida de `ssh-keyscan` **comprobada** con la huella del servidor). Después, define la variable `DESPLIEGUE_ATLAS=true`.
+
+Si se cambia `desplegar.sh` en el repositorio, repite el paso 2 tras `git pull` en `~/apps/curso`. Para desplegar una versión anterior a mano: `~/bin/curso-desplegar sha256:<resumen>`.
+
 ## Copias de seguridad
+
+### Automáticas
+
+| Dónde | Cuándo | Cuántas se conservan |
+|---|---|---|
+| Servidor, `~/copias/curso` | Una al día; cron lo intenta cada hora y no repite si ya hay copia de hoy | La última de los 30 últimos días con copia y de los 12 últimos meses |
+| Servidor, `~/copias/curso/despliegues` | Antes de cada despliegue | Las 10 últimas |
+| titan, `~/copias/atlas` | Cuando titan está encendido, cada hora trae las copias diarias que le falten y las comprueba | Todas: titan nunca borra |
+
+Si el servidor está apagado, no hay copia ese día; si titan está apagado, trae las que falten al encenderse. Titan **tira** de las copias: desde el servidor no se pueden borrar las suyas.
+
+En el servidor (`crontab -e`, como `deploy`):
+
+```text
+40 * * * * $HOME/apps/curso/ops/atlas/copia-diaria.sh >> $HOME/log/copia-curso.log 2>&1
+```
+
+En titan (necesita el alias `atlas-deploy` de `~/.ssh/config` y una clave sin frase o un agente):
+
+```bash
+cp ~/Sistema/ops/titan/copias-curso.{service,timer} ~/.config/systemd/user/
+systemctl --user daemon-reload && systemctl --user enable --now copias-curso.timer
+journalctl --user -u copias-curso   # qué ha traído
+```
+
+### A mano
 
 ```bash
 scripts/copia_consola.sh copiar ~/copias/consola       # con la consola en marcha
@@ -88,7 +153,20 @@ scripts/copia_consola.sh restaurar ~/copias/consola/consola-AAAAMMDD-HHMMSS.db
 
 **No uses las dos a la vez:** las bases no se sincronizan.
 
+## Pasar el avance a otro usuario
+
+Se hace sobre una **copia**, que no se modifica; el resultado se restaura después:
+
+```bash
+python3 scripts/pasar_avance.py copia.db admin monghit resultado.db --admin   # --admin: el destino pasa a administrador
+scripts/copia_consola.sh restaurar resultado.db
+```
+
+Pasa lecturas, intentos, matrículas y dudas, y muestra los recuentos. Si un registro está en los dos usuarios, se conserva el más antiguo.
+
 ## Actualizar
+
+En atlas, con el despliegue automático, basta con fusionar en `main`. En otra máquina:
 
 ```bash
 scripts/copia_consola.sh copiar ~/copias/consola
