@@ -113,3 +113,16 @@ class ConsultaMensaje(Base):
     creado: Mapped[datetime] = mapped_column(DateTime, default=ahora)
     actualizado: Mapped[datetime] = mapped_column(DateTime, default=ahora)  # último cambio de estado (recuperación de «procesando»)
     consulta: Mapped[Consulta] = relationship(back_populates="mensajes")
+
+
+class ConsultaOlvido(Base):
+    """Conversación borrada por un administrador que el trabajador aún no ha olvidado (caché de respuestas y sesión).
+    Guarda lo necesario para encontrar sus restos en el trabajador; la fila se borra cuando este confirma."""
+    __tablename__ = "consulta_olvido"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    consulta_id: Mapped[int] = mapped_column(Integer)  # ya no existe: sin clave ajena
+    curso: Mapped[str] = mapped_column(String(64))
+    pregunta_id: Mapped[str] = mapped_column(String(64))
+    texto: Mapped[str] = mapped_column(Text)  # primer mensaje del usuario, el que se guarda en la caché
+    sesion_claude: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    creado: Mapped[datetime] = mapped_column(DateTime, default=ahora)

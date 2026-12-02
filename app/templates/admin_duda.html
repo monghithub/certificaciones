@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% block titulo %}Duda sobre {{ consulta.pregunta_id }}{% endblock %}
+{% block contenido %}
+<p><a href="/admin/dudas">← Dudas</a></p>
+<h1>Duda sobre {{ consulta.pregunta_id }}</h1>
+<p class="suave">{{ autor.username if autor else 'Usuario borrado' }} · <code>{{ consulta.curso }}</code> · creada el {{ consulta.creada|fecha }} UTC · actualizada el {{ consulta.actualizada|fecha }} UTC</p>
+<div class="card">
+  {% if p %}
+  <p>{{ p.enunciado }}</p>
+  {% if p.codigo %}<pre><code>{{ p.codigo.fuente }}</code></pre>{% endif %}
+  {% if p.opciones %}<ul>{% for o in p.opciones %}<li><strong>{{ o.id }})</strong> {{ o.texto }}</li>{% endfor %}</ul>{% endif %}
+  {% else %}
+  <p>Esta pregunta ya no forma parte del contenido (pregunta retirada).</p>
+  {% endif %}
+</div>
+<div class="card">
+<div class="consulta-mensajes">
+  {% for m in mensajes %}
+    {% if m.rol == 'claude' %}
+    <div class="consulta-msg claude"><p class="consulta-quien">Claude</p><div class="consulta-texto">{{ m.html|safe }}</div></div>
+    {% else %}
+    <div class="consulta-msg usuario"><p class="consulta-quien">{{ autor.username if autor else 'Usuario' }} · {{ m.creado|fecha }} UTC
+      {% if m.estado != 'respondido' %}<span class="etiqueta consulta-estado {{ m.estado }}">{{ m.etiqueta }}</span>{% endif %}</p>
+      <div class="consulta-texto">{{ m.texto }}</div>
+      {% if m.estado == 'error' %}<p class="mal-t">Error: {{ m.error or 'sin detalle' }}</p>{% endif %}
+    </div>
+    {% endif %}
+  {% else %}
+    <p class="suave">Sin mensajes.</p>
+  {% endfor %}
+</div>
+</div>
+<details class="borrar"><summary class="btn sec">Borrar esta conversación</summary>
+  <p>Se borran todos sus mensajes y el trabajador olvida la respuesta guardada en caché. No se puede deshacer (queda la copia diaria).</p>
+  <form method="post" action="/admin/dudas/{{ consulta.id }}/borrar"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <button type="submit" class="peligro">Confirmar borrado</button></form></details>
+{% endblock %}
