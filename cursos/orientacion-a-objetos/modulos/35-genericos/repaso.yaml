@@ -1,0 +1,241 @@
+- id: R35-001
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué aportan los genéricos de Java?
+  opciones:
+  - id: a
+    texto: Más velocidad al ejecutar
+  - id: b
+    texto: Herencia múltiple
+  - id: c
+    texto: Escribir una clase para cualquier tipo con comprobación de tipos al compilar
+  - id: d
+    texto: Comprobar los tipos al ejecutar
+  correctas:
+  - c
+  explicacion: Pila<String> impide apilar un número y devuelve String sin conversiones.
+  distractores:
+    a: No es su objetivo.
+    b: No tiene relación.
+    d: Se comprueban al compilar y se borran.
+  referencia: https://dev.java/learn/generics/
+- id: R35-002
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué no compila List<int>?
+  opciones:
+  - id: a
+    texto: Porque int es demasiado pequeño
+  - id: b
+    texto: Porque List no admite números
+  - id: c
+    texto: Sí compila desde Java 25
+  - id: d
+    texto: Los parámetros de tipo deben ser clases; se usa List<Integer>
+  correctas:
+  - d
+  explicacion: El lenguaje convierte entre int e Integer automáticamente (autoboxing).
+  distractores:
+    a: No es una cuestión de tamaño.
+    b: Admite Integer.
+    c: Sigue sin admitirse.
+  referencia: https://dev.java/learn/generics/
+- id: R35-003
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.1
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el método genérico.
+  codigo:
+    lenguaje: java
+    fuente: |
+      static [[1]] T primero(List<[[2]]> valores) {
+          return valores.get(0);
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - <T>
+  - id: '2'
+    respuestas:
+    - T
+  explicacion: El parámetro de tipo se declara delante del tipo de retorno.
+  referencia: https://dev.java/learn/generics/
+- id: R35-004
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Desde qué versión de Python existe la sintaxis class Pila[T]:?
+  opciones:
+  - id: a
+    texto: Python 3.12
+  - id: b
+    texto: Python 3.0
+  - id: c
+    texto: Python 3.8
+  - id: d
+    texto: Python 3.15
+  correctas:
+  - a
+  explicacion: La introdujo la PEP 695; antes se usaban TypeVar y Generic.
+  distractores:
+    b: Entonces no había anotaciones genéricas.
+    c: Aún se usaban TypeVar y Generic.
+    d: Ya existía desde 3.12.
+  referencia: https://peps.python.org/pep-0695/
+- id: R35-005
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué pasa al ejecutar pila.apilar(42) en una Pila[str] de Python?
+  opciones:
+  - id: a
+    texto: Lanza TypeError
+  - id: b
+    texto: 'Funciona: el intérprete no comprueba los parámetros de tipo'
+  - id: c
+    texto: Convierte 42 en "42"
+  - id: d
+    texto: No compila
+  correctas:
+  - b
+  explicacion: Lo detecta un verificador de tipos como mypy, antes de ejecutar.
+  distractores:
+    a: El intérprete no lo comprueba.
+    c: No convierte nada.
+    d: Python no compila aparte.
+  referencia: https://docs.python.org/3/library/typing.html#generics
+- id: R35-006
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué escribe un límite superior en la sintaxis de Python 3.12+?
+  opciones:
+  - id: a
+    texto: def mayor[T extends Comparable](...)
+  - id: b
+    texto: 'def mayor[T](valores: list[Comparable]) -> T'
+  - id: c
+    texto: 'def mayor[T: Comparable](valores: list[T]) -> T'
+  - id: d
+    texto: def mayor[T = Comparable](...)
+  correctas:
+  - c
+  explicacion: Los dos puntos tras el parámetro indican el límite.
+  distractores:
+    a: extends es la sintaxis de Java.
+    b: No limita T.
+    d: El igual indica un valor por defecto (3.13+).
+  referencia: https://peps.python.org/pep-0695/
+- id: R35-007
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es el borrado de tipos en Java?
+  opciones:
+  - id: a
+    texto: Borrar las variables sin usar
+  - id: b
+    texto: Convertir los tipos en String
+  - id: c
+    texto: Quitar las anotaciones al ejecutar
+  - id: d
+    texto: El compilador comprueba los parámetros de tipo y después los elimina
+  correctas:
+  - d
+  explicacion: En ejecución, Pila<String> y Pila<Integer> son la misma clase.
+  distractores:
+    a: No tiene relación.
+    b: No lo hace.
+    c: Habla de los parámetros de tipo.
+  referencia: https://docs.oracle.com/javase/tutorial/java/generics/erasure.html
+- id: R35-008
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.3
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué no se puede hacer en Java por el borrado de tipos? (elige dos)
+  opciones:
+  - id: a
+    texto: Usar List<Integer>
+  - id: b
+    texto: Crear un objeto con new T()
+  - id: c
+    texto: Sobrecargar f(List<String>) y f(List<Integer>)
+  - id: d
+    texto: Usar un límite con extends
+  - id: e
+    texto: Declarar una clase genérica
+  correctas:
+  - b
+  - c
+  explicacion: En ejecución no se sabe qué es T y, tras borrar, las dos sobrecargas serían f(List).
+  distractores:
+    a: Es lo habitual.
+    d: Se usa sin problema.
+    e: Se declara sin problema.
+  referencia: https://docs.oracle.com/javase/tutorial/java/generics/erasure.html
+- id: R35-009
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué permite <T extends Comparable<T>> dentro del método?
+  opciones:
+  - id: a
+    texto: Llamar a compareTo sobre los valores de tipo T
+  - id: b
+    texto: Crear un T con new
+  - id: c
+    texto: Usar tipos primitivos
+  - id: d
+    texto: Que T admita clases no comparables
+  correctas:
+  - a
+  explicacion: El límite garantiza que T tiene ese método.
+  distractores:
+    b: Sigue sin poder.
+    c: Siguen sin admitirse.
+    d: Lo restringe a las comparables.
+  referencia: https://docs.oracle.com/javase/tutorial/java/generics/bounded.html
+- id: R35-010
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Para qué sirven los genéricos en Python si el intérprete no los comprueba?
+  opciones:
+  - id: a
+    texto: Para que el programa vaya más rápido
+  - id: b
+    texto: Para que los verificadores de tipos y el editor detecten errores y autocompleten
+  - id: c
+    texto: Para convertir los valores automáticamente
+  - id: d
+    texto: 'Para nada: son decorativos'
+  correctas:
+  - b
+  explicacion: mypy o pyright usan los parámetros de tipo para avisar antes de ejecutar.
+  distractores:
+    a: No cambian la ejecución.
+    c: No convierten nada.
+    d: Los usan las herramientas.
+  referencia: https://docs.python.org/3/library/typing.html#generics

@@ -1,0 +1,149 @@
+- id: D3-013
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo de Java pasa importes como int por todo el sistema y aparecen sumas de euros con dólares. ¿Qué es lo
+    MÁS adecuado?
+  opciones:
+  - id: a
+    texto: Un record Dinero con importe y moneda que valide al sumar
+  - id: b
+    texto: Una clase Dinero con setters
+  - id: c
+    texto: Un comentario con la moneda en cada variable
+  - id: d
+    texto: Usar double en lugar de int
+  correctas:
+  - a
+  explicacion: Un objeto de valor inmutable concentra la regla y se compara por valor.
+  distractores:
+    b: Permitiría cambiar importes compartidos.
+    c: No impide mezclar.
+    d: Añade errores de redondeo y no resuelve las monedas.
+  referencia: https://dev.java/learn/records/
+- id: D3-014
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: 'En Python, una @dataclass Coordenada se usa como clave de un dict y falla con TypeError: unhashable type. ¿Qué
+    lo corrige respetando la igualdad por valor?'
+  opciones:
+  - id: a
+    texto: Definir __hash__ que devuelva id(self)
+  - id: b
+    texto: Declararla con frozen=True
+  - id: c
+    texto: Quitar el decorador @dataclass
+  - id: d
+    texto: Usar una lista como clave
+  correctas:
+  - b
+  explicacion: Sin frozen, la dataclass define __eq__ y queda sin hash. Con frozen=True genera un __hash__ coherente.
+  distractores:
+    a: 'Rompe el contrato: objetos iguales tendrían hash distinto.'
+    c: Perdería la igualdad por valor.
+    d: Las listas tampoco tienen hash.
+  referencia: https://docs.python.org/3/library/dataclasses.html
+- id: D3-015
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un record Horario(List<String> dias) se crea con una lista que el llamante sigue modificando, y los horarios
+    «cambian» solos. ¿Qué lo corrige?
+  opciones:
+  - id: a
+    texto: Usar Collections.unmodifiableList
+  - id: b
+    texto: Marcar el componente como final
+  - id: c
+    texto: Copiar la lista con List.copyOf en el constructor compacto
+  - id: d
+    texto: Pedir al llamante que no la cambie
+  correctas:
+  - c
+  explicacion: El record es inmutable por fuera, pero guardaba la misma lista; la copia rompe la referencia compartida.
+  distractores:
+    a: 'Es una vista: seguiría reflejando los cambios.'
+    b: Ya lo es; no impide cambiar el contenido.
+    d: No lo garantiza.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html
+- id: D3-016
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una clase Equipo devuelve su lista interna de miembros en miembros(), y otro módulo añade personas sin pasar
+    por las reglas del equipo. ¿Qué cambio lo evita?
+  opciones:
+  - id: a
+    texto: Hacer la lista pública
+  - id: b
+    texto: Documentar que no se modifique
+  - id: c
+    texto: Heredar Equipo de ArrayList
+  - id: d
+    texto: Devolver una copia o una versión inmodificable de la lista
+  correctas:
+  - d
+  explicacion: No entregar la colección interna impide modificarla por la puerta de atrás.
+  distractores:
+    a: Empeora el problema.
+    b: No lo impide.
+    c: Expone aún más operaciones.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html
+- id: D3-017
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En un sistema de reservas, dos reservas con las mismas fechas y el mismo cliente deben poder coexistir y cancelarse
+    por separado. ¿Cómo se modela Reserva?
+  opciones:
+  - id: a
+    texto: Como entidad, con un identificador propio
+  - id: b
+    texto: Como objeto de valor comparado por fechas y cliente
+  - id: c
+    texto: Como record sin identificador
+  - id: d
+    texto: Como una cadena de texto
+  correctas:
+  - a
+  explicacion: Tienen identidad y ciclo de vida; compararlas por valor las confundiría.
+  distractores:
+    b: Dos reservas iguales se confundirían.
+    c: Se comparan por valor.
+    d: Pierde la identidad y las reglas.
+  referencia: https://dev.java/learn/records/
+- id: D3-018
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Varias clases repiten la comprobación de que una fecha de fin no es anterior a la de inicio. ¿Qué diseño la concentra?
+  opciones:
+  - id: a
+    texto: Una función de utilidad que cada clase llame
+  - id: b
+    texto: Un objeto de valor RangoDeFechas que valide al construirse
+  - id: c
+    texto: Un atributo booleano rangoValido
+  - id: d
+    texto: Una superclase con las dos fechas
+  correctas:
+  - b
+  explicacion: El valor lleva su regla y las entidades lo usan en lugar de repetirla.
+  distractores:
+    a: Hay que acordarse de llamarla en cada sitio.
+    c: Puede quedar desincronizado.
+    d: No es una relación «es un».
+  referencia: https://dev.java/learn/records/

@@ -1,0 +1,149 @@
+- id: D3-037
+  dominio: 3
+  tarea: '3.7'
+  objetivo: 3.7.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Las pruebas de una clase se rompen cada vez que se refactoriza por dentro, aunque el comportamiento no cambie.
+    ¿Qué indica?
+  opciones:
+  - id: a
+    texto: Que las pruebas comprueban detalles de implementación en lugar del comportamiento público
+  - id: b
+    texto: Que la refactorización está mal hecha
+  - id: c
+    texto: Que faltan pruebas
+  - id: d
+    texto: Que hay que usar otra herramienta
+  correctas:
+  - a
+  explicacion: Las pruebas deberían comprobar lo que la clase promete, no cómo lo hace.
+  distractores:
+    b: El comportamiento no cambia.
+    c: Sobran comprobaciones de detalles.
+    d: El problema no es la herramienta.
+  referencia: https://docs.python.org/3/library/unittest.html
+- id: D3-038
+  dominio: 3
+  tarea: '3.7'
+  objetivo: 3.7.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo mantiene una aplicación que se ejecuta en Java 11 y quiere pasar sus pruebas a JUnit 6 sin cambiar
+    nada más. ¿Qué impedimento encontrará?
+  opciones:
+  - id: a
+    texto: JUnit 6 solo funciona con Kotlin
+  - id: b
+    texto: JUnit 6 necesita Java 17 o superior para ejecutarse
+  - id: c
+    texto: JUnit 6 no tiene @Test
+  - id: d
+    texto: No hay restricción de versión
+  correctas:
+  - b
+  explicacion: Deben actualizar la versión de Java o usar JUnit 5.
+  distractores:
+    a: Funciona con Java.
+    c: Lo tiene.
+    d: Hay un mínimo.
+  referencia: https://docs.junit.org/current/user-guide/
+- id: D3-039
+  dominio: 3
+  tarea: '3.7'
+  objetivo: 3.7.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Las pruebas del servicio de pagos llaman al proveedor real y fallan cuando su entorno de pruebas está caído.
+    ¿Qué es lo adecuado?
+  opciones:
+  - id: a
+    texto: Reintentar la prueba hasta que pase
+  - id: b
+    texto: Desactivar las pruebas
+  - id: c
+    texto: Sustituir el cliente del proveedor por un doble de prueba
+  - id: d
+    texto: Ejecutar las pruebas de noche
+  correctas:
+  - c
+  explicacion: La prueba unitaria debe aislar la clase; la integración con el proveedor se prueba aparte.
+  distractores:
+    a: Esconde el problema.
+    b: Pierde la protección.
+    d: Sigue dependiendo del proveedor.
+  referencia: https://docs.python.org/3/library/unittest.mock.html
+- id: D3-040
+  dominio: 3
+  tarea: '3.7'
+  objetivo: 3.7.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una prueba con unittest.mock comprueba que se llamó a siete métodos en un orden concreto, y se rompe con cada
+    cambio interno aunque el resultado sea el mismo. ¿Qué recomendación es la adecuada?
+  opciones:
+  - id: a
+    texto: Añadir más comprobaciones de llamadas
+  - id: b
+    texto: Quitar la prueba
+  - id: c
+    texto: Usar Mockito en Python
+  - id: d
+    texto: Comprobar el resultado observable con un doble más simple, como un fake o un spy
+  correctas:
+  - d
+  explicacion: Con demasiados mocks la prueba se ata a la implementación.
+  distractores:
+    a: Ata aún más la prueba.
+    b: Pierde la protección.
+    c: Mockito es de Java y tendría el mismo problema.
+  referencia: https://docs.python.org/3/library/unittest.mock.html
+- id: D3-041
+  dominio: 3
+  tarea: '3.7'
+  objetivo: 3.7.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una clase Promocion consulta LocalDate.now() directamente y su prueba solo pasa en diciembre. ¿Qué cambio la
+    hace repetible?
+  opciones:
+  - id: a
+    texto: Recibir un java.time.Clock y usar Clock.fixed en la prueba
+  - id: b
+    texto: Marcar la prueba para que solo corra en diciembre
+  - id: c
+    texto: Cambiar la hora del servidor de integración
+  - id: d
+    texto: Hacer estático el método
+  correctas:
+  - a
+  explicacion: 'El reloj es una dependencia más: inyectándolo, la prueba controla la fecha.'
+  distractores:
+    b: Sigue sin ser repetible.
+    c: Afecta a todo.
+    d: No cambia la dependencia de la fecha.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Clock.html
+- id: D3-042
+  dominio: 3
+  tarea: '3.7'
+  objetivo: 3.7.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Varias pruebas fallan o pasan según el orden en que se ejecutan. ¿Cuál es la causa MÁS probable?
+  opciones:
+  - id: a
+    texto: La herramienta de pruebas está defectuosa
+  - id: b
+    texto: Comparten estado global que unas pruebas cambian
+  - id: c
+    texto: Faltan pruebas
+  - id: d
+    texto: Las clases son inmutables
+  correctas:
+  - b
+  explicacion: Cada prueba debe crear sus objetos; el estado global hace que se afecten entre sí.
+  distractores:
+    a: El orden lo decide la herramienta; el problema es el estado compartido.
+    c: No explica la dependencia del orden.
+    d: Lo inmutable evita este problema.
+  referencia: https://docs.python.org/3/library/unittest.html

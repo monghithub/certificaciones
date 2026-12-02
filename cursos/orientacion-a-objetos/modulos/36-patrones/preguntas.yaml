@@ -1,0 +1,150 @@
+- id: D3-031
+  dominio: 3
+  tarea: '3.6'
+  objetivo: 3.6.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un módulo de envíos calcula el coste con un if por transportista y cada transportista nuevo obliga a tocarlo.
+    ¿Qué patrón lo evita?
+  opciones:
+  - id: a
+    texto: Observador
+  - id: b
+    texto: Adaptador
+  - id: c
+    texto: 'Estrategia: una interfaz de cálculo con una clase por transportista'
+  - id: d
+    texto: Constructor
+  correctas:
+  - c
+  explicacion: El módulo recibe la estrategia y no cambia al añadir transportistas.
+  distractores:
+    a: Sirve para avisar de eventos.
+    b: Sirve para encajar interfaces ajenas.
+    d: Sirve para crear objetos complejos.
+  referencia: https://dev.java/learn/interfaces/
+- id: D3-032
+  dominio: 3
+  tarea: '3.6'
+  objetivo: 3.6.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Tres exportadores siguen los pasos abrir, escribir cabecera, escribir datos y cerrar; solo cambia cómo se escriben
+    los datos. Quieren proteger el orden de los pasos. ¿Qué patrón encaja?
+  opciones:
+  - id: a
+    texto: Fábrica
+  - id: b
+    texto: Observador
+  - id: c
+    texto: Decorador
+  - id: d
+    texto: Método plantilla
+  correctas:
+  - d
+  explicacion: Una clase abstracta fija los pasos y las subclases implementan el variable.
+  distractores:
+    a: No trata del orden de pasos.
+    b: No trata del orden de pasos.
+    c: Añade comportamiento, no fija un esqueleto.
+  referencia: https://dev.java/learn/inheritance/abstract-classes/
+- id: D3-033
+  dominio: 3
+  tarea: '3.6'
+  objetivo: 3.6.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El tipo de notificador (correo, SMS, push) se lee de la configuración y hay un switch con new en cinco sitios
+    del código. ¿Qué es lo adecuado?
+  opciones:
+  - id: a
+    texto: Una fábrica que cree el notificador a partir del valor de configuración
+  - id: b
+    texto: Copiar el switch donde haga falta
+  - id: c
+    texto: Un builder para cada notificador
+  - id: d
+    texto: Un observador por notificador
+  correctas:
+  - a
+  explicacion: La decisión queda en un sitio y el resto del código solo conoce la interfaz.
+  distractores:
+    b: Es el problema de partida.
+    c: No resuelve la elección de la clase.
+    d: No decide qué crear.
+  referencia: https://dev.java/learn/interfaces/
+- id: D3-034
+  dominio: 3
+  tarea: '3.6'
+  objetivo: 3.6.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En Java, la clase Consulta tiene 9 parámetros, 6 opcionales, y hay 5 constructores que nadie entiende. El objeto
+    debe ser inmutable. ¿Qué patrón es el MÁS adecuado?
+  opciones:
+  - id: a
+    texto: Fábrica con un método por combinación
+  - id: b
+    texto: Constructor (builder) con un método por dato y un construir() que valide
+  - id: c
+    texto: Setters públicos
+  - id: d
+    texto: Herencia con una subclase por combinación
+  correctas:
+  - b
+  explicacion: Da nombre a cada dato, admite opcionales y entrega un objeto inmutable ya validado.
+  distractores:
+    a: Multiplica métodos.
+    c: Rompe la inmutabilidad.
+    d: Multiplica clases.
+  referencia: https://dev.java/learn/oop/
+- id: D3-035
+  dominio: 3
+  tarea: '3.6'
+  objetivo: 3.6.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: La empresa cambia de proveedor de SMS y la nueva biblioteca tiene sendText(numero, mensaje) en lugar del enviar(destino,
+    texto) que usa todo el sistema. ¿Qué patrón evita tocar el sistema?
+  opciones:
+  - id: a
+    texto: Observador
+  - id: b
+    texto: Estrategia
+  - id: c
+    texto: Adaptador
+  - id: d
+    texto: Método plantilla
+  correctas:
+  - c
+  explicacion: Una clase que cumple la interfaz propia y traduce a la biblioteca nueva.
+  distractores:
+    a: No traduce interfaces.
+    b: Supondría que el proveedor ya cumple la interfaz.
+    d: No traduce interfaces.
+  referencia: https://dev.java/learn/interfaces/
+- id: D3-036
+  dominio: 3
+  tarea: '3.6'
+  objetivo: 3.6.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Al confirmar un pedido hay que enviar un correo, actualizar el inventario y sumar puntos, y se prevén más reacciones.
+    ¿Qué patrón evita que Pedido dependa de todas?
+  opciones:
+  - id: a
+    texto: Decorador
+  - id: b
+    texto: Adaptador
+  - id: c
+    texto: Fábrica
+  - id: d
+    texto: Observador
+  correctas:
+  - d
+  explicacion: El pedido avisa a sus suscriptores sin conocerlos; añadir una reacción es suscribirla.
+  distractores:
+    a: Envuelve un objeto; no reparte avisos.
+    b: No reparte avisos.
+    c: No reparte avisos.
+  referencia: https://dev.java/learn/interfaces/

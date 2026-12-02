@@ -1,0 +1,150 @@
+- id: D3-007
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: La clase Informe calcula estadísticas, genera el PDF y lo envía por correo. Cambiar el logotipo obliga a volver
+    a probar los cálculos. ¿Qué cambio mejora la cohesión?
+  opciones:
+  - id: a
+    texto: Añadir comentarios a cada parte
+  - id: b
+    texto: Hacer estáticos los métodos
+  - id: c
+    texto: Separar cálculo, generación del PDF y envío en clases distintas
+  - id: d
+    texto: Crear una superclase InformeBase
+  correctas:
+  - c
+  explicacion: Cada clase tendrá un propósito y cambiará por un solo motivo.
+  distractores:
+    a: No cambia el diseño.
+    b: Sigue todo junto.
+    d: No separa las responsabilidades.
+  referencia: https://dev.java/learn/oop/
+- id: D3-008
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un módulo de pedidos importa clases de la base de datos, del servidor de correo, del generador de PDF y del dominio.
+    Cada cambio de infraestructura lo rompe. ¿Qué reduce el acoplamiento?
+  opciones:
+  - id: a
+    texto: Juntar las cuatro bibliotecas en una
+  - id: b
+    texto: Copiar el código de las bibliotecas
+  - id: c
+    texto: Hacer públicos los atributos
+  - id: d
+    texto: Que dependa de interfaces propias y reciba las implementaciones desde fuera
+  correctas:
+  - d
+  explicacion: Depender de contratos estables aísla el dominio de los cambios de infraestructura.
+  distractores:
+    a: Sigue dependiendo de todas.
+    b: Aumenta el acoplamiento y la duplicación.
+    c: No reduce dependencias.
+  referencia: https://dev.java/learn/interfaces/
+- id: D3-009
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una línea de la facturación hace factura.getCliente().getCuenta().getBanco().getIban(). Al cambiar cómo se guardan
+    las cuentas hay que tocar 40 líneas así. ¿Qué cambio sigue la ley de Deméter?
+  opciones:
+  - id: a
+    texto: Pedir a la factura o al cliente el IBAN de cobro con un método propio
+  - id: b
+    texto: Guardar el resultado en una variable global
+  - id: c
+    texto: Hacer públicos los atributos para acortar la cadena
+  - id: d
+    texto: Añadir comprobaciones de null en cada paso
+  correctas:
+  - a
+  explicacion: Así solo un sitio conoce la estructura interna y las 40 líneas no dependen de ella.
+  distractores:
+    b: No elimina la dependencia.
+    c: Aumenta el acoplamiento.
+    d: Alarga la cadena sin resolverla.
+  referencia: https://dev.java/learn/oop/
+- id: D3-010
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un servicio lee saldo y limite de una Cuenta, decide si se puede retirar y luego escribe el nuevo saldo. Otro
+    servicio repite la misma lógica. ¿Qué propone «pide, no preguntes»?
+  opciones:
+  - id: a
+    texto: Un servicio común con la lógica de retirar
+  - id: b
+    texto: Un método retirar en Cuenta que decida y cambie su saldo
+  - id: c
+    texto: Getters y setters de saldo y límite
+  - id: d
+    texto: Una constante con el límite
+  correctas:
+  - b
+  explicacion: La regla vive junto a los datos y ningún servicio la repite.
+  distractores:
+    a: Sigue sacando los datos de la cuenta.
+    c: Es el problema de partida.
+    d: No mueve la decisión.
+  referencia: https://dev.java/learn/oop/
+- id: D3-011
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una interfaz Repositorio tiene 15 métodos y la mayoría de clases que la usan llaman solo a uno o dos. Cada cambio
+    en la interfaz obliga a recompilar y probar todas. ¿Qué principio aplica?
+  opciones:
+  - id: a
+    texto: Responsabilidad única aplicada a cada método
+  - id: b
+    texto: Sustitución de Liskov
+  - id: c
+    texto: 'Segregación de interfaces: dividirla en interfaces pequeñas por uso'
+  - id: d
+    texto: Abierto/cerrado
+  correctas:
+  - c
+  explicacion: Nadie debería depender de métodos que no usa.
+  distractores:
+    a: No resuelve la dependencia de los clientes.
+    b: Habla de subtipos.
+    d: No es el problema descrito.
+  referencia: https://dev.java/learn/interfaces/
+- id: D3-012
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Para añadir un medio de pago hay que modificar un switch en la clase Cobro, y cada cambio rompe pagos que funcionaban.
+    ¿Qué principio se incumple?
+  opciones:
+  - id: a
+    texto: Segregación de interfaces
+  - id: b
+    texto: Inversión de dependencias
+  - id: c
+    texto: Ley de Deméter
+  - id: d
+    texto: Abierto/cerrado
+  correctas:
+  - d
+  explicacion: Con una interfaz MedioDePago y polimorfismo, añadir uno sería escribir una clase nueva sin tocar Cobro.
+  distractores:
+    a: No hay interfaces demasiado grandes.
+    b: Relacionado, pero el síntoma descrito es tener que modificar para ampliar.
+    c: No hay cadenas de llamadas.
+  referencia: https://dev.java/learn/interfaces/

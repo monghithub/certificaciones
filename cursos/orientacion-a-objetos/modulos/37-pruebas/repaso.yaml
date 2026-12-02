@@ -1,0 +1,262 @@
+- id: R37-001
+  dominio: 3
+  tarea: '3.7'
+  objetivo: 3.7.1
+  tipo: ordering
+  dificultad: baja
+  enunciado: Ordena los tres pasos de una prueba unitaria.
+  opciones:
+  - id: a
+    texto: Preparar el objeto y lo que necesita
+  - id: b
+    texto: Comprobar el resultado o el estado
+  - id: c
+    texto: 'Actuar: enviar el mensaje que se prueba'
+  correctas:
+  - a
+  - c
+  - b
+  explicacion: Se conocen como arrange, act, assert.
+  referencia: https://docs.python.org/3/library/unittest.html
+- id: R37-002
+  dominio: 3
+  tarea: '3.7'
+  objetivo: 3.7.1
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada elemento de JUnit con su equivalente en unittest.
+  prompts:
+  - id: '1'
+    texto: '@Test'
+  - id: '2'
+    texto: assertEquals
+  - id: '3'
+    texto: assertThrows
+  opciones:
+  - id: a
+    texto: Método que empieza por test_
+  - id: b
+    texto: self.assertRaises
+  - id: c
+    texto: '@Override'
+  - id: d
+    texto: self.assertEqual
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - d
+  - - '3'
+    - b
+  explicacion: Las dos herramientas ofrecen lo mismo con nombres distintos.
+  distractores:
+    c: No tiene relación con las pruebas.
+  referencia: https://docs.junit.org/current/user-guide/
+- id: R37-003
+  dominio: 3
+  tarea: '3.7'
+  objetivo: 3.7.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué versión de Java necesita JUnit 6 para ejecutarse?
+  opciones:
+  - id: a
+    texto: Java 8
+  - id: b
+    texto: Java 25 obligatoriamente
+  - id: c
+    texto: Java 11
+  - id: d
+    texto: Java 17 o superior
+  correctas:
+  - d
+  explicacion: Lo indica su guía de usuario.
+  distractores:
+    a: Es el requisito de JUnit 5.
+    b: Basta con 17 o superior.
+    c: Es inferior al mínimo.
+  referencia: https://docs.junit.org/current/user-guide/
+- id: R37-004
+  dominio: 3
+  tarea: '3.7'
+  objetivo: 3.7.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué conviene probar de una clase?
+  opciones:
+  - id: a
+    texto: Su comportamiento público, sus invariantes y los casos límite
+  - id: b
+    texto: Sus atributos privados uno a uno
+  - id: c
+    texto: Que usa un ArrayList
+  - id: d
+    texto: El orden de las líneas de cada método
+  correctas:
+  - a
+  explicacion: Probar detalles privados hace que las pruebas se rompan al refactorizar.
+  distractores:
+    b: Son detalles de implementación.
+    c: Es un detalle.
+    d: Es un detalle.
+  referencia: https://docs.python.org/3/library/unittest.html
+- id: R37-005
+  dominio: 3
+  tarea: '3.7'
+  objetivo: 3.7.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es un doble de prueba?
+  opciones:
+  - id: a
+    texto: Una prueba que se ejecuta dos veces
+  - id: b
+    texto: Un objeto que sustituye a una dependencia real en una prueba
+  - id: c
+    texto: Una copia de seguridad de las pruebas
+  - id: d
+    texto: Un segundo programador que revisa
+  correctas:
+  - b
+  explicacion: Por ejemplo, un canal que guarda los mensajes en lugar de enviarlos.
+  distractores:
+    a: No tiene relación.
+    c: No tiene relación.
+    d: No tiene relación.
+  referencia: https://docs.python.org/3/library/unittest.mock.html
+- id: R37-006
+  dominio: 3
+  tarea: '3.7'
+  objetivo: 3.7.2
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada tipo de doble con lo que hace.
+  prompts:
+  - id: '1'
+    texto: Stub
+  - id: '2'
+    texto: Fake
+  - id: '3'
+    texto: Spy
+  - id: '4'
+    texto: Mock
+  opciones:
+  - id: a
+    texto: Verifica llamadas esperadas
+  - id: b
+    texto: Implementación simplificada que funciona
+  - id: c
+    texto: Registra cómo se le llamó
+  - id: d
+    texto: Proxy
+  - id: e
+    texto: Devuelve respuestas preparadas
+  correctas:
+  - - '1'
+    - e
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - a
+  explicacion: La terminología procede de Gerard Meszaros.
+  distractores:
+    d: No es uno de los tipos de doble de prueba descritos.
+  referencia: https://docs.python.org/3/library/unittest.mock.html
+- id: R37-007
+  dominio: 3
+  tarea: '3.7'
+  objetivo: 3.7.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué módulo de la biblioteca estándar de Python crea dobles de prueba automáticamente?
+  opciones:
+  - id: a
+    texto: dataclasses
+  - id: b
+    texto: abc
+  - id: c
+    texto: unittest.mock
+  - id: d
+    texto: functools
+  correctas:
+  - c
+  explicacion: Crea objetos que aceptan cualquier llamada y la registran.
+  distractores:
+    a: No crea dobles.
+    b: Sirve para clases abstractas.
+    d: No crea dobles.
+  referencia: https://docs.python.org/3/library/unittest.mock.html
+- id: R37-008
+  dominio: 3
+  tarea: '3.7'
+  objetivo: 3.7.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué hace más fácil probar una clase que usa un canal de envío?
+  opciones:
+  - id: a
+    texto: Crear el canal dentro con new
+  - id: b
+    texto: Hacer el canal estático
+  - id: c
+    texto: Hacer público el canal
+  - id: d
+    texto: Recibir el canal en el constructor
+  correctas:
+  - d
+  explicacion: La prueba le pasa un canal falso.
+  distractores:
+    a: La prueba no podría sustituirlo.
+    b: Lo hace global y difícil de sustituir.
+    c: No es necesario.
+  referencia: https://dev.java/learn/interfaces/
+- id: R37-009
+  dominio: 3
+  tarea: '3.7'
+  objetivo: 3.7.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cómo se prueba una clase que depende de la fecha actual?
+  opciones:
+  - id: a
+    texto: Inyectando un reloj o una función que devuelve la fecha
+  - id: b
+    texto: Ejecutando la prueba solo en diciembre
+  - id: c
+    texto: Cambiando la hora del sistema
+  - id: d
+    texto: No se puede probar
+  correctas:
+  - a
+  explicacion: En Java, java.time.Clock con Clock.fixed; en Python, una función que la prueba controla.
+  distractores:
+    b: La prueba dejaría de ser repetible.
+    c: Afecta a todo y no es fiable.
+    d: Se puede con un reloj inyectado.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Clock.html
+- id: R37-010
+  dominio: 3
+  tarea: '3.7'
+  objetivo: 3.7.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué suele indicar que una clase sea difícil de probar?
+  opciones:
+  - id: a
+    texto: Que faltan herramientas de pruebas
+  - id: b
+    texto: 'Un problema de diseño: hace demasiado o crea sus dependencias'
+  - id: c
+    texto: Que la clase es demasiado pequeña
+  - id: d
+    texto: Que el lenguaje no es adecuado
+  correctas:
+  - b
+  explicacion: Probar es el primer uso de la clase desde fuera.
+  distractores:
+    a: Las herramientas no arreglan el diseño.
+    c: Las pequeñas suelen ser fáciles de probar.
+    d: Pasa en cualquier lenguaje.
+  referencia: https://dev.java/learn/oop/

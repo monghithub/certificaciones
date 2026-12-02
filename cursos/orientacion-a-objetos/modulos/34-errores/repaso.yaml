@@ -1,0 +1,252 @@
+- id: R34-001
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.1
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada fallo con lo que conviene lanzar.
+  prompts:
+  - id: '1'
+    texto: Cantidad negativa pasada por quien llama
+  - id: '2'
+    texto: Saldo insuficiente
+  - id: '3'
+    texto: El fichero no existe
+  opciones:
+  - id: a
+    texto: Excepción propia del dominio
+  - id: b
+    texto: Excepción estándar de argumento inválido
+  - id: c
+    texto: La excepción de la biblioteca o una propia que la envuelva
+  - id: d
+    texto: 'Ninguna: devolver null'
+  correctas:
+  - - '1'
+    - b
+  - - '2'
+    - a
+  - - '3'
+    - c
+  explicacion: Errores de programación, situaciones de negocio y fallos del entorno se tratan distinto.
+  distractores:
+    d: Oculta el fallo y obliga a comprobar en cada llamada.
+  referencia: https://dev.java/learn/exceptions/
+- id: R34-002
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Según PEP 8, ¿cómo deben terminar los nombres de las excepciones propias en Python?
+  opciones:
+  - id: a
+    texto: En Exception
+  - id: b
+    texto: En Error
+  - id: c
+    texto: En Fallo
+  - id: d
+    texto: Sin sufijo
+  correctas:
+  - b
+  explicacion: Por ejemplo, SaldoInsuficienteError. En Java la convención es terminar en Exception.
+  distractores:
+    a: Es la convención de Java.
+    c: No es la convención.
+    d: PEP 8 recomienda el sufijo Error si la clase es un error.
+  referencia: https://peps.python.org/pep-0008/#exception-names
+- id: R34-003
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cómo se conserva la excepción original al lanzar una del dominio en Python?
+  opciones:
+  - id: a
+    texto: raise ErrorDatos("...") + e
+  - id: b
+    texto: print(e) y raise ErrorDatos("...")
+  - id: c
+    texto: raise ErrorDatos("...") from e
+  - id: d
+    texto: return e
+  correctas:
+  - c
+  explicacion: La original queda en __cause__ y la traza muestra las dos.
+  distractores:
+    a: No es sintaxis válida.
+    b: Pierde la causa en la excepción.
+    d: No lanza nada.
+  referencia: https://docs.python.org/3/tutorial/errors.html
+- id: R34-004
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué problema tiene catch (Exception e) {} vacío?
+  opciones:
+  - id: a
+    texto: 'Ninguno: es la forma recomendada'
+  - id: b
+    texto: Que no compila
+  - id: c
+    texto: Que hace el programa más lento
+  - id: d
+    texto: Oculta los errores y puede dejar el objeto en un estado desconocido
+  correctas:
+  - d
+  explicacion: Tragarse la excepción impide saber que algo falló y tratarlo.
+  distractores:
+    a: Es una mala práctica conocida.
+    b: Compila.
+    c: No es un problema de rendimiento.
+  referencia: https://dev.java/learn/exceptions/
+- id: R34-005
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: En Java, ¿de qué heredan las excepciones no comprobadas?
+  opciones:
+  - id: a
+    texto: De RuntimeException
+  - id: b
+    texto: De Exception directamente
+  - id: c
+    texto: De Throwable directamente
+  - id: d
+    texto: De Object
+  correctas:
+  - a
+  explicacion: El compilador no obliga a capturarlas ni declararlas.
+  distractores:
+    b: Esas son comprobadas.
+    c: No es lo habitual.
+    d: Todas las clases heredan de Object; no distingue nada.
+  referencia: https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html
+- id: R34-006
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué hace el compilador de Java si llamas a un método que declara una excepción comprobada y no la tratas?
+  opciones:
+  - id: a
+    texto: La ignora
+  - id: b
+    texto: Da el error unreported exception …; must be caught or declared to be thrown
+  - id: c
+    texto: La convierte en RuntimeException
+  - id: d
+    texto: Avisa al ejecutar
+  correctas:
+  - b
+  explicacion: Hay que capturarla o declararla con throws.
+  distractores:
+    a: Solo ignora las no comprobadas.
+    c: No lo hace.
+    d: Lo comprueba al compilar.
+  referencia: https://dev.java/learn/exceptions/
+- id: R34-007
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué excepciones son comprobadas en Python?
+  opciones:
+  - id: a
+    texto: Las que heredan de Exception
+  - id: b
+    texto: Las que heredan de RuntimeError
+  - id: c
+    texto: 'Ninguna: el intérprete no obliga a capturar nada'
+  - id: d
+    texto: Las declaradas en las anotaciones de tipo
+  correctas:
+  - c
+  explicacion: El contrato se documenta y se prueba.
+  distractores:
+    a: En Python no existe la distinción.
+    b: Es una excepción normal más.
+    d: Las anotaciones no expresan excepciones.
+  referencia: https://docs.python.org/3/tutorial/errors.html
+- id: R34-008
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué debe implementar una clase de Java para usarse en try-with-resources?
+  opciones:
+  - id: a
+    texto: Serializable
+  - id: b
+    texto: Comparable
+  - id: c
+    texto: Runnable
+  - id: d
+    texto: AutoCloseable
+  correctas:
+  - d
+  explicacion: Su método close() se llama al salir del bloque, haya error o no.
+  distractores:
+    a: No tiene relación.
+    b: No tiene relación.
+    c: Es para tareas, no para recursos.
+  referencia: https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html
+- id: R34-009
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con dos recursos en el mismo try-with-resources o with, ¿en qué orden se cierran?
+  opciones:
+  - id: a
+    texto: En orden inverso al de apertura
+  - id: b
+    texto: En el mismo orden que se abrieron
+  - id: c
+    texto: En orden aleatorio
+  - id: d
+    texto: Solo se cierra el último
+  correctas:
+  - a
+  explicacion: 'Comprobado en Java 25: se abre a, b y se cierra b, a. Python hace lo mismo.'
+  distractores:
+    b: Es al revés.
+    c: El orden está definido.
+    d: Se cierran todos.
+  referencia: https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html
+- id: R34-010
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.3
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el gestor de contexto.
+  codigo:
+    lenguaje: python
+    fuente: |
+      class Registro:
+          def [[1]](self) -> "Registro":
+              print("abierto")
+              return self
+
+          def [[2]](self, tipo, valor, traza) -> None:
+              print("cerrado")
+  huecos:
+  - id: '1'
+    respuestas:
+    - __enter__
+  - id: '2'
+    respuestas:
+    - __exit__
+  explicacion: with llama a __enter__ al entrar y a __exit__ al salir, haya error o no.
+  referencia: https://docs.python.org/3/reference/datamodel.html#context-managers

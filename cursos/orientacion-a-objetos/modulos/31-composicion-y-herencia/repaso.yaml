@@ -1,0 +1,245 @@
+- id: R31-001
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es la herencia frágil?
+  opciones:
+  - id: a
+    texto: Que una subclase se rompa por detalles internos de una superclase que no controla
+  - id: b
+    texto: Que una clase no se pueda heredar
+  - id: c
+    texto: Que una jerarquía tenga un solo nivel
+  - id: d
+    texto: Que un objeto cambie de clase al ejecutar
+  correctas:
+  - a
+  explicacion: La subclase depende de cómo está hecha por dentro la superclase, no solo de su contrato.
+  distractores:
+    b: Eso es una clase final.
+    c: La profundidad no es lo que la define.
+    d: Los objetos no cambian de clase.
+  referencia: https://dev.java/learn/inheritance/
+- id: R31-002
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una subclase de HashMap sobrescribe put para pasar las claves a minúsculas. ¿Qué pasa con putAll?
+  opciones:
+  - id: a
+    texto: Llama a put para cada elemento
+  - id: b
+    texto: Inserta sin pasar por put, así que no aplica la regla
+  - id: c
+    texto: Lanza una excepción
+  - id: d
+    texto: No compila
+  correctas:
+  - b
+  explicacion: La implementación de HashMap no llama a put desde putAll. Es la salida comprobada en la práctica.
+  distractores:
+    a: Es lo que se suele suponer, pero no lo hace.
+    c: Funciona, solo que sin la regla.
+    d: Compila sin problema.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashMap.html
+- id: R31-003
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué clase de la biblioteca estándar de Python está pensada para heredar de un diccionario sin el problema de
+    update?
+  opciones:
+  - id: a
+    texto: dict
+  - id: b
+    texto: collections.OrderedDict
+  - id: c
+    texto: collections.UserDict
+  - id: d
+    texto: typing.Dict
+  correctas:
+  - c
+  explicacion: Sus métodos masivos pasan por __setitem__, así que la regla sobrescrita se aplica.
+  distractores:
+    a: Es justo la que tiene el problema.
+    b: Es una subclase de dict con el mismo comportamiento.
+    d: Es un alias para anotaciones, no una clase para heredar.
+  referencia: https://docs.python.org/3/library/collections.html#collections.UserDict
+- id: R31-004
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es delegar?
+  opciones:
+  - id: a
+    texto: Llamar al método de la superclase con super
+  - id: b
+    texto: Copiar el código de otra clase
+  - id: c
+    texto: Hacer públicos los atributos
+  - id: d
+    texto: Guardar un objeto y pasarle el trabajo en lugar de heredar de su clase
+  correctas:
+  - d
+  explicacion: 'Es la forma habitual de composición: la clase decide qué ofrece y usa al otro objeto por dentro.'
+  distractores:
+    a: Eso es reutilizar por herencia.
+    b: Duplicar no es delegar.
+    c: No tiene relación.
+  referencia: https://dev.java/learn/inheritance/
+- id: R31-005
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.2
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué ventajas tiene la agenda compuesta frente a la heredada? (elige dos)
+  opciones:
+  - id: a
+    texto: No hay que escribir ningún método
+  - id: b
+    texto: Todas las inserciones pasan por su regla
+  - id: c
+    texto: Es más rápida
+  - id: d
+    texto: Se puede pasar donde se espera un Map
+  - id: e
+    texto: No depende de cómo está hecho por dentro el mapa
+  correctas:
+  - b
+  - e
+  explicacion: La agenda compuesta ofrece solo sus operaciones y usa el mapa a través de su contrato.
+  distractores:
+    a: Hay que escribir los que se ofrecen.
+    c: La diferencia no es de velocidad.
+    d: 'Al contrario: deja de ser un Map.'
+  referencia: https://dev.java/learn/inheritance/
+- id: R31-006
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cuál es el coste principal de la composición con delegación?
+  opciones:
+  - id: a
+    texto: Escribir los métodos que se quieren ofrecer
+  - id: b
+    texto: Que el programa va más lento
+  - id: c
+    texto: Que no se pueden usar interfaces
+  - id: d
+    texto: Que obliga a hacer los atributos públicos
+  correctas:
+  - a
+  explicacion: En lugar de heredar decenas de métodos, se escriben los pocos que tienen sentido.
+  distractores:
+    b: La delegación apenas añade coste.
+    c: Se combina bien con interfaces.
+    d: Los atributos siguen privados.
+  referencia: https://dev.java/learn/inheritance/
+- id: R31-007
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.3
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena las preguntas del criterio para decidir si heredar.
+  opciones:
+  - id: a
+    texto: ¿Se puede usar en lugar de la superclase sin sorpresas?
+  - id: b
+    texto: ¿Controlas la superclase?
+  - id: c
+    texto: ¿Es de verdad un caso particular?
+  - id: d
+    texto: Si todas son sí, hereda; si no, compón
+  correctas:
+  - c
+  - a
+  - b
+  - d
+  explicacion: Se comprueba primero la relación «es un», luego la sustitución y por último el control de la superclase.
+  referencia: https://dev.java/learn/inheritance/
+- id: R31-008
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Al heredar, tienes que hacer que varios métodos heredados lancen una excepción porque no tienen sentido en la
+    subclase. ¿Qué indica?
+  opciones:
+  - id: a
+    texto: Que la superclase está mal escrita
+  - id: b
+    texto: Que la herencia no encaja y conviene componer
+  - id: c
+    texto: Que hay que marcar la subclase como final
+  - id: d
+    texto: Que es el uso correcto de la herencia
+  correctas:
+  - b
+  explicacion: Si hay que anular métodos de la superclase, la subclase no es de verdad un caso particular.
+  distractores:
+    a: 'No necesariamente: la que no encaja es la relación.'
+    c: No resuelve el problema.
+    d: Es justo la señal contraria.
+  referencia: https://dev.java/learn/inheritance/
+- id: R31-009
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Por qué implementar una interfaz es siempre seguro, a diferencia de heredar de una clase?
+  opciones:
+  - id: a
+    texto: Porque las interfaces no tienen métodos
+  - id: b
+    texto: Porque Java solo permite una interfaz
+  - id: c
+    texto: Porque no hereda implementación de la que depender
+  - id: d
+    texto: Porque las interfaces son final
+  correctas:
+  - c
+  explicacion: La interfaz solo fija el contrato; no hay código interno que pueda cambiar y romper la clase.
+  distractores:
+    a: Tienen métodos, pero sin implementación (salvo los default).
+    b: Permite varias.
+    d: No lo son.
+  referencia: https://dev.java/learn/interfaces/
+- id: R31-010
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Hay que combinar comportamientos opcionales (tope, registro, reintentos) en un canal. ¿Qué evita una subclase
+    por combinación?
+  opciones:
+  - id: a
+    texto: Herencia múltiple
+  - id: b
+    texto: Una clase con un if por cada opción
+  - id: c
+    texto: Copiar el canal en cada variante
+  - id: d
+    texto: Componer envolviendo un objeto en otro con la misma interfaz
+  correctas:
+  - d
+  explicacion: 'Es el patrón decorador: cada envoltorio añade un comportamiento y se apilan.'
+  distractores:
+    a: Java no la permite y en Python multiplica las combinaciones igual.
+    b: Concentra todo en una clase.
+    c: Duplica código.
+  referencia: https://dev.java/learn/interfaces/
