@@ -414,3 +414,191 @@
   usar_cuando: "Una clase necesita colaboradores que pueden cambiar o que hay que sustituir al probar."
   no_usar_cuando: "La dependencia es un detalle interno que nunca cambia, como una lista propia."
   referencia: https://dev.java/learn/interfaces/
+- id: principio-de-liskov
+  termino: "Principio de sustitución de Liskov"
+  alias: ["Liskov", "sustitución de Liskov"]
+  categoria: tecnica
+  definicion: "Un subtipo debe poder usarse en cualquier lugar donde se espera su tipo base sin romper lo que este promete: no exige más en las entradas ni garantiza menos en las salidas."
+  usar_cuando: "Decides si una subclase es de verdad un caso particular de su superclase."
+  no_usar_cuando: "La relación es solo de reutilizar código; compón en lugar de heredar."
+  referencia: https://dev.java/learn/inheritance/polymorphism/
+- id: contrato
+  termino: "Contrato"
+  alias: ["contratos", "precondición", "postcondición"]
+  categoria: concepto
+  definicion: "Lo que un método exige (precondiciones), lo que garantiza al terminar (postcondiciones) y lo que el objeto mantiene siempre (invariantes)."
+  referencia: https://dev.java/learn/inheritance/polymorphism/
+- id: varianza
+  termino: "Varianza"
+  alias: ["covarianza", "contravarianza", "invarianza", "covariante", "contravariante", "invariante de tipo"]
+  categoria: concepto
+  definicion: "Cómo se relacionan los tipos genéricos según sus parámetros. Covariante: Lista de Perro sirve como de Animal (solo lectura). Contravariante: al revés (solo escritura). Invariante: ni una ni otra."
+  referencia: https://docs.oracle.com/javase/tutorial/java/generics/inheritance.html
+- id: comodin
+  termino: "Comodín de tipo"
+  alias: ["comodines", "wildcard", "? extends", "? super"]
+  categoria: concepto
+  definicion: "En Java, ? en un tipo genérico. ? extends T admite subtipos de T para leer (covarianza); ? super T admite supertipos para escribir (contravarianza)."
+  usar_cuando: "Un método lee o escribe en colecciones de tipos relacionados."
+  no_usar_cuando: "El método lee y escribe a la vez en la misma colección; usa un tipo concreto."
+  referencia: https://docs.oracle.com/javase/tutorial/java/generics/wildcards.html
+- id: subtipado-nominal
+  termino: "Subtipado nominal"
+  categoria: concepto
+  definicion: "Un tipo es subtipo de otro porque lo declara (extends, implements). Es el modelo de Java y de las clases de Python."
+  referencia: https://dev.java/learn/interfaces/
+- id: subtipado-estructural
+  termino: "Subtipado estructural"
+  categoria: concepto
+  definicion: "Un tipo es subtipo de otro si tiene sus métodos, sin declararlo. Es el modelo de los protocolos de Python y del duck typing."
+  referencia: https://peps.python.org/pep-0544/
+- id: despacho-multiple
+  termino: "Despacho múltiple"
+  alias: ["despacho simple"]
+  categoria: concepto
+  definicion: "Elección del método según el tipo real de varios argumentos. Java y Python solo hacen despacho simple (por el receptor); el múltiple se simula con doble despacho o con despacho por tipo."
+  referencia: https://docs.python.org/3/library/functools.html#functools.singledispatch
+- id: doble-despacho
+  termino: "Doble despacho"
+  categoria: tecnica
+  definicion: "Técnica para elegir el método por el tipo real de dos objetos con dos llamadas virtuales seguidas: forma.aceptar(visitante) y visitante.visitar(this)."
+  referencia: https://dev.java/learn/interfaces/
+- id: patron-visitante
+  termino: "Visitante"
+  alias: ["patrón visitante", "visitor"]
+  categoria: tecnica
+  definicion: "Patrón que añade operaciones a una jerarquía cerrada sin tocar sus clases: cada operación es un visitante con un método por clase."
+  usar_cuando: "La jerarquía es estable y se añaden operaciones a menudo."
+  no_usar_cuando: "Se añaden clases a menudo; cada clase nueva obliga a tocar todos los visitantes."
+  referencia: https://dev.java/learn/interfaces/
+- id: clase-sellada
+  termino: "Clase sellada"
+  alias: ["sealed", "clases selladas", "interfaz sellada"]
+  categoria: concepto
+  definicion: "En Java (desde 17), clase o interfaz que enumera con permits las únicas subclases permitidas. Con un switch de patrones, el compilador exige cubrirlas todas."
+  usar_cuando: "El conjunto de variantes es cerrado y conocido (formas, estados, resultados)."
+  no_usar_cuando: "Terceros deben poder añadir variantes; usa una interfaz abierta."
+  referencia: https://openjdk.org/jeps/409
+- id: coincidencia-de-patrones
+  termino: "Coincidencia de patrones"
+  alias: ["pattern matching", "match"]
+  categoria: tecnica
+  definicion: "Comprobar la forma de un valor y extraer sus partes en un solo paso: switch con patrones de tipo y de record en Java 21+, y match en Python 3.10+."
+  referencia: https://openjdk.org/jeps/441
+- id: mro
+  termino: "MRO"
+  alias: ["orden de resolución de métodos"]
+  categoria: concepto
+  definicion: "Method resolution order: lista de clases en que Python busca un método, calculada con el algoritmo C3. super() sigue el MRO, no la superclase directa."
+  referencia: https://docs.python.org/3/howto/mro.html
+- id: metodo-default
+  termino: "Método default"
+  alias: ["métodos default", "default"]
+  categoria: concepto
+  definicion: "Método con cuerpo en una interfaz de Java (desde Java 8). Si una clase hereda el mismo default de dos interfaces, debe sobrescribirlo y puede elegir con Interfaz.super.metodo()."
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/defaultmethods.html
+- id: mixin
+  termino: "Mixin"
+  alias: ["mixins"]
+  categoria: tecnica
+  definicion: "Clase pequeña que aporta un comportamiento a otras por herencia múltiple y no se usa sola, como un ReprMixin que añade __repr__."
+  usar_cuando: "Varias clases sin relación comparten un comportamiento pequeño y sin estado."
+  no_usar_cuando: "El comportamiento necesita estado propio o es grande; usa composición."
+  referencia: https://docs.python.org/3/tutorial/classes.html#multiple-inheritance
+- id: reflexion
+  termino: "Reflexión"
+  alias: ["reflection"]
+  categoria: tecnica
+  definicion: "Inspeccionar y usar al ejecutar las clases, campos y métodos de un programa (getDeclaredFields, invoke). Base de marcos de inyección, serialización y pruebas."
+  usar_cuando: "Escribes código genérico que trabaja con clases que no conoce al compilar."
+  no_usar_cuando: "Conoces las clases: llama a sus métodos directamente; la reflexión es lenta, frágil y salta la encapsulación."
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/reflect/package-summary.html
+- id: anotacion-java
+  termino: "Anotación de Java"
+  alias: ["anotaciones de Java"]
+  categoria: concepto
+  definicion: "Metadato que se pega a clases, métodos o campos (@Override, @Columna). Con RetentionPolicy.RUNTIME se puede leer al ejecutar con reflexión."
+  referencia: https://docs.oracle.com/javase/tutorial/java/annotations/
+- id: descriptor
+  termino: "Descriptor"
+  alias: ["descriptores"]
+  categoria: tecnica
+  definicion: "Objeto de Python con __get__, __set__ o __delete__ que, puesto como atributo de clase, controla el acceso a ese atributo en las instancias. property está hecho con descriptores."
+  usar_cuando: "Varios atributos comparten la misma regla de validación o cálculo."
+  no_usar_cuando: "Es un solo atributo; usa una property."
+  referencia: https://docs.python.org/3/howto/descriptor.html
+- id: metaclase
+  termino: "Metaclase"
+  alias: ["metaclases"]
+  categoria: tecnica
+  definicion: "Clase cuyas instancias son clases (en Python, type por defecto). Permite intervenir al crear una clase. Para casi todo bastan __init_subclass__ o un decorador de clase."
+  usar_cuando: "Necesitas cambiar cómo se construye la propia clase y lo demás no basta."
+  no_usar_cuando: "Basta registrar o validar subclases; usa __init_subclass__ o un decorador de clase."
+  referencia: https://docs.python.org/3/reference/datamodel.html#metaclasses
+- id: agregado
+  termino: "Agregado"
+  alias: ["agregados", "raíz del agregado"]
+  categoria: concepto
+  definicion: "Grupo de entidades y valores que se tratan como una unidad, con una entidad raíz que es la única puerta de entrada y protege los invariantes del conjunto."
+  referencia: https://dev.java/learn/records/
+- id: modelo-anemico
+  termino: "Modelo anémico"
+  alias: ["anémico"]
+  categoria: concepto
+  definicion: "Antipatrón en que las clases del dominio solo tienen datos (getters y setters) y las reglas viven en servicios aparte, lejos de los datos que protegen."
+  referencia: https://dev.java/learn/oop/
+- id: lambda
+  termino: "Lambda"
+  alias: ["lambdas", "expresión lambda"]
+  categoria: concepto
+  definicion: "Función anónima que se escribe en línea (x -> x * 2 en Java, lambda x: x * 2 en Python). En Java implementa una interfaz funcional."
+  referencia: https://dev.java/learn/lambdas/
+- id: interfaz-funcional
+  termino: "Interfaz funcional"
+  alias: ["interfaces funcionales"]
+  categoria: concepto
+  definicion: "En Java, interfaz con un solo método abstracto (Runnable, Function, Predicate). Una lambda o una referencia a método la implementa."
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/package-summary.html
+- id: cierre
+  termino: "Cierre léxico"
+  alias: ["cierres léxicos", "closure"]
+  categoria: concepto
+  definicion: "Función que recuerda variables del entorno en que se creó. En Java, las variables capturadas deben ser efectivamente finales."
+  referencia: https://docs.python.org/3/howto/functional.html
+- id: recoleccion-de-basura
+  termino: "Recolección de basura"
+  alias: ["recolector de basura", "garbage collector"]
+  categoria: concepto
+  definicion: "Liberación automática de la memoria de los objetos que ya no se pueden alcanzar. Java usa recolectores con trazado; CPython cuenta referencias y añade un recolector de ciclos."
+  referencia: https://docs.oracle.com/en/java/javase/25/gctuning/
+- id: conteo-de-referencias
+  termino: "Conteo de referencias"
+  categoria: tecnica
+  definicion: "Técnica de CPython: cada objeto cuenta cuántas referencias apuntan a él y se libera en cuanto llega a cero. No libera ciclos, de los que se encarga el módulo gc."
+  referencia: https://docs.python.org/3/library/gc.html
+- id: referencia-debil
+  termino: "Referencia débil"
+  alias: ["referencias débiles", "WeakReference", "weakref"]
+  categoria: concepto
+  definicion: "Referencia que no impide liberar el objeto. Sirve para cachés y registros que no deben mantener vivo lo que apuntan."
+  usar_cuando: "Quieres asociar datos a objetos sin alargar su vida (cachés, observadores)."
+  no_usar_cuando: "Necesitas que el objeto siga vivo; usa una referencia normal."
+  referencia: https://docs.python.org/3/library/weakref.html
+- id: accion-de-limpieza
+  termino: "Acción de limpieza"
+  alias: ["Cleaner", "weakref.finalize", "finalize"]
+  categoria: tecnica
+  definicion: "Código que se ejecuta cuando un objeto se libera (Cleaner en Java, weakref.finalize en Python), como red de seguridad si nadie llamó a close(). No sustituye a cerrar de forma explícita."
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/Cleaner.html
+- id: antipatron
+  termino: "Antipatrón"
+  alias: ["antipatrones"]
+  categoria: concepto
+  definicion: "Solución frecuente que parece razonable pero causa más problemas de los que resuelve, como el objeto dios o el modelo anémico."
+  referencia: https://dev.java/learn/oop/
+- id: objeto-dios
+  termino: "Objeto dios"
+  alias: ["clase dios", "god object"]
+  categoria: concepto
+  definicion: "Antipatrón: una clase que sabe y hace demasiado, de la que dependen casi todas las demás."
+  referencia: https://dev.java/learn/oop/
