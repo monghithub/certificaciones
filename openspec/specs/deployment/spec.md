@@ -2,7 +2,9 @@
 
 ## Purpose
 TBD - created by archiving change consola-web-curso. Update Purpose after archive.
+
 ## Requirements
+
 ### Requirement: Despliegue con Docker
 El proyecto SHALL incluir un `Dockerfile` que ejecute la app con usuario no root y un `compose.yaml` que monte un volumen persistente para la base de datos y el directorio del curso en solo lectura.
 
@@ -24,3 +26,9 @@ La documentación SHALL describir cómo respaldar y restaurar la base de datos S
 - **WHEN** se sigue el procedimiento documentado con una copia válida
 - **THEN** los usuarios y su historial quedan recuperados
 
+### Requirement: Imagen publicada
+La imagen publicada SHALL incluir los cursos del repositorio y MUST NOT incluir `libros.yaml`, bases de datos ni ficheros `.env`.
+
+#### Scenario: Material local presente
+- **WHEN** existe un `libros.yaml` local al construir
+- **THEN** no aparece en la imagen

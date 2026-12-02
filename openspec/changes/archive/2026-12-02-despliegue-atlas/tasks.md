@@ -23,12 +23,12 @@
 
 ## 5. Puesta en marcha (con autorización expresa)
 
-- [ ] 5.1 Clave restringida, entorno `atlas` y secretos en GitHub
+- [x] 5.1 Clave restringida, entorno `atlas` y secretos en GitHub
 - [x] 5.2 Instalación y simulacro de restauración (2026-12-01, con la copia real)
 - [x] 5.3 Migración del avance y parada de titan (2026-12-01)
-- [ ] 5.4 Activar el despliegue automático
+- [x] 5.4 Activar el despliegue automático
 
 ## 6. Cierre
 
 - [x] 6.1 `docs/despliegue.md`, CHANGELOG, journal
-- [ ] 6.2 PR, CI y revisión
+- [x] 6.2 PR, CI y revisión
