@@ -16,7 +16,8 @@ jobs:
       - name: markdownlint
         uses: DavidAnson/markdownlint-cli2-action@v19
 
-      # GitHub y otros sitios responden 503 a ratos: se reintenta tras una pausa y, en el reintento, un 503 solo avisa
+      # Las webs ajenas fallan a ratos (503, cortes de red): se reintenta y, en el reintento, solo bloquea un enlace
+      # roto de verdad (4xx distinto de 429). Los demás errores quedan como aviso.
       - name: Comprobar enlaces
         id: enlaces
         continue-on-error: true
@@ -29,8 +30,17 @@ jobs:
         if: steps.enlaces.outcome == 'failure'
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --config .lychee.toml --no-progress --accept 200,206,429,503 '**/*.md'
-          fail: true
+          args: --config .lychee.toml --no-progress '**/*.md'
+          output: lychee/reintento.md
+          fail: false
+
+      - name: Enlaces rotos
+        if: steps.enlaces.outcome == 'failure'
+        run: |
+          if grep -E '^\* \[4[0-9]{2}\]' lychee/reintento.md | grep -v '\[429\]'; then
+            echo "::error::Enlaces rotos (4xx)"; exit 1
+          fi
+          grep -E '^\* \[' lychee/reintento.md | sed 's/^/::warning::Enlace no comprobado: /' || true
 
       - uses: actions/setup-python@v5
         with:
