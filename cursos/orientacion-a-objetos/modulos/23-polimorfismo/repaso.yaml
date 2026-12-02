@@ -1,0 +1,252 @@
+- id: R23-001
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué decide el despacho dinámico?
+  opciones:
+  - id: a
+    texto: Qué variables se pueden declarar
+  - id: b
+    texto: Qué método se ejecuta, según la clase real del objeto
+  - id: c
+    texto: Qué clases se pueden heredar
+  - id: d
+    texto: En qué orden se crean los objetos
+  correctas:
+  - b
+  explicacion: Al ejecutar, se elige el método de la clase del objeto, no del tipo declarado de la variable.
+  distractores:
+    a: Eso lo deciden las reglas del lenguaje.
+    c: No tiene relación con la herencia permitida.
+    d: No interviene en la creación.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html
+- id: R23-002
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Figura f = new Triangulo(6, 3); ¿qué area() ejecuta f.area()?
+  opciones:
+  - id: a
+    texto: La de Figura
+  - id: b
+    texto: Las dos, en orden
+  - id: c
+    texto: La de Triangulo
+  - id: d
+    texto: 'Ninguna: no compila'
+  correctas:
+  - c
+  explicacion: El tipo declarado es Figura, pero el objeto es un Triangulo y el despacho elige su método.
+  distractores:
+    a: Sería así sin despacho dinámico.
+    b: Solo se ejecuta una.
+    d: Compila porque Figura declara area().
+  referencia: https://dev.java/learn/inheritance/polymorphism/
+- id: R23-003
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Java, ¿qué limita el tipo declarado de una variable?
+  opciones:
+  - id: a
+    texto: Qué método concreto se ejecuta
+  - id: b
+    texto: Cuánta memoria ocupa el objeto
+  - id: c
+    texto: Cuántas instancias se pueden crear
+  - id: d
+    texto: Qué mensajes se le pueden enviar
+  correctas:
+  - d
+  explicacion: El compilador solo admite los métodos del tipo declarado; la clase real decide cuál se ejecuta.
+  distractores:
+    a: Eso lo decide la clase real al ejecutar.
+    b: Depende de la clase real.
+    c: No tiene relación.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html
+- id: R23-004
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.2
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada característica con el mecanismo.
+  prompts:
+  - id: '1'
+    texto: Misma firma en superclase y subclase
+  - id: '2'
+    texto: Mismo nombre, distintos parámetros
+  - id: '3'
+    texto: Elige el compilador con los tipos declarados
+  - id: '4'
+    texto: Elige al ejecutar según la clase real
+  opciones:
+  - id: a
+    texto: Sobrescritura
+  - id: b
+    texto: Despacho dinámico
+  - id: c
+    texto: Sobrecarga en Java
+  - id: d
+    texto: Sobrecarga
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - d
+  - - '3'
+    - c
+  - - '4'
+    - b
+  explicacion: Sobrescritura y despacho van juntos al ejecutar; la sobrecarga de Java se resuelve al compilar.
+  referencia: https://docs.oracle.com/javase/tutorial/java/IandI/override.html
+- id: R23-005
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Con f(Object o) y f(String s), ¿qué llama f(x) si x está declarada como Object y contiene "hola"?
+  opciones:
+  - id: a
+    texto: f(Object)
+  - id: b
+    texto: f(String)
+  - id: c
+    texto: Las dos
+  - id: d
+    texto: Error de compilación por ambigüedad
+  correctas:
+  - a
+  explicacion: La sobrecarga la elige el compilador por el tipo declarado, no por el objeto real.
+  distractores:
+    b: Sería así si la elección fuera al ejecutar.
+    c: Solo se llama una.
+    d: 'No hay ambigüedad: el tipo declarado es Object.'
+  referencia: https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html
+- id: R23-006
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué ofrece la biblioteca estándar de Python para elegir un método según el tipo del argumento?
+  opciones:
+  - id: a
+    texto: '@overload de typing, que ejecuta la versión adecuada'
+  - id: b
+    texto: functools.singledispatchmethod
+  - id: c
+    texto: Definir dos métodos con el mismo nombre
+  - id: d
+    texto: '@staticmethod'
+  correctas:
+  - b
+  explicacion: Registra una implementación por tipo y elige al ejecutar según la clase del primer argumento tras self.
+  distractores:
+    a: typing.overload solo describe firmas para los verificadores; no elige al ejecutar.
+    c: El segundo sustituye al primero.
+    d: No tiene relación con el tipo del argumento.
+  referencia: https://docs.python.org/3/library/functools.html#functools.singledispatchmethod
+- id: R23-007
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué importa en el duck typing de Python?
+  opciones:
+  - id: a
+    texto: Que herede de la clase adecuada
+  - id: b
+    texto: Que implemente una interfaz declarada
+  - id: c
+    texto: Que el objeto tenga los métodos que se usan
+  - id: d
+    texto: Que tenga el mismo número de atributos
+  correctas:
+  - c
+  explicacion: 'Su clase no importa: si responde al mensaje, sirve.'
+  distractores:
+    a: No hace falta ninguna relación de herencia.
+    b: Python no lo exige.
+    d: No interviene.
+  referencia: https://docs.python.org/3/glossary.html#term-duck-typing
+- id: R23-008
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cuándo aparece el error si un objeto no tiene el método que se le pide en Python?
+  opciones:
+  - id: a
+    texto: Al importar el módulo
+  - id: b
+    texto: Al compilar
+  - id: c
+    texto: Al crear el objeto
+  - id: d
+    texto: Al ejecutar esa línea
+  correctas:
+  - d
+  explicacion: Python busca el método en el objeto al ejecutar; si no está, lanza AttributeError.
+  distractores:
+    a: La búsqueda es al ejecutar la llamada.
+    b: Python no compila aparte.
+    c: El objeto se crea sin problema.
+  referencia: https://docs.python.org/3/glossary.html#term-duck-typing
+- id: R23-009
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué estilo describe la documentación de Python como habitual en el lenguaje?
+  opciones:
+  - id: a
+    texto: 'EAFP: intentarlo y tratar el error'
+  - id: b
+    texto: 'LBYL: comprobar antes de actuar'
+  - id: c
+    texto: Declarar interfaces para todo
+  - id: d
+    texto: Evitar las excepciones
+  correctas:
+  - a
+  explicacion: 'Easier to ask forgiveness than permission: muchos try/except en lugar de comprobaciones previas.'
+  distractores:
+    b: Es el estilo contrario, más típico de otros lenguajes.
+    c: No es el estilo idiomático.
+    d: EAFP las usa.
+  referencia: https://docs.python.org/3/glossary.html#term-EAFP
+- id: R23-010
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué suele indicar una cadena de instanceof o isinstance que decide qué cálculo hacer según el tipo?
+  opciones:
+  - id: a
+    texto: Que el código es más rápido
+  - id: b
+    texto: 'Que falta polimorfismo: cada clase debería aportar su método'
+  - id: c
+    texto: Que hay que añadir más clases
+  - id: d
+    texto: Que el diseño usa bien la herencia
+  correctas:
+  - b
+  explicacion: Con un método sobrescrito, el código que lo usa no cambia al añadir clases.
+  distractores:
+    a: No es una cuestión de velocidad.
+    c: Añadir clases obliga a tocar la cadena.
+    d: Precisamente no aprovecha el despacho dinámico.
+  referencia: https://dev.java/learn/inheritance/polymorphism/

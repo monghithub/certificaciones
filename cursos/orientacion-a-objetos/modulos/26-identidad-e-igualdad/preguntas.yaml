@@ -1,0 +1,149 @@
+- id: D2-029
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una clase Java Matricula redefine equals para comparar el número, pero no hashCode. Un HashSet<Matricula> acepta
+    dos objetos con el mismo número. ¿Por qué?
+  opciones:
+  - id: a
+    texto: HashSet no usa equals
+  - id: b
+    texto: equals debería ser static
+  - id: c
+    texto: Los dos objetos tienen hashCode distinto y el conjunto no llega a compararlos con equals
+  - id: d
+    texto: Falta implementar Comparable
+  correctas:
+  - c
+  explicacion: Sin hashCode coherente, los objetos iguales caen en cubos distintos. Hay que redefinirlo con los mismos campos.
+  distractores:
+    a: Lo usa, pero solo dentro del mismo cubo.
+    b: No puede serlo.
+    d: HashSet no ordena.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html
+- id: D2-030
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Python, al añadir __eq__ a la clase Punto, el código que la usaba como clave de un dict empieza a fallar con
+    TypeError. ¿Qué lo corrige?
+  opciones:
+  - id: a
+    texto: Quitar las anotaciones de tipo
+  - id: b
+    texto: Usar una lista en lugar de un dict
+  - id: c
+    texto: Hacer que __eq__ devuelva 0
+  - id: d
+    texto: Definir también __hash__ con los mismos campos que __eq__
+  correctas:
+  - d
+  explicacion: Definir __eq__ deja la clase sin hash; hay que aportarlo de forma coherente.
+  distractores:
+    a: No intervienen.
+    b: Cambia el algoritmo sin arreglar la clase.
+    c: __eq__ debe devolver un booleano o NotImplemented.
+  referencia: https://docs.python.org/3/reference/datamodel.html#object.__hash__
+- id: D2-031
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Los registros de errores muestran Pedido@5a07e868 y nadie sabe qué pedido falló. ¿Qué cambio es el adecuado?
+  opciones:
+  - id: a
+    texto: Redefinir toString con la clase y los campos que identifican el pedido
+  - id: b
+    texto: Imprimir hashCode() en su lugar
+  - id: c
+    texto: Volcar los campos, incluidos los datos de pago
+  - id: d
+    texto: Usar el depurador en producción
+  correctas:
+  - a
+  explicacion: La representación por defecto solo muestra la clase y un identificador interno.
+  distractores:
+    b: Tampoco dice qué pedido es.
+    c: Expone datos sensibles en los registros.
+    d: No es práctico y no arregla los registros.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html
+- id: D2-032
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Python, una clase Usuario define __repr__ con el correo y la contraseña cifrada. Los registros de la aplicación
+    los muestran. ¿Qué recomendación es correcta?
+  opciones:
+  - id: a
+    texto: Mantenerla porque la contraseña está cifrada
+  - id: b
+    texto: Quitar de __repr__ la contraseña y los datos personales
+  - id: c
+    texto: Definir __str__ y dejar __repr__ igual
+  - id: d
+    texto: Borrar __repr__
+  correctas:
+  - b
+  explicacion: La representación acaba en registros; solo debe llevar lo que identifica el estado sin exponer secretos.
+  distractores:
+    a: Sigue siendo un secreto que no debe circular.
+    c: Los registros y el depurador usan __repr__.
+    d: Vuelve al texto inútil por defecto.
+  referencia: https://docs.python.org/3/reference/datamodel.html#object.__repr__
+- id: D2-033
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Python, cada Pedido debe numerarse de forma correlativa. El equipo escribe self.siguiente += 1 en __init__
+    sobre un atributo de clase siguiente = 1, y todos los pedidos salen con el número 1. ¿Por qué?
+  opciones:
+  - id: a
+    texto: Los atributos de clase son constantes
+  - id: b
+    texto: Falta @staticmethod en __init__
+  - id: c
+    texto: self.siguiente += 1 crea un atributo de instancia y no cambia el de la clase
+  - id: d
+    texto: Python no admite contadores
+  correctas:
+  - c
+  explicacion: Hay que escribir Pedido.siguiente += 1 o type(self).siguiente += 1.
+  distractores:
+    a: Se pueden cambiar a través de la clase.
+    b: __init__ es un método de instancia.
+    d: Los admite.
+  referencia: https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables
+- id: D2-034
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Java, Fecha tiene tres constructores con tres int y nadie recuerda el orden. ¿Qué mejora la claridad sin perder
+    flexibilidad?
+  opciones:
+  - id: a
+    texto: Añadir un cuarto constructor
+  - id: b
+    texto: Hacer públicos los campos y crear la fecha vacía
+  - id: c
+    texto: Usar herencia para cada formato
+  - id: d
+    texto: Métodos estáticos de fábrica con nombre, como Fecha.deDiaMesAnio(...)
+  correctas:
+  - d
+  explicacion: El nombre del método explica qué significa cada argumento.
+  distractores:
+    a: Aumenta la confusión.
+    b: Rompe la encapsulación y los invariantes.
+    c: No es una relación «es un».
+  referencia: https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html

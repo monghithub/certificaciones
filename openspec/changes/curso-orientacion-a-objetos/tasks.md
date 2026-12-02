@@ -8,8 +8,8 @@
 
 ## 2. Etapa 2: Básico
 
-- [ ] 2.1 `fuentes/dominio-2.md` y módulos del nivel 2, con prácticas, bancos y glosario
-- [ ] 2.2 Validación y revisión independiente
+- [x] 2.1 `fuentes/dominio-2.md` y módulos del nivel 2, con prácticas, bancos y glosario
+- [x] 2.2 Validación y revisión independiente
 
 ## 3. Etapa 3: Medio
 

@@ -1,0 +1,152 @@
+- id: D2-001
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una clase Java de una biblioteca interna expone su lista de pedidos como campo public. Otros equipos ya la modifican
+    directamente y nadie sabe qué reglas se saltan. ¿Qué cambio protege la lista a partir de ahora?
+  opciones:
+  - id: a
+    texto: Marcarlo protected
+  - id: b
+    texto: Hacer el campo private y ofrecer métodos que apliquen las reglas
+  - id: c
+    texto: Añadir un comentario «no modificar»
+  - id: d
+    texto: Renombrarlo con un guion bajo
+  correctas:
+  - b
+  explicacion: Ocultar el atributo obliga a pasar por los métodos, que conocen las reglas. Habrá que adaptar a quien la usaba.
+  distractores:
+    a: Lo sigue viendo todo el paquete y las subclases.
+    c: No impide nada.
+    d: En Java el guion bajo no protege; lo hace el modificador.
+  referencia: https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html
+- id: D2-002
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo de Python usa __saldo en la clase Cuenta convencido de que así nadie puede leerlo desde fuera. Una
+    auditoría encuentra código que lo lee. ¿Qué explica el hallazgo?
+  opciones:
+  - id: a
+    texto: El auditor usó un depurador especial
+  - id: b
+    texto: Python 3.15 eliminó los atributos privados
+  - id: c
+    texto: El doble guion bajo solo renombra el atributo a _Cuenta__saldo
+  - id: d
+    texto: El atributo era de clase
+  correctas:
+  - c
+  explicacion: El name mangling evita choques con subclases; no es una protección de acceso.
+  distractores:
+    a: Basta con escribir el nombre largo.
+    b: Python nunca los ha tenido.
+    d: El renombrado se aplica igual a los de instancia.
+  referencia: https://docs.python.org/3/tutorial/classes.html#private-variables
+- id: D2-003
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una clase Reserva tiene fecha de entrada y de salida, y a veces aparecen reservas con la salida antes de la entrada.
+    ¿Dónde se ataja con MENOS puntos de control?
+  opciones:
+  - id: a
+    texto: En cada pantalla que crea reservas
+  - id: b
+    texto: En un proceso nocturno que borra las inválidas
+  - id: c
+    texto: En el método que imprime la reserva
+  - id: d
+    texto: En el constructor y en el método que cambia las fechas
+  correctas:
+  - d
+  explicacion: Son los únicos sitios donde cambian las fechas; si los dos validan y los atributos están ocultos, el invariante
+    se mantiene.
+  distractores:
+    a: Repite la regla en muchos sitios.
+    b: Las detecta tarde y pierde datos.
+    c: Mostrar no corrige el estado.
+  referencia: https://dev.java/learn/classes-objects/creating-classes/
+- id: D2-004
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: El método retirar de una Cuenta sin descubierto recibe más dinero del que hay. El negocio considera normal que
+    un cliente lo intente. ¿Qué es lo más adecuado?
+  opciones:
+  - id: a
+    texto: Que retirar no cambie el saldo y devuelva un resultado que lo indique
+  - id: b
+    texto: Lanzar IllegalArgumentException
+  - id: c
+    texto: Dejar el saldo en negativo y avisar después
+  - id: d
+    texto: Poner el saldo a cero
+  correctas:
+  - a
+  explicacion: Si es un caso normal del negocio, se indica con el resultado; las excepciones quedan para errores de quien
+    llama.
+  distractores:
+    b: Encaja con errores de quien llama, no con un caso normal.
+    c: Rompe el invariante.
+    d: Cambia el estado sin que nadie lo haya pedido.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html
+- id: D2-005
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Python, una clase usada en 40 sitios expone el atributo público temperatura. Ahora hay que rechazar valores
+    por debajo de −273,15. ¿Qué cambio evita tocar los 40 sitios?
+  opciones:
+  - id: a
+    texto: Añadir un método set_temperatura y cambiar los 40 sitios
+  - id: b
+    texto: Convertir temperatura en una propiedad con un setter que valide
+  - id: c
+    texto: Comprobar el valor en cada uno de los 40 sitios
+  - id: d
+    texto: Renombrar el atributo a _temperatura
+  correctas:
+  - b
+  explicacion: Con @property el código que lee y asigna temperatura no cambia, pero la asignación pasa por la validación.
+  distractores:
+    a: Funciona, pero obliga a tocar todo el código.
+    c: Repite la regla.
+    d: Rompe los 40 sitios y no valida.
+  referencia: https://docs.python.org/3/library/functions.html#property
+- id: D2-006
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una herramienta genera getters y setters públicos para los 12 campos de la clase Pedido. El estado del pedido
+    debe pasar de «nuevo» a «pagado» solo si hay importe. ¿Qué cambio es el adecuado?
+  opciones:
+  - id: a
+    texto: Mantener setEstado y documentar la regla
+  - id: b
+    texto: Hacer público el campo estado
+  - id: c
+    texto: Quitar setEstado y ofrecer un método pagar() que compruebe el importe
+  - id: d
+    texto: Añadir un getter más
+  correctas:
+  - c
+  explicacion: El estado cambia por una acción del negocio con reglas; esa acción sustituye al setter.
+  distractores:
+    a: Cualquiera puede saltársela.
+    b: Empeora el problema.
+    d: Leer no protege el cambio.
+  referencia: https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html

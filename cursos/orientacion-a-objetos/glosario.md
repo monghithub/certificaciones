@@ -2,12 +2,21 @@
 
 Términos del curso en orden alfabético, con sus variantes en inglés y en español. **Fichero generado** con `python scripts/generar_glosario.py` a partir de `glosario.yaml`: no lo edites a mano; edita el YAML y vuelve a generarlo. Los servicios se ordenan sin los prefijos «Amazon» y «AWS» (Amazon S3 aparece en la S).
 
-Total: 17 términos.
+Total: 41 términos.
+
+## Símbolos
+
+- **\_\_eq\_\_ y \_\_hash\_\_**. *Concepto.* Métodos especiales de Python para la igualdad (==) y el hash. Definir \_\_eq\_\_ sin \_\_hash\_\_ deja la clase sin hash, y sus objetos no pueden ir en conjuntos ni como claves.
+  - Referencia: <https://docs.python.org/3/reference/datamodel.html#object.__hash__>
 
 ## A
 
+- **Agregación**. *Concepto.* Asociación de tipo «todo-parte» en la que las partes existen por su cuenta y pueden pertenecer a varios todos, como un equipo y sus miembros.
+  - Referencia: <https://dev.java/learn/classes-objects/creating-classes/>
 - **Alias de referencias**. *Concepto.* Situación en la que dos variables apuntan al mismo objeto. Un cambio hecho a través de una se ve desde la otra.
   - Referencia: <https://docs.python.org/3/tutorial/classes.html#a-word-about-names-and-objects>
+- **Asociación**. *Concepto.* Relación en la que un objeto conoce a otro y le envía mensajes, sin que ninguno dependa del otro para existir.
+  - Referencia: <https://dev.java/learn/classes-objects/creating-classes/>
 - **Atributo** (atributos, campo, campos). *Concepto.* Variable que pertenece a un objeto y guarda parte de su estado. En Java se llama campo (*field*); en Python, atributo de instancia.
   - Referencia: <https://dev.java/learn/classes-objects/creating-classes/>
 
@@ -15,9 +24,17 @@ Total: 17 términos.
 
 - **Clase** (clases). *Concepto.* Definición de un tipo de objeto, con sus atributos y métodos. A partir de una clase se crean tantas instancias como haga falta.
   - Referencia: <https://dev.java/learn/classes-objects/creating-classes/>
+- **Clase abstracta** (clases abstractas). *Concepto.* Clase que no se puede instanciar y puede dejar métodos sin implementar para sus subclases. En Java se marca con abstract; en Python hereda de ABC y usa @abstractmethod.
+  - Usar cuando: Varias subclases comparten código y solo difieren en algunos pasos.
+  - No usar cuando: Solo quieres fijar un contrato sin código común; usa una interfaz o un protocolo.
+  - Referencia: <https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html>
 - **Comportamiento de un objeto**. *Concepto.* Lo que un objeto sabe hacer, expresado en sus métodos. Puede consultar o cambiar su estado y pedir cosas a otros objetos.
   - Referencia: <https://docs.oracle.com/javase/tutorial/java/concepts/object.html>
-- **Constructor** (constructores). *Concepto.* Código que se ejecuta al crear un objeto para darle un estado inicial válido. En Java tiene el nombre de la clase; en Python es el método `__init__`.
+- **Composición**. *Concepto.* Relación «todo-parte» fuerte en la que el todo crea y posee sus partes, que no tienen sentido fuera de él, como un pedido y sus líneas.
+  - Usar cuando: La parte solo existe dentro del todo o quieres reutilizar comportamiento sin heredar.
+  - No usar cuando: Las partes se comparten entre varios objetos; es una agregación o una asociación.
+  - Referencia: <https://dev.java/learn/classes-objects/creating-classes/>
+- **Constructor** (constructores). *Concepto.* Código que se ejecuta al crear un objeto para darle un estado inicial válido. En Java tiene el nombre de la clase; en Python es el método `\_\_init\_\_`.
   - Referencia: <https://dev.java/learn/classes-objects/calling-methods-constructors/>
 
 ## D
@@ -26,11 +43,28 @@ Total: 17 términos.
   - Usar cuando: El estado de un objeto no es el que esperas y no sabes en qué paso cambia.
   - No usar cuando: Basta ver un valor una vez; un `print` o un registro es más rápido.
   - Referencia: <https://docs.python.org/3/library/pdb.html>
+- **Despacho dinámico**. *Concepto.* Elección, al ejecutar, del método que corresponde a la clase real del objeto que recibe el mensaje, no al tipo declarado de la variable.
+  - Referencia: <https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html>
+- **Duck typing**. *Concepto.* Estilo de Python en el que importa si un objeto tiene los métodos que se usan, no de qué clase es: «si camina como un pato y grazna como un pato, es un pato».
+  - Referencia: <https://docs.python.org/3/glossary.html#term-duck-typing>
 
 ## E
 
+- **Encapsulación**. *Técnica.* Ocultar el estado interno de un objeto y permitir cambiarlo solo a través de sus métodos, para que el objeto pueda mantener sus reglas.
+  - Usar cuando: El objeto tiene reglas sobre sus datos (invariantes) que nadie de fuera debe poder saltarse.
+  - No usar cuando: Es un simple contenedor de datos sin reglas; usa un record o una dataclass.
+  - Referencia: <https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html>
+- **equals y hashCode** (equals, hashCode). *Concepto.* Métodos de Object en Java que definen la igualdad de valor y el número para tablas hash. Si dos objetos son iguales según equals, deben dar el mismo hashCode.
+  - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html>
 - **Estado de un objeto**. *Concepto.* Valores de los atributos de un objeto en un momento dado. Cambia cuando el objeto ejecuta métodos que lo modifican.
   - Referencia: <https://docs.oracle.com/javase/tutorial/java/concepts/object.html>
+
+## H
+
+- **Herencia**. *Técnica.* Relación por la que una subclase recibe los atributos y métodos de su superclase y puede añadir o cambiar comportamiento. Expresa «es un».
+  - Usar cuando: La subclase es de verdad un caso particular de la superclase y puede usarse en su lugar.
+  - No usar cuando: Solo quieres reutilizar código; usa composición.
+  - Referencia: <https://dev.java/learn/inheritance/>
 
 ## I
 
@@ -38,6 +72,12 @@ Total: 17 términos.
   - Referencia: <https://docs.python.org/3/reference/datamodel.html#objects-values-and-types>
 - **Instancia** (instancias). *Concepto.* Objeto concreto creado a partir de una clase. Cada instancia tiene su propio estado.
   - Referencia: <https://docs.python.org/3/tutorial/classes.html#instance-objects>
+- **Interfaz** (interfaces, interface). *Concepto.* Contrato que enumera métodos sin fijar cómo se hacen. Una clase de Java declara que lo cumple con implements y puede cumplir varios.
+  - Usar cuando: Quieres que clases sin relación se puedan usar igual.
+  - No usar cuando: Hay código común que repartir; añade una clase abstracta.
+  - Referencia: <https://dev.java/learn/interfaces/>
+- **Invariante** (invariantes). *Concepto.* Condición que el estado de un objeto cumple siempre que se observa desde fuera, como «el saldo nunca es negativo». La comprueban el constructor y los métodos que cambian el estado.
+  - Referencia: <https://dev.java/learn/classes-objects/creating-classes/>
 
 ## M
 
@@ -45,9 +85,15 @@ Total: 17 términos.
   - Referencia: <https://docs.oracle.com/javase/tutorial/java/concepts/object.html>
 - **Método** (métodos). *Concepto.* Función definida en una clase que trabaja sobre una instancia. Recibe el objeto de forma implícita (`this` en Java) o explícita (`self` en Python).
   - Referencia: <https://dev.java/learn/classes-objects/defining-methods/>
+- **Miembro de clase** (miembros de clase, static, atributo de clase, método de clase, métodos de clase). *Concepto.* Atributo o método que pertenece a la clase y no a cada instancia. En Java se marca con static; en Python son los atributos definidos en la clase y los métodos con @classmethod o @staticmethod.
+  - Referencia: <https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html>
+- **Modificador de acceso** (modificadores de acceso, visibilidad). *Concepto.* Palabra de Java que fija desde dónde se puede usar un miembro: private (solo la clase), sin modificador (el paquete), protected (paquete y subclases) y public (cualquiera). Python no tiene modificadores, solo convenciones.
+  - Referencia: <https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html>
 
 ## N
 
+- **Name mangling**. *Concepto.* En Python, un atributo con dos guiones bajos delante (\_\_x) se renombra a \_Clase\_\_x para evitar choques con subclases. No es una protección de acceso.
+  - Referencia: <https://docs.python.org/3/tutorial/classes.html#private-variables>
 - **null y None**. *Concepto.* Valor que indica que una variable no apunta a ningún objeto (`null` en Java, `None` en Python). Enviarle un mensaje provoca `NullPointerException` en Java y `AttributeError` en Python.
   - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/NullPointerException.html>
 
@@ -58,6 +104,8 @@ Total: 17 términos.
 
 ## P
 
+- **Polimorfismo**. *Concepto.* Capacidad de tratar objetos de clases distintas a través de una misma interfaz, de modo que cada uno responde al mensaje a su manera.
+  - Referencia: <https://dev.java/learn/inheritance/polymorphism/>
 - **Programación estructurada**. *Técnica.* Estilo que organiza el programa en secuencias, condiciones, bucles y funciones, con los datos separados del código que los usa.
   - Usar cuando: Scripts y programas pequeños con pocos datos compartidos.
   - No usar cuando: Muchas funciones tocan los mismos datos y sus reglas se dispersan; agrúpalos en objetos.
@@ -66,13 +114,37 @@ Total: 17 términos.
   - Usar cuando: El dominio tiene entidades con estado que cambian con el tiempo y conviene proteger sus reglas.
   - No usar cuando: El problema es una transformación de datos sin estado; basta una función o un estilo funcional.
   - Referencia: <https://dev.java/learn/oop/>
+- **Propiedad de Python** (property). *Técnica.* Atributo calculado con @property que se lee y asigna como un atributo normal pero ejecuta métodos, por ejemplo para validar el valor.
+  - Usar cuando: Necesitas validar o calcular un atributo sin cambiar cómo lo usa el código cliente.
+  - No usar cuando: El cálculo es lento o tiene efectos; usa un método con nombre de verbo.
+  - Referencia: <https://docs.python.org/3/library/functions.html#property>
+- **Protocolo de Python** (Protocol, protocolos). *Concepto.* Clase de typing.Protocol que describe los métodos que debe tener un objeto. Cualquier clase con esos métodos lo cumple sin declararlo (subtipado estructural).
+  - Referencia: <https://peps.python.org/pep-0544/>
 
 ## R
 
 - **Referencia** (referencias). *Concepto.* Valor que señala a un objeto. Una variable de tipo objeto guarda una referencia, no el objeto, así que asignarla a otra variable no copia el objeto.
   - Referencia: <https://dev.java/learn/classes-objects/creating-objects/>
+- **Representación textual** (toString, \_\_repr\_\_, \_\_str\_\_). *Concepto.* Texto que describe un objeto. En Java lo da toString(); en Python, \_\_repr\_\_ (para programadores) y \_\_str\_\_ (para usuarios; si falta, se usa \_\_repr\_\_).
+  - Referencia: <https://docs.python.org/3/reference/datamodel.html#object.__repr__>
+
+## S
+
+- **Sobrecarga** (sobrecargar). *Técnica.* En Java, varios métodos con el mismo nombre y distintos parámetros; el compilador elige uno según los tipos declarados. Python no la tiene y usa valores por defecto o singledispatchmethod.
+  - Referencia: <https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html>
+- **Sobrescritura** (sobrescribir, override). *Técnica.* Redefinir en una subclase un método heredado con la misma firma para cambiar su comportamiento. En Java se marca con @Override.
+  - Referencia: <https://docs.oracle.com/javase/tutorial/java/IandI/override.html>
+- **super**. *Concepto.* Forma de llamar desde una subclase al constructor o a un método de su superclase. En Java, super(...) y super.metodo(); en Python, super().\_\_init\_\_(...) y super().metodo().
+  - Referencia: <https://docs.python.org/3/library/functions.html#super>
+- **Superclase** (superclases, clase base, subclase, subclases). *Concepto.* Clase de la que hereda otra (la subclase). En Java se indica con extends; en Python, entre paréntesis tras el nombre de la clase.
+  - Referencia: <https://dev.java/learn/inheritance/>
 
 ## T
 
 - **this y self**. *Concepto.* Referencia al objeto que está ejecutando el método. En Java es la palabra reservada `this` y es implícita; en Python es el primer parámetro del método, llamado `self` por convención.
   - Referencia: <https://docs.python.org/3/tutorial/classes.html#random-remarks>
+
+## U
+
+- **UML**. *Técnica.* Lenguaje unificado de modelado. Su diagrama de clases dibuja cada clase con sus atributos y métodos y las relaciones entre clases con líneas y símbolos. Lo mantiene el OMG.
+  - Referencia: <https://www.omg.org/spec/UML/>
