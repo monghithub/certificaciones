@@ -1,0 +1,151 @@
+- id: D1-012
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Lía quiere un juego con 30 gatos. Todos tendrán nombre y vidas, pero cada uno con sus valores. No quiere escribir
+    60 variables sueltas. ¿Qué le conviene hacer?
+  opciones:
+  - id: a
+    texto: Escribir 30 moldes, uno por gato
+  - id: b
+    texto: Un solo objeto Gato con 30 nombres
+  - id: c
+    texto: Escribir un molde Gato y fabricar 30 objetos con él
+  - id: d
+    texto: Un for que cambie el nombre de una sola variable
+  correctas:
+  - c
+  explicacion: El molde dice qué tiene cada gato; luego fabricas los que quieras, cada uno con sus valores.
+  distractores:
+    a: Un molde sirve para todos; 30 moldes repetirían lo mismo.
+    b: Cada gato tendría que tener sus propias vidas, así que necesita su propio objeto.
+    d: Al final solo quedaría el último nombre.
+  referencia: https://docs.oracle.com/javase/tutorial/java/concepts/class.html
+- id: D1-013
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Teo tiene un molde Robot con un atributo bateria. Quiere que cada robot sepa cargarse y que la carga solo cambie
+    su propia batería, no la de otros robots. ¿Dónde debe escribir la acción cargar?
+  opciones:
+  - id: a
+    texto: Como función suelta que cambie la batería de cada robot del juego
+  - id: b
+    texto: Como atributo nuevo llamado cargar
+  - id: c
+    texto: En el programa principal, sumando a mano
+  - id: d
+    texto: Como método dentro del molde Robot, usando su atributo bateria
+  correctas:
+  - d
+  explicacion: 'Un método del molde usa los atributos del robot que recibe el mensaje: bip.cargar() solo carga a Bip.'
+  distractores:
+    a: Cambiaría varios robots a la vez, no solo el que recibe el mensaje.
+    b: Un atributo guarda datos; una acción es un método.
+    c: Funcionaría, pero la regla quedaría fuera del robot.
+  referencia: https://dev.java/learn/language/oop/classes-objects/defining-methods/
+- id: D1-014
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En el juego de Lía, alguien fabricó un gato y olvidó ponerle el nombre; en pantalla salió «null tiene 0 vidas».
+    Lía quiere que sea imposible fabricar un gato sin nombre. ¿Qué debe añadir?
+  opciones:
+  - id: a
+    texto: Un constructor que reciba el nombre y prepare las vidas
+  - id: b
+    texto: Un método ponerNombre para llamar después
+  - id: c
+    texto: Un comentario que recuerde poner el nombre
+  - id: d
+    texto: Cambiar el nombre a null a propósito
+  correctas:
+  - a
+  explicacion: Con el constructor Gato(String nombre), new Gato() sin nombre ya no se puede escribir. Cada gato nace completo.
+  distractores:
+    b: Se podría seguir olvidando llamarlo.
+    c: El ordenador no hace caso de los comentarios.
+    d: Eso es justo lo que quiere evitar.
+  referencia: https://dev.java/learn/language/oop/classes-objects/creating-classes/
+- id: D1-015
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: 'Teo escribe este constructor en Java: Gato(String nombre) { nombre = nombre; }. Al mostrar el nombre del gato
+    sale null. Quiere arreglarlo cambiando lo mínimo. ¿Qué debe cambiar?'
+  opciones:
+  - id: a
+    texto: Cambiar el ingrediente a int nombre
+  - id: b
+    texto: Escribir this.nombre = nombre
+  - id: c
+    texto: Quitar el constructor
+  - id: d
+    texto: Escribir nombre == nombre
+  correctas:
+  - b
+  explicacion: Sin this, nombre = nombre guarda el ingrediente en sí mismo y el atributo se queda vacío. this.nombre es la
+    caja del gato.
+  distractores:
+    a: Un nombre es un texto; y el problema sigue siendo que falta this.
+    c: Volvería a poder nacer sin nombre.
+    d: == pregunta; no guarda nada.
+  referencia: https://dev.java/learn/language/oop/classes-objects/creating-classes/
+- id: D1-016
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.4
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Lía quiere que su hermana tenga un helado de fresa igual que el suyo. Escribe helado2 = helado1 y, cuando la
+    hermana se come una bola, a Lía también le desaparece una. ¿Qué debería haber hecho?
+  opciones:
+  - id: a
+    texto: Escribir helado2 == helado1
+  - id: b
+    texto: Ponerle a helado2 otro nombre de variable
+  - id: c
+    texto: Fabricar otro helado con new Helado(...) o Helado(...)
+  - id: d
+    texto: Borrar el helado de Lía
+  correctas:
+  - c
+  explicacion: helado2 = helado1 solo pega otra etiqueta al mismo helado. Para tener dos helados hay que fabricar dos.
+  distractores:
+    a: == pregunta si son el mismo; no fabrica nada.
+    b: Seguiría señalando al mismo helado.
+    d: Lía se quedaría sin helado.
+  referencia: https://docs.python.org/3/tutorial/classes.html#a-word-about-names-and-objects
+- id: D1-017
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.4
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En el juego de Teo, la etiqueta ganador empieza vacía hasta que alguien llega a la meta. Al final quiere mostrar
+    el nombre del ganador sin que el programa se pare si nadie ha llegado. ¿Qué debe hacer?
+  opciones:
+  - id: a
+    texto: Mostrar ganador.nombre directamente
+  - id: b
+    texto: Fabricar un ganador vacío al empezar
+  - id: c
+    texto: Quitar la etiqueta ganador
+  - id: d
+    texto: Preguntar antes si ganador no es null (o None) y solo entonces mostrar su nombre
+  correctas:
+  - d
+  explicacion: Pedirle algo a la etiqueta vacía para el programa. Preguntando antes, solo se muestra el nombre si hay ganador.
+  distractores:
+    a: Si nadie ha llegado, el programa se pararía con un error.
+    b: Mostraría un ganador que no ha ganado.
+    c: Entonces no tendría dónde guardar quién gana.
+  referencia: https://docs.python.org/3/library/constants.html#None

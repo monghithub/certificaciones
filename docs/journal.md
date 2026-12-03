@@ -874,3 +874,17 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Decisión:** en el glosario, «Cierre léxico» en lugar de «Cierre» y sin el alias «anotación» para las de Java, para no enlazar por error el cierre de recursos ni las anotaciones de tipo de Python.
 - **Revisión:** todas las comprobaciones han sido automáticas y por ejecución (validador, cobertura por objetivo, Mermaid, markdownlint, 48 ejecuciones de prácticas, 1535 pruebas y generación de las 92 páginas en la consola). **No ha habido revisión independiente por otra persona**; queda pendiente.
 - **Cierre:** cambio `curso-orientacion-a-objetos` archivado.
+
+## 2026-12-03
+
+### Curso «Programación con objetos para niños»: nivel 1 (Empezamos)
+
+- **Motivo:** el responsable pidió para el nivel básico de orientación a objetos «vocabulario y simbología más simplificada, como para un niño de 10 años». Decidió hacerlo con los niveles 1 y 2 y como versión infantil aparte, sin tocar el curso de adultos, y aprobó la propuesta (`openspec/changes/curso-objetos-para-ninos`).
+- **Hecho:** manifiesto, reglas del curso (`AGENTS.md`: lenguaje, leyenda de símbolos, código), temario del nivel 1 (`fuentes/dominio-1.md`, 14 objetivos), 4 módulos con 18 lecciones, 4 prácticas, bancos (52 de repaso y 23 de historias, todos los objetivos cubiertos) y 31 términos de glosario.
+- **Decisión:** se añade un módulo de primeros pasos (mostrar mensajes, variables, `if`, `for`, `while`, funciones), porque no se puede suponer que un niño de 10 años ya programe.
+- **Decisión:** el Java usa los ficheros compactos de Java 25 (`void main()` e `IO.println`), comprobados en `eclipse-temurin:25.0.5.1_2-jdk`. El primer programa queda en tres líneas.
+- **Decisión:** este curso cambia el registro formal del repositorio por uno cercano (tú, frases cortas, palabra sencilla antes que la técnica) y lo declara en su `AGENTS.md`. Sus diagramas usan solo la leyenda de símbolos y flechas con palabras; la notación UML se reserva para el nivel 2.
+- **Hallazgo:** las páginas de dev.java se han movido (`/learn/classes-objects/...` pasa a `/learn/language/oop/classes-objects/...`, entre otras). Las rutas antiguas responden 200 pero solo redirigen con JavaScript. Este curso usa las nuevas; **el de adultos sigue con las antiguas**: funcionan en el navegador, pero conviene actualizarlas.
+- **Verificación:** cada ejemplo completo de las lecciones (22 pares Java/Python) se ejecutó en los contenedores y su salida coincide con la mostrada, igual que los mensajes de error copiados; 4 prácticas (8 ejecuciones), validador, cobertura, 11/11 diagramas, markdownlint, glosario y pytest en verde; enlaces y anclas comprobados.
+- **Pendiente:** probar el curso con un niño o una niña de verdad y anotar aquí lo que salga.
+- **Siguiente:** nivel 2 (Básico).
