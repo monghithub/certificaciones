@@ -1,0 +1,150 @@
+- id: D1-001
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Lía escribe IO.printn("Hola") en Java. Al ejecutarlo aparece cannot find symbol y una flechita debajo de printn.
+    Quiere arreglarlo cuanto antes. ¿Qué debería hacer primero?
+  opciones:
+  - id: a
+    texto: Borrar todo el programa y empezar de nuevo
+  - id: b
+    texto: Mirar la palabra que señala la flecha y escribir println
+  - id: c
+    texto: Apagar y encender el ordenador
+  - id: d
+    texto: Pasarse a Python porque Java está roto
+  correctas:
+  - b
+  explicacion: El mensaje dice la línea y señala la palabra que no entiende. Basta con corregir printn por println.
+  distractores:
+    a: Perdería lo que ya está bien. El error está en una sola palabra.
+    c: El ordenador funciona bien; el fallo está en lo que se ha escrito.
+    d: 'Java no está roto: no conoce la palabra printn, que tiene una errata.'
+  referencia: https://dev.java/learn/first-steps/first-java-code/getting-started/
+- id: D1-002
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Teo programa un juego. Tiene una caja puntos y, cada vez que gana una partida, quiere sumar 10 a los puntos que
+    ya tenía, sin perderlos. ¿Qué orden debe escribir?
+  opciones:
+  - id: a
+    texto: puntos == puntos + 10
+  - id: b
+    texto: puntos = 10
+  - id: c
+    texto: puntos = puntos + 10
+  - id: d
+    texto: 10 = puntos
+  correctas:
+  - c
+  explicacion: Primero se calcula puntos + 10 con lo que había, y el resultado se guarda en la misma caja.
+  distractores:
+    a: Con == se pregunta si son iguales; no se guarda nada.
+    b: Guarda un 10 y pierde los puntos que tenía antes.
+    d: A la izquierda del = va la caja donde se guarda, no un número.
+  referencia: https://dev.java/learn/language/constructs/basics/variables/
+- id: D1-003
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En el juego de Lía, el personaje tiene que repetir «¡Salta!» hasta llegar a la meta. Depende del camino, así
+    que no sabe cuántos saltos hacen falta. ¿Qué debe usar?
+  opciones:
+  - id: a
+    texto: Un for que dé exactamente tres vueltas
+  - id: b
+    texto: Un if que pregunte una vez si ha llegado
+  - id: c
+    texto: Escribir «¡Salta!» diez veces seguidas
+  - id: d
+    texto: Un while que repita mientras no haya llegado a la meta
+  correctas:
+  - d
+  explicacion: while repite mientras algo sea verdad. Es lo que se usa cuando no sabes cuántas vueltas harán falta.
+  distractores:
+    a: for va bien cuando sabes cuántas vueltas son; aquí no se sabe.
+    b: if decide una sola vez; no repite.
+    c: Si hicieran falta más o menos saltos, fallaría. Además, repites código.
+  referencia: https://dev.java/learn/language/constructs/basics/controlling-flow/
+- id: D1-004
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Teo escribe un while que muestra «Juega» mientras vidas sea mayor que 0. Lo ejecuta y el programa no para nunca
+    de mostrar «Juega». ¿Cuál es el problema más probable?
+  opciones:
+  - id: a
+    texto: Dentro del while nada cambia las vidas
+  - id: b
+    texto: Falta un else después del while
+  - id: c
+    texto: El signo > debería ser ==
+  - id: d
+    texto: Java no admite while con números
+  correctas:
+  - a
+  explicacion: Si las vidas no bajan, la pregunta vidas > 0 siempre dice que sí. Hay que restar una vida dentro de la repetición.
+  distractores:
+    b: Un while no necesita else; lo que falta es cambiar las vidas.
+    c: Con == solo repetiría si vidas vale 0 justo; no arregla el problema.
+    d: Java admite while con cualquier condición que sea verdad o mentira.
+  referencia: https://dev.java/learn/language/constructs/basics/controlling-flow/
+- id: D1-005
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.4
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Lía ha copiado las mismas tres órdenes de saludo en cinco partes distintas de su juego. Ahora quiere cambiar
+    el saludo y no quiere tener que tocarlo en cinco sitios. ¿Qué le conviene hacer?
+  opciones:
+  - id: a
+    texto: Copiar el saludo en un sexto sitio
+  - id: b
+    texto: Crear una función saludar con las tres órdenes y llamarla en cada sitio
+  - id: c
+    texto: Guardar el saludo en un bucle for de cinco vueltas
+  - id: d
+    texto: Escribir las tres órdenes en una sola línea
+  correctas:
+  - b
+  explicacion: Con la función, el saludo se escribe una vez. Si cambia, se cambia solo dentro de la función.
+  distractores:
+    a: Tendría aún más sitios que cambiar.
+    c: Los cinco sitios son distintos; un for los haría todos seguidos en el mismo punto.
+    d: Seguirían copiadas en cinco sitios.
+  referencia: https://docs.python.org/3/tutorial/controlflow.html#defining-functions
+- id: D1-006
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.4
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: 'Teo necesita en Java una función que reciba un número y le dé el triple, para guardarlo después en una caja:
+    int resultado = triple(4). ¿Qué función sirve?'
+  opciones:
+  - id: a
+    texto: void triple(int numero) { IO.println(numero * 3); }
+  - id: b
+    texto: int triple() { return 3; }
+  - id: c
+    texto: int triple(int numero) { return numero * 3; }
+  - id: d
+    texto: void triple(int numero) { return numero * 3; }
+  correctas:
+  - c
+  explicacion: Recibe un número como ingrediente y devuelve el triple con return. Delante pone int porque devuelve un entero.
+  distractores:
+    a: Muestra el triple en pantalla, pero no lo devuelve; no se podría guardar en resultado.
+    b: No recibe ningún número y siempre devuelve 3.
+    d: void significa que no devuelve nada; Java se quejaría del return con valor.
+  referencia: https://dev.java/learn/language/oop/classes-objects/defining-methods/

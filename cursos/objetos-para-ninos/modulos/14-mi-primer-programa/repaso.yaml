@@ -1,0 +1,314 @@
+- id: R14-001
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.1
+  tipo: matching
+  dificultad: baja
+  enunciado: Al pasar una historia a código, ¿en qué se suele convertir cada tipo de palabra?
+  prompts:
+  - id: '1'
+    texto: Sustantivo con datos y acciones propias
+  - id: '2'
+    texto: Sustantivo que describe a otro
+  - id: '3'
+    texto: Verbo
+  opciones:
+  - id: a
+    texto: Un atributo
+  - id: b
+    texto: Un método
+  - id: c
+    texto: Un mensaje de error
+  - id: d
+    texto: Un molde
+  correctas:
+  - - '1'
+    - d
+  - - '2'
+    - a
+  - - '3'
+    - b
+  explicacion: Robot y estrella son moldes 🍪; la posición o las estrellas que lleva son atributos 🎒; moverse y recoger son
+    métodos 🎮.
+  distractores:
+    c: Las palabras de la historia no se convierten en errores.
+  referencia: https://dev.java/learn/language/oop/classes/
+- id: R14-002
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En la historia del robot, el robot recoge estrellas. ¿En qué molde va el método recoger?
+  opciones:
+  - id: a
+    texto: En Estrella, porque la estrella es la que se recoge
+  - id: b
+    texto: En un molde Tablero
+  - id: c
+    texto: 'En ningún molde: es una función suelta'
+  - id: d
+    texto: En Robot, porque es quien recoge y cambian sus estrellas
+  correctas:
+  - d
+  explicacion: 'La acción va en el molde que la hace y cuyos datos cambia: bip.recoger(estrella).'
+  distractores:
+    a: En la historia es el robot quien recoge; la estrella se pasa como ingrediente.
+    b: El tablero no hace nada en esta historia.
+    c: Recoger cambia los datos del robot; encaja como método suyo.
+  referencia: https://dev.java/learn/language/oop/classes/
+- id: R14-003
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué el juego del robot no tiene un molde Tablero?
+  opciones:
+  - id: a
+    texto: Porque el tablero no tiene datos ni acciones propias en este juego
+  - id: b
+    texto: Porque en Java no se puede llamar Tablero a un molde
+  - id: c
+    texto: Porque está prohibido tener más de dos moldes
+  - id: d
+    texto: Porque los tableros no existen en la historia
+  correctas:
+  - a
+  explicacion: No todos los sustantivos son moldes. Si el tablero tuviera paredes o casillas especiales, quizá sí lo sería.
+  distractores:
+    b: Se puede; es un nombre válido.
+    c: Puedes tener los moldes que necesites.
+    d: Sí aparece, pero no hace nada ni guarda nada propio.
+  referencia: https://dev.java/learn/language/oop/classes/
+- id: R14-004
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.1
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena los pasos para empezar tu propio programa de objetos.
+  opciones:
+  - id: a
+    texto: Contar la historia en pocas frases
+  - id: b
+    texto: Escribir el código y probarlo poco a poco
+  - id: c
+    texto: Subrayar sustantivos y verbos
+  - id: d
+    texto: Decidir qué son moldes, atributos y métodos
+  correctas:
+  - a
+  - c
+  - d
+  - b
+  explicacion: Primero se piensa con palabras, luego se decide el diseño y al final se escribe y se prueba.
+  referencia: https://dev.java/learn/language/oop/classes/
+- id: R14-005
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.2
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada cosa de Java con su pareja en Python.
+  prompts:
+  - id: '1'
+    texto: this
+  - id: '2'
+    texto: 'null'
+  - id: '3'
+    texto: 'true'
+  - id: '4'
+    texto: '&&'
+  opciones:
+  - id: a
+    texto: and
+  - id: b
+    texto: None
+  - id: c
+    texto: self
+  - id: d
+    texto: 'True'
+  correctas:
+  - - '1'
+    - c
+  - - '2'
+    - b
+  - - '3'
+    - d
+  - - '4'
+    - a
+  explicacion: Java y Python dicen lo mismo con palabras distintas. Fíjate en las mayúsculas de True y None.
+  referencia: https://docs.python.org/3/tutorial/classes.html
+- id: R14-006
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Dónde nacen los atributos en Python?
+  opciones:
+  - id: a
+    texto: 'Arriba del molde, con su tipo: int x;'
+  - id: b
+    texto: Dentro de __init__, escritos con self.
+  - id: c
+    texto: En el programa principal, con new
+  - id: d
+    texto: En un fichero aparte
+  correctas:
+  - b
+  explicacion: 'En Python, self.x = x dentro del constructor crea el atributo. En Java se escriben arriba, en el molde: int
+    x;.'
+  distractores:
+    a: Así se hace en Java.
+    c: new es de Java y fabrica objetos; no declara atributos.
+    d: Van dentro del molde.
+  referencia: https://docs.python.org/3/tutorial/classes.html
+- id: R14-007
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cómo se escribe «poner bola» como nombre de método en Python?
+  opciones:
+  - id: a
+    texto: ponerBola
+  - id: b
+    texto: Poner Bola
+  - id: c
+    texto: poner_bola
+  - id: d
+    texto: poner.bola
+  correctas:
+  - c
+  explicacion: 'Python usa snake_case: minúsculas unidas con guion bajo. Java usa camelCase: ponerBola.'
+  distractores:
+    a: Así se escribe en Java (camelCase).
+    b: Un nombre no puede tener espacios.
+    d: El punto sirve para enviar mensajes; no puede ir dentro de un nombre.
+  referencia: https://peps.python.org/pep-0008/#naming-conventions
+- id: R14-008
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.2
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué diferencias hay entre Java y Python? (elige dos)
+  opciones:
+  - id: a
+    texto: Java agrupa órdenes con llaves y Python con sangría
+  - id: b
+    texto: Python no tiene moldes
+  - id: c
+    texto: Java no tiene constructores
+  - id: d
+    texto: Java exige escribir los tipos y en Python son pistas opcionales
+  - id: e
+    texto: En Python no se pueden enviar mensajes
+  correctas:
+  - a
+  - d
+  explicacion: Son las diferencias que más se notan. Las ideas (moldes, objetos, métodos) son las mismas.
+  distractores:
+    b: 'Python tiene moldes: class.'
+    c: Java tiene constructores con el nombre del molde.
+    e: En Python se envían igual, con un punto.
+  referencia: https://dev.java/learn/language/oop/classes-objects/creating-classes/
+- id: R14-009
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es un mensaje chivato?
+  opciones:
+  - id: a
+    texto: Un error que muestra el ordenador
+  - id: b
+    texto: Un mensaje que un objeto envía a otro
+  - id: c
+    texto: Un comentario que explica el código
+  - id: d
+    texto: Un print o println que pones un momento para ver qué pasa por dentro
+  correctas:
+  - d
+  explicacion: Muestra qué recibe un método o cómo está un objeto. Cuando encuentras el fallo, se borra.
+  distractores:
+    a: Los errores los muestra el ordenador; los chivatos los pones tú.
+    b: Eso es un mensaje normal entre objetos.
+    c: Un comentario no se muestra al ejecutar.
+  referencia: https://docs.python.org/3/library/functions.html#vars
+- id: R14-010
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El robot recibe "Derecha" pero el if pregunta por "derecha". ¿Qué pasa?
+  opciones:
+  - id: a
+    texto: El if dice que no, porque para el ordenador son textos distintos
+  - id: b
+    texto: El robot se mueve igual
+  - id: c
+    texto: Java da un error y se para
+  - id: d
+    texto: El ordenador corrige la mayúscula solo
+  correctas:
+  - a
+  explicacion: Las mayúsculas cuentan. Se arregla escribiendo bien la orden o comparando sin fijarse en mayúsculas.
+  distractores:
+    b: 'No se mueve: el if no se cumple.'
+    c: 'No hay error: simplemente el if no se cumple.'
+    d: El ordenador no corrige nada por su cuenta.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html#equalsIgnoreCase(java.lang.String)
+- id: R14-011
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué hace vars(bip) en Python?
+  opciones:
+  - id: a
+    texto: Borra los atributos de bip
+  - id: b
+    texto: Muestra todos los atributos de bip de una vez
+  - id: c
+    texto: Fabrica una copia de bip
+  - id: d
+    texto: Muestra los métodos del molde Robot
+  correctas:
+  - b
+  explicacion: 'Devuelve los atributos con sus valores, por ejemplo {''nombre'': ''Bip'', ''x'': 0}.'
+  distractores:
+    a: Solo los muestra; no cambia nada.
+    c: No fabrica objetos.
+    d: Muestra los atributos del objeto, no sus métodos.
+  referencia: https://docs.python.org/3/library/functions.html#vars
+- id: R14-012
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué herramienta del editor para el programa en una línea y deja mirar dentro de los objetos?
+  opciones:
+  - id: a
+    texto: El terminal
+  - id: b
+    texto: El constructor
+  - id: c
+    texto: El depurador
+  - id: d
+    texto: El glosario
+  correctas:
+  - c
+  explicacion: En inglés se llama debugger. Te deja mirar sin escribir chivatos.
+  distractores:
+    a: En el terminal ejecutas el programa, pero no lo paras para mirar dentro.
+    b: El constructor prepara objetos al fabricarlos.
+    d: El glosario explica palabras del curso.
+  referencia: https://docs.python.org/3/library/pdb.html
