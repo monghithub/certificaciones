@@ -1,0 +1,126 @@
+- id: D2-011
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: 'El juego de Lía tiene un bucle con muchos if: «si es un perro, ladra; si es un gato, maúlla…». Cada animal nuevo
+    la obliga a añadir otro if. Quiere dejar de tocar el bucle. ¿Qué hace?'
+  opciones:
+  - id: a
+    texto: Mover los if a una función aparte
+  - id: b
+    texto: Hacer un bucle distinto para cada animal
+  - id: c
+    texto: Guardar el sonido en un texto suelto
+  - id: d
+    texto: Dar a cada animal su propio hablar() y que el bucle solo llame a animal.hablar()
+  correctas:
+  - d
+  explicacion: Con polimorfismo, cada objeto responde a su manera y el bucle no cambia al añadir animales.
+  distractores:
+    a: Seguiría teniendo que añadir un if por animal.
+    b: Multiplicaría el código.
+    c: El sonido dejaría de ser parte de cada animal.
+  referencia: https://dev.java/learn/language/oop/inheritance/polymorphism/
+- id: D2-012
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Teo programa en Python un robot que debe saludar con «¡Hola!» o con «¡Hola, Lía!» si le dan un nombre. Ha escrito
+    dos def saludar y solo funciona el segundo. ¿Qué hace?
+  opciones:
+  - id: a
+    texto: 'Un solo saludar con nombre: str = "" y un if dentro'
+  - id: b
+    texto: Cambiar el orden de los dos def
+  - id: c
+    texto: Añadir @Override al segundo
+  - id: d
+    texto: Crear una clase hija para cada saludo
+  correctas:
+  - a
+  explicacion: 'En Python no hay sobrecarga: el segundo def borra al primero. El valor por defecto resuelve las dos formas.'
+  distractores:
+    b: Seguiría funcionando solo el último.
+    c: '@Override es de Java y no sirve para esto.'
+    d: Demasiado para algo que resuelve un valor por defecto.
+  referencia: https://docs.python.org/3/tutorial/controlflow.html#default-argument-values
+- id: D2-013
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En la clase de Lía discuten. Ana dice que el Gato que escribe su propio hablar() es sobrecarga. Teo dice que
+    es sobrescritura. Lía quiere zanjarlo con lo aprendido. ¿Quién tiene razón?
+  opciones:
+  - id: a
+    texto: 'Ana: tiene el mismo nombre que otro método'
+  - id: b
+    texto: 'Teo: la hija vuelve a escribir un método de la madre con el mismo nombre e ingredientes'
+  - id: c
+    texto: 'Los dos: es lo mismo con dos nombres'
+  - id: d
+    texto: 'Ninguno: es polimorfismo y no tiene otro nombre'
+  correctas:
+  - b
+  explicacion: Sobrescritura pasa entre madre e hija. Sobrecarga son varios métodos con distintos ingredientes en el mismo
+    molde.
+  distractores:
+    a: Tener el mismo nombre no basta; importan los ingredientes y la familia.
+    c: Son dos cosas distintas.
+    d: Es sobrescritura, que permite el polimorfismo.
+  referencia: https://dev.java/learn/language/oop/classes-objects/defining-methods/
+- id: D2-014
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Lía quiere que en su orquesta de Python toque también un Pato que sabe tocar(), sin hacerlo hijo de Instrumento.
+    ¿Qué pasa si lo mete en la lista?
+  opciones:
+  - id: a
+    texto: Python no deja meterlo porque no es un Instrumento
+  - id: b
+    texto: Hay que escribir extends Instrumento
+  - id: c
+    texto: 'Funciona: Python solo necesita que sepa tocar()'
+  - id: d
+    texto: El pato toca, pero el resto deja de sonar
+  correctas:
+  - c
+  explicacion: 'Es el duck typing: si sabe hacerlo, vale, sea de la familia que sea.'
+  distractores:
+    a: Eso pasaría en Java, no en Python.
+    b: extends es de Java y aquí no hace falta.
+    d: Cada uno sigue tocando lo suyo.
+  referencia: https://docs.python.org/3/glossary.html#term-duck-typing
+- id: D2-015
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: 'Teo pasa la orquesta de Lía a Java y el Pato deja de entrar: «incompatible types». Quiere que el pato toque
+    sin hacerlo hijo de Instrumento. ¿Qué le hace falta?'
+  opciones:
+  - id: a
+    texto: Hacer que Pato sea hijo de Instrumento
+  - id: b
+    texto: Quitar el tipo de la lista
+  - id: c
+    texto: Cambiar el nombre del método del pato
+  - id: d
+    texto: Una interfaz con tocar() que cumplan los instrumentos y el pato
+  correctas:
+  - d
+  explicacion: Una lista de promesas deja juntar objetos de familias distintas que saben hacer lo mismo.
+  distractores:
+    a: Funcionaría, pero un pato no es un instrumento; justo lo que quiere evitar.
+    b: Java necesita saber qué guarda la lista.
+    c: El problema es la familia, no el nombre.
+  referencia: https://dev.java/learn/language/oop/interfaces/defining-interfaces/

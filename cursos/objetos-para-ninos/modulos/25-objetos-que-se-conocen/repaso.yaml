@@ -1,0 +1,257 @@
+- id: R25-001
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.1
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada relación con su ejemplo.
+  prompts:
+  - id: '1'
+    texto: 🧱 Está hecho de
+  - id: '2'
+    texto: Tiene
+  - id: '3'
+    texto: 🤝 Conoce a
+  opciones:
+  - id: a
+    texto: Lía y su bici
+  - id: b
+    texto: Una bici y sus ruedas
+  - id: c
+    texto: Un garaje y sus bicis
+  - id: d
+    texto: Un perro y un animal
+  correctas:
+  - - '1'
+    - b
+  - - '2'
+    - c
+  - - '3'
+    - a
+  explicacion: Las ruedas son parte de la bici; las bicis entran y salen del garaje; Lía solo sabe cuál es su bici.
+  distractores:
+    d: 'Eso es «es un»: herencia.'
+  referencia: https://docs.oracle.com/javase/tutorial/java/concepts/object.html
+- id: R25-002
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cómo se reconoce en el código que un objeto «está hecho de» otro?
+  opciones:
+  - id: a
+    texto: Lo recibe de fuera en el constructor
+  - id: b
+    texto: Lo crea él mismo, normalmente en su constructor
+  - id: c
+    texto: Lo guarda en una lista que empieza vacía
+  - id: d
+    texto: Es su clase madre
+  correctas:
+  - b
+  explicacion: La bici crea sus ruedas con new Rueda() o Rueda(). Nadie de fuera se las da.
+  distractores:
+    a: Eso es lo típico de «conoce a».
+    c: Eso es lo típico de «tiene».
+    d: Eso es herencia, «es un».
+  referencia: https://docs.oracle.com/javase/tutorial/java/concepts/object.html
+- id: R25-003
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Teo y Lía reciben la misma bici roja en su constructor. ¿Cuántas bicis hay?
+  opciones:
+  - id: a
+    texto: Dos, una para cada uno
+  - id: b
+    texto: Ninguna, porque la bici es de los dos
+  - id: c
+    texto: Una sola, que conocen los dos
+  - id: d
+    texto: 'Tres: la original y dos copias'
+  correctas:
+  - c
+  explicacion: Los dos tienen una etiqueta que señala a la misma bici. «Conoce a» no fabrica nada.
+  distractores:
+    a: Solo se fabricó una con new Bici o Bici().
+    b: La bici existe por su cuenta.
+    d: Pasar un objeto no lo copia.
+  referencia: https://docs.python.org/3/tutorial/classes.html#a-word-about-names-and-objects
+- id: R25-004
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un robot sale del equipo con despedir(). ¿Qué le pasa?
+  opciones:
+  - id: a
+    texto: Se borra del todo
+  - id: b
+    texto: Pierde su batería
+  - id: c
+    texto: Se convierte en entrenador
+  - id: d
+    texto: Sigue existiendo, solo sale de la lista del equipo
+  correctas:
+  - d
+  explicacion: '«Tiene»: el equipo guarda robots que vienen de fuera y pueden irse.'
+  distractores:
+    a: El robot sigue señalado por su etiqueta.
+    b: La batería es parte del robot y va con él.
+    c: Despedir no cambia su molde.
+  referencia: https://docs.python.org/3/tutorial/classes.html#a-word-about-names-and-objects
+- id: R25-005
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué Bici no debe ser hija de Rueda?
+  opciones:
+  - id: a
+    texto: 'Porque una bici no es una rueda: está hecha de ruedas'
+  - id: b
+    texto: Porque Java no deja heredar de Rueda
+  - id: c
+    texto: Porque las ruedas no tienen métodos
+  - id: d
+    texto: Porque una bici tiene dos ruedas
+  correctas:
+  - a
+  explicacion: Si «es un» suena mal, no uses herencia. Las ruedas van como atributos.
+  distractores:
+    b: Java dejaría, pero el diseño estaría mal.
+    c: No es el motivo.
+    d: El número de ruedas no decide si hay herencia.
+  referencia: https://docs.oracle.com/javase/tutorial/java/concepts/object.html
+- id: R25-006
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.1
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el constructor de Python para que la bici cree su propia rueda delantera.
+  codigo:
+    lenguaje: python
+    fuente: |
+      class Bici:
+          def __init__(self) -> None:
+              self.delantera = [[1]]()
+  huecos:
+  - id: '1'
+    respuestas:
+    - Rueda
+  explicacion: 'Con Rueda() la bici crea su rueda: está hecha de ella.'
+  referencia: https://docs.oracle.com/javase/tutorial/java/concepts/object.html
+- id: R25-007
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es UML?
+  opciones:
+  - id: a
+    texto: Un lenguaje de programación como Java
+  - id: b
+    texto: Un dibujo con reglas fijas que usan los programadores para mostrar moldes y relaciones
+  - id: c
+    texto: Un error de Java
+  - id: d
+    texto: Una lista de promesas
+  correctas:
+  - b
+  explicacion: Es como nuestros dibujos con emojis, pero con símbolos que entienden programadores de todo el mundo.
+  distractores:
+    a: 'No se programa con UML: se dibuja.'
+    c: No es un error.
+    d: Eso es una interfaz.
+  referencia: https://www.omg.org/spec/UML/
+- id: R25-008
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.2
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada símbolo de UML con lo que significa.
+  prompts:
+  - id: '1'
+    texto: '-'
+  - id: '2'
+    texto: +
+  - id: '3'
+    texto: Triángulo vacío ▷
+  - id: '4'
+    texto: Rombo relleno ◆
+  opciones:
+  - id: a
+    texto: Conoce a, con rombo
+  - id: b
+    texto: Está hecho de
+  - id: c
+    texto: Secreto
+  - id: d
+    texto: A la vista
+  - id: e
+    texto: Es un (herencia)
+  correctas:
+  - - '1'
+    - c
+  - - '2'
+    - d
+  - - '3'
+    - e
+  - - '4'
+    - b
+  explicacion: En UML, - y + marcan secreto y a la vista; el triángulo es herencia y el rombo relleno, composición.
+  distractores:
+    a: «Conoce a» es una línea sola, sin rombo.
+  referencia: https://www.omg.org/spec/UML/
+- id: R25-009
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En UML, ¿cómo se dibuja que un equipo «tiene» robots?
+  opciones:
+  - id: a
+    texto: Con un rombo relleno ◆
+  - id: b
+    texto: Con un triángulo vacío ▷
+  - id: c
+    texto: Con un rombo vacío ◇ en el lado del equipo
+  - id: d
+    texto: Con un más +
+  correctas:
+  - c
+  explicacion: El rombo vacío es «tiene» (agregación). El relleno ◆ es «está hecho de».
+  distractores:
+    a: Ese es «está hecho de».
+    b: Ese es la herencia.
+    d: El + marca algo a la vista dentro de la caja.
+  referencia: https://www.omg.org/spec/UML/
+- id: R25-010
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.2
+  tipo: ordering
+  dificultad: baja
+  enunciado: Ordena los pisos de una caja de UML, de arriba abajo.
+  opciones:
+  - id: a
+    texto: Lo que sabe (atributos)
+  - id: b
+    texto: El nombre del molde
+  - id: c
+    texto: Lo que hace (métodos)
+  correctas:
+  - b
+  - a
+  - c
+  explicacion: 'La caja tiene tres pisos: nombre, atributos y métodos.'
+  referencia: https://www.omg.org/spec/UML/

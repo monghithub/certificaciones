@@ -1,0 +1,125 @@
+- id: D2-026
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En el álbum de Lía, pegar un cromo repetido no sale como «¡Repe!», porque Cromo es un molde normal y cada cromo
+    es otro objeto. Quiere que dos cromos con el mismo dinosaurio y número cuenten como iguales. ¿Qué hace?
+  opciones:
+  - id: a
+    texto: Comparar los cromos con == en Java
+  - id: b
+    texto: Guardar los cromos en dos listas
+  - id: c
+    texto: Hacer Cromo hija de Album
+  - id: d
+    texto: Convertir Cromo en un record (Java) o en un @dataclass (Python)
+  correctas:
+  - d
+  explicacion: Los moldes de datos comparan por lo que guardan, así que contains e in encuentran el igual.
+  distractores:
+    a: En Java, == pregunta si es el mismo objeto.
+    b: Seguiría sin saber cuándo son iguales.
+    c: Un cromo no es un álbum.
+  referencia: https://dev.java/learn/language/oop/records/
+- id: D2-027
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Teo tiene dos mascotas llamadas Luna, cada una con su hambre. Pensando en los cromos, quiere convertir Mascota
+    en un record para «que las Lunas sean iguales». Lía cree que no es buena idea. ¿Por qué?
+  opciones:
+  - id: a
+    texto: 'Porque cada mascota tiene su propia vida: aunque se llamen igual, son dos mascotas distintas'
+  - id: b
+    texto: Porque los record no pueden tener nombre
+  - id: c
+    texto: Porque Java no deja más de un record por programa
+  - id: d
+    texto: Porque las mascotas no se pueden comparar
+  correctas:
+  - a
+  explicacion: Los record son para datos que se comparan por lo que guardan. Una mascota que come y juega es otra cosa.
+  distractores:
+    b: Pueden tener los datos que quieras.
+    c: Puede haber los que quieras.
+    d: Se pueden comparar; la pregunta es si deben ser iguales.
+  referencia: https://docs.python.org/3/library/dataclasses.html
+- id: D2-028
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Lía usa mensajes chivatos con print(robot) y solo ve <__main__.Robot object at 0x…>. Quiere ver el nombre y la
+    batería de golpe. ¿Qué hace?
+  opciones:
+  - id: a
+    texto: Llamar a print dos veces
+  - id: b
+    texto: Escribir __str__ en Robot con el nombre y la batería
+  - id: c
+    texto: Cambiar el nombre del molde
+  - id: d
+    texto: Usar is en lugar de print
+  correctas:
+  - b
+  explicacion: print usa __str__. Así cada chivato muestra lo importante del robot.
+  distractores:
+    a: Seguiría saliendo el texto heredado.
+    c: El texto heredado seguiría sin decir nada útil.
+    d: is compara; no muestra.
+  referencia: https://docs.python.org/3/reference/datamodel.html#object.__str__
+- id: D2-029
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Teo quiere saber cuántos robots se han fabricado en su juego. Ha puesto un contador en cada robot y todos dicen
+    1. ¿Qué hace?
+  opciones:
+  - id: a
+    texto: Sumar los contadores con un for
+  - id: b
+    texto: Poner el contador en el primer robot
+  - id: c
+    texto: 'Poner el contador en el molde: static en Java o atributo de clase en Python'
+  - id: d
+    texto: Hacer el contador private
+  correctas:
+  - c
+  explicacion: Un atributo del molde es uno solo para todos. Cada constructor suma 1 a la misma cuenta.
+  distractores:
+    a: 'Funcionaría, pero la cuenta es del molde: un atributo compartido lo resuelve.'
+    b: Si ese robot no existe, no habría cuenta.
+    d: Seguiría siendo uno por robot.
+  referencia: https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables
+- id: D2-030
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Lía hace static el atributo vidas de su Gato «para no repetirlo». Ahora, cuando un gato pierde una vida, la pierden
+    todos. Quiere arreglarlo. ¿Qué hace?
+  opciones:
+  - id: a
+    texto: Restar las vidas a un solo gato con un if
+  - id: b
+    texto: Hacer vidas private y static
+  - id: c
+    texto: Crear un molde Gato2
+  - id: d
+    texto: Quitar static para que cada gato tenga sus propias vidas
+  correctas:
+  - d
+  explicacion: Las vidas son de cada gato. Lo compartido solo debe usarse para cosas que de verdad son de todos.
+  distractores:
+    a: 'Con static solo hay unas vidas: no se pueden separar.'
+    b: Seguiría compartido.
+    c: No arregla la causa.
+  referencia: https://dev.java/learn/language/oop/classes-objects/more-on-classes/

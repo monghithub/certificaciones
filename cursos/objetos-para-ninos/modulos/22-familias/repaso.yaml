@@ -1,0 +1,292 @@
+- id: R22-001
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué recibe una clase hija de su madre?
+  opciones:
+  - id: a
+    texto: Solo su nombre
+  - id: b
+    texto: Sus atributos y sus métodos
+  - id: c
+    texto: Nada, solo la palabra extends
+  - id: d
+    texto: Sus objetos ya fabricados
+  correctas:
+  - b
+  explicacion: La hija hereda todo lo de la madre y puede añadir cosas nuevas.
+  distractores:
+    a: 'Hereda mucho más: atributos y métodos.'
+    c: extends es la forma de decirlo; lo que recibe es todo lo de la madre.
+    d: Hereda el molde, no los objetos.
+  referencia: https://dev.java/learn/language/oop/inheritance/what-is-inheritance/
+- id: R22-002
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cómo se dice en Java que Perro es hija de Animal?
+  opciones:
+  - id: a
+    texto: class Perro(Animal)
+  - id: b
+    texto: class Perro implements Animal
+  - id: c
+    texto: class Perro extends Animal
+  - id: d
+    texto: class Animal extends Perro
+  correctas:
+  - c
+  explicacion: extends significa «amplía». En Python sería class Perro(Animal):.
+  distractores:
+    a: Así se escribe en Python.
+    b: implements es para cumplir una interfaz.
+    d: Así Animal sería la hija, al revés.
+  referencia: https://dev.java/learn/language/oop/inheritance/what-is-inheritance/
+- id: R22-003
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Para qué llama el constructor de Perro a super(nombre)?
+  opciones:
+  - id: a
+    texto: Para fabricar otro perro
+  - id: b
+    texto: Para borrar el nombre
+  - id: c
+    texto: Para llamar al main
+  - id: d
+    texto: Para que el constructor de Animal prepare su parte, como el nombre
+  correctas:
+  - d
+  explicacion: La parte de animal la prepara la madre. super la llama desde la hija.
+  distractores:
+    a: super no fabrica objetos nuevos.
+    b: 'Al contrario: lo guarda.'
+    c: super llama a la clase madre, no al programa principal.
+  referencia: https://docs.python.org/3/library/functions.html#super
+- id: R22-004
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué frase te dice que la herencia encaja?
+  opciones:
+  - id: a
+    texto: «Un perro es un animal»
+  - id: b
+    texto: «Una rueda es un coche»
+  - id: c
+    texto: «Un garaje es una bici»
+  - id: d
+    texto: «Una hucha es una moneda»
+  correctas:
+  - a
+  explicacion: 'La prueba del «es un»: si suena bien, la herencia encaja.'
+  distractores:
+    b: 'Suena mal: una rueda es parte de un coche.'
+    c: Un garaje tiene bicis; no es una.
+    d: Una hucha guarda monedas; no es una.
+  referencia: https://dev.java/learn/language/oop/inheritance/what-is-inheritance/
+- id: R22-005
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es sobrescribir un método?
+  opciones:
+  - id: a
+    texto: Escribir dos métodos con el mismo nombre y distintos ingredientes
+  - id: b
+    texto: Volver a escribirlo en la hija para que lo haga a su manera
+  - id: c
+    texto: Borrar un método de la madre
+  - id: d
+    texto: Copiar el método a otro molde sin familia
+  correctas:
+  - b
+  explicacion: La hija escribe un método con el mismo nombre e ingredientes que el de la madre. Se usa el de la hija.
+  distractores:
+    a: Eso es la sobrecarga.
+    c: La madre sigue teniéndolo.
+    d: Sobrescribir pasa entre madre e hija.
+  referencia: https://dev.java/learn/language/oop/inheritance/overriding/
+- id: R22-006
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Pez es hija de Animal y no escribe hablar(). ¿Qué dice un pez al hablar?
+  opciones:
+  - id: a
+    texto: 'Nada: da error'
+  - id: b
+    texto: Lo mismo que el perro
+  - id: c
+    texto: Lo que diga el hablar() de Animal
+  - id: d
+    texto: Su nombre
+  correctas:
+  - c
+  explicacion: Si la hija no sobrescribe un método, usa el de la madre.
+  distractores:
+    a: No hay error; hereda el de la madre.
+    b: Solo usaría el del perro si fuera hija de Perro.
+    d: Diría lo que devuelva el hablar() de la madre.
+  referencia: https://dev.java/learn/language/oop/inheritance/overriding/
+- id: R22-007
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Para qué sirve @Override en Java?
+  opciones:
+  - id: a
+    texto: Para que el método sea secreto
+  - id: b
+    texto: Para que el programa vaya más rápido
+  - id: c
+    texto: Para fabricar objetos
+  - id: d
+    texto: Para que Java compruebe que de verdad sobrescribes un método de la madre
+  correctas:
+  - d
+  explicacion: 'Si te equivocas de nombre, Java avisa: «method does not override…».'
+  distractores:
+    a: Eso lo hace private.
+    b: No cambia la velocidad.
+    c: Eso lo hace new.
+  referencia: https://dev.java/learn/language/oop/inheritance/overriding/
+- id: R22-008
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.2
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el método del gato de Python para que diga lo de la madre y añada « y ronroneo».
+  codigo:
+    lenguaje: python
+    fuente: |
+      def presentarse(self) -> str:
+          return [[1]]().presentarse() + " y ronroneo"
+  huecos:
+  - id: '1'
+    respuestas:
+    - super
+  explicacion: super().presentarse() hace lo que hace la madre. Luego el gato le añade lo suyo.
+  referencia: https://docs.python.org/3/library/functions.html#super
+- id: R22-009
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cómo se llama la clase de arriba del todo en Java?
+  opciones:
+  - id: a
+    texto: Object
+  - id: b
+    texto: Main
+  - id: c
+    texto: Animal
+  - id: d
+    texto: Class
+  correctas:
+  - a
+  explicacion: En Java es Object, con mayúscula. En Python es object, con minúscula.
+  distractores:
+    b: Main es el programa de los ficheros compactos, no la antepasada de todos.
+    c: Animal es una clase que hemos escrito nosotros.
+    d: No es la clase de arriba del árbol.
+  referencia: https://dev.java/learn/language/oop/inheritance/objects/
+- id: R22-010
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Cachorro es hija de Perro y Perro es hija de Animal. ¿Qué responde isinstance(cachorro, Animal)?
+  opciones:
+  - id: a
+    texto: False, porque su madre es Perro
+  - id: b
+    texto: True, porque un cachorro también es un animal
+  - id: c
+    texto: Un error, porque Animal no es su madre
+  - id: d
+    texto: Perro
+  correctas:
+  - b
+  explicacion: Una clase hereda de su madre y de todas las que están por encima en el árbol.
+  distractores:
+    a: También es de la familia de la abuela Animal.
+    c: isinstance mira todo el árbol, no solo la madre.
+    d: isinstance responde True o False, no un nombre.
+  referencia: https://docs.python.org/3/library/functions.html#isinstance
+- id: R22-011
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.3
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada idea con cómo se escribe en Python.
+  prompts:
+  - id: '1'
+    texto: Preguntar si es de una familia
+  - id: '2'
+    texto: La clase de arriba del todo
+  - id: '3'
+    texto: Llamar a lo de la madre
+  opciones:
+  - id: a
+    texto: isinstance(toby, Animal)
+  - id: b
+    texto: Animal
+  - id: c
+    texto: object
+  - id: d
+    texto: super()
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - c
+  - - '3'
+    - d
+  explicacion: isinstance pregunta por la familia, object es la antepasada de todas y super() llama a la madre.
+  distractores:
+    b: Es una clase que escribimos nosotros, no la de arriba del todo.
+  referencia: https://docs.python.org/3/tutorial/classes.html#inheritance
+- id: R22-012
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: 'Escribes class Animal: en Python sin poner una madre. ¿De quién es hija?'
+  opciones:
+  - id: a
+    texto: De nadie
+  - id: b
+    texto: De Main
+  - id: c
+    texto: De object
+  - id: d
+    texto: De la primera clase del fichero
+  correctas:
+  - c
+  explicacion: Toda clase sin madre escrita es hija de object (Object en Java).
+  distractores:
+    a: Todas las clases tienen una antepasada común.
+    b: Main no existe en Python.
+    d: La posición en el fichero no decide la madre.
+  referencia: https://docs.python.org/3/tutorial/classes.html#inheritance

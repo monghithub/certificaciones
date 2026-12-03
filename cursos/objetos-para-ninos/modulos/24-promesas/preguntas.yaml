@@ -1,0 +1,125 @@
+- id: D2-016
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En el juego de Lía, Animal dice «...» al hablar, y alguien ha fabricado un Animal a secas que no es de ningún
+    tipo. Lía quiere que eso sea imposible y que cada animal diga su sonido. ¿Qué hace?
+  opciones:
+  - id: a
+    texto: Borrar el método sonido de Animal
+  - id: b
+    texto: Hacer Animal abstracta, con sonido() sin terminar
+  - id: c
+    texto: Hacer sonido() private
+  - id: d
+    texto: Convertir Animal en un record
+  correctas:
+  - b
+  explicacion: Así no se fabrican animales a secas, y cada hija tiene que completar su sonido.
+  distractores:
+    a: Las hijas no tendrían que escribirlo.
+    c: Lo escondería, pero se podría seguir fabricando un Animal.
+    d: Un record es para datos; no obliga a completar nada.
+  referencia: https://dev.java/learn/language/oop/inheritance/abstract-classes/
+- id: D2-017
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: 'Teo quiere una exhibición de cosas que vuelan: pájaros, aviones y una cometa. No son de la misma familia. Usa
+    Java y quiere meterlos en la misma lista. ¿Qué escribe?'
+  opciones:
+  - id: a
+    texto: Una clase madre Volador de la que hereden los tres
+  - id: b
+    texto: Tres listas, una por tipo
+  - id: c
+    texto: Una interfaz Volador con volar(), que cumplan los tres
+  - id: d
+    texto: Una lista de Object
+  correctas:
+  - c
+  explicacion: Una lista de promesas junta objetos de familias distintas que saben hacer lo mismo.
+  distractores:
+    a: Un avión y un pájaro no son de la misma familia, y el pájaro ya es hijo de Animal.
+    b: La exhibición tendría que recorrerlas por separado.
+    d: Java no sabría que todos saben volar.
+  referencia: https://dev.java/learn/language/oop/interfaces/defining-interfaces/
+- id: D2-018
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: 'Lía hace que su Avion cumpla Volador en Java, pero escribe String volar() sin public. Java se queja: «attempting
+    to assign weaker access privileges». Quiere arreglarlo cambiando lo mínimo. ¿Qué hace?'
+  opciones:
+  - id: a
+    texto: Quitar implements Volador
+  - id: b
+    texto: Escribir private delante
+  - id: c
+    texto: Cambiar volar() por vuela()
+  - id: d
+    texto: Escribir public delante de String volar()
+  correctas:
+  - d
+  explicacion: Los métodos de una interfaz están a la vista. Al cumplirlos hay que mantenerlos públicos.
+  distractores:
+    a: El avión dejaría de cumplir la promesa.
+    b: Sería aún más escondido.
+    c: Entonces no cumpliría el método de la promesa.
+  referencia: https://dev.java/learn/language/oop/interfaces/defining-interfaces/
+- id: D2-019
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Teo ha escrito encender(Lampara l) para su mando. Ahora quiere encender también un robot y una tele sin escribir
+    más métodos. ¿Qué cambia?
+  opciones:
+  - id: a
+    texto: Que el método pida Encendible en lugar de Lampara
+  - id: b
+    texto: Que Robot y Tele hereden de Lampara
+  - id: c
+    texto: Escribir encenderRobot y encenderTele
+  - id: d
+    texto: Que el método reciba un texto con el nombre del aparato
+  correctas:
+  - a
+  explicacion: Si pide la promesa, vale cualquier molde que la cumpla, incluidos los de mañana.
+  distractores:
+    b: Un robot no es una lámpara.
+    c: Es justo lo que quiere evitar.
+    d: Tendría que preguntar por cada nombre.
+  referencia: https://dev.java/learn/language/oop/interfaces/interfaces-as-a-type/
+- id: D2-020
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: 'Lía escribe en Python def exhibicion(voladores: list[Volador]) con Volador como Protocol. Añade una Cometa con
+    volar(), sin firmar nada. ¿Vale para la exhibición?'
+  opciones:
+  - id: a
+    texto: No, porque no escribe implements Volador
+  - id: b
+    texto: Sí, porque tiene volar() y eso es lo que pide el protocolo
+  - id: c
+    texto: No, porque no es hija de Animal
+  - id: d
+    texto: Solo si se llama Pajaro
+  correctas:
+  - b
+  explicacion: En Python, cumplir un Protocol es tener sus métodos. No hace falta firmar.
+  distractores:
+    a: implements es de Java.
+    c: Volar no depende de ser un animal.
+    d: El nombre del molde no importa.
+  referencia: https://docs.python.org/3/library/typing.html#typing.Protocol

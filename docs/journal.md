@@ -888,3 +888,14 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Verificación:** cada ejemplo completo de las lecciones (22 pares Java/Python) se ejecutó en los contenedores y su salida coincide con la mostrada, igual que los mensajes de error copiados; 4 prácticas (8 ejecuciones), validador, cobertura, 11/11 diagramas, markdownlint, glosario y pytest en verde; enlaces y anclas comprobados.
 - **Pendiente:** probar el curso con un niño o una niña de verdad y anotar aquí lo que salga.
 - **Siguiente:** nivel 2 (Básico).
+
+### Curso «Programación con objetos para niños»: nivel 2 (Básico) y cierre
+
+- **Hecho:** temario del nivel 2 (`fuentes/dominio-2.md`, 17 objetivos), 6 módulos con 23 lecciones, 6 prácticas, bancos (69 de repaso y 30 de historias, todos los objetivos con al menos 4 preguntas) y 31 términos de glosario. Con esto el curso tiene los dos niveles aprobados: 10 módulos, 41 lecciones, 10 prácticas (20 ejecuciones correctas), 121 preguntas de repaso, 53 de historias y 62 términos.
+- **Hallazgo:** en un fichero compacto de Java 25, `private` no impide el acceso desde `main`, porque todas las clases quedan dentro de la misma clase implícita (comprobado: `hucha.monedas = 1000` compila). Con el molde en su propio fichero (`Hucha.java`) y `java Main.java`, Java sí da `monedas has private access in Hucha`. La lección de encapsulación y la práctica de la hucha usan dos ficheros, y la regla queda en el `AGENTS.md` del curso.
+- **Decisión:** la igualdad se enseña con `record` y `@dataclass`, que comparan por los datos, sin el contrato del hash. La sobrecarga se queda en una lección, comparada con la sobrescritura y con los valores por defecto de Python.
+- **Decisión:** UML solo aparece en la lección «Dibujar moldes», como texto (el estilo del proyecto solo admite `flowchart` en Mermaid) y con una tabla que lo compara con los símbolos del curso. Fuente oficial nueva: `omg.org`.
+- **Verificación:** cada ejemplo completo de las lecciones (24 pares Java/Python) y cada mensaje de error copiado se ejecutó en los contenedores; validador, cobertura, Mermaid (270/270 en el repositorio), markdownlint, glosario, 1535 pruebas, 43 páginas generadas en la consola y 62 enlaces con sus anclas comprobados. Ninguna frase de las lecciones pasa de 20 palabras.
+- **Pendiente:** probar el curso con un niño o una niña de verdad. Actualizar en el curso de adultos las rutas antiguas de dev.java.
+- **Cierre:** cambio `curso-objetos-para-ninos` archivado.
+

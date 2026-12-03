@@ -1,0 +1,125 @@
+- id: D2-006
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Lía tiene los moldes Perro, Gato y Vaca. Los tres tienen nombre y saben dormir, y ha escrito lo mismo tres veces.
+    Quiere escribirlo una sola vez. ¿Qué hace?
+  opciones:
+  - id: a
+    texto: Copiar dormir en un cuarto molde sin relación
+  - id: b
+    texto: Hacer que Gato y Vaca hereden de Perro
+  - id: c
+    texto: Crear una clase madre Animal con nombre y dormir, y hacer que las tres hereden de ella
+  - id: d
+    texto: Borrar dormir de dos de ellos
+  correctas:
+  - c
+  explicacion: Los tres son animales. Lo común va en la madre y cada hija lo hereda.
+  distractores:
+    a: Seguiría repetido en los tres.
+    b: 'Un gato no es un perro: la prueba del «es un» falla.'
+    d: Esos animales ya no sabrían dormir.
+  referencia: https://dev.java/learn/language/oop/inheritance/what-is-inheritance/
+- id: D2-007
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Teo hace que Bici herede de Rueda «para aprovechar el atributo pulgadas». Lía dice que está mal. Teo quiere un
+    diseño que suene bien. ¿Qué debería hacer?
+  opciones:
+  - id: a
+    texto: Que Rueda herede de Bici
+  - id: b
+    texto: Dejar la herencia y llamarla Bicirrueda
+  - id: c
+    texto: Hacer que las dos hereden de Object a mano
+  - id: d
+    texto: Que la bici tenga ruedas como atributos, sin herencia
+  correctas:
+  - d
+  explicacion: 'Una bici no es una rueda: está hecha de ruedas. La herencia solo encaja si «es un» suena bien.'
+  distractores:
+    a: «Una rueda es una bici» tampoco suena bien.
+    b: Cambiar el nombre no arregla la relación.
+    c: Ya lo hacen; no resuelve la relación entre ellas.
+  referencia: https://dev.java/learn/language/oop/inheritance/what-is-inheritance/
+- id: D2-008
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En el juego de Lía, el perro debería decir «¡guau!», pero dice «...». Lía usa Java y ha escrito en Perro el método
+    habla() en lugar de hablar(). Quiere que Java le avise de errores así. ¿Qué añade?
+  opciones:
+  - id: a
+    texto: '@Override encima del método del perro'
+  - id: b
+    texto: private delante del método
+  - id: c
+    texto: Un comentario que diga que sobrescribe
+  - id: d
+    texto: static delante del método
+  correctas:
+  - a
+  explicacion: Con @Override, Java comprueba que el método sobrescribe uno de la madre y avisa del nombre equivocado.
+  distractores:
+    b: Lo haría secreto, no lo comprobaría.
+    c: Java no lee los comentarios.
+    d: static no comprueba nada sobre la madre.
+  referencia: https://dev.java/learn/language/oop/inheritance/overriding/
+- id: D2-009
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El gato de Teo debe presentarse igual que cualquier animal, pero añadiendo « y ronroneo». Teo no quiere copiar
+    el código de la madre. ¿Qué escribe en Java?
+  opciones:
+  - id: a
+    texto: return presentarse() + " y ronroneo";
+  - id: b
+    texto: return super.presentarse() + " y ronroneo";
+  - id: c
+    texto: return "Soy " + nombre + " y ronroneo";
+  - id: d
+    texto: return " y ronroneo";
+  correctas:
+  - b
+  explicacion: super.presentarse() hace lo de la madre y el gato añade lo suyo, sin copiar nada.
+  distractores:
+    a: Llamaría a su propio método una y otra vez, sin fin.
+    c: 'Copia el código de la madre: si la madre cambia, el gato no se entera.'
+    d: Perdería la parte de la madre.
+  referencia: https://dev.java/learn/language/oop/inheritance/overriding/
+- id: D2-010
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Lía tiene Cachorro hija de Perro, y Perro hija de Animal. Su función dar_premio solo debe aceptar animales, y
+    quiere saber si un cachorro vale. ¿Qué responde isinstance(cachorro, Animal)?
+  opciones:
+  - id: a
+    texto: False, porque solo es hija directa de Perro
+  - id: b
+    texto: Depende del nombre del cachorro
+  - id: c
+    texto: True, porque Animal está por encima en su árbol
+  - id: d
+    texto: Un error, porque hay dos niveles
+  correctas:
+  - c
+  explicacion: Una clase pertenece a la familia de su madre y de todas las de arriba.
+  distractores:
+    a: isinstance mira el árbol completo.
+    b: El nombre no cambia su familia.
+    d: Puede haber tantos niveles como quieras.
+  referencia: https://docs.python.org/3/library/functions.html#isinstance
