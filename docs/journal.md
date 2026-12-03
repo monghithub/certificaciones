@@ -898,4 +898,3 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Verificación:** cada ejemplo completo de las lecciones (24 pares Java/Python) y cada mensaje de error copiado se ejecutó en los contenedores; validador, cobertura, Mermaid (270/270 en el repositorio), markdownlint, glosario, 1535 pruebas, 43 páginas generadas en la consola y 62 enlaces con sus anclas comprobados. Ninguna frase de las lecciones pasa de 20 palabras.
 - **Pendiente:** probar el curso con un niño o una niña de verdad. Actualizar en el curso de adultos las rutas antiguas de dev.java.
 - **Cierre:** cambio `curso-objetos-para-ninos` archivado.
-
