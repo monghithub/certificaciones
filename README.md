@@ -13,7 +13,7 @@ Cada curso es autocontenido en `cursos/<curso>/`, con su manifiesto, sus fuentes
 | Google Cloud | [Generative AI Leader](cursos/google-genai-leader/) | 4 módulos, 61 preguntas de examen y 36 de repaso; pendiente de revisión y sin simulacro | [cursos/google-genai-leader/](cursos/google-genai-leader/) |
 | Biblioteca de conocimiento | [Informática Básica](cursos/informatica-basica/) | 42 temas importados (210 lecciones y 1 694 preguntas de repaso) | [cursos/informatica-basica/](cursos/informatica-basica/) |
 | Temario propio | [Programación orientada a objetos](cursos/orientacion-a-objetos/) | Cuatro niveles (Iniciación, Básico, Medio y Experto), 24 módulos, 99 lecciones, 24 prácticas en Java y Python y 388 preguntas; sin revisión independiente | [cursos/orientacion-a-objetos/](cursos/orientacion-a-objetos/) |
-| Temario propio | [Programación con objetos para niños](cursos/objetos-para-ninos/) | Versión infantil (unos 10 años) de la iniciación y el nivel básico. Nivel 1 (Empezamos): 4 módulos, 18 lecciones, 4 prácticas en Java y Python y 75 preguntas; nivel 2 en preparación; sin probar con niños | [cursos/objetos-para-ninos/](cursos/objetos-para-ninos/) |
+| Temario propio | [Programación con objetos para niños](cursos/objetos-para-ninos/) | Versión infantil (unos 10 años) de la iniciación y el nivel básico: dos niveles (Empezamos y Básico), 10 módulos, 41 lecciones, 10 prácticas en Java y Python y 174 preguntas; sin probar con niños | [cursos/objetos-para-ninos/](cursos/objetos-para-ninos/) |
 
 ## Estructura
 

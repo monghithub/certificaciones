@@ -1,0 +1,270 @@
+- id: R26-001
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.1
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada pregunta con cómo se escribe.
+  prompts:
+  - id: '1'
+    texto: ¿El mismo objeto? en Java
+  - id: '2'
+    texto: ¿Igual? en Java
+  - id: '3'
+    texto: ¿El mismo objeto? en Python
+  opciones:
+  - id: a
+    texto: new
+  - id: b
+    texto: equals
+  - id: c
+    texto: is
+  - id: d
+    texto: ==
+  correctas:
+  - - '1'
+    - d
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: 'Cuidado: == en Java pregunta «el mismo», pero en Python pregunta «igual».'
+  distractores:
+    a: new fabrica objetos; no compara.
+  referencia: https://docs.python.org/3/reference/datamodel.html#object.__eq__
+- id: R26-002
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con un molde normal Cromo, ¿qué responde deLia.equals(deTeo) si los dos son Triceratops número 7?
+  opciones:
+  - id: a
+    texto: true, porque guardan lo mismo
+  - id: b
+    texto: Un error de compilación
+  - id: c
+    texto: false, porque sin decir nada «igual» significa «el mismo»
+  - id: d
+    texto: '7'
+  correctas:
+  - c
+  explicacion: Un molde normal no sabe qué es ser igual. Pregunta por la identidad.
+  distractores:
+    a: Eso pasaría con un record.
+    b: equals existe en todos los objetos.
+    d: equals responde true o false.
+  referencia: https://docs.python.org/3/reference/datamodel.html#object.__eq__
+- id: R26-003
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué ventaja tienen record y @dataclass?
+  opciones:
+  - id: a
+    texto: Hacen que los objetos sean secretos
+  - id: b
+    texto: Hacen que un molde no fabrique objetos
+  - id: c
+    texto: Hacen que el programa vaya más rápido
+  - id: d
+    texto: Comparan por los datos, crean el constructor y se presentan solos
+  correctas:
+  - d
+  explicacion: 'Son moldes de datos: dos cromos con los mismos datos son iguales.'
+  distractores:
+    a: No tienen que ver con private.
+    b: Eso es una clase abstracta.
+    c: No es su ventaja.
+  referencia: https://dev.java/learn/language/oop/records/
+- id: R26-004
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Para qué objeto encaja mejor un molde normal que un record?
+  opciones:
+  - id: a
+    texto: Una mascota que come y juega
+  - id: b
+    texto: Un punto del mapa con x e y
+  - id: c
+    texto: Un color con rojo, verde y azul
+  - id: d
+    texto: Un cromo con dinosaurio y número
+  correctas:
+  - a
+  explicacion: Las cosas con su propia vida son distintas aunque se llamen igual. Los datos que se comparan por lo que guardan
+    van en record.
+  distractores:
+    b: 'Es un dato: encaja con record.'
+    c: 'Es un dato: encaja con record.'
+    d: 'Es un dato: encaja con record.'
+  referencia: https://docs.python.org/3/library/dataclasses.html
+- id: R26-005
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué método sobrescribes en Java para que un objeto se presente bien?
+  opciones:
+  - id: a
+    texto: equals()
+  - id: b
+    texto: toString()
+  - id: c
+    texto: main()
+  - id: d
+    texto: super()
+  correctas:
+  - b
+  explicacion: toString() convierte el objeto en texto. println lo usa solo.
+  distractores:
+    a: equals compara; no presenta.
+    c: main es donde empieza el programa.
+    d: super llama a la madre.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()
+- id: R26-006
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué muestra print(bip) si Robot no tiene __str__?
+  opciones:
+  - id: a
+    texto: El nombre del robot
+  - id: b
+    texto: Un error
+  - id: c
+    texto: Un texto con el nombre del molde y un número que puede cambiar
+  - id: d
+    texto: Nada
+  correctas:
+  - c
+  explicacion: Algo como <__main__.Robot object at 0x…>. Viene de object y no dice nada útil.
+  distractores:
+    a: Para eso hace falta __str__.
+    b: 'No da error: muestra el texto heredado.'
+    d: Siempre muestra algo.
+  referencia: https://docs.python.org/3/reference/datamodel.html#object.__str__
+- id: R26-007
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.2
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el método de Python para que el robot se presente.
+  codigo:
+    lenguaje: python
+    fuente: |
+      class Robot:
+          def [[1]](self) -> str:
+              return f"Robot {self.nombre}"
+  huecos:
+  - id: '1'
+    respuestas:
+    - __str__
+  explicacion: __str__ es el método que usa print para convertir el objeto en texto.
+  referencia: https://docs.python.org/3/reference/datamodel.html#object.__str__
+- id: R26-008
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué tiene que llevar el toString() que escribes en Java?
+  opciones:
+  - id: a
+    texto: private
+  - id: b
+    texto: static
+  - id: c
+    texto: abstract
+  - id: d
+    texto: public y @Override, porque sobrescribe el de Object
+  correctas:
+  - d
+  explicacion: Sobrescribe un método público de la antepasada Object.
+  distractores:
+    a: Tiene que seguir a la vista.
+    b: Es de cada objeto, no del molde.
+    c: Es un método terminado.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()
+- id: R26-009
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué hace static delante de un atributo de Java?
+  opciones:
+  - id: a
+    texto: Que haya uno solo, del molde, compartido por todos los objetos
+  - id: b
+    texto: Que el atributo sea secreto
+  - id: c
+    texto: Que el atributo no pueda cambiar
+  - id: d
+    texto: Que cada objeto tenga dos copias
+  correctas:
+  - a
+  explicacion: 'Como la pizarra de la clase: una para todos.'
+  distractores:
+    b: Eso es private.
+    c: static no impide cambiarlo.
+    d: Hay una sola, en el molde.
+  referencia: https://dev.java/learn/language/oop/classes-objects/more-on-classes/
+- id: R26-010
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Python, ¿dónde se escribe un atributo del molde?
+  opciones:
+  - id: a
+    texto: Dentro de __init__, con self.
+  - id: b
+    texto: Dentro de la clase, fuera de __init__
+  - id: c
+    texto: En el programa principal
+  - id: d
+    texto: En otro fichero
+  correctas:
+  - b
+  explicacion: 'Se usa con el nombre del molde: Robot.fabricados.'
+  distractores:
+    a: Así es un atributo de cada objeto.
+    c: Ahí sería una variable suelta.
+    d: Va dentro de la clase.
+  referencia: https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables
+- id: R26-011
+  dominio: 2
+  tarea: '2.6'
+  objetivo: 2.6.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Fabricas tres robots y cada constructor suma 1 a Robot.fabricados, que empieza en 0. ¿Cuánto vale al final?
+  opciones:
+  - id: a
+    texto: '1'
+  - id: b
+    texto: '0'
+  - id: c
+    texto: '3'
+  - id: d
+    texto: '9'
+  correctas:
+  - c
+  explicacion: Hay una sola cuenta para todos. Cada robot suma 1 al nacer.
+  distractores:
+    a: Sería 1 si cada robot tuviera su propia cuenta.
+    b: Los constructores sí la cambian.
+    d: Cada robot suma 1, no 3.
+  referencia: https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables

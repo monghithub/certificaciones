@@ -8,10 +8,10 @@
 
 ## 2. Etapa 2: nivel Básico
 
-- [ ] 2.1 `fuentes/dominio-2.md` y módulos 21–26, con prácticas, bancos y glosario
-- [ ] 2.2 Validación y lectura de comprobación del lenguaje
+- [x] 2.1 `fuentes/dominio-2.md` y módulos 21–26, con prácticas, bancos y glosario
+- [x] 2.2 Validación y lectura de comprobación del lenguaje
 
 ## 3. Cierre
 
-- [ ] 3.1 CHANGELOG y journal en cada etapa; PR, CI y despliegue en atlas por etapa
-- [ ] 3.2 Archivo del cambio al cerrar el nivel Básico
+- [x] 3.1 CHANGELOG y journal en cada etapa; PR, CI y despliegue en atlas por etapa
+- [x] 3.2 Archivo del cambio al cerrar el nivel Básico

@@ -1,0 +1,311 @@
+- id: R23-001
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es el polimorfismo?
+  opciones:
+  - id: a
+    texto: Que un objeto tenga muchos atributos
+  - id: b
+    texto: Que un molde fabrique muchos objetos
+  - id: c
+    texto: Que el mismo mensaje tenga respuestas distintas según el objeto que lo recibe
+  - id: d
+    texto: Que un método tenga muchas líneas
+  correctas:
+  - c
+  explicacion: '«Muchas formas»: dices «¡a hablar!» y cada animal responde a su manera.'
+  distractores:
+    a: Tener muchos atributos no es polimorfismo.
+    b: Eso pasa con cualquier molde.
+    d: El tamaño del método no importa.
+  referencia: https://dev.java/learn/language/oop/inheritance/polymorphism/
+- id: R23-002
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: 'En el bucle for (Animal animal : granja) { animal.hablar(); }, ¿qué hablar() se usa con un perro?'
+  opciones:
+  - id: a
+    texto: El de Animal, porque la etiqueta es Animal
+  - id: b
+    texto: El primero de la lista
+  - id: c
+    texto: 'Ninguno: da error'
+  - id: d
+    texto: El del perro, porque responde el objeto de verdad
+  correctas:
+  - d
+  explicacion: La etiqueta es de tipo Animal, pero el objeto es un Perro. Responde el perro con su método.
+  distractores:
+    a: El tipo de la etiqueta no decide qué método se usa.
+    b: Cada objeto usa el suyo.
+    c: 'Funciona: el perro sabe hablar.'
+  referencia: https://dev.java/learn/language/oop/inheritance/polymorphism/
+- id: R23-003
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Añades una Oveja con su hablar() a la granja. ¿Qué tienes que cambiar en el bucle que hace hablar a todos?
+  opciones:
+  - id: a
+    texto: 'Nada: solo meter la oveja en la lista'
+  - id: b
+    texto: Añadir un if que pregunte si es una oveja
+  - id: c
+    texto: Escribir un bucle nuevo para ovejas
+  - id: d
+    texto: Cambiar el hablar() de Animal
+  correctas:
+  - a
+  explicacion: El bucle envía hablar() sin saber qué animal es. La oveja responde a su manera.
+  distractores:
+    b: Precisamente el polimorfismo evita esas preguntas.
+    c: El mismo bucle sirve para todos.
+    d: La oveja escribe el suyo; la madre no cambia.
+  referencia: https://dev.java/learn/language/oop/inheritance/polymorphism/
+- id: R23-004
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.1
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada cosa de las listas con cómo se escribe.
+  prompts:
+  - id: '1'
+    texto: Crear una lista en Python
+  - id: '2'
+    texto: Crear una lista en Java
+  - id: '3'
+    texto: Recorrerla en Python
+  opciones:
+  - id: a
+    texto: '["manzana", "pera"]'
+  - id: b
+    texto: while frutas > 0
+  - id: c
+    texto: 'for fruta in frutas:'
+  - id: d
+    texto: List.of("manzana", "pera")
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - d
+  - - '3'
+    - c
+  explicacion: Python usa corchetes; Java, List.of. Las dos se recorren con for.
+  distractores:
+    b: while repite mientras algo sea verdad; no recorre una lista así.
+  referencia: https://docs.python.org/3/tutorial/introduction.html#lists
+- id: R23-005
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es la sobrecarga en Java?
+  opciones:
+  - id: a
+    texto: Un método de la hija que sustituye al de la madre
+  - id: b
+    texto: Varios métodos con el mismo nombre y distintos ingredientes en el mismo molde
+  - id: c
+    texto: Un objeto con demasiados atributos
+  - id: d
+    texto: Un método que se llama a sí mismo
+  correctas:
+  - b
+  explicacion: Por ejemplo, saludar() y saludar(nombre). Java elige según lo que le das.
+  distractores:
+    a: Eso es sobrescribir.
+    c: No tiene que ver con los atributos.
+    d: Eso no es sobrecarga.
+  referencia: https://dev.java/learn/language/oop/classes-objects/defining-methods/
+- id: R23-006
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué usa Python en lugar de la sobrecarga?
+  opciones:
+  - id: a
+    texto: Dos métodos con el mismo nombre
+  - id: b
+    texto: La palabra overload
+  - id: c
+    texto: 'Ingredientes con valor por defecto, como nombre: str = ""'
+  - id: d
+    texto: Una clase hija por cada forma
+  correctas:
+  - c
+  explicacion: Si no das el ingrediente, toma su valor por defecto. Un solo método sirve para varias formas.
+  distractores:
+    a: En Python, el segundo borra al primero.
+    b: Python no tiene esa palabra.
+    d: No hace falta herencia para esto.
+  referencia: https://docs.python.org/3/tutorial/controlflow.html#default-argument-values
+- id: R23-007
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.2
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada idea con su nombre.
+  prompts:
+  - id: '1'
+    texto: Mismo nombre, distintos ingredientes, mismo molde
+  - id: '2'
+    texto: La hija vuelve a escribir el método de la madre
+  - id: '3'
+    texto: Un ingrediente que se puede omitir en Python
+  opciones:
+  - id: a
+    texto: Sobrescritura
+  - id: b
+    texto: Sobrecarga
+  - id: c
+    texto: Valor por defecto
+  - id: d
+    texto: Herencia
+  correctas:
+  - - '1'
+    - b
+  - - '2'
+    - a
+  - - '3'
+    - c
+  explicacion: 'Sobrecarga: más recetas en el mismo molde. Sobrescritura: la hija escribe otra vez la de su madre.'
+  distractores:
+    d: La herencia es la relación entre madre e hija, no ninguna de estas ideas.
+  referencia: https://dev.java/learn/language/oop/classes-objects/defining-methods/
+- id: R23-008
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un Robot de Java tiene saludar() y saludar(String nombre). ¿Cuál se usa en bip.saludar("Lía")?
+  opciones:
+  - id: a
+    texto: saludar(), porque está escrito primero
+  - id: b
+    texto: Los dos, uno detrás de otro
+  - id: c
+    texto: 'Ninguno: es un error tener dos'
+  - id: d
+    texto: saludar(String nombre), porque recibe un texto
+  correctas:
+  - d
+  explicacion: Java mira los ingredientes y elige el método que encaja.
+  distractores:
+    a: El orden no importa; importan los ingredientes.
+    b: Solo se usa uno.
+    c: 'En Java es válido: es la sobrecarga.'
+  referencia: https://dev.java/learn/language/oop/classes-objects/defining-methods/
+- id: R23-009
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es el duck typing de Python?
+  opciones:
+  - id: a
+    texto: Aceptar cualquier objeto que sepa hacer lo que se le pide
+  - id: b
+    texto: Que las clases tengan que heredar de Pato
+  - id: c
+    texto: Que Python solo acepte objetos de la misma familia
+  - id: d
+    texto: Un error de Python con los nombres
+  correctas:
+  - a
+  explicacion: «Si hace cuac como un pato, es un pato». Python no pregunta la familia, solo si sabe hacerlo.
+  distractores:
+    b: No hace falta ninguna familia.
+    c: Es al revés.
+    d: 'No es un error: es una forma de trabajar.'
+  referencia: https://docs.python.org/3/glossary.html#term-duck-typing
+- id: R23-010
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Java metes un Pato con tocar() en una List<Instrumento>, pero Pato no es hija de Instrumento. ¿Qué pasa?
+  opciones:
+  - id: a
+    texto: Funciona, porque el pato sabe tocar
+  - id: b
+    texto: 'Java no compila: los tipos no encajan'
+  - id: c
+    texto: El pato entra pero no suena
+  - id: d
+    texto: Java convierte el pato en instrumento
+  correctas:
+  - b
+  explicacion: Java comprueba la familia antes de ejecutar. Para dejarlo entrar haría falta una interfaz.
+  distractores:
+    a: Eso pasaría en Python, no en Java.
+    c: Ni siquiera compila.
+    d: Java no convierte objetos de familia.
+  referencia: https://dev.java/learn/language/oop/inheritance/polymorphism/
+- id: R23-011
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Python metes en la orquesta un objeto sin tocar(). ¿Cuándo da error?
+  opciones:
+  - id: a
+    texto: Antes de empezar, como en Java
+  - id: b
+    texto: 'No da error: Python se salta ese objeto'
+  - id: c
+    texto: Al ejecutar, cuando el bucle le pide tocar()
+  - id: d
+    texto: Al cerrar el programa
+  correctas:
+  - c
+  explicacion: 'Python no comprueba antes. El error sale al llegar a ese objeto: AttributeError.'
+  distractores:
+    a: Python no revisa los tipos antes de ejecutar.
+    b: Sí da error al pedirle algo que no sabe hacer.
+    d: Sale justo al enviarle el mensaje.
+  referencia: https://docs.python.org/3/glossary.html#term-duck-typing
+- id: R23-012
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.3
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Compara Python (duck typing) y Java (familias). ¿Qué es verdad? (elige dos)
+  opciones:
+  - id: a
+    texto: Java descubre los errores de tipo antes de ejecutar
+  - id: b
+    texto: Los dos funcionan exactamente igual
+  - id: c
+    texto: 'Python es más flexible: vale cualquiera que sepa hacerlo'
+  - id: d
+    texto: Python avisa de los tipos antes de ejecutar
+  - id: e
+    texto: Java acepta objetos de otra familia si tienen el método
+  correctas:
+  - a
+  - c
+  explicacion: 'Cada forma tiene su ventaja: flexibilidad en Python, avisos tempranos en Java.'
+  distractores:
+    b: Precisamente se diferencian en cuándo comprueban.
+    d: Python avisa al ejecutar.
+    e: Java exige la familia o una interfaz.
+  referencia: https://docs.python.org/3/glossary.html#term-duck-typing

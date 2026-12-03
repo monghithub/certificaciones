@@ -1,0 +1,298 @@
+- id: R21-001
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué significa encapsular un objeto?
+  opciones:
+  - id: a
+    texto: Guardar en secreto lo que sabe y dejar a la vista solo sus botones
+  - id: b
+    texto: Meter varios objetos en una lista
+  - id: c
+    texto: Copiar un objeto en otro fichero
+  - id: d
+    texto: Hacer que el objeto no tenga métodos
+  correctas:
+  - a
+  explicacion: Lo que sabe va en secreto 🔒 y desde fuera solo se usan sus métodos 🔓. Así nadie rompe sus reglas.
+  distractores:
+    b: Eso es una lista; no tiene que ver con los secretos.
+    c: Encapsular no copia nada.
+    d: 'Al contrario: los métodos son la forma de usarlo desde fuera.'
+  referencia: https://dev.java/learn/language/oop/classes-objects/creating-classes/
+- id: R21-002
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué palabra de Java hace que solo el propio molde pueda tocar un atributo?
+  opciones:
+  - id: a
+    texto: public
+  - id: b
+    texto: private
+  - id: c
+    texto: static
+  - id: d
+    texto: extends
+  correctas:
+  - b
+  explicacion: private significa «privado». Desde fuera del molde, Java no deja tocarlo.
+  distractores:
+    a: 'public significa lo contrario: a la vista de todos.'
+    c: static hace que el atributo sea del molde, no secreto.
+    d: extends dice de quién es hija una clase.
+  referencia: https://dev.java/learn/language/oop/classes-objects/creating-classes/
+- id: R21-003
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Python, ¿qué pasa si desde fuera escribes hucha._monedas = 1000?
+  opciones:
+  - id: a
+    texto: Python da un error y no deja ejecutar
+  - id: b
+    texto: Python borra la hucha
+  - id: c
+    texto: 'Python lo permite: el guion bajo es un aviso, no una cerradura'
+  - id: d
+    texto: Python cambia el nombre a monedas sin guion
+  correctas:
+  - c
+  explicacion: En Python, _monedas significa «interno, no lo toques». Es un acuerdo que respetan los programadores, pero el
+    lenguaje no lo impide.
+  distractores:
+    a: Eso pasaría en Java con private, no en Python con el guion bajo.
+    b: No borra nada; cambia el atributo.
+    d: Python no cambia el nombre; guarda el 1000 en _monedas.
+  referencia: https://docs.python.org/3/tutorial/classes.html#private-variables
+- id: R21-004
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué en Java la hucha va en Hucha.java y main en Main.java?
+  opciones:
+  - id: a
+    texto: Porque Java no deja escribir dos clases en un fichero
+  - id: b
+    texto: Porque así el programa va más rápido
+  - id: c
+    texto: Porque Python lo exige así
+  - id: d
+    texto: Porque si todo va en un solo fichero, Java deja que main toque lo privado
+  correctas:
+  - d
+  explicacion: En un fichero compacto todo es un solo programa. Con el molde en su propio fichero, Java vigila el secreto.
+  distractores:
+    a: 'Sí deja: los ejemplos del nivel 1 lo hacen.'
+    b: No se hace por la velocidad, sino para que private funcione.
+    c: Python no tiene nada que ver con los ficheros de Java.
+  referencia: https://dev.java/learn/language/oop/classes-objects/creating-classes/
+- id: R21-005
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es un invariante?
+  opciones:
+  - id: a
+    texto: Una regla del objeto que tiene que cumplirse todo el rato
+  - id: b
+    texto: Un atributo que no se puede leer
+  - id: c
+    texto: Un método que no hace nada
+  - id: d
+    texto: Una variable que solo puede valer 0
+  correctas:
+  - a
+  explicacion: Por ejemplo, «la hucha no tiene monedas negativas». La cuidan el constructor y cada método.
+  distractores:
+    b: Eso sería un atributo secreto sin getter.
+    c: Un invariante es una regla, no un método.
+    d: 'Un invariante puede permitir muchos valores: solo pone límites.'
+  referencia: https://docs.python.org/3/tutorial/classes.html
+- id: R21-006
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El hambre de Luna va de 0 a 10. Juega tres veces y el método jugar lo dejaría en 12. ¿Qué hace el método?
+  opciones:
+  - id: a
+    texto: Lo deja en 12 y avisa al final del programa
+  - id: b
+    texto: Lo deja en 10 para que la regla se cumpla
+  - id: c
+    texto: Lo vuelve a poner en 5
+  - id: d
+    texto: Borra a Luna
+  correctas:
+  - b
+  explicacion: Cada método deja la regla cumplida al terminar. Aquí corrige el valor al máximo.
+  distractores:
+    a: La regla se rompería, aunque fuera un momento.
+    c: No hay motivo para volver al valor inicial.
+    d: El objeto no se borra por pasarse de hambre.
+  referencia: https://docs.python.org/3/tutorial/classes.html
+- id: R21-007
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.2
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Quién se encarga de que se cumpla la regla de un objeto con atributos secretos? (elige dos)
+  opciones:
+  - id: a
+    texto: Sus métodos
+  - id: b
+    texto: El terminal
+  - id: c
+    texto: Los otros objetos del programa
+  - id: d
+    texto: Su constructor
+  - id: e
+    texto: El programa principal
+  correctas:
+  - a
+  - d
+  explicacion: Si el atributo es secreto, solo el constructor y los métodos del objeto pueden cambiarlo. Ellos cuidan la regla.
+  distractores:
+    b: El terminal solo ejecuta el programa.
+    c: Tampoco pueden tocar el secreto.
+    e: No puede tocar los atributos secretos; solo envía mensajes.
+  referencia: https://docs.python.org/3/tutorial/classes.html
+- id: R21-008
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.2
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada situación con lo que suele hacer el objeto.
+  prompts:
+  - id: '1'
+    texto: Pasarse un poco no es grave
+  - id: '2'
+    texto: Hacerlo sería un error
+  - id: '3'
+    texto: El objeto acaba de nacer
+  opciones:
+  - id: a
+    texto: Decir que no y avisar
+  - id: b
+    texto: Borrar el objeto
+  - id: c
+    texto: El constructor deja la regla cumplida
+  - id: d
+    texto: Corregir el valor
+  correctas:
+  - - '1'
+    - d
+  - - '2'
+    - a
+  - - '3'
+    - c
+  explicacion: El objeto puede corregir o negarse, según la regla. Y la regla se cumple desde que nace.
+  distractores:
+    b: Un objeto no se borra a sí mismo por un valor que no vale.
+  referencia: https://docs.python.org/3/tutorial/classes.html
+- id: R21-009
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Para qué sirve un getter?
+  opciones:
+  - id: a
+    texto: Para cambiar un atributo sin comprobar nada
+  - id: b
+    texto: Para borrar un atributo
+  - id: c
+    texto: Para mirar un atributo secreto sin poder cambiarlo
+  - id: d
+    texto: Para fabricar un objeto nuevo
+  correctas:
+  - c
+  explicacion: 'Es como la ventanita de la hucha: ves cuántas monedas hay, pero no metes la mano.'
+  distractores:
+    a: Eso sería abrir la tapa; un setter, además, debe comprobar.
+    b: Un getter solo devuelve el valor.
+    d: Eso lo hace el constructor.
+  referencia: https://dev.java/learn/language/oop/classes-objects/defining-methods/
+- id: R21-010
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué debe hacer un setter antes de guardar el valor nuevo?
+  opciones:
+  - id: a
+    texto: Guardar el valor tal cual
+  - id: b
+    texto: Mostrar el valor en pantalla
+  - id: c
+    texto: Crear otro objeto
+  - id: d
+    texto: Comprobar que cumple las reglas del objeto
+  correctas:
+  - d
+  explicacion: 'Un setter cambia con permiso: si el valor no vale, no lo guarda.'
+  distractores:
+    a: Entonces sería como un atributo a la vista.
+    b: Puede hacerlo, pero lo importante es comprobar las reglas.
+    c: Un setter cambia el objeto que recibe el mensaje.
+  referencia: https://dev.java/learn/language/oop/classes-objects/defining-methods/
+- id: R21-011
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Python, una propiedad monedas tiene @property pero no @monedas.setter. ¿Qué pasa con hucha.monedas = 100?
+  opciones:
+  - id: a
+    texto: 'Error: la propiedad no tiene forma de cambiarse'
+  - id: b
+    texto: Se guardan 100 monedas
+  - id: c
+    texto: Se suman 100 monedas
+  - id: d
+    texto: Python crea un setter solo
+  correctas:
+  - a
+  explicacion: Sin setter, la propiedad solo se puede mirar. Python dice que no tiene setter.
+  distractores:
+    b: Sin setter no se puede cambiar.
+    c: Una propiedad no suma nada por su cuenta.
+    d: Python no crea setters automáticamente.
+  referencia: https://docs.python.org/3/library/functions.html#property
+- id: R21-012
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.3
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el código de Python para que nombre se pueda mirar como un atributo.
+  codigo:
+    lenguaje: python
+    fuente: |
+      class Robot:
+          [[1]]
+          def nombre(self) -> str:
+              return self._nombre
+  huecos:
+  - id: '1'
+    respuestas:
+    - '@property'
+  explicacion: '@property convierte el método en una ventanita: robot.nombre, sin paréntesis.'
+  referencia: https://docs.python.org/3/library/functions.html#property

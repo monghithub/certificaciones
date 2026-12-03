@@ -1,0 +1,308 @@
+- id: R24-001
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es una clase abstracta?
+  opciones:
+  - id: a
+    texto: Un molde que fabrica objetos invisibles
+  - id: b
+    texto: Una clase sin atributos
+  - id: c
+    texto: Una lista de objetos
+  - id: d
+    texto: Un molde a medio hacer que no fabrica objetos y solo sirve de madre
+  correctas:
+  - d
+  explicacion: Tiene métodos terminados y otros solo anunciados, que completan las hijas.
+  distractores:
+    a: No fabrica ningún objeto.
+    b: Puede tener atributos, como el nombre del animal.
+    c: Una lista guarda objetos; no es un molde.
+  referencia: https://dev.java/learn/language/oop/inheritance/abstract-classes/
+- id: R24-002
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué pasa si intentas fabricar un objeto con un molde abstracto?
+  opciones:
+  - id: a
+    texto: 'Los dos lenguajes se quejan: no se puede'
+  - id: b
+    texto: Se fabrica un objeto sin métodos
+  - id: c
+    texto: Se fabrica una hija al azar
+  - id: d
+    texto: Funciona en Java pero no en Python
+  correctas:
+  - a
+  explicacion: Java dice «is abstract; cannot be instantiated» y Python da un TypeError.
+  distractores:
+    b: No se fabrica nada.
+    c: El lenguaje no elige una hija por ti.
+    d: Falla en los dos.
+  referencia: https://dev.java/learn/language/oop/inheritance/abstract-classes/
+- id: R24-003
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.1
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada parte con cómo se escribe en Python.
+  prompts:
+  - id: '1'
+    texto: La madre a medio hacer
+  - id: '2'
+    texto: Un método sin terminar
+  - id: '3'
+    texto: De dónde se traen
+  opciones:
+  - id: a
+    texto: 'class Animal(ABC):'
+  - id: b
+    texto: abstract class Animal
+  - id: c
+    texto: from abc import ABC, abstractmethod
+  - id: d
+    texto: '@abstractmethod'
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - d
+  - - '3'
+    - c
+  explicacion: La madre es hija de ABC y cada método sin terminar lleva @abstractmethod.
+  distractores:
+    b: Así se escribe en Java.
+  referencia: https://docs.python.org/3/library/abc.html
+- id: R24-004
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una hija de Animal no completa el método sonido(). ¿Qué pasa?
+  opciones:
+  - id: a
+    texto: Usa el sonido de la madre
+  - id: b
+    texto: Tampoco se pueden fabricar objetos con ella
+  - id: c
+    texto: Dice «...» sin dar error
+  - id: d
+    texto: Se completa sola al ejecutar
+  correctas:
+  - b
+  explicacion: Mientras falte algo por completar, el molde sigue a medio hacer.
+  distractores:
+    a: La madre no tiene sonido terminado.
+    c: No hay un sonido por defecto en un método abstracto.
+    d: Nadie completa el método por ti.
+  referencia: https://dev.java/learn/language/oop/inheritance/abstract-classes/
+- id: R24-005
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es una interfaz?
+  opciones:
+  - id: a
+    texto: Un molde con todo el código escrito
+  - id: b
+    texto: La pantalla del programa
+  - id: c
+    texto: 'Una lista de promesas: qué métodos hay que tener, sin decir cómo'
+  - id: d
+    texto: Una clase hija de Object
+  correctas:
+  - c
+  explicacion: 'Cualquier molde puede cumplirla, sea de la familia que sea. Símbolo del curso: 📜.'
+  distractores:
+    a: Eso sería un molde normal.
+    b: En este curso, interfaz es la lista de promesas.
+    d: Una interfaz no es una clase hija.
+  referencia: https://dev.java/learn/language/oop/interfaces/defining-interfaces/
+- id: R24-006
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cómo firma un molde de Java la promesa Volador?
+  opciones:
+  - id: a
+    texto: class Avion extends Volador
+  - id: b
+    texto: class Avion(Volador)
+  - id: c
+    texto: class Avion uses Volador
+  - id: d
+    texto: class Avion implements Volador
+  correctas:
+  - d
+  explicacion: implements significa «cumple». Luego escribe sus métodos con public.
+  distractores:
+    a: extends es para heredar de una clase.
+    b: Así se escribe la madre en Python.
+    c: uses no es una palabra de Java para esto.
+  referencia: https://dev.java/learn/language/oop/interfaces/defining-interfaces/
+- id: R24-007
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué hay que escribir public al cumplir un método de una interfaz en Java?
+  opciones:
+  - id: a
+    texto: Porque los métodos de una promesa están siempre a la vista
+  - id: b
+    texto: Para que vaya más rápido
+  - id: c
+    texto: Para que sea secreto
+  - id: d
+    texto: Porque en Java cada método tiene que llevar public
+  correctas:
+  - a
+  explicacion: 'Si lo escondes, Java se queja: «attempting to assign weaker access privileges; was public».'
+  distractores:
+    b: No tiene que ver con la velocidad.
+    c: public es lo contrario de secreto.
+    d: Solo es obligatorio aquí, al cumplir la promesa.
+  referencia: https://dev.java/learn/language/oop/interfaces/defining-interfaces/
+- id: R24-008
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Python, ¿qué tiene que hacer un molde para cumplir un Protocol?
+  opciones:
+  - id: a
+    texto: Escribir implements
+  - id: b
+    texto: Tener los métodos que pide, sin firmar nada
+  - id: c
+    texto: Ser hijo del protocolo
+  - id: d
+    texto: Tener el mismo nombre que el protocolo
+  correctas:
+  - b
+  explicacion: Python comprueba por los métodos, como en el duck typing. No hace falta escribir el nombre del protocolo.
+  distractores:
+    a: implements es de Java.
+    c: No hace falta heredar de él.
+    d: El nombre del molde no importa.
+  referencia: https://docs.python.org/3/library/typing.html#typing.Protocol
+- id: R24-009
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.2
+  tipo: matching
+  dificultad: alta
+  enunciado: Empareja cada pregunta con quién la cumple.
+  prompts:
+  - id: '1'
+    texto: Tiene código ya escrito
+  - id: '2'
+    texto: La puede cumplir cualquier molde
+  - id: '3'
+    texto: Una clase puede tener solo una
+  opciones:
+  - id: a
+    texto: Lista
+  - id: b
+    texto: Clase madre
+  - id: c
+    texto: Clase abstracta
+  - id: d
+    texto: Interfaz
+  correctas:
+  - - '1'
+    - c
+  - - '2'
+    - d
+  - - '3'
+    - b
+  explicacion: La clase abstracta comparte código con sus hijas; la interfaz solo promete y la puede firmar cualquiera.
+  distractores:
+    a: Una lista guarda objetos; no es ninguna de estas ideas.
+  referencia: https://dev.java/learn/language/oop/interfaces/defining-interfaces/
+- id: R24-010
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Un método pulsarMando(Encendible cosa), ¿qué puede recibir?
+  opciones:
+  - id: a
+    texto: Solo lámparas
+  - id: b
+    texto: Un objeto de otro molde que no cumpla la promesa
+  - id: c
+    texto: Cualquier objeto que cumpla la promesa Encendible
+  - id: d
+    texto: Solo objetos hijos de Encendible
+  correctas:
+  - c
+  explicacion: Pide lo que necesita (que se encienda), no un molde concreto.
+  distractores:
+    a: Pediría Lampara, no Encendible.
+    b: Tiene que cumplir Encendible.
+    d: 'Encendible es una interfaz: se cumple, no se hereda.'
+  referencia: https://dev.java/learn/language/oop/interfaces/interfaces-as-a-type/
+- id: R24-011
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Inventas una Tele que cumple Encendible. ¿Qué hay que cambiar en pulsarMando?
+  opciones:
+  - id: a
+    texto: Añadir un if para la tele
+  - id: b
+    texto: Escribir pulsarMandoTele
+  - id: c
+    texto: Hacer que Tele herede de Lampara
+  - id: d
+    texto: 'Nada: ya funciona con la tele'
+  correctas:
+  - d
+  explicacion: Como pide la promesa, vale cualquier molde nuevo que la cumpla.
+  distractores:
+    a: 'No hace falta: la tele sabe encenderse.'
+    b: El mismo método sirve.
+    c: Una tele no es una lámpara.
+  referencia: https://dev.java/learn/language/oop/interfaces/interfaces-as-a-type/
+- id: R24-012
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Al escribir un método que recibe objetos, ¿qué conviene preguntarse?
+  opciones:
+  - id: a
+    texto: ¿Qué necesito que sepa hacer el objeto?
+  - id: b
+    texto: ¿Cuál es el molde más largo?
+  - id: c
+    texto: ¿Qué objeto se fabricó primero?
+  - id: d
+    texto: ¿Cómo se llama la variable?
+  correctas:
+  - a
+  explicacion: Si solo necesitas que se encienda, pide Encendible. Así el método sirve para más cosas.
+  distractores:
+    b: La longitud no importa.
+    c: El orden de fabricación no importa.
+    d: El nombre no decide qué pedir.
+  referencia: https://dev.java/learn/language/oop/interfaces/interfaces-as-a-type/

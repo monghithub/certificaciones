@@ -1,0 +1,125 @@
+- id: D2-001
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En el juego de Lía, otra parte del programa escribe hucha.monedas = 1000 y se salta las reglas. Lía usa Java
+    y quiere que Java no deje ni compilar eso. ¿Qué hace?
+  opciones:
+  - id: a
+    texto: Marcar monedas como private y poner el molde en su propio fichero
+  - id: b
+    texto: Cambiar el nombre a _monedas
+  - id: c
+    texto: Escribir un comentario «no tocar»
+  - id: d
+    texto: Marcar monedas como static
+  correctas:
+  - a
+  explicacion: private impide tocarlo desde fuera, y con el molde en su propio fichero Java lo vigila de verdad.
+  distractores:
+    b: En Java el guion bajo no protege nada.
+    c: Java no hace caso de los comentarios.
+    d: static la haría compartida por todas las huchas, no secreta.
+  referencia: https://dev.java/learn/language/oop/classes-objects/creating-classes/
+- id: D2-002
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Teo programa en Python una mascota con el atributo hambre. Quiere avisar a quien use su código de que hambre
+    es interno y solo debe cambiar con comer y jugar. ¿Qué hace?
+  opciones:
+  - id: a
+    texto: Escribir private hambre
+  - id: b
+    texto: Llamarlo _hambre, con guion bajo
+  - id: c
+    texto: Llamarlo HAMBRE en mayúsculas
+  - id: d
+    texto: Quitar el atributo
+  correctas:
+  - b
+  explicacion: 'En Python, el guion bajo es el aviso que todos entienden: «interno, no lo toques desde fuera».'
+  distractores:
+    a: private no existe en Python.
+    c: Las mayúsculas no significan secreto.
+    d: La mascota necesita saber su hambre.
+  referencia: https://docs.python.org/3/tutorial/classes.html#private-variables
+- id: D2-003
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: La hucha de Teo deja sacar 10 monedas cuando solo hay 5 y se queda en −5. Teo quiere que la regla «no hay monedas
+    negativas» se cumpla pase lo que pase. ¿Qué cambio es el adecuado?
+  opciones:
+  - id: a
+    texto: Que sacar deje las monedas en 0 y diga que ha ido bien
+  - id: b
+    texto: Que el programa principal compruebe antes de llamar a sacar
+  - id: c
+    texto: Que sacar diga que no y avise si piden más monedas de las que hay
+  - id: d
+    texto: Que getMonedas devuelva 0 si hay negativos
+  correctas:
+  - c
+  explicacion: Sacar monedas que no hay sería un error. El método debe negarse y dejar la regla cumplida.
+  distractores:
+    a: Daría monedas que no existían y escondería el error.
+    b: Habría que recordarlo en cada sitio; la regla debe vivir en la hucha.
+    d: La hucha seguiría con −5 por dentro.
+  referencia: https://docs.python.org/3/tutorial/classes.html
+- id: D2-004
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Lía quiere que se pueda cambiar el nombre de su robot desde fuera, pero nunca dejarlo vacío. Usa Python y quiere
+    escribir robot.nombre = "Bip-2" sin paréntesis. ¿Qué usa?
+  opciones:
+  - id: a
+    texto: Un atributo nombre sin guion bajo
+  - id: b
+    texto: Solo @property, sin setter
+  - id: c
+    texto: Un método cambiar_nombre que no compruebe nada
+  - id: d
+    texto: Una propiedad con @property y un @nombre.setter que compruebe el texto
+  correctas:
+  - d
+  explicacion: La propiedad se usa como un atributo y el setter comprueba la regla antes de guardar.
+  distractores:
+    a: Se podría dejar vacío sin que nadie lo impidiera.
+    b: No se podría cambiar el nombre.
+    c: Se podría dejar vacío.
+  referencia: https://docs.python.org/3/library/functions.html#property
+- id: D2-005
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Teo añade a su hucha un setMonedas(int) para «facilitar las pruebas». Lía le dice que eso rompe la idea de la
+    hucha. Teo quiere mantener las reglas. ¿Qué le conviene?
+  opciones:
+  - id: a
+    texto: Quitar setMonedas y cambiar las monedas solo con meter y sacar
+  - id: b
+    texto: Dejar setMonedas pero llamarlo poquito
+  - id: c
+    texto: Hacer público el atributo monedas
+  - id: d
+    texto: Añadir también setDuena
+  correctas:
+  - a
+  explicacion: Un setMonedas deja poner cualquier número, como abrir la tapa. Las acciones con sentido cuidan las reglas.
+  distractores:
+    b: El problema no es cuánto se use, sino que permite saltarse las reglas.
+    c: 'Sería aún peor: nadie comprobaría nada.'
+    d: No arregla el problema de las monedas.
+  referencia: https://dev.java/learn/language/oop/classes-objects/defining-methods/

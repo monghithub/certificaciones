@@ -1,6 +1,6 @@
 # Reglas del curso «Programación con objetos para niños»
 
-Completan las reglas comunes de [AGENTS.md](../../AGENTS.md). Propuesta: `openspec/changes/curso-objetos-para-ninos`.
+Completan las reglas comunes de [AGENTS.md](../../AGENTS.md). Propuesta: `openspec/changes/archive/2026-12-03-curso-objetos-para-ninos`.
 
 Es la versión infantil de los niveles Iniciación y Básico de [orientacion-a-objetos](../orientacion-a-objetos/). El responsable la pidió el 2026-12-03 «con vocabulario y simbología más simplificada, como para un niño de 10 años». Este curso **cambia el registro formal y técnico** del repositorio por uno cercano, y solo este curso.
 
@@ -43,6 +43,7 @@ Las flechas llevan siempre una palabra («es un», «tiene», «pide»). La nota
 - Las mismas imágenes que el curso de adultos: `eclipse-temurin:25.0.5.1_2-jdk` y `python:3.15.2-slim`.
 - Java en **ficheros compactos** de Java 25: `void main()` e `IO.println(...)`, sin `public static void main(String[] args)`.
 - Python con anotaciones de tipos desde el módulo 13, presentadas como «pistas para quien lee».
+- **`private` y los ficheros compactos:** en un fichero compacto todas las clases quedan dentro del mismo programa y `private` no impide el acceso desde `main` (comprobado en Java 25). Cuando un ejemplo enseña `private`, el molde va en su propio fichero (`Hucha.java`) y `main` en `Main.java`: `java Main.java` encuentra los dos.
 - Bloques de 15 líneas como mucho, salvo en las prácticas. Nombres en español, sin tildes en los identificadores.
 - Cada ejemplo en los dos lenguajes, en bloques consecutivos ```` ```java pestaña ```` y ```` ```python pestaña ````.
 
