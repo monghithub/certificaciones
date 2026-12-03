@@ -15,4 +15,4 @@
 ## 3. Cierre
 
 - [x] 3.1 `docs/consola.md`, CHANGELOG y journal
-- [ ] 3.2 PR, CI, despliegue, prueba en atlas y archivo del cambio
+- [x] 3.2 PR, CI, despliegue, prueba en atlas y archivo del cambio
