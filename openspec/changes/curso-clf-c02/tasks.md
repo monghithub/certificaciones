@@ -12,8 +12,8 @@
 
 ## 3. Etapa 3: módulo 03 (Cloud Technology and Services)
 
-- [ ] 3.1 Teoría, servicios, trampas, bancos, glosario y laboratorio documentado
-- [ ] 3.2 Validación
+- [x] 3.1 Teoría, servicios, trampas, bancos, glosario y laboratorio documentado
+- [x] 3.2 Validación
 
 ## 4. Etapa 4: módulo 04 (Billing, Pricing, and Support)
 

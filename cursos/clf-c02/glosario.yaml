@@ -362,6 +362,11 @@
   referencia: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
 - id: auto-scaling
   termino: AWS Auto Scaling
+  alias:
+  - Amazon EC2 Auto Scaling
+  - Auto Scaling
+  - grupo de Auto Scaling
+  - grupos de Auto Scaling
   categoria: servicio
   definicion: Servicio que ajusta automáticamente la capacidad de los recursos según la demanda; aporta elasticidad.
   usar_cuando: La demanda varía y quieres pagar solo la capacidad necesaria.
@@ -858,3 +863,801 @@
   definicion: AWS Knowledge Center (ahora en AWS re:Post) con respuestas a preguntas frecuentes, la página de seguridad de
     AWS (Security Center) con los boletines, y el AWS Security Blog con novedades y buenas prácticas.
   referencia: https://aws.amazon.com/security/
+# Módulo 03: tecnología y servicios de la nube.
+- id: consola-de-administracion
+  termino: AWS Management Console
+  alias:
+  - consola de AWS
+  - Management Console
+  categoria: concepto
+  definicion: Interfaz web para usar los servicios de AWS. Adecuada para explorar y para tareas puntuales.
+  referencia: https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/what-is.html
+- id: aws-cli
+  termino: AWS CLI
+  alias:
+  - AWS Command Line Interface
+  categoria: servicio
+  definicion: Herramienta de código abierto para usar los servicios de AWS con comandos desde la terminal, con funciones equivalentes
+    a la consola.
+  usar_cuando: Quieres automatizar tareas con scripts.
+  no_usar_cuando: Una aplicación debe llamar a AWS desde su código; usa los SDK.
+  referencia: https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html
+- id: sdk
+  termino: SDK de AWS
+  alias:
+  - AWS SDK
+  - SDKs
+  - SDK
+  categoria: concepto
+  definicion: Bibliotecas por lenguaje de programación que llaman a las API de AWS y gestionan firmas, reintentos y errores.
+  referencia: https://docs.aws.amazon.com/sdkref/latest/guide/overview.html
+- id: modelos-de-despliegue
+  termino: Modelos de despliegue
+  alias:
+  - despliegue híbrido
+  - híbrido
+  - on-premises
+  - nube privada
+  categoria: concepto
+  definicion: Nube (todo en la nube), híbrido (nube conectada con recursos que no están en la nube) y local u on-premises
+    (centro de datos propio, a veces llamado nube privada).
+  referencia: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html
+- id: aws-outposts
+  termino: AWS Outposts
+  alias:
+  - Outposts
+  categoria: servicio
+  definicion: Servicio gestionado que lleva la infraestructura, los servicios, las API y las herramientas de AWS a las instalaciones
+    del cliente.
+  usar_cuando: Una carga debe quedarse en tus instalaciones pero quieres usar AWS.
+  no_usar_cuando: La carga puede ir a la nube; usa una Región de AWS.
+  referencia: https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html
+- id: tipos-de-instancia
+  termino: Tipos de instancia de Amazon EC2
+  alias:
+  - tipo de instancia
+  - optimizadas para cómputo
+  - optimizadas para memoria
+  - optimizadas para almacenamiento
+  - compute optimized
+  - storage optimized
+  - memory optimized
+  categoria: concepto
+  definicion: Combinaciones de CPU, memoria, almacenamiento y red agrupadas por familias - uso general, optimizadas para cómputo,
+    para memoria y para almacenamiento, computación acelerada y HPC.
+  referencia: https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html
+- id: amazon-ecs
+  termino: Amazon ECS
+  alias:
+  - Amazon Elastic Container Service
+  - ECS
+  categoria: servicio
+  definicion: Servicio de orquestación de contenedores totalmente gestionado de AWS.
+  usar_cuando: Quieres ejecutar contenedores de forma sencilla e integrada con AWS.
+  no_usar_cuando: El equipo ya usa Kubernetes; usa Amazon EKS.
+  icono: aws/Arch_Amazon-Elastic-Container-Service_48.svg
+  referencia: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html
+- id: amazon-eks
+  termino: Amazon EKS
+  alias:
+  - Amazon Elastic Kubernetes Service
+  - EKS
+  categoria: servicio
+  definicion: Servicio de Kubernetes gestionado.
+  usar_cuando: Tu equipo usa Kubernetes o quieres portabilidad con otros entornos Kubernetes.
+  no_usar_cuando: No necesitas Kubernetes; Amazon ECS es más sencillo.
+  icono: aws/Arch_Amazon-Elastic-Kubernetes-Service_48.svg
+  referencia: https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html
+- id: amazon-ecr
+  termino: Amazon ECR
+  alias:
+  - Amazon Elastic Container Registry
+  - ECR
+  categoria: servicio
+  definicion: Registro gestionado de imágenes de contenedor, con repositorios privados y permisos de IAM.
+  usar_cuando: Necesitas guardar y versionar imágenes de contenedor.
+  no_usar_cuando: Quieres ejecutar los contenedores; usa Amazon ECS o Amazon EKS.
+  referencia: https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html
+- id: aws-fargate
+  termino: AWS Fargate
+  alias:
+  - Fargate
+  categoria: servicio
+  definicion: Tecnología para ejecutar contenedores de ECS o EKS sin aprovisionar, configurar ni escalar clústeres de máquinas
+    virtuales.
+  usar_cuando: Quieres contenedores sin gestionar instancias.
+  no_usar_cuando: Son funciones cortas por eventos; usa AWS Lambda.
+  referencia: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html
+- id: sin-servidor
+  termino: Sin servidor
+  alias:
+  - serverless
+  categoria: concepto
+  definicion: Modelo en el que el cliente no aprovisiona ni gestiona servidores; los gestiona AWS. Ejemplos - AWS Lambda,
+    AWS Fargate, Amazon DynamoDB.
+  referencia: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html
+- id: elastic-beanstalk
+  termino: AWS Elastic Beanstalk
+  alias:
+  - Elastic Beanstalk
+  categoria: servicio
+  definicion: Despliega aplicaciones web - el cliente sube el código y Beanstalk aprovisiona las instancias o clústeres, el
+    balanceo, la supervisión y el escalado.
+  usar_cuando: Quieres desplegar una web sin configurar cada pieza.
+  no_usar_cuando: Necesitas controlar cada servidor; usa Amazon EC2.
+  referencia: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html
+- id: amazon-lightsail
+  termino: Amazon Lightsail
+  alias:
+  - Lightsail
+  categoria: servicio
+  definicion: La forma más sencilla de empezar con webs en AWS - servidores privados virtuales, contenedores, bases de datos
+    gestionadas y CDN.
+  usar_cuando: Quieres una web o aplicación sencilla con el mínimo esfuerzo.
+  no_usar_cuando: Necesitas una arquitectura grande y flexible; usa Amazon EC2 y sus servicios.
+  referencia: https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html
+- id: aws-batch
+  termino: AWS Batch
+  alias:
+  - Batch
+  categoria: servicio
+  definicion: Ejecuta cargas de cómputo por lotes sin configurar ni gestionar la infraestructura.
+  usar_cuando: Tienes muchos trabajos por lotes, científicos o de ingeniería.
+  no_usar_cuando: Son tareas cortas que reaccionan a eventos; usa AWS Lambda.
+  referencia: https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html
+- id: elastic-load-balancing
+  termino: Elastic Load Balancing
+  alias:
+  - ELB
+  - balanceador de carga
+  - balanceadores de carga
+  - load balancer
+  - Application Load Balancer
+  - Network Load Balancer
+  - Gateway Load Balancer
+  categoria: servicio
+  definicion: Distribuye el tráfico entrante entre destinos de una o varias zonas y solo lo envía a los sanos. Tipos - Application
+    (capa 7), Network (capa 4) y Gateway Load Balancer.
+  usar_cuando: Quieres repartir el tráfico y aislar los destinos que fallan.
+  no_usar_cuando: Quieres cambiar el número de instancias; usa AWS Auto Scaling.
+  referencia: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html
+- id: amazon-aurora
+  termino: Amazon Aurora
+  alias:
+  - Aurora
+  categoria: servicio
+  definicion: Motor de base de datos relacional totalmente gestionado, compatible con MySQL y PostgreSQL, que se gestiona
+    desde Amazon RDS.
+  usar_cuando: Quieres una relacional gestionada compatible con MySQL o PostgreSQL y de alto rendimiento.
+  no_usar_cuando: Necesitas Oracle, SQL Server o Db2; usa Amazon RDS con ese motor.
+  icono: aws/Arch_Amazon-Aurora_48.svg
+  referencia: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html
+- id: amazon-dynamodb
+  termino: Amazon DynamoDB
+  alias:
+  - DynamoDB
+  categoria: servicio
+  definicion: Base de datos NoSQL sin servidor, totalmente gestionada y distribuida, con rendimiento de milisegundos de un
+    dígito a cualquier escala.
+  usar_cuando: Necesitas lecturas y escrituras rápidas a gran escala sin gestionar servidores.
+  no_usar_cuando: Necesitas SQL con uniones complejas; usa una relacional como Amazon Aurora.
+  icono: aws/Arch_Amazon-DynamoDB_48.svg
+  referencia: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+- id: amazon-documentdb
+  termino: Amazon DocumentDB
+  alias:
+  - DocumentDB
+  categoria: servicio
+  definicion: Base de datos de documentos gestionada y compatible con MongoDB.
+  usar_cuando: Tu aplicación usa MongoDB y quieres una base de datos gestionada.
+  no_usar_cuando: Necesitas clave-valor sin servidor a gran escala; usa Amazon DynamoDB.
+  icono: aws/Arch_Amazon-DocumentDB_48.svg
+  referencia: https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html
+- id: amazon-neptune
+  termino: Amazon Neptune
+  alias:
+  - Neptune
+  categoria: servicio
+  definicion: Base de datos de grafos gestionada para datos muy relacionados entre sí.
+  usar_cuando: Necesitas recorrer relaciones, como «amigos de mis amigos».
+  no_usar_cuando: Tus datos son tablas con SQL; usa Amazon RDS.
+  icono: aws/Arch_Amazon-Neptune_48.svg
+  referencia: https://docs.aws.amazon.com/neptune/latest/userguide/intro.html
+- id: amazon-elasticache
+  termino: Amazon ElastiCache
+  alias:
+  - ElastiCache
+  categoria: servicio
+  definicion: Almacén de datos o caché distribuida en memoria, con los motores Valkey, Memcached y Redis OSS.
+  usar_cuando: Quieres respuestas muy rápidas y quitar lecturas repetidas a la base de datos.
+  no_usar_cuando: Es la única copia de datos que no puedes perder; guárdalos en una base de datos como Amazon RDS.
+  icono: aws/Arch_Amazon-ElastiCache_48.svg
+  referencia: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html
+- id: amazon-vpc
+  termino: Amazon VPC
+  alias:
+  - VPC
+  - virtual private cloud
+  categoria: servicio
+  definicion: Red virtual aislada en una Región, con subredes, tablas de rutas, gateways y controles de seguridad.
+  usar_cuando: Necesitas una red privada para tus recursos.
+  no_usar_cuando: Necesitas unir muchas VPC y oficinas; añade AWS Transit Gateway.
+  icono: aws/Arch_Amazon-Virtual-Private-Cloud_48.svg
+  referencia: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+- id: subred
+  termino: Subred
+  alias:
+  - subredes
+  - subnet
+  - subnets
+  - subred pública
+  - subred privada
+  categoria: concepto
+  definicion: Rango de direcciones de una VPC en una sola zona de disponibilidad. Es pública si tiene ruta directa a un internet
+    gateway y privada si no la tiene.
+  referencia: https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html
+- id: internet-gateway
+  termino: Internet gateway
+  alias:
+  - internet gateways
+  categoria: concepto
+  definicion: Componente que conecta una VPC con internet.
+  referencia: https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html
+- id: nat-gateway
+  termino: NAT gateway
+  alias:
+  - NAT gateways
+  - gateway NAT
+  categoria: concepto
+  definicion: Servicio de traducción de direcciones que permite a las instancias de una subred privada iniciar conexiones
+    hacia fuera sin que desde fuera se pueda iniciar una conexión con ellas.
+  referencia: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html
+- id: acl-de-red
+  termino: Lista de control de acceso de red
+  alias:
+  - ACL de red
+  - network ACL
+  - network ACLs
+  - NACL
+  categoria: concepto
+  definicion: Cortafuegos sin estado a nivel de subred - las respuestas deben permitirse con su propia regla. Complementa
+    a los grupos de seguridad, que tienen estado.
+  referencia: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+- id: amazon-route-53
+  termino: Amazon Route 53
+  alias:
+  - Route 53
+  categoria: servicio
+  definicion: Servicio de DNS de alta disponibilidad con registro de dominios, enrutamiento DNS y comprobaciones de estado.
+  usar_cuando: Necesitas registrar un dominio o dirigir el tráfico por DNS.
+  no_usar_cuando: Quieres entregar contenido en caché cerca de los usuarios; usa Amazon CloudFront.
+  referencia: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html
+- id: aws-global-accelerator
+  termino: AWS Global Accelerator
+  alias:
+  - Global Accelerator
+  categoria: servicio
+  definicion: Crea aceleradores con direcciones IP estáticas anunciadas desde la red de borde de AWS para mejorar la disponibilidad
+    y el rendimiento de las aplicaciones.
+  usar_cuando: Usuarios de todo el mundo acceden a una aplicación TCP o UDP.
+  no_usar_cuando: Quieres cachear contenido web; usa Amazon CloudFront.
+  referencia: https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html
+- id: site-to-site-vpn
+  termino: AWS Site-to-Site VPN
+  alias:
+  - Site-to-Site VPN
+  - AWS VPN
+  - VPN
+  categoria: servicio
+  definicion: Conexión cifrada a través de internet entre una red remota (por ejemplo, la oficina) y una VPC.
+  usar_cuando: Necesitas conectar una sede con AWS rápido y barato.
+  no_usar_cuando: Necesitas un enlace dedicado sin internet; usa AWS Direct Connect.
+  referencia: https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html
+- id: client-vpn
+  termino: AWS Client VPN
+  alias:
+  - Client VPN
+  categoria: servicio
+  definicion: Servicio de VPN gestionado para que las personas accedan a AWS y a la red local desde cualquier lugar con un
+    cliente OpenVPN.
+  usar_cuando: Los empleados teletrabajan y necesitan acceso a la red.
+  no_usar_cuando: Quieres conectar una oficina entera; usa AWS Site-to-Site VPN.
+  referencia: https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html
+- id: aws-direct-connect
+  termino: AWS Direct Connect
+  alias:
+  - Direct Connect
+  categoria: servicio
+  definicion: Enlace dedicado por fibra entre la red del cliente y una ubicación de Direct Connect, sin pasar por internet.
+  usar_cuando: Necesitas rendimiento constante o mover grandes volúmenes de datos.
+  no_usar_cuando: Necesitas algo rápido de montar y barato; usa AWS Site-to-Site VPN.
+  referencia: https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html
+- id: aws-transit-gateway
+  termino: AWS Transit Gateway
+  alias:
+  - Transit Gateway
+  categoria: servicio
+  definicion: Centro de tránsito de red que interconecta VPC y redes locales.
+  usar_cuando: Tienes muchas VPC y oficinas que conectar entre sí.
+  no_usar_cuando: Solo quieres consumir un servicio de forma privada; usa AWS PrivateLink.
+  referencia: https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html
+- id: aws-privatelink
+  termino: AWS PrivateLink
+  alias:
+  - PrivateLink
+  categoria: servicio
+  definicion: Conecta de forma privada una VPC con servicios y recursos como si estuvieran en la VPC, sin internet gateway,
+    NAT, IP públicas ni VPN.
+  usar_cuando: Quieres consumir un servicio sin exponer el tráfico a internet.
+  no_usar_cuando: Quieres unir muchas redes entre sí; usa AWS Transit Gateway.
+  icono: aws/Arch_AWS-PrivateLink_48.svg
+  referencia: https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html
+- id: amazon-api-gateway
+  termino: Amazon API Gateway
+  alias:
+  - API Gateway
+  categoria: servicio
+  definicion: Servicio para crear, publicar, mantener, supervisar y proteger APIs REST, HTTP y WebSocket a cualquier escala.
+  usar_cuando: Quieres exponer una API para tus aplicaciones.
+  no_usar_cuando: Quieres desplegar una web completa con alojamiento e inicio de sesión; usa AWS Amplify.
+  referencia: https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html
+- id: amazon-s3
+  termino: Amazon S3
+  alias:
+  - S3
+  - Amazon Simple Storage Service
+  - bucket
+  - buckets
+  categoria: servicio
+  definicion: Almacenamiento de objetos en buckets, diseñado para una durabilidad de once nueves, con varias clases de almacenamiento.
+  usar_cuando: Guardas ficheros, copias, archivos o contenido estático.
+  no_usar_cuando: Necesitas el disco de una instancia; usa Amazon EBS.
+  icono: aws/Arch_Amazon-Simple-Storage-Service_48.svg
+  referencia: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html
+- id: clases-de-almacenamiento-s3
+  termino: Clases de almacenamiento de S3
+  alias:
+  - clase de almacenamiento
+  - S3 Standard
+  - S3 Standard-IA
+  - S3 One Zone-IA
+  - S3 Intelligent-Tiering
+  - S3 Express One Zone
+  categoria: concepto
+  definicion: Opciones de S3 según el acceso - Standard, Intelligent-Tiering, Express One Zone, Standard-IA, One Zone-IA y
+    las clases Glacier (Instant Retrieval, Flexible Retrieval y Deep Archive), con distinta disponibilidad, zonas y duración
+    mínima.
+  referencia: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+- id: s3-glacier
+  termino: Amazon S3 Glacier
+  alias:
+  - S3 Glacier Instant Retrieval
+  - S3 Glacier Flexible Retrieval
+  - S3 Glacier Deep Archive
+  - Glacier
+  - Amazon Glacier
+  categoria: servicio
+  definicion: Clases de archivo de S3 - Glacier Instant Retrieval, Flexible Retrieval y Deep Archive. El servicio original
+    de Amazon Glacier con bóvedas no admite clientes nuevos.
+  usar_cuando: Debes conservar datos mucho tiempo y casi nunca los consultas.
+  no_usar_cuando: Consultas los datos a diario; usa S3 Standard.
+  icono: aws/Arch_Amazon-Simple-Storage-Service-Glacier_48.svg
+  referencia: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+- id: ciclo-de-vida-s3
+  termino: Configuración de ciclo de vida de S3
+  alias:
+  - ciclo de vida
+  - política de ciclo de vida
+  - políticas de ciclo de vida
+  - lifecycle policy
+  categoria: concepto
+  definicion: Reglas que mueven objetos a otras clases (transiciones) o los borran (expiraciones) pasado un tiempo.
+  referencia: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+- id: amazon-ebs
+  termino: Amazon EBS
+  alias:
+  - Amazon Elastic Block Store
+  - EBS
+  - volumen EBS
+  categoria: servicio
+  definicion: Almacenamiento de bloques escalable para instancias EC2; los volúmenes persisten y admiten instantáneas.
+  usar_cuando: Necesitas el disco de un sistema operativo o de una base de datos en EC2.
+  no_usar_cuando: Necesitas compartir ficheros entre muchas instancias; usa Amazon EFS.
+  referencia: https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html
+- id: almacen-de-instancia
+  termino: Almacén de instancia
+  alias:
+  - instance store
+  categoria: concepto
+  definicion: Almacenamiento de bloques temporal en discos conectados físicamente al anfitrión; para búferes, cachés y datos
+    de trabajo.
+  referencia: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html
+- id: amazon-efs
+  termino: Amazon EFS
+  alias:
+  - Amazon Elastic File System
+  - EFS
+  categoria: servicio
+  definicion: Sistema de archivos compartido, sin servidor y elástico, que crece y decrece solo.
+  usar_cuando: Varias instancias Linux deben compartir ficheros.
+  no_usar_cuando: Necesitas carpetas compartidas de Windows; usa Amazon FSx for Windows File Server.
+  referencia: https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html
+- id: amazon-fsx
+  termino: Amazon FSx
+  alias:
+  - FSx
+  - FSx for Windows File Server
+  - FSx for Lustre
+  categoria: servicio
+  definicion: Sistemas de archivos gestionados, como FSx for Windows File Server y FSx for Lustre (alto rendimiento).
+  usar_cuando: Necesitas un sistema de archivos concreto, como Windows o Lustre.
+  no_usar_cuando: Solo necesitas ficheros compartidos en Linux; usa Amazon EFS.
+  referencia: https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html
+- id: aws-storage-gateway
+  termino: AWS Storage Gateway
+  alias:
+  - Storage Gateway
+  - S3 File Gateway
+  - Volume Gateway
+  - Tape Gateway
+  categoria: servicio
+  definicion: Conecta un dispositivo de software local con el almacenamiento de AWS, con caché local - S3 File Gateway, Volume
+    Gateway y Tape Gateway. FSx File Gateway no admite clientes nuevos.
+  usar_cuando: Quieres usar almacenamiento en la nube desde tus instalaciones, de forma continua.
+  no_usar_cuando: Es una migración puntual de datos; usa un servicio de transferencia.
+  referencia: https://docs.aws.amazon.com/storagegateway/latest/vgw/WhatIsStorageGateway.html
+- id: aws-backup
+  termino: AWS Backup
+  alias:
+  - Backup
+  categoria: servicio
+  definicion: Centraliza y automatiza la protección de datos de los servicios de AWS, en la nube y en las instalaciones, con
+    planes de copia.
+  usar_cuando: Quieres copias programadas y centralizadas de muchos recursos.
+  no_usar_cuando: Necesitas recuperar servidores enteros tras un desastre; usa AWS Elastic Disaster Recovery.
+  referencia: https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html
+- id: elastic-disaster-recovery
+  termino: AWS Elastic Disaster Recovery
+  alias:
+  - Elastic Disaster Recovery
+  categoria: servicio
+  definicion: Replica servidores locales o en la nube y los recupera rápido, con almacenamiento barato, cómputo mínimo y recuperación
+    a un punto en el tiempo.
+  usar_cuando: Quieres recuperarte de un desastre con poca pérdida de datos y poca parada.
+  no_usar_cuando: Solo necesitas copias programadas; usa AWS Backup.
+  referencia: https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html
+- id: amazon-sagemaker-ai
+  termino: Amazon SageMaker AI
+  alias:
+  - SageMaker AI
+  - Amazon SageMaker
+  - SageMaker
+  categoria: servicio
+  definicion: Servicio gestionado de ML para crear, entrenar y desplegar modelos propios (antes Amazon SageMaker).
+  usar_cuando: Necesitas un modelo propio entrenado con tus datos.
+  no_usar_cuando: Un servicio de IA ya hace la tarea, como traducir; usa ese servicio.
+  icono: aws/Arch_Amazon-SageMaker-AI_48.svg
+  referencia: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+- id: amazon-lex
+  termino: Amazon Lex
+  alias:
+  - Lex
+  categoria: servicio
+  definicion: Servicio para crear interfaces conversacionales (chatbots) de voz y texto.
+  usar_cuando: Quieres un chatbot o un asistente de voz.
+  no_usar_cuando: Quieres analizar el sentimiento de textos; usa Amazon Comprehend.
+  icono: aws/Arch_Amazon-Lex_48.svg
+  referencia: https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html
+- id: amazon-comprehend
+  termino: Amazon Comprehend
+  alias:
+  - Comprehend
+  categoria: servicio
+  definicion: Procesamiento del lenguaje natural - entidades, frases clave, idioma y sentimiento.
+  usar_cuando: Quieres extraer información de textos.
+  no_usar_cuando: Quieres traducir; usa Amazon Translate.
+  icono: aws/Arch_Amazon-Comprehend_48.svg
+  referencia: https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html
+- id: amazon-polly
+  termino: Amazon Polly
+  alias:
+  - Polly
+  categoria: servicio
+  definicion: Convierte texto en voz realista.
+  usar_cuando: Quieres que una aplicación hable.
+  no_usar_cuando: Quieres pasar voz a texto; usa Amazon Transcribe.
+  icono: aws/Arch_Amazon-Polly_48.svg
+  referencia: https://docs.aws.amazon.com/polly/latest/dg/what-is.html
+- id: amazon-transcribe
+  termino: Amazon Transcribe
+  alias:
+  - Transcribe
+  categoria: servicio
+  definicion: Reconocimiento automático del habla - convierte voz en texto.
+  usar_cuando: Quieres transcribir llamadas o vídeos.
+  no_usar_cuando: Quieres convertir texto en voz; usa Amazon Polly.
+  icono: aws/Arch_Amazon-Transcribe_48.svg
+  referencia: https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html
+- id: amazon-translate
+  termino: Amazon Translate
+  alias:
+  - Translate
+  categoria: servicio
+  definicion: Traducción automática de textos.
+  usar_cuando: Necesitas traducir contenido o aplicaciones.
+  no_usar_cuando: Quieres extraer texto de documentos escaneados; usa Amazon Textract.
+  icono: aws/Arch_Amazon-Translate_48.svg
+  referencia: https://docs.aws.amazon.com/translate/latest/dg/what-is.html
+- id: amazon-rekognition
+  termino: Amazon Rekognition
+  alias:
+  - Rekognition
+  categoria: servicio
+  definicion: Análisis de imágenes y vídeo sin necesidad de experiencia en ML.
+  usar_cuando: Quieres detectar objetos, rostros o contenido en imágenes y vídeos.
+  no_usar_cuando: Quieres extraer datos de formularios; usa Amazon Textract.
+  icono: aws/Arch_Amazon-Rekognition_48.svg
+  referencia: https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html
+- id: amazon-textract
+  termino: Amazon Textract
+  alias:
+  - Textract
+  categoria: servicio
+  definicion: Detecta y analiza el texto y los datos de documentos.
+  usar_cuando: Quieres extraer datos de facturas o formularios.
+  no_usar_cuando: Quieres analizar fotos y vídeos; usa Amazon Rekognition.
+  icono: aws/Arch_Amazon-Textract_48.svg
+  referencia: https://docs.aws.amazon.com/textract/latest/dg/what-is.html
+- id: amazon-q
+  termino: Amazon Q
+  alias:
+  - Amazon Q Developer
+  - Amazon Q Business
+  categoria: servicio
+  definicion: Asistentes de IA generativa de AWS; Amazon Q Developer ayuda a programar. Amazon Q Business no admite clientes
+    nuevos y sus complementos para IDE dejan de tener soporte el 30-04-2027.
+  usar_cuando: Quieres ayuda de IA para desarrollar en AWS.
+  no_usar_cuando: Buscas un asistente de negocio para un proyecto nuevo; AWS remite a AWS Quick.
+  icono: aws/Arch_Amazon-Q_48.svg
+  referencia: https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html
+- id: amazon-athena
+  termino: Amazon Athena
+  alias:
+  - Athena
+  categoria: servicio
+  definicion: Consultas SQL interactivas directamente sobre datos en Amazon S3, sin servidor.
+  usar_cuando: Quieres consultar ficheros en S3 con SQL sin cargarlos.
+  no_usar_cuando: Necesitas un almacén de datos con cargas frecuentes; usa Amazon Redshift.
+  referencia: https://docs.aws.amazon.com/athena/latest/ug/what-is.html
+- id: amazon-kinesis
+  termino: Amazon Kinesis
+  alias:
+  - Kinesis
+  - Kinesis Data Streams
+  categoria: servicio
+  definicion: Kinesis Data Streams recoge y procesa grandes flujos de registros de datos en tiempo real.
+  usar_cuando: Llegan datos sin parar, como clics o sensores.
+  no_usar_cuando: Quieres consultar datos ya guardados; usa Amazon Athena.
+  referencia: https://docs.aws.amazon.com/streams/latest/dev/introduction.html
+- id: aws-glue
+  termino: AWS Glue
+  alias:
+  - Glue
+  categoria: servicio
+  definicion: Servicio de integración de datos sin servidor para descubrir, preparar, mover e integrar datos de varias fuentes
+    (ETL y catálogo).
+  usar_cuando: Necesitas preparar y transformar datos para analizarlos.
+  no_usar_cuando: Quieres consultar los datos; usa Amazon Athena.
+  icono: aws/Arch_AWS-Glue_48.svg
+  referencia: https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html
+- id: aws-quick
+  termino: AWS Quick
+  alias:
+  - Amazon Quick
+  - AWS Quick Sight
+  - Amazon QuickSight
+  - QuickSight
+  categoria: servicio
+  definicion: Servicio con IA para analizar datos, automatizar tareas, crear aplicaciones web e investigar. Incluye AWS Quick
+    Sight (paneles e inteligencia de negocio), evolución de Amazon QuickSight. La guía lo llama Amazon Quick.
+  usar_cuando: Quieres paneles e informes de negocio con IA.
+  no_usar_cuando: Necesitas un almacén de datos; usa Amazon Redshift.
+  icono: aws/Arch_Amazon-Quick_48.svg
+  referencia: https://docs.aws.amazon.com/quick/latest/userguide/what-is.html
+- id: amazon-redshift
+  termino: Amazon Redshift
+  alias:
+  - Redshift
+  categoria: servicio
+  definicion: Almacén de datos totalmente gestionado a escala de petabytes.
+  usar_cuando: Analizas grandes volúmenes históricos con SQL.
+  no_usar_cuando: Haces consultas puntuales sobre ficheros en S3; usa Amazon Athena.
+  icono: aws/Arch_Amazon-Redshift_48.svg
+  referencia: https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html
+- id: amazon-emr
+  termino: Amazon EMR
+  alias:
+  - EMR
+  categoria: servicio
+  definicion: Plataforma de clústeres gestionados para marcos de big data como Apache Hadoop y Apache Spark.
+  usar_cuando: Ejecutas trabajos de Hadoop o Spark.
+  no_usar_cuando: Quieres ETL sin gestionar clústeres; usa AWS Glue.
+  icono: aws/Arch_Amazon-EMR_48.svg
+  referencia: https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html
+- id: amazon-opensearch-service
+  termino: Amazon OpenSearch Service
+  alias:
+  - OpenSearch Service
+  - OpenSearch
+  categoria: servicio
+  definicion: Servicio gestionado para desplegar y escalar clústeres de OpenSearch, para búsqueda y análisis de registros.
+  usar_cuando: Necesitas buscar texto o analizar registros.
+  no_usar_cuando: Quieres paneles de negocio; usa AWS Quick.
+  icono: aws/Arch_Amazon-OpenSearch-Service_48.svg
+  referencia: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html
+- id: amazon-sns
+  termino: Amazon SNS
+  alias:
+  - SNS
+  - Amazon Simple Notification Service
+  categoria: servicio
+  definicion: Entrega de mensajes de editores a suscriptores mediante topics (publicar/suscribir), por ejemplo a colas, funciones
+    o correo.
+  usar_cuando: Quieres avisar a muchos destinos a la vez.
+  no_usar_cuando: Quieres encolar trabajo para procesarlo a su ritmo; usa Amazon SQS.
+  referencia: https://docs.aws.amazon.com/sns/latest/dg/welcome.html
+- id: amazon-sqs
+  termino: Amazon SQS
+  alias:
+  - SQS
+  - Amazon Simple Queue Service
+  categoria: servicio
+  definicion: Cola alojada, segura y duradera para integrar y desacoplar componentes.
+  usar_cuando: Quieres absorber picos y no perder mensajes si un componente falla.
+  no_usar_cuando: Quieres difundir a muchos suscriptores; usa Amazon SNS.
+  referencia: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html
+- id: amazon-eventbridge
+  termino: Amazon EventBridge
+  alias:
+  - EventBridge
+  categoria: servicio
+  definicion: Servicio sin servidor que usa eventos para conectar componentes en arquitecturas dirigidas por eventos.
+  usar_cuando: Quieres reaccionar a eventos de AWS, de tus aplicaciones o de SaaS.
+  no_usar_cuando: Quieres coordinar pasos en orden; usa AWS Step Functions.
+  referencia: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+- id: aws-step-functions
+  termino: AWS Step Functions
+  alias:
+  - Step Functions
+  categoria: servicio
+  definicion: Flujos de trabajo basados en máquinas de estado con pasos dirigidos por eventos.
+  usar_cuando: Necesitas coordinar varios pasos en orden, con reintentos.
+  no_usar_cuando: Solo quieres difundir un aviso; usa Amazon SNS.
+  referencia: https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html
+- id: amazon-connect
+  termino: Amazon Connect
+  alias:
+  - Connect
+  - Amazon Connect Customer
+  categoria: servicio
+  definicion: Centro de contacto en la nube. El producto de centro de contacto se llama hoy Amazon Connect Customer.
+  usar_cuando: Quieres un centro de atención telefónica y multicanal.
+  no_usar_cuando: Quieres enviar correos; usa Amazon SES.
+  referencia: https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html
+- id: amazon-ses
+  termino: Amazon SES
+  alias:
+  - SES
+  - Amazon Simple Email Service
+  categoria: servicio
+  definicion: Plataforma para enviar y recibir correo electrónico con direcciones y dominios propios.
+  usar_cuando: Envías correos transaccionales o campañas.
+  no_usar_cuando: Quieres notificar a otros sistemas; usa Amazon SNS.
+  referencia: https://docs.aws.amazon.com/ses/latest/dg/Welcome.html
+- id: opciones-de-soporte
+  termino: Opciones de asistencia de AWS
+  alias:
+  - AWS Support
+  - AWS re:Post
+  - re:Post
+  - AWS Professional Services
+  - AWS Partner Network
+  - AWS Managed Services
+  categoria: concepto
+  definicion: AWS Support (planes de soporte), AWS re:Post, AWS Professional Services, AWS Partner Network y AWS Managed Services.
+  referencia: https://aws.amazon.com/premiumsupport/
+- id: aws-codebuild
+  termino: AWS CodeBuild
+  alias:
+  - CodeBuild
+  categoria: servicio
+  definicion: Servicio de compilación gestionado - compila, ejecuta pruebas y genera artefactos sin servidores de compilación
+    propios.
+  usar_cuando: Quieres compilar y probar tu código en la nube.
+  no_usar_cuando: Quieres orquestar todo el flujo de publicación; usa AWS CodePipeline.
+  referencia: https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html
+- id: aws-codepipeline
+  termino: AWS CodePipeline
+  alias:
+  - CodePipeline
+  categoria: servicio
+  definicion: Servicio de entrega continua para modelar y automatizar los pasos de publicación del software.
+  usar_cuando: Quieres automatizar la publicación de cada cambio.
+  no_usar_cuando: Solo necesitas compilar; usa AWS CodeBuild.
+  referencia: https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html
+- id: aws-x-ray
+  termino: AWS X-Ray
+  alias:
+  - X-Ray
+  categoria: servicio
+  definicion: Recoge datos de las peticiones de una aplicación para ver por dónde pasan y encontrar errores y retrasos.
+  usar_cuando: Quieres depurar y optimizar una aplicación distribuida.
+  no_usar_cuando: Quieres auditar llamadas a la API; usa AWS CloudTrail.
+  referencia: https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html
+- id: aws-cloudshell
+  termino: AWS CloudShell
+  alias:
+  - CloudShell
+  categoria: servicio
+  definicion: Terminal en el navegador con las credenciales de la consola ya cargadas, sin coste adicional.
+  usar_cuando: Quieres usar la CLI sin instalar nada ni crear claves de acceso.
+  no_usar_cuando: Necesitas un entorno de desarrollo completo; usa un IDE con los kits de herramientas de AWS.
+  referencia: https://docs.aws.amazon.com/cloudshell/latest/userguide/welcome.html
+- id: aws-cloud9
+  termino: AWS Cloud9
+  alias:
+  - Cloud9
+  categoria: servicio
+  definicion: IDE en la nube. No admite clientes nuevos; AWS remite a CloudShell y a los kits de herramientas para IDE.
+  usar_cuando: Ya lo usas en una cuenta existente.
+  no_usar_cuando: Empiezas ahora; usa AWS CloudShell o un IDE con los kits de herramientas de AWS.
+  referencia: https://docs.aws.amazon.com/cloud9/latest/user-guide/welcome.html
+- id: amazon-workspaces
+  termino: Amazon WorkSpaces
+  alias:
+  - WorkSpaces
+  categoria: servicio
+  definicion: Escritorios virtuales en la nube (Windows o Linux) para los usuarios.
+  usar_cuando: Necesitas dar escritorios completos a empleados remotos.
+  no_usar_cuando: Solo necesitas una aplicación; usa Amazon WorkSpaces Applications.
+  referencia: https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html
+- id: workspaces-applications
+  termino: Amazon WorkSpaces Applications
+  alias:
+  - Amazon AppStream 2.0
+  - AppStream 2.0
+  - WorkSpaces Applications
+  categoria: servicio
+  definicion: Servicio gestionado de streaming de aplicaciones de escritorio; antes Amazon AppStream 2.0.
+  usar_cuando: Quieres publicar una aplicación de escritorio sin dar un escritorio completo.
+  no_usar_cuando: Necesitas un escritorio completo; usa Amazon WorkSpaces.
+  referencia: https://docs.aws.amazon.com/appstream2/latest/developerguide/what-is-appstream.html
+- id: workspaces-secure-browser
+  termino: Amazon WorkSpaces Secure Browser
+  alias:
+  - WorkSpaces Secure Browser
+  categoria: servicio
+  definicion: Navegador seguro gestionado para acceder a sitios web y aplicaciones internas.
+  usar_cuando: Quieres dar acceso a aplicaciones web internas sin exponerlas.
+  no_usar_cuando: Necesitas aplicaciones de escritorio; usa Amazon WorkSpaces Applications.
+  referencia: https://docs.aws.amazon.com/workspaces-web/latest/adminguide/
+- id: aws-amplify
+  termino: AWS Amplify
+  alias:
+  - Amplify
+  categoria: servicio
+  definicion: Reúne alojamiento, base de datos e inicio de sesión para desplegar aplicaciones web y móviles desde la terminal
+    o Git, con vistas previas.
+  usar_cuando: Quieres publicar una web o una app móvil con el mínimo esfuerzo.
+  no_usar_cuando: Solo necesitas una API; usa Amazon API Gateway.
+  referencia: https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html
+- id: aws-iot-core
+  termino: AWS IoT Core
+  alias:
+  - IoT Core
+  - AWS IoT
+  categoria: servicio
+  definicion: Conecta los dispositivos IoT con la nube y con otros servicios de AWS.
+  usar_cuando: Tienes dispositivos que envían datos o reciben órdenes.
+  no_usar_cuando: Solo procesas flujos de datos ya recibidos; usa Amazon Kinesis.
+  referencia: https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html

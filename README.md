@@ -9,7 +9,7 @@ Cada curso es autocontenido en `cursos/<curso>/`, con su manifiesto, sus fuentes
 | Proveedor | Curso | Estado | Contenido |
 |---|---|---|---|
 | AWS | [AWS Certified AI Practitioner (AIF-C01)](cursos/aif-c01/README.md) | Contenido completo: módulos 00 a 05 (401 preguntas de examen y 355 de repaso), simulacro rotatorio (intentos de 65 sobre un banco de 96), chuleta y glosario; pendiente la versión 1.0.0 ([#16](https://github.com/monghithub/certificaciones/issues/16)) | [cursos/aif-c01/](cursos/aif-c01/) |
-| AWS | [AWS Certified Cloud Practitioner (CLF-C02)](cursos/clf-c02/) | En curso: guía oficial transcrita (88 objetivos) y módulos 01 y 02 | [cursos/clf-c02/](cursos/clf-c02/) |
+| AWS | [AWS Certified Cloud Practitioner (CLF-C02)](cursos/clf-c02/) | En curso: guía oficial transcrita (88 objetivos) y módulos 01 a 03 | [cursos/clf-c02/](cursos/clf-c02/) |
 | Microsoft | [Azure AI Fundamentals (AI-901)](cursos/azure-ai-901/) | Completo: 2 módulos revisados (117 preguntas de examen y 116 de repaso), simulacro rotatorio (intentos de 50 sobre un banco de 85), laboratorio y glosario de 39 términos | [cursos/azure-ai-901/](cursos/azure-ai-901/) |
 | Google Cloud | [Generative AI Leader](cursos/google-genai-leader/) | Completo: 4 módulos revisados (244 preguntas de examen y 244 de repaso), simulacro rotatorio (intentos de 55 sobre un banco de 89), laboratorio y glosario de 77 términos | [cursos/google-genai-leader/](cursos/google-genai-leader/) |
 | Biblioteca de conocimiento | [Informática Básica](cursos/informatica-basica/) | 42 temas importados (210 lecciones y 1 694 preguntas de repaso) | [cursos/informatica-basica/](cursos/informatica-basica/) |
