@@ -13,4 +13,4 @@
 
 - [x] 3.1 pytest: estados, ventana de 10, preguntas retiradas, simulacro, modo objetivo, curso sin objetivos
 - [x] 3.2 `docs/consola.md`, CHANGELOG y journal
-- [ ] 3.3 Commit, push y PR; archivo del cambio
+- [x] 3.3 Commit, push y PR; archivo del cambio

@@ -48,6 +48,11 @@
         <span class="truncate">{{ curso.manifiesto.titulo|truncate(20) }}</span>
       </a>
 
+      <form method="get" action="{{ base }}/buscar" class="buscador-curso" role="search">
+        <label for="buscar-curso" class="sr-only">Buscar en el curso</label>
+        <input id="buscar-curso" type="search" name="q" maxlength="100" placeholder="🔎 Buscar en el curso" value="{{ q if q is defined else '' }}">
+      </form>
+
       <a href="{{ base }}/tests" class="btn btn-ghost btn-block justify-start gap-2">
         <span class="w-5 text-center" aria-hidden="true">✍️</span>
         <span>Tests</span>

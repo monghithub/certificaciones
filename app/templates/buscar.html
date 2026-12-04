@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block titulo %}Buscar{% endblock %}
+{% block contenido %}
+<p class="suave"><a href="/">Mis cursos</a> › <a href="{{ base }}/">{{ curso.manifiesto.titulo }}</a></p>
+<h1>Buscar en el curso</h1>
+<form method="get" action="{{ base }}/buscar" role="search" class="buscador-pagina">
+  <label for="q" class="sr-only">Buscar</label>
+  <input id="q" type="search" name="q" value="{{ q }}" maxlength="100" placeholder="Por ejemplo: facturación consolidada, RAG, ACL de red" autofocus>
+  <button type="submit">Buscar</button>
+</form>
+<p class="suave">Busca en la teoría, los servicios, las trampas y el glosario, sin distinguir mayúsculas ni tildes. No busca en las preguntas.</p>
+{% if q %}
+  {% if entradas %}<h2>En el glosario</h2>
+  <ul class="lista-glosario">{% for e in entradas %}<li><button type="button" class="concepto concepto-fila" data-concepto="{{ e.id }}"><span class="cat cat-{{ e.categoria }}">{{ e.categoria }}</span> {{ e.termino }}</button>
+    <span class="suave">{{ e.definicion[:120] }}{{ '…' if e.definicion|length > 120 }}</span></li>{% endfor %}</ul>
+  <script type="application/json" id="datos-glosario">{{ datos_conceptos|safe }}</script>{% endif %}
+  <h2>En la teoría ({{ apartados|length }}{{ ' o más' if apartados|length == 50 }})</h2>
+  {% if apartados %}<ol class="resultados-busqueda">{% for r in apartados %}<li>
+    <a href="{{ r.url }}"><strong>{{ r.ruta[-1] }}</strong></a>
+    {# La ruta omite el título del documento (ruta[0]), que repite el del módulo o la sección. #}
+    <p class="suave">{{ r.modulo }} · {{ r.seccion }}{% if r.ruta|length > 2 %} · {{ r.ruta[1:-1]|join(' › ') }}{% endif %}</p>
+    <p>{{ r.fragmento|safe }}</p></li>{% endfor %}</ol>
+  {% else %}<p>No hay apartados que contengan «{{ q }}». Prueba con otras palabras o revisa el <a href="{{ base }}/glosario">glosario</a>.</p>{% endif %}
+{% endif %}
+{% endblock %}

@@ -15,4 +15,4 @@
 
 - [x] 3.1 pytest: marcar y desmarcar, cambio de respuesta en el simulacro sí y en los demás modos no, plazo vencido, revisión, CSRF
 - [x] 3.2 `docs/consola.md`, CHANGELOG y journal
-- [ ] 3.3 Commit, push y PR; archivo del cambio
+- [x] 3.3 Commit, push y PR; archivo del cambio

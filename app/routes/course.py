@@ -101,6 +101,16 @@ def guia(request: Request, c: Contenido = Depends(requiere_curso)):
     return render(request, "guia.html", html=html, datos_conceptos=datos_json(c.datos_pagina(ids, diagramas)))
 
 
+@router.get("/buscar")
+def buscar(request: Request, q: str = "", c: Contenido = Depends(requiere_curso), usuario: Usuario = Depends(requiere_usuario)):
+    from ..busqueda import MAX_CONSULTA, buscar as buscar_en
+
+    q = q.strip()[:MAX_CONSULTA]
+    entradas, apartados = buscar_en(c, q)
+    return render(request, "buscar.html", q=q, entradas=entradas, apartados=apartados,
+                  datos_conceptos=datos_json(c.datos_pagina([e.id for e in entradas])))
+
+
 @router.get("/glosario")
 def glosario(request: Request, c: Contenido = Depends(requiere_curso)):
     entradas = list(c.glosario) if c.glosario else []

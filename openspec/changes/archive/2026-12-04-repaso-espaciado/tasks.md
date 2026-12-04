@@ -13,4 +13,4 @@
 
 - [x] 3.1 pytest: cajas, fallo que reinicia, un acierto por día, simulacro excluido, filas antiguas sin fecha, migración
 - [x] 3.2 `docs/consola.md`, CHANGELOG y journal
-- [ ] 3.3 Commit, push y PR; archivo del cambio
+- [x] 3.3 Commit, push y PR; archivo del cambio

@@ -227,6 +227,7 @@ class Contenido:
         self.modulos, self.preguntas, self.teoria, self.avisos, self._html = {}, {}, {}, [], {}
         self.objetivos_ancla = {}
         self.objetivos = {}  # objetivo oficial -> descripción, en el orden de los mapas de cobertura
+        self._indice = None  # índice de búsqueda: se crea en la primera búsqueda
         self.glosario, errores = glosario_mod.leer(self.raiz, self.esquemas)
         self.avisos += errores
         self.autores, errores = autores_mod.leer(self.raiz, self.esquemas)
@@ -424,6 +425,14 @@ class Contenido:
         """Datos para el modal de los autores citados en una sección (después de renderizarla con `seccion`)."""
         base = f"/c/{self.manifiesto.slug}"
         return {i: self.autores.autores[i].a_json(base) for i in sorted(self._autores_usados.get((modulo, seccion), ()))} if self.autores else {}
+
+    def indice_busqueda(self) -> list:
+        """Apartados de la teoría para el buscador (se rehace al recargar el contenido)."""
+        if getattr(self, "_indice", None) is None:
+            from .busqueda import indexar
+
+            self._indice = indexar(self)
+        return self._indice
 
     def seccion_html(self, modulo: str, seccion: str) -> str | None:
         r = self.seccion(modulo, seccion)
