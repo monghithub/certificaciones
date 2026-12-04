@@ -1,2 +1,23 @@
 {% extends "base.html" %}{% block titulo %}Mis estadísticas{% endblock %}
-{% block contenido %}<h1>Mis estadísticas</h1>{% include "_estadisticas.html" %}{% endblock %}
+{% block contenido %}<h1>Mis estadísticas</h1>
+{% if objetivos %}
+<h2>Qué estudiar ahora</h2>
+<p class="suave">Según tus últimas {{ umbrales[3] }} respuestas de cada objetivo oficial. Un objetivo está <strong>flojo</strong> por debajo del {{ umbrales[0] }} % y <strong>dominado</strong> con el {{ umbrales[1] }} % o más y al menos {{ umbrales[2] }} respuestas. Los umbrales son orientativos: el proveedor no publica cortes por objetivo.</p>
+{% macro practicar(o) %}{% if o.practicable %}<form method="post" action="{{ base }}/tests/iniciar" class="en-linea"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="modo" value="objetivo"><input type="hidden" name="filtro" value="{{ o.objetivo }}"><input type="hidden" name="n" value="10"><button type="submit" class="sec">Practicar este objetivo</button></form>{% endif %}{% endmacro %}
+{% if flojos %}<h3>Los más flojos</h3>
+<ul class="prioridades">{% for o in flojos %}<li><strong>{{ o.objetivo }}</strong> {{ o.descripcion }} · <span class="mal-t">{{ o.pct }} %</span> <span class="suave">({{ o.k }} respuestas)</span>
+  {% if o.url %}<a href="{{ o.url }}">Repasar en la teoría</a>{% endif %} {{ practicar(o) }}</li>{% endfor %}</ul>
+{% else %}<p>No tienes objetivos flojos.</p>{% endif %}
+{% if sin_practicar %}<details class="sin-practicar"><summary>Sin practicar todavía ({{ sin_practicar|length }} de {{ objetivos|length }})</summary>
+<ul class="prioridades">{% for o in sin_practicar %}<li><strong>{{ o.objetivo }}</strong> {{ o.descripcion }} {% if o.url %}<a href="{{ o.url }}">Teoría</a>{% endif %} {{ practicar(o) }}</li>{% endfor %}</ul></details>{% endif %}
+<h2>Preparación por objetivo</h2>
+{% for d, filas in objetivos|groupby("dominio") %}
+<details class="objetivos-dominio"{% if loop.first %} open{% endif %}><summary>{% if d == 0 %}Conocimientos previos{% else %}Dominio {{ d }}{% if nombres and nombres.get(d) %} · {{ nombres[d].nombre }}{% endif %}{% endif %}
+  · {{ filas|selectattr("estado", "equalto", "dominado")|list|length }}/{{ filas|length }} dominados</summary>
+<div class="tablawrap"><table><thead><tr><th>Objetivo</th><th>Estado</th><th>Aciertos</th><th>Respuestas</th><th></th></tr></thead><tbody>
+{% for o in filas %}<tr><td>{% if o.url %}<a href="{{ o.url }}">{{ o.objetivo }}</a>{% else %}{{ o.objetivo }}{% endif %} {{ o.descripcion }}</td>
+<td><span class="estado-objetivo {{ o.estado|replace(' ', '-') }}">{{ o.estado }}</span></td><td>{% if o.k %}{{ o.pct }} %{% else %}—{% endif %}</td><td>{{ o.n }}</td><td>{{ practicar(o) }}</td></tr>{% endfor %}
+</tbody></table></div></details>
+{% endfor %}
+{% endif %}
+{% include "_estadisticas.html" %}{% endblock %}

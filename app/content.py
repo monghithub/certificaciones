@@ -14,6 +14,7 @@ from curso import alcance
 from curso import autores as autores_mod
 from curso import glosario as glosario_mod
 from curso.anclas import GeneradorAnclas
+from curso.cobertura import descripciones as descripciones_cobertura
 from curso.cobertura import mapa as mapa_cobertura
 from curso.secciones import SECCIONES, detectar_secciones
 from curso.manifiesto import Manifiesto
@@ -211,6 +212,7 @@ class Contenido:
         self.modulos: dict[str, Modulo] = {}
         self.preguntas: dict[str, dict] = {}  # todas, de examen y de repaso; p["banco"] dice de cuál
         self.teoria: dict[str, tuple[str, str]] = {}  # objetivo -> (módulo, ancla) según los mapas de cobertura
+        self.objetivos: dict[str, str] = {}  # objetivo oficial -> descripción, según los mapas de cobertura
         self.objetivos_ancla: dict[tuple[str, str], list[str]] = {}  # (módulo, ancla) -> objetivos que la enlazan
         self.avisos: list[str] = []
         self.glosario: glosario_mod.Glosario | None = None
@@ -224,6 +226,7 @@ class Contenido:
     def cargar(self):
         self.modulos, self.preguntas, self.teoria, self.avisos, self._html = {}, {}, {}, [], {}
         self.objetivos_ancla = {}
+        self.objetivos = {}  # objetivo oficial -> descripción, en el orden de los mapas de cobertura
         self.glosario, errores = glosario_mod.leer(self.raiz, self.esquemas)
         self.avisos += errores
         self.autores, errores = autores_mod.leer(self.raiz, self.esquemas)
@@ -241,7 +244,9 @@ class Contenido:
             readme = d / "README.md"
             if readme.exists():
                 texto = readme.read_text(encoding="utf8")
+                desc = descripciones_cobertura(texto)
                 for objetivo, anclas in mapa_cobertura(texto).items():
+                    self.objetivos.setdefault(objetivo, desc.get(objetivo, ""))
                     if anclas:
                         self.teoria.setdefault(objetivo, (d.name, anclas[0]))
                     for ancla in anclas:

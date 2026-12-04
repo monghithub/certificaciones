@@ -4,7 +4,7 @@ El responsable eligió esta mejora el 2026-12-04, de una lista de propuestas par
 
 ## What Changes
 
-- **Preparación por objetivo** en «Mis estadísticas»: una tabla con cada objetivo oficial del curso, su descripción (de `fuentes/`), las preguntas respondidas, el porcentaje de aciertos en sus últimas respuestas y su estado. El estado es «sin practicar», «flojo» (menos del 70 %), «en progreso» o «dominado» (al menos el 80 % con 4 respuestas o más). Se puede ordenar por estado y agrupar por dominio.
+- **Preparación por objetivo** en «Mis estadísticas»: una tabla con cada objetivo oficial del curso, su descripción (del mapa de cobertura), las preguntas respondidas, el porcentaje de aciertos en sus últimas respuestas y su estado. El estado es «sin practicar», «flojo» (menos del 70 %), «en progreso» o «dominado» (al menos el 80 % con 4 respuestas o más). Se puede ordenar por estado y agrupar por dominio.
 - **Lista de prioridades:** los 5 objetivos más flojos y los que no se han practicado nunca, cada uno con un enlace a su sección de teoría (mapa de cobertura) y un botón **«Practicar este objetivo»**.
 - **Modo `objetivo`** en los tests: preguntas de repaso y de examen de ese objetivo, primero las de repaso si el objetivo está sin practicar o flojo. El simulacro no entra.
 - Los umbrales son orientativos y se explican en la página. Documentación y pruebas.
@@ -20,6 +20,6 @@ El responsable eligió esta mejora el 2026-12-04, de una lista de propuestas par
 
 ## Impact
 
-- Código: `app/stats.py` (desglose por objetivo con el objetivo de cada pregunta desde `contenido`), `app/content.py` (descripción de cada objetivo desde `fuentes/`), `app/routes/stats.py` y `quiz.py`, `estadisticas.html`.
+- Código: `app/stats.py` (desglose por objetivo con el objetivo de cada pregunta desde `contenido`), `app/content.py` y `curso/cobertura.py` (descripción de cada objetivo desde el mapa de cobertura), `app/routes/stats.py` y `quiz.py`, `estadisticas.html`.
 - Sin migración: el objetivo se obtiene del contenido a partir del id de pregunta.
 - Git: rama `feat/preparacion-por-objetivo` con PR a `main`.

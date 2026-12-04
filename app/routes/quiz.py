@@ -110,6 +110,10 @@ def iniciar(request: Request, modo: str = Form(...), filtro: str = Form(""), n: 
             fuente, filtro = stats.falladas(db, usuario.id, c), ""
         elif modo == "espaciado":
             fuente, filtro = stats.para_hoy(db, usuario.id, c)[0], ""
+        elif modo == "objetivo":
+            fuente = stats.preguntas_objetivo(db, usuario.id, c, filtro)
+            if fuente is None:
+                raise HTTPException(400, "Objetivo no válido")
         elif modo == "modulo":
             if filtro not in c.modulos or c.modulos[filtro].es_simulacro:
                 raise HTTPException(400, "Módulo no válido")
@@ -126,7 +130,7 @@ def iniciar(request: Request, modo: str = Form(...), filtro: str = Form(""), n: 
             flash(request, "No hay preguntas para ese filtro.", "error")
             return RedirectResponse(f"{base}/tests", 303)
         # «Para hoy» respeta el orden (las más atrasadas primero); el resto, al azar.
-        ids = fuente[:n] if modo == "espaciado" else random.sample(fuente, min(n, len(fuente)))
+        ids = fuente[:n] if modo in ("espaciado", "objetivo") else random.sample(fuente, min(n, len(fuente)))
     i = Intento(usuario_id=usuario.id, curso=m.slug, modo=modo, filtro=filtro, limite_segundos=limite, preguntas=ids)
     db.add(i)
     db.commit()

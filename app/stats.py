@@ -1,4 +1,5 @@
 """Consultas de progreso y estadísticas por usuario."""
+import random
 from datetime import date, timedelta
 
 from sqlalchemy import case, func, select
@@ -105,6 +106,85 @@ def para_hoy(db: Session, uid: int, contenido: Contenido, hoy: date | None = Non
     pendientes = sorted((f, pid) for pid, (_, f) in cal.items() if f <= hoy)
     siguiente = min((f for _, f in cal.values() if f > hoy), default=None)
     return [pid for _, pid in pendientes], siguiente
+
+
+# Preparación por objetivo: ventana de las últimas respuestas y umbrales orientativos.
+VENTANA_OBJETIVO = 10
+UMBRAL_FLOJO = 70
+UMBRAL_DOMINADO = 80
+MIN_DOMINADO = 4
+
+
+def _estado_objetivo(n: int, k: int, pct: int) -> str:
+    if n == 0:
+        return "sin practicar"
+    if pct < UMBRAL_FLOJO:
+        return "flojo"
+    if pct >= UMBRAL_DOMINADO and k >= MIN_DOMINADO:
+        return "dominado"
+    return "en progreso"
+
+
+def _practicables(contenido: Contenido) -> dict[str, list[str]]:
+    """Objetivo -> preguntas de repaso y de examen (no del simulacro ni de los libros) con las que practicarlo."""
+    salida: dict[str, list[str]] = {}
+    for m in contenido.modulos.values():
+        if m.es_simulacro:
+            continue
+        for pid in list(m.repaso) + list(m.preguntas):
+            p = contenido.preguntas.get(pid)
+            if p and p.get("objetivo"):
+                salida.setdefault(p["objetivo"], []).append(pid)
+    return salida
+
+
+def por_objetivo(db: Session, uid: int, contenido: Contenido) -> list[dict]:
+    """Estado de cada objetivo oficial del curso según las últimas respuestas del usuario (el simulacro también cuenta)."""
+    if not contenido.objetivos:
+        return []
+    cuando = func.coalesce(IntentoRespuesta.respondida, Intento.inicio)
+    q = (select(IntentoRespuesta.pregunta_id, IntentoRespuesta.correcta).join(Intento)
+         .where(Intento.usuario_id == uid, Intento.curso == contenido.manifiesto.slug).order_by(cuando, IntentoRespuesta.id))
+    historial: dict[str, list[bool]] = {}
+    for pid, ok in db.execute(q).all():
+        p = contenido.preguntas.get(pid)
+        if p and p.get("objetivo") in contenido.objetivos:
+            historial.setdefault(p["objetivo"], []).append(bool(ok))
+    practicables = _practicables(contenido)
+    filas = []
+    for o, desc in contenido.objetivos.items():
+        todas = historial.get(o, [])
+        ultimas = todas[-VENTANA_OBJETIVO:]
+        pct = _pct(sum(ultimas), len(ultimas))
+        dominio = int(o.split(".")[0]) if o.split(".")[0].isdigit() else 0
+        filas.append({"objetivo": o, "descripcion": desc, "dominio": dominio, "n": len(todas), "k": len(ultimas), "pct": pct,
+                      "estado": _estado_objetivo(len(todas), len(ultimas), pct), "url": contenido.url_teoria(o),
+                      "practicable": bool(practicables.get(o))})
+    return filas
+
+
+def prioridades(filas: list[dict], limite: int = 5) -> tuple[list[dict], list[dict]]:
+    """Los objetivos más flojos (peor porcentaje primero) y los que no se han practicado nunca."""
+    flojos = sorted((f for f in filas if f["estado"] == "flojo"), key=lambda f: (f["pct"], -f["n"]))[:limite]
+    return flojos, [f for f in filas if f["estado"] == "sin practicar"]
+
+
+def preguntas_objetivo(db: Session, uid: int, contenido: Contenido, objetivo: str) -> list[str] | None:
+    """Preguntas para practicar un objetivo: primero las de repaso (barajadas) si está sin practicar o flojo; si no, todas
+    barajadas. None si el objetivo no existe en el curso."""
+    if objetivo not in contenido.objetivos:
+        return None
+    ids = _practicables(contenido).get(objetivo, [])
+    fila = next((f for f in por_objetivo(db, uid, contenido) if f["objetivo"] == objetivo), None)
+    repaso = [p for p in ids if contenido.preguntas[p]["banco"] == "repaso"]
+    examen = [p for p in ids if contenido.preguntas[p]["banco"] != "repaso"]
+    random.shuffle(repaso)
+    random.shuffle(examen)
+    if fila and fila["estado"] in ("sin practicar", "flojo"):
+        return repaso + examen
+    todas = repaso + examen
+    random.shuffle(todas)
+    return todas
 
 
 def _orden_tarea(t: str) -> tuple:

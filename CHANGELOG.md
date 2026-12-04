@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ### Añadido
 
+- **Consola: preparación por objetivo** (2026-12-04): «Qué estudiar ahora» en «Mis estadísticas», con el estado de cada objetivo oficial (sin practicar, flojo, en progreso o dominado, según sus últimas 10 respuestas), los más flojos y un botón «Practicar este objetivo» (modo `objetivo`).
 - **Consola: marcar para revisar en el simulacro** (2026-12-04): marcar y desmarcar preguntas, cambiar respuestas hasta entregar (sin modo estudio) y pantalla de revisión con filtros antes de entregar, como en el examen real (migración 0006).
 - **Consola: repaso espaciado** (2026-12-04): «Para hoy» en la página de tests y aviso en la portada del curso, con las preguntas que toca repasar según su historial (cajas de Leitner: 1, 3, 7, 15 y 30 días; un fallo devuelve a mañana). Cada respuesta guarda su fecha (migración 0005).
 - **Versiones** (2026-12-04): `aif-c01-v1.0.1`, la primera sin marcadores `PENDIENTE DE VERIFICAR`, porque la etiqueta 1.0.0 del 26-11 es anterior al cierre de la #11 y no se mueve; y `clf-c02-v1.0.0`, con el curso completo.
