@@ -32,8 +32,14 @@
 </div>
 {% endif %}
 
-<div class="ruta-paso"><h2>{{ paso_falladas }}. Repetir falladas</h2><p class="suave">Las preguntas {% if modulos %}de repaso y de examen {% endif %}cuya última respuesta fue incorrecta. Salen de la lista cuando las aciertas.</p></div>
+<div class="ruta-paso"><h2>{{ paso_falladas }}. Repetir falladas y repaso de hoy</h2><p class="suave"><strong>Para hoy</strong> trae las preguntas que ya has respondido y que toca repasar: cada acierto las aleja (1, 3, 7, 15 y 30 días) y cada fallo las devuelve a mañana. <strong>Falladas</strong> trae las preguntas {% if modulos %}de repaso y de examen {% endif %}cuya última respuesta fue incorrecta; salen de la lista cuando las aciertas.</p></div>
 <div class="grid">
+  {% set n_hoy = hoy[0]|length %}
+  <form class="card" method="post" action="{{ base }}/tests/iniciar"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="modo" value="espaciado">
+    <h2 style="margin-top:0">Para hoy ({{ n_hoy }})</h2>
+    {% if n_hoy %}<label for="h-n">Número de preguntas</label><input id="h-n" type="number" name="n" value="{{ [n_hoy, 20]|min }}" min="1" max="100"><p><button>Repasar las de hoy</button></p>
+    {% elif hoy[1] %}<p class="suave">Nada pendiente hoy. El siguiente repaso toca el {{ hoy[1].strftime("%d-%m-%Y") }}.</p>
+    {% else %}<p class="suave">Aún no hay nada que repasar: responde preguntas de repaso o de examen y volverán cuando toque.</p>{% endif %}</form>
   <form class="card" method="post" action="{{ base }}/tests/iniciar"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="modo" value="falladas">
     <h2 style="margin-top:0">Falladas ({{ n_falladas }})</h2>
     {% if n_falladas %}<label for="f-n">Número de preguntas</label><input id="f-n" type="number" name="n" value="{{ [n_falladas, 20]|min }}" min="1" max="100"><p><button>Repetir falladas</button></p>

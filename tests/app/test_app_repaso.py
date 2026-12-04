@@ -45,7 +45,7 @@ def responder(c, iid, n, **datos):
 def test_pagina_de_tests_como_ruta_de_estudio(app_repaso):
     crear_usuario(app_repaso)
     html = entrar(app_repaso).get("/c/aif-c01/tests").text
-    for texto in ("1. Repaso de conocimientos", "2. Preguntas de examen", "3. Repetir falladas", "4. Simulacro", "Modo estudio"):
+    for texto in ("1. Repaso de conocimientos", "2. Preguntas de examen", "3. Repetir falladas y repaso de hoy", "4. Simulacro", "Modo estudio"):
         assert texto in html
     assert "Todos los módulos (3)" in html
 

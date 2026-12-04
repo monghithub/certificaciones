@@ -10,7 +10,7 @@
   <p class="suave">{{ p.id }} · {% if p.banco == 'libros' %}Pregunta de los libros · {{ p.origen or 'guía de estudio' }}{% else %}{% if p.banco == 'repaso' %}Repaso de conocimientos{% else %}Pregunta de examen{% endif %} · {% if p.tarea == 'CP' %}Conocimientos previos{% else %}Tarea {{ p.tarea }}{% endif %}{% endif %}{% if i.modo == 'simulacro' and i.filtro == 'estudio' %} · Modo estudio{% endif %}</p>
   <p>{{ p.enunciado }}</p>
   {% if p.codigo %}<pre><code>{{ p.codigo.fuente }}</code></pre>{% endif %}
-  {% if respondida %}
+  {% if respondida and not (simulacro and actual is not none) %}
     {% if p.tipo == 'matching' %}<p><strong>Elementos:</strong></p><ul>{% for x in p.prompts %}<li>{{ x.id }}. {{ x.texto }}</li>{% endfor %}</ul>{% endif %}
     {% if p.opciones %}<ul>{% for o in p.opciones %}<li><strong>{{ o.id }})</strong> {{ o.texto }}</li>{% endfor %}</ul>{% endif %}
     {% if retro %}
@@ -28,18 +28,20 @@
       </details>
     {% else %}<div class="msg">Respuesta registrada. Verás la corrección al finalizar.</div>{% endif %}
   {% else %}
+  {% set a = actual or {} %}
+  {% if respondida %}<div class="msg">Respuesta guardada. Puedes cambiarla hasta entregar el simulacro.</div>{% endif %}
   <form method="post" action="{{ base }}/tests/{{ i.id }}/responder">
     <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="n" value="{{ n }}">
     {% if p.tipo == 'multiple_choice' %}
-      {% for o in p.opciones %}<label class="opcion"><input type="radio" name="r" value="{{ o.id }}" required><span>{{ o.texto }}</span></label>{% endfor %}
+      {% for o in p.opciones %}<label class="opcion"><input type="radio" name="r" value="{{ o.id }}" required{{ ' checked' if o.id in a.get('r', []) }}><span>{{ o.texto }}</span></label>{% endfor %}
     {% elif p.tipo == 'multiple_response' %}
       <p class="suave">Selecciona todas las respuestas correctas.</p>
-      {% for o in p.opciones %}<label class="opcion"><input type="checkbox" name="r" value="{{ o.id }}"><span>{{ o.texto }}</span></label>{% endfor %}
+      {% for o in p.opciones %}<label class="opcion"><input type="checkbox" name="r" value="{{ o.id }}"{{ ' checked' if o.id in a.get('r', []) }}><span>{{ o.texto }}</span></label>{% endfor %}
     {% elif p.tipo == 'ordering' %}
       <p class="suave">Elige qué elemento va en cada posición, de primero a último.</p>
       {% for k in range(1, p.posiciones + 1) %}
         <label for="o{{ k }}">Posición {{ k }}</label>
-        <select id="o{{ k }}" name="o{{ k }}" required><option value="">—</option>{% for o in p.opciones %}<option value="{{ o.id }}">{{ o.texto }}</option>{% endfor %}</select>
+        <select id="o{{ k }}" name="o{{ k }}" required><option value="">—</option>{% for o in p.opciones %}<option value="{{ o.id }}"{{ ' selected' if a.get('o' ~ k) == o.id }}>{{ o.texto }}</option>{% endfor %}</select>
       {% endfor %}
     {% elif p.tipo == 'completar' %}
       <p class="suave">Escribe lo que falta en cada hueco del código ([[1]], [[2]]…).</p>
@@ -51,13 +53,18 @@
       <p class="suave">Empareja cada elemento con una opción.</p>
       {% for x in p.prompts %}
         <label for="m_{{ x.id }}">{{ x.id }}. {{ x.texto }}</label>
-        <select id="m_{{ x.id }}" name="m_{{ x.id }}" required><option value="">—</option>{% for o in p.opciones %}<option value="{{ o.id }}">{{ o.texto }}</option>{% endfor %}</select>
+        <select id="m_{{ x.id }}" name="m_{{ x.id }}" required><option value="">—</option>{% for o in p.opciones %}<option value="{{ o.id }}"{{ ' selected' if a.get('m_' ~ x.id) == o.id }}>{{ o.texto }}</option>{% endfor %}</select>
       {% endfor %}
     {% endif %}
-    <p><button type="submit">Responder</button></p>
+    <p><button type="submit">{{ 'Cambiar respuesta' if respondida else 'Responder' }}</button></p>
   </form>
   {% endif %}
 </div>
+{% if es_simulacro %}
+<form method="post" action="{{ base }}/tests/{{ i.id }}/marcar" class="marca-revisar"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="n" value="{{ n }}">
+  {% if marcada %}<span class="marcada">⚑ Marcada para revisar</span> <button type="submit" class="sec">Quitar marca</button>
+  {% else %}<button type="submit" class="sec">⚑ Marcar para revisar</button>{% endif %}</form>
+{% endif %}
 {% if consultas %}
 <div id="consulta-{{ pid }}" hx-get="{{ base }}/consultas/{{ pid }}/panel?intento={{ i.id }}" hx-trigger="load" hx-swap="outerHTML">
   <p class="suave">Cargando «Preguntar a Claude»…</p></div>
@@ -66,7 +73,8 @@
 <div style="display:flex;gap:10px;flex-wrap:wrap">
   {% if n > 1 %}<a class="btn sec" href="{{ base }}/tests/{{ i.id }}/p/{{ n - 1 }}">Anterior</a>{% endif %}
   {% if n < total %}<a class="btn{{ '' if respondida else ' sec' }}" href="{{ base }}/tests/{{ i.id }}/p/{{ n + 1 }}">{{ 'Siguiente' if respondida or simulacro else 'Saltar' }}</a>{% endif %}
-  <form method="post" action="{{ base }}/tests/{{ i.id }}/finalizar" style="margin:0"><input type="hidden" name="csrf" value="{{ csrf }}">
-    <button type="submit" class="{{ 'sec' if hechas < total }}">{{ 'Ver resultado' if hechas == total else 'Finalizar test' }}</button></form>
+  {% if es_simulacro %}<a class="btn{{ ' sec' if hechas < total }}" href="{{ base }}/tests/{{ i.id }}/revision">Revisar y entregar</a>
+  {% else %}<form method="post" action="{{ base }}/tests/{{ i.id }}/finalizar" style="margin:0"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <button type="submit" class="{{ 'sec' if hechas < total }}">{{ 'Ver resultado' if hechas == total else 'Finalizar test' }}</button></form>{% endif %}
 </div>
 {% endblock %}

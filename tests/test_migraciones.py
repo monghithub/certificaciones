@@ -42,11 +42,13 @@ def test_migracion_0002_conserva_datos_y_matricula(tmp_path):
     motor = _base_0001(url)
     migrar(motor)
     with sqlite3.connect(tmp_path / "v1.db") as db:
-        assert db.execute("SELECT version_num FROM alembic_version").fetchone() == ("0004",)
+        assert db.execute("SELECT version_num FROM alembic_version").fetchone() == ("0006",)
         assert db.execute("SELECT COUNT(*), COUNT(DISTINCT curso) FROM progreso_lectura WHERE curso='aif-c01'").fetchone() == (3, 1)
         assert db.execute("SELECT COUNT(*) FROM intento WHERE curso='aif-c01'").fetchone() == (2,)
         assert db.execute("SELECT usuario_id, curso FROM matricula ORDER BY usuario_id").fetchall() == [(2, "aif-c01"), (3, "aif-c01")]
         assert db.execute("SELECT correcta FROM intento_respuesta").fetchone() == (1,)
+        # 0005: las respuestas antiguas no tienen fecha; el repaso espaciado usa la del intento.
+        assert db.execute("SELECT respondida FROM intento_respuesta").fetchone() == (None,)
         assert db.execute("SELECT completada, actualizado FROM progreso_lectura WHERE id=1").fetchone() == (1, "2026-01-02 10:00:00")
         # la nueva restricción única admite la misma sección en otro curso
         db.execute("INSERT INTO progreso_lectura (usuario_id, curso, modulo, seccion, completada, actualizado) VALUES (2,'otro','03-m','teoria',0,'2026-02-01 00:00:00')")
@@ -62,7 +64,7 @@ def test_migracion_idempotente_y_bd_nueva(tmp_path):
     migrar(motor)
     migrar(motor)  # segunda vez: no hace nada
     with sqlite3.connect(tmp_path / "nueva.db") as db:
-        assert db.execute("SELECT version_num FROM alembic_version").fetchone() == ("0004",)
+        assert db.execute("SELECT version_num FROM alembic_version").fetchone() == ("0006",)
 
 
 def test_downgrade_a_0001(tmp_path):

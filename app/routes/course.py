@@ -19,7 +19,7 @@ router = APIRouter(prefix="/c/{curso}", dependencies=[Depends(verificar_csrf)])
 @router.get("/")
 def indice(request: Request, c: Contenido = Depends(requiere_curso), usuario: Usuario = Depends(requiere_usuario),
            db: Session = Depends(get_db)):
-    return render(request, "indice.html", progreso=stats.progreso_modulos(db, usuario.id, c),
+    return render(request, "indice.html", progreso=stats.progreso_modulos(db, usuario.id, c), hoy=stats.para_hoy(db, usuario.id, c)[0],
                   continuar=stats.ultima_posicion(db, usuario.id, request.app.state.catalogo, c.manifiesto.slug))
 
 
@@ -99,6 +99,16 @@ def guia(request: Request, c: Contenido = Depends(requiere_curso)):
         raise HTTPException(404, "Este curso no tiene guía de estudio")
     html, ids, diagramas = pagina
     return render(request, "guia.html", html=html, datos_conceptos=datos_json(c.datos_pagina(ids, diagramas)))
+
+
+@router.get("/buscar")
+def buscar(request: Request, q: str = "", c: Contenido = Depends(requiere_curso), usuario: Usuario = Depends(requiere_usuario)):
+    from ..busqueda import MAX_CONSULTA, buscar as buscar_en
+
+    q = q.strip()[:MAX_CONSULTA]
+    entradas, apartados = buscar_en(c, q)
+    return render(request, "buscar.html", q=q, entradas=entradas, apartados=apartados,
+                  datos_conceptos=datos_json(c.datos_pagina([e.id for e in entradas])))
 
 
 @router.get("/glosario")

@@ -59,6 +59,7 @@ class Intento(Base):
     fin: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     limite_segundos: Mapped[int | None] = mapped_column(Integer, nullable=True)
     preguntas: Mapped[list] = mapped_column(JSON)  # ids de pregunta en orden
+    marcadas: Mapped[list | None] = mapped_column(JSON, nullable=True)  # simulacro: ids marcados para revisar
     respuestas: Mapped[list["IntentoRespuesta"]] = relationship(
         back_populates="intento", cascade="all, delete-orphan", order_by="IntentoRespuesta.id"
     )
@@ -75,6 +76,8 @@ class IntentoRespuesta(Base):
     tipo: Mapped[str] = mapped_column(String(24))
     respuesta: Mapped[list] = mapped_column(JSON)
     correcta: Mapped[bool] = mapped_column(Boolean)
+    # Fecha de la respuesta (repaso espaciado). Las filas anteriores a la migración 0005 no la tienen: se usa el inicio del intento.
+    respondida: Mapped[datetime | None] = mapped_column(DateTime, nullable=True, default=ahora)
     intento: Mapped[Intento] = relationship(back_populates="respuestas")
 
 

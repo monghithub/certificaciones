@@ -1006,3 +1006,18 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 
 - **Petición:** «Cerrar versiones» (2026-12-04), elegida entre las opciones para seguir.
 - **Decisión:** la etiqueta `aif-c01-v1.0.0` (67bac21, 26-11-2026) es anterior al cierre de la #11 y ya está publicada. No se mueve: se publica `aif-c01-v1.0.1`, que cumple los requisitos de `promt.md` (CI en verde y sin marcadores), y se cierra la #16. Se publica también `clf-c02-v1.0.0`.
+
+### Consola: propuestas de mejora y repaso espaciado
+
+- **Petición:** «vamos con las mejoras en la consola, que propones?». El responsable eligió las cuatro propuestas (repaso espaciado, marcar para revisar en el simulacro, preparación por objetivo y búsqueda en el curso) y las aprobó con «tira para alante e implementa» (2026-12-04).
+- **OpenSpec:** cuatro cambios (`repaso-espaciado`, `marcar-para-revisar`, `preparacion-por-objetivo`, `busqueda-en-curso`), implementados en ramas encadenadas.
+- **Repaso espaciado, hecho:** modo `espaciado` («Para hoy»), aviso en la portada del curso, cálculo de cajas en `stats.calendario` y columna `respondida` (migración 0005).
+- **Decisiones:** se usa Leitner y no SM-2, porque la consola no pide una nota de dificultad. El calendario se recalcula sobre el historial, sin tabla nueva. El mismo día solo cuenta la primera respuesta. Las preguntas nunca respondidas no entran: se estudian con los modos de siempre.
+- **Marcar para revisar, hecho:** botón de marca en cada pregunta del simulacro (`POST /tests/<id>/marcar`), pantalla de revisión con rejilla y filtros (`GET /tests/<id>/revision`), cambio de respuesta hasta entregar y marcas en el resultado; columna `intento.marcadas` (migración 0006).
+- **Decisiones:** la confirmación de entregar es la propia pantalla de revisión, y no un bloqueo en el servidor: `finalizar` sigue aceptando la entrega directa, como hasta ahora. Solo el simulacro sin modo estudio deja cambiar la respuesta, porque en los demás modos la solución ya se ha visto y cambiarla falsearía las estadísticas y el repaso espaciado. La marca va en un botón aparte, que no depende de responder.
+- **Preparación por objetivo, hecho:** `stats.por_objetivo`, `stats.prioridades` y el modo `objetivo`. Las descripciones se leen de la segunda columna del mapa de cobertura (`curso.cobertura.descripciones`), que está en español, y no de `fuentes/`, que está en inglés en los cursos de AWS. Esto cambia lo que decía el diseño.
+- **Búsqueda en el curso, hecho:** `app/busqueda.py` (índice de apartados por encabezado, con la misma ancla que pone la consola), ruta `/c/<curso>/buscar` y campo en el menú lateral. Se corrige en `docs/consola.md` el tamaño del banco del simulacro de AIF-C01 (103 preguntas).
+- **Decisiones:** cada palabra coincide al principio de una palabra del texto, y no en cualquier parte. La primera versión encontraba «programa» al buscar «ram» y «usuario» al buscar «RI». Las palabras vacías no deciden la coincidencia. Los laboratorios y las lecciones de los temarios propios también se indexan.
+- **Prueba en navegador** (Chrome sin interfaz, consola local con CLF-C02 y un historial de prueba): «Para hoy», «Qué estudiar ahora», la búsqueda, la marca y la revisión del simulacro, el tema oscuro y el ancho de móvil, sin errores en la consola del navegador.
+- **Incidencia:** al comprobar el cronómetro, un `git stash` mal encadenado aplicó los cambios sin confirmar sobre `main` y, al limpiarlo, se borraron los tres ficheros nuevos de la búsqueda, que no estaban en el stash. Se volvieron a escribir desde la sesión y se repitieron las pruebas. `main` no llegó a tener ningún commit.
+- **Pendiente:** revisión del responsable y fusión.
