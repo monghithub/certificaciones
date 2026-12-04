@@ -927,7 +927,7 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Investiga tú:** AI Hypercomputer, Gemini Advanced, la API de Gemini Notebook, el valor por defecto de los filtros de seguridad (dos páginas oficiales se contradicen) y la relación entre Security Command Center y Model Armor.
 - **Bancos:** se rehacen enteros (244 de examen y 244 de repaso, 4 de cada por objetivo) con el mismo script de apoyo que AI-901. `workspace.google.com` se añade a las fuentes oficiales para citar la política de datos de Gemini en Workspace.
 - **Simulacro:** la página oficial dice 90 minutos y entre 50 y 60 preguntas de opción múltiple. Decisión: 55 preguntas y solo opción múltiple (`examen.tipos`). Banco rotatorio de 89 preguntas inéditas que cubre los 61 objetivos; cuotas por intento D1 17, D2 19, D3 11 y D4 8.
-- **Pendiente:** el curso no tiene laboratorio. Queda por decidir si conviene uno, con las pruebas gratuitas de AI Studio, para un examen de perfil de negocio.
+- **Pendiente:** el curso no tiene laboratorio (resuelto en la entrada siguiente).
 
 ### Enlaces de dev.java en «Programación orientada a objetos»
 
@@ -943,3 +943,10 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Hallazgo:** los bloques de salida van marcados como `python` o `java` para que salgan en pestañas por lenguaje; no es un error, aunque un resaltador los colorea como código.
 - **Sin cambios:** las afirmaciones de versión (records en Java 16, sealed en 17, patrones en 21, JEP 458 en 22, PEP 695 en 3.12, PEP 696 en 3.13) y la explicación de la inmutabilidad superficial son correctas.
 - **Pendiente:** probar el curso infantil con un niño o una niña de verdad.
+
+### Laboratorio de «Google Cloud Generative AI Leader»
+
+- **Petición:** «conviene un laboratorio pero solo la documentacion para hacerlo, depende del estudiante replicar los pasos y validarla» (2026-12-04).
+- **Hecho:** `03-mejorar-resultados/laboratorio.md`, con cuatro partes (*prompting* en AI Studio, limitaciones y parámetros, código en un contenedor y fundamentación con Google Search), limpieza y preguntas de reflexión. No se ha ejecutado y lo dice al principio.
+- **Hallazgos (documentación del 2026-12-04):** la API de Gemini pasa a la API de interacciones (`client.interactions.create`); Gemini 4 y 3.6 o posteriores ignoran temperatura, top-p y top-k, así que se añade el aviso al módulo 03 y al glosario; la fundamentación con Google Search no está en el nivel gratuito para la mayoría de modelos, y sus 5 000 búsquedas al mes son del nivel de pago; desde el 28-05-2026 las claves nuevas son *auth keys*.
+- **Decisión:** el laboratorio va en el módulo 03, porque la mayor parte practica sus tareas. Solo usa datos inventados, por la política de datos del nivel gratuito. La parte de Google Search queda opcional y advierte del coste.

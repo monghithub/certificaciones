@@ -284,7 +284,7 @@ Total: 77 términos.
 
 ## T
 
-- **Temperatura**. *Concepto.* Parámetro que controla la aleatoriedad al elegir palabras. En Gemini va de 0 a 2, con 1 por defecto; con 0 elige casi siempre lo más probable.
+- **Temperatura**. *Concepto.* Parámetro que controla la aleatoriedad al elegir palabras. En Gemini va de 0 a 2, con 1 por defecto; con 0 elige casi siempre lo más probable. Los modelos Gemini 4 y Gemini 3.6 o posteriores de la API de Gemini ignoran el valor que se les pase (consultado el 2026-12-04).
   - Referencia: <https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/adjust-parameter-values>
 - **Text-to-Speech API**. *Servicio.* API que convierte texto en voz natural.
   - Usar cuando: Hay que leer texto en voz alta o crear interfaces de voz.

@@ -217,6 +217,8 @@ Valores de la [documentación de parámetros](https://docs.cloud.google.com/vert
 
 **Trampa típica.** Subir la temperatura no hace al modelo más inteligente ni más exacto, sino más variado.
 
+> **Modelos vigentes (consultado el 4 de diciembre de 2026).** La [guía de generación de texto de la API de Gemini](https://aistudio.google.com/docs/text-generation) avisa de que los modelos Gemini 4 y Gemini 3.6 o posteriores **ignoran** los valores propios de `temperature`, `top_p` y `top_k` y devuelven un aviso de obsolescencia; pide quitarlos de las peticiones. El examen sigue preguntando qué controla cada parámetro, así que apréndelo; en un proyecto, comprueba si tu modelo los admite. Lo verás en el [laboratorio](laboratorio.md).
+
 ## Puntos clave para el examen
 
 - Limitaciones: dependencia de los datos, fecha de corte, sesgo, equidad, alucinaciones y casos límite.
@@ -234,4 +236,5 @@ Valores de la [documentación de parámetros](https://docs.cloud.google.com/vert
 - Google Cloud, [guía del examen](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf).
 - Google Cloud, [guía de estudio](https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf).
 - Google Cloud, [*grounding*](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/overview), [parámetros](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/adjust-parameter-values) y [filtros de seguridad](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/configure-safety-filters).
+- Google, [generación de texto con la API de Gemini](https://aistudio.google.com/docs/text-generation).
 - Google Cloud, [RAG Engine](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/rag-engine/rag-overview) y [Model Monitoring](https://docs.cloud.google.com/vertex-ai/docs/model-monitoring/overview).
