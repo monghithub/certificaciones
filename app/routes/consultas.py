@@ -311,8 +311,9 @@ def borrar(cid: int, request: Request, volver: str = Form(""), db: Session = Dep
 # ---------------------------------------------------------------- API interna del trabajador
 
 def requiere_token(request: Request):
-    """Token correcto y petición directa: la API solo la usa el trabajador del anfitrión contra 127.0.0.1; lo que
-    llega con X-Forwarded-For viene a través del proxy (la red local) y se rechaza igual que un token incorrecto."""
+    """Token correcto y petición directa: la API solo la usa el trabajador, que llama a la consola sin pasar por el proxy
+    (por 127.0.0.1 o por la red `interna` de compose.consultas.yaml); lo que llega con X-Forwarded-For viene a través
+    del proxy y se rechaza igual que un token incorrecto."""
     if request.headers.get("x-forwarded-for") is not None or request.headers.get("forwarded") is not None:
         raise HTTPException(404, "No encontrado")
     esperado = request.app.state.settings.consultas_token or ""

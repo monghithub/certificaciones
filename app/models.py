@@ -24,6 +24,8 @@ class Usuario(Base):
     debe_cambiar_password: Mapped[bool] = mapped_column(Boolean, default=True)
     creado: Mapped[datetime] = mapped_column(DateTime, default=ahora)
     ultimo_acceso: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    # Se guarda en la cookie al entrar; cambiarla (nueva contraseña o restablecimiento) invalida las sesiones abiertas.
+    sesion_version: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
 
 
 class Matricula(Base):

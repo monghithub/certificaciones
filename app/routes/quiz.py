@@ -5,6 +5,7 @@ from datetime import timedelta
 from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import RedirectResponse
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from curso import simulacro
@@ -233,7 +234,11 @@ async def responder(iid: int, request: Request, n: int = Form(...), c: Contenido
     else:
         db.add(IntentoRespuesta(intento_id=i.id, pregunta_id=pid, dominio=p["dominio"], tarea=p["tarea"], tipo=p["tipo"],
                                 respuesta=r, correcta=corregir(p, r)))
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:  # doble envío simultáneo: la otra petición ya guardó la respuesta
+        db.rollback()
+        return RedirectResponse(f"/c/{c.manifiesto.slug}/tests/{iid}/p/{n}", 303)
     if _sin_correccion(i):
         respondidas = {x.pregunta_id for x in i.respuestas} | {pid}
         siguiente = next((k for k, q in enumerate(i.preguntas, 1) if k > n and q not in respondidas), None)
@@ -305,6 +310,7 @@ def revision(iid: int, request: Request, ver: str = "", c: Contenido = Depends(r
 @router.post("/{iid}/finalizar")
 def finalizar(iid: int, c: Contenido = Depends(requiere_curso), usuario: Usuario = Depends(requiere_usuario), db: Session = Depends(get_db)):
     i = _intento(db, iid, usuario, c)
+    _cerrar_si_caducado(db, i)  # entregado tarde: termina al agotarse el tiempo, no al pulsar
     if not i.fin:
         i.fin = ahora()
         db.commit()

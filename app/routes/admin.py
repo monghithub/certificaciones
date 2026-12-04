@@ -146,6 +146,7 @@ def restablecer(uid: int, request: Request, password: str = Form(""), db: Sessio
     else:
         u.password_hash = hashear(password)
         u.debe_cambiar_password = True
+        u.sesion_version = (u.sesion_version or 0) + 1  # las sesiones abiertas del usuario dejan de valer
         db.commit()
         flash(request, "Contraseña restablecida. Deberá cambiarla al entrar.", "ok")
     return RedirectResponse(f"/admin/usuarios/{uid}", 303)

@@ -5,7 +5,7 @@ from fastapi.responses import RedirectResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..deps import get_db, usuario_acceso_libre, usuario_sin_forzar, verificar_csrf
+from ..deps import abrir_sesion, get_db, usuario_acceso_libre, usuario_sin_forzar, verificar_csrf
 from ..models import Usuario, ahora
 from ..security import HASH_FICTICIO, error_password, hashear, verificar
 from ..web import flash, render
@@ -39,11 +39,7 @@ def login(request: Request, username: str = Form(""), password: str = Form(""), 
         limitador.fallo(*claves)
         return render(request, "login.html", 401, error="Usuario o contraseña incorrectos.")
     limitador.exito(claves[0])
-    csrf_previo = request.session.get("csrf")
-    request.session.clear()
-    request.session["uid"] = usuario.id
-    if csrf_previo:
-        request.session["csrf"] = csrf_previo
+    abrir_sesion(request, usuario)
     usuario.ultimo_acceso = ahora()
     db.commit()
     return RedirectResponse("/", 303)
@@ -80,6 +76,8 @@ def password_cambiar(request: Request, actual: str = Form(""), nueva: str = Form
         return render(request, "password.html", 400, error=error)
     usuario.password_hash = hashear(nueva)
     usuario.debe_cambiar_password = False
+    usuario.sesion_version = (usuario.sesion_version or 0) + 1  # cierra las demás sesiones; esta sigue abierta
     db.commit()
+    abrir_sesion(request, usuario)
     flash(request, "Contraseña actualizada.", "ok")
     return RedirectResponse("/", 303)

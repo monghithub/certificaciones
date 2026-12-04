@@ -44,6 +44,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ### Corregido
 
+- **Consola: revisión del código** (2026-12-04): cambiar o restablecer una contraseña cierra las sesiones abiertas del usuario (migración 0007; al desplegar hay que volver a entrar una vez); al caducar un formulario solo se vuelve a rutas propias, nunca a `//otro-dominio`; un simulacro entregado con el tiempo agotado termina al agotarse, no al pulsar; un dato no válido en un formulario muestra la página de error y no el JSON de FastAPI; un doble envío simultáneo de una respuesta o la primera visita simultánea a una sección ya no dan un error 500; «Para hoy» cuenta los días en hora de España; el limitador de intentos de acceso no guarda claves sin fallos; deshacer las migraciones 0006 y 0007 ya no borra en cascada intentos, respuestas ni progreso.
 - **Consola** (2026-12-04): se desactiva la telemetría integrada de FastAPI 0.165, que se activaba sola en la CI de GitHub y rompía las peticiones (`TypeError` en `opentelemetry._logs.get_logger`); la consola no la usa (#80).
 - **Estado de los cursos** (2026-12-04): el README raíz y el de AIF-C01 tenían cifras y estados antiguos. Ahora AIF-C01 muestra 445 preguntas de examen, un simulacro de 103 y 299 términos, y la #11 aparece como cerrada. «Programación orientada a objetos» figura como revisado.
 - **Temperatura en los modelos vigentes** (2026-12-04): el módulo 03 de Generative AI Leader y su glosario avisan de que Gemini 4 y Gemini 3.6 o posteriores ignoran `temperature`, `top_p` y `top_k` en la API de Gemini.
