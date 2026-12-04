@@ -994,3 +994,10 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Decisión:** las preguntas de dificultad baja son pocas en los bancos de examen (entre el 2 % y el 7 %) y no hay ninguna en el simulacro, porque las preguntas directas están en los bancos de repaso y el examen plantea escenarios. Se deja así.
 - **OpenSpec:** cambio archivado en `openspec/changes/archive/2026-12-04-curso-clf-c02` y especificación en `openspec/specs/curso-clf-c02`.
 - **Pendiente:** revisión del responsable, push y PR de la rama `clf-c02/fuentes`; la etiqueta `clf-c02-v1.0.0` cuando se fusione y pase la CI.
+
+### Fusión de las #78 y #79, despliegue y estado actualizado
+
+- **Petición:** «fusiona todo» y, después, «actualiza toda la info que esté desactualizada» (2026-12-04).
+- **Hecho:** fusionadas la #78 (AI-901, Generative AI Leader y revisión de objetos) y la #79 (CLF-C02). La CI de `main` falló con 167 pruebas por la telemetría integrada de FastAPI 0.165, que se activa si el entorno configura un proveedor de OpenTelemetry. En local, con las mismas versiones, no fallaba. La #80 la desactiva en `create_app`; con ella, `main` pasó la CI, publicó la imagen y desplegó en atlas. Cerrada la #11.
+- **Estado actualizado:** README raíz y de AIF-C01 (445 preguntas de examen, simulacro de 103, glosario de 299 términos, #11 cerrada) y fila de «Programación orientada a objetos» (revisión hecha).
+- **Pendiente de decisión:** la etiqueta `aif-c01-v1.0.0` ya existe desde el 2026-11-26 en un commit anterior al cierre de la #11, y la #16 sigue abierta: hay que decidir si se mueve la etiqueta o se publica una 1.0.1. También falta la etiqueta `clf-c02-v1.0.0`.
