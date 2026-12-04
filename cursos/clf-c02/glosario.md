@@ -2,7 +2,7 @@
 
 Términos del curso en orden alfabético, con sus variantes en inglés y en español. **Fichero generado** con `python scripts/generar_glosario.py` a partir de `glosario.yaml`: no lo edites a mano; edita el YAML y vuelve a generarlo. Los servicios se ordenan sin los prefijos «Amazon» y «AWS» (Amazon S3 aparece en la S).
 
-Total: 168 términos.
+Total: 198 términos.
 
 ## A
 
@@ -26,6 +26,8 @@ Total: 168 términos.
   - Usar cuando: Ya lo usabas para inventariar el entorno local.
   - No usar cuando: Eres cliente nuevo; AWS remite a AWS Transform.
   - Referencia: <https://docs.aws.amazon.com/application-discovery/latest/userguide/what-is-appdiscovery.html>
+- **Arquitectos de soluciones de AWS** (arquitecto de soluciones, solutions architects, solutions architect). *Concepto.* Expertos de AWS que asesoran sobre cómo diseñar soluciones en AWS.
+  - Referencia: <https://aws.amazon.com/contact-us/>
 - **AWS Artifact**. *Servicio.* Portal gratuito para descargar los informes de seguridad y cumplimiento de AWS (ISO, PCI, SOC) y para revisar, aceptar y seguir los acuerdos con AWS.
   - Usar cuando: Un auditor pide pruebas de los controles de la infraestructura de AWS.
   - No usar cuando: Quieres evaluar el cumplimiento de tus propios recursos; usa los paquetes de conformidad de AWS Config.
@@ -57,6 +59,10 @@ Total: 168 términos.
   - Usar cuando: Tienes muchos trabajos por lotes, científicos o de ingeniería.
   - No usar cuando: Son tareas cortas que reaccionan a eventos; usa AWS Lambda.
   - Referencia: <https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html>
+- **AWS Budgets** (Budgets, presupuesto de AWS Budgets). *Servicio.* Presupuestos de coste, uso, utilización y cobertura de reservas y Savings Plans, con avisos por correo o Amazon SNS y acciones opcionales.
+  - Usar cuando: Quieres un aviso, o una acción, si el gasto supera un umbral.
+  - No usar cuando: Quieres analizar a fondo el gasto pasado; usa AWS Cost Explorer.
+  - Referencia: <https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html>
 
 ## C
 
@@ -144,11 +150,23 @@ Total: 168 términos.
   - Referencia: <https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html>
 - **Control compartido** (controles compartidos, shared controls). *Concepto.* Control que aplican AWS y el cliente, cada uno en su capa - por ejemplo, la gestión de parches, la gestión de la configuración y la formación. Se distingue de los controles heredados (físicos) y de los específicos del cliente.
   - Referencia: <https://aws.amazon.com/compliance/shared-responsibility-model/>
+- **AWS Cost and Usage Reports** (Cost and Usage Report, CUR). *Servicio.* El conjunto de datos de coste y uso más completo, entregado en un bucket de S3 por hora, día o mes y desglosado por producto, recurso o etiqueta.
+  - Usar cuando: Necesitas el detalle completo de la factura para analizarlo con Athena o Redshift.
+  - No usar cuando: Solo quieres ver el gasto en gráficos; usa AWS Cost Explorer.
+  - Referencia: <https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html>
+- **AWS Cost Explorer** (Cost Explorer). *Servicio.* Herramienta para ver y analizar el coste y el uso, con 13 meses de histórico, previsión y recomendaciones de Savings Plans.
+  - Usar cuando: Quieres entender en qué se va el gasto.
+  - No usar cuando: Quieres estimar algo que aún no existe; usa AWS Pricing Calculator.
+  - Referencia: <https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html>
 - **Coste total de propiedad** (TCO). *Métrica.* Todo lo que cuesta un entorno - servidores y almacenamiento, software y licencias, soporte, instalaciones, energía, espacio y personal - y no solo el precio del hardware.
   - Referencia: <https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-tools/business-case-migration-evaluator.html>
 
 ## D
 
+- **AWS Data Exports** (Data Exports, CUR 2.0). *Servicio.* Crea exportaciones de datos de facturación y gestión de costes, incluido el formato CUR 2.0.
+  - Usar cuando: Quieres exportar datos de coste con las columnas que elijas.
+  - No usar cuando: Solo quieres ver el gasto; usa AWS Cost Explorer.
+  - Referencia: <https://docs.aws.amazon.com/cur/latest/userguide/what-is-data-exports.html>
 - **AWS Database Migration Service** (AWS DMS). *Servicio.* Servicio que migra bases de datos relacionales, almacenes de datos, NoSQL y otros, de una vez o replicando los cambios en curso para mantener origen y destino sincronizados.
   - Usar cuando: Hay que migrar una base de datos con el mínimo corte.
   - No usar cuando: Hay que convertir el esquema a otro motor; eso lo hace AWS Schema Conversion Tool.
@@ -228,6 +246,8 @@ Total: 168 términos.
   - Referencia: <https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html>
 - **Estrategias de migración (7 R)** (7 R). *Concepto.* Las siete formas de llevar una carga de trabajo a AWS - retire, retain, rehost, relocate, repurchase, replatform y refactor.
   - Referencia: <https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html>
+- **Etiquetas de asignación de costes** (etiqueta de asignación de costes, cost allocation tags, etiquetas definidas por el usuario, etiquetas generadas por AWS). *Concepto.* Etiquetas (clave y valor) que, una vez activadas, agrupan el gasto en Cost Explorer y en los informes. Pueden ser generadas por AWS o definidas por el usuario.
+  - Referencia: <https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html>
 - **Amazon EventBridge** (EventBridge). *Servicio.* Servicio sin servidor que usa eventos para conectar componentes en arquitecturas dirigidas por eventos.
   - Usar cuando: Quieres reaccionar a eventos de AWS, de tus aplicaciones o de SaaS.
   - No usar cuando: Quieres coordinar pasos en orden; usa AWS Step Functions.
@@ -237,6 +257,8 @@ Total: 168 términos.
 
 ## F
 
+- **Facturación consolidada** (consolidated billing). *Concepto.* Función de AWS Organizations - la cuenta de administración paga los cargos de las cuentas miembro en una sola factura, con uso combinado para descuentos por volumen y sin coste adicional.
+  - Referencia: <https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html>
 - **AWS Fargate** (Fargate). *Servicio.* Tecnología para ejecutar contenedores de ECS o EKS sin aprovisionar, configurar ni escalar clústeres de máquinas virtuales.
   - Usar cuando: Quieres contenedores sin gestionar instancias.
   - No usar cuando: Son funciones cortas por eventos; usa AWS Lambda.
@@ -277,6 +299,17 @@ Total: 168 términos.
   - No usar cuando: Quieres buscar vulnerabilidades del software; usa Amazon Inspector.
   - Referencia: <https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html>
 
+## H
+
+- **AWS Health Dashboard** (AWS Health, Health Dashboard, AWS Health API). *Servicio.* Muestra los eventos de AWS que pueden afectar a tus recursos y servicios; es gratis para todos los clientes. La AWS Health API, para integrarlos con otros sistemas, requiere Business Support+, Enterprise Support o Unified Operations.
+  - Usar cuando: Quieres saber si una incidencia o un mantenimiento de AWS te afecta.
+  - No usar cuando: Quieres las métricas de tus propios recursos; usa Amazon CloudWatch.
+  - Referencia: <https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html>
+- **Hosts dedicados** (Dedicated Hosts, Dedicated Host, host dedicado). *Concepto.* Servidor físico de EC2 dedicado a ti, con control de la colocación de instancias y soporte para licencias por socket, núcleo o máquina virtual.
+  - Usar cuando: Tienes licencias ligadas al hardware o necesitas controlar el servidor.
+  - No usar cuando: Solo necesitas aislamiento físico; usa instancias dedicadas.
+  - Referencia: <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html>
+
 ## I
 
 - **AWS IAM** (IAM, AWS Identity and Access Management). *Servicio.* Servicio sin coste adicional para controlar quién se autentica y qué puede hacer en AWS, con usuarios, grupos, roles y políticas.
@@ -297,6 +330,24 @@ Total: 168 términos.
   - Usar cuando: Quieres saber qué cargas tienen vulnerabilidades conocidas (CVE) sin parchear.
   - No usar cuando: Buscas actividad maliciosa en la cuenta; usa Amazon GuardDuty.
   - Referencia: <https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html>
+- **Instancias bajo demanda** (On-Demand, On-Demand Instances, bajo demanda). *Concepto.* Instancias de EC2 que se pagan por segundo, sin compromiso.
+  - Usar cuando: La carga es corta, imprevisible o de prueba.
+  - No usar cuando: El uso es estable durante años; usa Savings Plans.
+  - Referencia: <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html>
+- **Instancias dedicadas** (Dedicated Instances, Dedicated Instance, instancia dedicada). *Concepto.* Instancias de EC2 en hardware dedicado a una sola cuenta, sin visibilidad ni control de la colocación.
+  - Usar cuando: Necesitas aislamiento físico de otras cuentas.
+  - No usar cuando: Tienes licencias por socket o núcleo; usa hosts dedicados.
+  - Referencia: <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-instance.html>
+- **Instancias reservadas** (instancia reservada, Reserved Instances, Reserved Instance, RI, Standard Reserved Instance, Convertible Reserved Instance). *Concepto.* Descuento de facturación a cambio de comprometerse 1 o 3 años con una configuración (tipo de instancia, Región, tenencia y plataforma). Clases Standard (más descuento, no se intercambian) y Convertible (se intercambian).
+  - Usar cuando: El uso de una configuración fija es estable.
+  - No usar cuando: La configuración puede cambiar; AWS recomienda Savings Plans.
+  - Referencia: <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html>
+- **Instancias Spot** (Spot, Spot Instances, instancia Spot). *Concepto.* Capacidad sobrante de EC2 a un precio muy inferior a bajo demanda; EC2 puede interrumpirlas con un aviso de dos minutos.
+  - Usar cuando: La carga es flexible e interrumpible, como lotes o análisis.
+  - No usar cuando: La carga no se puede cortar; usa bajo demanda o un compromiso.
+  - Referencia: <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html>
+- **Integrador de sistemas** (integradores de sistemas, system integrator, system integrators). *Concepto.* Socio que diseña, migra y gestiona soluciones para los clientes.
+  - Referencia: <https://aws.amazon.com/partners/>
 - **Internet gateway** (internet gateways). *Concepto.* Componente que conecta una VPC con internet.
   - Referencia: <https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html>
 - **AWS IoT Core** (IoT Core, AWS IoT). *Servicio.* Conecta los dispositivos IoT con la nube y con otros servicios de AWS.
@@ -378,7 +429,7 @@ Total: 168 términos.
 
 ## O
 
-- **Opciones de asistencia de AWS** (AWS Support, AWS re:Post, re:Post, AWS Professional Services, AWS Partner Network, AWS Managed Services). *Concepto.* AWS Support (planes de soporte), AWS re:Post, AWS Professional Services, AWS Partner Network y AWS Managed Services.
+- **Opciones de asistencia de AWS** (AWS Managed Services). *Concepto.* AWS Support (planes de soporte), AWS re:Post, AWS Professional Services, AWS Partner Network y AWS Managed Services.
   - Referencia: <https://aws.amazon.com/premiumsupport/>
 - **Amazon OpenSearch Service** (OpenSearch Service, OpenSearch). *Servicio.* Servicio gestionado para desplegar y escalar clústeres de OpenSearch, para búsqueda y análisis de registros.
   - Usar cuando: Necesitas buscar texto o analizar registros.
@@ -386,6 +437,10 @@ Total: 168 términos.
   - Referencia: <https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html>
 - **Optimización de costes** (cost optimization). *Concepto.* Pilar del Well-Architected sobre ofrecer valor de negocio al menor precio.
   - Referencia: <https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html>
+- **AWS Organizations** (Organizations, organización de AWS, cuenta de administración, cuentas miembro). *Servicio.* Servicio para gestionar varias cuentas de AWS en una organización, con una cuenta de administración y cuentas miembro.
+  - Usar cuando: Tienes varias cuentas y quieres gestionarlas y pagarlas juntas.
+  - No usar cuando: Tu cuenta está en el plan gratuito y quieres conservar los créditos; crear una organización la pasa al plan de pago.
+  - Referencia: <https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html>
 - **AWS Outposts** (Outposts). *Servicio.* Servicio gestionado que lleva la infraestructura, los servicios, las API y las herramientas de AWS a las instalaciones del cliente.
   - Usar cuando: Una carga debe quedarse en tus instalaciones pero quieres usar AWS.
   - No usar cuando: La carga puede ir a la nube; usa una Región de AWS.
@@ -393,6 +448,10 @@ Total: 168 términos.
 
 ## P
 
+- **AWS Partner Network** (APN, socio de AWS, socios de AWS, AWS Partners, AWS Partner). *Servicio.* Red de empresas socias de AWS - proveedores independientes de software (ISV), integradores de sistemas y consultoras. Los socios acceden a formación, eventos y programas.
+  - Usar cuando: Buscas una empresa que te ayude o un producto de un ISV.
+  - No usar cuando: Quieres comprar software ya hecho directamente; usa AWS Marketplace.
+  - Referencia: <https://aws.amazon.com/partners/>
 - **Política administrada** (políticas administradas, managed policy, política administrada por AWS, política administrada por el cliente, política en línea, inline policy). *Concepto.* Política de IAM independiente que se puede asignar a muchas identidades. Las administradas por AWS no se modifican; las administradas por el cliente (personalizadas) sí. Las políticas en línea pertenecen a una sola identidad.
   - Referencia: <https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html>
 - **Política de contraseñas** (password policy). *Concepto.* Reglas de complejidad y de rotación para las contraseñas de los usuarios de IAM de una cuenta. Sin política propia se aplica la de AWS por defecto.
@@ -401,14 +460,32 @@ Total: 168 términos.
   - Usar cuando: Quieres que una aplicación hable.
   - No usar cuando: Quieres pasar voz a texto; usa Amazon Transcribe.
   - Referencia: <https://docs.aws.amazon.com/polly/latest/dg/what-is.html>
+- **AWS Prescriptive Guidance** (Prescriptive Guidance). *Servicio.* Estrategias, guías y patrones de expertos de AWS para acelerar la adopción de la nube y la modernización.
+  - Usar cuando: Planificas una migración o una modernización.
+  - No usar cuando: Tienes una duda concreta; usa el Knowledge Center o re:Post.
+  - Referencia: <https://aws.amazon.com/prescriptive-guidance/>
+- **AWS Pricing Calculator** (Pricing Calculator, calculadora de precios). *Servicio.* Herramienta web gratuita para estimar el coste de una solución antes de construirla y exportar la estimación.
+  - Usar cuando: Quieres saber cuánto costará una arquitectura nueva.
+  - No usar cuando: Quieres ver el gasto real; usa AWS Cost Explorer.
+  - Referencia: <https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html>
+- **Private Marketplace**. *Servicio.* Función de AWS Marketplace que limita las compras de la organización a un catálogo de productos aprobados.
+  - Usar cuando: Quieres gobernar qué software se compra en Marketplace.
+  - No usar cuando: Quieres limitar el gasto en general; usa AWS Budgets.
+  - Referencia: <https://docs.aws.amazon.com/marketplace/latest/buyerguide/private-marketplace-current.html>
 - **AWS PrivateLink** (PrivateLink). *Servicio.* Conecta de forma privada una VPC con servicios y recursos como si estuvieran en la VPC, sin internet gateway, NAT, IP públicas ni VPN.
   - Usar cuando: Quieres consumir un servicio sin exponer el tráfico a internet.
   - No usar cuando: Quieres unir muchas redes entre sí; usa AWS Transit Gateway.
   - Referencia: <https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html>
 - **Privilegio mínimo** (least privilege, principio de privilegio mínimo). *Concepto.* Dar solo los permisos necesarios para una tarea. AWS recomienda empezar con políticas administradas por AWS y avanzar hacia políticas propias más restrictivas.
   - Referencia: <https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html>
+- **AWS Professional Services** (Professional Services). *Servicio.* Equipo de AWS que ayuda a diseñar, construir, migrar y gestionar cargas en AWS.
+  - Usar cuando: Afrontas un proyecto de transformación y quieres expertos de AWS.
+  - No usar cuando: Tienes una incidencia puntual; abre un caso de soporte.
+  - Referencia: <https://aws.amazon.com/professional-services/>
 - **Programas de cumplimiento de AWS** (AWS compliance, AWS Compliance Programs). *Concepto.* Certificaciones, atestaciones, leyes, regulaciones y marcos que AWS cumple, por país y por sector. Cada programa tiene su lista de servicios en el ámbito.
   - Referencia: <https://aws.amazon.com/compliance/programs/>
+- **Proveedor independiente de software** (ISV, independent software vendor, independent software vendors). *Concepto.* Empresa que crea software que funciona en AWS o con AWS y lo vende, a menudo en AWS Marketplace.
+  - Referencia: <https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html>
 
 ## Q
 
@@ -427,7 +504,11 @@ Total: 168 términos.
   - Usar cuando: Necesitas una base de datos relacional sin administrar el servidor ni el motor.
   - No usar cuando: Necesitas acceso al sistema operativo del servidor de base de datos; instala el motor en Amazon EC2.
   - Referencia: <https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html>
-- **Recursos de información de seguridad de AWS** (AWS Knowledge Center, Knowledge Center, AWS Security Center, AWS Security Blog). *Concepto.* AWS Knowledge Center (ahora en AWS re:Post) con respuestas a preguntas frecuentes, la página de seguridad de AWS (Security Center) con los boletines, y el AWS Security Blog con novedades y buenas prácticas.
+- **AWS re:Post** (re:Post, AWS Knowledge Center, Knowledge Center). *Servicio.* Comunidad de preguntas y respuestas de AWS; incluye el AWS Knowledge Center.
+  - Usar cuando: Tienes una duda técnica puntual.
+  - No usar cuando: Necesitas una respuesta con plazo; abre un caso con un plan de soporte de pago.
+  - Referencia: <https://aws.amazon.com/premiumsupport/>
+- **Recursos de información de seguridad de AWS** (AWS Security Center, AWS Security Blog). *Concepto.* AWS Knowledge Center (ahora en AWS re:Post) con respuestas a preguntas frecuentes, la página de seguridad de AWS (Security Center) con los boletines, y el AWS Security Blog con novedades y buenas prácticas.
   - Referencia: <https://aws.amazon.com/security/>
 - **Amazon Redshift** (Redshift). *Servicio.* Almacén de datos totalmente gestionado a escala de petabytes.
   - Usar cuando: Analizas grandes volúmenes históricos con SQL.
@@ -459,6 +540,12 @@ Total: 168 términos.
   - Usar cuando: Un producto SaaS cubre la necesidad y reduce mantenimiento y licencias.
   - No usar cuando: La aplicación es diferencial y no tiene equivalente; entonces, replatform o refactor.
   - Referencia: <https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html>
+- **Reservas de capacidad** (Capacity Reservations, Capacity Reservation, reserva de capacidad). *Concepto.* Reservan capacidad de EC2 en una zona de disponibilidad concreta para el tiempo que quieras.
+  - Usar cuando: Debes asegurar que habrá capacidad para un evento o una carga crítica.
+  - No usar cuando: Solo buscas descuento; usa Savings Plans.
+  - Referencia: <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html>
+- **Reserved Instance Marketplace**. *Concepto.* Mercado donde se venden y compran instancias reservadas Standard de terceros; las Convertible no se pueden vender ni comprar allí.
+  - Referencia: <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html>
 - **Retain**. *Técnica.* Estrategia de migración que deja la aplicación en su entorno de origen, de momento, por cumplimiento, riesgo, dependencias o falta de valor al migrarla.
   - Usar cuando: La aplicación no puede o no debe moverse todavía.
   - No usar cuando: La aplicación ya no aporta valor; entonces, retire.
@@ -488,6 +575,10 @@ Total: 168 términos.
   - Usar cuando: Necesitas un modelo propio entrenado con tus datos.
   - No usar cuando: Un servicio de IA ya hace la tarea, como traducir; usa ese servicio.
   - Referencia: <https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html>
+- **Savings Plans** (Savings Plan, Compute Savings Plans). *Concepto.* Compromiso de gasto en USD por hora durante 1 o 3 años a cambio de precios más bajos (hasta el 72 %). Los Compute Savings Plans valen para cualquier familia, tamaño, sistema operativo, tenencia y Región, y para Fargate y Lambda.
+  - Usar cuando: El uso de cómputo es estable, aunque cambies de tipo de instancia o de servicio.
+  - No usar cuando: La carga admite interrupciones; usa instancias Spot.
+  - Referencia: <https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html>
 - **AWS Schema Conversion Tool** (AWS SCT). *Servicio.* Herramienta que convierte el esquema de una base de datos de un motor a otro, por ejemplo de Oracle a PostgreSQL en Amazon RDS o Aurora.
   - Usar cuando: La migración cambia de motor de base de datos.
   - No usar cuando: Hay que mover y replicar los datos; eso lo hace AWS DMS.
@@ -540,6 +631,14 @@ Total: 168 términos.
   - Referencia: <https://docs.aws.amazon.com/storagegateway/latest/vgw/WhatIsStorageGateway.html>
 - **Subred** (subredes, subnet, subnets, subred pública, subred privada). *Concepto.* Rango de direcciones de una VPC en una sola zona de disponibilidad. Es pública si tiene ruta directa a un internet gateway y privada si no la tiene.
   - Referencia: <https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html>
+- **AWS Support** (planes de soporte, plan de soporte, Basic Support, AWS Business Support+, Business Support+, AWS Enterprise Support, Enterprise Support, AWS Unified Operations, Unified Operations, plan Basic). *Servicio.* Planes de soporte de AWS - Basic (incluido; cuenta, facturación y cuotas), Business Support+ (ingenieros 24x7, desde 29 USD al mes), Enterprise Support (con TAM) y Unified Operations. Developer, Business y Enterprise On-Ramp se retiran el 1-1-2027.
+  - Usar cuando: Necesitas ayuda de AWS con un problema técnico o de cuenta.
+  - No usar cuando: Quieres denunciar un abuso de recursos de AWS; usa el formulario de AWS Trust & Safety.
+  - Referencia: <https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html>
+- **AWS Support Center** (Support Center). *Servicio.* Página de la consola para abrir y seguir casos de soporte.
+  - Usar cuando: Quieres abrir un caso con AWS Support.
+  - No usar cuando: Quieres preguntar a la comunidad; usa AWS re:Post.
+  - Referencia: <https://docs.aws.amazon.com/awssupport/latest/user/getting-started.html>
 - **AWS Systems Manager Parameter Store** (Parameter Store, AWS Systems Manager, Systems Manager). *Servicio.* Almacén centralizado de AWS Systems Manager para datos de configuración con nombre (textos, identificadores, claves de licencia), que se pueden guardar cifrados.
   - Usar cuando: Quieres centralizar la configuración de tus aplicaciones.
   - No usar cuando: Necesitas rotar credenciales automáticamente; usa AWS Secrets Manager.
@@ -547,6 +646,8 @@ Total: 168 términos.
 
 ## T
 
+- **Technical Account Manager** (TAM). *Concepto.* Contacto técnico de AWS asignado al cliente; se incluye en Enterprise Support y Unified Operations.
+  - Referencia: <https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html>
 - **Amazon Textract** (Textract). *Servicio.* Detecta y analiza el texto y los datos de documentos.
   - Usar cuando: Quieres extraer datos de facturas o formularios.
   - No usar cuando: Quieres analizar fotos y vídeos; usa Amazon Rekognition.
@@ -561,6 +662,8 @@ Total: 168 términos.
   - Usar cuando: Quieres transcribir llamadas o vídeos.
   - No usar cuando: Quieres convertir texto en voz; usa Amazon Polly.
   - Referencia: <https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html>
+- **Transferencia de datos** (data transfer, transferencia de datos de salida). *Concepto.* Movimiento de datos que AWS cobra según el destino - la entrada desde internet no se cobra; la salida a internet sí (100 GB al mes gratis), igual que el tráfico entre Regiones y entre zonas.
+  - Referencia: <https://aws.amazon.com/ec2/pricing/on-demand/>
 - **AWS Transform**. *Servicio.* Servicio que acelera la migración y la modernización de infraestructura, aplicaciones y código con IA agéntica. AWS lo indica como alternativa a Migration Hub y Application Discovery Service.
   - Usar cuando: Eres cliente nuevo y planificas una migración o modernización.
   - No usar cuando: Solo necesitas replicar una base de datos; entonces, AWS DMS.
@@ -577,6 +680,8 @@ Total: 168 términos.
   - Usar cuando: Necesitas traducir contenido o aplicaciones.
   - No usar cuando: Quieres extraer texto de documentos escaneados; usa Amazon Textract.
   - Referencia: <https://docs.aws.amazon.com/translate/latest/dg/what-is.html>
+- **AWS Trust & Safety** (Trust & Safety, equipo Trust & Safety, AWS Trust and Safety). *Concepto.* Equipo de AWS que investiga el uso indebido de recursos de AWS (spam, contenido inapropiado, tráfico abusivo, derechos de autor). Se le informa con el formulario de abusos.
+  - Referencia: <https://aws.amazon.com/contact-us/report-abuse/>
 - **AWS Trusted Advisor** (Trusted Advisor). *Servicio.* Inspecciona el entorno y recomienda mejoras en seis categorías - optimización de costes, rendimiento, seguridad, tolerancia a fallos, límites de servicio y excelencia operativa. El alcance depende del plan de soporte.
   - Usar cuando: Quieres una revisión de buenas prácticas de toda la cuenta.
   - No usar cuando: Quieres buscar vulnerabilidades en el software de tus cargas; usa Amazon Inspector.

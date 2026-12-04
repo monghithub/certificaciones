@@ -565,7 +565,7 @@ Para **alertas de supervisión**, una alarma de Amazon CloudWatch envía la noti
 
 | Opción | Qué ofrece |
 |---|---|
-| **AWS Support** (planes de soporte) | Soporte técnico de AWS según el plan; el plan Basic incluye respuestas sobre cuenta y facturación. Se estudia en el módulo 04 ([fuente](https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html)) |
+| **AWS Support** (planes de soporte) | Soporte técnico de AWS según el plan; el plan Basic incluye respuestas sobre cuenta y facturación. Se estudia en el [módulo 04](../04-facturacion-soporte/README.md#planes-de-soporte) ([fuente](https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html)) |
 | **AWS re:Post** | Comunidad de preguntas y respuestas y Knowledge Center ([re:Post](https://repost.aws/)) |
 | **AWS Professional Services** | Equipo de expertos de AWS que ayuda en proyectos de transformación ([página](https://aws.amazon.com/professional-services/)) |
 | **AWS Partner Network** | Empresas socias de AWS (consultoras e integradores) ([página](https://aws.amazon.com/partners/)) |

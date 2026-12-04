@@ -484,7 +484,7 @@ El alcance depende del plan de soporte: con el plan Basic se accede a todas las 
 
 **Trampa típica.** Confundir Trusted Advisor (recomendaciones de buenas prácticas, también de coste) con Amazon Inspector (vulnerabilidades del software de las cargas).
 
-> ⚠️ Los planes de soporte cambian el 1 de enero de 2027: AWS retira Developer, Business y Enterprise On-Ramp ([aviso](https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html)). Lo que dé cada plan en Trusted Advisor se revisa en el módulo 04.
+> ⚠️ Los planes de soporte cambian el 1 de enero de 2027: AWS retira Developer, Business y Enterprise On-Ramp ([aviso](https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html)). Lo que da cada plan en Trusted Advisor se explica en el [módulo 04](../04-facturacion-soporte/README.md#trusted-advisor-y-aws-health).
 
 ## Puntos clave para el examen
 

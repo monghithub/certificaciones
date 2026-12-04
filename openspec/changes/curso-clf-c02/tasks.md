@@ -17,8 +17,8 @@
 
 ## 4. Etapa 4: módulo 04 (Billing, Pricing, and Support)
 
-- [ ] 4.1 Teoría, servicios, trampas, bancos, glosario y laboratorio documentado
-- [ ] 4.2 Validación
+- [x] 4.1 Teoría, servicios, trampas, bancos, glosario y laboratorio documentado
+- [x] 4.2 Validación
 
 ## 5. Etapa 5: simulacro y cierre
 

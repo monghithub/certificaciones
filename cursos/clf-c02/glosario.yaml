@@ -855,8 +855,6 @@
 - id: recursos-de-seguridad
   termino: Recursos de información de seguridad de AWS
   alias:
-  - AWS Knowledge Center
-  - Knowledge Center
   - AWS Security Center
   - AWS Security Blog
   categoria: concepto
@@ -1557,11 +1555,6 @@
 - id: opciones-de-soporte
   termino: Opciones de asistencia de AWS
   alias:
-  - AWS Support
-  - AWS re:Post
-  - re:Post
-  - AWS Professional Services
-  - AWS Partner Network
   - AWS Managed Services
   categoria: concepto
   definicion: AWS Support (planes de soporte), AWS re:Post, AWS Professional Services, AWS Partner Network y AWS Managed Services.
@@ -1661,3 +1654,324 @@
   usar_cuando: Tienes dispositivos que envían datos o reciben órdenes.
   no_usar_cuando: Solo procesas flujos de datos ya recibidos; usa Amazon Kinesis.
   referencia: https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html
+# Módulo 04: facturación, precios y soporte.
+- id: instancias-bajo-demanda
+  termino: Instancias bajo demanda
+  alias:
+  - On-Demand
+  - On-Demand Instances
+  - bajo demanda
+  categoria: concepto
+  definicion: Instancias de EC2 que se pagan por segundo, sin compromiso.
+  usar_cuando: La carga es corta, imprevisible o de prueba.
+  no_usar_cuando: El uso es estable durante años; usa Savings Plans.
+  referencia: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html
+- id: savings-plans
+  termino: Savings Plans
+  alias:
+  - Savings Plan
+  - Compute Savings Plans
+  categoria: concepto
+  definicion: Compromiso de gasto en USD por hora durante 1 o 3 años a cambio de precios más bajos (hasta el 72 %). Los Compute
+    Savings Plans valen para cualquier familia, tamaño, sistema operativo, tenencia y Región, y para Fargate y Lambda.
+  usar_cuando: El uso de cómputo es estable, aunque cambies de tipo de instancia o de servicio.
+  no_usar_cuando: La carga admite interrupciones; usa instancias Spot.
+  referencia: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html
+- id: instancias-reservadas
+  termino: Instancias reservadas
+  alias:
+  - instancia reservada
+  - Reserved Instances
+  - Reserved Instance
+  - RI
+  - Standard Reserved Instance
+  - Convertible Reserved Instance
+  categoria: concepto
+  definicion: Descuento de facturación a cambio de comprometerse 1 o 3 años con una configuración (tipo de instancia, Región,
+    tenencia y plataforma). Clases Standard (más descuento, no se intercambian) y Convertible (se intercambian).
+  usar_cuando: El uso de una configuración fija es estable.
+  no_usar_cuando: La configuración puede cambiar; AWS recomienda Savings Plans.
+  referencia: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html
+- id: instancias-spot
+  termino: Instancias Spot
+  alias:
+  - Spot
+  - Spot Instances
+  - instancia Spot
+  categoria: concepto
+  definicion: Capacidad sobrante de EC2 a un precio muy inferior a bajo demanda; EC2 puede interrumpirlas con un aviso de
+    dos minutos.
+  usar_cuando: La carga es flexible e interrumpible, como lotes o análisis.
+  no_usar_cuando: La carga no se puede cortar; usa bajo demanda o un compromiso.
+  referencia: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html
+- id: hosts-dedicados
+  termino: Hosts dedicados
+  alias:
+  - Dedicated Hosts
+  - Dedicated Host
+  - host dedicado
+  categoria: concepto
+  definicion: Servidor físico de EC2 dedicado a ti, con control de la colocación de instancias y soporte para licencias por
+    socket, núcleo o máquina virtual.
+  usar_cuando: Tienes licencias ligadas al hardware o necesitas controlar el servidor.
+  no_usar_cuando: Solo necesitas aislamiento físico; usa instancias dedicadas.
+  referencia: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html
+- id: instancias-dedicadas
+  termino: Instancias dedicadas
+  alias:
+  - Dedicated Instances
+  - Dedicated Instance
+  - instancia dedicada
+  categoria: concepto
+  definicion: Instancias de EC2 en hardware dedicado a una sola cuenta, sin visibilidad ni control de la colocación.
+  usar_cuando: Necesitas aislamiento físico de otras cuentas.
+  no_usar_cuando: Tienes licencias por socket o núcleo; usa hosts dedicados.
+  referencia: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-instance.html
+- id: reservas-de-capacidad
+  termino: Reservas de capacidad
+  alias:
+  - Capacity Reservations
+  - Capacity Reservation
+  - reserva de capacidad
+  categoria: concepto
+  definicion: Reservan capacidad de EC2 en una zona de disponibilidad concreta para el tiempo que quieras.
+  usar_cuando: Debes asegurar que habrá capacidad para un evento o una carga crítica.
+  no_usar_cuando: Solo buscas descuento; usa Savings Plans.
+  referencia: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html
+- id: reserved-instance-marketplace
+  termino: Reserved Instance Marketplace
+  categoria: concepto
+  definicion: Mercado donde se venden y compran instancias reservadas Standard de terceros; las Convertible no se pueden vender
+    ni comprar allí.
+  referencia: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html
+- id: transferencia-de-datos
+  termino: Transferencia de datos
+  alias:
+  - data transfer
+  - transferencia de datos de salida
+  categoria: concepto
+  definicion: Movimiento de datos que AWS cobra según el destino - la entrada desde internet no se cobra; la salida a internet
+    sí (100 GB al mes gratis), igual que el tráfico entre Regiones y entre zonas.
+  referencia: https://aws.amazon.com/ec2/pricing/on-demand/
+- id: aws-budgets
+  termino: AWS Budgets
+  alias:
+  - Budgets
+  - presupuesto de AWS Budgets
+  categoria: servicio
+  definicion: Presupuestos de coste, uso, utilización y cobertura de reservas y Savings Plans, con avisos por correo o Amazon
+    SNS y acciones opcionales.
+  usar_cuando: Quieres un aviso, o una acción, si el gasto supera un umbral.
+  no_usar_cuando: Quieres analizar a fondo el gasto pasado; usa AWS Cost Explorer.
+  icono: aws/Arch_AWS-Budgets_48.svg
+  referencia: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
+- id: aws-cost-explorer
+  termino: AWS Cost Explorer
+  alias:
+  - Cost Explorer
+  categoria: servicio
+  definicion: Herramienta para ver y analizar el coste y el uso, con 13 meses de histórico, previsión y recomendaciones de
+    Savings Plans.
+  usar_cuando: Quieres entender en qué se va el gasto.
+  no_usar_cuando: Quieres estimar algo que aún no existe; usa AWS Pricing Calculator.
+  icono: aws/Arch_AWS-Cost-Explorer_48.svg
+  referencia: https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html
+- id: aws-pricing-calculator
+  termino: AWS Pricing Calculator
+  alias:
+  - Pricing Calculator
+  - calculadora de precios
+  categoria: servicio
+  definicion: Herramienta web gratuita para estimar el coste de una solución antes de construirla y exportar la estimación.
+  usar_cuando: Quieres saber cuánto costará una arquitectura nueva.
+  no_usar_cuando: Quieres ver el gasto real; usa AWS Cost Explorer.
+  referencia: https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html
+- id: aws-organizations
+  termino: AWS Organizations
+  alias:
+  - Organizations
+  - organización de AWS
+  - cuenta de administración
+  - cuentas miembro
+  categoria: servicio
+  definicion: Servicio para gestionar varias cuentas de AWS en una organización, con una cuenta de administración y cuentas
+    miembro.
+  usar_cuando: Tienes varias cuentas y quieres gestionarlas y pagarlas juntas.
+  no_usar_cuando: Tu cuenta está en el plan gratuito y quieres conservar los créditos; crear una organización la pasa al plan
+    de pago.
+  referencia: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html
+- id: facturacion-consolidada
+  termino: Facturación consolidada
+  alias:
+  - consolidated billing
+  categoria: concepto
+  definicion: Función de AWS Organizations - la cuenta de administración paga los cargos de las cuentas miembro en una sola
+    factura, con uso combinado para descuentos por volumen y sin coste adicional.
+  referencia: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html
+- id: etiquetas-de-asignacion-de-costes
+  termino: Etiquetas de asignación de costes
+  alias:
+  - etiqueta de asignación de costes
+  - cost allocation tags
+  - etiquetas definidas por el usuario
+  - etiquetas generadas por AWS
+  categoria: concepto
+  definicion: Etiquetas (clave y valor) que, una vez activadas, agrupan el gasto en Cost Explorer y en los informes. Pueden
+    ser generadas por AWS o definidas por el usuario.
+  referencia: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html
+- id: aws-cur
+  termino: AWS Cost and Usage Reports
+  alias:
+  - Cost and Usage Report
+  - CUR
+  categoria: servicio
+  definicion: El conjunto de datos de coste y uso más completo, entregado en un bucket de S3 por hora, día o mes y desglosado
+    por producto, recurso o etiqueta.
+  usar_cuando: Necesitas el detalle completo de la factura para analizarlo con Athena o Redshift.
+  no_usar_cuando: Solo quieres ver el gasto en gráficos; usa AWS Cost Explorer.
+  referencia: https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html
+- id: aws-data-exports
+  termino: AWS Data Exports
+  alias:
+  - Data Exports
+  - CUR 2.0
+  categoria: servicio
+  definicion: Crea exportaciones de datos de facturación y gestión de costes, incluido el formato CUR 2.0.
+  usar_cuando: Quieres exportar datos de coste con las columnas que elijas.
+  no_usar_cuando: Solo quieres ver el gasto; usa AWS Cost Explorer.
+  referencia: https://docs.aws.amazon.com/cur/latest/userguide/what-is-data-exports.html
+- id: aws-support
+  termino: AWS Support
+  alias:
+  - planes de soporte
+  - plan de soporte
+  - Basic Support
+  - AWS Business Support+
+  - Business Support+
+  - AWS Enterprise Support
+  - Enterprise Support
+  - AWS Unified Operations
+  - Unified Operations
+  - plan Basic
+  categoria: servicio
+  definicion: Planes de soporte de AWS - Basic (incluido; cuenta, facturación y cuotas), Business Support+ (ingenieros 24x7,
+    desde 29 USD al mes), Enterprise Support (con TAM) y Unified Operations. Developer, Business y Enterprise On-Ramp se retiran
+    el 1-1-2027.
+  usar_cuando: Necesitas ayuda de AWS con un problema técnico o de cuenta.
+  no_usar_cuando: Quieres denunciar un abuso de recursos de AWS; usa el formulario de AWS Trust & Safety.
+  referencia: https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html
+- id: tam
+  termino: Technical Account Manager
+  alias:
+  - TAM
+  categoria: concepto
+  definicion: Contacto técnico de AWS asignado al cliente; se incluye en Enterprise Support y Unified Operations.
+  referencia: https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html
+- id: aws-support-center
+  termino: AWS Support Center
+  alias:
+  - Support Center
+  categoria: servicio
+  definicion: Página de la consola para abrir y seguir casos de soporte.
+  usar_cuando: Quieres abrir un caso con AWS Support.
+  no_usar_cuando: Quieres preguntar a la comunidad; usa AWS re:Post.
+  referencia: https://docs.aws.amazon.com/awssupport/latest/user/getting-started.html
+- id: aws-health
+  termino: AWS Health Dashboard
+  alias:
+  - AWS Health
+  - Health Dashboard
+  - AWS Health API
+  categoria: servicio
+  definicion: Muestra los eventos de AWS que pueden afectar a tus recursos y servicios; es gratis para todos los clientes.
+    La AWS Health API, para integrarlos con otros sistemas, requiere Business Support+, Enterprise Support o Unified Operations.
+  usar_cuando: Quieres saber si una incidencia o un mantenimiento de AWS te afecta.
+  no_usar_cuando: Quieres las métricas de tus propios recursos; usa Amazon CloudWatch.
+  referencia: https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html
+- id: trust-and-safety
+  termino: AWS Trust & Safety
+  alias:
+  - Trust & Safety
+  - equipo Trust & Safety
+  - AWS Trust and Safety
+  categoria: concepto
+  definicion: Equipo de AWS que investiga el uso indebido de recursos de AWS (spam, contenido inapropiado, tráfico abusivo,
+    derechos de autor). Se le informa con el formulario de abusos.
+  referencia: https://aws.amazon.com/contact-us/report-abuse/
+- id: aws-repost
+  termino: AWS re:Post
+  alias:
+  - re:Post
+  - AWS Knowledge Center
+  - Knowledge Center
+  categoria: servicio
+  definicion: Comunidad de preguntas y respuestas de AWS; incluye el AWS Knowledge Center.
+  usar_cuando: Tienes una duda técnica puntual.
+  no_usar_cuando: Necesitas una respuesta con plazo; abre un caso con un plan de soporte de pago.
+  referencia: https://aws.amazon.com/premiumsupport/
+- id: prescriptive-guidance
+  termino: AWS Prescriptive Guidance
+  alias:
+  - Prescriptive Guidance
+  categoria: servicio
+  definicion: Estrategias, guías y patrones de expertos de AWS para acelerar la adopción de la nube y la modernización.
+  usar_cuando: Planificas una migración o una modernización.
+  no_usar_cuando: Tienes una duda concreta; usa el Knowledge Center o re:Post.
+  referencia: https://aws.amazon.com/prescriptive-guidance/
+- id: aws-professional-services
+  termino: AWS Professional Services
+  alias:
+  - Professional Services
+  categoria: servicio
+  definicion: Equipo de AWS que ayuda a diseñar, construir, migrar y gestionar cargas en AWS.
+  usar_cuando: Afrontas un proyecto de transformación y quieres expertos de AWS.
+  no_usar_cuando: Tienes una incidencia puntual; abre un caso de soporte.
+  referencia: https://aws.amazon.com/professional-services/
+- id: arquitectos-de-soluciones
+  termino: Arquitectos de soluciones de AWS
+  alias:
+  - arquitecto de soluciones
+  - solutions architects
+  - solutions architect
+  categoria: concepto
+  definicion: Expertos de AWS que asesoran sobre cómo diseñar soluciones en AWS.
+  referencia: https://aws.amazon.com/contact-us/
+- id: aws-partner-network
+  termino: AWS Partner Network
+  alias:
+  - APN
+  - socio de AWS
+  - socios de AWS
+  - AWS Partners
+  - AWS Partner
+  categoria: servicio
+  definicion: Red de empresas socias de AWS - proveedores independientes de software (ISV), integradores de sistemas y consultoras.
+    Los socios acceden a formación, eventos y programas.
+  usar_cuando: Buscas una empresa que te ayude o un producto de un ISV.
+  no_usar_cuando: Quieres comprar software ya hecho directamente; usa AWS Marketplace.
+  referencia: https://aws.amazon.com/partners/
+- id: isv
+  termino: Proveedor independiente de software
+  alias:
+  - ISV
+  - independent software vendor
+  - independent software vendors
+  categoria: concepto
+  definicion: Empresa que crea software que funciona en AWS o con AWS y lo vende, a menudo en AWS Marketplace.
+  referencia: https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html
+- id: integrador-de-sistemas
+  termino: Integrador de sistemas
+  alias:
+  - integradores de sistemas
+  - system integrator
+  - system integrators
+  categoria: concepto
+  definicion: Socio que diseña, migra y gestiona soluciones para los clientes.
+  referencia: https://aws.amazon.com/partners/
+- id: private-marketplace
+  termino: Private Marketplace
+  categoria: servicio
+  definicion: Función de AWS Marketplace que limita las compras de la organización a un catálogo de productos aprobados.
+  usar_cuando: Quieres gobernar qué software se compra en Marketplace.
+  no_usar_cuando: Quieres limitar el gasto en general; usa AWS Budgets.
+  referencia: https://docs.aws.amazon.com/marketplace/latest/buyerguide/private-marketplace-current.html
