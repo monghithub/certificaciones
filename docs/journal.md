@@ -919,3 +919,12 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Bancos:** se rehacen enteros (117 de examen y 116 de repaso), porque las explicaciones eran de una línea y los distractores no eran plausibles. Se generan con un script de apoyo que reparte las posiciones de la correcta.
 - **Simulacro:** Microsoft no publica el número de preguntas ni los tipos. Decisión: 50 preguntas (punto medio de 40–60), 45 minutos y los cuatro tipos de la consola (ordenación ≈ «construir una lista», emparejamiento ≈ «arrastrar y soltar»). Banco rotatorio de 85 preguntas inéditas que cubre los 29 objetivos.
 - **Pendiente:** ejecutar el laboratorio (no se ejecuta al redactar, por decisión del responsable).
+
+### «Google Cloud Generative AI Leader»: revisión y curso completo
+
+- **Petición:** «completa los cursos incompletos» (2026-12-04). El curso tenía 4 módulos con 61 preguntas de examen, 36 de repaso y sin simulacro.
+- **Revisión:** la teoría se contrastó con la guía del examen, la guía de estudio, la página de la certificación y la documentación de Google Cloud el 2026-12-04. Los productos se nombran como hoy (Gemini Enterprise Agent Platform, antes Vertex AI; Agent Search, antes Vertex AI Search), con el nombre antiguo al lado porque la guía del examen aún lo usa. La guía repite los objetivos 1.1.7–1.1.9 como 1.2.1–1.2.3: se tratan una vez y el banco cubre los seis identificadores.
+- **Investiga tú:** AI Hypercomputer, Gemini Advanced, la API de Gemini Notebook, el valor por defecto de los filtros de seguridad (dos páginas oficiales se contradicen) y la relación entre Security Command Center y Model Armor.
+- **Bancos:** se rehacen enteros (244 de examen y 244 de repaso, 4 de cada por objetivo) con el mismo script de apoyo que AI-901. `workspace.google.com` se añade a las fuentes oficiales para citar la política de datos de Gemini en Workspace.
+- **Simulacro:** la página oficial dice 90 minutos y entre 50 y 60 preguntas de opción múltiple. Decisión: 55 preguntas y solo opción múltiple (`examen.tipos`). Banco rotatorio de 89 preguntas inéditas que cubre los 61 objetivos; cuotas por intento D1 17, D2 19, D3 11 y D4 8.
+- **Pendiente:** el curso no tiene laboratorio. Queda por decidir si conviene uno, con las pruebas gratuitas de AI Studio, para un examen de perfil de negocio.
