@@ -63,7 +63,7 @@ Usuarios (nombre de usuario, nombre, rol, hash argon2 de la contraseña, fecha d
 
 ## Seguridad
 
-Contraseñas con argon2; cookie de sesión `HttpOnly` y `SameSite=Lax` (`Secure` con `COOKIE_SECURE=true`); token CSRF en todas las peticiones que modifican datos; bloqueo de 5 minutos tras 5 fallos seguidos por usuario o por IP (en memoria, por proceso); mensaje de error genérico en el login; cabeceras CSP, `X-Frame-Options` y `X-Content-Type-Options`; Markdown renderizado sin HTML crudo; contenedor sin root, sistema de ficheros de solo lectura y sin capacidades. Una cuenta desactivada pierde la sesión en su siguiente petición. Contraseñas: mínimo 10 caracteres por defecto (configurable con `PASSWORD_MIN_LENGTH`).
+Contraseñas con argon2; cookie de sesión `HttpOnly` y `SameSite=Lax` (`Secure` con `COOKIE_SECURE=true`); token CSRF en todas las peticiones que modifican datos; bloqueo de 5 minutos tras 5 fallos seguidos por usuario o por IP (en memoria, por proceso); mensaje de error genérico en el login; cabeceras CSP, `X-Frame-Options` y `X-Content-Type-Options`; Markdown renderizado sin HTML crudo; contenedor sin root, sistema de ficheros de solo lectura y sin capacidades. Una cuenta desactivada pierde la sesión en su siguiente petición. Cambiar la contraseña cierra las demás sesiones del usuario, y restablecerla desde la administración las cierra todas: la cookie guarda una versión de sesión que se comprueba en cada petición. Contraseñas: mínimo 10 caracteres por defecto (configurable con `PASSWORD_MIN_LENGTH`).
 
 El bloqueo por usuario permite que un tercero bloquee temporalmente una cuenta a base de intentos fallidos; se acepta por simplicidad en un grupo de estudio reducido.
 

@@ -3,7 +3,6 @@ import hmac
 import re
 import secrets
 import time
-from collections import defaultdict
 
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerifyMismatchError
@@ -51,19 +50,25 @@ class LimitadorLogin:
         self.max = max_intentos
         self.bloqueo = bloqueo_segundos
         self.reloj = reloj
-        self._fallos: dict[str, list[float]] = defaultdict(list)
+        self._fallos: dict[str, list[float]] = {}
 
-    def _vigentes(self, clave):
+    def _vigentes(self, clave) -> list[float]:
+        """Fallos aún dentro del periodo de bloqueo. Las claves sin fallos vigentes se borran: el diccionario no crece
+        con cada nombre de usuario que se intenta."""
         limite = self.reloj() - self.bloqueo
-        self._fallos[clave] = [t for t in self._fallos[clave] if t > limite]
-        return self._fallos[clave]
+        vigentes = [t for t in self._fallos.get(clave, ()) if t > limite]
+        if vigentes:
+            self._fallos[clave] = vigentes
+        else:
+            self._fallos.pop(clave, None)
+        return vigentes
 
     def bloqueado(self, *claves: str) -> bool:
         return any(len(self._vigentes(c)) >= self.max for c in claves)
 
     def fallo(self, *claves: str):
         for c in claves:
-            self._vigentes(c).append(self.reloj())
+            self._fallos[c] = self._vigentes(c) + [self.reloj()]
 
     def exito(self, clave: str):
         self._fallos.pop(clave, None)

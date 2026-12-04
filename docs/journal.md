@@ -1021,3 +1021,12 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Prueba en navegador** (Chrome sin interfaz, consola local con CLF-C02 y un historial de prueba): «Para hoy», «Qué estudiar ahora», la búsqueda, la marca y la revisión del simulacro, el tema oscuro y el ancho de móvil, sin errores en la consola del navegador.
 - **Incidencia:** al comprobar el cronómetro, un `git stash` mal encadenado aplicó los cambios sin confirmar sobre `main` y, al limpiarlo, se borraron los tres ficheros nuevos de la búsqueda, que no estaban en el stash. Se volvieron a escribir desde la sesión y se repitieron las pruebas. `main` no llegó a tener ningún commit.
 - **Pendiente:** revisión del responsable y fusión.
+
+### Consola: revisión del código servido
+
+- **Qué se hizo:** revisión de `app/`, la imagen y el despliegue a petición del responsable, con cada fallo reproducido en una prueba antes de corregirlo. Rama `fix/revision-consola`.
+- **Corregido:** sesiones que seguían valiendo tras cambiar o restablecer la contraseña (columna `usuario.sesion_version`, migración 0007), redirección a `//otro-dominio` al caducar un formulario, duración falsa de un simulacro entregado tarde, JSON de FastAPI ante un formulario no válido, errores 500 por envíos simultáneos, día del repaso espaciado en UTC y claves vacías en el limitador de acceso.
+- **Hallazgo durante la corrección:** deshacer una migración que reconstruye una tabla con `batch_alter_table` borraba en cascada sus filas dependientes, porque la consola activa las claves ajenas de SQLite. Pasaba ya con la 0006 (respuestas de los intentos). Las bajadas de la 0006 y la 0007 usan ahora `ALTER TABLE … DROP COLUMN`, sin reconstruir la tabla. El despliegue de atlas no deshace migraciones (restaura la copia), así que no llegó a afectar a datos reales.
+- **Decisiones:** cerrar sesión no invalida las demás sesiones (sería cerrar en todos los dispositivos); `tzdata` entra en las dependencias para que la imagen tenga la zona `Europe/Madrid`.
+- **Pendiente:** comprobar en atlas que `FORWARDED_ALLOW_IPS` tiene la subred de la red `proxy`, para que el límite de intentos use la IP real del cliente.
+

@@ -18,5 +18,6 @@ def upgrade():
 
 
 def downgrade():
-    with op.batch_alter_table("intento") as t:
-        t.drop_column("marcadas")
+    # Sin reconstruir la tabla: en SQLite, con las claves ajenas activas, borrarla para recrearla eliminaría en cascada
+    # las filas que dependen de ella. ALTER TABLE … DROP COLUMN existe desde SQLite 3.35.
+    op.execute("ALTER TABLE intento DROP COLUMN marcadas")

@@ -1,13 +1,14 @@
 """Consultas de progreso y estadísticas por usuario."""
 import random
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
 
 from .catalogo import Catalogo
 from .content import Contenido
-from .models import Intento, IntentoRespuesta, Matricula, ProgresoLectura, Usuario, ahora
+from .models import Intento, IntentoRespuesta, Matricula, ProgresoLectura, Usuario
 
 # func.sum sobre una columna Boolean devolvería un bool; se suma un entero explícito.
 SUMA_ACIERTOS = func.sum(case((IntentoRespuesta.correcta.is_(True), 1), else_=0))
@@ -72,6 +73,22 @@ def falladas(db: Session, uid: int, contenido: Contenido) -> list[str]:
 
 # Repaso espaciado (sistema de cajas de Leitner): días hasta el siguiente repaso según la caja.
 INTERVALOS = {1: 1, 2: 3, 3: 7, 4: 15, 5: 30}
+# Los días del repaso son los de España: las fechas se guardan en UTC y el día cambiaría a la 01:00 o las 02:00.
+try:
+    ZONA = ZoneInfo("Europe/Madrid")
+except ZoneInfoNotFoundError:  # sin base de zonas horarias (la imagen instala tzdata): se queda en UTC
+    ZONA = timezone.utc
+
+
+def dia_local(ts) -> date:
+    """Día en España de una fecha guardada en UTC sin zona (SQLite puede devolverla como texto)."""
+    if not isinstance(ts, datetime):
+        ts = datetime.fromisoformat(str(ts))
+    return ts.replace(tzinfo=timezone.utc).astimezone(ZONA).date()
+
+
+def hoy_local() -> date:
+    return datetime.now(ZONA).date()
 
 
 def calendario(db: Session, uid: int, contenido: Contenido) -> dict[str, tuple[int, date]]:
@@ -90,7 +107,7 @@ def calendario(db: Session, uid: int, contenido: Contenido) -> dict[str, tuple[i
         p = contenido.preguntas.get(pid)
         if not p or p["modulo"] == simulacro:
             continue
-        d = ts.date() if hasattr(ts, "date") else date.fromisoformat(str(ts)[:10])
+        d = dia_local(ts)
         if dia.get(pid) == d:
             continue
         dia[pid] = d
@@ -101,7 +118,7 @@ def calendario(db: Session, uid: int, contenido: Contenido) -> dict[str, tuple[i
 
 def para_hoy(db: Session, uid: int, contenido: Contenido, hoy: date | None = None) -> tuple[list[str], date | None]:
     """Preguntas cuyo repaso toca hoy o antes (las más atrasadas primero) y, si no hay, la fecha del siguiente."""
-    hoy = hoy or ahora().date()
+    hoy = hoy or hoy_local()
     cal = calendario(db, uid, contenido)
     pendientes = sorted((f, pid) for pid, (_, f) in cal.items() if f <= hoy)
     siguiente = min((f for _, f in cal.values() if f > hoy), default=None)

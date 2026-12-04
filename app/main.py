@@ -4,7 +4,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from fastapi import FastAPI, Request
-from fastapi.responses import RedirectResponse
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -94,9 +95,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                           error="El formulario había caducado (la sesión expiró o se usó otra pestaña). Vuelve a introducir tus datos.")
         flash(request, "El formulario había caducado y no se ha enviado. Vuelve a intentarlo.", "error")
         origen = urlsplit(request.headers.get("referer", ""))
-        mismo_sitio = origen.netloc == request.url.netloc and origen.path.startswith("/")
+        # «//otro» o «/\otro» serían otro dominio para el navegador: solo rutas propias.
+        mismo_sitio = (origen.netloc == request.url.netloc and origen.path.startswith("/")
+                       and not origen.path.startswith("//") and "\\" not in origen.path)
         destino = origen.path + (f"?{origen.query}" if origen.query else "") if mismo_sitio else "/"
         return RedirectResponse(destino, 303)
+
+    @app.exception_handler(RequestValidationError)
+    async def _validacion(request: Request, exc: RequestValidationError):
+        """Formulario o parámetro no válido (p. ej., un número que no lo es): página de error, no el JSON de FastAPI."""
+        if request.url.path.startswith("/api/"):
+            return JSONResponse({"detail": "Solicitud no válida"}, 400)
+        return render(request, "error.html", 400, codigo=400, mensaje="Solicitud no válida.")
 
     @app.exception_handler(StarletteHTTPException)
     async def _http(request: Request, exc: StarletteHTTPException):

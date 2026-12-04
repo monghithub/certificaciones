@@ -3,6 +3,7 @@ import json
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import FileResponse, RedirectResponse
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from curso.autores import ruta_foto
@@ -36,12 +37,20 @@ def datos_json(datos: dict) -> str:
 
 
 def _fila(db: Session, uid: int, curso: str, modulo: str, seccion: str) -> ProgresoLectura:
-    fila = db.execute(select(ProgresoLectura).where(
-        ProgresoLectura.usuario_id == uid, ProgresoLectura.curso == curso, ProgresoLectura.modulo == modulo,
-        ProgresoLectura.seccion == seccion)).scalar_one_or_none()
+    """Fila de progreso de la sección, creada si no existe. Si otra petición simultánea la crea antes, se usa esa."""
+    def buscar():
+        return db.execute(select(ProgresoLectura).where(
+            ProgresoLectura.usuario_id == uid, ProgresoLectura.curso == curso, ProgresoLectura.modulo == modulo,
+            ProgresoLectura.seccion == seccion)).scalar_one_or_none()
+
+    fila = buscar()
     if not fila:
-        fila = ProgresoLectura(usuario_id=uid, curso=curso, modulo=modulo, seccion=seccion, completada=False)
-        db.add(fila)
+        try:
+            with db.begin_nested():
+                fila = ProgresoLectura(usuario_id=uid, curso=curso, modulo=modulo, seccion=seccion, completada=False)
+                db.add(fila)
+        except IntegrityError:
+            fila = buscar()
     return fila
 
 

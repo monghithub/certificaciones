@@ -41,20 +41,29 @@ def usuario_acceso_libre(request: Request, db: Session) -> Usuario | None:
     return usuario
 
 
+def abrir_sesion(request: Request, usuario: Usuario):
+    """Sesión nueva para el usuario: conserva solo el token CSRF y guarda su versión de sesión."""
+    csrf = request.session.get("csrf")
+    request.session.clear()
+    request.session["uid"] = usuario.id
+    request.session["sv"] = usuario.sesion_version or 0
+    if csrf:
+        request.session["csrf"] = csrf
+
+
 def usuario_sin_forzar(request: Request, db: Session = Depends(get_db)) -> Usuario:
     uid = request.session.get("uid")
     usuario = db.get(Usuario, uid) if uid else None
+    # Una cookie de antes del último cambio de contraseña ya no vale (aunque esté firmada y sin caducar).
+    if usuario and request.session.get("sv") != (usuario.sesion_version or 0):
+        usuario = None
     if not usuario or not usuario.activo:
         libre = usuario_acceso_libre(request, db)
         if not libre:
             request.session.clear()
             raise Redireccion("/login")
         # Acceso libre: se abre la sesión al vuelo (misma cookie firmada; el token CSRF se conserva).
-        csrf = request.session.get("csrf")
-        request.session.clear()
-        request.session["uid"] = libre.id
-        if csrf:
-            request.session["csrf"] = csrf
+        abrir_sesion(request, libre)
         libre.ultimo_acceso = ahora()
         db.commit()
         usuario = libre
