@@ -19,6 +19,8 @@ En `forma.area()`, el método que se ejecuta depende de la clase real de **un** 
 - **Python** tiene `functools.singledispatch`, que elige por la clase real del **primer** argumento al ejecutar. Es despacho por un argumento que no es el receptor: útil para añadir operaciones a clases ajenas.
 
 ```python
+# Rect y Circulo son las clases de la práctica del módulo: deben existir antes de registrar,
+# porque register lee la anotación del parámetro al ejecutarse.
 from functools import singledispatch
 
 @singledispatch

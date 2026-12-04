@@ -87,6 +87,6 @@ Cuando el programa falla, la traza dice **qué** pasó y **dónde**. Léela de a
 
 ## Referencias
 
-- Documentación de Python, [`pdb`](https://docs.python.org/3/library/pdb.html) y [`breakpoint()`](https://docs.python.org/3/library/functions.html#breakpoint).
+- Documentación de Python, [`pdb`](https://docs.python.org/3/library/pdb.html) y [`breakpoint()`](https://docs.python.org/3/builtins/functions.html#breakpoint).
 - Oracle, [`jdb`](https://docs.oracle.com/en/java/javase/25/docs/specs/man/jdb.html) y [`java`](https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html) (Java 25).
 - OpenJDK, [JEP 330](https://openjdk.org/jeps/330) y [JEP 458](https://openjdk.org/jeps/458).

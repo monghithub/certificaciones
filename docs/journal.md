@@ -934,3 +934,12 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Motivo:** pendiente anotado el 2026-12-03; el responsable pidió corregir los enlaces.
 - **Hecho:** cada ruta antigua se ha resuelto con la redirección que publica la propia página (`meta refresh`) y cada destino se ha comprobado (200, sin otra redirección). 266 enlaces en 78 ficheros; ningún otro curso usaba las rutas antiguas.
 - **Hallazgo:** `/learn/oop/` lleva a `/learn/language/oop/classes/`, y genéricos y lambdas están ahora en `/learn/language/fp/`.
+
+### Revisión independiente de los cursos de orientación a objetos
+
+- **Petición:** «revisa lo que puedas revisar» (2026-12-04); la revisión independiente de los dos cursos de objetos estaba pendiente desde su cierre.
+- **Hecho:** se fusiona aquí la rama `fix/enlaces-dev-java`, que toca los mismos ficheros. Comprobaciones: 168 URL externas (todas responden; las de Python movidas se actualizan), enlaces relativos y rutas de la consola `/c/...` (todas apuntan a secciones que existen), 68 ejecuciones de prácticas, código incrustado, 41 programas Java completos de las lecciones en Java 25, compilación de los bloques de Python en Python 3.15 y los mensajes de error citados en la prosa.
+- **Hallazgo:** docs.python.org ha movido las páginas de funciones, constantes, excepciones y tipos integrados a `/3/builtins/`. Las rutas antiguas redirigen en el servidor, así que no estaban rotas, pero se actualizan.
+- **Hallazgo:** los bloques de salida van marcados como `python` o `java` para que salgan en pestañas por lenguaje; no es un error, aunque un resaltador los colorea como código.
+- **Sin cambios:** las afirmaciones de versión (records en Java 16, sealed en 17, patrones en 21, JEP 458 en 22, PEP 695 en 3.12, PEP 696 en 3.13) y la explicación de la inmutabilidad superficial son correctas.
+- **Pendiente:** probar el curso infantil con un niño o una niña de verdad.

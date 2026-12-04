@@ -88,5 +88,5 @@ V:
 
 ## Referencias
 
-- Documentación de Python, [`property`](https://docs.python.org/3/library/functions.html#property).
+- Documentación de Python, [`property`](https://docs.python.org/3/builtins/functions.html#property).
 - Oracle, [Controlling Access to Members of a Class](https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html).

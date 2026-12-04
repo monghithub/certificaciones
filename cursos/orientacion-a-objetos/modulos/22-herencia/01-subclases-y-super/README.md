@@ -74,4 +74,4 @@ Una clase de Java hereda de **una sola** clase (puede cumplir varias interfaces,
 
 - dev.java, [Inheritance](https://dev.java/learn/language/oop/inheritance/).
 - Oracle, [Using the Keyword super](https://docs.oracle.com/javase/tutorial/java/IandI/super.html).
-- Documentación de Python, [Inheritance](https://docs.python.org/3/tutorial/classes.html#inheritance) y [`super`](https://docs.python.org/3/library/functions.html#super).
+- Documentación de Python, [Inheritance](https://docs.python.org/3/tutorial/classes.html#inheritance) y [`super`](https://docs.python.org/3/builtins/functions.html#super).

@@ -144,4 +144,4 @@ El primero es el de Java y el segundo, el de Python. Los dos dicen lo mismo con 
 ## Para saber más
 
 - dev.java, [Creating Objects](https://dev.java/learn/language/oop/classes-objects/creating-objects/) (en inglés).
-- Documentación de Python, [The None Object](https://docs.python.org/3/library/constants.html#None) (en inglés).
+- Documentación de Python, [The None Object](https://docs.python.org/3/builtins/constants.html#None) (en inglés).

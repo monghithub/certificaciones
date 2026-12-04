@@ -85,4 +85,4 @@ V:
 ## Referencias
 
 - Oracle, [`List.copyOf`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html) y [`Collections`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collections.html) (Java 25).
-- Documentación de Python, [`dataclasses`](https://docs.python.org/3/library/dataclasses.html) y [`tuple`](https://docs.python.org/3/library/stdtypes.html#tuple).
+- Documentación de Python, [`dataclasses`](https://docs.python.org/3/library/dataclasses.html) y [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple).

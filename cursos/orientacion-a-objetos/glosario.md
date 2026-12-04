@@ -249,7 +249,7 @@ Total: 95 términos.
 - **Propiedad de Python** (property). *Técnica.* Atributo calculado con @property que se lee y asigna como un atributo normal pero ejecuta métodos, por ejemplo para validar el valor.
   - Usar cuando: Necesitas validar o calcular un atributo sin cambiar cómo lo usa el código cliente.
   - No usar cuando: El cálculo es lento o tiene efectos; usa un método con nombre de verbo.
-  - Referencia: <https://docs.python.org/3/library/functions.html#property>
+  - Referencia: <https://docs.python.org/3/builtins/functions.html#property>
 - **Protocolo de Python** (Protocol, protocolos). *Concepto.* Clase de typing.Protocol que describe los métodos que debe tener un objeto. Cualquier clase con esos métodos lo cumple sin declararlo (subtipado estructural).
   - Referencia: <https://peps.python.org/pep-0544/>
 - **Prueba unitaria** (pruebas unitarias). *Técnica.* Prueba automática de una clase o un método aislados, rápida y sin dependencias externas. En Java se suele escribir con JUnit; en Python, con unittest o pytest.
@@ -289,7 +289,7 @@ Total: 95 términos.
 - **Subtipado nominal**. *Concepto.* Un tipo es subtipo de otro porque lo declara (extends, implements). Es el modelo de Java y de las clases de Python.
   - Referencia: <https://dev.java/learn/language/oop/interfaces/>
 - **super**. *Concepto.* Forma de llamar desde una subclase al constructor o a un método de su superclase. En Java, super(...) y super.metodo(); en Python, super().\_\_init\_\_(...) y super().metodo().
-  - Referencia: <https://docs.python.org/3/library/functions.html#super>
+  - Referencia: <https://docs.python.org/3/builtins/functions.html#super>
 - **Superclase** (superclases, clase base, subclase, subclases). *Concepto.* Clase de la que hereda otra (la subclase). En Java se indica con extends; en Python, entre paréntesis tras el nombre de la clase.
   - Referencia: <https://dev.java/learn/language/oop/inheritance/>
 
