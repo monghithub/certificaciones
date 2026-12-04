@@ -1001,3 +1001,8 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Hecho:** fusionadas la #78 (AI-901, Generative AI Leader y revisión de objetos) y la #79 (CLF-C02). La CI de `main` falló con 167 pruebas por la telemetría integrada de FastAPI 0.165, que se activa si el entorno configura un proveedor de OpenTelemetry. En local, con las mismas versiones, no fallaba. La #80 la desactiva en `create_app`; con ella, `main` pasó la CI, publicó la imagen y desplegó en atlas. Cerrada la #11.
 - **Estado actualizado:** README raíz y de AIF-C01 (445 preguntas de examen, simulacro de 103, glosario de 299 términos, #11 cerrada) y fila de «Programación orientada a objetos» (revisión hecha).
 - **Pendiente de decisión:** la etiqueta `aif-c01-v1.0.0` ya existe desde el 2026-11-26 en un commit anterior al cierre de la #11, y la #16 sigue abierta: hay que decidir si se mueve la etiqueta o se publica una 1.0.1. También falta la etiqueta `clf-c02-v1.0.0`.
+
+### Versiones de AIF-C01 y CLF-C02
+
+- **Petición:** «Cerrar versiones» (2026-12-04), elegida entre las opciones para seguir.
+- **Decisión:** la etiqueta `aif-c01-v1.0.0` (67bac21, 26-11-2026) es anterior al cierre de la #11 y ya está publicada. No se mueve: se publica `aif-c01-v1.0.1`, que cumple los requisitos de `promt.md` (CI en verde y sin marcadores), y se cierra la #16. Se publica también `clf-c02-v1.0.0`.
