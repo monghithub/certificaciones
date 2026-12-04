@@ -1029,4 +1029,3 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Hallazgo durante la corrección:** deshacer una migración que reconstruye una tabla con `batch_alter_table` borraba en cascada sus filas dependientes, porque la consola activa las claves ajenas de SQLite. Pasaba ya con la 0006 (respuestas de los intentos). Las bajadas de la 0006 y la 0007 usan ahora `ALTER TABLE … DROP COLUMN`, sin reconstruir la tabla. El despliegue de atlas no deshace migraciones (restaura la copia), así que no llegó a afectar a datos reales.
 - **Decisiones:** cerrar sesión no invalida las demás sesiones (sería cerrar en todos los dispositivos); `tzdata` entra en las dependencias para que la imagen tenga la zona `Europe/Madrid`.
 - **Pendiente:** comprobar en atlas que `FORWARDED_ALLOW_IPS` tiene la subred de la red `proxy`, para que el límite de intentos use la IP real del cliente.
-
