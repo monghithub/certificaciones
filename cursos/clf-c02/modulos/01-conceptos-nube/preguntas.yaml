@@ -1,0 +1,1238 @@
+- id: D1-001
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una editorial española quiere lanzar su aplicación en México la semana que viene sin comprar ni enviar servidores.
+    ¿Qué ventaja de la nube de AWS aprovecha sobre todo?
+  opciones:
+  - id: a
+    texto: Ser global en minutos desplegando en una Región cercana a sus nuevos clientes
+  - id: b
+    texto: Las economías de escala
+  - id: c
+    texto: El ajuste del tamaño
+  - id: d
+    texto: La licencia incluida
+  correctas:
+  - a
+  explicacion: La infraestructura global permite desplegar en otra parte del mundo con pocos clics.
+  distractores:
+    b: Abaratan el coste, pero no explican la velocidad para llegar a otro país.
+    c: Adapta el tamaño de los recursos, no acerca la aplicación a otro mercado.
+    d: Es un modelo de licencias, no de alcance geográfico.
+  referencia: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html
+- id: D1-002
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una aseguradora alemana debe guardar los datos de sus clientes dentro de la Unión Europea. ¿Cómo lo consigue
+    con la infraestructura global de AWS?
+  opciones:
+  - id: a
+    texto: Activando Amazon CloudFront
+  - id: b
+    texto: Eligiendo una Región de AWS situada en la UE para guardar los datos
+  - id: c
+    texto: Usando una ubicación de borde en Alemania
+  - id: d
+    texto: Repartiendo los datos entre zonas de disponibilidad de una Región elegida al azar
+  correctas:
+  - b
+  explicacion: El cliente decide en qué Región se guardan sus datos.
+  distractores:
+    a: Acelera la entrega, pero no fija dónde residen los datos.
+    c: Las ubicaciones de borde entregan contenido; no son donde se eligen los datos guardados.
+    d: Las zonas están dentro de una Región; hay que elegir la Región.
+  referencia: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html
+- id: D1-003
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo duda entre «Región» y «zona de disponibilidad» al documentar su arquitectura. ¿Qué relación es la correcta?
+  opciones:
+  - id: a
+    texto: Una Región es un único centro de datos
+  - id: b
+    texto: Una zona de disponibilidad es lo mismo que una ubicación de borde
+  - id: c
+    texto: Una Región contiene varias zonas de disponibilidad, y cada zona tiene uno o más centros de datos
+  - id: d
+    texto: Una zona de disponibilidad contiene varias Regiones
+  correctas:
+  - c
+  explicacion: Es la jerarquía que describe AWS.
+  distractores:
+    a: Una Región tiene varias zonas, cada una con uno o más centros.
+    b: La ubicación de borde es un punto de presencia para entregar contenido.
+    d: Es al revés.
+  referencia: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html
+- id: D1-004
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.1
+  tipo: matching
+  dificultad: media
+  enunciado: Una plataforma de vídeo planifica su despliegue internacional. Empareja cada necesidad con el elemento de la
+    infraestructura global que la resuelve.
+  prompts:
+  - id: '1'
+    texto: Guardar los datos de los clientes europeos en la UE
+  - id: '2'
+    texto: Servir los vídeos con poca latencia en todo el mundo
+  - id: '3'
+    texto: Seguir funcionando si falla un centro de datos
+  opciones:
+  - id: a
+    texto: AWS License Manager
+  - id: b
+    texto: Región de AWS
+  - id: c
+    texto: Ubicaciones de borde
+  - id: d
+    texto: Varias zonas de disponibilidad
+  correctas:
+  - - '1'
+    - b
+  - - '2'
+    - c
+  - - '3'
+    - d
+  explicacion: La Región fija la ubicación, las zonas aportan disponibilidad y las ubicaciones de borde acercan el contenido.
+  distractores:
+    a: Gestiona licencias; no es un elemento de la infraestructura global.
+  referencia: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html
+- id: D1-005
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una tienda online necesita 4 servidores en un día normal y 20 durante tres días de rebajas. Quiere pagar solo
+    la capacidad que usa en cada momento. ¿Qué característica de la nube lo permite?
+  opciones:
+  - id: a
+    texto: La alta disponibilidad
+  - id: b
+    texto: El modelo BYOL
+  - id: c
+    texto: La residencia de datos
+  - id: d
+    texto: La elasticidad
+  correctas:
+  - d
+  explicacion: Aumenta y reduce los recursos automáticamente según la demanda.
+  distractores:
+    a: Mantiene el servicio ante fallos, no ajusta la capacidad a la demanda.
+    b: Es un modelo de licencias.
+    c: Trata de dónde se guardan los datos.
+  referencia: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+- id: D1-006
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una clínica quiere que su sistema de citas siga funcionando aunque falle uno de los centros de datos donde se
+    ejecuta. ¿Qué debe hacer?
+  opciones:
+  - id: a
+    texto: Repartir la aplicación entre varias zonas de disponibilidad
+  - id: b
+    texto: Usar una ubicación de borde
+  - id: c
+    texto: Comprar instancias más grandes
+  - id: d
+    texto: Poner más servidores en la misma zona de disponibilidad
+  correctas:
+  - a
+  explicacion: Así es más disponible y tolerante a fallos que en un solo centro de datos.
+  distractores:
+    b: Entrega contenido, no ejecuta el sistema de citas.
+    c: No protege frente al fallo de un centro de datos.
+    d: Si falla esa zona, fallan todos.
+  referencia: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html
+- id: D1-007
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo de innovación quiere probar esta semana tres ideas de producto y descartar las que no funcionen, sin
+    inversión inicial. ¿Qué ventaja de la nube describe MEJOR esta necesidad?
+  opciones:
+  - id: a
+    texto: La fiabilidad
+  - id: b
+    texto: 'La agilidad: recursos disponibles en minutos que se borran cuando ya no hacen falta'
+  - id: c
+    texto: Las economías de escala
+  - id: d
+    texto: La alta disponibilidad
+  correctas:
+  - b
+  explicacion: Experimentar rápido y barato es la agilidad.
+  distractores:
+    a: Es un pilar sobre funcionar bien y recuperarse de fallos.
+    c: Bajan el coste unitario, pero no describen la rapidez para experimentar.
+    d: No es lo que buscan unas pruebas cortas.
+  referencia: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+- id: D1-008
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.2
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Un comité de dirección pide dos ventajas de la nube relacionadas con la capacidad de su web de entradas para
+    conciertos. ¿Qué DOS afirmaciones son correctas? (Elige dos.)
+  opciones:
+  - id: a
+    texto: La capacidad puede crecer y decrecer con la demanda
+  - id: b
+    texto: La capacidad se fija al crear la cuenta
+  - id: c
+    texto: Hay que comprar por adelantado la capacidad del pico
+  - id: d
+    texto: 'No hace falta adivinar la capacidad: se ajusta en minutos'
+  - id: e
+    texto: La capacidad solo puede crecer, no reducirse
+  correctas:
+  - a
+  - d
+  explicacion: Es la elasticidad. Es la ventaja «dejar de adivinar la capacidad».
+  distractores:
+    b: Se puede cambiar cuando se necesite.
+    c: Es lo que ocurre en local.
+    e: La elasticidad también reduce.
+  referencia: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+- id: D1-009
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Una consultora prepara una revisión de arquitectura para un cliente con el AWS Well-Architected Framework. ¿Cuántos
+    pilares tiene que revisar?
+  opciones:
+  - id: a
+    texto: Cinco
+  - id: b
+    texto: Cuatro
+  - id: c
+    texto: Seis
+  - id: d
+    texto: Siete
+  correctas:
+  - c
+  explicacion: Excelencia operativa, seguridad, fiabilidad, eficiencia del rendimiento, optimización de costes y sostenibilidad.
+  distractores:
+    a: Falta la sostenibilidad.
+    b: No es el número de pilares.
+    d: No es el número de pilares; siete son las estrategias de migración.
+  referencia: https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html
+- id: D1-010
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una empresa de reparto quiere reducir la energía que consumen sus cargas de trabajo y aprovechar al máximo los
+    recursos que ya tiene aprovisionados. ¿Qué pilar del Well-Architected trata esta preocupación?
+  opciones:
+  - id: a
+    texto: Fiabilidad
+  - id: b
+    texto: Eficiencia del rendimiento
+  - id: c
+    texto: Optimización de costes
+  - id: d
+    texto: Sostenibilidad
+  correctas:
+  - d
+  explicacion: Busca reducir el consumo de energía y aumentar la eficiencia.
+  distractores:
+    a: Busca que la carga funcione bien y se recupere de fallos.
+    b: Busca cumplir los requisitos con los recursos adecuados.
+    c: Busca el menor precio, no el impacto ambiental.
+  referencia: https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html
+- id: D1-011
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El equipo de una aplicación de banca quiere automatizar sus despliegues, entender cómo se comporta la aplicación
+    en producción y mejorar sus procesos tras cada incidencia. ¿Qué pilar aplica?
+  opciones:
+  - id: a
+    texto: Excelencia operativa
+  - id: b
+    texto: Seguridad
+  - id: c
+    texto: Sostenibilidad
+  - id: d
+    texto: Optimización de costes
+  correctas:
+  - a
+  explicacion: Trata de ejecutar las cargas con eficacia, entender su operación y mejorar continuamente los procesos.
+  distractores:
+    b: Trata de proteger datos, sistemas y activos.
+    c: Trata del impacto ambiental.
+    d: Trata del menor precio.
+  referencia: https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html
+- id: D1-012
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un arquitecto quiere evaluar gratis una carga de trabajo contra las buenas prácticas de AWS, respondiendo preguntas
+    por pilar. ¿Qué herramienta usa?
+  opciones:
+  - id: a
+    texto: AWS Compute Optimizer
+  - id: b
+    texto: AWS Well-Architected Tool
+  - id: c
+    texto: Migration Evaluator
+  - id: d
+    texto: AWS License Manager
+  correctas:
+  - b
+  explicacion: Está disponible sin coste en la consola y revisa la carga por pilares.
+  distractores:
+    a: Recomienda tamaños de recursos, no revisa los pilares.
+    c: Prepara el caso de negocio de una migración.
+    d: Gestiona licencias.
+  referencia: https://docs.aws.amazon.com/wellarchitected/latest/userguide/waf.html
+- id: D1-013
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una aplicación de reservas debe recuperarse sola si falla una zona de disponibilidad. Un compañero dice que eso
+    es «eficiencia del rendimiento». ¿Qué pilar trata realmente esa necesidad?
+  opciones:
+  - id: a
+    texto: Excelencia operativa
+  - id: b
+    texto: Sostenibilidad
+  - id: c
+    texto: Fiabilidad
+  - id: d
+    texto: Eficiencia del rendimiento
+  correctas:
+  - c
+  explicacion: Trata de que la carga funcione correctamente y se recupere de los fallos.
+  distractores:
+    a: Trata de operar y mejorar los procesos.
+    b: Trata del impacto ambiental.
+    d: Trata de usar los recursos adecuados con eficiencia, no de recuperarse de fallos.
+  referencia: https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html
+- id: D1-014
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo apaga por la noche los servidores de pruebas para pagar menos. ¿Qué pilar del Well-Architected aplica
+    principalmente?
+  opciones:
+  - id: a
+    texto: Seguridad
+  - id: b
+    texto: Eficiencia del rendimiento
+  - id: c
+    texto: Fiabilidad
+  - id: d
+    texto: Optimización de costes
+  correctas:
+  - d
+  explicacion: Su objetivo es ofrecer valor al menor precio.
+  distractores:
+    a: No se trata de proteger datos.
+    b: No se trata de elegir el recurso adecuado para la carga.
+    c: No se trata de recuperarse de fallos.
+  referencia: https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html
+- id: D1-015
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Según el Well-Architected Framework, ¿qué afirmación sobre los compromisos entre pilares es correcta?
+  opciones:
+  - id: a
+    texto: En desarrollo se puede sacrificar fiabilidad por coste, pero la seguridad y la excelencia operativa en general
+      no se sacrifican
+  - id: b
+    texto: La seguridad se puede sacrificar en entornos de desarrollo
+  - id: c
+    texto: La sostenibilidad sustituye a la optimización de costes
+  - id: d
+    texto: Los seis pilares tienen el mismo peso en toda carga de trabajo
+  correctas:
+  - a
+  explicacion: Es la explicación de AWS sobre los compromisos.
+  distractores:
+    b: AWS indica que en general no se sacrifica.
+    c: Son pilares distintos.
+    d: AWS explica que se priorizan según el contexto.
+  referencia: https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html
+- id: D1-016
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.2
+  tipo: matching
+  dificultad: media
+  enunciado: Una aseguradora revisa su aplicación de partes. Empareja cada hallazgo con el pilar del Well-Architected al que
+    pertenece.
+  prompts:
+  - id: '1'
+    texto: Usa un tipo de instancia que no encaja con la carga
+  - id: '2'
+    texto: Los servidores de pruebas funcionan las 24 horas
+  - id: '3'
+    texto: Varios empleados comparten un usuario administrador
+  - id: '4'
+    texto: Toda la aplicación está en una sola zona de disponibilidad
+  opciones:
+  - id: a
+    texto: Optimización de costes
+  - id: b
+    texto: Perspectiva de personas
+  - id: c
+    texto: Eficiencia del rendimiento
+  - id: d
+    texto: Seguridad
+  - id: e
+    texto: Fiabilidad
+  correctas:
+  - - '1'
+    - c
+  - - '2'
+    - a
+  - - '3'
+    - d
+  - - '4'
+    - e
+  explicacion: Cada riesgo corresponde a la preocupación principal de un pilar.
+  distractores:
+    b: Es una perspectiva del CAF, no un pilar.
+  referencia: https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html
+- id: D1-017
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una cadena de supermercados descubre que su plantilla de sistemas teme la migración y no sabe operar en la nube.
+    ¿Qué perspectiva del AWS CAF trata este problema?
+  opciones:
+  - id: a
+    texto: Negocio
+  - id: b
+    texto: Personas
+  - id: c
+    texto: Operaciones
+  - id: d
+    texto: Plataforma
+  correctas:
+  - b
+  explicacion: Se ocupa de cultura, estructura, liderazgo y plantilla.
+  distractores:
+    a: Se ocupa de que la inversión acelere los resultados de negocio.
+    c: Se ocupa de prestar los servicios al nivel acordado.
+    d: Se ocupa de la plataforma técnica de nube.
+  referencia: https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html
+- id: D1-018
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.1
+  tipo: multiple_response
+  dificultad: media
+  enunciado: El consejo de administración pregunta qué resultados de negocio busca el AWS CAF. ¿Qué DOS figuran entre ellos?
+    (Elige dos.)
+  opciones:
+  - id: a
+    texto: Menor riesgo de negocio
+  - id: b
+    texto: Mejor desempeño ambiental, social y de gobierno (ESG)
+  - id: c
+    texto: Comprar más hardware propio
+  - id: d
+    texto: Eliminar la necesidad de seguridad
+  - id: e
+    texto: Sustituir la plantilla por servicios gestionados
+  correctas:
+  - a
+  - b
+  explicacion: Es uno de los cuatro resultados. Es uno de los cuatro resultados.
+  distractores:
+    c: Va contra la idea de la nube.
+    d: No es un resultado del CAF.
+    e: No es un resultado del CAF.
+  referencia: https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/accelerating-business-outcomes.html
+- id: D1-019
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.1
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena las fases del recorrido de transformación en la nube que propone el AWS CAF.
+  opciones:
+  - id: a
+    texto: Envision
+  - id: b
+    texto: Scale
+  - id: c
+    texto: Align
+  - id: d
+    texto: Launch
+  correctas:
+  - a
+  - c
+  - d
+  - b
+  explicacion: Envision identifica oportunidades; Align detecta carencias en las seis perspectivas; Launch entrega pilotos;
+    Scale los extiende.
+  referencia: https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/your-cloud-transformation-journey.html
+- id: D1-020
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un director de sistemas confunde las perspectivas del AWS CAF con los pilares del Well-Architected Framework.
+    ¿Qué diferencia es la correcta?
+  opciones:
+  - id: a
+    texto: Son el mismo marco con distinto nombre
+  - id: b
+    texto: El CAF solo trata de costes
+  - id: c
+    texto: El CAF guía la adopción de la nube como organización; el Well-Architected, el diseño de una carga de trabajo
+  - id: d
+    texto: El Well-Architected solo sirve para migraciones
+  correctas:
+  - c
+  explicacion: Tratan cosas distintas, aunque la seguridad aparece en ambos.
+  distractores:
+    a: Tienen fines diferentes.
+    b: Tiene seis perspectivas, de negocio y técnicas.
+    d: Sirve para revisar cualquier carga de trabajo.
+  referencia: https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html
+- id: D1-021
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una empresa de logística debe migrar 200 servidores en tres meses, con poco riesgo y sin cambiar las aplicaciones.
+    ¿Qué estrategia encaja?
+  opciones:
+  - id: a
+    texto: Retire
+  - id: b
+    texto: Repurchase
+  - id: c
+    texto: Refactor
+  - id: d
+    texto: Rehost (lift and shift)
+  correctas:
+  - d
+  explicacion: Mueve las aplicaciones tal cual, rápido y con poco riesgo.
+  distractores:
+    a: Da de baja la aplicación.
+    b: Cambia la aplicación por otro producto.
+    c: Es la más compleja; AWS la desaconseja durante migraciones grandes.
+  referencia: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
+- id: D1-022
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una empresa mueve su base de datos SQL Server a Amazon RDS for SQL Server para no gestionar el sistema operativo,
+    sin cambiar la aplicación. ¿Qué estrategia es?
+  opciones:
+  - id: a
+    texto: Replatform
+  - id: b
+    texto: Refactor
+  - id: c
+    texto: Rehost
+  - id: d
+    texto: Retain
+  correctas:
+  - a
+  explicacion: Mueve la aplicación con alguna optimización, como pasar a una base de datos gestionada.
+  distractores:
+    b: Cambiaría la arquitectura de la aplicación.
+    c: Movería el servidor tal cual, sin pasar a un servicio gestionado.
+    d: La dejaría donde está.
+  referencia: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
+- id: D1-023
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una tienda online no puede parar su base de datos de pedidos más de unos minutos durante la migración a AWS.
+    ¿Qué enfoque lo permite?
+  opciones:
+  - id: a
+    texto: Exportar una copia completa y parar la tienda hasta importarla
+  - id: b
+    texto: Replicar los cambios en curso con AWS DMS y cortar cuando origen y destino estén sincronizados
+  - id: c
+    texto: Migrarla con Migration Evaluator
+  - id: d
+    texto: Usar AWS SCT para copiar los datos
+  correctas:
+  - b
+  explicacion: La base de datos de origen sigue en servicio mientras se migra.
+  distractores:
+    a: Obligaría a una parada larga.
+    c: Prepara el caso de negocio; no mueve datos.
+    d: SCT convierte el esquema; no replica los datos.
+  referencia: https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html
+- id: D1-024
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una fábrica tiene una aplicación que depende de una máquina del almacén sin equivalente en la nube y otra que
+    nadie usa desde hace meses. ¿Qué estrategias corresponden?
+  opciones:
+  - id: a
+    texto: Refactor para la primera y repurchase para la segunda
+  - id: b
+    texto: Retire para la primera y retain para la segunda
+  - id: c
+    texto: Retain para la primera y retire para la segunda
+  - id: d
+    texto: Rehost para las dos
+  correctas:
+  - c
+  explicacion: Se mantiene lo que no puede moverse y se da de baja lo que no aporta valor.
+  distractores:
+    a: No resuelve la dependencia física ni el desuso.
+    b: Es al revés.
+    d: La primera depende de hardware local y la segunda no aporta valor.
+  referencia: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
+- id: D1-025
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una startup no quiere invertir 80 000 € en servidores antes de saber si su producto tendrá clientes. ¿Qué ventaja
+    de la nube le interesa?
+  opciones:
+  - id: a
+    texto: BYOL
+  - id: b
+    texto: Las economías de escala
+  - id: c
+    texto: La alta disponibilidad
+  - id: d
+    texto: 'Cambiar gasto fijo por gasto variable: pagar solo lo que consume'
+  correctas:
+  - d
+  explicacion: Evita la inversión por adelantado.
+  distractores:
+    a: Es un modelo de licencias.
+    b: Bajan el precio unitario, pero no explican evitar la inversión inicial.
+    c: No trata del modelo de gasto.
+  referencia: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+- id: D1-026
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un director financiero compara la compra de servidores con su uso en AWS. ¿Cómo se clasifican estos gastos?
+  opciones:
+  - id: a
+    texto: La compra es gasto de capital (fijo); el uso en AWS es gasto operativo (variable)
+  - id: b
+    texto: Los dos son gasto de capital
+  - id: c
+    texto: Los dos son gasto operativo
+  - id: d
+    texto: La compra es variable y la nube es fija
+  correctas:
+  - a
+  explicacion: CapEx por adelantado frente a OpEx por uso.
+  distractores:
+    b: El uso en la nube se paga a medida que se consume.
+    c: La compra de servidores es una inversión por adelantado.
+    d: Es al revés.
+  referencia: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+- id: D1-027
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un estudio de diseño usa un servidor de renderizado 80 horas al mes. En la nube, ese servidor costaría 2 € por
+    hora (precio de ejemplo). ¿Cuánto paga al mes y cuánto un mes sin encargos?
+  opciones:
+  - id: a
+    texto: 80 € y 0 €
+  - id: b
+    texto: 160 € y 0 €
+  - id: c
+    texto: 160 € y 160 €
+  - id: d
+    texto: 1 440 € y 1 440 €
+  correctas:
+  - b
+  explicacion: 80 × 2 = 160 €; sin uso no se paga el servidor.
+  distractores:
+    a: No aplica el precio por hora.
+    c: Sin uso no se paga el servidor.
+    d: Sería pagar las 720 horas del mes, como un coste fijo.
+  referencia: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+- id: D1-028
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.1
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué DOS afirmaciones sobre el gasto variable en la nube de AWS son correctas? (Elige dos.)
+  opciones:
+  - id: a
+    texto: Se paga solo cuando se consumen recursos
+  - id: b
+    texto: Desaparece la necesidad de vigilar el gasto
+  - id: c
+    texto: El precio no depende del uso
+  - id: d
+    texto: Hay que pagar por adelantado la capacidad máxima
+  - id: e
+    texto: Se paga solo por lo que se consume
+  correctas:
+  - a
+  - e
+  explicacion: Es la definición de AWS. Es la definición de AWS.
+  distractores:
+    b: El consumo hay que gestionarlo.
+    c: Depende del uso.
+    d: Eso es el modelo local.
+  referencia: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+- id: D1-029
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una gestoría compara el precio de un servidor nuevo con la factura mensual de AWS y concluye que la nube es más
+    cara. ¿Qué error comete?
+  opciones:
+  - id: a
+    texto: Debería comparar con la tarifa de otra Región
+  - id: b
+    texto: 'Ninguno: solo cuenta el precio del hardware'
+  - id: c
+    texto: Olvida costes del entorno local como energía, espacio, mantenimiento, licencias y personal
+  - id: d
+    texto: Debería incluir el coste de AWS Well-Architected Tool
+  correctas:
+  - c
+  explicacion: El TCO incluye mucho más que el hardware.
+  distractores:
+    a: No es el problema de fondo.
+    b: El TCO incluye instalaciones y personal.
+    d: Es gratuita y no cambia la comparación.
+  referencia: https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-tools/business-case-migration-evaluator.html
+- id: D1-030
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una cadena hotelera quiere un caso de negocio que compare el coste total de su centro de datos con el coste previsto
+    en AWS. ¿Qué servicio usa?
+  opciones:
+  - id: a
+    texto: AWS Compute Optimizer
+  - id: b
+    texto: AWS DMS
+  - id: c
+    texto: AWS Well-Architected Tool
+  - id: d
+    texto: Migration Evaluator
+  correctas:
+  - d
+  explicacion: Prepara ese caso de negocio sin coste, con estimaciones a 1 y 3 años.
+  distractores:
+    a: Recomienda tamaños de recursos que ya están en AWS.
+    b: Migra bases de datos.
+    c: Revisa arquitecturas por pilares.
+  referencia: https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-tools/business-case-migration-evaluator.html
+- id: D1-031
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Al calcular el TCO de su centro de datos, una empresa incluye servidores, almacenamiento y licencias. ¿Qué grupo
+    de costes que cita Migration Evaluator le falta?
+  opciones:
+  - id: a
+    texto: 'Instalaciones y mantenimiento: armarios, infraestructura, electricidad y espacio'
+  - id: b
+    texto: El precio de Amazon CloudFront
+  - id: c
+    texto: Las tarifas de transferencia de datos de AWS
+  - id: d
+    texto: El coste de AWS Support
+  correctas:
+  - a
+  explicacion: Es el tercer grupo de costes locales.
+  distractores:
+    b: Es un coste de AWS.
+    c: Son costes de AWS, no del entorno local.
+    d: Es un coste de AWS.
+  referencia: https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-tools/business-case-migration-evaluator.html
+- id: D1-032
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una empresa compró capacidad para su pico de campaña y la mayor parte del año está parada. ¿Qué coste del entorno
+    local describe?
+  opciones:
+  - id: a
+    texto: Coste variable por uso
+  - id: b
+    texto: Capacidad sobredimensionada que se paga aunque no se use
+  - id: c
+    texto: Coste de licencia incluida
+  - id: d
+    texto: Coste de transferencia de datos
+  correctas:
+  - b
+  explicacion: En local se compra para el pico.
+  distractores:
+    a: En local la capacidad comprada es un coste fijo.
+    c: No es lo que se describe.
+    d: No es lo que se describe.
+  referencia: https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-tools/business-case-migration-evaluator.html
+- id: D1-033
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un despacho tiene licencias de SQL Server compradas hace un año y cuyas condiciones permiten usarlas en la nube.
+    ¿Qué modelo le permite aprovecharlas en AWS?
+  opciones:
+  - id: a
+    texto: AWS Marketplace
+  - id: b
+    texto: Licencia incluida
+  - id: c
+    texto: Trae tu propia licencia (BYOL)
+  - id: d
+    texto: Instancias de spot
+  correctas:
+  - c
+  explicacion: Reutiliza licencias que ya tiene.
+  distractores:
+    a: Sirve para comprar software, no para reutilizar el que tiene.
+    b: Pagaría de nuevo la licencia en el precio de la instancia.
+    d: Es una opción de compra de capacidad, no de licencias.
+  referencia: https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html
+- id: D1-034
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una startup sin licencias de Windows Server quiere pagar por hora sin gestionar contratos de licencias. ¿Qué
+    modelo encaja?
+  opciones:
+  - id: a
+    texto: AWS License Manager por sí solo
+  - id: b
+    texto: BYOL
+  - id: c
+    texto: Comprar licencias perpetuas antes de migrar
+  - id: d
+    texto: Licencia incluida en el precio de la instancia
+  correctas:
+  - d
+  explicacion: El precio del recurso incluye la licencia.
+  distractores:
+    a: Gestiona licencias, pero no las incluye.
+    b: Necesitaría licencias propias.
+    c: Es justo lo que quiere evitar.
+  referencia: https://aws.amazon.com/windows/faq/
+- id: D1-035
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una empresa que usa BYOL necesita controlar cuántas licencias consume y aplicar las reglas de sus contratos.
+    ¿Qué servicio la ayuda?
+  opciones:
+  - id: a
+    texto: AWS License Manager
+  - id: b
+    texto: Migration Evaluator
+  - id: c
+    texto: AWS Compute Optimizer
+  - id: d
+    texto: AWS Well-Architected Tool
+  correctas:
+  - a
+  explicacion: Gestiona licencias y sus reglas, también con BYOL.
+  distractores:
+    b: Prepara casos de negocio.
+    c: Recomienda tamaños de recursos.
+    d: Revisa arquitecturas.
+  referencia: https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html
+- id: D1-036
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.3
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Un comité de compras debate cómo licenciar el software al migrar. ¿Qué DOS afirmaciones son correctas? (Elige
+    dos.)
+  opciones:
+  - id: a
+    texto: BYOL solo existe para software de código abierto
+  - id: b
+    texto: La licencia incluida obliga a comprar licencias perpetuas
+  - id: c
+    texto: Con licencia incluida, la licencia va en el precio del recurso
+  - id: d
+    texto: BYOL puede ahorrar costes reutilizando licencias existentes
+  - id: e
+    texto: Las licencias locales se pueden llevar a AWS sin restricciones
+  correctas:
+  - c
+  - d
+  explicacion: Es la definición del modelo. Es lo que indica AWS.
+  distractores:
+    a: No es así.
+    b: Es lo contrario.
+    e: Depende de las condiciones del fabricante.
+  referencia: https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html
+- id: D1-037
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.4
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un servidor de 16 vCPU usa de media el 10 % de la CPU y en picos el 25 %. ¿Qué práctica reduciría su coste sin
+    quedarse corto?
+  opciones:
+  - id: a
+    texto: Mantenerlo y añadir otro igual
+  - id: b
+    texto: Ajustar el tamaño a uno más pequeño, por ejemplo 8 vCPU, que deja margen en los picos
+  - id: c
+    texto: Ajustarlo a 2 vCPU mirando solo la media
+  - id: d
+    texto: Pasar a 32 vCPU
+  correctas:
+  - b
+  explicacion: Con 8 vCPU quedaría al 20 % de media y al 50 % en picos.
+  distractores:
+    a: Duplicaría el desperdicio.
+    c: En los picos se quedaría corto.
+    d: Aumentaría el coste sin necesidad.
+  referencia: https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html
+- id: D1-038
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.4
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una empresa quiere recomendaciones automáticas para redimensionar sus instancias y detectar recursos ociosos
+    en AWS. ¿Qué servicio usa?
+  opciones:
+  - id: a
+    texto: AWS CloudFormation
+  - id: b
+    texto: Migration Evaluator
+  - id: c
+    texto: AWS Compute Optimizer
+  - id: d
+    texto: AWS Well-Architected Tool
+  correctas:
+  - c
+  explicacion: Analiza configuración y uso y recomienda el ajuste del tamaño.
+  distractores:
+    a: Crea recursos desde plantillas.
+    b: Compara el coste local con AWS antes de migrar.
+    d: Revisa la arquitectura por pilares, con preguntas.
+  referencia: https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html
+- id: D1-039
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.4
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: En una reunión de costes, alguien pregunta qué significa «rightsizing». ¿Qué respuesta es correcta?
+  opciones:
+  - id: a
+    texto: Mover la aplicación a otra Región
+  - id: b
+    texto: Cambiar de licencia incluida a BYOL
+  - id: c
+    texto: Comprar el recurso más grande por seguridad
+  - id: d
+    texto: Adaptar el tipo y el tamaño de los recursos a lo que la carga necesita de verdad
+  correctas:
+  - d
+  explicacion: Es el ajuste del tamaño.
+  distractores:
+    a: No es el ajuste del tamaño.
+    b: Es una decisión de licencias.
+    c: Es lo contrario.
+  referencia: https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html
+- id: D1-040
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.4
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo redujo el tamaño de su base de datos mirando solo el uso medio y ahora va lenta cada lunes por la mañana.
+    ¿Qué hizo mal?
+  opciones:
+  - id: a
+    texto: No tuvo en cuenta los picos de uso al ajustar el tamaño
+  - id: b
+    texto: Debió usar Migration Evaluator
+  - id: c
+    texto: Debió cambiar de Región
+  - id: d
+    texto: Debió usar BYOL
+  correctas:
+  - a
+  explicacion: Hay que mirar la media y los picos.
+  distractores:
+    b: Es para casos de negocio de migración.
+    c: No resuelve el pico.
+    d: No afecta al rendimiento.
+  referencia: https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html
+- id: D1-041
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.5
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una agencia crea para cada cliente el mismo entorno de pruebas y a veces olvida pasos al hacerlo a mano. ¿Qué
+    enfoque lo resuelve?
+  opciones:
+  - id: a
+    texto: Migration Evaluator
+  - id: b
+    texto: Infraestructura como código con una plantilla de AWS CloudFormation
+  - id: c
+    texto: Documentar mejor los pasos manuales
+  - id: d
+    texto: AWS Compute Optimizer
+  correctas:
+  - b
+  explicacion: Crea los mismos recursos de forma repetible y coherente.
+  distractores:
+    a: Prepara casos de negocio.
+    c: Sigue dependiendo de la memoria de las personas.
+    d: Recomienda tamaños, no crea entornos.
+  referencia: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+- id: D1-042
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.5
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Un equipo pide dos ventajas de describir su infraestructura en plantillas de texto. ¿Qué DOS son correctas? (Elige
+    dos.)
+  opciones:
+  - id: a
+    texto: Se pueden crear los mismos recursos en varias Regiones de forma repetible
+  - id: b
+    texto: Se pueden versionar y revisar los cambios como el código
+  - id: c
+    texto: Impiden borrar los entornos
+  - id: d
+    texto: Eliminan la necesidad de pagar los recursos creados
+  - id: e
+    texto: Sustituyen a la seguridad de la cuenta
+  correctas:
+  - a
+  - b
+  explicacion: Es una ventaja que destaca AWS. Las plantillas son texto.
+  distractores:
+    c: Se pueden borrar enteros.
+    d: Los recursos se siguen pagando.
+    e: No tiene relación.
+  referencia: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+- id: D1-043
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.5
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una empresa crea un entorno de formación cada lunes y lo deja encendido toda la semana aunque solo se usa el
+    lunes. ¿Qué ventaja de la automatización le ahorraría más dinero?
+  opciones:
+  - id: a
+    texto: Comprar servidores propios para el entorno
+  - id: b
+    texto: Mover el entorno a otra Región
+  - id: c
+    texto: Crear el entorno desde una plantilla al empezar y borrarlo entero al terminar
+  - id: d
+    texto: Ampliar el tamaño de los servidores
+  correctas:
+  - c
+  explicacion: Solo se paga mientras existe.
+  distractores:
+    a: Pasaría a un coste fijo.
+    b: No cambia las horas de uso.
+    d: Aumentaría el coste.
+  referencia: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+- id: D1-044
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.5
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un auditor quiere saber qué cambió en la infraestructura de producción el mes pasado. ¿Qué ventaja de la infraestructura
+    como código lo facilita?
+  opciones:
+  - id: a
+    texto: La licencia incluida
+  - id: b
+    texto: Las economías de escala
+  - id: c
+    texto: La elasticidad
+  - id: d
+    texto: 'El control de cambios: las plantillas se versionan y se comparan'
+  correctas:
+  - d
+  explicacion: Se ven las diferencias entre versiones.
+  distractores:
+    a: No tiene relación.
+    b: No tienen relación.
+    c: Ajusta la capacidad; no registra cambios de configuración.
+  referencia: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+- id: D1-045
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.6
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un hospital pequeño se pregunta por qué AWS puede ofrecer precios que él no conseguiría con su propio centro
+    de datos. ¿Qué ventaja lo explica?
+  opciones:
+  - id: a
+    texto: Las economías de escala de AWS, que operan para muchísimos clientes
+  - id: b
+    texto: La elasticidad
+  - id: c
+    texto: La alta disponibilidad
+  - id: d
+    texto: BYOL
+  correctas:
+  - a
+  explicacion: Consigue un coste variable más bajo del que obtendría por su cuenta.
+  distractores:
+    b: Ajusta la capacidad a la demanda, no explica el precio unitario.
+    c: No trata del precio.
+    d: Es un modelo de licencias.
+  referencia: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+- id: D1-046
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.6
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un compañero dice que «las economías de escala significan que mi capacidad crece y decrece con la demanda». ¿Qué
+    corrección es la adecuada?
+  opciones:
+  - id: a
+    texto: Eso es la alta disponibilidad
+  - id: b
+    texto: Eso es la elasticidad; las economías de escala son el ahorro que obtiene AWS por su tamaño y se traslada al cliente
+  - id: c
+    texto: Eso es el ajuste del tamaño
+  - id: d
+    texto: 'Tiene razón: son sinónimos'
+  correctas:
+  - b
+  explicacion: Son conceptos distintos.
+  distractores:
+    a: La alta disponibilidad trata de seguir funcionando ante fallos.
+    c: El ajuste del tamaño adapta el recurso a la carga.
+    d: No lo son.
+  referencia: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+- id: D1-047
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.6
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué efecto tienen las economías de escala de AWS sobre el cliente, según las seis ventajas de la nube?
+  opciones:
+  - id: a
+    texto: Un coste fijo más alto
+  - id: b
+    texto: La desaparición de la factura
+  - id: c
+    texto: Un coste variable más bajo del que obtendría por su cuenta
+  - id: d
+    texto: La obligación de comprometerse a tres años
+  correctas:
+  - c
+  explicacion: Es la formulación de AWS.
+  distractores:
+    a: No es el efecto.
+    b: Se sigue pagando por uso.
+    d: No es el efecto.
+  referencia: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+- id: D1-048
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.6
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Un comité enumera ventajas económicas de pasar a la nube. ¿Qué DOS están entre las seis ventajas de AWS? (Elige
+    dos.)
+  opciones:
+  - id: a
+    texto: No pagar la transferencia de datos de salida
+  - id: b
+    texto: Aprovechar economías de escala masivas
+  - id: c
+    texto: Dejar de gastar en mantener centros de datos
+  - id: d
+    texto: Pagar por adelantado la capacidad máxima
+  - id: e
+    texto: Comprar hardware a mejor precio
+  correctas:
+  - b
+  - c
+  explicacion: Es una de las seis. Es una de las seis.
+  distractores:
+    a: La transferencia de salida se paga.
+    d: Es el modelo local.
+    e: No es una ventaja de la lista.
+  referencia: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html

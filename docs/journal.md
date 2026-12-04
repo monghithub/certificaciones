@@ -950,3 +950,12 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Hecho:** `03-mejorar-resultados/laboratorio.md`, con cuatro partes (*prompting* en AI Studio, limitaciones y parámetros, código en un contenedor y fundamentación con Google Search), limpieza y preguntas de reflexión. No se ha ejecutado y lo dice al principio.
 - **Hallazgos (documentación del 2026-12-04):** la API de Gemini pasa a la API de interacciones (`client.interactions.create`); Gemini 4 y 3.6 o posteriores ignoran temperatura, top-p y top-k, así que se añade el aviso al módulo 03 y al glosario; la fundamentación con Google Search no está en el nivel gratuito para la mayoría de modelos, y sus 5 000 búsquedas al mes son del nivel de pago; desde el 28-05-2026 las claves nuevas son *auth keys*.
 - **Decisión:** el laboratorio va en el módulo 03, porque la mayor parte practica sus tareas. Solo usa datos inventados, por la política de datos del nivel gratuito. La parte de Google Search queda opcional y advierte del coste.
+
+### Curso «AWS Certified Cloud Practitioner (CLF-C02)»: propuesta y etapa 1
+
+- **Petición:** «proponme nuevos cursos» y, tras la lista, «comienza por donde veas y sigue el formato de lo tenemos montado» (2026-12-04). El responsable aprobó la propuesta `openspec/changes/curso-clf-c02`.
+- **Por qué CLF-C02:** es la base de nube que precede a AIF-C01, su guía está vigente (versión 1.3, 29-10-2026) y no hay sustituto anunciado.
+- **Decisión:** los objetivos `N.M.K` son las habilidades (*Skills in*) de cada tarea; los conocimientos (*Knowledge of*) se transcriben como contexto. Salen 88 objetivos. Un módulo por dominio, porque la cobertura exige que cada módulo cubra su fichero de fuentes entero.
+- **Hecho:** fuentes literales, `curso.yaml`, `AGENTS.md` del curso y módulo 01 completo (48 + 48 preguntas, 43 términos).
+- **Hallazgos (documentación del 2026-12-04):** Migration Hub (desde el 7-11-2025) y Application Discovery Service no admiten clientes nuevos y remiten a AWS Transform; Application Migration Service pasó a llamarse AWS Transform MGN en junio de 2026; el número de Regiones difiere entre la página de infraestructura global (39) y la lista de Regiones (34), así que queda como «Investiga tú»; el *whitepaper* «How AWS Pricing Works» está marcado como de referencia histórica.
+- **Siguiente:** etapa 2, módulo 02 (Security and Compliance) con su laboratorio documentado.

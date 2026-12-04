@@ -26,7 +26,7 @@ Datos de la guía y de la página de la certificación (2026-12-04): 65 pregunta
 
 ### Bancos
 
-- Examen: `minimo_por_objetivo: 4`; los cuatro tipos en los módulos como práctica (orientativo 65/20/7/8).
+- Examen: `minimo_por_objetivo: 4`; los cuatro tipos en los módulos como práctica (orientativo 75/15/4/6, porque el examen solo usa opción múltiple y respuesta múltiple).
 - Repaso: `minimo_por_objetivo: 4`, preguntas directas sobre la teoría.
 - Mismas reglas de calidad que el resto de cursos; ninguna pregunta copiada de material oficial o de terceros.
 

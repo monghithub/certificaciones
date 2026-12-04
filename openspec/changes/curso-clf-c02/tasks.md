@@ -1,9 +1,9 @@
 ## 1. Etapa 1: fuentes, manifiesto y módulo 01
 
 - [x] 1.1 `fuentes/dominio-1..4.md` y `fuentes/servicios-alcance.md` transcritos literalmente (guía 1.3, consulta 2026-12-04)
-- [ ] 1.2 `curso.yaml`, `AGENTS.md` del curso y tabla del `README.md`
-- [ ] 1.3 Módulo 01 (Cloud Concepts): teoría, servicios, trampas, bancos de examen y repaso, glosario
-- [ ] 1.4 Validación (preguntas, cobertura, glosario, Mermaid, markdownlint, pytest)
+- [x] 1.2 `curso.yaml`, `AGENTS.md` del curso y tabla del `README.md`
+- [x] 1.3 Módulo 01 (Cloud Concepts): teoría, servicios, trampas, bancos de examen y repaso, glosario
+- [x] 1.4 Validación (preguntas, cobertura, glosario, Mermaid, markdownlint, pytest)
 
 ## 2. Etapa 2: módulo 02 (Security and Compliance)
 
