@@ -1006,3 +1006,10 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 
 - **Petición:** «Cerrar versiones» (2026-12-04), elegida entre las opciones para seguir.
 - **Decisión:** la etiqueta `aif-c01-v1.0.0` (67bac21, 26-11-2026) es anterior al cierre de la #11 y ya está publicada. No se mueve: se publica `aif-c01-v1.0.1`, que cumple los requisitos de `promt.md` (CI en verde y sin marcadores), y se cierra la #16. Se publica también `clf-c02-v1.0.0`.
+
+### Consola: propuestas de mejora y repaso espaciado
+
+- **Petición:** «vamos con las mejoras en la consola, que propones?». El responsable eligió las cuatro propuestas (repaso espaciado, marcar para revisar en el simulacro, preparación por objetivo y búsqueda en el curso) y las aprobó con «tira para alante e implementa» (2026-12-04).
+- **OpenSpec:** cuatro cambios (`repaso-espaciado`, `marcar-para-revisar`, `preparacion-por-objetivo`, `busqueda-en-curso`), implementados en ramas encadenadas.
+- **Repaso espaciado, hecho:** modo `espaciado` («Para hoy»), aviso en la portada del curso, cálculo de cajas en `stats.calendario` y columna `respondida` (migración 0005).
+- **Decisiones:** se usa Leitner y no SM-2, porque la consola no pide una nota de dificultad. El calendario se recalcula sobre el historial, sin tabla nueva. El mismo día solo cuenta la primera respuesta. Las preguntas nunca respondidas no entran: se estudian con los modos de siempre.

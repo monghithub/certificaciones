@@ -73,7 +73,7 @@ def inicio(request: Request, c: Contenido = Depends(requiere_curso), usuario: Us
     dominios = sorted({c.preguntas[p]["dominio"] for x in modulos for p in x.preguntas})
     libros = [x for x in c.modulos.values() if x.libros]
     return render(request, "tests_inicio.html", modulos=modulos, repaso=repaso, n_repaso=sum(len(x.repaso) for x in repaso),
-                  n_falladas=len(stats.falladas(db, usuario.id, c)), dominios=dominios, n_sim=n_sim, nombres=m.dominios,
+                  n_falladas=len(stats.falladas(db, usuario.id, c)), hoy=stats.para_hoy(db, usuario.id, c), dominios=dominios, n_sim=n_sim, nombres=m.dominios,
                   hay_simulacro=m.tiene_simulacro, sim_ok=m.tiene_simulacro and n_sim >= m.examen_preguntas and not sim_error,
                   sim_error=sim_error, sim_rotatorio=m.tiene_simulacro and simulacro.rotatorio(m, banco_sim),
                   sim_n=m.examen_preguntas, sim_min=m.examen_minutos, libros=libros, n_libros=sum(len(x.libros) for x in libros))
@@ -108,6 +108,8 @@ def iniciar(request: Request, modo: str = Form(...), filtro: str = Form(""), n: 
             fuente = c.modulos[filtro].repaso if filtro else [p for x in c.modulos.values() for p in x.repaso]
         elif modo == "falladas":
             fuente, filtro = stats.falladas(db, usuario.id, c), ""
+        elif modo == "espaciado":
+            fuente, filtro = stats.para_hoy(db, usuario.id, c)[0], ""
         elif modo == "modulo":
             if filtro not in c.modulos or c.modulos[filtro].es_simulacro:
                 raise HTTPException(400, "Módulo no válido")
@@ -123,7 +125,8 @@ def iniciar(request: Request, modo: str = Form(...), filtro: str = Form(""), n: 
         if not fuente:
             flash(request, "No hay preguntas para ese filtro.", "error")
             return RedirectResponse(f"{base}/tests", 303)
-        ids = random.sample(fuente, min(n, len(fuente)))
+        # «Para hoy» respeta el orden (las más atrasadas primero); el resto, al azar.
+        ids = fuente[:n] if modo == "espaciado" else random.sample(fuente, min(n, len(fuente)))
     i = Intento(usuario_id=usuario.id, curso=m.slug, modo=modo, filtro=filtro, limite_segundos=limite, preguntas=ids)
     db.add(i)
     db.commit()

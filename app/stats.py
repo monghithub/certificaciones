@@ -1,10 +1,12 @@
 """Consultas de progreso y estadísticas por usuario."""
+from datetime import date, timedelta
+
 from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
 
 from .catalogo import Catalogo
 from .content import Contenido
-from .models import Intento, IntentoRespuesta, Matricula, ProgresoLectura, Usuario
+from .models import Intento, IntentoRespuesta, Matricula, ProgresoLectura, Usuario, ahora
 
 # func.sum sobre una columna Boolean devolvería un bool; se suma un entero explícito.
 SUMA_ACIERTOS = func.sum(case((IntentoRespuesta.correcta.is_(True), 1), else_=0))
@@ -65,6 +67,44 @@ def falladas(db: Session, uid: int, contenido: Contenido) -> list[str]:
     simulacro = contenido.manifiesto.simulacro
     return sorted(pid for pid, ok in ultima.items()
                   if not ok and pid in contenido.preguntas and contenido.preguntas[pid]["modulo"] != simulacro)
+
+
+# Repaso espaciado (sistema de cajas de Leitner): días hasta el siguiente repaso según la caja.
+INTERVALOS = {1: 1, 2: 3, 3: 7, 4: 15, 5: 30}
+
+
+def calendario(db: Session, uid: int, contenido: Contenido) -> dict[str, tuple[int, date]]:
+    """Caja y fecha del siguiente repaso de cada pregunta respondida (de repaso o de examen, no del simulacro).
+
+    Un acierto sube una caja (hasta la 5) y un fallo devuelve a la 1. Solo cuenta la primera respuesta de cada pregunta y día.
+    """
+    cuando = func.coalesce(IntentoRespuesta.respondida, Intento.inicio)
+    q = (select(IntentoRespuesta.pregunta_id, IntentoRespuesta.correcta, cuando).join(Intento)
+         .where(Intento.usuario_id == uid, Intento.curso == contenido.manifiesto.slug).order_by(cuando, IntentoRespuesta.id))
+    simulacro = contenido.manifiesto.simulacro
+    cajas: dict[str, int] = {}
+    dia: dict[str, date] = {}
+    prox: dict[str, date] = {}
+    for pid, ok, ts in db.execute(q).all():
+        p = contenido.preguntas.get(pid)
+        if not p or p["modulo"] == simulacro:
+            continue
+        d = ts.date() if hasattr(ts, "date") else date.fromisoformat(str(ts)[:10])
+        if dia.get(pid) == d:
+            continue
+        dia[pid] = d
+        cajas[pid] = min(cajas.get(pid, 0) + 1, 5) if ok else 1
+        prox[pid] = d + timedelta(days=INTERVALOS[cajas[pid]])
+    return {pid: (cajas[pid], prox[pid]) for pid in cajas}
+
+
+def para_hoy(db: Session, uid: int, contenido: Contenido, hoy: date | None = None) -> tuple[list[str], date | None]:
+    """Preguntas cuyo repaso toca hoy o antes (las más atrasadas primero) y, si no hay, la fecha del siguiente."""
+    hoy = hoy or ahora().date()
+    cal = calendario(db, uid, contenido)
+    pendientes = sorted((f, pid) for pid, (_, f) in cal.items() if f <= hoy)
+    siguiente = min((f for _, f in cal.values() if f > hoy), default=None)
+    return [pid for _, pid in pendientes], siguiente
 
 
 def _orden_tarea(t: str) -> tuple:
