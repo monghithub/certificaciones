@@ -367,3 +367,494 @@
   usar_cuando: La demanda varía y quieres pagar solo la capacidad necesaria.
   no_usar_cuando: Quieres repartir el tráfico entre instancias; para eso, Elastic Load Balancing.
   referencia: https://docs.aws.amazon.com/autoscaling/plans/userguide/what-is-a-scaling-plan.html
+# Módulo 02: seguridad y cumplimiento.
+- id: responsabilidad-compartida
+  termino: Modelo de responsabilidad compartida
+  alias:
+  - shared responsibility model
+  - responsabilidad compartida
+  categoria: concepto
+  definicion: Reparto de la seguridad y el cumplimiento entre AWS, que protege la infraestructura (seguridad de la nube), y
+    el cliente, que protege lo que pone y configura en ella (seguridad en la nube). Lo que asume cada uno depende del servicio.
+  referencia: https://aws.amazon.com/compliance/shared-responsibility-model/
+- id: seguridad-de-la-nube
+  termino: Seguridad de la nube
+  alias:
+  - security of the cloud
+  categoria: concepto
+  definicion: Parte del modelo compartido que corresponde a AWS - proteger el hardware, el software, la red y las
+    instalaciones que ejecutan todos sus servicios.
+  referencia: https://aws.amazon.com/compliance/shared-responsibility-model/
+- id: seguridad-en-la-nube
+  termino: Seguridad en la nube
+  alias:
+  - security in the cloud
+  categoria: concepto
+  definicion: Parte del modelo compartido que corresponde al cliente - sus datos, identidades, permisos y configuración y,
+    en servicios como Amazon EC2, el sistema operativo invitado y sus parches.
+  referencia: https://aws.amazon.com/compliance/shared-responsibility-model/
+- id: control-compartido
+  termino: Control compartido
+  alias:
+  - controles compartidos
+  - shared controls
+  categoria: concepto
+  definicion: Control que aplican AWS y el cliente, cada uno en su capa - por ejemplo, la gestión de parches, la gestión de
+    la configuración y la formación. Se distingue de los controles heredados (físicos) y de los específicos del cliente.
+  referencia: https://aws.amazon.com/compliance/shared-responsibility-model/
+- id: amazon-ec2
+  termino: Amazon EC2
+  alias:
+  - Amazon Elastic Compute Cloud
+  - EC2
+  categoria: servicio
+  definicion: Servidores virtuales (instancias) en la nube. Es infraestructura como servicio - el cliente gestiona el
+    sistema operativo invitado, sus parches, el software instalado y los grupos de seguridad.
+  usar_cuando: Necesitas control total del sistema operativo y del software del servidor.
+  no_usar_cuando: Solo quieres ejecutar código por eventos sin gestionar servidores; usa AWS Lambda.
+  icono: aws/Arch_Amazon-EC2_48.svg
+  referencia: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html
+- id: amazon-rds
+  termino: Amazon RDS
+  alias:
+  - Amazon Relational Database Service
+  - RDS
+  categoria: servicio
+  definicion: Base de datos relacional gestionada. AWS se encarga de las copias de seguridad, los parches del software, la
+    detección de fallos y la recuperación; el cliente, de los datos, los accesos y la configuración.
+  usar_cuando: Necesitas una base de datos relacional sin administrar el servidor ni el motor.
+  no_usar_cuando: Necesitas acceso al sistema operativo del servidor de base de datos; instala el motor en Amazon EC2.
+  icono: aws/Arch_Amazon-RDS_48.svg
+  referencia: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+- id: aws-lambda
+  termino: AWS Lambda
+  alias:
+  - Lambda
+  categoria: servicio
+  definicion: Servicio de cómputo sin servidor que ejecuta código en respuesta a eventos. Con los entornos de ejecución
+    gestionados, Lambda aplica las actualizaciones de seguridad; el cliente responde de su código, sus datos y sus permisos.
+  usar_cuando: Quieres ejecutar código por eventos sin gestionar servidores y pagar por ejecución.
+  no_usar_cuando: Necesitas controlar el sistema operativo o un servidor siempre encendido; usa Amazon EC2.
+  icono: aws/Arch_AWS-Lambda_48.svg
+  referencia: https://docs.aws.amazon.com/lambda/latest/dg/welcome.html
+- id: grupo-de-seguridad
+  termino: Grupo de seguridad
+  alias:
+  - grupos de seguridad
+  - security group
+  - security groups
+  categoria: concepto
+  definicion: Cortafuegos virtual que proporciona AWS para controlar el tráfico de entrada y salida de una instancia. Su
+    configuración es responsabilidad del cliente.
+  referencia: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+- id: aws-artifact
+  termino: AWS Artifact
+  categoria: servicio
+  definicion: Portal gratuito para descargar los informes de seguridad y cumplimiento de AWS (ISO, PCI, SOC) y para
+    revisar, aceptar y seguir los acuerdos con AWS.
+  usar_cuando: Un auditor pide pruebas de los controles de la infraestructura de AWS.
+  no_usar_cuando: Quieres evaluar el cumplimiento de tus propios recursos; usa los paquetes de conformidad de AWS Config.
+  icono: aws/Arch_AWS-Artifact_48.svg
+  referencia: https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html
+- id: aws-audit-manager
+  termino: AWS Audit Manager
+  alias:
+  - Audit Manager
+  categoria: servicio
+  definicion: Servicio para evaluar y documentar el cumplimiento de tus recursos frente a marcos como SOC 2, PCI DSS o
+    HIPAA. Está en modo de mantenimiento y no admite cuentas nuevas desde el 30 de abril de 2026.
+  usar_cuando: Ya lo usas en una cuenta existente.
+  no_usar_cuando: Empiezas un proyecto nuevo; AWS remite a los paquetes de conformidad de AWS Config.
+  icono: aws/Arch_AWS-Audit-Manager_48.svg
+  referencia: https://docs.aws.amazon.com/audit-manager/latest/userguide/audit-manager-availability-change.html
+- id: amazon-inspector
+  termino: Amazon Inspector
+  alias:
+  - Inspector
+  categoria: servicio
+  definicion: Gestión de vulnerabilidades - descubre instancias EC2, imágenes de contenedor de Amazon ECR y funciones
+    Lambda y las analiza continuamente en busca de vulnerabilidades de software y de exposición de red no deseada.
+  usar_cuando: Quieres saber qué cargas tienen vulnerabilidades conocidas (CVE) sin parchear.
+  no_usar_cuando: Buscas actividad maliciosa en la cuenta; usa Amazon GuardDuty.
+  icono: aws/Arch_Amazon-Inspector_48.svg
+  referencia: https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html
+- id: amazon-guardduty
+  termino: Amazon GuardDuty
+  alias:
+  - GuardDuty
+  categoria: servicio
+  definicion: Detección de amenazas - analiza continuamente registros y fuentes de datos con inteligencia de amenazas y
+    aprendizaje automático para detectar, por ejemplo, credenciales comprometidas o exfiltración de datos.
+  usar_cuando: Quieres detectar actividad sospechosa o maliciosa en tus cuentas.
+  no_usar_cuando: Quieres buscar vulnerabilidades del software; usa Amazon Inspector.
+  icono: aws/Arch_Amazon-GuardDuty_48.svg
+  referencia: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+- id: aws-security-hub
+  termino: AWS Security Hub
+  alias:
+  - Security Hub
+  - AWS Security Hub CSPM
+  - Security Hub CSPM
+  categoria: servicio
+  definicion: Solución unificada que correlaciona y prioriza los hallazgos de varios servicios (Inspector, Macie, GuardDuty
+    y Security Hub CSPM). Security Hub CSPM es la parte que evalúa el entorno contra estándares como AWS Foundational
+    Security Best Practices, CIS, PCI DSS o NIST.
+  usar_cuando: Quieres una vista central de la postura de seguridad de varias cuentas y servicios.
+  no_usar_cuando: Solo necesitas detectar amenazas en una cuenta; basta Amazon GuardDuty.
+  referencia: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub-v2.html
+- id: aws-shield
+  termino: AWS Shield
+  alias:
+  - Shield
+  - Shield Standard
+  - Shield Advanced
+  - AWS Shield Advanced
+  categoria: servicio
+  definicion: Protección frente a ataques DDoS. Shield Standard protege a todos los clientes, automáticamente y sin coste
+    adicional, frente a los ataques más comunes de red y transporte; Shield Advanced añade detección, mitigación y respuesta.
+  usar_cuando: Una aplicación expuesta a internet debe resistir ataques de denegación de servicio.
+  no_usar_cuando: Quieres filtrar peticiones HTTP concretas, como inyección SQL; usa AWS WAF.
+  referencia: https://docs.aws.amazon.com/waf/latest/developerguide/ddos-standard-summary.html
+- id: aws-waf
+  termino: AWS WAF
+  alias:
+  - WAF
+  - web application firewall
+  categoria: servicio
+  definicion: Cortafuegos de aplicaciones web - vigila las peticiones HTTP(S) a los recursos protegidos y las deja pasar o
+    las bloquea según reglas, como patrones de inyección SQL o direcciones IP.
+  usar_cuando: Quieres bloquear peticiones web maliciosas o de origen no deseado.
+  no_usar_cuando: Quieres aplicar las mismas reglas en muchas cuentas a la vez; usa AWS Firewall Manager.
+  referencia: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+- id: aws-firewall-manager
+  termino: AWS Firewall Manager
+  alias:
+  - Firewall Manager
+  categoria: servicio
+  definicion: Administra de forma centralizada, en varias cuentas y recursos, protecciones como AWS WAF, Shield Advanced,
+    grupos de seguridad y AWS Network Firewall.
+  usar_cuando: Una organización con muchas cuentas quiere reglas de cortafuegos comunes.
+  no_usar_cuando: Tienes una sola cuenta y pocas reglas; configura AWS WAF directamente.
+  referencia: https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html
+- id: amazon-macie
+  termino: Amazon Macie
+  alias:
+  - Macie
+  categoria: servicio
+  definicion: Servicio de seguridad de datos que descubre datos sensibles (por ejemplo, datos personales en Amazon S3) con
+    aprendizaje automático y patrones, y muestra sus riesgos.
+  usar_cuando: Necesitas localizar datos personales o sensibles guardados en S3.
+  no_usar_cuando: Buscas amenazas activas en la cuenta; usa Amazon GuardDuty.
+  icono: aws/Arch_Amazon-Macie_48.svg
+  referencia: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+- id: amazon-detective
+  termino: Amazon Detective
+  alias:
+  - Detective
+  categoria: servicio
+  definicion: Ayuda a investigar la causa raíz de hallazgos de seguridad o actividad sospechosa, con visualizaciones creadas
+    a partir de los registros de los recursos.
+  usar_cuando: Ya tienes un hallazgo y quieres investigar su origen.
+  no_usar_cuando: Quieres detectar las amenazas; usa Amazon GuardDuty.
+  referencia: https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html
+- id: cifrado-en-transito
+  termino: Cifrado en tránsito
+  alias:
+  - encryption in transit
+  categoria: concepto
+  definicion: Cifrado de los datos mientras viajan por la red, normalmente con SSL/TLS (HTTPS).
+  referencia: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html
+- id: cifrado-en-reposo
+  termino: Cifrado en reposo
+  alias:
+  - encryption at rest
+  categoria: concepto
+  definicion: Cifrado de los datos guardados en disco. Por ejemplo, Amazon S3 cifra los objetos nuevos con SSE-S3 desde el
+    5 de enero de 2023, sin coste adicional.
+  referencia: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html
+- id: aws-kms
+  termino: AWS KMS
+  alias:
+  - AWS Key Management Service
+  - KMS
+  categoria: servicio
+  definicion: Servicio gestionado para crear y controlar las claves de cifrado y de firma, protegidas por módulos de
+    seguridad de hardware validados FIPS 140-3 nivel 3.
+  usar_cuando: Quieres cifrar datos en reposo con claves que controlas, integradas con los servicios de AWS.
+  no_usar_cuando: Una norma exige un HSM de un solo inquilino bajo tu control total; usa AWS CloudHSM.
+  icono: aws/Arch_AWS-Key-Management-Service_48.svg
+  referencia: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
+- id: aws-cloudhsm
+  termino: AWS CloudHSM
+  alias:
+  - CloudHSM
+  categoria: servicio
+  definicion: Módulos de seguridad de hardware (HSM) de un solo inquilino en la nube, bajo el control total del cliente, para
+    operaciones criptográficas y almacenamiento de claves.
+  usar_cuando: Una norma exige un HSM dedicado bajo tu control.
+  no_usar_cuando: Solo necesitas cifrar datos de los servicios de AWS; usa AWS KMS.
+  referencia: https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html
+- id: aws-certificate-manager
+  termino: AWS Certificate Manager
+  alias:
+  - ACM
+  categoria: servicio
+  definicion: Crea, guarda y renueva certificados SSL/TLS públicos y privados para proteger sitios web y aplicaciones.
+  usar_cuando: Quieres servir una web o una API por HTTPS sin gestionar a mano la renovación de certificados.
+  no_usar_cuando: Quieres guardar claves de cifrado de datos; usa AWS KMS.
+  referencia: https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html
+- id: amazon-cloudwatch
+  termino: Amazon CloudWatch
+  alias:
+  - CloudWatch
+  categoria: servicio
+  definicion: Supervisa en tiempo real los recursos y las aplicaciones de AWS con métricas, registros y alarmas.
+  usar_cuando: Quieres vigilar el rendimiento y el estado y recibir alarmas.
+  no_usar_cuando: Quieres saber quién hizo una llamada a la API; usa AWS CloudTrail.
+  icono: aws/Arch_Amazon-CloudWatch_48.svg
+  referencia: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+- id: aws-cloudtrail
+  termino: AWS CloudTrail
+  alias:
+  - CloudTrail
+  categoria: servicio
+  definicion: Registra como eventos las acciones de usuarios, roles y servicios hechas desde la consola, la CLI, los SDK y
+    las API. El historial de eventos guarda sin coste 90 días de eventos de administración por Región.
+  usar_cuando: Necesitas auditar quién hizo qué y cuándo en la cuenta.
+  no_usar_cuando: Quieres métricas de rendimiento o alarmas; usa Amazon CloudWatch.
+  icono: aws/Arch_AWS-CloudTrail_48.svg
+  referencia: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+- id: aws-config
+  termino: AWS Config
+  alias:
+  - Config
+  - paquetes de conformidad
+  - conformance packs
+  categoria: servicio
+  definicion: Guarda el inventario y el historial de configuración de los recursos y los evalúa con reglas, marcando como
+    no conformes los que las incumplen. Los paquetes de conformidad agrupan reglas para un marco.
+  usar_cuando: Quieres saber cómo estaba configurado un recurso o si cumple tus reglas.
+  no_usar_cuando: Quieres saber quién hizo un cambio; usa AWS CloudTrail.
+  icono: aws/Arch_AWS-Config_48.svg
+  referencia: https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html
+- id: informe-de-credenciales
+  termino: Informe de credenciales
+  alias:
+  - credential report
+  categoria: concepto
+  definicion: Informe de IAM que lista los usuarios de la cuenta y el estado de sus contraseñas, claves de acceso y
+    dispositivos MFA.
+  referencia: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html
+- id: ultimo-acceso
+  termino: Información de último acceso
+  alias:
+  - last accessed information
+  - access advisor
+  categoria: concepto
+  definicion: Información de IAM que indica cuándo se usaron por última vez los permisos de una identidad, para quitar los
+    que no se usan y acercarse al privilegio mínimo.
+  referencia: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed.html
+- id: programas-de-cumplimiento
+  termino: Programas de cumplimiento de AWS
+  alias:
+  - AWS compliance
+  - AWS Compliance Programs
+  categoria: concepto
+  definicion: Certificaciones, atestaciones, leyes, regulaciones y marcos que AWS cumple, por país y por sector. Cada programa
+    tiene su lista de servicios en el ámbito.
+  referencia: https://aws.amazon.com/compliance/programs/
+- id: clave-de-acceso
+  termino: Clave de acceso
+  alias:
+  - claves de acceso
+  - access key
+  - access keys
+  categoria: concepto
+  definicion: Credencial de larga duración (identificador y clave secreta) de un usuario de IAM o del usuario raíz para firmar
+    peticiones a la CLI o a la API. AWS recomienda usar credenciales temporales con roles en su lugar.
+  referencia: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html
+- id: politica-de-contrasenas
+  termino: Política de contraseñas
+  alias:
+  - password policy
+  categoria: concepto
+  definicion: Reglas de complejidad y de rotación para las contraseñas de los usuarios de IAM de una cuenta. Sin política
+    propia se aplica la de AWS por defecto.
+  referencia: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html
+- id: aws-secrets-manager
+  termino: AWS Secrets Manager
+  alias:
+  - Secrets Manager
+  categoria: servicio
+  definicion: Gestiona, recupera y rota credenciales de bases de datos, claves de API, tokens OAuth y otros secretos durante
+    su ciclo de vida.
+  usar_cuando: Necesitas guardar secretos fuera del código y rotarlos automáticamente.
+  no_usar_cuando: Solo guardas parámetros de configuración sin rotación; usa Parameter Store de AWS Systems Manager.
+  icono: aws/Arch_AWS-Secrets-Manager_48.svg
+  referencia: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+- id: parameter-store
+  termino: AWS Systems Manager Parameter Store
+  alias:
+  - Parameter Store
+  - AWS Systems Manager
+  - Systems Manager
+  categoria: servicio
+  definicion: Almacén centralizado de AWS Systems Manager para datos de configuración con nombre (textos, identificadores,
+    claves de licencia), que se pueden guardar cifrados.
+  usar_cuando: Quieres centralizar la configuración de tus aplicaciones.
+  no_usar_cuando: Necesitas rotar credenciales automáticamente; usa AWS Secrets Manager.
+  referencia: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html
+- id: mfa
+  termino: MFA
+  alias:
+  - autenticación multifactor
+  - multi-factor authentication
+  categoria: concepto
+  definicion: Segundo factor además de la contraseña. AWS admite llaves de acceso y de seguridad (FIDO), aplicaciones de
+    autenticación virtuales y tokens TOTP de hardware, y la exige para el usuario raíz.
+  referencia: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html
+- id: aws-iam
+  termino: AWS IAM
+  alias:
+  - IAM
+  - AWS Identity and Access Management
+  categoria: servicio
+  definicion: Servicio sin coste adicional para controlar quién se autentica y qué puede hacer en AWS, con usuarios, grupos,
+    roles y políticas.
+  usar_cuando: Quieres dar permisos con el privilegio mínimo a personas y cargas de trabajo.
+  no_usar_cuando: Quieres gestionar el acceso de la plantilla a muchas cuentas con un único inicio de sesión; usa IAM Identity
+    Center.
+  icono: aws/Arch_AWS-Identity-and-Access-Management_48.svg
+  referencia: https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html
+- id: iam-identity-center
+  termino: AWS IAM Identity Center
+  alias:
+  - IAM Identity Center
+  categoria: servicio
+  definicion: Solución de AWS para dar a la plantilla acceso a varias cuentas y aplicaciones con un único inicio de sesión,
+    con usuarios propios o conectados a un proveedor de identidades externo. Sin coste adicional.
+  usar_cuando: Muchos empleados deben entrar en varias cuentas de AWS con su usuario corporativo.
+  no_usar_cuando: Quieres registrar a los clientes de tu aplicación web o móvil; usa Amazon Cognito.
+  referencia: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+- id: rol-de-iam
+  termino: Rol de IAM
+  alias:
+  - roles de IAM
+  - IAM role
+  - rol entre cuentas
+  - roles de IAM entre cuentas
+  - cross-account role
+  categoria: concepto
+  definicion: Identidad con permisos que se asume y entrega credenciales temporales. Un rol entre cuentas permite a una
+    identidad de otra cuenta acceder sin crear usuarios duplicados.
+  referencia: https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html
+- id: usuario-de-iam
+  termino: Usuario de IAM
+  alias:
+  - usuarios de IAM
+  - IAM user
+  categoria: concepto
+  definicion: Identidad de una cuenta con credenciales de larga duración. AWS recomienda limitarlos a casos concretos y usar
+    la federación para las personas.
+  referencia: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+- id: grupo-de-usuarios
+  termino: Grupo de usuarios de IAM
+  alias:
+  - grupo de IAM
+  - IAM user group
+  categoria: concepto
+  definicion: Conjunto de usuarios de IAM que reciben los permisos de las políticas del grupo. Un usuario puede estar en
+    varios grupos.
+  referencia: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html
+- id: politica-administrada
+  termino: Política administrada
+  alias:
+  - políticas administradas
+  - managed policy
+  - política administrada por AWS
+  - política administrada por el cliente
+  - política en línea
+  - inline policy
+  categoria: concepto
+  definicion: Política de IAM independiente que se puede asignar a muchas identidades. Las administradas por AWS no se
+    modifican; las administradas por el cliente (personalizadas) sí. Las políticas en línea pertenecen a una sola identidad.
+  referencia: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html
+- id: privilegio-minimo
+  termino: Privilegio mínimo
+  alias:
+  - least privilege
+  - principio de privilegio mínimo
+  categoria: concepto
+  definicion: Dar solo los permisos necesarios para una tarea. AWS recomienda empezar con políticas administradas por AWS y
+    avanzar hacia políticas propias más restrictivas.
+  referencia: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+- id: usuario-raiz
+  termino: Usuario raíz
+  alias:
+  - root user
+  - usuario raíz de la cuenta
+  categoria: concepto
+  definicion: Identidad que se crea con la cuenta y tiene acceso completo. Se protege con MFA, sin claves de acceso, y se usa
+    solo para sus tareas exclusivas, como cerrar la cuenta o restaurar los permisos de IAM.
+  referencia: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html
+- id: federacion
+  termino: Federación de identidades
+  alias:
+  - federación
+  - identity federation
+  - federated
+  categoria: concepto
+  definicion: Acceso a AWS con identidades gestionadas fuera, en un proveedor de identidades compatible con SAML 2.0 u
+    OIDC, mediante credenciales temporales. Es lo que AWS recomienda para las personas.
+  referencia: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html
+- id: amazon-cognito
+  termino: Amazon Cognito
+  alias:
+  - Cognito
+  categoria: servicio
+  definicion: Plataforma de identidad para aplicaciones web y móviles - directorio de usuarios, servidor de autenticación y
+    servicio de autorización para los usuarios finales de tus aplicaciones.
+  usar_cuando: Los clientes de tu aplicación deben registrarse e iniciar sesión.
+  no_usar_cuando: Quieres dar a tu plantilla acceso a las cuentas de AWS; usa IAM Identity Center.
+  referencia: https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html
+- id: aws-directory-service
+  termino: AWS Directory Service
+  alias:
+  - Directory Service
+  categoria: servicio
+  definicion: Ofrece Microsoft Active Directory en AWS o conectado a uno local, para usarlo con otros servicios de AWS.
+  usar_cuando: Tus aplicaciones necesitan Active Directory.
+  no_usar_cuando: Solo quieres un inicio de sesión único para la plantilla en AWS; usa IAM Identity Center.
+  referencia: https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html
+- id: aws-marketplace
+  termino: AWS Marketplace
+  alias:
+  - Marketplace
+  categoria: servicio
+  definicion: Catálogo digital seleccionado para encontrar, comprar, desplegar y gestionar software, datos y servicios de
+    terceros, incluidos productos de seguridad. Los cargos pasan a la factura de AWS.
+  usar_cuando: Quieres usar en AWS un producto de un proveedor externo.
+  no_usar_cuando: Te basta un servicio de AWS; actívalo directamente en la consola.
+  referencia: https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html
+- id: aws-trusted-advisor
+  termino: AWS Trusted Advisor
+  alias:
+  - Trusted Advisor
+  categoria: servicio
+  definicion: Inspecciona el entorno y recomienda mejoras en seis categorías - optimización de costes, rendimiento,
+    seguridad, tolerancia a fallos, límites de servicio y excelencia operativa. El alcance depende del plan de soporte.
+  usar_cuando: Quieres una revisión de buenas prácticas de toda la cuenta.
+  no_usar_cuando: Quieres buscar vulnerabilidades en el software de tus cargas; usa Amazon Inspector.
+  icono: aws/Arch_AWS-Trusted-Advisor_48.svg
+  referencia: https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html
+- id: recursos-de-seguridad
+  termino: Recursos de información de seguridad de AWS
+  alias:
+  - AWS Knowledge Center
+  - Knowledge Center
+  - AWS Security Center
+  - AWS Security Blog
+  categoria: concepto
+  definicion: AWS Knowledge Center (ahora en AWS re:Post) con respuestas a preguntas frecuentes, la página de seguridad de
+    AWS (Security Center) con los boletines, y el AWS Security Blog con novedades y buenas prácticas.
+  referencia: https://aws.amazon.com/security/

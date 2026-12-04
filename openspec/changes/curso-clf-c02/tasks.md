@@ -7,8 +7,8 @@
 
 ## 2. Etapa 2: módulo 02 (Security and Compliance)
 
-- [ ] 2.1 Teoría, servicios, trampas, bancos, glosario y laboratorio documentado
-- [ ] 2.2 Validación
+- [x] 2.1 Teoría, servicios, trampas, bancos, glosario y laboratorio documentado
+- [x] 2.2 Validación
 
 ## 3. Etapa 3: módulo 03 (Cloud Technology and Services)
 

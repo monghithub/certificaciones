@@ -959,3 +959,11 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Hecho:** fuentes literales, `curso.yaml`, `AGENTS.md` del curso y módulo 01 completo (48 + 48 preguntas, 43 términos).
 - **Hallazgos (documentación del 2026-12-04):** Migration Hub (desde el 7-11-2025) y Application Discovery Service no admiten clientes nuevos y remiten a AWS Transform; Application Migration Service pasó a llamarse AWS Transform MGN en junio de 2026; el número de Regiones difiere entre la página de infraestructura global (39) y la lista de Regiones (34), así que queda como «Investiga tú»; el *whitepaper* «How AWS Pricing Works» está marcado como de referencia histórica.
 - **Siguiente:** etapa 2, módulo 02 (Security and Compliance) con su laboratorio documentado.
+
+### CLF-C02, etapa 2: módulo 02 «Seguridad y cumplimiento»
+
+- **Hecho:** teoría de los 21 objetivos con las cuatro piezas (definición, criterio, ejemplo, trampa), servicios, trampas, 84 + 84 preguntas, 91 términos en el glosario y laboratorio documentado (presupuesto *Zero spend*, MFA del usuario raíz, grupos y políticas con privilegio mínimo, CloudTrail, informe de credenciales, Artifact y Trusted Advisor).
+- **Decisión del laboratorio:** usa usuarios de IAM y no la instancia de organización de IAM Identity Center. La documentación de Identity Center avisa de que, en una cuenta del plan gratuito, crear una organización pasa la cuenta al plan de pago y los créditos caducan en el momento. El laboratorio lo explica y dice qué se haría en una empresa real.
+- **Hallazgos (documentación del 2026-12-04):** AWS Audit Manager no admite cuentas nuevas desde el 30-04-2026 (remite a los paquetes de conformidad de AWS Config); la evaluación de postura de Security Hub se llama ahora AWS Security Hub CSPM; AWS exige MFA para el usuario raíz de todos los tipos de cuenta; AWS Knowledge Center redirige a AWS re:Post; la lista de tareas exclusivas del usuario raíz ya no incluye cambiar el plan de soporte.
+- **Para el módulo 04:** AWS retira los planes de soporte Developer, Business y Enterprise On-Ramp el 1 de enero de 2027 (aviso en la documentación de Trusted Advisor).
+- **Siguiente:** etapa 3, módulo 03 (Cloud Technology and Services), con laboratorio documentado.
