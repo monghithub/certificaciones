@@ -4,237 +4,1359 @@
   objetivo: 1.1.1
   tipo: multiple_choice
   dificultad: baja
-  enunciado: ¿Cuántos principios de IA responsable enumera Microsoft?
+  enunciado: ¿Cuántos principios forman el marco de IA responsable de Microsoft?
   opciones:
   - id: a
-    texto: Tres
-  - id: b
-    texto: Diez
-  - id: c
     texto: Seis
+  - id: b
+    texto: Ocho
+  - id: c
+    texto: Cuatro
   - id: d
-    texto: Dos
+    texto: Tres
   correctas:
-  - c
-  explicacion: Equidad, fiabilidad, privacidad, inclusión, transparencia y responsabilidad.
+  - a
+  explicacion: Equidad, fiabilidad y seguridad, privacidad y seguridad, inclusión, transparencia y responsabilidad. Recuérdalo
+    como «seis principios, dos con la palabra seguridad».
   distractores:
-    a: Son más.
-    b: Son menos.
-    d: Son más.
+    b: 'Sobran dos: el marco tiene seis principios.'
+    c: 'Faltarían dos: el marco tiene seis principios.'
+    d: 'Es la mitad: el marco tiene seis principios.'
   referencia: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
 - id: R1-002
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué pide el principio de equidad a un sistema de IA?
+  opciones:
+  - id: a
+    texto: Que proteja los datos personales
+  - id: b
+    texto: Tratar a todas las personas de forma justa, sin afectar de forma distinta a grupos comparables
+  - id: c
+    texto: Que se entienda cómo decide
+  - id: d
+    texto: Que lo puedan usar personas con capacidades distintas
+  correctas:
+  - b
+  explicacion: 'Es la definición de equidad. La pista: «grupos comparables, resultados distintos».'
+  distractores:
+    a: Eso es la privacidad y seguridad.
+    c: Eso es la transparencia.
+    d: 'Eso es la inclusión: trata del acceso, no del trato en el resultado.'
+  referencia: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+- id: R1-003
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿De dónde suele nacer el sesgo que hace que un modelo no sea equitativo?
+  opciones:
+  - id: a
+    texto: De la temperatura del modelo
+  - id: b
+    texto: De la longitud máxima de la respuesta
+  - id: c
+    texto: De los datos de entrenamiento, si reflejan decisiones sesgadas o no representan a todos los grupos
+  - id: d
+    texto: Del tipo de despliegue
+  correctas:
+  - c
+  explicacion: 'El modelo aprende lo que hay en los datos: un histórico sesgado produce un modelo sesgado.'
+  distractores:
+    a: La temperatura controla la variedad de las respuestas, no el trato a los grupos.
+    b: Solo limita cuántos tokens se generan.
+    d: El tipo de despliegue decide dónde se procesa y cómo se paga.
+  referencia: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+- id: R1-004
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué medida permite detectar un problema de equidad aunque el acierto global sea alto?
+  opciones:
+  - id: a
+    texto: Publicar una nota de transparencia
+  - id: b
+    texto: Activar Prompt Shields
+  - id: c
+    texto: Medir el número de tokens por respuesta
+  - id: d
+    texto: Medir el resultado del modelo por grupos comparables
+  correctas:
+  - d
+  explicacion: El acierto medio puede ocultar que un grupo sale peor; hay que comparar por grupos.
+  distractores:
+    a: Informa de usos y límites, pero no mide el sesgo.
+    b: Protege frente a ataques en el prompt, no detecta sesgos.
+    c: Mide longitud y coste, no el trato a los grupos.
+  referencia: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+- id: R1-005
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué pide el principio de fiabilidad y seguridad?
+  opciones:
+  - id: a
+    texto: Que el sistema funcione de forma fiable, segura y coherente, también ante situaciones no previstas
+  - id: b
+    texto: Que los datos personales estén protegidos
+  - id: c
+    texto: Que el sistema avise de que es una IA
+  - id: d
+    texto: Que alguien responda del sistema
+  correctas:
+  - a
+  explicacion: 'Es la definición de Microsoft. Pista: «funciona sin causar daño».'
+  distractores:
+    b: 'Eso es privacidad y seguridad: protege datos, no el funcionamiento.'
+    c: Eso es transparencia.
+    d: Eso es responsabilidad.
+  referencia: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+- id: R1-006
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué diferencia a «fiabilidad y seguridad» de «privacidad y seguridad»?
+  opciones:
+  - id: a
+    texto: Son el mismo principio con dos nombres
+  - id: b
+    texto: La primera trata de que el sistema no cause daño; la segunda, de proteger los datos
+  - id: c
+    texto: La primera es para modelos y la segunda para agentes
+  - id: d
+    texto: La primera trata de quién responde; la segunda, del acceso
+  correctas:
+  - b
+  explicacion: Las dos dicen «seguridad», pero una mira el comportamiento y otra los datos.
+  distractores:
+    a: Son dos principios distintos del marco de Microsoft.
+    c: Los dos principios se aplican a cualquier sistema de IA.
+    d: Quién responde es la responsabilidad; el acceso, la inclusión.
+  referencia: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+- id: R1-007
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué detecta la protección de Prompt Shields contra ataques en el prompt del usuario?
+  opciones:
+  - id: a
+    texto: Las instrucciones ocultas en documentos
+  - id: b
+    texto: El texto protegido por derechos
+  - id: c
+    texto: Los intentos de saltarse las reglas del modelo (jailbreak) escritos por el usuario
+  - id: d
+    texto: El contenido violento en la respuesta
+  correctas:
+  - c
+  explicacion: Está activada por defecto y revisa la entrada del usuario.
+  distractores:
+    a: Eso es la protección contra ataques en documentos, que está desactivada por defecto.
+    b: Eso es la detección de material protegido.
+    d: Eso lo hacen las categorías de daño.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/content-filter-prompt-shields
+- id: R1-008
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cuáles son los cuatro niveles de gravedad de las categorías de daño de los guardarraíles?
+  opciones:
+  - id: a
+    texto: Verde, amarillo, naranja y rojo
+  - id: b
+    texto: Permitido, revisado, oculto y borrado
+  - id: c
+    texto: Público, interno, confidencial y secreto
+  - id: d
+    texto: Seguro, bajo, medio y alto
+  correctas:
+  - d
+  explicacion: El contenido «seguro» nunca se bloquea; el umbral decide desde qué nivel se bloquea el resto.
+  distractores:
+    a: No son los nombres que usa Foundry.
+    b: Son acciones inventadas, no niveles de gravedad.
+    c: Son niveles de clasificación de información, no de gravedad del contenido.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/content-filter-severity-levels
+- id: R1-009
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué protege el principio de privacidad y seguridad?
+  opciones:
+  - id: a
+    texto: Los datos personales y de la empresa que el sistema usa y genera
+  - id: b
+    texto: El trato justo a los grupos
+  - id: c
+    texto: El comportamiento ante casos raros
+  - id: d
+    texto: El acceso para personas con discapacidad
+  correctas:
+  - a
+  explicacion: Incluye los datos de entrenamiento, los de cada petición y los de las respuestas.
+  distractores:
+    b: Eso es la equidad.
+    c: Eso es la fiabilidad y seguridad.
+    d: Eso es la inclusión.
+  referencia: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+- id: R1-010
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué función de Azure Language identifica la información asociada a personas en un texto?
+  opciones:
+  - id: a
+    texto: La detección de idioma
+  - id: b
+    texto: La detección de datos personales (PII)
+  - id: c
+    texto: La extracción de frases clave
+  - id: d
+    texto: El análisis de sentimiento
+  correctas:
+  - b
+  explicacion: Localiza esa información para enmascararla o protegerla; Microsoft la recomienda para trabajo nuevo.
+  distractores:
+    a: Indica en qué idioma está el texto.
+    c: Saca los temas principales, no identifica datos personales.
+    d: Clasifica la opinión del texto.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview
+- id: R1-011
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué práctica de privacidad consiste en usar solo los datos personales imprescindibles para el caso?
+  opciones:
+  - id: a
+    texto: El few-shot
+  - id: b
+    texto: La fundamentación
+  - id: c
+    texto: La minimización de datos
+  - id: d
+    texto: La diarización
+  correctas:
+  - c
+  explicacion: Menos datos personales, menos riesgo. Va antes de enmascarar y de controlar el acceso.
+  distractores:
+    a: Es dar ejemplos en el prompt.
+    b: Consiste en dar al modelo los datos en los que basar la respuesta.
+    d: Separa quién habla en una grabación.
+  referencia: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+- id: R1-012
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un asistente revela a un cliente datos de otro. ¿Qué principio se incumple?
+  opciones:
+  - id: a
+    texto: Transparencia
+  - id: b
+    texto: Inclusión
+  - id: c
+    texto: Equidad
+  - id: d
+    texto: Privacidad y seguridad
+  correctas:
+  - d
+  explicacion: Exponer datos de otra persona es el caso típico de privacidad.
+  distractores:
+    a: Trata de entender cómo decide el sistema.
+    b: Trata de que todos puedan usar el sistema.
+    c: Trata de resultados distintos entre grupos comparables.
+  referencia: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+- id: R1-013
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.4
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué pide el principio de inclusión?
+  opciones:
+  - id: a
+    texto: Que el sistema sirva a todas las personas, con independencia de sus capacidades, idioma o contexto
+  - id: b
+    texto: Que los grupos comparables reciban los mismos resultados
+  - id: c
+    texto: Que el sistema resista la manipulación
+  - id: d
+    texto: Que se pueda explicar cada decisión
+  correctas:
+  - a
+  explicacion: 'Pista: si alguien no puede usar el sistema, es inclusión.'
+  distractores:
+    b: Eso es la equidad.
+    c: Eso es la fiabilidad y seguridad.
+    d: Eso es la transparencia.
+  referencia: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+- id: R1-014
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.4
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un asistente de voz no entiende a los usuarios con cierto acento. ¿Qué principio se ve afectado?
+  opciones:
+  - id: a
+    texto: Responsabilidad
+  - id: b
+    texto: Inclusión
+  - id: c
+    texto: Privacidad y seguridad
+  - id: d
+    texto: Equidad
+  correctas:
+  - b
+  explicacion: Una parte de los usuarios no puede usar el sistema por su acento.
+  distractores:
+    a: Trata de quién responde del sistema.
+    c: No hay datos expuestos.
+    d: Sería equidad si pudieran usarlo pero recibieran peores resultados que otro grupo comparable.
+  referencia: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+- id: R1-015
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.4
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué medida es típica del principio de inclusión?
+  opciones:
+  - id: a
+    texto: Nombrar a un responsable del sistema
+  - id: b
+    texto: Medir la tasa de aprobación por barrio
+  - id: c
+    texto: Ofrecer varias formas de uso, como voz, texto y subtítulos
+  - id: d
+    texto: Cifrar los datos almacenados
+  correctas:
+  - c
+  explicacion: Las alternativas de interacción permiten que más personas usen el sistema.
+  distractores:
+    a: Es una medida de responsabilidad.
+    b: Es una medida de equidad.
+    d: Es una medida de privacidad y seguridad.
+  referencia: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+- id: R1-016
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.4
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿Qué distingue un problema de inclusión de uno de equidad?
+  opciones:
+  - id: a
+    texto: 'No hay diferencia: son sinónimos'
+  - id: b
+    texto: La inclusión solo se aplica a la voz
+  - id: c
+    texto: La inclusión trata de datos y la equidad de seguridad
+  - id: d
+    texto: En la inclusión, un grupo no puede usar el sistema; en la equidad, lo usa pero recibe peores resultados
+  correctas:
+  - d
+  explicacion: Inclusión es acceso; equidad es trato en el resultado.
+  distractores:
+    a: Son dos principios distintos.
+    b: Se aplica a cualquier forma de uso.
+    c: Los datos son privacidad y la seguridad es fiabilidad.
+  referencia: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+- id: R1-017
   dominio: 1
   tarea: '1.1'
   objetivo: 1.1.5
   tipo: multiple_choice
   dificultad: baja
-  enunciado: ¿Qué busca el principio de transparencia?
+  enunciado: ¿Qué pide el principio de transparencia?
   opciones:
   - id: a
-    texto: Que se entienda cómo decide el sistema
+    texto: Que las personas entiendan qué hace el sistema, cómo decide y qué límites tiene
   - id: b
-    texto: Que sea gratuito
+    texto: Que el sistema trate igual a los grupos
   - id: c
-    texto: Que sea rápido
+    texto: Que alguien responda del sistema
   - id: d
-    texto: Que funcione sin conexión
+    texto: Que el sistema funcione ante casos raros
   correctas:
   - a
-  explicacion: Incluye conocer sus límites.
+  explicacion: Incluye saber que se está hablando con una IA.
   distractores:
-    b: No trata del precio.
-    c: No trata de velocidad.
-    d: No trata de conectividad.
+    b: Eso es la equidad.
+    c: Eso es la responsabilidad.
+    d: Eso es la fiabilidad y seguridad.
   referencia: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
-- id: R1-003
+- id: R1-018
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.5
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué publica Microsoft para explicar cómo funciona un servicio de IA, sus usos previstos y sus limitaciones?
+  opciones:
+  - id: a
+    texto: Acuerdos de nivel de servicio
+  - id: b
+    texto: Notas de transparencia
+  - id: c
+    texto: Guardarraíles
+  - id: d
+    texto: Fichas de precios
+  correctas:
+  - b
+  explicacion: Son documentos por servicio que apoyan el principio de transparencia.
+  distractores:
+    a: Describen la disponibilidad comprometida.
+    c: Son controles de contenido, no documentación.
+    d: Indican el coste.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/transparency-note
+- id: R1-019
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.5
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un chat de IA atiende a los clientes sin decir que no es una persona. ¿Qué principio se incumple?
+  opciones:
+  - id: a
+    texto: Equidad
+  - id: b
+    texto: Inclusión
+  - id: c
+    texto: Transparencia
+  - id: d
+    texto: Fiabilidad y seguridad
+  correctas:
+  - c
+  explicacion: Las personas deben saber que interactúan con una IA.
+  distractores:
+    a: No hay grupos con resultados distintos.
+    b: Todos pueden usar el chat; falta información.
+    d: No se describe ningún fallo ni daño.
+  referencia: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+- id: R1-020
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.5
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Nadie sabe explicar por qué un modelo rechazó una solicitud. ¿Qué principio falla?
+  opciones:
+  - id: a
+    texto: Privacidad y seguridad
+  - id: b
+    texto: Responsabilidad
+  - id: c
+    texto: Inclusión
+  - id: d
+    texto: Transparencia
+  correctas:
+  - d
+  explicacion: Explicar qué factores pesaron en una decisión es transparencia.
+  distractores:
+    a: Trata de proteger datos.
+    b: Trata de quién responde, no de explicar la decisión.
+    c: Trata del acceso al sistema.
+  referencia: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+- id: R1-021
   dominio: 1
   tarea: '1.1'
   objetivo: 1.1.6
   tipo: multiple_choice
   dificultad: baja
-  enunciado: ¿Qué exige el principio de responsabilidad?
+  enunciado: ¿Qué pide el principio de responsabilidad?
   opciones:
   - id: a
-    texto: Que el modelo decida solo
+    texto: Que las personas que diseñan y despliegan el sistema respondan de cómo funciona
   - id: b
-    texto: Que no haya registros
+    texto: Que el modelo asuma sus errores
   - id: c
-    texto: Que se use un solo idioma
+    texto: Que el modelo explique sus decisiones
   - id: d
-    texto: Que las personas respondan del sistema y mantengan el control
+    texto: Que los datos estén cifrados
+  correctas:
+  - a
+  explicacion: 'La IA no es responsable de nada: siempre lo es una persona u organización.'
+  distractores:
+    b: La responsabilidad nunca recae en el modelo.
+    c: Eso es la transparencia.
+    d: Eso es privacidad y seguridad.
+  referencia: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+- id: R1-022
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.6
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué medida es típica del principio de responsabilidad?
+  opciones:
+  - id: a
+    texto: Avisar de que el contenido lo genera una IA
+  - id: b
+    texto: Que una persona revise y apruebe las decisiones de alto impacto
+  - id: c
+    texto: Ofrecer subtítulos
+  - id: d
+    texto: Probar con casos extremos
+  correctas:
+  - b
+  explicacion: Conservar el control humano y tener un responsable son la base de este principio.
+  distractores:
+    a: Es transparencia.
+    c: Es inclusión.
+    d: Es fiabilidad y seguridad.
+  referencia: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+- id: R1-023
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.6
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Nadie sabe quién aprobó un sistema de IA ni quién puede pararlo. ¿Qué principio falta?
+  opciones:
+  - id: a
+    texto: Inclusión
+  - id: b
+    texto: Equidad
+  - id: c
+    texto: Responsabilidad
+  - id: d
+    texto: Transparencia
+  correctas:
+  - c
+  explicacion: Debe haber alguien que responda del sistema y pueda detenerlo.
+  distractores:
+    a: Trata del acceso.
+    b: Trata del trato a los grupos.
+    d: Trata de entender cómo decide, no de quién responde.
+  referencia: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+- id: R1-024
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.6
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿En quién recae la responsabilidad de un sistema de IA según Microsoft?
+  opciones:
+  - id: a
+    texto: En el propio modelo
+  - id: b
+    texto: En el proveedor de la nube
+  - id: c
+    texto: En los usuarios finales
+  - id: d
+    texto: En las personas y la organización que lo diseñan y despliegan
   correctas:
   - d
-  explicacion: Es accountability.
+  explicacion: 'Pista: si una opción dice que el modelo es el responsable, descártala.'
   distractores:
-    a: Es lo contrario.
-    b: No lo exige.
-    c: No lo exige.
+    a: Un modelo no puede responder de nada.
+    b: Quien diseña y despliega el sistema responde de su uso.
+    c: Usan el sistema, pero no lo diseñan ni lo despliegan.
   referencia: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
-- id: R1-004
+- id: R1-025
   dominio: 1
   tarea: '1.2'
   objetivo: 1.2.1
   tipo: multiple_choice
   dificultad: baja
-  enunciado: ¿Qué es un token para un modelo de lenguaje?
+  enunciado: ¿Qué hace un modelo generativo de lenguaje para producir su respuesta?
   opciones:
   - id: a
-    texto: Una contraseña temporal
+    texto: Predice el siguiente token más probable y repite el proceso
   - id: b
-    texto: Un fragmento de texto que procesa como unidad
+    texto: Busca la respuesta en una base de datos interna
   - id: c
-    texto: Un tipo de servidor
+    texto: Copia la respuesta de Internet
   - id: d
-    texto: Un documento entero
+    texto: Elige una plantilla de respuestas fijas
+  correctas:
+  - a
+  explicacion: 'No consulta una base de datos: genera lo más probable, una y otra vez.'
+  distractores:
+    b: No tiene una base de datos que consultar; por eso puede alucinar.
+    c: Un modelo de chat no navega por sí solo.
+    d: Genera texto nuevo token a token.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering
+- id: R1-026
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es una alucinación de un modelo generativo?
+  opciones:
+  - id: a
+    texto: Un error de conexión con el servicio
+  - id: b
+    texto: Una respuesta convincente pero falsa
+  - id: c
+    texto: Una respuesta bloqueada por el filtro
+  - id: d
+    texto: Una respuesta demasiado corta
   correctas:
   - b
-  explicacion: Puede ser una palabra o parte de ella.
+  explicacion: Aparece porque el modelo predice texto probable en lugar de consultar datos.
   distractores:
-    a: Es otro uso del término.
-    c: No lo es.
-    d: Es mucho mayor.
-  referencia: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901
-- id: R1-005
+    a: Es un fallo técnico, no una alucinación.
+    c: Es la acción de un guardarraíl.
+    d: Es efecto del límite de tokens.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering
+- id: R1-027
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué es un embedding?
+  opciones:
+  - id: a
+    texto: Una instrucción del mensaje de sistema
+  - id: b
+    texto: Un tipo de despliegue
+  - id: c
+    texto: Un vector de números que representa el significado de un token o un texto
+  - id: d
+    texto: Un fragmento de texto
+  correctas:
+  - c
+  explicacion: 'Los significados parecidos quedan cerca: «perro» y «cachorro» tienen vectores próximos.'
+  distractores:
+    a: Es parte del prompt.
+    b: Los despliegues son Global Standard, Batch, etc.
+    d: Eso es un token.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering
+- id: R1-028
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué técnica reduce las alucinaciones dando al modelo los datos en los que debe basarse?
+  opciones:
+  - id: a
+    texto: La diarización
+  - id: b
+    texto: El despliegue Batch
+  - id: c
+    texto: Subir la temperatura
+  - id: d
+    texto: La fundamentación (grounding)
+  correctas:
+  - d
+  explicacion: Se incluyen en el prompt los documentos relevantes; Microsoft la recomienda expresamente.
+  distractores:
+    a: Separa hablantes en un audio.
+    b: Cambia el coste y el tiempo, no la calidad.
+    c: Hace las respuestas más variadas.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering
+- id: R1-029
   dominio: 1
   tarea: '1.2'
   objetivo: 1.2.2
   tipo: multiple_choice
   dificultad: baja
-  enunciado: ¿Qué dos grupos tiene el catálogo de Foundry Models?
+  enunciado: ¿Qué tipo de modelo se usa para buscar por significado?
   opciones:
   - id: a
-    texto: Gratuitos y retirados
+    texto: Un modelo de embeddings
   - id: b
-    texto: Rápidos y lentos
+    texto: Un modelo de audio en tiempo real
   - id: c
-    texto: Vendidos por Azure, y de socios y comunidad
+    texto: Un modelo de razonamiento
   - id: d
-    texto: De texto y de vídeo
-  correctas:
-  - c
-  explicacion: Cambian el soporte y los acuerdos de servicio.
-  distractores:
-    a: No es la división.
-    b: No es la división.
-    d: No es la división.
-  referencia: https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview
-- id: R1-006
-  dominio: 1
-  tarea: '1.2'
-  objetivo: 1.2.3
-  tipo: multiple_choice
-  dificultad: baja
-  enunciado: ¿Qué tipo de despliegue reserva capacidad con PTU?
-  opciones:
-  - id: a
-    texto: Provisioned
-  - id: b
-    texto: Standard
-  - id: c
-    texto: Batch
-  - id: d
-    texto: Developer
+    texto: Un modelo de generación de imágenes
   correctas:
   - a
-  explicacion: Encaja con tráfico previsible.
+  explicacion: 'Convierte textos en vectores comparables: es la base de la búsqueda semántica.'
   distractores:
-    b: Es pago por token.
-    c: Es asíncrono.
-    d: Es para evaluar ajustes.
-  referencia: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
-- id: R1-007
+    b: Conversa por voz.
+    c: Resuelve problemas de varios pasos.
+    d: Crea imágenes.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview
+- id: R1-030
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿En qué dos grupos divide Microsoft el catálogo de Foundry Models?
+  opciones:
+  - id: a
+    texto: Públicos y privados
+  - id: b
+    texto: Vendidos por Azure, y de socios y comunidad
+  - id: c
+    texto: Gratuitos y de pago
+  - id: d
+    texto: De texto y de imagen
+  correctas:
+  - b
+  explicacion: Los primeros los aloja y soporta Microsoft; los segundos los aportan terceros.
+  distractores:
+    a: No es la división que usa Microsoft.
+    c: No es la división del catálogo.
+    d: Son capacidades, no los grupos del catálogo.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview
+- id: R1-031
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cómo se facturan los tokens que un modelo de razonamiento dedica a pensar?
+  opciones:
+  - id: a
+    texto: Con una tarifa fija por petición
+  - id: b
+    texto: No se facturan
+  - id: c
+    texto: Como tokens de salida
+  - id: d
+    texto: Como tokens de entrada
+  correctas:
+  - c
+  explicacion: Por eso un modelo de razonamiento puede ser más caro que uno normal en tareas simples.
+  distractores:
+    a: Se facturan por tokens.
+    b: Sí se facturan, como salida.
+    d: Se facturan como salida.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning
+- id: R1-032
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué capacidad necesita un modelo para responder preguntas sobre una foto?
+  opciones:
+  - id: a
+    texto: Producir embeddings de texto
+  - id: b
+    texto: Generar imágenes
+  - id: c
+    texto: Sintetizar voz
+  - id: d
+    texto: 'Visión: ser multimodal y aceptar imágenes'
+  correctas:
+  - d
+  explicacion: Un modelo multimodal acepta más de un tipo de contenido.
+  distractores:
+    a: Comparan textos.
+    b: Crear no es lo mismo que interpretar.
+    c: Convierte texto en voz.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview
+- id: R1-033
   dominio: 1
   tarea: '1.2'
   objetivo: 1.2.3
   tipo: multiple_choice
   dificultad: baja
-  enunciado: ¿Qué efecto tiene bajar la temperatura?
+  enunciado: ¿Qué tipo de despliegue recomienda Microsoft como punto de partida para la mayoría de cargas?
   opciones:
   - id: a
-    texto: Más aleatorias
+    texto: Global Standard
   - id: b
-    texto: Más largas
+    texto: Global Batch
   - id: c
-    texto: En otro idioma
+    texto: Developer
   - id: d
-    texto: Respuestas más centradas
+    texto: Regional Provisioned
+  correctas:
+  - a
+  explicacion: Procesa en cualquier región y se paga por token.
+  distractores:
+    b: Es asíncrono, para trabajos que no urgen.
+    c: Solo sirve para evaluar modelos ajustados.
+    d: Reserva capacidad; no es el punto de partida.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
+- id: R1-034
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué ventaja y qué límite tiene un despliegue Batch?
+  opciones:
+  - id: a
+    texto: Es gratuito, pero solo admite modelos pequeños
+  - id: b
+    texto: Cuesta un 50 % menos que Global Standard, pero es asíncrono con un objetivo de 24 horas
+  - id: c
+    texto: Responde en menos de un segundo, pero cuesta el doble
+  - id: d
+    texto: Reserva capacidad fija, pero no permite modelos de chat
+  correctas:
+  - b
+  explicacion: Encaja con trabajos que pueden esperar, no con un chat.
+  distractores:
+    a: No es gratuito.
+    c: Es asíncrono.
+    d: Reservar capacidad es Provisioned.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
+- id: R1-035
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué controla la temperatura de un modelo?
+  opciones:
+  - id: a
+    texto: El nivel de bloqueo de los guardarraíles
+  - id: b
+    texto: La longitud máxima de la respuesta
+  - id: c
+    texto: 'La variedad de las respuestas: más alta, más aleatoria; más baja, más previsible'
+  - id: d
+    texto: La región donde se procesan los datos
+  correctas:
+  - c
+  explicacion: Va de 0 a 2. Microsoft recomienda cambiarla o cambiar top_p, no los dos.
+  distractores:
+    a: Eso es el umbral de los guardarraíles.
+    b: Eso es el máximo de tokens de salida.
+    d: Eso lo decide el tipo de despliegue.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
+- id: R1-036
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Para qué sirve el tipo de despliegue Developer?
+  opciones:
+  - id: a
+    texto: Para tráfico alto y previsible
+  - id: b
+    texto: Para producción con datos en la UE
+  - id: c
+    texto: Para trabajos nocturnos baratos
+  - id: d
+    texto: Solo para evaluar modelos ajustados, durante 24 horas y sin acuerdo de servicio
   correctas:
   - d
-  explicacion: Reduce la aleatoriedad.
+  explicacion: No es una opción barata para producción.
   distractores:
-    a: Es lo contrario.
-    b: Lo controla el máximo de tokens.
-    c: No cambia el idioma.
-  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering
-- id: R1-008
+    a: Eso es Provisioned.
+    b: Eso es Data Zone Standard.
+    c: Eso es Batch.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
+- id: R1-037
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué diferencia a un agente de un modelo generativo?
+  opciones:
+  - id: a
+    texto: El agente usa herramientas para actuar y cumplir un objetivo en varios pasos
+  - id: b
+    texto: El agente no usa ningún modelo
+  - id: c
+    texto: El agente solo trabaja con voz
+  - id: d
+    texto: El agente no admite instrucciones
+  correctas:
+  - a
+  explicacion: Un modelo responde; un agente combina modelo, instrucciones y herramientas para hacer cosas.
+  distractores:
+    b: Un agente sí usa un modelo.
+    c: Puede trabajar con texto o voz.
+    d: Las instrucciones son parte del agente.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/agents/overview
+- id: R1-038
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.1
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada carga de trabajo con lo que hace.
+  prompts:
+  - id: '1'
+    texto: Voz
+  - id: '2'
+    texto: Extracción de información
+  - id: '3'
+    texto: Visión artificial
+  - id: '4'
+    texto: Análisis de texto
+  opciones:
+  - id: a
+    texto: Interpreta imágenes y vídeo
+  - id: b
+    texto: Convierte voz en texto y texto en voz
+  - id: c
+    texto: Convierte contenido no estructurado en datos estructurados
+  - id: d
+    texto: Crea contenido nuevo
+  - id: e
+    texto: Extrae significado de un texto
+  correctas:
+  - - '1'
+    - b
+  - - '2'
+    - c
+  - - '3'
+    - a
+  - - '4'
+    - e
+  explicacion: 'Cada carga se reconoce por el tipo de contenido y el resultado: texto → significado, voz ↔ texto, imágenes
+    → interpretación, contenido → campos.'
+  distractores:
+    d: Es la IA generativa, que no está en la lista.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/agents/overview
+- id: R1-039
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué carga de trabajo es redactar borradores de respuestas a clientes?
+  opciones:
+  - id: a
+    texto: Extracción de información
+  - id: b
+    texto: IA generativa
+  - id: c
+    texto: Visión artificial
+  - id: d
+    texto: Voz
+  correctas:
+  - b
+  explicacion: Crea contenido nuevo a partir de una petición.
+  distractores:
+    a: Saca datos de contenido existente.
+    c: Interpreta imágenes.
+    d: Convierte entre voz y texto.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/agents/overview
+- id: R1-040
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué palabras de un escenario indican que hace falta un agente?
+  opciones:
+  - id: a
+    texto: Leer en voz alta
+  - id: b
+    texto: Detectar el idioma
+  - id: c
+    texto: Realizar una tarea, consultar sistemas o tomar acciones
+  - id: d
+    texto: Resumir un texto
+  correctas:
+  - c
+  explicacion: Son señales de que el sistema debe actuar con herramientas, no solo responder.
+  distractores:
+    a: Es síntesis de voz.
+    b: Es análisis de texto.
+    d: Basta un modelo generativo.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/agents/overview
+- id: R1-041
   dominio: 1
   tarea: '1.3'
   objetivo: 1.3.2
   tipo: multiple_choice
   dificultad: baja
-  enunciado: ¿Qué obtiene la detección de entidades?
+  enunciado: ¿Qué técnica clasifica elementos de un texto como lugares, fechas o personas?
   opciones:
   - id: a
-    texto: La opinión del autor
+    texto: La extracción de palabras clave
   - id: b
-    texto: Personas, lugares, fechas o importes del texto
+    texto: El resumen
   - id: c
-    texto: Una versión corta
+    texto: El análisis de sentimiento
   - id: d
-    texto: Una voz sintética
+    texto: La detección de entidades
+  correctas:
+  - d
+  explicacion: 'Identifica y clasifica: «Sevilla» es un lugar y «3 de mayo», una fecha.'
+  distractores:
+    a: Saca temas sin clasificarlos.
+    b: Acorta el texto.
+    c: Mide la opinión.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview
+- id: R1-042
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué diferencia un resumen extractivo de uno abstractivo?
+  opciones:
+  - id: a
+    texto: El extractivo selecciona frases del original; el abstractivo redacta frases nuevas
+  - id: b
+    texto: El abstractivo solo funciona en inglés
+  - id: c
+    texto: El extractivo usa voz
+  - id: d
+    texto: El extractivo es más largo
+  correctas:
+  - a
+  explicacion: 'Pista: «extractivo extrae, abstractivo reescribe».'
+  distractores:
+    b: No es una limitación de idioma.
+    c: Los dos trabajan con texto.
+    d: La longitud no es lo que los distingue.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview
+- id: R1-043
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué funciones de Azure Language recomienda Microsoft para trabajo nuevo?
+  opciones:
+  - id: a
+    texto: Síntesis de voz y SSML
+  - id: b
+    texto: Datos personales (PII), detección de idioma, entidades y textos de salud
+  - id: c
+    texto: Sentimiento, frases clave y resumen
+  - id: d
+    texto: Comprensión del lenguaje conversacional y respuesta a preguntas
   correctas:
   - b
-  explicacion: Localiza y clasifica elementos.
+  explicacion: El sentimiento, las frases clave y el resumen son ahora funciones heredadas.
   distractores:
-    a: Es sentimiento.
-    c: Es resumen.
-    d: Es síntesis.
+    a: Son de Azure Speech.
+    c: 'Son funciones heredadas: siguen funcionando para lo existente.'
+    d: También están clasificadas como heredadas.
   referencia: https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview
-- id: R1-009
+- id: R1-044
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué obtiene el análisis de sentimiento?
+  opciones:
+  - id: a
+    texto: Los temas principales
+  - id: b
+    texto: Los lugares y fechas
+  - id: c
+    texto: Si la opinión del texto es positiva, negativa, neutra o mixta
+  - id: d
+    texto: Una versión más corta
+  correctas:
+  - c
+  explicacion: Sirve para medir la satisfacción en reseñas o encuestas.
+  distractores:
+    a: Eso son las palabras clave.
+    b: Eso son las entidades.
+    d: Eso es el resumen.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview
+- id: R1-045
   dominio: 1
   tarea: '1.3'
   objetivo: 1.3.3
   tipo: multiple_choice
   dificultad: baja
-  enunciado: ¿Qué hace speech to text?
+  enunciado: ¿Qué hace el reconocimiento de voz?
   opciones:
   - id: a
-    texto: Lee texto en voz alta
+    texto: Traduce texto escrito
   - id: b
-    texto: Genera imágenes
+    texto: Crea una voz personalizada
   - id: c
-    texto: Convierte voz en texto
+    texto: Convierte texto en voz
   - id: d
-    texto: Detecta objetos
+    texto: Convierte voz en texto
+  correctas:
+  - d
+  explicacion: También se llama speech to text. Lo contrario es la síntesis.
+  distractores:
+    a: Es traducción de texto.
+    b: Es una función de síntesis de acceso limitado.
+    c: Es la síntesis de voz.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview
+- id: R1-046
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Para qué sirve SSML?
+  opciones:
+  - id: a
+    texto: Para ajustar el tono, la pronunciación, la velocidad y el volumen de una voz sintética
+  - id: b
+    texto: Para entrenar el reconocimiento con vocabulario propio
+  - id: c
+    texto: Para traducir voz
+  - id: d
+    texto: Para separar a los hablantes
+  correctas:
+  - a
+  explicacion: Es el lenguaje de marcado de la síntesis de voz.
+  distractores:
+    b: Eso es custom speech.
+    c: Eso es la traducción de voz.
+    d: Eso es la diarización.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview
+- id: R1-047
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué modo de reconocimiento de voz se usa para grandes volúmenes de grabaciones?
+  opciones:
+  - id: a
+    texto: La síntesis de voz
+  - id: b
+    texto: La transcripción por lotes
+  - id: c
+    texto: El reconocimiento en tiempo real
+  - id: d
+    texto: La evaluación de la pronunciación
+  correctas:
+  - b
+  explicacion: Procesa mucho audio de forma asíncrona.
+  distractores:
+    a: Hace lo contrario.
+    c: Es para audio en directo.
+    d: Puntúa la pronunciación.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview
+- id: R1-048
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué las voces personalizadas de Azure Speech requieren aprobación de Microsoft?
+  opciones:
+  - id: a
+    texto: Porque solo funcionan en inglés
+  - id: b
+    texto: Porque usan el despliegue Developer
+  - id: c
+    texto: Porque son de acceso limitado por el riesgo de suplantar a una persona
+  - id: d
+    texto: Porque son gratuitas
   correctas:
   - c
-  explicacion: Puede ser en tiempo real o por lotes.
+  explicacion: Custom neural voice y personal voice requieren registro y aprobación.
   distractores:
-    a: Es text to speech.
-    b: Es otra carga.
-    d: Es visión.
-  referencia: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview
-- id: R1-010
+    a: No es el motivo.
+    b: No tiene relación.
+    d: No es el motivo.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/speech-service/text-to-speech/limited-access
+- id: R1-049
   dominio: 1
   tarea: '1.3'
   objetivo: 1.3.4
   tipo: multiple_choice
   dificultad: baja
-  enunciado: ¿Qué hace el reconocimiento óptico de caracteres (OCR)?
+  enunciado: ¿Qué diferencia la clasificación de imágenes de la detección de objetos?
   opciones:
   - id: a
-    texto: Lee el texto de una imagen
+    texto: Son la misma técnica
   - id: b
-    texto: Crea imágenes
+    texto: La detección solo lee texto
   - id: c
-    texto: Cuenta personas
+    texto: La clasificación crea imágenes
   - id: d
-    texto: Traduce voz
+    texto: La clasificación da una etiqueta a la imagen; la detección localiza cada objeto con un cuadro
+  correctas:
+  - d
+  explicacion: 'Pista: clasificar dice qué es; detectar dice qué hay y dónde.'
+  distractores:
+    a: Responden a preguntas distintas.
+    b: Leer texto es OCR.
+    c: Crear es generación.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview
+- id: R1-050
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.4
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué técnica lee el texto que aparece en una imagen?
+  opciones:
+  - id: a
+    texto: OCR (reconocimiento óptico de caracteres)
+  - id: b
+    texto: Generación de imágenes
+  - id: c
+    texto: Detección facial
+  - id: d
+    texto: Clasificación de imágenes
   correctas:
   - a
-  explicacion: Reconoce texto impreso o manuscrito.
+  explicacion: Lee texto impreso o manuscrito de imágenes y documentos.
   distractores:
-    b: Es generación.
-    c: Es detección.
-    d: Es otra función.
+    b: Crea imágenes.
+    c: Trabaja con caras.
+    d: Da una etiqueta a la imagen.
   referencia: https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview
+- id: R1-051
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.4
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué modelo se usa hoy para generar imágenes en Foundry, ahora que dall-e-3 está retirado?
+  opciones:
+  - id: a
+    texto: Image Analysis 4.0
+  - id: b
+    texto: Un modelo de la serie GPT-image
+  - id: c
+    texto: Azure Face
+  - id: d
+    texto: Un modelo de embeddings
+  correctas:
+  - b
+  explicacion: dall-e-3 se retiró el 4 de marzo de 2026.
+  distractores:
+    a: Analiza imágenes y además está obsoleto.
+    c: Trabaja con caras.
+    d: No genera imágenes.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e
+- id: R1-052
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.4
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué capacidades de Azure Face retiró Microsoft?
+  opciones:
+  - id: a
+    texto: La detección de caras
+  - id: b
+    texto: La comparación de caras
+  - id: c
+    texto: La detección de emociones y de género
+  - id: d
+    texto: El OCR
+  correctas:
+  - c
+  explicacion: Además, Face es de acceso limitado y limita otras como la edad o la sonrisa.
+  distractores:
+    a: Sigue existiendo, con acceso limitado.
+    b: Sigue existiendo, con acceso limitado.
+    d: No es una capacidad de Face.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/face/overview-identity
+- id: R1-053
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.5
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿En qué consiste la extracción de información?
+  opciones:
+  - id: a
+    texto: En crear contenido nuevo
+  - id: b
+    texto: En traducir textos
+  - id: c
+    texto: En proteger datos personales
+  - id: d
+    texto: En convertir contenido no estructurado en datos estructurados
+  correctas:
+  - d
+  explicacion: Por ejemplo, el importe y la fecha de una factura.
+  distractores:
+    a: Eso es la IA generativa.
+    b: Es una tarea de lenguaje distinta.
+    c: Es privacidad.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview
+- id: R1-054
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.5
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué herramienta de Foundry extrae información de documentos, imágenes, audio y vídeo?
+  opciones:
+  - id: a
+    texto: Azure Content Understanding
+  - id: b
+    texto: Azure Speech
+  - id: c
+    texto: GPT-image
+  - id: d
+    texto: Azure Language
+  correctas:
+  - a
+  explicacion: Convierte esos contenidos en Markdown o JSON con un esquema.
+  distractores:
+    b: Trabaja solo con voz.
+    c: Genera imágenes.
+    d: Trabaja con texto.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview
+- id: R1-055
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.5
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Para qué sirve la puntuación de confianza de un campo extraído?
+  opciones:
+  - id: a
+    texto: Para calcular el precio
+  - id: b
+    texto: Para decidir qué revisa una persona y qué se procesa solo
+  - id: c
+    texto: Para firmar el documento
+  - id: d
+    texto: Para elegir el idioma
+  correctas:
+  - b
+  explicacion: Con un umbral, solo lo dudoso va a revisión.
+  distractores:
+    a: No determina el coste.
+    c: No firma nada.
+    d: No tiene relación.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview
+- id: R1-056
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.5
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cuándo recomienda Microsoft Document Intelligence en lugar de Content Understanding?
+  opciones:
+  - id: a
+    texto: Para vídeo
+  - id: b
+    texto: Para generar imágenes
+  - id: c
+    texto: Para formularios estándar, modelos entrenados con ejemplos etiquetados o ejecución local en contenedores
+  - id: d
+    texto: Para conversaciones de voz
+  correctas:
+  - c
+  explicacion: Para documentos variados o no estructurados recomienda Content Understanding.
+  distractores:
+    a: Document Intelligence no procesa vídeo.
+    b: Es GPT-image.
+    d: Es Speech o Voice Live.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/choosing-right-ai-tool
