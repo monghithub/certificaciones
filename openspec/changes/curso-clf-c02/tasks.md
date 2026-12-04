@@ -22,6 +22,6 @@
 
 ## 5. Etapa 5: simulacro y cierre
 
-- [ ] 5.1 Simulacro rotatorio (`05-simulacro`) y bloques `simulacro`, `examen`, `banco` y `repaso` de `curso.yaml`
+- [x] 5.1 Simulacro rotatorio (`05-simulacro`) y bloques `simulacro`, `examen`, `banco` y `repaso` de `curso.yaml`
 - [ ] 5.2 Revisión independiente de los cuatro módulos
 - [ ] 5.3 CHANGELOG y journal en cada etapa; archivo del cambio al cerrar
