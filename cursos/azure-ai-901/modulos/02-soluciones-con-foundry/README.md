@@ -267,7 +267,7 @@ El análisis es **asíncrono**: se envía el contenido, se recibe una operación
 POST {punto}/contentunderstanding/analyzers/prebuilt-invoice:analyze?api-version=2025-11-01
 ```
 
-> ⚠️ PENDIENTE DE VERIFICAR: el prefijo completo de la ruta. La documentación consultada muestra `POST /analyzers/<id>:analyze`.
+La respuesta es `202 Accepted` con la cabecera `Operation-Location`, que apunta al resultado. Se consulta con `GET {punto}/contentunderstanding/analyzerResults/<id>?api-version=2025-11-01` hasta que `status` vale `Succeeded` ([inicio rápido con REST](https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/quickstart/use-rest-api), consultado el 4 de diciembre de 2026).
 
 **Ejemplo de principio a fin.** Una gestoría recibe facturas: (1) las envía a `prebuilt-invoice`, (2) espera el resultado, (3) si la confianza del importe es menor de 0,80 las pasa a una persona, (4) registra el resto.
 

@@ -898,3 +898,15 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Verificación:** cada ejemplo completo de las lecciones (24 pares Java/Python) y cada mensaje de error copiado se ejecutó en los contenedores; validador, cobertura, Mermaid (270/270 en el repositorio), markdownlint, glosario, 1535 pruebas, 43 páginas generadas en la consola y 62 enlaces con sus anclas comprobados. Ninguna frase de las lecciones pasa de 20 palabras.
 - **Pendiente:** probar el curso con un niño o una niña de verdad. Actualizar en el curso de adultos las rutas antiguas de dev.java.
 - **Cierre:** cambio `curso-objetos-para-ninos` archivado.
+
+## 2026-12-04
+
+### Datos sin verificar: verificados o para el alumno
+
+- **Petición:** el responsable pidió revisar lo que se pudiera y dejar anotado en el curso lo que no se pudiera validar, «para que el que haga el curso se encargue de investigar». Esta es la primera etapa de ese encargo; las siguientes corrigen los enlaces y completan los cursos de Azure y Google.
+- **Hecho:** los seis marcadores `PENDIENTE DE VERIFICAR` se han revisado contra la documentación oficial (consultada el 2026-12-04). Dos se verifican y el texto lo dice con su fuente: la ruta de Content Understanding, con su sondeo, y las variables de Claude Context. Los otros cuatro no pueden afirmarse y pasan a un recuadro «🔎 Investiga tú».
+- **Decisión:** el recuadro no afirma el dato dudoso: dice qué dicen las fuentes y dónde buscar. Así se cumple la condición de la v1.0.0 de AIF-C01 (ningún marcador abierto) sin inventar nada. La regla se añade a `AGENTS.md`.
+- **Bedrock (#11):** la guía de métodos solo enumera *supervised fine-tuning*, *reinforcement fine-tuning* y destilación, la de modelos ajustables no lista ninguno para el preentrenamiento continuado, y solo la FAQ (Titan) y el enum de la API lo mencionan. El curso enseña el concepto, que es lo que pide el examen.
+- **Google:** ni la guía del examen ni el cuaderno de estudio asocian herramientas a la ingesta y la preparación (el cuaderno las junta en una etapa). La tabla se queda con las que asocia la introducción a Agent Platform: Cloud Storage como origen y los conjuntos de datos gestionados.
+- **Atención:** los cambios en `informatica-basica` se han hecho aquí; si se vuelve a importar el tema 36 desde la biblioteca, hay que llevarlos también allí.
+- **Pendiente:** cerrar la #11 y publicar `aif-c01-v1.0.0` (#16) cuando se integre esta rama.

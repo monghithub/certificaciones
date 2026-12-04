@@ -61,7 +61,7 @@ T:
 - **No incluye ningún modelo**: la inteligencia la pone el agente que lo usa. El código no sale de tu equipo.
 - Además del código, entiende configuración e infraestructura (Docker, Kubernetes, Terraform, CI).
 
-> ⚠️ PENDIENTE DE VERIFICAR: el número de lenguajes varía entre fuentes (66 en el artículo de marzo de 2026; 164 gramáticas en el README actual). Consulta el README de la versión que instales.
+> 🔎 **Investiga tú:** el número de lenguajes cambia con cada versión (66 en un artículo de marzo de 2026; el README del 4 de diciembre de 2026 anuncia 164 gramáticas). Mira la sección *Language support* del README de la versión que instales y comprueba que incluye los lenguajes de tu proyecto.
 
 ### Sus herramientas
 

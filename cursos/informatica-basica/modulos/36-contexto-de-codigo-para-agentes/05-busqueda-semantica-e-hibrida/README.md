@@ -201,11 +201,14 @@ Milvus tiene una instalación *standalone* con Docker Compose en su documentaci�
 claude mcp add claude-context \
   -e EMBEDDING_PROVIDER=Ollama \
   -e OLLAMA_MODEL=nomic-embed-text \
+  -e OLLAMA_HOST=http://127.0.0.1:11434 \
   -e MILVUS_ADDRESS=localhost:19530 \
   -- npx @zilliz/claude-context-mcp@latest
 ```
 
-> ⚠️ PENDIENTE DE VERIFICAR: los nombres de las variables para usar Ollama y un Milvus propio. Compruébalos en la configuración de proveedores de embeddings de su repositorio antes de usarlos.
+Los nombres de las variables (`EMBEDDING_PROVIDER`, `OLLAMA_MODEL`, `OLLAMA_HOST` y `MILVUS_ADDRESS`) son los de la [lista de variables de entorno](https://github.com/zilliztech/claude-context/blob/master/docs/getting-started/environment-variables.md) de Claude Context (consultada el 4 de diciembre de 2026). Los valores son de este laboratorio: el modelo es el que hayas descargado en Ollama y la dirección, la de tu Milvus.
+
+> 🔎 **Investiga tú:** la documentación no da un ejemplo con un Milvus propio y recomienda `MILVUS_TOKEN` sin decir cuándo hace falta fuera de Zilliz Cloud. Si la conexión falla, busca en la documentación de Milvus cómo se autentica una instalación *standalone*.
 
 ### 4. Qué observar
 

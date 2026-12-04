@@ -97,19 +97,19 @@ LLM:
 
 #### Ciclo de vida del aprendizaje automático
 
-La guía distingue cinco etapas. Las herramientas son las que cita la guía de estudio o el examen:
+La guía del examen distingue cinco etapas y pide conocer las herramientas de Google Cloud de cada una, pero no las enumera. El cuaderno de estudio oficial junta la ingesta y la preparación en una sola etapa. La tabla recoge las herramientas que la documentación oficial asocia a cada etapa:
 
 | Etapa | Qué se hace | Herramientas de Google Cloud |
 |---|---|---|
-| Ingesta de datos | Recogerlos | Cloud Storage, bases de datos |
-| Preparación | Limpiarlos y transformarlos | BigQuery, Agent Platform Feature Store para las características |
+| Ingesta de datos | Recogerlos | Cloud Storage, como origen de los conjuntos de datos |
+| Preparación | Limpiarlos y transformarlos | Conjuntos de datos gestionados de Agent Platform (*managed datasets*) |
 | Entrenamiento | Crear el modelo | Agent Platform, con AutoML o entrenamiento a medida |
 | Despliegue | Ponerlo a disposición | Agent Platform |
 | Gestión | Mantenerlo en el tiempo | Model Registry (versiones), Model Monitoring (deriva), Pipelines (automatización) |
 
 **Ejemplo de principio a fin.** Una aseguradora recoge partes (ingesta), elimina duplicados (preparación), entrena un clasificador con AutoML (entrenamiento), lo publica para su web (despliegue) y vigila si su acierto baja (gestión).
 
-> ⚠️ PENDIENTE DE VERIFICAR: la correspondencia exacta entre cada etapa y su herramienta en las dos primeras filas; la guía del examen pide conocerla, pero no la enumera.
+> 🔎 **Investiga tú:** las fuentes oficiales consultadas (guía del examen, cuaderno de estudio y la [introducción a Agent Platform](https://docs.cloud.google.com/vertex-ai/docs/start/introduction-unified-platform), el 4 de diciembre de 2026) no dicen qué otros productos corresponden a la ingesta y a la preparación. Busca en la documentación de Google Cloud qué papel dan a Pub/Sub, Dataflow, BigQuery y Feature Store en un proyecto de aprendizaje automático y decide en qué etapa encaja cada uno.
 
 #### Elegir un modelo fundacional
 
