@@ -910,3 +910,12 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Google:** ni la guía del examen ni el cuaderno de estudio asocian herramientas a la ingesta y la preparación (el cuaderno las junta en una etapa). La tabla se queda con las que asocia la introducción a Agent Platform: Cloud Storage como origen y los conjuntos de datos gestionados.
 - **Atención:** los cambios en `informatica-basica` se han hecho aquí; si se vuelve a importar el tema 36 desde la biblioteca, hay que llevarlos también allí.
 - **Pendiente:** cerrar la #11 y publicar `aif-c01-v1.0.0` (#16) cuando se integre esta rama.
+
+### «Microsoft Azure AI Fundamentals (AI-901)»: revisión y curso completo
+
+- **Petición:** «completa los cursos incompletos» (2026-12-04). AI-901 tenía 2 módulos con una pregunta por objetivo y sin simulacro.
+- **Revisión:** cada afirmación se ha contrastado con Microsoft Learn el 2026-12-04. Correcciones: Extract y la confianza solo existen en analizadores de documentos; GPT-Image-2 y 2.5 son los modelos de imagen disponibles de forma general (la serie GPT-Image-1 es de acceso limitado); la retirada de AI-900 (30-06-2026) se confirma; la duración del examen (45 minutos) es la de los *Fundamentals*. Lo que las fuentes contradicen (límite de `recognize_once_async`: 30 segundos en el inicio rápido, 15 en la guía) queda como «Investiga tú» y como paso del laboratorio.
+- **Teoría:** cada objetivo con definición, tabla de decisión, ejemplo de negocio y trampa, y ejemplos numéricos (umbral de los guardarraíles, coste de Batch, confianza). Se quitaron dos afirmaciones que no se pudieron respaldar (transparencia y responsabilidad como «base» de los principios, y qué principio apoya cada control).
+- **Bancos:** se rehacen enteros (117 de examen y 116 de repaso), porque las explicaciones eran de una línea y los distractores no eran plausibles. Se generan con un script de apoyo que reparte las posiciones de la correcta.
+- **Simulacro:** Microsoft no publica el número de preguntas ni los tipos. Decisión: 50 preguntas (punto medio de 40–60), 45 minutos y los cuatro tipos de la consola (ordenación ≈ «construir una lista», emparejamiento ≈ «arrastrar y soltar»). Banco rotatorio de 85 preguntas inéditas que cubre los 29 objetivos.
+- **Pendiente:** ejecutar el laboratorio (no se ejecuta al redactar, por decisión del responsable).
