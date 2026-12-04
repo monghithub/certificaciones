@@ -96,5 +96,5 @@ La orientación a objetos no sustituye a la programación estructurada: la conti
 
 ## Referencias
 
-- dev.java, [Object-Oriented Programming Concepts](https://dev.java/learn/oop/).
+- dev.java, [Object-Oriented Programming Concepts](https://dev.java/learn/language/oop/classes/).
 - Documentación de Python, [Classes](https://docs.python.org/3/tutorial/classes.html).

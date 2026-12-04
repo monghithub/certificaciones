@@ -74,5 +74,5 @@ Ahora, si la dirección cambia, solo cambia `Cliente.viveEn`.
 
 ## Referencias
 
-- dev.java, [Object-Oriented Programming Concepts](https://dev.java/learn/oop/).
+- dev.java, [Object-Oriented Programming Concepts](https://dev.java/learn/language/oop/classes/).
 - En «Informática Básica»: [Olores de código](/c/informatica-basica/modulo/34-codigo-limpio-y-refactorizacion/02-olores-de-codigo).

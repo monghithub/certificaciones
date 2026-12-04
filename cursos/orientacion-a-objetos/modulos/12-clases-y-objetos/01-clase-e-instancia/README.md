@@ -76,6 +76,6 @@ Se suele decir que la clase es el «molde» y la instancia, la «galleta». Sirv
 
 ## Referencias
 
-- dev.java, [Creating Classes](https://dev.java/learn/classes-objects/creating-classes/) y [Creating Objects](https://dev.java/learn/classes-objects/creating-objects/).
+- dev.java, [Creating Classes](https://dev.java/learn/language/oop/classes-objects/creating-classes/) y [Creating Objects](https://dev.java/learn/language/oop/classes-objects/creating-objects/).
 - Documentación de Python, [Class Objects](https://docs.python.org/3/tutorial/classes.html#class-objects) e [Instance Objects](https://docs.python.org/3/tutorial/classes.html#instance-objects).
 - PEP 8, [Naming Conventions](https://peps.python.org/pep-0008/#naming-conventions).

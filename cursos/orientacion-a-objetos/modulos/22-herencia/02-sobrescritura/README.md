@@ -86,5 +86,5 @@ ES:
 ## Referencias
 
 - Oracle, [Overriding and Hiding Methods](https://docs.oracle.com/javase/tutorial/java/IandI/override.html).
-- dev.java, [Overriding and Hiding Methods](https://dev.java/learn/inheritance/overriding/).
+- dev.java, [Overriding and Hiding Methods](https://dev.java/learn/language/oop/inheritance/overriding/).
 - Documentación de Python, [`typing.override`](https://docs.python.org/3/library/typing.html#typing.override).

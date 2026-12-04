@@ -57,4 +57,4 @@ mala.horas_ocupadas.append(23)     # fuera de horario
 ## Referencias
 
 - En «Informática Básica»: [Olores de código](/c/informatica-basica/modulo/34-codigo-limpio-y-refactorizacion/02-olores-de-codigo) y [Refactorizar con seguridad](/c/informatica-basica/modulo/34-codigo-limpio-y-refactorizacion/03-refactorizar-con-seguridad).
-- dev.java, [Object-Oriented Programming Concepts](https://dev.java/learn/oop/).
+- dev.java, [Object-Oriented Programming Concepts](https://dev.java/learn/language/oop/classes/).

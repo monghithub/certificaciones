@@ -67,4 +67,4 @@ En aplicaciones que solo guardan y muestran datos (CRUD) sin reglas de negocio, 
 ## Referencias
 
 - En «Informática Básica»: [Eventos, servicios y repositorios](/c/informatica-basica/modulo/13-domain-driven-design/04-eventos-servicios-y-repositorios).
-- dev.java, [Object-Oriented Programming Concepts](https://dev.java/learn/oop/).
+- dev.java, [Object-Oriented Programming Concepts](https://dev.java/learn/language/oop/classes/).

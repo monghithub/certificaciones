@@ -93,5 +93,5 @@ P2:
 
 ## Referencias
 
-- dev.java, [Creating Classes](https://dev.java/learn/classes-objects/creating-classes/).
+- dev.java, [Creating Classes](https://dev.java/learn/language/oop/classes-objects/creating-classes/).
 - Documentación de Python, [A Word About Names and Objects](https://docs.python.org/3/tutorial/classes.html#a-word-about-names-and-objects).

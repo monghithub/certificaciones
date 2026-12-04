@@ -898,3 +898,11 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Verificación:** cada ejemplo completo de las lecciones (24 pares Java/Python) y cada mensaje de error copiado se ejecutó en los contenedores; validador, cobertura, Mermaid (270/270 en el repositorio), markdownlint, glosario, 1535 pruebas, 43 páginas generadas en la consola y 62 enlaces con sus anclas comprobados. Ninguna frase de las lecciones pasa de 20 palabras.
 - **Pendiente:** probar el curso con un niño o una niña de verdad. Actualizar en el curso de adultos las rutas antiguas de dev.java.
 - **Cierre:** cambio `curso-objetos-para-ninos` archivado.
+
+## 2026-12-04
+
+### Enlaces de dev.java en «Programación orientada a objetos»
+
+- **Motivo:** pendiente anotado el 2026-12-03; el responsable pidió corregir los enlaces.
+- **Hecho:** cada ruta antigua se ha resuelto con la redirección que publica la propia página (`meta refresh`) y cada destino se ha comprobado (200, sin otra redirección). 266 enlaces en 78 ficheros; ningún otro curso usaba las rutas antiguas.
+- **Hallazgo:** `/learn/oop/` lleva a `/learn/language/oop/classes/`, y genéricos y lambdas están ahora en `/learn/language/fp/`.

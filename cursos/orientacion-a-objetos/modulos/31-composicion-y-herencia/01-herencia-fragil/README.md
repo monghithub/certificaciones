@@ -88,6 +88,6 @@ Python ofrece `collections.UserDict` y `UserList` precisamente para heredar sin 
 
 ## Referencias
 
-- dev.java, [Inheritance](https://dev.java/learn/inheritance/).
+- dev.java, [Inheritance](https://dev.java/learn/language/oop/inheritance/).
 - Oracle, [`HashMap`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashMap.html) (Java 25).
 - Documentación de Python, [`collections.UserDict`](https://docs.python.org/3/library/collections.html#collections.UserDict).

@@ -77,6 +77,6 @@ Cada nivel de herencia añade una clase que hay que entender para saber qué hac
 
 ## Referencias
 
-- dev.java, [Object as a Superclass](https://dev.java/learn/inheritance/objects/).
+- dev.java, [Object as a Superclass](https://dev.java/learn/language/oop/inheritance/objects/).
 - Oracle, [`java.lang.Object`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html) (Java 25).
 - Documentación de Python, [`isinstance`](https://docs.python.org/3/library/functions.html#isinstance) y [The Python 2.3 Method Resolution Order](https://docs.python.org/3/howto/mro.html).

@@ -67,4 +67,4 @@ Java es nominal, pero algunas piezas se acercan a lo estructural: una **lambda**
 
 - PEP 544, [Protocols: Structural subtyping](https://peps.python.org/pep-0544/).
 - Documentación de Python, [`collections.abc`](https://docs.python.org/3/library/collections.abc.html) y [`abc`](https://docs.python.org/3/library/abc.html).
-- dev.java, [Interfaces](https://dev.java/learn/interfaces/) y [Lambda Expressions](https://dev.java/learn/lambdas/).
+- dev.java, [Interfaces](https://dev.java/learn/language/oop/interfaces/) y [Lambda Expressions](https://dev.java/learn/language/fp/lambdas/).
