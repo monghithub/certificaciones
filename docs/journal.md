@@ -1006,4 +1006,3 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 
 - **Petición:** «Cerrar versiones» (2026-12-04), elegida entre las opciones para seguir.
 - **Decisión:** la etiqueta `aif-c01-v1.0.0` (67bac21, 26-11-2026) es anterior al cierre de la #11 y ya está publicada. No se mueve: se publica `aif-c01-v1.0.1`, que cumple los requisitos de `promt.md` (CI en verde y sin marcadores), y se cierra la #16. Se publica también `clf-c02-v1.0.0`.
-
