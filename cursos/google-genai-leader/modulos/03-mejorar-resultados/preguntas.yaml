@@ -4,249 +4,1058 @@
   objetivo: 3.1.1
   tipo: multiple_choice
   dificultad: media
-  enunciado: Un asistente no conoce una norma publicada la semana pasada. ¿Qué limitación muestra?
+  enunciado: Un asistente de una gestora responde a «¿qué tipo de interés aprobó ayer el banco central?» con el dato de hace
+    un año. ¿Qué limitación del modelo explica el fallo?
   opciones:
   - id: a
-    texto: Un sesgo
-  - id: b
-    texto: Un caso límite
-  - id: c
     texto: La fecha de corte del conocimiento
+  - id: b
+    texto: La equidad
+  - id: c
+    texto: El sesgo
   - id: d
-    texto: La falta de equidad
+    texto: Los casos límite
   correctas:
-  - c
-  explicacion: El modelo no conoce lo posterior a su entrenamiento.
+  - a
+  explicacion: El modelo se entrenó hasta una fecha y no conoce lo ocurrido después.
   distractores:
-    a: No hay trato desigual.
-    b: No es una situación rara, sino reciente.
-    d: No compara grupos.
+    b: No se trata de cómo trata a distintos grupos.
+    c: No hay un trato desigual entre grupos.
+    d: No es una situación rara; es información reciente.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
 - id: D3-002
   dominio: 3
   tarea: '3.1'
-  objetivo: 3.1.2
+  objetivo: 3.1.1
   tipo: multiple_choice
   dificultad: media
-  enunciado: Las tarifas de una empresa cambian cada día y el asistente debe citarlas bien. ¿Qué práctica conviene?
+  enunciado: Un asistente jurídico cita con total seguridad una sentencia del Tribunal Supremo que no existe. ¿Qué limitación
+    describe?
   opciones:
   - id: a
-    texto: RAG sobre el sistema de tarifas
+    texto: La dependencia de los datos
   - id: b
-    texto: Ajuste fino mensual
+    texto: Una alucinación
   - id: c
-    texto: Aumentar la temperatura
+    texto: El sesgo
   - id: d
-    texto: Reducir la ventana de contexto
+    texto: La fecha de corte
   correctas:
-  - a
-  explicacion: Recupera el dato vigente al responder.
+  - b
+  explicacion: Es una salida que no es correcta ni se basa en información real, presentada como cierta.
   distractores:
-    b: Quedaría desfasado.
-    c: Da más variación, no datos.
-    d: No aporta información.
+    a: Puede influir, pero el síntoma descrito es una alucinación.
+    c: No hay un trato desigual entre grupos.
+    d: No se trata de información posterior al entrenamiento.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
 - id: D3-003
   dominio: 3
   tarea: '3.1'
-  objetivo: 3.1.3
+  objetivo: 3.1.1
   tipo: multiple_choice
-  dificultad: media
-  enunciado: El acierto de un modelo baja poco a poco desde que cambió el perfil de clientes. ¿Qué práctica lo detecta?
+  dificultad: alta
+  enunciado: Un generador de anuncios de empleo usa con frecuencia lenguaje que desanima a las mujeres a presentarse a puestos
+    técnicos, porque así eran muchos anuncios con los que se entrenó. ¿Qué limitación describe MEJOR el problema?
   opciones:
   - id: a
-    texto: El prompt de rol
+    texto: Una alucinación
   - id: b
-    texto: La longitud de salida
+    texto: Un caso límite
   - id: c
-    texto: El etiquetado inicial
+    texto: El sesgo aprendido de los datos, que el modelo amplifica
   - id: d
-    texto: La vigilancia de la deriva
+    texto: La fecha de corte
   correctas:
-  - d
-  explicacion: Observa cambios en el acierto con el tiempo.
+  - c
+  explicacion: Aprende de datos con sesgos y los reproduce, incluso sutiles.
   distractores:
-    a: Fija tono y enfoque.
-    b: Limita los tokens.
-    c: Ocurre antes del despliegue.
+    a: No inventa hechos; reproduce un patrón sesgado.
+    b: No es una situación rara, sino sistemática.
+    d: No es un problema de información reciente.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
 - id: D3-004
   dominio: 3
-  tarea: '3.2'
-  objetivo: 3.2.1
-  tipo: multiple_choice
-  dificultad: media
-  enunciado: Una empresa obtiene respuestas vagas y no quiere cambiar de modelo. ¿Qué debe probar primero por coste y
-    rapidez?
-  opciones:
-  - id: a
-    texto: Entrenar un modelo propio
-  - id: b
-    texto: Mejorar el prompt con contexto, formato y ejemplos
-  - id: c
-    texto: Comprar TPU
-  - id: d
-    texto: Ajuste fino
-  correctas:
-  - b
-  explicacion: Es la palanca más barata.
-  distractores:
-    a: Es lo más caro.
-    c: No mejora la instrucción.
-    d: Se justifica si lo anterior no basta.
-  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
-- id: D3-005
-  dominio: 3
-  tarea: '3.2'
-  objetivo: 3.2.2
-  tipo: multiple_choice
-  dificultad: baja
-  enunciado: Se incluyen cuatro reseñas ya clasificadas antes de pedir que clasifique una nueva. ¿Qué técnica es?
-  opciones:
-  - id: a
-    texto: Zero-shot
-  - id: b
-    texto: One-shot
-  - id: c
-    texto: Few-shot
-  - id: d
-    texto: De rol
-  correctas:
-  - c
-  explicacion: Da varios ejemplos.
-  distractores:
-    a: No da ejemplos.
-    b: Da un solo ejemplo.
-    d: Asigna una personalidad.
-  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
-- id: D3-006
-  dominio: 3
-  tarea: '3.2'
-  objetivo: 3.2.3
-  tipo: multiple_choice
-  dificultad: media
-  enunciado: Un agente debe razonar, consultar una API y volver a razonar con el resultado. ¿Qué técnica encaja?
-  opciones:
-  - id: a
-    texto: ReAct
-  - id: b
-    texto: Zero-shot
-  - id: c
-    texto: Chain-of-thought sin herramientas
-  - id: d
-    texto: Metaprompting
-  correctas:
-  - a
-  explicacion: Alterna razonamiento y acción.
-  distractores:
-    b: No alterna con acciones.
-    c: Razona por pasos, pero no actúa.
-    d: Crea o mejora otros prompts.
-  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
-- id: D3-007
-  dominio: 3
-  tarea: '3.3'
-  objetivo: 3.3.1
+  tarea: '3.1'
+  objetivo: 3.1.1
   tipo: matching
   dificultad: media
-  enunciado: Empareja cada fuente de grounding con su ejemplo.
+  enunciado: Un comité de riesgos clasifica cuatro fallos de su asistente. Asigna a cada fallo la limitación que lo explica.
   prompts:
   - id: '1'
-    texto: Datos propios
+    texto: Falla con un cliente nacido el 29 de febrero
   - id: '2'
-    texto: Datos de terceros
+    texto: Responde peor en gallego que en castellano
   - id: '3'
-    texto: Datos del mundo
+    texto: No conoce la tarifa aprobada el mes pasado
+  - id: '4'
+    texto: Inventa la referencia de un producto
   opciones:
   - id: a
-    texto: Informe de mercado contratado
+    texto: Equidad
   - id: b
-    texto: Resultados de Google Search
+    texto: Deriva
   - id: c
-    texto: Temperatura del modelo
+    texto: Fecha de corte
   - id: d
-    texto: Políticas internas
+    texto: Caso límite
+  - id: e
+    texto: Alucinación
   correctas:
   - - '1'
     - d
   - - '2'
     - a
   - - '3'
-    - b
-  explicacion: La guía distingue las tres fuentes.
+    - c
+  - - '4'
+    - e
+  explicacion: 'Información reciente: fecha de corte. Situación rara: caso límite. Afirmación falsa: alucinación. Trato desigual
+    entre grupos: equidad.'
   distractores:
-    c: Es un parámetro, no una fuente.
-  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf
+    b: Es un concepto de vigilancia de modelos, no una de las limitaciones de la lista.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-005
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una aerolínea quiere que su asistente responda con las tarifas y condiciones vigentes, que cambian a diario.
+    ¿Qué práctica es la MÁS adecuada?
+  opciones:
+  - id: a
+    texto: Ajustar el modelo cada día con las tarifas
+  - id: b
+    texto: Subir la temperatura
+  - id: c
+    texto: Usar few-shot con tarifas antiguas
+  - id: d
+    texto: RAG o grounding con sus datos de tarifas
+  correctas:
+  - d
+  explicacion: Aporta información actual en cada consulta sin reentrenar.
+  distractores:
+    a: El ajuste fino no es la forma de mantener al día datos que cambian.
+    b: Daría respuestas más variadas, no actuales.
+    c: No aporta los datos vigentes.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-006
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un hospital usa la IA para proponer tratamientos y quiere reducir el riesgo de que un error llegue al paciente.
+    ¿Qué práctica recomienda Google para este caso?
+  opciones:
+  - id: a
+    texto: 'Persona en el bucle (HITL): que un médico revise la propuesta antes de aplicarla'
+  - id: b
+    texto: Usar zero-shot
+  - id: c
+    texto: Subir la temperatura para que proponga más alternativas
+  - id: d
+    texto: Quitar la revisión humana para ganar velocidad
+  correctas:
+  - a
+  explicacion: En aplicaciones sensibles y decisiones de alto riesgo, la revisión humana aporta exactitud y responsabilidad.
+  distractores:
+    b: Es una técnica de prompting, no una salvaguarda.
+    c: No reduce el riesgo.
+    d: Es lo contrario de lo recomendado.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-007
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una editorial jurídica necesita que el modelo redacte con su estilo y terminología muy especializados. Ya mejoró
+    el prompt, y el contenido no depende de datos que cambien. ¿Qué práctica es la siguiente?
+  opciones:
+  - id: a
+    texto: RAG
+  - id: b
+    texto: El ajuste fino
+  - id: c
+    texto: Grounding con Google Search
+  - id: d
+    texto: Subir la longitud de salida
+  correctas:
+  - b
+  explicacion: Mejora el modelo en una tarea o dominio concretos cuando el prompt no basta.
+  distractores:
+    a: Aporta datos, no un estilo; y aquí los datos no cambian.
+    c: Aporta información pública, no estilo.
+    d: No cambia el estilo.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
 - id: D3-008
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una plataforma de vídeos recibe miles de comentarios al día y sus filtros automáticos no detectan algunos mensajes
+    dañinos que dependen del contexto. ¿Qué práctica cita la guía de estudio para este caso?
+  opciones:
+  - id: a
+    texto: Grounding con Google Search
+  - id: b
+    texto: Bajar la temperatura
+  - id: c
+    texto: La moderación de contenido con persona en el bucle
+  - id: d
+    texto: El ajuste fino del filtro con datos antiguos
+  correctas:
+  - c
+  explicacion: Las personas detectan en contexto lo que los algoritmos pasan por alto.
+  distractores:
+    a: No modera contenido.
+    b: No filtra comentarios de usuarios.
+    d: No es lo que cita la guía para este caso.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-009
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un modelo de previsión de ventas acertaba el 92 % al lanzarlo y, tras una campaña nueva, baja al 81 %. ¿Qué herramienta
+    de Google Cloud avisa de esta deriva?
+  opciones:
+  - id: a
+    texto: Model Registry
+  - id: b
+    texto: Feature Store
+  - id: c
+    texto: Model Garden
+  - id: d
+    texto: Model Monitoring
+  correctas:
+  - d
+  explicacion: Vigila los cambios en los datos de producción y el acierto con el tiempo.
+  distractores:
+    a: Versiona modelos, no detecta la deriva.
+    b: Gestiona características.
+    c: Es un catálogo de modelos.
+  referencia: https://docs.cloud.google.com/vertex-ai/docs/model-monitoring/overview
+- id: D3-010
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo detecta que los datos de producción de su modelo se distribuyen de forma distinta a los datos con los
+    que se entrenó, desde el primer día. ¿Qué problema describe Model Monitoring con este nombre?
+  opciones:
+  - id: a
+    texto: Desajuste entre entrenamiento y producción (*training-serving skew*)
+  - id: b
+    texto: Deriva de la inferencia (*inference drift*)
+  - id: c
+    texto: Fecha de corte
+  - id: d
+    texto: Alucinación
+  correctas:
+  - a
+  explicacion: Compara la producción con los datos de entrenamiento.
+  distractores:
+    b: Compara la producción con su propio pasado a lo largo del tiempo.
+    c: No es lo que mide Model Monitoring.
+    d: Es una limitación de los modelos generativos, no una métrica de vigilancia.
+  referencia: https://docs.cloud.google.com/vertex-ai/docs/model-monitoring/overview
+- id: D3-011
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una empresa reentrena su modelo cada mes y quiere automatizar el entrenamiento, la evaluación y el despliegue.
+    ¿Qué herramienta usa?
+  opciones:
+  - id: a
+    texto: Gemini Notebook
+  - id: b
+    texto: Agent Platform Pipelines
+  - id: c
+    texto: Model Registry
+  - id: d
+    texto: Cloud Vision API
+  correctas:
+  - b
+  explicacion: Automatiza las tareas de aprendizaje automático.
+  distractores:
+    a: Es un asistente de investigación.
+    c: Versiona, pero no automatiza el flujo.
+    d: Analiza imágenes.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-012
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.3
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué DOS prácticas de vigilancia y evaluación continua cita la guía del examen? (Elige dos.)
+  opciones:
+  - id: a
+    texto: Desactivar los registros para ahorrar
+  - id: b
+    texto: Indicadores clave de rendimiento (KPI) y seguimiento del rendimiento
+  - id: c
+    texto: Borrar las versiones antiguas para no confundir
+  - id: d
+    texto: Parches y actualizaciones de seguridad
+  - id: e
+    texto: Subir la temperatura cada mes
+  correctas:
+  - b
+  - d
+  explicacion: Comprueban que el modelo cumple sus objetivos. Mantienen seguro el sistema.
+  distractores:
+    a: Impediría vigilar.
+    c: Impediría volver atrás.
+    e: No es una práctica de vigilancia.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-013
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo recibe resúmenes de correos demasiado largos y sin estructura. Antes de plantearse cambiar de modelo,
+    ¿qué es lo MÁS rápido y barato?
+  opciones:
+  - id: a
+    texto: Cambiar a TPU
+  - id: b
+    texto: Ajustar el modelo con miles de resúmenes
+  - id: c
+    texto: Mejorar el prompt con el formato, la longitud y el rol deseados
+  - id: d
+    texto: Desplegar RAG
+  correctas:
+  - c
+  explicacion: El prompt engineering no cambia el modelo y se prueba en minutos.
+  distractores:
+    a: No afecta al formato.
+    b: Es más caro y lento.
+    d: No resuelve el formato del resumen.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-014
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una directora pregunta qué es el prompt engineering. ¿Qué definición da la guía de estudio?
+  opciones:
+  - id: a
+    texto: Entrenar un modelo desde cero
+  - id: b
+    texto: Elegir el hardware del modelo
+  - id: c
+    texto: Vigilar la deriva
+  - id: d
+    texto: El arte y la ciencia de crear entradas eficaces para sacar el máximo partido a un modelo generativo
+  correctas:
+  - d
+  explicacion: Adapta las respuestas a cada necesidad.
+  distractores:
+    a: No entrena nada.
+    b: Es infraestructura.
+    c: Es Model Monitoring.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-015
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo pide «resume este correo» y recibe respuestas dispares. ¿Qué prompt aplica MEJOR el prompt engineering?
+  opciones:
+  - id: a
+    texto: '«Eres el responsable de atención. Resume en tres viñetas: problema, petición y plazo; si falta un dato, escribe
+      “no indicado”»'
+  - id: b
+    texto: «Resume este correo muy bien»
+  - id: c
+    texto: «Resume este correo» con la temperatura al máximo
+  - id: d
+    texto: «Resume» repetido tres veces
+  correctas:
+  - a
+  explicacion: Fija rol, formato y qué hacer si falta información.
+  distractores:
+    b: No da formato ni criterios.
+    c: Aumenta la variedad, no la calidad.
+    d: Repetir no aporta instrucciones.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-016
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.1
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Un equipo repite cada día las mismas peticiones a Gemini y quiere agilizar el trabajo. ¿Qué DOS prácticas cita
+    la guía de estudio? (Elige dos.)
+  opciones:
+  - id: a
+    texto: Crear un Gem con las instrucciones fijas
+  - id: b
+    texto: Reentrenar el modelo cada día
+  - id: c
+    texto: Subir la temperatura
+  - id: d
+    texto: Abrir un chat nuevo en cada paso para no mezclar contexto
+  - id: e
+    texto: Guardar los prompts como plantillas
+  correctas:
+  - a
+  - e
+  explicacion: Da respuestas adaptadas y agiliza flujos. Evita reescribirlos.
+  distractores:
+    b: Es costoso e innecesario.
+    c: No agiliza el trabajo.
+    d: La guía recomienda encadenar en el mismo chat para conservar el contexto.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-017
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo clasifica reseñas con un criterio propio que el modelo no acierta sin ayuda. Tiene cinco reseñas ya
+    clasificadas. ¿Qué técnica de prompting es la MÁS adecuada?
+  opciones:
+  - id: a
+    texto: Zero-shot
+  - id: b
+    texto: 'Few-shot: incluir varios ejemplos clasificados en el prompt'
+  - id: c
+    texto: Ajustar el modelo con cinco reseñas
+  - id: d
+    texto: Subir la temperatura
+  correctas:
+  - b
+  explicacion: Los ejemplos enseñan el criterio sin entrenar el modelo.
+  distractores:
+    a: Sin ejemplos, el modelo no conoce el criterio propio.
+    c: Son pocos ejemplos para ajustar; el few-shot lo resuelve antes.
+    d: No enseña el criterio.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-018
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una empresa quiere que el asistente responda con el tono de un asesor fiscal prudente. ¿Qué técnica de prompting
+    encaja?
+  opciones:
+  - id: a
+    texto: Zero-shot
+  - id: b
+    texto: ReAct
+  - id: c
+    texto: El prompting de rol
+  - id: d
+    texto: Metaprompting
+  correctas:
+  - c
+  explicacion: Asignar una personalidad influye en el estilo, el tono y el enfoque.
+  distractores:
+    a: No fija el tono.
+    b: Sirve para razonar y actuar con herramientas.
+    d: Sirve para crear o mejorar prompts.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-019
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: 'Un consultor escribe un informe con el modelo: primero pide el índice, después cada apartado y luego la revisión,
+    en el mismo chat. ¿Qué técnica usa?'
+  opciones:
+  - id: a
+    texto: Prompt de rol
+  - id: b
+    texto: One-shot
+  - id: c
+    texto: Zero-shot
+  - id: d
+    texto: Encadenado de prompts (*prompt chaining*)
+  correctas:
+  - d
+  explicacion: Conversación de ida y vuelta que conserva el contexto.
+  distractores:
+    a: Asigna una personalidad.
+    b: Da un ejemplo; no es una conversación en pasos.
+    c: Es una sola petición sin ejemplos.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-020
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.2
+  tipo: matching
+  dificultad: media
+  enunciado: Un equipo de marketing prueba técnicas de prompting. Asigna a cada prompt su técnica.
+  prompts:
+  - id: '1'
+    texto: «Traduce al inglés este eslogan»
+  - id: '2'
+    texto: Seis reseñas clasificadas y «clasifica la séptima»
+  - id: '3'
+    texto: «Actúa como redactor de una revista de viajes…»
+  - id: '4'
+    texto: Un ejemplo de ficha de producto y «escribe otra igual para este»
+  opciones:
+  - id: a
+    texto: One-shot
+  - id: b
+    texto: ReAct
+  - id: c
+    texto: Zero-shot
+  - id: d
+    texto: De rol
+  - id: e
+    texto: Few-shot
+  correctas:
+  - - '1'
+    - c
+  - - '2'
+    - e
+  - - '3'
+    - d
+  - - '4'
+    - a
+  explicacion: Sin ejemplos, un ejemplo, varios ejemplos y asignar una personalidad.
+  distractores:
+    b: Combina razonar y actuar con herramientas; ningún prompt lo hace.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-021
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un asistente debe calcular el precio final de un pedido con tres descuentos escalonados y a menudo se equivoca.
+    ¿Qué técnica avanzada ayuda?
+  opciones:
+  - id: a
+    texto: La cadena de razonamiento (*chain-of-thought*)
+  - id: b
+    texto: Subir la temperatura
+  - id: c
+    texto: Zero-shot
+  - id: d
+    texto: Prompt de rol
+  correctas:
+  - a
+  explicacion: Guiar con pasos intermedios mejora los problemas de varios pasos.
+  distractores:
+    b: Aumenta la variación y puede empeorar el cálculo.
+    c: No guía el razonamiento.
+    d: Cambia el tono, no el cálculo.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-022
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un agente debe responder «¿llegará mi pedido antes del viernes?» consultando la herramienta de seguimiento de
+    envíos. ¿Qué técnica describe este comportamiento?
+  opciones:
+  - id: a
+    texto: Chain-of-thought sin herramientas
+  - id: b
+    texto: ReAct
+  - id: c
+    texto: Metaprompting
+  - id: d
+    texto: Few-shot
+  correctas:
+  - b
+  explicacion: El modelo razona que necesita el dato, actúa consultando la herramienta y responde con él.
+  distractores:
+    a: Razona, pero no consulta el envío.
+    c: Crea prompts.
+    d: Da ejemplos, pero no consulta herramientas.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-023
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo de 20 personas escribe prompts muy distintos para la misma tarea y quiere una plantilla común de calidad.
+    ¿Qué técnica le ayuda a generarla?
+  opciones:
+  - id: a
+    texto: ReAct
+  - id: b
+    texto: Chain-of-thought
+  - id: c
+    texto: Metaprompting
+  - id: d
+    texto: Zero-shot
+  correctas:
+  - c
+  explicacion: Usa prompts para generar, modificar o interpretar otros prompts.
+  distractores:
+    a: Razona y actúa con herramientas.
+    b: Guía un razonamiento paso a paso.
+    d: Es una petición sin ejemplos.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-024
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo duda entre ReAct y la cadena de razonamiento para un asistente que debe consultar el inventario antes
+    de responder. ¿Qué diferencia a ReAct de la cadena de razonamiento?
+  opciones:
+  - id: a
+    texto: Son la misma técnica
+  - id: b
+    texto: ReAct solo sirve para imágenes
+  - id: c
+    texto: La cadena de razonamiento usa herramientas y ReAct no
+  - id: d
+    texto: ReAct además actúa con herramientas; la cadena de razonamiento solo razona por pasos
+  correctas:
+  - d
+  explicacion: Los dos razonan, pero solo ReAct consulta o actúa.
+  distractores:
+    a: Difieren en las acciones.
+    b: No es así.
+    c: Es al revés.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-025
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un asesor virtual combina las carteras de sus clientes, las cotizaciones de un proveedor contratado y las noticias
+    del día. ¿Cómo se clasifican esas fuentes de grounding?
+  opciones:
+  - id: a
+    texto: Propias, de terceros y del mundo, respectivamente
+  - id: b
+    texto: Son datos de terceros en los tres casos
+  - id: c
+    texto: Son datos del mundo en los tres casos
+  - id: d
+    texto: Del mundo, propias y de terceros
+  correctas:
+  - a
+  explicacion: Datos de la empresa, de otra organización y públicos.
+  distractores:
+    b: Las carteras son propias y las noticias, del mundo.
+    c: Las carteras son datos propios.
+    d: El orden no corresponde.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-026
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una empresa quiere que su asistente responda sobre sus políticas internas de vacaciones. ¿Qué tipo de grounding
+    necesita?
+  opciones:
+  - id: a
+    texto: Con datos del mundo
+  - id: b
+    texto: Con datos propios (*first-party*)
+  - id: c
+    texto: 'Ninguno: el modelo ya las conoce'
+  - id: d
+    texto: Con datos de terceros
+  correctas:
+  - b
+  explicacion: Las políticas internas son datos de la empresa.
+  distractores:
+    a: Son públicos; las políticas no lo son.
+    c: No se entrenó con ellas.
+    d: No vienen de otra organización.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-027
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una agencia de seguros contrata los datos meteorológicos de un proveedor especializado para fundamentar su asistente.
+    Un compañero los llama «datos del mundo». ¿Qué matiz es correcto?
+  opciones:
+  - id: a
+    texto: No sirven para grounding
+  - id: b
+    texto: Son datos propios, porque los paga la agencia
+  - id: c
+    texto: 'Son datos de terceros: vienen de otra organización, normalmente bajo contrato'
+  - id: d
+    texto: Son datos del mundo, porque el tiempo es público
+  correctas:
+  - c
+  explicacion: Los datos del mundo son información pública.
+  distractores:
+    a: Sí sirven.
+    b: Pagar no los convierte en propios.
+    d: Estos datos concretos son del proveedor y bajo contrato.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-028
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.1
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Una aseguradora evalúa si fundamentar su asistente de pólizas en sus documentos. ¿Qué DOS beneficios aporta el
+    grounding? (Elige dos.)
+  opciones:
+  - id: a
+    texto: Hace que el modelo aprenda los datos de forma permanente
+  - id: b
+    texto: Elimina la necesidad de seguridad
+  - id: c
+    texto: Supera la fecha de corte con información actual
+  - id: d
+    texto: Reduce las alucinaciones
+  - id: e
+    texto: Hace innecesario el prompt
+  correctas:
+  - c
+  - d
+  explicacion: Aporta datos posteriores al entrenamiento. La respuesta se apoya en fuentes verificables.
+  distractores:
+    a: No cambia el modelo.
+    b: No es así.
+    e: El prompt sigue siendo necesario.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-029
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.2
+  tipo: ordering
+  dificultad: baja
+  enunciado: Ordena los pasos de RAG cuando un empleado pregunta por su convenio.
+  opciones:
+  - id: a
+    texto: Recuperar los fragmentos relevantes del convenio
+  - id: b
+    texto: Generar la respuesta apoyada en ellos
+  - id: c
+    texto: Añadirlos al prompt del modelo
+  correctas:
+  - a
+  - c
+  - b
+  explicacion: Recuperación, aumento y generación; opcionalmente, el modelo puede iterar la recuperación.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-030
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un asistente de recursos humanos con RAG responde con días de vacaciones de un convenio de 2023, porque es el
+    que está en el índice. ¿Qué enseña este caso?
+  opciones:
+  - id: a
+    texto: Que el modelo debe reentrenarse
+  - id: b
+    texto: Que RAG elimina los errores
+  - id: c
+    texto: Que hay que subir la temperatura
+  - id: d
+    texto: Que la calidad de la respuesta depende de lo que recupera RAG
+  correctas:
+  - d
+  explicacion: Si el documento recuperado está desactualizado, la respuesta también lo estará.
+  distractores:
+    a: Basta con actualizar los documentos.
+    b: Depende de la recuperación.
+    c: No arregla el índice.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-031
   dominio: 3
   tarea: '3.3'
   objetivo: 3.3.2
   tipo: multiple_choice
   dificultad: alta
-  enunciado: Tras añadir RAG, el asistente cita un procedimiento derogado. ¿Cuál es la causa más probable?
+  enunciado: Una empresa añade RAG a su asistente y nota que cada consulta cuesta algo más. ¿Por qué?
   opciones:
   - id: a
-    texto: La temperatura es 0
+    texto: Porque los fragmentos recuperados se añaden al prompt y aumentan los tokens procesados
   - id: b
-    texto: El modelo es multimodal
+    texto: Porque RAG obliga a usar TPU
   - id: c
-    texto: Se usó un Gem
+    texto: Porque RAG sube la temperatura
   - id: d
-    texto: La base de documentos contiene una versión antigua
+    texto: Porque RAG reentrena el modelo en cada consulta
   correctas:
-  - d
-  explicacion: La respuesta depende de lo recuperado.
+  - a
+  explicacion: Más contexto en la entrada supone más coste.
   distractores:
-    a: No introduce documentos antiguos.
-    b: No tiene relación.
-    c: No explica el documento derogado.
+    b: No es un requisito.
+    c: No modifica la temperatura.
+    d: No reentrena el modelo.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
-- id: D3-009
+- id: D3-032
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.2
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Antes de aprobar un asistente con RAG, el comité de una mutua revisa qué cambiará en sus respuestas. ¿Qué DOS
+    efectos son correctos? (Elige dos.)
+  opciones:
+  - id: a
+    texto: Son más actuales
+  - id: b
+    texto: Deja de hacer falta revisar la calidad de los documentos
+  - id: c
+    texto: Son más creativas
+  - id: d
+    texto: Son más verificables, porque se pueden citar las fuentes
+  - id: e
+    texto: El modelo queda reentrenado
+  correctas:
+  - a
+  - d
+  explicacion: Usa información posterior a la fecha de corte. La respuesta se apoya en documentos concretos.
+  distractores:
+    b: La calidad depende de ellos.
+    c: RAG busca exactitud, no creatividad.
+    e: No cambia el modelo.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-033
   dominio: 3
   tarea: '3.3'
   objetivo: 3.3.3
   tipo: multiple_choice
   dificultad: media
-  enunciado: Una aplicación debe apoyar sus respuestas en información pública y muy reciente. ¿Qué opción de Google Cloud
-    encaja?
+  enunciado: Una agencia de viajes quiere que su asistente responda sobre conciertos y eventos de esta semana en cada ciudad.
+    ¿Qué oferta de grounding encaja?
   opciones:
   - id: a
-    texto: RAG sobre documentos internos
+    texto: Ajuste fino con eventos del año pasado
   - id: b
     texto: Grounding con Google Search
   - id: c
-    texto: Ajuste fino
+    texto: Gemini Notebook con PDF antiguos
   - id: d
-    texto: Feature Store
+    texto: RAG ya montado con Agent Search sobre su catálogo
   correctas:
   - b
   explicacion: Aporta información pública y actual.
   distractores:
-    a: No incluye la información pública reciente.
-    c: No se actualiza al momento.
-    d: Gestiona características de modelos.
+    a: No es actual.
+    c: No es actual.
+    d: Su catálogo no incluye los eventos de la semana.
   referencia: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/overview
-- id: D3-010
+- id: D3-034
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una empresa quiere fundamentar su asistente en sus 5 000 documentos internos con el menor trabajo técnico. ¿Qué
+    oferta encaja?
+  opciones:
+  - id: a
+    texto: Subir la longitud de salida
+  - id: b
+    texto: RAG Engine configurando cada paso
+  - id: c
+    texto: RAG ya montado con Agent Search
+  - id: d
+    texto: Grounding con Google Search
+  correctas:
+  - c
+  explicacion: Ofrece búsqueda y recuperación gestionadas sobre tus documentos.
+  distractores:
+    a: No fundamenta las respuestas.
+    b: Da más control, pero exige más trabajo.
+    d: Los documentos internos no son públicos.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-035
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo técnico necesita ajustar el tamaño de los fragmentos y el índice para mejorar la precisión de su asistente
+    sobre manuales. ¿Qué oferta de grounding encaja?
+  opciones:
+  - id: a
+    texto: Grounding con Google Search
+  - id: b
+    texto: RAG ya montado con Agent Search
+  - id: c
+    texto: Prompt de rol
+  - id: d
+    texto: La API de RAG (RAG Engine)
+  correctas:
+  - d
+  explicacion: Es configurable y permite controlar el troceado y la indexación.
+  distractores:
+    a: No usa sus manuales.
+    b: Prioriza la rapidez frente al control.
+    c: No controla la recuperación.
+  referencia: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/rag-engine/rag-overview
+- id: D3-036
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.3
+  tipo: matching
+  dificultad: media
+  enunciado: Un banco tiene tres asistentes. Asigna a cada uno la oferta de grounding de Google Cloud más adecuada.
+  prompts:
+  - id: '1'
+    texto: Responder sobre noticias económicas de hoy
+  - id: '2'
+    texto: Responder sobre normativa interna con control fino de la recuperación
+  - id: '3'
+    texto: Responder sobre sus productos con poco trabajo técnico
+  opciones:
+  - id: a
+    texto: Ajuste fino
+  - id: b
+    texto: Grounding con Google Search
+  - id: c
+    texto: RAG ya montado con Agent Search
+  - id: d
+    texto: API de RAG (RAG Engine)
+  correctas:
+  - - '1'
+    - b
+  - - '2'
+    - d
+  - - '3'
+    - c
+  explicacion: 'Información pública y actual: Google Search. Datos propios con poco trabajo: Agent Search. Control fino: RAG
+    Engine.'
+  distractores:
+    a: No es una oferta de grounding; especializa el modelo.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D3-037
   dominio: 3
   tarea: '3.3'
   objetivo: 3.3.4
   tipo: multiple_choice
   dificultad: media
-  enunciado: Para extraer datos de facturas se quieren respuestas lo más constantes posible. ¿Qué ajuste conviene?
+  enunciado: Un equipo extrae datos de facturas con un modelo y quiere respuestas lo más repetibles posible. ¿Qué ajuste es
+    el MÁS adecuado?
   opciones:
   - id: a
-    texto: Temperatura alta
+    texto: Bajar la temperatura, por ejemplo a 0
   - id: b
-    texto: Top-p alto
+    texto: Subir top-p al máximo
   - id: c
-    texto: Temperatura baja
+    texto: Desactivar los filtros de seguridad
   - id: d
-    texto: Más longitud de salida
+    texto: Subir la temperatura a 2
+  correctas:
+  - a
+  explicacion: Con 0 elige casi siempre los tokens más probables y la salida es más determinista.
+  distractores:
+    b: Amplía las opciones consideradas.
+    c: No afecta a la repetibilidad.
+    d: Aumenta la aleatoriedad.
+  referencia: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/adjust-parameter-values
+- id: D3-038
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.4
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Las opciones para la siguiente palabra son «casa» (0,5), «piso» (0,3), «villa» (0,15) y «nave» (0,05). Con top-p
+    0,8, ¿qué palabras se consideran?
+  opciones:
+  - id: a
+    texto: Solo «casa»
+  - id: b
+    texto: «casa» y «piso»
+  - id: c
+    texto: «casa», «piso» y «villa»
+  - id: d
+    texto: Las cuatro
+  correctas:
+  - b
+  explicacion: 'Se suman las más probables hasta llegar a 0,8: 0,5 + 0,3.'
+  distractores:
+    a: Con 0,5 no se llega a 0,8.
+    c: Con 0,95 se supera el umbral; basta con las dos primeras.
+    d: Eso sería con top-p 1.
+  referencia: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/adjust-parameter-values
+- id: D3-039
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.4
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un informe tiene unas 6 000 palabras. Con la equivalencia de la documentación de Google (100 tokens son unas
+    60–80 palabras), ¿cuántos tokens ocupa aproximadamente?
+  opciones:
+  - id: a
+    texto: Unos 24 000 tokens
+  - id: b
+    texto: Unos 6 000 tokens exactos
+  - id: c
+    texto: Entre unos 7 500 y 10 000 tokens
+  - id: d
+    texto: Unos 1 500 tokens
   correctas:
   - c
-  explicacion: Reduce la aleatoriedad.
+  explicacion: 6 000 / 0,8 = 7 500 y 6 000 / 0,6 = 10 000.
   distractores:
-    a: Aumenta la variación.
-    b: Considera más opciones.
-    d: No controla la aleatoriedad.
+    a: Sería contar cuatro tokens por palabra.
+    b: Un token no equivale a una palabra.
+    d: Se ha dividido entre cuatro en lugar de aplicar la equivalencia.
+  referencia: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/adjust-parameter-values
+- id: D3-040
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.4
+  tipo: matching
+  dificultad: media
+  enunciado: Un equipo ajusta su asistente. Asigna a cada necesidad el parámetro que la controla.
+  prompts:
+  - id: '1'
+    texto: Limitar el texto a un máximo de tokens
+  - id: '2'
+    texto: Considerar solo los tokens más probables hasta sumar una probabilidad
+  - id: '3'
+    texto: Respuestas más variadas para generar ideas
+  - id: '4'
+    texto: Bloquear contenido de odio o acoso
+  opciones:
+  - id: a
+    texto: Ventana de contexto
+  - id: b
+    texto: Longitud de salida
+  - id: c
+    texto: Temperatura
+  - id: d
+    texto: Filtros de seguridad
+  - id: e
+    texto: Top-p
+  correctas:
+  - - '1'
+    - b
+  - - '2'
+    - e
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: 'Temperatura: variedad. Longitud de salida: máximo de tokens. Filtros: contenido dañino. Top-p: probabilidad
+    acumulada.'
+  distractores:
+    a: Es una característica del modelo, no un parámetro de muestreo.
   referencia: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/adjust-parameter-values

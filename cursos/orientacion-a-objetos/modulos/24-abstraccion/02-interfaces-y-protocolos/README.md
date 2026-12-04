@@ -91,6 +91,6 @@ W:
 
 ## Referencias
 
-- dev.java, [Interfaces](https://dev.java/learn/interfaces/) y [Defining Interfaces](https://dev.java/learn/interfaces/defining-interfaces/).
+- dev.java, [Interfaces](https://dev.java/learn/language/oop/interfaces/) y [Defining Interfaces](https://dev.java/learn/language/oop/interfaces/defining-interfaces/).
 - Documentación de Python, [`typing.Protocol`](https://docs.python.org/3/library/typing.html#typing.Protocol).
 - PEP 544, [Protocols: Structural subtyping](https://peps.python.org/pep-0544/).

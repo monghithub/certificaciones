@@ -140,4 +140,4 @@ En Python, `Gato` no tiene `__init__`: usa el de su madre. En Java, en cambio, c
 ## Para saber más
 
 - dev.java, [Overriding and Hiding Methods](https://dev.java/learn/language/oop/inheritance/overriding/) (en inglés).
-- Documentación de Python, [super()](https://docs.python.org/3/library/functions.html#super) (en inglés).
+- Documentación de Python, [super()](https://docs.python.org/3/builtins/functions.html#super) (en inglés).

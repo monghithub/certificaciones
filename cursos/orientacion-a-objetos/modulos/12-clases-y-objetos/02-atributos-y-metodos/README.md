@@ -97,5 +97,5 @@ En Python, `ana.ingresar(1500)` equivale a `Cuenta.ingresar(ana, 1500)`: el obje
 
 ## Referencias
 
-- dev.java, [Defining Methods](https://dev.java/learn/classes-objects/defining-methods/).
+- dev.java, [Defining Methods](https://dev.java/learn/language/oop/classes-objects/defining-methods/).
 - Documentación de Python, [Method Objects](https://docs.python.org/3/tutorial/classes.html#method-objects) y [Random Remarks](https://docs.python.org/3/tutorial/classes.html#random-remarks).

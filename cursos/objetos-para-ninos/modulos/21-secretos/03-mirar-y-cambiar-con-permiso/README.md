@@ -107,5 +107,5 @@ Por ejemplo, las monedas de la hucha no tienen setter: se cambian con `meter` y 
 
 ## Para saber más
 
-- Documentación de Python, [property](https://docs.python.org/3/library/functions.html#property) (en inglés).
+- Documentación de Python, [property](https://docs.python.org/3/builtins/functions.html#property) (en inglés).
 - dev.java, [Defining Methods](https://dev.java/learn/language/oop/classes-objects/defining-methods/) (en inglés).

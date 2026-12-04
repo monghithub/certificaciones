@@ -95,4 +95,4 @@ Las excepciones se tratan a fondo en el nivel Medio. Lo importante aquí es que 
 ## Referencias
 
 - Oracle, [`IllegalArgumentException`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html) (Java 25).
-- Documentación de Python, [`ValueError`](https://docs.python.org/3/library/exceptions.html#ValueError).
+- Documentación de Python, [`ValueError`](https://docs.python.org/3/builtins/exceptions.html#ValueError).

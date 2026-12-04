@@ -80,5 +80,5 @@ Comprobado en Python 3.15: `__cause__` de la nueva excepción es el `ValueError`
 
 ## Referencias
 
-- dev.java, [Exceptions](https://dev.java/learn/exceptions/).
+- dev.java, [Exceptions](https://dev.java/learn/language/annotations-exceptions/exceptions/).
 - Documentación de Python, [Errors and Exceptions](https://docs.python.org/3/tutorial/errors.html) y PEP 8, [Exception Names](https://peps.python.org/pep-0008/#exception-names).

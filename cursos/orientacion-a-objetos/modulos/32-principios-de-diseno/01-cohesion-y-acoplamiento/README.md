@@ -72,5 +72,5 @@ No se trata de no depender de nada, sino de depender de lo **estable**: interfac
 
 ## Referencias
 
-- dev.java, [Object-Oriented Programming Concepts](https://dev.java/learn/oop/).
+- dev.java, [Object-Oriented Programming Concepts](https://dev.java/learn/language/oop/classes/).
 - En «Informática Básica»: [Responsabilidad única](/c/informatica-basica/modulo/01-principios-solid/01-responsabilidad-unica) y [Olores de código](/c/informatica-basica/modulo/34-codigo-limpio-y-refactorizacion/02-olores-de-codigo).

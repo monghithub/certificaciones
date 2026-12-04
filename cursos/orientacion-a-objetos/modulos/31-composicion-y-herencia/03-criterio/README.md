@@ -67,6 +67,6 @@ Si al heredar tienes que **anular** métodos de la superclase (que lancen error 
 
 ## Referencias
 
-- dev.java, [Inheritance](https://dev.java/learn/inheritance/) e [Interfaces](https://dev.java/learn/interfaces/).
+- dev.java, [Inheritance](https://dev.java/learn/language/oop/inheritance/) e [Interfaces](https://dev.java/learn/language/oop/interfaces/).
 - Documentación de Python, [`collections.UserDict`](https://docs.python.org/3/library/collections.html#collections.UserDict).
 - En «Informática Básica»: [Sustitución de Liskov](/c/informatica-basica/modulo/01-principios-solid/03-sustitucion-de-liskov).

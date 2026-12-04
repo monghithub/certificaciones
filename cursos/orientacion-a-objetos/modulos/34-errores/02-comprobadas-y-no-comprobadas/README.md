@@ -70,6 +70,6 @@ En Python **ninguna** excepción es comprobada: el intérprete no obliga a captu
 
 ## Referencias
 
-- dev.java, [Exceptions](https://dev.java/learn/exceptions/).
+- dev.java, [Exceptions](https://dev.java/learn/language/annotations-exceptions/exceptions/).
 - Oracle, [Unchecked Exceptions — The Controversy](https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html).
 - Documentación de Python, [Errors and Exceptions](https://docs.python.org/3/tutorial/errors.html).

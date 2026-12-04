@@ -70,4 +70,4 @@ Los principios son heurísticas, no leyes. Aplicados de más, producen interface
 ## Referencias
 
 - En «Informática Básica»: tema [Principios SOLID](/c/informatica-basica/modulo/01-principios-solid/01-responsabilidad-unica).
-- dev.java, [Interfaces](https://dev.java/learn/interfaces/).
+- dev.java, [Interfaces](https://dev.java/learn/language/oop/interfaces/).

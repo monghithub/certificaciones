@@ -25,8 +25,8 @@
 - id: azure-language
   termino: Azure Language
   categoria: servicio
-  definicion: 'Servicio de procesamiento del lenguaje: datos personales, idioma, entidades y textos de salud; conserva
-    otras funciones como heredadas.'
+  definicion: 'Servicio de procesamiento del lenguaje: datos personales, idioma, entidades y textos de salud; conserva otras
+    funciones como heredadas.'
   usar_cuando: Quieres resultados estructurados y especializados.
   no_usar_cuando: La tarea es abierta; usa un modelo generativo.
   referencia: https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview
@@ -40,8 +40,8 @@
 - id: azure-vision
   termino: Azure Vision
   categoria: servicio
-  definicion: Servicio con funciones de cara y funciones heredadas de imagen y OCR. Image Analysis 4.0 se retira el 25
-    de septiembre de 2028.
+  definicion: Servicio de Foundry Tools con funciones heredadas de análisis de imagen y OCR. Image Analysis 4.0 está obsoleto
+    y se retira el 25 de septiembre de 2028.
   usar_cuando: Mantienes una solución existente.
   no_usar_cuando: Proyecto nuevo; usa un modelo multimodal o Content Understanding.
   referencia: https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview
@@ -56,16 +56,19 @@
   referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview
 - id: voice-live
   termino: Voice Live
-  categoria: concepto
-  definicion: Función para conversaciones de voz en tiempo real, con reconocimiento, turnos, modelo y síntesis.
-  referencia: https://learn.microsoft.com/en-us/azure/foundry/agents/overview
+  categoria: servicio
+  definicion: 'API de Azure Speech para agentes de voz: une reconocimiento, modelo generativo y síntesis, con supresión de
+    ruido, cancelación de eco, detección de interrupciones y de fin de turno, avatares y llamadas a funciones.'
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live
+  usar_cuando: Un agente conversa por voz en condiciones reales (ruido, interrupciones).
+  no_usar_cuando: Solo transcribir o leer un texto en voz alta; usa Azure Speech.
 - id: guardarrail
   termino: Guardarraíl de Foundry
   alias:
   - guardarraíles
   categoria: concepto
-  definicion: Conjunto de controles con riesgo, punto de intervención y acción sobre la entrada y la salida de un modelo
-    o agente.
+  definicion: Conjunto de controles con riesgo, punto de intervención y acción sobre la entrada y la salida de un modelo o
+    agente.
   referencia: https://learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview
 - id: mensaje-sistema
   termino: Mensaje de sistema
@@ -82,11 +85,213 @@
   alias:
   - tipo de despliegue
   categoria: concepto
-  definicion: Instancia de un modelo con nombre y forma de procesamiento (Standard, Provisioned, Batch…) a la que llama
-    la aplicación.
+  definicion: Instancia de un modelo con un nombre propio y un tipo (Global Standard, Data Zone, Standard, Provisioned, Batch
+    o Developer) que fija dónde se procesan los datos y cómo se paga. La aplicación llama al nombre del despliegue.
   referencia: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
 - id: puntuacion-confianza
   termino: Puntuación de confianza
   categoria: metrica
-  definicion: Valor que indica la fiabilidad de un dato extraído y ayuda a decidir qué revisa una persona.
+  definicion: Valor de 0 a 1 que indica la fiabilidad de un dato extraído y ayuda a decidir qué revisa una persona. En Content
+    Understanding solo lo dan los analizadores de documentos.
   referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview
+- id: ia-responsable
+  termino: IA responsable
+  alias:
+  - Responsible AI
+  categoria: concepto
+  definicion: 'Marco de Microsoft para diseñar y usar sistemas de IA con seis principios: equidad, fiabilidad y seguridad,
+    privacidad y seguridad, inclusión, transparencia y responsabilidad.'
+  referencia: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai
+- id: nota-transparencia
+  termino: Nota de transparencia
+  alias:
+  - transparency note
+  - notas de transparencia
+  categoria: concepto
+  definicion: Documento que Microsoft publica para un servicio de IA con cómo funciona, sus usos previstos y sus limitaciones.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/transparency-note
+- id: prompt-shields
+  termino: Prompt Shields
+  categoria: concepto
+  definicion: Control de los guardarraíles que detecta ataques en el prompt del usuario (jailbreak, activado por defecto)
+    y en documentos (instrucciones ocultas en los datos, desactivado por defecto).
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/content-filter-prompt-shields
+- id: embedding
+  termino: Embedding
+  alias:
+  - embeddings
+  categoria: concepto
+  definicion: 'Vector de números que representa el significado de un texto o una imagen: los contenidos parecidos quedan cerca.
+    Base de la búsqueda semántica.'
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/embeddings
+- id: alucinacion
+  termino: Alucinación
+  alias:
+  - alucinar
+  - alucinaciones
+  categoria: concepto
+  definicion: Respuesta convincente pero falsa de un modelo generativo, que predice texto probable en lugar de consultar datos.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering
+- id: fundamentacion
+  termino: Fundamentación
+  alias:
+  - grounding
+  categoria: tecnica
+  definicion: Dar al modelo, en el prompt, los datos en los que debe basar su respuesta (por ejemplo, documentos recuperados)
+    para reducir las alucinaciones.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering
+- id: ventana-contexto
+  termino: Ventana de contexto
+  categoria: concepto
+  definicion: Número máximo de tokens, de entrada y salida, que un modelo puede manejar en una petición.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering
+- id: temperatura
+  termino: Temperatura
+  alias:
+  - temperature
+  categoria: concepto
+  definicion: 'Parámetro de 0 a 2 que controla la variedad de las respuestas: más alta, más aleatoria; más baja, más previsible.
+    Microsoft recomienda cambiarla o cambiar top_p, no los dos.'
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering
+- id: top-p
+  termino: top_p
+  categoria: concepto
+  definicion: Parámetro que limita la elección a los tokens más probables hasta sumar esa probabilidad. Otra forma de controlar
+    la variedad, alternativa a la temperatura.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering
+- id: modelo-razonamiento
+  termino: Modelo de razonamiento
+  alias:
+  - modelos de razonamiento
+  categoria: concepto
+  definicion: Modelo que dedica tokens a razonar antes de responder; esos tokens se facturan como salida. La mayoría no admiten
+    temperatura ni top_p.
+  usar_cuando: 'Problemas de varios pasos: matemáticas, planificación, código.'
+  no_usar_cuando: Respuestas rápidas y baratas a mucho volumen; usa un modelo pequeño.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning
+- id: modelo-multimodal
+  termino: Modelo multimodal
+  alias:
+  - modelos multimodales
+  categoria: concepto
+  definicion: Modelo que acepta o genera más de un tipo de contenido, por ejemplo texto e imágenes o texto y audio.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-with-vision
+- id: foundry-models
+  termino: Foundry Models
+  categoria: servicio
+  definicion: 'Catálogo de Microsoft Foundry con más de 10 000 modelos: los vendidos por Azure (alojados y con soporte de
+    Microsoft) y los de socios y comunidad. Incluye fichas y una clasificación para comparar.'
+  usar_cuando: Elegir y desplegar un modelo para una aplicación.
+  no_usar_cuando: Necesitas una función especializada ya hecha (transcribir, extraer facturas); usa Foundry Tools como Azure
+    Speech o Content Understanding.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview
+- id: api-responses
+  termino: API Responses
+  alias:
+  - Responses
+  categoria: concepto
+  definicion: API compatible con OpenAI con la que la aplicación pide respuestas a un modelo o a un agente de Foundry (responses.create).
+    Sustituye a los Runs de la API Assistants.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code
+- id: conversacion-foundry
+  termino: Conversación de Foundry
+  alias:
+  - Conversations
+  categoria: concepto
+  definicion: Objeto que guarda el historial de items (mensajes, llamadas a herramientas y resultados) entre turnos con un
+    agente. Sustituye a los Threads del Foundry clásico.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/runtime-components
+- id: deteccion-entidades
+  termino: Detección de entidades
+  alias:
+  - NER
+  - reconocimiento de entidades
+  categoria: tecnica
+  definicion: 'Técnica de análisis de texto que identifica y clasifica elementos: personas, lugares, fechas, organizaciones
+    o importes.'
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview
+- id: pii
+  termino: Detección de datos personales
+  alias:
+  - PII
+  categoria: tecnica
+  definicion: Función de Azure Language que identifica la información asociada a personas en textos y conversaciones para
+    enmascararla o protegerla.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview
+- id: analisis-sentimiento
+  termino: Análisis de sentimiento
+  alias:
+  - sentimiento
+  categoria: tecnica
+  definicion: Técnica que clasifica la opinión de un texto como positiva, negativa, neutra o mixta. En Azure Language es una
+    función heredada.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview
+- id: resumen-extractivo
+  termino: Resumen extractivo
+  categoria: tecnica
+  definicion: Resumen que selecciona las frases más importantes del texto original. El resumen abstractivo, en cambio, redacta
+    frases nuevas.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview
+- id: ssml
+  termino: SSML
+  categoria: concepto
+  definicion: Lenguaje de marcado de síntesis de voz con el que se ajustan el tono, la pronunciación, la velocidad y el volumen
+    de una voz.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview
+- id: ocr
+  termino: OCR
+  categoria: tecnica
+  definicion: 'Reconocimiento óptico de caracteres: leer el texto impreso o manuscrito de una imagen o un documento.'
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview
+- id: deteccion-objetos
+  termino: Detección de objetos
+  categoria: tecnica
+  definicion: Técnica de visión que localiza los objetos de una imagen con un cuadro delimitador y una confianza. La clasificación,
+    en cambio, da una etiqueta a toda la imagen.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview
+- id: gpt-image
+  termino: GPT-image
+  alias:
+  - GPT-Image-2
+  categoria: servicio
+  definicion: Serie de modelos de Foundry que crea y edita imágenes a partir de una descripción y devuelve base64. Sustituye
+    a dall-e-3, retirado el 4 de marzo de 2026.
+  usar_cuando: Crear o editar imágenes en una aplicación.
+  no_usar_cuando: Describir o analizar una imagen existente; usa un modelo multimodal con visión.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e
+- id: api-realtime
+  termino: API Realtime
+  alias:
+  - gpt-realtime
+  categoria: servicio
+  definicion: API de Foundry para conversaciones de voz a voz de baja latencia con modelos de audio como gpt-realtime, por
+    WebSocket, WebRTC o SIP.
+  usar_cuando: La aplicación conversa por voz con un modelo.
+  no_usar_cuando: Solo transcribir grabaciones; usa Azure Speech.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/realtime-audio
+- id: azure-face
+  termino: Azure Face
+  categoria: servicio
+  definicion: Servicio de detección y comparación de caras de acceso limitado. Microsoft retiró la detección de emociones
+    y de género y limita la de edad, sonrisa, vello facial, pelo y maquillaje.
+  usar_cuando: Comprobar identidad o presencia de caras con la aprobación de Microsoft.
+  no_usar_cuando: 'Deducir emociones o género: Microsoft retiró esas funciones y no indica sustituto.'
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/face/overview-identity
+- id: document-intelligence
+  termino: Azure Document Intelligence
+  alias:
+  - Document Intelligence
+  categoria: servicio
+  definicion: Servicio que extrae texto, estructura y campos de documentos con modelos predefinidos o entrenados con ejemplos
+    etiquetados; tiene contenedores locales.
+  usar_cuando: Formularios estándar, modelos etiquetados o ejecución local.
+  no_usar_cuando: Documentos variados o no estructurados, audio o vídeo; usa Content Understanding.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview
+- id: analizador-predefinido
+  termino: Analizador predefinido
+  alias:
+  - analizadores predefinidos
+  categoria: concepto
+  definicion: Analizador de Content Understanding ya preparado para un tipo de contenido (prebuilt-invoice, prebuilt-read,
+    prebuilt-video…). Para producción se recomienda copiarlo.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/prebuilt-analyzers

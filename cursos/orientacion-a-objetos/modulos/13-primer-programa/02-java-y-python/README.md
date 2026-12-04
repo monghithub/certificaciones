@@ -71,7 +71,7 @@ class Tarea:
 
 ## Referencias
 
-- dev.java, [Creating Classes](https://dev.java/learn/classes-objects/creating-classes/).
+- dev.java, [Creating Classes](https://dev.java/learn/language/oop/classes-objects/creating-classes/).
 - Documentación de Python, [Classes](https://docs.python.org/3/tutorial/classes.html).
 - PEP 8, [Naming Conventions](https://peps.python.org/pep-0008/#naming-conventions).
 - PEP 484, [Type Hints](https://peps.python.org/pep-0484/).

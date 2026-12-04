@@ -83,5 +83,5 @@ El modelo no tiene que ser perfecto a la primera. Empieza por lo mínimo que res
 
 ## Referencias
 
-- dev.java, [Object-Oriented Programming Concepts](https://dev.java/learn/oop/).
+- dev.java, [Object-Oriented Programming Concepts](https://dev.java/learn/language/oop/classes/).
 - Documentación de Python, [Classes](https://docs.python.org/3/tutorial/classes.html).

@@ -138,5 +138,5 @@ Los editores de código tienen una herramienta llamada **depurador** (*debugger*
 
 ## Para saber más
 
-- Documentación de Python, [vars()](https://docs.python.org/3/library/functions.html#vars) (en inglés).
+- Documentación de Python, [vars()](https://docs.python.org/3/builtins/functions.html#vars) (en inglés).
 - Documentación de Java, [String.equalsIgnoreCase](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html#equalsIgnoreCase(java.lang.String)) (en inglés).

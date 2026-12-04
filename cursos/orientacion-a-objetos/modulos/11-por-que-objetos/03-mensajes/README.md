@@ -68,4 +68,4 @@ Un buen mensaje expresa **qué** quiere el emisor en el idioma del problema: `en
 ## Referencias
 
 - Oracle, [What Is an Object?](https://docs.oracle.com/javase/tutorial/java/concepts/object.html) (tutorial de Java).
-- dev.java, [Calling Methods and Constructors](https://dev.java/learn/classes-objects/calling-methods-constructors/).
+- dev.java, [Calling Methods and Constructors](https://dev.java/learn/language/oop/classes-objects/calling-methods-constructors/).

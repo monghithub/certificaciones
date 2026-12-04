@@ -898,3 +898,55 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Verificación:** cada ejemplo completo de las lecciones (24 pares Java/Python) y cada mensaje de error copiado se ejecutó en los contenedores; validador, cobertura, Mermaid (270/270 en el repositorio), markdownlint, glosario, 1535 pruebas, 43 páginas generadas en la consola y 62 enlaces con sus anclas comprobados. Ninguna frase de las lecciones pasa de 20 palabras.
 - **Pendiente:** probar el curso con un niño o una niña de verdad. Actualizar en el curso de adultos las rutas antiguas de dev.java.
 - **Cierre:** cambio `curso-objetos-para-ninos` archivado.
+
+## 2026-12-04
+
+### Datos sin verificar: verificados o para el alumno
+
+- **Petición:** el responsable pidió revisar lo que se pudiera y dejar anotado en el curso lo que no se pudiera validar, «para que el que haga el curso se encargue de investigar». Esta es la primera etapa de ese encargo; las siguientes corrigen los enlaces y completan los cursos de Azure y Google.
+- **Hecho:** los seis marcadores `PENDIENTE DE VERIFICAR` se han revisado contra la documentación oficial (consultada el 2026-12-04). Dos se verifican y el texto lo dice con su fuente: la ruta de Content Understanding, con su sondeo, y las variables de Claude Context. Los otros cuatro no pueden afirmarse y pasan a un recuadro «🔎 Investiga tú».
+- **Decisión:** el recuadro no afirma el dato dudoso: dice qué dicen las fuentes y dónde buscar. Así se cumple la condición de la v1.0.0 de AIF-C01 (ningún marcador abierto) sin inventar nada. La regla se añade a `AGENTS.md`.
+- **Bedrock (#11):** la guía de métodos solo enumera *supervised fine-tuning*, *reinforcement fine-tuning* y destilación, la de modelos ajustables no lista ninguno para el preentrenamiento continuado, y solo la FAQ (Titan) y el enum de la API lo mencionan. El curso enseña el concepto, que es lo que pide el examen.
+- **Google:** ni la guía del examen ni el cuaderno de estudio asocian herramientas a la ingesta y la preparación (el cuaderno las junta en una etapa). La tabla se queda con las que asocia la introducción a Agent Platform: Cloud Storage como origen y los conjuntos de datos gestionados.
+- **Atención:** los cambios en `informatica-basica` se han hecho aquí; si se vuelve a importar el tema 36 desde la biblioteca, hay que llevarlos también allí.
+- **Pendiente:** cerrar la #11 y publicar `aif-c01-v1.0.0` (#16) cuando se integre esta rama.
+
+### «Microsoft Azure AI Fundamentals (AI-901)»: revisión y curso completo
+
+- **Petición:** «completa los cursos incompletos» (2026-12-04). AI-901 tenía 2 módulos con una pregunta por objetivo y sin simulacro.
+- **Revisión:** cada afirmación se ha contrastado con Microsoft Learn el 2026-12-04. Correcciones: Extract y la confianza solo existen en analizadores de documentos; GPT-Image-2 y 2.5 son los modelos de imagen disponibles de forma general (la serie GPT-Image-1 es de acceso limitado); la retirada de AI-900 (30-06-2026) se confirma; la duración del examen (45 minutos) es la de los *Fundamentals*. Lo que las fuentes contradicen (límite de `recognize_once_async`: 30 segundos en el inicio rápido, 15 en la guía) queda como «Investiga tú» y como paso del laboratorio.
+- **Teoría:** cada objetivo con definición, tabla de decisión, ejemplo de negocio y trampa, y ejemplos numéricos (umbral de los guardarraíles, coste de Batch, confianza). Se quitaron dos afirmaciones que no se pudieron respaldar (transparencia y responsabilidad como «base» de los principios, y qué principio apoya cada control).
+- **Bancos:** se rehacen enteros (117 de examen y 116 de repaso), porque las explicaciones eran de una línea y los distractores no eran plausibles. Se generan con un script de apoyo que reparte las posiciones de la correcta.
+- **Simulacro:** Microsoft no publica el número de preguntas ni los tipos. Decisión: 50 preguntas (punto medio de 40–60), 45 minutos y los cuatro tipos de la consola (ordenación ≈ «construir una lista», emparejamiento ≈ «arrastrar y soltar»). Banco rotatorio de 85 preguntas inéditas que cubre los 29 objetivos.
+- **Pendiente:** ejecutar el laboratorio (no se ejecuta al redactar, por decisión del responsable).
+
+### «Google Cloud Generative AI Leader»: revisión y curso completo
+
+- **Petición:** «completa los cursos incompletos» (2026-12-04). El curso tenía 4 módulos con 61 preguntas de examen, 36 de repaso y sin simulacro.
+- **Revisión:** la teoría se contrastó con la guía del examen, la guía de estudio, la página de la certificación y la documentación de Google Cloud el 2026-12-04. Los productos se nombran como hoy (Gemini Enterprise Agent Platform, antes Vertex AI; Agent Search, antes Vertex AI Search), con el nombre antiguo al lado porque la guía del examen aún lo usa. La guía repite los objetivos 1.1.7–1.1.9 como 1.2.1–1.2.3: se tratan una vez y el banco cubre los seis identificadores.
+- **Investiga tú:** AI Hypercomputer, Gemini Advanced, la API de Gemini Notebook, el valor por defecto de los filtros de seguridad (dos páginas oficiales se contradicen) y la relación entre Security Command Center y Model Armor.
+- **Bancos:** se rehacen enteros (244 de examen y 244 de repaso, 4 de cada por objetivo) con el mismo script de apoyo que AI-901. `workspace.google.com` se añade a las fuentes oficiales para citar la política de datos de Gemini en Workspace.
+- **Simulacro:** la página oficial dice 90 minutos y entre 50 y 60 preguntas de opción múltiple. Decisión: 55 preguntas y solo opción múltiple (`examen.tipos`). Banco rotatorio de 89 preguntas inéditas que cubre los 61 objetivos; cuotas por intento D1 17, D2 19, D3 11 y D4 8.
+- **Pendiente:** el curso no tiene laboratorio (resuelto en la entrada siguiente).
+
+### Enlaces de dev.java en «Programación orientada a objetos»
+
+- **Motivo:** pendiente anotado el 2026-12-03; el responsable pidió corregir los enlaces.
+- **Hecho:** cada ruta antigua se ha resuelto con la redirección que publica la propia página (`meta refresh`) y cada destino se ha comprobado (200, sin otra redirección). 266 enlaces en 78 ficheros; ningún otro curso usaba las rutas antiguas.
+- **Hallazgo:** `/learn/oop/` lleva a `/learn/language/oop/classes/`, y genéricos y lambdas están ahora en `/learn/language/fp/`.
+
+### Revisión independiente de los cursos de orientación a objetos
+
+- **Petición:** «revisa lo que puedas revisar» (2026-12-04); la revisión independiente de los dos cursos de objetos estaba pendiente desde su cierre.
+- **Hecho:** se fusiona aquí la rama `fix/enlaces-dev-java`, que toca los mismos ficheros. Comprobaciones: 168 URL externas (todas responden; las de Python movidas se actualizan), enlaces relativos y rutas de la consola `/c/...` (todas apuntan a secciones que existen), 68 ejecuciones de prácticas, código incrustado, 41 programas Java completos de las lecciones en Java 25, compilación de los bloques de Python en Python 3.15 y los mensajes de error citados en la prosa.
+- **Hallazgo:** docs.python.org ha movido las páginas de funciones, constantes, excepciones y tipos integrados a `/3/builtins/`. Las rutas antiguas redirigen en el servidor, así que no estaban rotas, pero se actualizan.
+- **Hallazgo:** los bloques de salida van marcados como `python` o `java` para que salgan en pestañas por lenguaje; no es un error, aunque un resaltador los colorea como código.
+- **Sin cambios:** las afirmaciones de versión (records en Java 16, sealed en 17, patrones en 21, JEP 458 en 22, PEP 695 en 3.12, PEP 696 en 3.13) y la explicación de la inmutabilidad superficial son correctas.
+- **Pendiente:** probar el curso infantil con un niño o una niña de verdad.
+
+### Laboratorio de «Google Cloud Generative AI Leader»
+
+- **Petición:** «conviene un laboratorio pero solo la documentacion para hacerlo, depende del estudiante replicar los pasos y validarla» (2026-12-04).
+- **Hecho:** `03-mejorar-resultados/laboratorio.md`, con cuatro partes (*prompting* en AI Studio, limitaciones y parámetros, código en un contenedor y fundamentación con Google Search), limpieza y preguntas de reflexión. No se ha ejecutado y lo dice al principio.
+- **Hallazgos (documentación del 2026-12-04):** la API de Gemini pasa a la API de interacciones (`client.interactions.create`); Gemini 4 y 3.6 o posteriores ignoran temperatura, top-p y top-k, así que se añade el aviso al módulo 03 y al glosario; la fundamentación con Google Search no está en el nivel gratuito para la mayoría de modelos, y sus 5 000 búsquedas al mes son del nivel de pago; desde el 28-05-2026 las claves nuevas son *auth keys*.
+- **Decisión:** el laboratorio va en el módulo 03, porque la mayor parte practica sus tareas. Solo usa datos inventados, por la política de datos del nivel gratuito. La parte de Google Search queda opcional y advierte del coste.

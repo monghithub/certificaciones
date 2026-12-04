@@ -4,522 +4,2188 @@
   objetivo: 1.1.1
   tipo: multiple_choice
   dificultad: baja
-  enunciado: Una editorial quiere un sistema que redacte sinopsis nuevas a partir de una idea. ¿Qué tecnología describe
-    mejor lo que necesita?
+  enunciado: Una editorial quiere un sistema que redacte sinopsis nuevas de novelas a partir de una breve idea del autor.
+    ¿Qué tipo de IA describe mejor lo que necesita?
   opciones:
   - id: a
-    texto: Un informe de base de datos
-  - id: b
-    texto: Aprendizaje no supervisado para segmentar
-  - id: c
     texto: IA generativa
+  - id: b
+    texto: Un sistema de reglas escritas a mano
+  - id: c
+    texto: Aprendizaje no supervisado para agrupar novelas
   - id: d
-    texto: Un sistema de reglas fijas
+    texto: Un modelo de clasificación supervisado
   correctas:
-  - c
-  explicacion: Crea contenido nuevo a partir de lo aprendido.
+  - a
+  explicacion: 'Crea contenido nuevo a partir de lo aprendido, que es justo lo que pide: redactar sinopsis inéditas.'
   distractores:
-    a: Consulta datos existentes; no redacta.
-    b: Agrupa datos; no escribe sinopsis.
-    d: Solo produce lo que ya está escrito en las reglas.
+    b: Solo produce lo que las reglas prevén; no genera textos originales.
+    c: Agruparía novelas parecidas, pero no redactaría texto nuevo.
+    d: Asignaría una categoría a cada novela; no escribe sinopsis.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
 - id: D1-002
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una aseguradora quiere un único modelo que resuma partes, traduzca cartas y clasifique reclamaciones, sin entrenar
+    un modelo distinto para cada tarea. ¿Qué concepto encaja?
+  opciones:
+  - id: a
+    texto: Un sistema de aprendizaje por refuerzo
+  - id: b
+    texto: Un modelo fundacional
+  - id: c
+    texto: Un modelo de difusión
+  - id: d
+    texto: Un modelo supervisado por tarea
+  correctas:
+  - b
+  explicacion: Se entrena con enormes cantidades de datos y se adapta a muchas tareas distintas, sin un modelo por tarea.
+  distractores:
+    a: Aprende secuencias de decisiones con recompensas, no varias tareas de lenguaje.
+    c: Está pensado sobre todo para generar imágenes, no para resumir y clasificar texto.
+    d: 'Es justo lo que se quiere evitar: un modelo distinto para cada tarea.'
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-003
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un técnico de mantenimiento fotografía una avería y pregunta por escrito qué pieza falla. ¿Qué característica
+    debe tener el modelo para responderle?
+  opciones:
+  - id: a
+    texto: Ser un modelo de difusión
+  - id: b
+    texto: Usar prompt tuning
+  - id: c
+    texto: Ser multimodal
+  - id: d
+    texto: Ser un modelo solo de lenguaje
+  correctas:
+  - c
+  explicacion: 'Debe entender una imagen y responder con texto: procesa varios tipos de datos a la vez.'
+  distractores:
+    a: Genera imágenes; aquí hay que entenderlas y contestar por escrito.
+    b: Es una técnica de adaptación; no da capacidad de entender imágenes.
+    d: No procesaría la foto de la avería.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-004
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: 'Un equipo quiere adaptar un modelo al tono de su marca con pocos recursos: no puede reentrenar el modelo entero,
+    y cambiar solo las instrucciones del prompt no ha bastado. ¿Qué técnica encaja?'
+  opciones:
+  - id: a
+    texto: Entrenar un modelo fundacional desde cero
+  - id: b
+    texto: Aprendizaje no supervisado
+  - id: c
+    texto: Prompt engineering
+  - id: d
+    texto: Prompt tuning
+  correctas:
+  - d
+  explicacion: 'Aprende una pequeña parte añadida a la entrada sin reentrenar todo el modelo: adapta con pocos recursos.'
+  distractores:
+    a: Exige muchísimos más recursos de los disponibles.
+    b: Agrupa datos; no adapta el tono de un modelo.
+    c: 'Ya se probó: cambiar las instrucciones no bastó.'
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-005
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Una inmobiliaria tiene 50 000 ventas pasadas con su precio final y quiere estimar el precio de pisos nuevos.
+    ¿Qué enfoque de aprendizaje aplica?
+  opciones:
+  - id: a
+    texto: Supervisado
+  - id: b
+    texto: Prompt engineering
+  - id: c
+    texto: Por refuerzo
+  - id: d
+    texto: No supervisado
+  correctas:
+  - a
+  explicacion: 'Los datos llevan la respuesta (el precio): el modelo aprende a predecirla para entradas nuevas.'
+  distractores:
+    b: No es un enfoque de aprendizaje automático, sino una forma de escribir entradas.
+    c: Aprende decisiones con recompensas; aquí hay ejemplos con la respuesta.
+    d: Se usa cuando no hay etiquetas y se buscan grupos; aquí el precio es la etiqueta.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-006
   dominio: 1
   tarea: '1.1'
   objetivo: 1.1.2
   tipo: multiple_choice
   dificultad: media
-  enunciado: Una tienda quiere descubrir grupos de clientes parecidos sin saber de antemano qué grupos existen. ¿Qué
-    enfoque encaja?
+  enunciado: Un supermercado quiere descubrir perfiles de compra entre sus clientes sin saber de antemano cuántos ni cuáles
+    son. ¿Qué enfoque es el adecuado?
   opciones:
   - id: a
-    texto: Aprendizaje no supervisado
+    texto: Ajuste fino de un LLM
   - id: b
-    texto: Aprendizaje supervisado
+    texto: No supervisado
   - id: c
-    texto: Aprendizaje por refuerzo
+    texto: Por refuerzo
   - id: d
-    texto: Prompt engineering
+    texto: Supervisado
   correctas:
-  - a
-  explicacion: Encuentra agrupaciones en datos sin etiquetar.
+  - b
+  explicacion: Encuentra grupos naturales en datos sin etiquetar, sin conocer los perfiles de antemano.
   distractores:
-    b: Necesita etiquetas con la respuesta.
-    c: Aprende con recompensas en una secuencia de acciones.
-    d: Es una forma de escribir entradas, no de agrupar clientes.
+    a: Especializa un modelo de lenguaje; no segmenta clientes.
+    c: Aprende a actuar con recompensas; no descubre grupos de clientes.
+    d: Necesitaría ejemplos ya marcados con el perfil, que no existen.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
-- id: D1-003
+- id: D1-007
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una empresa logística quiere que su sistema de almacén aprenda, probando y recibiendo una puntuación por cada
+    recorrido, a mover los robots por el camino más eficiente. ¿Qué enfoque describe?
+  opciones:
+  - id: a
+    texto: No supervisado
+  - id: b
+    texto: Supervisado
+  - id: c
+    texto: Por refuerzo
+  - id: d
+    texto: Modelo de difusión
+  correctas:
+  - c
+  explicacion: 'Aprende por interacción y retroalimentación: maximiza la recompensa (recorridos eficientes) y minimiza penalizaciones.'
+  distractores:
+    a: Agruparía datos, pero no aprende a decidir con recompensas.
+    b: Necesitaría ejemplos con el recorrido correcto ya etiquetado.
+    d: Genera imágenes; no aprende decisiones.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-008
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.2
+  tipo: matching
+  dificultad: media
+  enunciado: Un banco revisa tres proyectos de aprendizaje automático. Asigna a cada proyecto su enfoque.
+  prompts:
+  - id: '1'
+    texto: Ajustar ofertas probando y midiendo la respuesta de los clientes como recompensa
+  - id: '2'
+    texto: Predecir el impago con préstamos pasados marcados como pagados o impagados
+  - id: '3'
+    texto: Agrupar clientes por hábitos de gasto sin categorías previas
+  opciones:
+  - id: a
+    texto: Por refuerzo
+  - id: b
+    texto: Supervisado
+  - id: c
+    texto: No supervisado
+  - id: d
+    texto: Prompt tuning
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: 'Con etiquetas: supervisado. Sin etiquetas y buscando grupos: no supervisado. Aprender de recompensas al actuar:
+    por refuerzo.'
+  distractores:
+    d: Es una técnica de adaptación de modelos, no un enfoque de aprendizaje.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-009
   dominio: 1
   tarea: '1.1'
   objetivo: 1.1.3
   tipo: ordering
-  dificultad: media
-  enunciado: Ordena las etapas del ciclo de vida del aprendizaje automático de un clasificador de partes de seguro.
+  dificultad: baja
+  enunciado: Una aseguradora planifica su primer modelo de detección de fraude. Ordena las etapas del ciclo de vida del aprendizaje
+    automático.
   opciones:
   - id: a
     texto: Preparación de datos
   - id: b
-    texto: Entrenamiento del modelo
+    texto: Ingesta de datos
   - id: c
     texto: Despliegue del modelo
   - id: d
-    texto: Gestión del modelo
+    texto: Entrenamiento del modelo
   - id: e
-    texto: Ingesta de datos
+    texto: Gestión del modelo
   correctas:
-  - e
-  - a
   - b
-  - c
+  - a
   - d
-  explicacion: Primero los datos, después el modelo y al final su mantenimiento.
-  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf
-- id: D1-004
+  - c
+  - e
+  explicacion: Primero se recogen los datos, después se limpian y transforman, se entrena, se despliega y se gestiona en el
+    tiempo (versiones, deriva, reentrenamiento).
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-010
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo de marketing sin científicos de datos quiere entrenar un modelo que clasifique fotos de productos con
+    sus propias imágenes. ¿Qué herramienta de Google Cloud es la MÁS adecuada para la etapa de entrenamiento?
+  opciones:
+  - id: a
+    texto: Model Monitoring
+  - id: b
+    texto: Entrenamiento a medida con un marco de ML
+  - id: c
+    texto: Cloud Storage
+  - id: d
+    texto: AutoML de Agent Platform
+  correctas:
+  - d
+  explicacion: Permite crear y entrenar modelos con poco conocimiento técnico, usando sus propias imágenes.
+  distractores:
+    a: Vigila un modelo ya desplegado; no entrena.
+    b: Exige conocimientos de ML que el equipo no tiene.
+    c: Guarda los datos, pero no entrena modelos.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-011
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Seis meses después de desplegar un modelo, el responsable quiere saber qué versión está en producción y poder
+    volver a la anterior si la nueva falla. ¿Qué herramienta corresponde a esta etapa de gestión?
+  opciones:
+  - id: a
+    texto: Model Registry
+  - id: b
+    texto: Cloud Storage
+  - id: c
+    texto: AutoML
+  - id: d
+    texto: Model Monitoring
+  correctas:
+  - a
+  explicacion: Lleva el control de las versiones del modelo y permite volver atrás.
+  distractores:
+    b: Guarda ficheros, pero no lleva el registro de versiones del modelo.
+    c: Sirve para entrenar, no para versionar.
+    d: Detecta la deriva, pero no gestiona versiones.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-012
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un modelo de previsión funcionó bien al lanzarlo, pero su acierto baja poco a poco porque cambian los hábitos
+    de los clientes. ¿En qué etapa del ciclo se detecta y qué herramienta lo vigila?
+  opciones:
+  - id: a
+    texto: En la preparación de datos, con conjuntos de datos gestionados
+  - id: b
+    texto: En la gestión del modelo, con Model Monitoring
+  - id: c
+    texto: En el despliegue, con Model Registry
+  - id: d
+    texto: En la ingesta, con Cloud Storage
+  correctas:
+  - b
+  explicacion: La gestión mantiene el modelo en el tiempo; Model Monitoring vigila la deriva del acierto.
+  distractores:
+    a: La preparación ocurre antes de entrenar; el problema aparece en producción.
+    c: Model Registry versiona; no vigila la deriva.
+    d: Cloud Storage guarda datos; no detecta la caída del acierto.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-013
   dominio: 1
   tarea: '1.1'
   objetivo: 1.1.4
   tipo: multiple_choice
   dificultad: media
-  enunciado: Un despacho analiza contratos muy largos en una sola consulta. ¿Qué factor pesa MÁS al elegir el modelo?
+  enunciado: Un despacho de abogados necesita analizar contratos de 300 páginas de una sola vez, sin trocearlos. ¿Qué factor
+    pesa MÁS al elegir el modelo fundacional?
   opciones:
   - id: a
-    texto: La capacidad de generar vídeo
+    texto: La generación de imágenes
   - id: b
-    texto: El número de idiomas de la interfaz
+    texto: La posibilidad de ajuste fino
   - id: c
-    texto: La licencia del editor de texto
-  - id: d
     texto: La ventana de contexto
+  - id: d
+    texto: La modalidad
+  correctas:
+  - c
+  explicacion: Determina cuánta información puede considerar a la vez; un contrato de 300 páginas exige una ventana grande.
+  distractores:
+    a: El caso no pide imágenes.
+    b: No resuelve la longitud del documento.
+    d: Ambos serían texto; no es lo que diferencia a los candidatos.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-014
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.4
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una tienda en línea lanza un chat de preguntas frecuentes con miles de consultas cortas al día y un presupuesto
+    ajustado. ¿Qué criterio debe guiar la elección del modelo?
+  opciones:
+  - id: a
+    texto: Elegir el modelo más grande para asegurar la calidad
+  - id: b
+    texto: Elegir un modelo de difusión
+  - id: c
+    texto: Elegir el modelo con la mayor ventana de contexto disponible
+  - id: d
+    texto: 'El equilibrio entre rendimiento y coste: un modelo más pequeño y barato que responda bien a consultas cortas'
   correctas:
   - d
-  explicacion: Determina cuánta información puede tener en cuenta a la vez.
+  explicacion: Para consultas simples y masivas, pesa el coste por consulta y la velocidad, no la máxima capacidad.
   distractores:
-    a: Es una modalidad que no necesita.
-    b: No limita la longitud del contrato.
-    c: No afecta al modelo.
+    a: Más tamaño suele suponer más coste y latencia sin ventaja en preguntas sencillas.
+    b: Genera imágenes; el chat es de texto.
+    c: Las consultas son cortas; pagaría por contexto que no usa.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
-- id: D1-005
+- id: D1-015
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.4
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una plataforma de pagos necesita que su asistente siga respondiendo en el pico de compras de diciembre y exige
+    redundancia y recuperación ante desastres. ¿Qué factor de elección destaca este requisito?
+  opciones:
+  - id: a
+    texto: Disponibilidad y fiabilidad
+  - id: b
+    texto: Personalización
+  - id: c
+    texto: Ventana de contexto
+  - id: d
+    texto: Modalidad
+  correctas:
+  - a
+  explicacion: Pide que el modelo esté disponible de forma constante y funcione bajo carga, con redundancia y recuperación.
+  distractores:
+    b: No pide adaptar el modelo al dominio.
+    c: No depende de cuánta información procesa a la vez.
+    d: No se trata del tipo de datos.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-016
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.4
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Una empresa compara modelos para un asistente que tratará historiales médicos. ¿Qué DOS factores de elección
+    son los que más pesan por la naturaleza de los datos y del uso? (Elige dos.)
+  opciones:
+  - id: a
+    texto: La seguridad y el tratamiento de los datos
+  - id: b
+    texto: El número de idiomas de la aplicación Gemini
+  - id: c
+    texto: La posibilidad de personalizarlo con terminología médica
+  - id: d
+    texto: El modelo con más parámetros disponible
+  - id: e
+    texto: La capacidad de generar vídeo
+  correctas:
+  - a
+  - c
+  explicacion: Los datos de salud exigen controles estrictos. El dominio es muy especializado y puede requerir adaptación.
+  distractores:
+    b: No es un factor de elección del modelo para este uso.
+    d: El tamaño por sí solo no responde a la sensibilidad de los datos.
+    e: El caso no lo necesita.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-017
   dominio: 1
   tarea: '1.1'
   objetivo: 1.1.5
   tipo: multiple_choice
   dificultad: baja
-  enunciado: Un equipo dedica horas a leer actas para extraer lo acordado. ¿Qué tipo de uso de la IA generativa lo alivia
-    más directamente?
+  enunciado: Un bufete quiere que, tras cada reunión de dos horas con un cliente, sus abogados reciban media página con los
+    puntos acordados. ¿Qué capacidad de la IA generativa aplica?
   opciones:
   - id: a
-    texto: Crear imágenes
+    texto: Crear
   - id: b
     texto: Resumir
   - id: c
-    texto: Generar código
+    texto: Automatizar
   - id: d
-    texto: Generar vídeo
+    texto: Descubrir
   correctas:
   - b
-  explicacion: Condensa la información de las actas.
+  explicacion: Condensa la información de la reunión en un texto breve.
   distractores:
-    a: No extrae acuerdos de un texto.
-    c: No es una tarea de programación.
-    d: No condensa texto.
+    a: No se trata de contenido nuevo, sino de condensar lo dicho.
+    c: Aunque ahorra trabajo, la capacidad central es resumir.
+    d: Encontrar información dispersa; aquí ya se tiene la reunión.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
-- id: D1-006
+- id: D1-018
   dominio: 1
   tarea: '1.1'
-  objetivo: 1.1.6
+  objetivo: 1.1.5
   tipo: multiple_choice
   dificultad: media
-  enunciado: Una empresa quiere aprovechar grabaciones, fotos y correos que nunca ha podido analizar. ¿Qué capacidad
-    de la IA generativa le interesa?
+  enunciado: Los técnicos de una operadora pierden tiempo buscando el procedimiento adecuado entre miles de manuales internos.
+    ¿Qué capacidad de la IA generativa resuelve el problema?
   opciones:
   - id: a
-    texto: Que solo admite tablas
+    texto: Generar imágenes
   - id: b
-    texto: Que elimina la necesidad de datos
+    texto: Crear
   - id: c
-    texto: Que los modelos multimodales tratan varios tipos de datos
+    texto: Descubrir
   - id: d
-    texto: Que sustituye a las bases de datos
+    texto: Resumir
   correctas:
   - c
-  explicacion: Permite aprovechar datos no estructurados de distinto tipo.
+  explicacion: Encuentra la información adecuada en el momento justo entre muchas fuentes.
   distractores:
-    a: No es cierto y no serviría para esos datos.
-    b: Los modelos dependen de los datos.
-    d: No es su función.
+    a: No ayuda a encontrar procedimientos.
+    b: No hace falta contenido nuevo.
+    d: Condensaría un manual ya localizado; el problema es encontrarlo.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
-- id: D1-007
+- id: D1-019
   dominio: 1
   tarea: '1.1'
-  objetivo: 1.1.7
+  objetivo: 1.1.5
   tipo: multiple_choice
   dificultad: media
-  enunciado: Un modelo de precios falla porque la misma ciudad aparece escrita de cinco formas. ¿Qué característica de
-    calidad falla?
+  enunciado: Una gestoría recibe cada día cientos de correos con datos de altas de clientes y un empleado los copia a mano
+    en un formulario. ¿Qué capacidad de la IA generativa aprovecha mejor?
   opciones:
   - id: a
-    texto: Coherencia
+    texto: Descubrir
   - id: b
-    texto: Disponibilidad
+    texto: Crear
   - id: c
-    texto: Coste
+    texto: Resumir
   - id: d
-    texto: Relevancia
-  correctas:
-  - a
-  explicacion: El mismo dato se representa de formas distintas.
-  distractores:
-    b: Los datos sí están accesibles.
-    c: El problema no es lo que cuesta obtenerlos.
-    d: Los datos sí sirven para el problema.
-  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
-- id: D1-008
-  dominio: 1
-  tarea: '1.1'
-  objetivo: 1.1.8
-  tipo: multiple_choice
-  dificultad: baja
-  enunciado: ¿Qué conjunto de una clínica es un ejemplo de datos NO estructurados?
-  opciones:
-  - id: a
-    texto: La tabla de citas
-  - id: b
-    texto: El listado de facturas en una base relacional
-  - id: c
-    texto: El registro de existencias con códigos
-  - id: d
-    texto: Las radiografías y las notas dictadas
+    texto: Automatizar
   correctas:
   - d
-  explicacion: Carecen de una estructura predefinida.
+  explicacion: Convierte en automática una tarea que antes era manual.
   distractores:
-    a: Está organizada en filas y columnas.
-    b: Es estructurado.
-    c: Es estructurado.
+    a: No hay que encontrar información dispersa.
+    b: No se pide contenido nuevo.
+    c: No se necesita condensar los correos, sino pasar sus datos al formulario.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
-- id: D1-009
+- id: D1-020
   dominio: 1
   tarea: '1.1'
-  objetivo: 1.1.9
-  tipo: multiple_choice
-  dificultad: media
-  enunciado: Para entrenar un detector supervisado de defectos, ¿qué le falta a una carpeta con 10 000 fotos sin ninguna
-    marca?
-  opciones:
-  - id: a
-    texto: Pasarlas a una base relacional
-  - id: b
-    texto: Etiquetas que indiquen qué fotos muestran defectos
-  - id: c
-    texto: Comprimirlas
-  - id: d
-    texto: Convertirlas en texto
-  correctas:
-  - b
-  explicacion: El aprendizaje supervisado necesita datos etiquetados.
-  distractores:
-    a: Guardarlas así no añade la respuesta.
-    c: No aporta la respuesta.
-    d: No indica si hay defecto.
-  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
-- id: D1-010
-  dominio: 1
-  tarea: '1.2'
-  objetivo: 1.2.1
-  tipo: multiple_choice
-  dificultad: media
-  enunciado: Los datos de una cadena hotelera son correctos, pero están en un sistema al que el equipo de IA no puede
-    acceder. ¿Qué falla?
-  opciones:
-  - id: a
-    texto: La completitud
-  - id: b
-    texto: El etiquetado
-  - id: c
-    texto: La accesibilidad
-  - id: d
-    texto: La coherencia
-  correctas:
-  - c
-  explicacion: Los datos deben estar disponibles y en un formato utilizable.
-  distractores:
-    a: No se dice que falten datos.
-    b: No es el problema descrito.
-    d: No se dice que haya contradicciones.
-  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
-- id: D1-011
-  dominio: 1
-  tarea: '1.2'
-  objetivo: 1.2.2
+  objetivo: 1.1.5
   tipo: matching
   dificultad: media
-  enunciado: Empareja cada ejemplo con su tipo de datos.
+  enunciado: Una cadena de hoteles prioriza cuatro iniciativas. Asigna a cada una la capacidad de la IA generativa que aplica.
   prompts:
   - id: '1'
-    texto: Tabla de ventas por mes
+    texto: Responder solos a los cambios de fecha de reserva
   - id: '2'
-    texto: Vídeos de cámaras de tienda
+    texto: Condensar 5 000 reseñas en los tres temas principales
   - id: '3'
-    texto: Fotos con el nombre del producto asociado
+    texto: Redactar descripciones nuevas de cada habitación
+  - id: '4'
+    texto: Encontrar en los manuales la política de mascotas al instante
   opciones:
   - id: a
-    texto: No estructurados
+    texto: Resumir
   - id: b
-    texto: No estructurados y etiquetados
+    texto: Etiquetar
   - id: c
-    texto: Estructurados y sin filas
+    texto: Crear
   - id: d
-    texto: Estructurados
+    texto: Automatizar
+  - id: e
+    texto: Descubrir
   correctas:
   - - '1'
     - d
   - - '2'
     - a
   - - '3'
-    - b
-  explicacion: La estructura y el etiquetado son dos ejes independientes.
+    - c
+  - - '4'
+    - e
+  explicacion: 'Contenido nuevo: crear. Condensar: resumir. Encontrar en el momento justo: descubrir. Hacer sola una tarea
+    manual: automatizar.'
   distractores:
-    c: Los datos tabulares tienen filas; no describe ninguno de los ejemplos.
+    b: No es una de las cuatro capacidades de la guía de estudio.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
-- id: D1-012
+- id: D1-021
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.6
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una aseguradora tiene millones de fotos de siniestros, grabaciones de llamadas y correos que nunca ha analizado.
+    ¿Qué implicación de negocio tiene la IA generativa para estos datos?
+  opciones:
+  - id: a
+    texto: Permite aprovechar datos no estructurados de varios tipos, que antes había que revisar a mano
+  - id: b
+    texto: Solo aporta valor con los correos, porque es texto
+  - id: c
+    texto: Obliga a convertirlos todos a tablas antes de usarlos
+  - id: d
+    texto: Exige etiquetar cada foto antes de usarlas
+  correctas:
+  - a
+  explicacion: Los modelos multimodales trabajan con imágenes, audio y texto a la vez.
+  distractores:
+    b: Los modelos multimodales también usan fotos y audio.
+    c: Los modelos generativos trabajan directamente con texto, imágenes y audio.
+    d: Los modelos fundacionales se entrenan con datos sin etiquetar y pueden usarse sin etiquetarlos.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-022
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.6
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un fabricante quiere generar manuales en vídeo a partir de fotos de sus productos y de descripciones escritas.
+    ¿Qué afirmación describe bien el uso de los datos?
+  opciones:
+  - id: a
+    texto: Solo puede producir el mismo tipo de dato que recibe
+  - id: b
+    texto: Combina imágenes y texto como entrada para generar vídeo
+  - id: c
+    texto: Necesita datos tabulares
+  - id: d
+    texto: Solo puede usar texto como entrada
+  correctas:
+  - b
+  explicacion: La IA generativa puede usar varios tipos de datos como entrada y producir otro tipo como salida.
+  distractores:
+    a: Puede recibir texto e imagen y generar vídeo.
+    c: El caso no usa tablas.
+    d: Los modelos multimodales aceptan imágenes.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-023
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.6
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una empresa quiere usar los audios de su centro de atención para entrenar un asistente, pero contienen datos
+    personales de clientes. ¿Qué implicación de negocio debe considerar primero?
+  opciones:
+  - id: a
+    texto: La necesidad de pasar los audios a imágenes
+  - id: b
+    texto: El formato de audio, que la IA generativa no puede usar
+  - id: c
+    texto: 'La privacidad: tratar o anonimizar los datos personales antes de usarlos'
+  - id: d
+    texto: El color de la interfaz del asistente
+  correctas:
+  - c
+  explicacion: El tipo de dato aporta valor, pero también obligaciones de protección.
+  distractores:
+    a: No tiene sentido para el caso.
+    b: Los modelos multimodales sí trabajan con audio.
+    d: No es una implicación del tipo de datos.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-024
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.6
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Un comité revisa las afirmaciones de una presentación interna sobre qué datos puede usar la IA generativa de
+    la empresa. ¿Qué DOS afirmaciones son correctas? (Elige dos.)
+  opciones:
+  - id: a
+    texto: Las grabaciones de audio no se consideran datos
+  - id: b
+    texto: Los datos pueden ser números, fechas, textos, imágenes o sonidos
+  - id: c
+    texto: Un modelo solo puede generar el mismo tipo de dato que recibe
+  - id: d
+    texto: Los modelos multimodales procesan texto, imágenes y código a la vez
+  - id: e
+    texto: La IA generativa solo funciona con datos estructurados
+  correctas:
+  - b
+  - d
+  explicacion: Es la definición amplia de dato de la guía. Así los describe la guía de estudio.
+  distractores:
+    a: Lo son, y no estructurados.
+    c: Puede generar vídeo a partir de texto, por ejemplo.
+    e: Aprovecha sobre todo datos no estructurados.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-025
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.7
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un modelo de recomendación se entrena con compras en las que la talla aparece como «M», «m» y «Mediana». ¿Qué
+    característica de calidad falla?
+  opciones:
+  - id: a
+    texto: La disponibilidad
+  - id: b
+    texto: La relevancia
+  - id: c
+    texto: El coste
+  - id: d
+    texto: La coherencia
+  correctas:
+  - d
+  explicacion: El mismo dato se representa de formas distintas y el modelo lo trata como valores diferentes.
+  distractores:
+    a: Los datos están accesibles; el problema es cómo están escritos.
+    b: La talla es relevante para recomendar.
+    c: No hay un problema de coste de obtención.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-026
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.7
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un banco tiene datos de clientes excelentes, pero están en un sistema antiguo y el equipo de IA tarda meses en
+    conseguir permisos para usarlos. ¿Qué problema describe?
+  opciones:
+  - id: a
+    texto: 'De accesibilidad: los datos no están disponibles cuando se necesitan'
+  - id: b
+    texto: De completitud
+  - id: c
+    texto: De sesgo
+  - id: d
+    texto: De coherencia
+  correctas:
+  - a
+  explicacion: Datos de calidad que no se pueden usar a tiempo no sirven para el proyecto.
+  distractores:
+    b: No faltan datos; falta el acceso.
+    c: No se describe un trato desigual entre grupos.
+    d: No se dice que estén escritos de formas distintas.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-027
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.7
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un modelo de concesión de becas se entrena solo con solicitudes de las tres últimas convocatorias de una única
+    región, y se usará en todo el país. ¿Qué característica de calidad falla?
+  opciones:
+  - id: a
+    texto: El formato
+  - id: b
+    texto: La completitud
+  - id: c
+    texto: La coherencia
+  - id: d
+    texto: La disponibilidad
+  correctas:
+  - b
+  explicacion: 'Faltan casos de otras regiones: el modelo no aprenderá de ellos.'
+  distractores:
+    a: Los datos pueden estar en el formato correcto y seguir siendo incompletos.
+    c: No hay un problema de formato entre registros.
+    d: Se puede acceder a ellos; el problema es que no cubren todo el país.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-028
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.7
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Etiquetar a mano las 2 millones de imágenes de un archivo costaría más que el beneficio esperado del proyecto.
+    ¿Qué característica de la accesibilidad de los datos se ve afectada?
+  opciones:
+  - id: a
+    texto: La relevancia
+  - id: b
+    texto: La exactitud
+  - id: c
+    texto: El coste
+  - id: d
+    texto: La coherencia
+  correctas:
+  - c
+  explicacion: Obtener o preparar los datos sale más caro de lo que compensa.
+  distractores:
+    a: Las imágenes pueden ser relevantes.
+    b: No se dice que contengan errores.
+    d: No se describe un problema de representación.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-029
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.8
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Una cadena de tiendas analiza su tabla de ventas, con columnas de fecha, tienda, producto e importe. ¿De qué
+    tipo de datos se trata?
+  opciones:
+  - id: a
+    texto: No etiquetados
+  - id: b
+    texto: Multimodales
+  - id: c
+    texto: No estructurados
+  - id: d
+    texto: Estructurados
+  correctas:
+  - d
+  explicacion: Están organizados en filas y columnas con un significado fijo, fáciles de buscar.
+  distractores:
+    a: Es otra clasificación, independiente de la estructura.
+    b: Solo hay datos tabulares.
+    c: Lo serían correos, fotos o grabaciones.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-030
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.8
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un ayuntamiento quiere analizar las quejas que recibe por correo electrónico y las fotos que adjuntan los vecinos.
+    ¿Cómo se clasifican estos datos?
+  opciones:
+  - id: a
+    texto: No estructurados
+  - id: b
+    texto: Tabulares
+  - id: c
+    texto: Estructurados, porque el correo tiene remitente y fecha
+  - id: d
+    texto: Etiquetados
+  correctas:
+  - a
+  explicacion: El cuerpo del correo es texto libre y las fotos no tienen estructura predefinida.
+  distractores:
+    b: No están en filas y columnas.
+    c: Esos metadatos tienen algo de estructura, pero el contenido es libre.
+    d: Es una clasificación distinta y nada indica que lleven etiquetas.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-031
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.8
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Una aseguradora quiere saber qué fuentes debe procesar con técnicas de análisis más sofisticadas. ¿Qué DOS de
+    estos datos son no estructurados? (Elige dos.)
+  opciones:
+  - id: a
+    texto: La tabla de pólizas con número, fecha y prima
+  - id: b
+    texto: Los informes de los peritos escritos en texto libre
+  - id: c
+    texto: La hoja de cálculo de comisiones por agente
+  - id: d
+    texto: Las grabaciones de las llamadas de siniestros
+  - id: e
+    texto: El registro de pagos en una base de datos relacional
+  correctas:
+  - b
+  - d
+  explicacion: El texto libre exige técnicas de análisis más sofisticadas. El audio no tiene estructura predefinida.
+  distractores:
+    a: 'Está en filas y columnas: estructurada.'
+    c: Es estructurada.
+    e: Es estructurado.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-032
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.8
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una empresa tiene los movimientos de cuenta en una base de datos y las reclamaciones de los clientes en PDF.
+    Quiere saber dónde aporta MÁS la IA generativa respecto a lo que ya hace. ¿Qué responde?
+  opciones:
+  - id: a
+    texto: En ninguno, porque los PDF deben pasarse antes a tablas
+  - id: b
+    texto: En las reclamaciones en PDF, porque son no estructuradas y antes había que leerlas a mano
+  - id: c
+    texto: En los movimientos, porque ya están etiquetados
+  - id: d
+    texto: En los movimientos, porque los datos estructurados son los únicos que entiende
+  correctas:
+  - b
+  explicacion: La IA generativa destaca al aprovechar datos no estructurados.
+  distractores:
+    a: Los modelos procesan el texto directamente.
+    c: La etiqueta no es lo que determina el valor aquí.
+    d: Entiende también los no estructurados, y ahí aporta más.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-033
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.9
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Una fábrica tiene 20 000 fotos de piezas, cada una marcada como «correcta» o «defectuosa». ¿Qué tipo de datos
+    son?
+  opciones:
+  - id: a
+    texto: Datos estructurados
+  - id: b
+    texto: Datos de terceros
+  - id: c
+    texto: Datos etiquetados
+  - id: d
+    texto: Datos no etiquetados
+  correctas:
+  - c
+  explicacion: Cada foto lleva una marca asociada que indica su clase.
+  distractores:
+    a: Las fotos no tienen estructura de tabla.
+    b: No se dice que vengan de otra organización.
+    d: Lo serían si las fotos no llevaran marca.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-034
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.9
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo quiere entrenar un clasificador de correos «urgente / no urgente», pero sus 100 000 correos no llevan
+    esa marca. ¿Qué implica?
+  opciones:
+  - id: a
+    texto: Debe usar aprendizaje por refuerzo
+  - id: b
+    texto: Puede entrenar el clasificador supervisado sin etiquetas
+  - id: c
+    texto: Debe convertir los correos en datos estructurados primero
+  - id: d
+    texto: Tendrá que etiquetar una parte de los correos, con el coste en tiempo y dinero que supone
+  correctas:
+  - d
+  explicacion: Un clasificador supervisado necesita ejemplos etiquetados.
+  distractores:
+    a: No resuelve la falta de etiquetas para clasificar.
+    b: El aprendizaje supervisado necesita etiquetas.
+    c: La estructura no sustituye a la etiqueta.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-035
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.9
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un directivo pregunta por qué los modelos fundacionales entienden tantos temas sin que nadie haya etiquetado
+    sus datos. ¿Con qué datos se entrenan sobre todo, según la guía de estudio?
+  opciones:
+  - id: a
+    texto: Con enormes cantidades de datos sin etiquetar
+  - id: b
+    texto: Solo con datos estructurados de bases relacionales
+  - id: c
+    texto: Solo con datos etiquetados a mano
+  - id: d
+    texto: Con datos de una única tarea
+  correctas:
+  - a
+  explicacion: Les permite desarrollar una comprensión amplia sin el coste de etiquetar.
+  distractores:
+    b: Usan sobre todo datos no estructurados, como texto e imágenes.
+    c: Sería inviable a esa escala.
+    d: Se entrenan con datos diversos para adaptarse a muchas tareas.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-036
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.9
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una clínica tiene radiografías con el diagnóstico anotado por un médico y otras miles sin anotar. ¿Qué afirmación
+    es correcta?
+  opciones:
+  - id: a
+    texto: Las no anotadas no sirven para el aprendizaje automático
+  - id: b
+    texto: Las anotadas son no estructuradas y etiquetadas; las otras, no estructuradas y sin etiquetar
+  - id: c
+    texto: Las anotadas pasan a ser datos estructurados
+  - id: d
+    texto: Ambos grupos son datos etiquetados porque son médicos
+  correctas:
+  - b
+  explicacion: Estructura y etiqueta son ejes independientes.
+  distractores:
+    a: Sirven para el no supervisado y para entrenar modelos fundacionales.
+    c: Una etiqueta no convierte una imagen en una tabla.
+    d: Solo las que llevan el diagnóstico están etiquetadas.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-037
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un asistente de viajes se entrena con información de destinos en la que se mezclaron folletos de recetas de cocina.
+    ¿Qué característica de calidad falla?
+  opciones:
+  - id: a
+    texto: La disponibilidad
+  - id: b
+    texto: El formato
+  - id: c
+    texto: La relevancia
+  - id: d
+    texto: La coherencia
+  correctas:
+  - c
+  explicacion: Los datos no sirven para el problema y el modelo aprende patrones que no importan.
+  distractores:
+    a: Los datos están accesibles.
+    b: Pueden tener el formato correcto y no ser relevantes.
+    d: No se trata de formas distintas del mismo dato.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-038
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Los datos de un proyecto están en cientos de PDF escaneados y el modelo necesita texto. ¿Qué aspecto de la accesibilidad
+    hay que resolver?
+  opciones:
+  - id: a
+    texto: El sesgo
+  - id: b
+    texto: La completitud
+  - id: c
+    texto: La relevancia
+  - id: d
+    texto: El formato
+  correctas:
+  - d
+  explicacion: Los datos deben estar en una forma utilizable; hay que extraer el texto antes de usarlos.
+  distractores:
+    a: No hay un trato desigual entre grupos.
+    b: No se dice que falten datos.
+    c: Los PDF pueden ser relevantes.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-039
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: 'Una directora pregunta qué prefiere el equipo: datos perfectos a los que solo tendrá acceso dentro de un año,
+    o datos con errores disponibles hoy. ¿Qué respuesta es la adecuada?'
+  opciones:
+  - id: a
+    texto: 'Ninguna sirve sola: hacen falta datos de calidad y accesibles, así que hay que corregir los errores o acelerar
+      el acceso'
+  - id: b
+    texto: Los datos perfectos, aunque el proyecto espere un año
+  - id: c
+    texto: Los datos con errores, porque el modelo los corregirá
+  - id: d
+    texto: Da igual, la calidad no influye en los modelos generativos
+  correctas:
+  - a
+  explicacion: Un dato de calidad inaccesible no sirve; uno accesible y erróneo hace daño.
+  distractores:
+    b: Sin acceso, el proyecto no avanza.
+    c: El modelo aprende de los errores, no los corrige.
+    d: La calidad de los datos influye directamente en las salidas.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-040
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.1
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Antes de aprobar un proyecto, la responsable de datos comprueba si los datos del equipo son accesibles, no solo
+    de calidad. ¿Qué DOS características debe verificar? (Elige dos.)
+  opciones:
+  - id: a
+    texto: Son coherentes
+  - id: b
+    texto: Son relevantes
+  - id: c
+    texto: Están disponibles cuando se necesitan
+  - id: d
+    texto: Son exactos
+  - id: e
+    texto: Tienen el formato adecuado para usarse
+  correctas:
+  - c
+  - e
+  explicacion: La disponibilidad es parte de la accesibilidad. Deben estar en una forma utilizable.
+  distractores:
+    a: Es una característica de calidad.
+    b: Es una característica de calidad.
+    d: Es una característica de calidad.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-041
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.2
+  tipo: matching
+  dificultad: alta
+  enunciado: Un hospital inventaría sus datos antes de un proyecto de IA. Clasifica cada fuente según su estructura y según
+    si está etiquetada.
+  prompts:
+  - id: '1'
+    texto: Tabla de citas con paciente, fecha y médico
+  - id: '2'
+    texto: Notas de evolución escritas a mano por los médicos
+  - id: '3'
+    texto: Resonancias con el diagnóstico anotado por un radiólogo
+  opciones:
+  - id: a
+    texto: Estructurado y sin etiquetar para el proyecto
+  - id: b
+    texto: No estructurado y sin etiquetar
+  - id: c
+    texto: No estructurado y etiquetado
+  - id: d
+    texto: Estructurado y etiquetado por ser médico
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: 'Las tablas con columnas fijas son estructuradas; el texto libre y las imágenes, no estructurados. La etiqueta
+    es otro eje: solo las resonancias llevan la marca del diagnóstico.'
+  distractores:
+    d: Que el dato sea médico no lo hace ni estructurado ni etiquetado.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-042
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una empresa quiere buscar rápidamente todos los pedidos de más de 1 000 € de marzo. ¿Qué tipo de datos facilita
+    esa búsqueda?
+  opciones:
+  - id: a
+    texto: No estructurados
+  - id: b
+    texto: Estructurados
+  - id: c
+    texto: Datos del mundo
+  - id: d
+    texto: No etiquetados
+  correctas:
+  - b
+  explicacion: Están organizados y son fáciles de buscar, por ejemplo con una consulta a la base de datos.
+  distractores:
+    a: Exigirían técnicas de análisis más sofisticadas.
+    c: Es un tipo de fuente de grounding, no de estructura.
+    d: Es otra clasificación.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-043
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una tienda en línea quiere empezar su proyecto de IA generativa por la fuente de datos no estructurados que hoy
+    no aprovecha. ¿Cuál es?
+  opciones:
+  - id: a
+    texto: El registro de pagos con fecha e importe
+  - id: b
+    texto: El inventario con referencia, talla y existencias
+  - id: c
+    texto: Las reseñas de los clientes en texto libre
+  - id: d
+    texto: La tabla de precios por producto
+  correctas:
+  - c
+  explicacion: No tienen estructura predefinida.
+  distractores:
+    a: Es estructurado.
+    b: 'Es una tabla: estructurado.'
+    d: Es estructurada.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-044
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo dice que sus correos son datos estructurados porque cada uno tiene remitente, fecha y asunto. ¿Qué
+    matiz es correcto?
+  opciones:
+  - id: a
+    texto: Solo son no estructurados si llevan imágenes
+  - id: b
+    texto: 'Tiene razón: un dato con fecha ya es estructurado'
+  - id: c
+    texto: Los correos son datos etiquetados, no estructurados ni no estructurados
+  - id: d
+    texto: Los metadatos tienen estructura, pero el cuerpo del correo es texto libre y se trata como no estructurado
+  correctas:
+  - d
+  explicacion: Lo que aporta valor (el contenido) no tiene estructura predefinida.
+  distractores:
+    a: El texto libre ya es no estructurado.
+    b: Tener un campo de fecha no hace estructurado el contenido.
+    c: Son clasificaciones independientes.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-045
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una plataforma de música tiene millones de canciones sin clasificar y quiere agruparlas por estilo sin definir
+    los estilos antes. ¿Qué tipo de datos y de aprendizaje encajan?
+  opciones:
+  - id: a
+    texto: Datos sin etiquetar y aprendizaje no supervisado
+  - id: b
+    texto: Datos etiquetados y aprendizaje supervisado
+  - id: c
+    texto: Datos etiquetados y aprendizaje por refuerzo
+  - id: d
+    texto: Datos estructurados y reglas fijas
+  correctas:
+  - a
+  explicacion: No hay marcas y se buscan grupos naturales.
+  distractores:
+    b: No hay etiquetas de estilo.
+    c: Ni hay etiquetas ni se aprenden decisiones.
+    d: Las canciones no son datos estructurados y no se definen reglas.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-046
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo de comercio electrónico revisa qué fuentes tiene para entrenar un clasificador supervisado. ¿Qué fuente
+    corresponde a datos etiquetados según la guía de estudio?
+  opciones:
+  - id: a
+    texto: Un flujo continuo de lecturas de un sensor sin anotar
+  - id: b
+    texto: Fotos de productos con el nombre del producto asociado
+  - id: c
+    texto: Grabaciones de audio sin clasificar
+  - id: d
+    texto: Fotos desordenadas de un evento
+  correctas:
+  - b
+  explicacion: 'Llevan una marca: un nombre, un tipo o un número.'
+  distractores:
+    a: No llevan marca.
+    c: Son el ejemplo de datos sin etiquetar de la guía.
+    d: No llevan marca.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-047
   dominio: 1
   tarea: '1.2'
   objetivo: 1.2.3
   tipo: multiple_choice
   dificultad: alta
-  enunciado: Una empresa tiene millones de llamadas grabadas sin clasificar y poco presupuesto para revisarlas a mano.
-    ¿Qué implicación es correcta?
+  enunciado: Un proyecto necesita 50 000 imágenes etiquetadas para un modelo supervisado, pero solo tiene 2 000. ¿Qué implicación
+    de negocio tiene?
   opciones:
   - id: a
-    texto: Puede usarlas sin etiquetar para buscar patrones, y etiquetar solo una parte si necesita un modelo supervisado
+    texto: 'Ninguna: los datos sin etiquetar sirven igual para el modelo supervisado'
   - id: b
-    texto: Debe borrarlas, porque sin etiquetas no sirven
+    texto: El proyecto debe usar datos estructurados en su lugar
   - id: c
-    texto: Son datos estructurados
+    texto: Hay que invertir tiempo y dinero en etiquetar o replantear el enfoque
   - id: d
-    texto: Ya sirven para un modelo supervisado
+    texto: Basta con subir la temperatura del modelo
   correctas:
-  - a
-  explicacion: Etiquetar cuesta; conviene hacerlo donde aporte.
+  - c
+  explicacion: Etiquetar cuesta, y ese coste debe entrar en el plan del proyecto.
   distractores:
-    b: Sirven para aprendizaje no supervisado.
-    c: El audio es no estructurado.
-    d: Falta la etiqueta.
+    a: El aprendizaje supervisado necesita etiquetas.
+    b: La estructura no sustituye a la etiqueta.
+    d: Es un parámetro de generación, no resuelve la falta de etiquetas.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
-- id: D1-013
+- id: D1-048
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.3
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Una empresa tiene 5 millones de documentos internos sin ninguna marca y pregunta para qué le sirven. ¿Qué DOS
+    usos son típicos de los datos sin etiquetar? (Elige dos.)
+  opciones:
+  - id: a
+    texto: Entrenar un clasificador supervisado sin más
+  - id: b
+    texto: Medir el acierto de un modelo frente a la respuesta correcta
+  - id: c
+    texto: Aprendizaje no supervisado para encontrar grupos
+  - id: d
+    texto: Sustituir a las etiquetas en un modelo de predicción de precios
+  - id: e
+    texto: Entrenar modelos fundacionales
+  correctas:
+  - c
+  - e
+  explicacion: Busca patrones sin marcas. Se entrenan con enormes cantidades de datos sin etiquetar.
+  distractores:
+    a: Necesita etiquetas.
+    b: Para medir el acierto hacen falta las respuestas correctas.
+    d: La predicción supervisada necesita el precio como etiqueta.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-049
   dominio: 1
   tarea: '1.3'
   objetivo: 1.3.1
   tipo: multiple_choice
-  dificultad: baja
-  enunciado: ¿En qué capa está la decisión de usar TPU o GPU?
+  dificultad: media
+  enunciado: Una empresa quiere reducir el tiempo y el coste de entrenar sus modelos sin comprar servidores. ¿Sobre qué capa
+    del panorama de la IA generativa debe actuar?
   opciones:
   - id: a
-    texto: Aplicaciones
+    texto: Modelos
   - id: b
     texto: Agentes
   - id: c
-    texto: Modelos
+    texto: Aplicaciones
   - id: d
     texto: Infraestructura
   correctas:
   - d
-  explicacion: Reúne el hardware y el software básico.
+  explicacion: Aporta los recursos de cómputo (servidores, GPU y TPU); alquilarlos en la nube evita comprar equipos.
   distractores:
-    a: Es la capa que usa la persona.
-    b: Persiguen objetivos con herramientas.
-    c: Son los algoritmos entrenados.
+    a: Son los algoritmos entrenados, no los recursos para entrenarlos.
+    b: Persiguen objetivos con herramientas; no aportan cómputo.
+    c: Es la capa que usa la persona; no reduce el coste de entrenar.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
-- id: D1-014
+- id: D1-050
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El director financiero pide un desglose de lo que se paga en la capa de infraestructura de su proyecto de IA
+    generativa. ¿Qué incluye esa capa según la guía de estudio?
+  opciones:
+  - id: a
+    texto: El hardware (servidores, GPU y TPU) y el software necesario para guardar y ejecutar modelos y datos
+  - id: b
+    texto: Las API y las herramientas de despliegue de modelos
+  - id: c
+    texto: La interfaz que usa la persona
+  - id: d
+    texto: Los algoritmos entrenados
+  correctas:
+  - a
+  explicacion: Es la definición de la guía de estudio.
+  distractores:
+    b: Eso es la capa de plataforma.
+    c: Eso es la capa de aplicaciones.
+    d: Eso es la capa de modelos.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-051
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un comité discute qué capa determina sobre todo la velocidad y la escala con la que se puede entrenar y servir
+    un modelo. ¿Cuál es?
+  opciones:
+  - id: a
+    texto: Agentes
+  - id: b
+    texto: Infraestructura
+  - id: c
+    texto: Aplicaciones
+  - id: d
+    texto: Plataforma
+  correctas:
+  - b
+  explicacion: Su capacidad de cómputo marca coste, escala y velocidad.
+  distractores:
+    a: Usan la capacidad, no la aportan.
+    c: No determina la capacidad de cómputo.
+    d: Simplifica el uso de la infraestructura, pero no la sustituye.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-052
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una startup entrena un modelo durante una semana con aceleradores alquilados por horas y después los libera.
+    ¿Qué ventaja de negocio de la capa de infraestructura en la nube aprovecha?
+  opciones:
+  - id: a
+    texto: Que el modelo ya no necesite gestión
+  - id: b
+    texto: Que no necesite datos de entrenamiento
+  - id: c
+    texto: Escalar el cómputo sin comprar equipos
+  - id: d
+    texto: Que el modelo sea más preciso por estar en la nube
+  correctas:
+  - c
+  explicacion: Paga solo por lo que usa y evita la inversión en hardware.
+  distractores:
+    a: La gestión del modelo sigue siendo necesaria.
+    b: Los datos siguen siendo necesarios.
+    d: La ubicación no mejora la precisión por sí misma.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-053
   dominio: 1
   tarea: '1.3'
   objetivo: 1.3.2
   tipo: multiple_choice
   dificultad: media
-  enunciado: Un directivo compara la calidad de respuesta de Gemini y de un modelo abierto. ¿Qué capa está evaluando?
+  enunciado: Un comité quiere mejorar la calidad de las respuestas de su asistente, que ya funciona bien en infraestructura
+    y plataforma. ¿Qué capa es la que más influye en esa calidad?
   opciones:
   - id: a
-    texto: Infraestructura
-  - id: b
-    texto: Modelos
-  - id: c
-    texto: Plataformas
-  - id: d
     texto: Aplicaciones
+  - id: b
+    texto: Infraestructura
+  - id: c
+    texto: Plataforma
+  - id: d
+    texto: Modelos
+  correctas:
+  - d
+  explicacion: Son los algoritmos entrenados que generan el contenido; su capacidad marca la calidad.
+  distractores:
+    a: Es la interfaz; no genera el contenido.
+    b: Afecta a la velocidad y al coste, no tanto a la calidad de la respuesta.
+    c: Facilita el despliegue, pero no genera las respuestas.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-054
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En una formación interna, un empleado debe explicar a su equipo qué es la capa de modelos del panorama de la
+    IA generativa. ¿Qué descripción es la correcta según la guía de estudio?
+  opciones:
+  - id: a
+    texto: Un algoritmo complejo entrenado con grandes cantidades de datos que aprende patrones para generar contenido, traducir
+      o responder
+  - id: b
+    texto: Las API y la gestión de datos
+  - id: c
+    texto: La parte que ve el usuario
+  - id: d
+    texto: El software que persigue un objetivo con herramientas
+  correctas:
+  - a
+  explicacion: Es la definición de la guía.
+  distractores:
+    b: Eso es la plataforma.
+    c: Eso es la aplicación.
+    d: Eso es un agente.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-055
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una empresa duda entre cambiar de modelo o cambiar de aplicación porque sus usuarios reciben respuestas imprecisas,
+    aunque la interfaz les gusta. ¿Qué capa conviene revisar primero?
+  opciones:
+  - id: a
+    texto: La de aplicaciones
+  - id: b
+    texto: La de modelos
+  - id: c
+    texto: La de agentes
+  - id: d
+    texto: La de infraestructura
   correctas:
   - b
-  explicacion: Compara los algoritmos entrenados.
+  explicacion: La imprecisión nace del modelo que genera el contenido; la interfaz no es el problema.
   distractores:
-    a: Trata del hardware.
-    c: Trata de las herramientas para construir y desplegar.
-    d: Trata del producto final.
+    a: La interfaz gusta y no genera el contenido.
+    c: No se describe que haga falta actuar con herramientas.
+    d: Más cómputo no corrige la imprecisión.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
-- id: D1-015
+- id: D1-056
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un comité de IA reparte las decisiones pendientes del proyecto entre sus responsables. ¿Qué decisión corresponde
+    a la capa de modelos?
+  opciones:
+  - id: a
+    texto: Elegir qué herramientas puede usar un agente
+  - id: b
+    texto: Elegir el diseño de la pantalla de la aplicación
+  - id: c
+    texto: Elegir entre Gemini y un modelo abierto para un asistente
+  - id: d
+    texto: Elegir entre GPU y TPU para entrenar
+  correctas:
+  - c
+  explicacion: Es elegir el algoritmo entrenado que generará el contenido.
+  distractores:
+    a: Es la capa de agentes.
+    b: Es la capa de aplicaciones.
+    d: Es una decisión de infraestructura.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-057
   dominio: 1
   tarea: '1.3'
   objetivo: 1.3.3
   tipo: multiple_choice
   dificultad: media
-  enunciado: ¿Qué capa ofrece API, gestión de datos y despliegue para que los equipos no gestionen la infraestructura?
+  enunciado: Un equipo quiere construir, desplegar y gobernar sus soluciones de IA sin preocuparse de gestionar servidores.
+    ¿Qué capa le da eso?
   opciones:
   - id: a
     texto: Aplicaciones
   - id: b
-    texto: Modelos
-  - id: c
-    texto: Plataformas
-  - id: d
     texto: Infraestructura
+  - id: c
+    texto: Modelos
+  - id: d
+    texto: Plataformas
+  correctas:
+  - d
+  explicacion: Ofrecen API, gestión de datos y despliegue, y ocultan la complejidad de la infraestructura.
+  distractores:
+    a: Son para el usuario final, no para construir.
+    b: Es justo lo que no quiere gestionar.
+    c: Son los algoritmos, no las herramientas para desplegarlos.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-058
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un arquitecto explica a la dirección por qué necesitan una plataforma además de los modelos y los agentes. ¿Qué
+    papel tiene la capa de plataforma, según la guía de estudio?
+  opciones:
+  - id: a
+    texto: Hace de puente entre ellos y simplifica la gestión de la infraestructura
+  - id: b
+    texto: Genera el contenido que ve el usuario
+  - id: c
+    texto: Aporta los chips para entrenar
+  - id: d
+    texto: Sustituye a los modelos
+  correctas:
+  - a
+  explicacion: Ofrece API, datos y despliegue para conectar modelos y agentes.
+  distractores:
+    b: Lo generan los modelos y lo muestra la aplicación.
+    c: Eso es la infraestructura.
+    d: Los usa, no los sustituye.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-059
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una consultora presenta a un cliente la oferta de Google Cloud por capas. ¿Qué producto pondría como ejemplo
+    de la capa de plataforma?
+  opciones:
+  - id: a
+    texto: Gemma
+  - id: b
+    texto: Gemini Enterprise Agent Platform
+  - id: c
+    texto: Las TPU
+  - id: d
+    texto: Gemini en Gmail
+  correctas:
+  - b
+  explicacion: Ofrece modelos, API, datos y herramientas para construir, desplegar y gestionar.
+  distractores:
+    a: Es una familia de modelos.
+    c: Son infraestructura.
+    d: Es una aplicación.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-060
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una empresa con poco personal técnico quiere pasar de un prototipo a producción con control de acceso y gobierno.
+    ¿Qué capa le aporta MÁS valor?
+  opciones:
+  - id: a
+    texto: La de modelos
+  - id: b
+    texto: La de infraestructura
+  - id: c
+    texto: La de plataforma
+  - id: d
+    texto: La de aplicaciones
   correctas:
   - c
-  explicacion: Hace de puente y simplifica la infraestructura.
+  explicacion: Acelera la construcción y aporta control y gobierno sin gestionar infraestructura.
   distractores:
-    a: Son lo que usa la persona.
-    b: No ofrecen despliegue por sí mismos.
-    d: Es lo que la plataforma simplifica.
+    a: Cambiar de modelo no aporta gobierno.
+    b: Gestionarla exige más personal técnico.
+    d: Usa la solución, pero no la gobierna.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
-- id: D1-016
+- id: D1-061
   dominio: 1
   tarea: '1.3'
   objetivo: 1.3.4
   tipo: multiple_choice
   dificultad: media
-  enunciado: Un software recibe el objetivo de organizar un viaje, consulta vuelos y reserva. ¿Qué capa representa?
+  enunciado: Una aerolínea quiere un sistema que, cuando un cliente pide cambiar su vuelo, consulte la disponibilidad, haga
+    el cambio y le envíe la nueva tarjeta de embarque. ¿Qué capa del panorama aporta esa capacidad?
   opciones:
   - id: a
-    texto: Agentes
+    texto: Aplicaciones
   - id: b
     texto: Infraestructura
   - id: c
     texto: Modelos
   - id: d
-    texto: Plataformas
+    texto: Agentes
+  correctas:
+  - d
+  explicacion: Persiguen un objetivo usando herramientas para actuar en varios pasos.
+  distractores:
+    a: Es la interfaz; la capacidad de actuar viene del agente.
+    b: Aporta cómputo, no acciones.
+    c: Generan texto, pero no actúan solos sobre los sistemas.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-062
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.4
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un proveedor ofrece a una cadena de hoteles «un agente» y el comité quiere comprobar que lo es. ¿Cómo define
+    la guía de estudio un agente en el panorama de la IA generativa?
+  opciones:
+  - id: a
+    texto: Software que aprende a conseguir un objetivo de la mejor manera a partir de sus entradas y sus herramientas
+  - id: b
+    texto: Un chip diseñado para el aprendizaje automático
+  - id: c
+    texto: El catálogo de modelos de una plataforma
+  - id: d
+    texto: La parte de la IA que ve el usuario
   correctas:
   - a
-  explicacion: Persigue un objetivo usando herramientas.
+  explicacion: Es la definición de la capa de agentes.
   distractores:
-    b: Es hardware y software básico.
-    c: El modelo es una parte del agente.
-    d: Es donde se construye, no lo que actúa.
+    b: Eso es una TPU.
+    c: Eso es Model Garden.
+    d: Eso es la aplicación.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
-- id: D1-017
+- id: D1-063
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.4
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un directivo dice que su chat de preguntas frecuentes, que solo responde con texto, ya es un agente. ¿Qué le
+    falta para serlo?
+  opciones:
+  - id: a
+    texto: Tener una interfaz móvil
+  - id: b
+    texto: Perseguir un objetivo y usar herramientas para actuar
+  - id: c
+    texto: Usar un modelo más grande
+  - id: d
+    texto: Ejecutarse en TPU
+  correctas:
+  - b
+  explicacion: Un agente observa y actúa; responder texto sin herramientas no basta.
+  distractores:
+    a: La interfaz es la capa de aplicaciones.
+    c: El tamaño no convierte un chat en agente.
+    d: La infraestructura no define a un agente.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-064
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.4
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: La dirección de una aseguradora pregunta qué ganaría invirtiendo en la capa de agentes y no solo en un chat.
+    ¿Qué implicación de negocio tiene esa capa?
+  opciones:
+  - id: a
+    texto: Reduce el coste del hardware
+  - id: b
+    texto: Mejora el diseño de la pantalla
+  - id: c
+    texto: Permite automatizar procesos completos, no solo responder
+  - id: d
+    texto: Sustituye a la plataforma
+  correctas:
+  - c
+  explicacion: Los agentes actúan en varios pasos con herramientas.
+  distractores:
+    a: Es la infraestructura.
+    b: Es la aplicación.
+    d: Se apoya en ella.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-065
   dominio: 1
   tarea: '1.3'
   objetivo: 1.3.5
   tipo: multiple_choice
-  dificultad: baja
-  enunciado: ¿Qué capa percibe directamente la clientela de una empresa?
+  dificultad: media
+  enunciado: Un comercial redacta un correo con ayuda de Gemini dentro de Gmail. ¿En qué capa del panorama está interactuando?
   opciones:
   - id: a
-    texto: Modelos
+    texto: Plataforma
   - id: b
-    texto: Plataformas
+    texto: Modelos
   - id: c
     texto: Infraestructura
   - id: d
     texto: Aplicaciones
   correctas:
   - d
-  explicacion: Es la parte visible con la que interactúa.
+  explicacion: Es la parte orientada al usuario, que le permite aprovechar la IA.
   distractores:
-    a: Están detrás de la aplicación.
-    b: Las usan los equipos que construyen.
-    c: Está oculta para la clientela.
+    a: No está construyendo ni desplegando.
+    b: Usa el modelo a través de la aplicación, no directamente.
+    c: No interactúa con servidores ni chips.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
-- id: D1-018
+- id: D1-066
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.5
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una empresa ha invertido en infraestructura y modelos, pero la plantilla aún no nota ninguna mejora. ¿Por qué
+    la capa de aplicaciones es donde se percibe el valor?
+  opciones:
+  - id: a
+    texto: Porque es la que usan las personas en su trabajo
+  - id: b
+    texto: Porque es la que entrena los modelos
+  - id: c
+    texto: Porque aporta los chips
+  - id: d
+    texto: Porque define las herramientas de los agentes
+  correctas:
+  - a
+  explicacion: El valor se nota cuando la IA llega al usuario.
+  distractores:
+    b: Entrenar es tarea de la plataforma y la infraestructura.
+    c: Eso es la infraestructura.
+    d: Eso es la capa de agentes.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-067
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.5
+  tipo: matching
+  dificultad: alta
+  enunciado: Una empresa describe su solución de IA. Asigna cada pieza a su capa.
+  prompts:
+  - id: '1'
+    texto: La aplicación de chat que usan los empleados
+  - id: '2'
+    texto: Agent Platform
+  - id: '3'
+    texto: Las TPU donde se ejecuta el modelo
+  - id: '4'
+    texto: Gemini
+  - id: '5'
+    texto: El asistente que reserva salas por su cuenta
+  opciones:
+  - id: a
+    texto: Datos etiquetados
+  - id: b
+    texto: Plataformas
+  - id: c
+    texto: Aplicaciones
+  - id: d
+    texto: Agentes
+  - id: e
+    texto: Infraestructura
+  - id: f
+    texto: Modelos
+  correctas:
+  - - '1'
+    - c
+  - - '2'
+    - b
+  - - '3'
+    - e
+  - - '4'
+    - f
+  - - '5'
+    - d
+  explicacion: 'Chips: infraestructura. Algoritmo entrenado: modelo. API y despliegue: plataforma. Actuar con herramientas:
+    agente. Lo que usa la persona: aplicación.'
+  distractores:
+    a: Es un tipo de datos, no una capa.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-068
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.5
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: 'Un empleado dice: «uso Gemini todos los días». Usa la aplicación Gemini en su móvil. ¿Qué matiz es correcto?'
+  opciones:
+  - id: a
+    texto: Usa Gemma
+  - id: b
+    texto: Usa la aplicación Gemini, que a su vez usa modelos Gemini
+  - id: c
+    texto: Usa directamente la infraestructura de Google
+  - id: d
+    texto: Está desplegando un modelo
+  correctas:
+  - b
+  explicacion: Gemini da nombre a la aplicación (capa de aplicaciones) y a la familia de modelos (capa de modelos).
+  distractores:
+    a: Gemma es otra familia de modelos.
+    c: Interactúa con una aplicación.
+    d: No despliega nada.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-069
   dominio: 1
   tarea: '1.4'
   objetivo: 1.4.1
   tipo: multiple_choice
   dificultad: media
-  enunciado: Una aseguradora necesita un modelo que entienda a la vez la foto de un golpe y la descripción escrita. ¿Cuál
-    encaja?
+  enunciado: Una aseguradora quiere un asistente que lea la foto de un parte, escuche la nota de voz del cliente y responda
+    por escrito. ¿Qué modelo de Google encaja?
   opciones:
   - id: a
     texto: Imagen
+  - id: b
+    texto: Veo
+  - id: c
+    texto: Gemini
+  - id: d
+    texto: Gemma en un dispositivo sin conexión
+  correctas:
+  - c
+  explicacion: 'Es multimodal: entiende imágenes, audio y texto, conversa y responde preguntas.'
+  distractores:
+    a: Genera imágenes a partir de texto; no entiende fotos ni audio.
+    b: Genera vídeo.
+    d: El caso no pide ejecución local, y lo que se necesita es un modelo multimodal general.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-070
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una consultora prepara una ficha comparativa de los modelos de Google para un cliente. ¿Qué puntos fuertes debe
+    atribuir a Gemini según la guía de estudio?
+  opciones:
+  - id: a
+    texto: Solo generación de vídeo
+  - id: b
+    texto: Despliegue local personalizable para desarrolladores
+  - id: c
+    texto: Solo generación de imágenes por difusión
+  - id: d
+    texto: Comprensión multimodal, IA conversacional, creación de contenido y respuesta a preguntas
+  correctas:
+  - d
+  explicacion: Es la descripción de la guía de estudio.
+  distractores:
+    a: Eso describe a Veo.
+    b: Eso describe a Gemma.
+    c: Eso describe a Imagen.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-071
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo elige Gemini para un proyecto que empieza hoy y copia el nombre exacto del modelo de un tutorial de
+    hace dos años. ¿Qué debería hacer?
+  opciones:
+  - id: a
+    texto: Consultar la lista vigente de modelos de Agent Platform, porque las versiones cambian a menudo
+  - id: b
+    texto: Elegir Imagen, que es la versión estable de Gemini
+  - id: c
+    texto: 'Usar el nombre del tutorial: los modelos no cambian'
+  - id: d
+    texto: Elegir Gemma porque Gemini ya no existe
+  correctas:
+  - a
+  explicacion: La lista oficial muestra qué versiones están disponibles hoy.
+  distractores:
+    b: Imagen es otro modelo.
+    c: Las versiones de Gemini cambian con frecuencia.
+    d: Gemini sigue disponible.
+  referencia: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models
+- id: D1-072
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una empresa necesita un modelo general para conversar con sus clientes, crear textos y responder preguntas, gestionado
+    por Google y sin desplegarlo en sus equipos. ¿Cuál elige?
+  opciones:
+  - id: a
+    texto: Gemma
   - id: b
     texto: Gemini
   - id: c
     texto: Veo
   - id: d
-    texto: Un modelo de reglas
+    texto: Imagen
   correctas:
   - b
-  explicacion: Es multimodal.
+  explicacion: Es el modelo general y multimodal de Google, disponible como servicio gestionado.
   distractores:
-    a: Genera imágenes a partir de texto.
+    a: Está pensado para que los desarrolladores lo desplieguen y adapten.
     c: Genera vídeo.
-    d: No entiende imágenes.
+    d: Genera imágenes.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
-- id: D1-019
+- id: D1-073
   dominio: 1
   tarea: '1.4'
   objetivo: 1.4.2
   tipo: multiple_choice
   dificultad: media
-  enunciado: Un fabricante quiere adaptar un modelo y ejecutarlo en sus propios equipos. ¿Cuál encaja MEJOR?
+  enunciado: Un fabricante quiere ejecutar un modelo en sus propios servidores, sin enviar datos fuera, y adaptarlo a sus
+    incidencias. ¿Qué familia de modelos de Google encaja?
   opciones:
   - id: a
-    texto: La aplicación Gemini
+    texto: Imagen
   - id: b
     texto: Veo
   - id: c
     texto: Gemma
   - id: d
-    texto: Imagen
+    texto: Gemini en la aplicación Gemini
   correctas:
   - c
-  explicacion: Está pensado para que los desarrolladores lo adapten y lo desplieguen en local.
+  explicacion: Son modelos abiertos y personalizables pensados para despliegues locales y aplicaciones especializadas.
   distractores:
-    a: Es un asistente en la nube.
+    a: Genera imágenes.
     b: Genera vídeo.
-    d: Genera imágenes.
+    d: Es un producto para usuarios, no un modelo para desplegar en tus servidores.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
-- id: D1-020
+- id: D1-074
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo de desarrollo duda entre los modelos de Google y pide a su responsable el punto fuerte de Gemma. ¿Qué
+    describe la guía de estudio?
+  opciones:
+  - id: a
+    texto: Ser el asistente de Gmail
+  - id: b
+    texto: Generar imágenes por difusión
+  - id: c
+    texto: Generar vídeo a partir de imágenes
+  - id: d
+    texto: Soluciones personalizables para desarrolladores, para despliegues locales y aplicaciones especializadas
+  correctas:
+  - d
+  explicacion: Es la descripción de la guía de estudio.
+  distractores:
+    a: Es Gemini para Google Workspace.
+    b: Es Imagen.
+    c: Es Veo.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-075
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una app de campo debe clasificar fotos en un móvil sin cobertura. El equipo duda entre un modelo grande en la
+    nube y un modelo abierto que pueda ejecutarse en el dispositivo. ¿Qué opción de Google encaja?
+  opciones:
+  - id: a
+    texto: Una variante de Gemma diseñada para dispositivos con pocos recursos, como Gemma 3n
+  - id: b
+    texto: Veo
+  - id: c
+    texto: Gemini en la nube
+  - id: d
+    texto: Imagen
+  correctas:
+  - a
+  explicacion: Se ejecuta en el dispositivo y no depende de la conexión.
+  distractores:
+    b: Genera vídeo; no clasifica fotos.
+    c: Necesita conexión, que no hay.
+    d: Genera imágenes.
+  referencia: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models
+- id: D1-076
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un directivo cree que Gemma es la versión pequeña de la aplicación Gemini para móviles. ¿Qué es en realidad?
+  opciones:
+  - id: a
+    texto: Un plan de pago de Gemini
+  - id: b
+    texto: Una familia de modelos abiertos para que los desarrolladores los adapten y desplieguen
+  - id: c
+    texto: Un generador de vídeo
+  - id: d
+    texto: El modo sin conexión de la aplicación Gemini
+  correctas:
+  - b
+  explicacion: No es una aplicación para usuarios.
+  distractores:
+    a: No es un plan.
+    c: Es Veo.
+    d: No es una aplicación.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-077
   dominio: 1
   tarea: '1.4'
   objetivo: 1.4.3
   tipo: multiple_choice
-  dificultad: baja
-  enunciado: En la guía del examen, ¿qué modelo se asocia a generar imágenes a partir de una descripción?
+  dificultad: media
+  enunciado: Una agencia de publicidad necesita fotos de ambiente para una campaña a partir de descripciones escritas. ¿Qué
+    modelo cita la guía para este caso?
   opciones:
   - id: a
-    texto: Imagen
+    texto: Veo
   - id: b
     texto: Gemma
   - id: c
-    texto: Veo
+    texto: Imagen
   - id: d
-    texto: Gemini Nano
+    texto: Natural Language API
+  correctas:
+  - c
+  explicacion: Es un modelo de difusión de texto a imagen que genera imágenes de alta calidad.
+  distractores:
+    a: Genera vídeo.
+    b: Es una familia de modelos abiertos de uso general.
+    d: Analiza texto.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-078
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El equipo creativo de una agencia pregunta cómo genera Imagen sus fotos de campaña. ¿Qué tipo de modelo es según
+    la guía de estudio?
+  opciones:
+  - id: a
+    texto: Un LLM de conversación
+  - id: b
+    texto: Un modelo de texto a vídeo
+  - id: c
+    texto: Un modelo de clasificación supervisado
+  - id: d
+    texto: Un modelo de difusión de texto a imagen
+  correctas:
+  - d
+  explicacion: Genera imágenes a partir de descripciones refinando ruido.
+  distractores:
+    a: Es Gemini.
+    b: Es Veo.
+    c: No clasifica; genera.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-079
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una empresa quiere empezar hoy un proyecto de generación de imágenes y su equipo propone Imagen 4 porque aparece
+    en la guía del examen. ¿Qué debe comprobar?
+  opciones:
+  - id: a
+    texto: La lista vigente de modelos, porque AI Studio marca Imagen 4 como cerrado
+  - id: b
+    texto: Si Gemma puede sustituir a Imagen por defecto
+  - id: c
+    texto: 'Nada: lo que cita la guía del examen sigue disponible'
+  - id: d
+    texto: Si Veo admite imágenes fijas como salida
   correctas:
   - a
-  explicacion: Es un modelo de difusión de texto a imagen.
+  explicacion: Para un proyecto nuevo hay que elegir entre los modelos de imagen vigentes.
   distractores:
-    b: Es para adaptar y ejecutar modelos.
-    c: Es de vídeo.
-    d: Es un modelo compacto para dispositivos.
+    b: No es lo que indica la documentación.
+    c: La guía puede citar productos que han cambiado.
+    d: Veo genera vídeo.
+  referencia: https://aistudio.google.com/docs/models
+- id: D1-080
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un catálogo necesita imágenes nuevas de productos y, aparte, un vídeo corto de 10 segundos. ¿Qué pareja de modelos
+    de la guía encaja?
+  opciones:
+  - id: a
+    texto: Veo para las imágenes e Imagen para el vídeo
+  - id: b
+    texto: Imagen para las imágenes y Veo para el vídeo
+  - id: c
+    texto: Natural Language API para ambos
+  - id: d
+    texto: Gemma para ambos
+  correctas:
+  - b
+  explicacion: Imagen genera imágenes desde texto; Veo, vídeo desde texto o imágenes.
+  distractores:
+    a: Es al revés.
+    c: Analiza texto.
+    d: Gemma no es un modelo de generación de imágenes o vídeo.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
-- id: D1-021
+- id: D1-081
   dominio: 1
   tarea: '1.4'
   objetivo: 1.4.4
   tipo: multiple_choice
   dificultad: media
-  enunciado: Una agencia quiere convertir un guion y una foto de producto en un clip. ¿Qué modelo encaja?
+  enunciado: Una marca quiere un anuncio corto en vídeo a partir de una foto de su producto y una descripción de la escena.
+    ¿Qué modelo de Google encaja?
   opciones:
   - id: a
-    texto: Imagen
+    texto: Cloud Video Intelligence API
   - id: b
-    texto: Gemma
+    texto: Imagen
   - id: c
-    texto: Document AI
-  - id: d
     texto: Veo
+  - id: d
+    texto: Gemma
+  correctas:
+  - c
+  explicacion: Genera vídeo a partir de descripciones de texto o de imágenes fijas.
+  distractores:
+    a: Analiza vídeo existente; no lo genera.
+    b: Genera imágenes fijas.
+    d: No es un modelo de generación de vídeo.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-082
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.4
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un departamento de marketing quiere saber qué material debe preparar para generar un vídeo con Veo. ¿Qué entradas
+    admite según la guía de estudio?
+  opciones:
+  - id: a
+    texto: Solo vídeos existentes
+  - id: b
+    texto: Solo tablas de datos
+  - id: c
+    texto: Solo audio
+  - id: d
+    texto: Descripciones de texto o imágenes fijas
   correctas:
   - d
-  explicacion: Genera vídeo a partir de texto o imágenes fijas.
+  explicacion: Genera vídeo a partir de cualquiera de las dos.
   distractores:
-    a: Produce imágenes fijas.
-    b: No es de generación de vídeo.
-    c: Extrae datos de documentos.
+    a: No; parte de texto o imágenes.
+    b: No trabaja con tablas.
+    c: No es lo que indica la guía.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-083
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.4
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo confunde Veo con Cloud Video Intelligence API para un proyecto que debe etiquetar automáticamente los
+    vídeos ya grabados. ¿Qué debe usar?
+  opciones:
+  - id: a
+    texto: Cloud Video Intelligence API, porque analiza vídeo existente
+  - id: b
+    texto: Gemma en el dispositivo
+  - id: c
+    texto: Imagen, fotograma a fotograma
+  - id: d
+    texto: Veo, porque trabaja con vídeo
+  correctas:
+  - a
+  explicacion: Veo genera vídeo nuevo; aquí hay que analizar el que ya existe.
+  distractores:
+    b: No es la herramienta indicada para analizar vídeo.
+    c: Genera imágenes, no analiza vídeo.
+    d: Genera vídeo; no lo etiqueta.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: D1-084
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.4
+  tipo: matching
+  dificultad: media
+  enunciado: Un grupo de medios elige modelo de Google para cuatro tareas. Asigna a cada tarea el modelo adecuado.
+  prompts:
+  - id: '1'
+    texto: Clasificar artículos en sus propios servidores con un modelo abierto
+  - id: '2'
+    texto: Conversar con los lectores y responder preguntas sobre una noticia con foto
+  - id: '3'
+    texto: Producir un clip de vídeo a partir de una descripción
+  - id: '4'
+    texto: Crear la ilustración de portada a partir de un texto
+  opciones:
+  - id: a
+    texto: Natural Language API
+  - id: b
+    texto: Gemini
+  - id: c
+    texto: Veo
+  - id: d
+    texto: Imagen
+  - id: e
+    texto: Gemma
+  correctas:
+  - - '1'
+    - e
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: 'Multimodal y conversación: Gemini. Abierto y local: Gemma. Texto a imagen: Imagen. Vídeo: Veo.'
+  distractores:
+    a: Analiza texto; no es uno de los modelos fundacionales de la tarea 1.4.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf

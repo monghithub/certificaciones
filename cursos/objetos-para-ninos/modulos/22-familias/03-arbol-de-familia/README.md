@@ -117,4 +117,4 @@ Como todas las clases descienden de `Object` u `object`, todos los objetos saben
 ## Para saber más
 
 - dev.java, [Object as a Superclass](https://dev.java/learn/language/oop/inheritance/objects/) (en inglés).
-- Documentación de Python, [isinstance()](https://docs.python.org/3/library/functions.html#isinstance) (en inglés).
+- Documentación de Python, [isinstance()](https://docs.python.org/3/builtins/functions.html#isinstance) (en inglés).

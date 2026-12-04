@@ -82,7 +82,7 @@ Lo que se pierde es precisamente el **cómo**: la lógica dentro de cada funció
 | ¿Por qué falla este cálculo? | No: hace falta el cuerpo de la función |
 | ¿Dónde se llama a `cobrar`? | No: las llamadas están en los cuerpos |
 
-> ⚠️ PENDIENTE DE VERIFICAR: la documentación de las herramientas MCP de Repomix cita una reducción de «~70 %» con la compresión. No figura con método de medida; mide con tu repositorio (ver la práctica).
+> 🔎 **Investiga tú:** la [documentación del servidor MCP de Repomix](https://repomix.com/guide/mcp-server) dice que la compresión reduce los tokens «~70 %», pero no explica cómo lo mide, y la [guía de compresión](https://repomix.com/guide/code-compress) no da cifra (consultado el 4 de diciembre de 2026). No tomes ese número como dato: mide la reducción con tu propio repositorio en la práctica.
 
 ## Repomix como servidor MCP
 

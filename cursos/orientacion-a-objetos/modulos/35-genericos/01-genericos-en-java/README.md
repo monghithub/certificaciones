@@ -62,4 +62,4 @@ Convención de nombres: una letra mayúscula (`T` de tipo, `E` de elemento, `K` 
 
 ## Referencias
 
-- dev.java, [Generics](https://dev.java/learn/generics/).
+- dev.java, [Generics](https://dev.java/learn/language/fp/generics/).

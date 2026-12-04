@@ -98,7 +98,7 @@ Total: 62 términos.
 - **Igualdad** (equals). *Concepto.* Que dos objetos guardan lo mismo, aunque sean dos. Se pregunta con equals en Java y con == en Python. No es lo mismo que la identidad.
   - Referencia: <https://docs.python.org/3/reference/datamodel.html#object.__eq__>
 - **instanceof e isinstance** (instanceof, isinstance). *Técnica.* Preguntan si un objeto es de una familia: toby instanceof Animal en Java e isinstance(toby, Animal) en Python.
-  - Referencia: <https://docs.python.org/3/library/functions.html#isinstance>
+  - Referencia: <https://docs.python.org/3/builtins/functions.html#isinstance>
 - **Instancia** (instancias). *Concepto.* Otra palabra para un objeto fabricado con un molde. Misi es una instancia de la clase Gato.
   - Referencia: <https://docs.python.org/3/tutorial/classes.html#instance-objects>
 - **Interfaz (lista de promesas)** (interfaces, lista de promesas, listas de promesas, interface, implements). *Concepto.* Lista de métodos que un objeto promete tener, sin decir cómo. Cualquier molde puede cumplirla. En Java se escribe interface y se firma con implements. Símbolo del curso: 📜.
@@ -122,7 +122,7 @@ Total: 62 términos.
 - **Mensaje chivato** (mensajes chivatos). *Técnica.* Un println o print que pones un momento para ver qué recibe un método o cómo está un objeto. Cuando encuentras el fallo, se borra.
   - Usar cuando: Un programa no da error pero no hace lo que esperas.
   - No usar cuando: El fallo ya está arreglado: bórralo para no llenar la pantalla. Para mirar sin tocar el código, usa el depurador.
-  - Referencia: <https://docs.python.org/3/library/functions.html#print>
+  - Referencia: <https://docs.python.org/3/builtins/functions.html#print>
 - **Mensaje de error** (mensajes de error). *Concepto.* Lo que muestra el ordenador cuando no entiende una orden o algo sale mal. Dice la línea del fallo y qué pasa, normalmente en inglés. Léelo con calma: casi siempre te dice dónde mirar.
   - Referencia: <https://docs.python.org/3/tutorial/errors.html>
 - **Método** (métodos). *Concepto.* Función escrita dentro de un molde: algo que el objeto sabe hacer. Puede usar y cambiar los atributos de su objeto. Símbolo del curso: 🎮.
@@ -133,7 +133,7 @@ Total: 62 términos.
 - **new**. *Concepto.* Palabra de Java para fabricar un objeto con un molde: new Gato("Misi"). En Python no hace falta: basta con Gato("Misi").
   - Referencia: <https://dev.java/learn/language/oop/classes-objects/creating-objects/>
 - **null y None** (null, None, etiqueta vacía). *Concepto.* La etiqueta vacía: no señala a ningún objeto. Java dice null y Python, None. Pedirle algo provoca un error (NullPointerException en Java, AttributeError en Python).
-  - Referencia: <https://docs.python.org/3/library/constants.html#None>
+  - Referencia: <https://docs.python.org/3/builtins/constants.html#None>
 
 ## O
 
@@ -153,7 +153,7 @@ Total: 62 términos.
 - **Programa** (programas). *Concepto.* Lista de órdenes para el ordenador, escrita en un lenguaje de programación. El ordenador las hace una detrás de otra, de arriba abajo.
   - Referencia: <https://docs.python.org/3/tutorial/introduction.html>
 - **Propiedad (@property)** (@property, propiedades). *Técnica.* En Python, @property hace que un método se use como un atributo, sin paréntesis. Con @nombre.setter se puede cambiar con permiso; sin él, solo se puede mirar.
-  - Referencia: <https://docs.python.org/3/library/functions.html#property>
+  - Referencia: <https://docs.python.org/3/builtins/functions.html#property>
 - **Protocolo (Protocol)** (Protocol, protocolos). *Concepto.* La lista de promesas de Python: una clase hija de Protocol con los métodos que hay que tener. Los moldes no tienen que firmarla: si tienen los métodos, cumplen.
   - Referencia: <https://docs.python.org/3/library/typing.html#typing.Protocol>
 
@@ -175,7 +175,7 @@ Total: 62 términos.
 - **Sobrescribir** (sobrescritura, sobrescribe). *Concepto.* Volver a escribir en la clase hija un método de la madre, con el mismo nombre y los mismos ingredientes, para que lo haga a su manera.
   - Referencia: <https://dev.java/learn/language/oop/inheritance/overriding/>
 - **super**. *Concepto.* Palabra para usar lo de la clase madre: super(nombre) llama a su constructor y super.metodo() (super().metodo() en Python) a uno de sus métodos.
-  - Referencia: <https://docs.python.org/3/library/functions.html#super>
+  - Referencia: <https://docs.python.org/3/builtins/functions.html#super>
 
 ## T
 

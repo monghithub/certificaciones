@@ -84,4 +84,4 @@ Un atributo de clase que cambia (como el contador) es **estado compartido**: tod
 ## Referencias
 
 - Oracle, [Understanding Class Members](https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html).
-- Documentación de Python, [Class and Instance Variables](https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables), [`classmethod`](https://docs.python.org/3/library/functions.html#classmethod) y [`staticmethod`](https://docs.python.org/3/library/functions.html#staticmethod).
+- Documentación de Python, [Class and Instance Variables](https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables), [`classmethod`](https://docs.python.org/3/builtins/functions.html#classmethod) y [`staticmethod`](https://docs.python.org/3/builtins/functions.html#staticmethod).

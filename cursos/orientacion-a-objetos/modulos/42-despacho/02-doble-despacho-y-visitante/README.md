@@ -78,4 +78,4 @@ Es el «problema de la expresión»: la orientación a objetos facilita añadir 
 ## Referencias
 
 - En «Informática Básica»: [Patrones de comportamiento](/c/informatica-basica/modulo/02-patrones-de-diseno/04-comportamiento).
-- dev.java, [Interfaces](https://dev.java/learn/interfaces/).
+- dev.java, [Interfaces](https://dev.java/learn/language/oop/interfaces/).

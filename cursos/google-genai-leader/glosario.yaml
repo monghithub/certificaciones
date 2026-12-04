@@ -3,8 +3,8 @@
   alias:
   - modelos fundacionales
   categoria: concepto
-  definicion: Modelo de ML entrenado con enormes cantidades de datos y adaptable a muchas tareas. Es la base de la IA
-    generativa.
+  definicion: Modelo de ML entrenado con enormes cantidades de datos, sobre todo sin etiquetar, que puede adaptarse a muchas
+    tareas. Es la base de la IA generativa.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
 - id: llm
   termino: Modelo de lenguaje grande
@@ -44,12 +44,17 @@
   - HITL
   - human in the loop
   categoria: tecnica
-  definicion: Integración de la revisión humana en el proceso de un sistema de IA.
+  definicion: Proceso en el que la revisión y la opinión humanas se integran en el flujo de un sistema de IA, antes de publicar
+    sus salidas o después.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+  usar_cuando: Decisiones de alto riesgo, sanidad, finanzas o moderación de contenido.
+  no_usar_cuando: Volúmenes enormes de bajo riesgo; ahí conviene automatizar y revisar por muestreo.
 - id: temperatura
   termino: Temperatura
   categoria: concepto
-  definicion: Parámetro que controla la aleatoriedad de la respuesta de un modelo.
+  definicion: Parámetro que controla la aleatoriedad al elegir palabras. En Gemini va de 0 a 2, con 1 por defecto; con 0 elige
+    casi siempre lo más probable. Los modelos Gemini 4 y Gemini 3.6 o posteriores de la API de Gemini ignoran el valor que se
+    les pase (consultado el 2026-12-04).
   referencia: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/adjust-parameter-values
 - id: top-p
   termino: Top-p
@@ -62,53 +67,60 @@
   termino: TPU
   alias:
   - Tensor Processing Unit
+  - TPUs
   categoria: concepto
-  definicion: Chip diseñado por Google para acelerar el aprendizaje automático.
+  definicion: 'Tensor Processing Unit: chip diseñado por Google específicamente para acelerar el aprendizaje automático.'
   referencia: https://cloud.google.com/tpu
 - id: gemini-enterprise
   termino: Gemini Enterprise
   categoria: servicio
-  definicion: Búsqueda interna, asistente y plataforma de agentes sobre los datos de la organización.
-  usar_cuando: La información está repartida en sistemas internos.
-  no_usar_cuando: Búsqueda en tu web pública; usa Agent Search.
+  definicion: Búsqueda de intranet, asistente de IA y plataforma de agentes sobre los datos de la organización, con conectores
+    y búsqueda que respeta los permisos.
+  usar_cuando: Los empleados deben encontrar información repartida en sistemas internos.
+  no_usar_cuando: El buscador es para clientes en la web pública; ahí conviene Agent Search.
   referencia: https://docs.cloud.google.com/gemini/enterprise/docs
 - id: agent-platform
   termino: Gemini Enterprise Agent Platform
   alias:
   - Agent Platform
+  - Vertex AI
   categoria: servicio
-  definicion: Plataforma unificada de Google Cloud para construir, entrenar, desplegar y gestionar modelos y agentes.
-    La documentación antigua la llama Vertex AI.
-  usar_cuando: Quieres construir una solución propia.
-  no_usar_cuando: Solo necesitas productividad personal; usa Gemini para Google Workspace.
+  definicion: Plataforma unificada de Google Cloud para construir, entrenar, desplegar y gestionar modelos y agentes. La documentación
+    antigua la llama Vertex AI.
+  usar_cuando: Hay que construir una aplicación o un agente propios con control y gobierno.
+  no_usar_cuando: Basta con productividad en la ofimática; ahí conviene Gemini para Google Workspace.
   referencia: https://docs.cloud.google.com/gemini-enterprise-agent-platform/
 - id: agent-search
   termino: Agent Search
   categoria: servicio
-  definicion: Búsqueda y RAG ya montados para la web, la aplicación o los documentos de la empresa.
-  usar_cuando: Quieres resultados con poco desarrollo.
-  no_usar_cuando: Necesitas controlar la recuperación; usa las API de RAG.
-  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+  definicion: Búsqueda y recomendaciones gestionadas sobre la web, la aplicación o los datos propios de la empresa, con RAG
+    ya montado. Antes se llamó Vertex AI Search, AI Applications o Agent Builder.
+  usar_cuando: Los clientes deben encontrar productos o respuestas en tu web o aplicación con poco trabajo.
+  no_usar_cuando: Necesitas controlar troceado, índice y recuperación; ahí conviene RAG Engine.
+  referencia: https://docs.cloud.google.com/generative-ai-app-builder/docs/introduction
+  alias:
+  - Vertex AI Search
 - id: google-ai-studio
   termino: Google AI Studio
   categoria: servicio
-  definicion: Herramienta para hacer prototipos rápidos con la API de Gemini.
-  usar_cuando: Estás probando una idea.
-  no_usar_cuando: Vas a producción; usa Agent Studio.
-  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+  definicion: Herramienta para hacer prototipos rápidos con la API de Gemini. Tiene un nivel gratuito, en el que el contenido
+    puede usarse para mejorar los productos de Google, y planes de pago.
+  usar_cuando: Probar una idea o un prompt rápidamente.
+  no_usar_cuando: Producción con datos confidenciales y controles de empresa; ahí conviene Agent Studio en Agent Platform.
+  referencia: https://aistudio.google.com/docs/pricing
 - id: agent-studio
   termino: Agent Studio
   categoria: servicio
-  definicion: Espacio de Agent Platform para diseñar prompts y agentes destinados a producción.
-  usar_cuando: Aplicaciones de empresa a escala.
-  no_usar_cuando: Un prototipo rápido; usa Google AI Studio.
+  definicion: Lienzo de poco código de Agent Platform para diseñar agentes y llevarlos a producción a escala.
+  usar_cuando: Construir agentes para producción con poco código.
+  no_usar_cuando: Solo quieres probar una idea sin coste; ahí conviene Google AI Studio.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
 - id: agent-assist
   termino: Agent Assist
   categoria: servicio
   definicion: Apoyo en directo a las personas de un centro de contacto.
-  usar_cuando: Hay personas atendiendo.
-  no_usar_cuando: El cliente debe hablar con un agente virtual; usa Conversational Agents.
+  usar_cuando: Las personas del centro de contacto necesitan sugerencias en directo.
+  no_usar_cuando: El cliente debe ser atendido sin personas; ahí conviene Conversational Agents.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
 - id: conversational-agents
   termino: Conversational Agents
@@ -116,8 +128,8 @@
   - Customer Experience Agent Studio
   categoria: servicio
   definicion: Agentes virtuales para atender a clientes. La guía de estudio lo llama Customer Experience Agent Studio.
-  usar_cuando: Resolver consultas habituales.
-  no_usar_cuando: Ayudar a quien atiende; usa Agent Assist.
+  usar_cuando: Un agente virtual debe conversar con los clientes.
+  no_usar_cuando: Hay que analizar las conversaciones; ahí conviene Conversational Insights.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf
 - id: conversational-insights
   termino: Conversational Insights
@@ -125,8 +137,8 @@
   - Customer Experience Insights
   categoria: servicio
   definicion: Análisis de las conversaciones con clientes.
-  usar_cuando: Quieres descubrir temas y mejorar.
-  no_usar_cuando: Responder al cliente; usa Conversational Agents.
+  usar_cuando: Hay que encontrar patrones en las conversaciones con clientes.
+  no_usar_cuando: Hay que responder al cliente; ahí conviene Conversational Agents.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf
 - id: document-ai
   termino: Document AI
@@ -134,8 +146,8 @@
   - Document AI API
   categoria: servicio
   definicion: API que extrae datos de documentos de distintos formatos.
-  usar_cuando: Capturar datos de facturas o formularios.
-  no_usar_cuando: Traducirlos; usa Document Translation API.
+  usar_cuando: Hay que extraer datos de facturas, formularios o contratos.
+  no_usar_cuando: Hay que traducir el documento; ahí conviene Document Translation API.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
 - id: gem
   termino: Gem
@@ -144,6 +156,8 @@
   categoria: concepto
   definicion: Asistente personalizado dentro de la aplicación Gemini.
   referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+  usar_cuando: Repites la misma tarea con las mismas instrucciones.
+  no_usar_cuando: La tarea exige buscar en sistemas internos o actuar; ahí conviene Gemini Enterprise o un agente.
 - id: saif
   termino: Secure AI Framework
   alias:
@@ -151,3 +165,451 @@
   categoria: concepto
   definicion: Marco de Google con seis elementos para gestionar la seguridad de los sistemas de IA.
   referencia: https://safety.google/intl/en/safety/saif/
+- id: ia
+  termino: Inteligencia artificial
+  alias:
+  - IA
+  categoria: concepto
+  definicion: Construir máquinas que hacen tareas que suelen requerir inteligencia humana, como aprender, resolver problemas
+    o decidir.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: aprendizaje-automatico
+  termino: Aprendizaje automático
+  alias:
+  - machine learning
+  - ML
+  categoria: concepto
+  definicion: Parte de la IA en la que las máquinas aprenden de datos a hacer tareas concretas.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: aprendizaje-profundo
+  termino: Aprendizaje profundo
+  alias:
+  - deep learning
+  categoria: concepto
+  definicion: Parte del aprendizaje automático que usa redes neuronales de muchas capas para extraer patrones complejos de
+    los datos.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: ia-generativa
+  termino: IA generativa
+  alias:
+  - gen AI
+  categoria: concepto
+  definicion: 'Aplicación del aprendizaje automático centrada en crear contenido nuevo: texto, imágenes, código, audio o vídeo.'
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: nlp
+  termino: Procesamiento del lenguaje natural
+  alias:
+  - NLP
+  - natural language processing
+  categoria: concepto
+  definicion: Técnicas para que una máquina entienda y produzca lenguaje humano.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf
+- id: modelo-multimodal
+  termino: Modelo multimodal
+  alias:
+  - modelos multimodales
+  - modelo fundacional multimodal
+  categoria: concepto
+  definicion: Modelo que procesa o genera varios tipos de datos a la vez, como texto, imágenes, audio y código.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: modelo-difusion
+  termino: Modelo de difusión
+  alias:
+  - modelos de difusión
+  - diffusion model
+  categoria: concepto
+  definicion: Modelo generativo, usado sobre todo para imágenes, que parte de ruido y lo refina paso a paso hasta obtener
+    el resultado.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: prompt-engineering
+  termino: Prompt engineering
+  categoria: tecnica
+  definicion: El arte y la ciencia de crear entradas eficaces (prompts) para sacar el máximo partido a un modelo generativo.
+  usar_cuando: 'Es lo primero que se prueba: no cambia el modelo y es lo más barato.'
+  no_usar_cuando: El modelo necesita datos que no conoce; ahí conviene RAG o grounding.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: prompt-tuning
+  termino: Prompt tuning
+  categoria: tecnica
+  definicion: Adaptar un modelo a una tarea aprendiendo una pequeña parte añadida a la entrada, sin reentrenar todo el modelo.
+  usar_cuando: Adaptar el modelo con pocos recursos.
+  no_usar_cuando: Basta con cambiar las instrucciones; ahí conviene prompt engineering.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf
+- id: aprendizaje-supervisado
+  termino: Aprendizaje supervisado
+  categoria: tecnica
+  definicion: Entrena modelos con datos etiquetados para predecir la salida de entradas nuevas.
+  usar_cuando: Hay ejemplos con la respuesta correcta.
+  no_usar_cuando: No hay etiquetas; ahí conviene el aprendizaje no supervisado.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: aprendizaje-no-supervisado
+  termino: Aprendizaje no supervisado
+  categoria: tecnica
+  definicion: Usa datos sin etiquetar para encontrar grupos y patrones naturales.
+  usar_cuando: Quieres descubrir grupos sin saber cuáles son.
+  no_usar_cuando: Hay que predecir una salida conocida; ahí conviene el supervisado.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: aprendizaje-refuerzo
+  termino: Aprendizaje por refuerzo
+  categoria: tecnica
+  definicion: Aprende interactuando y recibiendo retroalimentación para maximizar recompensas y minimizar penalizaciones.
+  usar_cuando: Hay que aprender una secuencia de decisiones.
+  no_usar_cuando: Tienes ejemplos etiquetados de la respuesta; ahí conviene el supervisado.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: datos-etiquetados
+  termino: Datos etiquetados
+  categoria: concepto
+  definicion: Datos que llevan asociada una marca, como un nombre, un tipo o un número.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: datos-no-estructurados
+  termino: Datos no estructurados
+  categoria: concepto
+  definicion: Datos sin estructura predefinida, como correos, PDF, fotos o grabaciones, que exigen técnicas de análisis más
+    sofisticadas.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: ventana-contexto
+  termino: Ventana de contexto
+  categoria: concepto
+  definicion: Cantidad de información que un modelo puede considerar a la vez. Más contexto permite respuestas más coherentes,
+    pero cuesta más cómputo.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: token
+  termino: Token
+  alias:
+  - tokens
+  categoria: concepto
+  definicion: Fragmento de texto con significado que procesa un modelo. Un token son unos cuatro caracteres; 100 tokens, unas
+    60–80 palabras.
+  referencia: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/adjust-parameter-values
+- id: alucinacion
+  termino: Alucinación
+  alias:
+  - alucinaciones
+  categoria: concepto
+  definicion: Salida de un modelo que no es correcta ni se basa en información real, presentada como cierta.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: fecha-corte
+  termino: Fecha de corte
+  alias:
+  - knowledge cutoff
+  categoria: concepto
+  definicion: Fecha hasta la que se entrenó un modelo; no conoce lo ocurrido después.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: agente
+  termino: Agente
+  alias:
+  - agentes
+  categoria: concepto
+  definicion: Aplicación que intenta conseguir un objetivo observando el mundo y actuando con las herramientas que tiene.
+    Se compone de modelo, herramientas y bucle de razonamiento.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: gemini
+  termino: Gemini
+  categoria: servicio
+  definicion: 'Familia de modelos multimodales de Google: entiende varios tipos de datos, conversa, crea contenido y responde
+    preguntas.'
+  usar_cuando: Necesitas un modelo general y multimodal.
+  no_usar_cuando: Debes ejecutarlo en tus equipos o adaptarlo libremente; ahí conviene Gemma.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: gemma
+  termino: Gemma
+  categoria: servicio
+  definicion: Familia de modelos abiertos de Google para desarrolladores, personalizables y pensados para despliegues locales
+    y aplicaciones especializadas.
+  usar_cuando: Quieres controlar, adaptar o ejecutar el modelo en tu equipo o dispositivo.
+  no_usar_cuando: Necesitas la máxima capacidad gestionada; ahí conviene Gemini.
+  referencia: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models
+- id: imagen
+  termino: Imagen (modelo de Google)
+  categoria: servicio
+  definicion: Modelo de difusión de Google que genera imágenes a partir de texto. AI Studio marca Imagen 4 como cerrado.
+  usar_cuando: Reconocer en el examen el caso «texto a imagen».
+  no_usar_cuando: 'Proyecto nuevo de imágenes: consulta los modelos de imagen vigentes de Gemini; para vídeo, Veo.'
+  referencia: https://aistudio.google.com/docs/models
+  alias:
+  - modelo Imagen
+  - Imagen 4
+- id: veo
+  termino: Veo
+  categoria: servicio
+  definicion: Modelo de Google que genera vídeo a partir de texto o de imágenes fijas.
+  usar_cuando: Necesitas generar vídeo.
+  no_usar_cuando: Basta una imagen fija; ahí conviene un modelo de imagen.
+  referencia: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models
+- id: gemini-nano
+  termino: Gemini Nano
+  categoria: servicio
+  definicion: El modelo más eficiente y compacto de Google, diseñado para ejecutarse en dispositivos.
+  usar_cuando: La IA debe funcionar en el dispositivo o sin conexión.
+  no_usar_cuando: Hace falta la máxima capacidad; ahí conviene Gemini en la nube.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: ai-hypercomputer
+  termino: AI Hypercomputer
+  categoria: servicio
+  definicion: Arquitectura de Google Cloud que combina hardware optimizado para IA, software abierto y modelos de consumo
+    flexibles.
+  usar_cuando: Entrenar o servir modelos grandes con rendimiento y coste ajustados.
+  no_usar_cuando: Solo usas modelos gestionados por API; no necesitas gestionar infraestructura.
+  referencia: https://cloud.google.com/ai-hypercomputer
+- id: aplicacion-gemini
+  termino: Aplicación Gemini
+  alias:
+  - app de Gemini
+  categoria: servicio
+  definicion: Asistente conversacional de Google para escribir, resumir, traducir y crear imágenes.
+  usar_cuando: Cada persona necesita un asistente general.
+  no_usar_cuando: Hay que buscar en los datos internos; ahí conviene Gemini Enterprise.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: gemini-notebook
+  termino: Gemini Notebook
+  alias:
+  - NotebookLM
+  categoria: servicio
+  definicion: 'Asistente de investigación que trabaja sobre las fuentes que subes: resume, responde y genera ideas sin salirse
+    de ellas. Su web sigue en notebooklm.google.com.'
+  usar_cuando: Quieres respuestas apoyadas solo en tus documentos.
+  no_usar_cuando: Hay que buscar en todos los sistemas de la empresa; ahí conviene Gemini Enterprise.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: gemini-workspace
+  termino: Gemini para Google Workspace
+  alias:
+  - Google Workspace with Gemini
+  categoria: servicio
+  definicion: IA generativa integrada en Gmail, Docs, Sheets, Slides y Meet.
+  usar_cuando: El equipo ya trabaja en Workspace.
+  no_usar_cuando: Hay que construir una aplicación propia; ahí conviene Agent Platform.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: gemini-cloud
+  termino: Gemini para Google Cloud
+  categoria: servicio
+  definicion: 'Asistente para el equipo técnico: ayuda a programar, gestionar aplicaciones, analizar datos en BigQuery y reforzar
+    la seguridad.'
+  usar_cuando: El equipo técnico trabaja en Google Cloud.
+  no_usar_cuando: El usuario no es técnico; ahí conviene Gemini para Google Workspace.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: model-garden
+  termino: Model Garden
+  categoria: servicio
+  definicion: Catálogo de Agent Platform para elegir modelos de Google, de terceros o abiertos.
+  usar_cuando: Quieres usar un modelo ya hecho.
+  no_usar_cuando: Debes entrenar un modelo con tus datos sin expertos; ahí conviene AutoML.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: automl
+  termino: AutoML
+  alias:
+  - Agent Platform AutoML
+  categoria: servicio
+  definicion: Opción de Agent Platform para crear y entrenar modelos con poco conocimiento técnico y esfuerzo.
+  usar_cuando: El equipo no tiene expertos en ML y tiene datos propios.
+  no_usar_cuando: Necesitas control total del entrenamiento; ahí conviene el entrenamiento a medida.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: rag-engine
+  termino: RAG Engine
+  alias:
+  - API de RAG
+  - RAG APIs
+  categoria: servicio
+  definicion: 'Servicio de RAG gestionado y configurable de Agent Platform: ingesta, troceado, embeddings, indexación, recuperación
+    y generación.'
+  usar_cuando: Necesitas controlar cómo se recupera la información.
+  no_usar_cuando: Quieres resultados rápidos con poco trabajo; ahí conviene Agent Search.
+  referencia: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/rag-engine/rag-overview
+- id: model-registry
+  termino: Model Registry
+  categoria: servicio
+  definicion: Herramienta de Agent Platform para registrar y gestionar las versiones de los modelos.
+  usar_cuando: Hay que saber qué versión está en producción y poder volver atrás.
+  no_usar_cuando: Hay que detectar la deriva; ahí conviene Model Monitoring.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: model-monitoring
+  termino: Model Monitoring
+  categoria: servicio
+  definicion: Herramienta de Agent Platform que vigila la deriva y el desajuste entre entrenamiento y producción.
+  usar_cuando: Hay que detectar que el acierto cambia con el tiempo.
+  no_usar_cuando: Hay que versionar el modelo; ahí conviene Model Registry.
+  referencia: https://docs.cloud.google.com/vertex-ai/docs/model-monitoring/overview
+- id: feature-store
+  termino: Feature Store
+  alias:
+  - Agent Platform Feature Store
+  categoria: servicio
+  definicion: Herramienta de Agent Platform para gestionar las características (datos) que usa un modelo.
+  usar_cuando: Varios modelos comparten características que hay que gestionar.
+  no_usar_cuando: Hay que automatizar el flujo; ahí conviene Pipelines.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: pipelines
+  termino: Pipelines
+  alias:
+  - Agent Platform Pipelines
+  categoria: servicio
+  definicion: Herramienta de Agent Platform para automatizar las tareas de aprendizaje automático.
+  usar_cuando: Entrenamiento, evaluación y despliegue se repiten.
+  no_usar_cuando: Solo hay que versionar; ahí conviene Model Registry.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: ccaas
+  termino: Contact Center as a Service
+  alias:
+  - CCaaS
+  - CCAI Platform
+  categoria: servicio
+  definicion: Centro de contacto completo, de nivel empresarial y nativo de la nube; la documentación lo describe como CCAI
+    Platform.
+  usar_cuando: Hace falta el centro de contacto completo en la nube.
+  no_usar_cuando: Solo quieres un asistente en la web; ahí conviene Conversational Agents.
+  referencia: https://docs.cloud.google.com/contact-center/ccai-platform/docs
+- id: speech-to-text
+  termino: Speech-to-Text API
+  categoria: servicio
+  definicion: API que convierte la voz en texto, también de audio y vídeo.
+  usar_cuando: Hay que transcribir.
+  no_usar_cuando: Hay que generar voz; ahí conviene Text-to-Speech API.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: text-to-speech
+  termino: Text-to-Speech API
+  categoria: servicio
+  definicion: API que convierte texto en voz natural.
+  usar_cuando: Hay que leer texto en voz alta o crear interfaces de voz.
+  no_usar_cuando: Hay que transcribir; ahí conviene Speech-to-Text API.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: translation-api
+  termino: Translation API
+  categoria: servicio
+  definicion: API que traduce texto, documentos, webs, audio y vídeo.
+  usar_cuando: Hay que traducir contenido.
+  no_usar_cuando: Hay que conservar la maquetación del documento; ahí conviene Document Translation API.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: document-translation
+  termino: Document Translation API
+  categoria: servicio
+  definicion: API que traduce documentos con formato conservando la maquetación original.
+  usar_cuando: Hay que traducir documentos sin perder el formato.
+  no_usar_cuando: Hay que extraer datos; ahí conviene Document AI.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: cloud-vision
+  termino: Cloud Vision API
+  categoria: servicio
+  definicion: 'API que analiza imágenes: detecta objetos, texto, caras y lugares.'
+  usar_cuando: Hay que analizar imágenes fijas.
+  no_usar_cuando: Hay que analizar vídeo; ahí conviene Cloud Video Intelligence API.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: video-intelligence
+  termino: Cloud Video Intelligence API
+  categoria: servicio
+  definicion: API que analiza vídeo y extrae información para búsqueda, recomendación y análisis.
+  usar_cuando: Hay que analizar vídeo.
+  no_usar_cuando: Hay que analizar imágenes fijas; ahí conviene Cloud Vision API.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: natural-language
+  termino: Natural Language API
+  categoria: servicio
+  definicion: 'API que analiza texto: sentimiento, entidades y clasificación.'
+  usar_cuando: Hay que analizar texto existente.
+  no_usar_cuando: Hay que generar texto nuevo; ahí conviene Gemini.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: cloud-storage
+  termino: Cloud Storage
+  categoria: servicio
+  definicion: Almacenamiento de objetos de Google Cloud para ficheros y conjuntos de datos.
+  usar_cuando: Hay que guardar ficheros o datos para entrenar.
+  no_usar_cuando: Hacen falta consultas transaccionales; ahí conviene una base de datos.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: cloud-run
+  termino: Cloud Run
+  alias:
+  - Cloud Run functions
+  - Cloud Functions
+  categoria: servicio
+  definicion: Servicio para ejecutar código y API en contenedores sin gestionar servidores; incluye Cloud Run functions.
+  usar_cuando: Hay que exponer una herramienta o API para un agente.
+  no_usar_cuando: Hay que entrenar modelos; ahí conviene Agent Platform.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: api-library
+  termino: Google Cloud API Library
+  categoria: servicio
+  definicion: Catálogo para descubrir y activar las API de Google Cloud.
+  usar_cuando: Hay que encontrar y activar una API.
+  no_usar_cuando: Hay que construir un agente; ahí conviene Agent Platform.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: chain-of-thought
+  termino: Cadena de razonamiento
+  alias:
+  - chain-of-thought
+  - CoT
+  categoria: tecnica
+  definicion: Técnica que guía al modelo con ejemplos que muestran pasos intermedios de razonamiento.
+  usar_cuando: Problemas de varios pasos.
+  no_usar_cuando: El modelo necesita consultar datos externos; ahí conviene ReAct.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: react
+  termino: ReAct
+  alias:
+  - reason and act
+  categoria: tecnica
+  definicion: Técnica en la que el modelo razona y actúa (por ejemplo, consulta una herramienta) en un bucle.
+  usar_cuando: Agentes que necesitan datos o acciones externas.
+  no_usar_cuando: Basta razonar sin datos externos; ahí conviene la cadena de razonamiento.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: few-shot
+  termino: Few-shot
+  alias:
+  - few-shot prompting
+  categoria: tecnica
+  definicion: Técnica de prompting que da varios ejemplos al modelo para que aprenda el formato o el criterio.
+  usar_cuando: El formato o el criterio tienen matices.
+  no_usar_cuando: La tarea es sencilla; basta zero-shot.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: metaprompting
+  termino: Metaprompting
+  categoria: tecnica
+  definicion: Usar prompts para que el modelo genere, modifique o interprete otros prompts.
+  usar_cuando: Crear y estandarizar plantillas de prompts.
+  no_usar_cuando: Hay que resolver directamente la tarea; ahí conviene un prompt normal.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: deriva
+  termino: Deriva
+  alias:
+  - drift
+  categoria: concepto
+  definicion: Cambio significativo en el tiempo de los datos de producción de un modelo, que suele bajar su acierto.
+  referencia: https://docs.cloud.google.com/vertex-ai/docs/model-monitoring/overview
+- id: iam
+  termino: Identity and Access Management
+  alias:
+  - IAM
+  categoria: servicio
+  definicion: Servicio de Google Cloud que controla quién puede hacer qué en qué recursos.
+  usar_cuando: Hay que dar o limitar permisos.
+  no_usar_cuando: Hay que ver la postura de seguridad; ahí conviene Security Command Center.
+  referencia: https://docs.cloud.google.com/iam/docs/overview
+- id: security-command-center
+  termino: Security Command Center
+  categoria: servicio
+  definicion: Servicio que da visibilidad de la postura de seguridad en Google Cloud.
+  usar_cuando: Hay que ver y priorizar los riesgos de seguridad.
+  no_usar_cuando: Hay que dar permisos; ahí conviene IAM.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf
+- id: seudonimizacion
+  termino: Seudonimización
+  alias:
+  - seudonimizar
+  - pseudonymization
+  categoria: tecnica
+  definicion: Sustituir la identidad por un identificador. Con un token criptográfico se puede revertir con la clave; con
+    un hash, no.
+  usar_cuando: Hay que poder volver a identificar a la persona más adelante.
+  no_usar_cuando: No hará falta identificarla nunca; ahí conviene anonimizar.
+  referencia: https://docs.cloud.google.com/sensitive-data-protection/docs/transformations-reference
+- id: anonimizacion
+  termino: Anonimización
+  alias:
+  - anonimizar
+  categoria: tecnica
+  definicion: Eliminar la identidad de forma que no se pueda recuperar.
+  usar_cuando: No hará falta volver a identificar a la persona.
+  no_usar_cuando: Hay que poder contactar después con ella; ahí conviene la seudonimización.
+  referencia: https://docs.cloud.google.com/sensitive-data-protection/docs/sensitive-data-protection-overview
+- id: explicabilidad
+  termino: Explicabilidad
+  categoria: concepto
+  definicion: Capacidad de entender por qué un sistema de IA dio un resultado.
+  referencia: https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf

@@ -64,4 +64,4 @@ Los `default` son útiles para métodos de conveniencia construidos sobre los ab
 ## Referencias
 
 - Oracle, [Default Methods](https://docs.oracle.com/javase/tutorial/java/IandI/defaultmethods.html).
-- dev.java, [Interfaces](https://dev.java/learn/interfaces/).
+- dev.java, [Interfaces](https://dev.java/learn/language/oop/interfaces/).

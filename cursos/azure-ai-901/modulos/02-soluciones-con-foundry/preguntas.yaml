@@ -4,368 +4,1627 @@
   objetivo: 2.1.1
   tipo: multiple_choice
   dificultad: media
-  enunciado: Un asistente debe responder en todos los turnos con tono formal y solo sobre seguros. ¿Dónde se indica?
+  enunciado: Una cadena hotelera crea un asistente de reservas. Quiere que, en toda la conversación, responda solo sobre reservas,
+    en español y en menos de 80 palabras. ¿Dónde debe poner esas indicaciones?
   opciones:
   - id: a
-    texto: En el nombre del despliegue
-  - id: b
-    texto: En la región
-  - id: c
     texto: En el mensaje de sistema
+  - id: b
+    texto: En el nombre del despliegue
+  - id: c
+    texto: En cada mensaje de usuario
   - id: d
-    texto: En cada imagen
+    texto: En el parámetro de temperatura
   correctas:
-  - c
-  explicacion: Fija el papel y los límites de la conversación.
+  - a
+  explicacion: El mensaje de sistema fija el papel, los límites y el formato que se aplican a toda la conversación.
   distractores:
-    a: Solo identifica el despliegue.
-    b: No da instrucciones.
-    d: No da instrucciones.
+    b: El nombre solo identifica el despliegue al que llama el código.
+    c: El mensaje de usuario lleva la petición de cada turno; repetir ahí las reglas es frágil y depende del cliente.
+    d: La temperatura controla la variedad, no las reglas de comportamiento.
   referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering
 - id: D2-002
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un asistente responde a preguntas sobre el manual de una lavadora y a veces inventa la respuesta cuando el manual
+    no la contiene. ¿Qué cambio en el prompt lo reduce MEJOR?
+  opciones:
+  - id: a
+    texto: Quitar el manual del prompt para que use su conocimiento general
+  - id: b
+    texto: Indicar que responda «no encontrado» si la respuesta no está en el manual
+  - id: c
+    texto: Pedirle que responda con la mayor longitud posible
+  - id: d
+    texto: Subir la temperatura
+  correctas:
+  - b
+  explicacion: Darle una salida al modelo reduce las invenciones cuando falta información, como recomienda Microsoft.
+  distractores:
+    a: Sin los datos, el modelo inventa más.
+    c: Respuestas más largas no evitan inventar; pueden empeorarlo.
+    d: Hace las respuestas más variadas, no más fieles al manual.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering
+- id: D2-003
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo envía a un modelo un contrato de 40 páginas y, antes del contrato, la instrucción «devuelve solo un
+    JSON con las partes y la fecha». El modelo a menudo responde en prosa. ¿Qué técnica recomienda Microsoft para este caso?
+  opciones:
+  - id: a
+    texto: Usar un despliegue Global Batch
+  - id: b
+    texto: Subir el máximo de tokens de salida
+  - id: c
+    texto: Repetir la instrucción de formato al final del prompt, después del contrato
+  - id: d
+    texto: Pedirle que piense paso a paso
+  correctas:
+  - c
+  explicacion: Los modelos dan más peso a lo último que leen (recency bias); repetir la instrucción al final la refuerza.
+  distractores:
+    a: El tipo de despliegue no cambia cómo sigue las instrucciones.
+    b: Más longitud no hace que respete el formato.
+    d: No resuelve que olvide el formato tras un texto largo.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering
+- id: D2-004
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo usa un modelo de razonamiento para planificar rutas y añade a todos sus prompts «piensa paso a paso
+    antes de responder». ¿Qué indica la documentación de Microsoft?
+  opciones:
+  - id: a
+    texto: Debe ir en un mensaje de usuario separado al final
+  - id: b
+    texto: Es imprescindible con los modelos de razonamiento
+  - id: c
+    texto: Solo funciona si se sube la temperatura a 2
+  - id: d
+    texto: Esas técnicas no se recomiendan con los modelos de razonamiento, que ya razonan antes de responder
+  correctas:
+  - d
+  explicacion: Microsoft indica que la cadena de pensamiento solo se aplica a modelos que no son de razonamiento.
+  distractores:
+    a: El problema no es dónde va, sino que no se recomienda con estos modelos.
+    b: 'Es al revés: no se recomienda con ellos.'
+    c: Los modelos de razonamiento en general no admiten la temperatura.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning
+- id: D2-005
   dominio: 2
   tarea: '2.1'
   objetivo: 2.1.2
   tipo: ordering
   dificultad: media
-  enunciado: Ordena los pasos para usar un modelo en el portal de Foundry.
+  enunciado: Ordena los pasos para empezar a usar un modelo en el portal de Foundry.
   opciones:
   - id: a
-    texto: Elegir un modelo del catálogo
+    texto: Elegir el modelo en el catálogo y revisar su ficha
   - id: b
-    texto: Desplegarlo con un nombre
+    texto: Probarlo en el área de pruebas con un mensaje de sistema
   - id: c
-    texto: Probarlo en el área de pruebas
+    texto: Desplegarlo con un tipo de despliegue y un nombre
   - id: d
     texto: Crear un proyecto
   correctas:
   - d
   - a
-  - b
   - c
-  explicacion: Sin despliegue no se puede llamar al modelo.
-  referencia: https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry
-- id: D2-003
+  - b
+  explicacion: El proyecto organiza el trabajo; en el catálogo se elige el modelo; el despliegue le da nombre y tipo; y en
+    el área de pruebas se prueba antes de pasar al código.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code
+- id: D2-006
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un desarrollador despliega el modelo gpt-5-mini con el nombre «chat-soporte». ¿Qué valor debe poner en el parámetro
+    model al llamar desde el código?
+  opciones:
+  - id: a
+    texto: chat-soporte
+  - id: b
+    texto: Global Standard
+  - id: c
+    texto: El nombre del proyecto
+  - id: d
+    texto: gpt-5-mini
+  correctas:
+  - a
+  explicacion: El código llama al nombre del despliegue, que puede no coincidir con el del modelo.
+  distractores:
+    b: Es el tipo de despliegue, no su nombre.
+    c: Identifica el proyecto en el punto de conexión, no el despliegue.
+    d: Es el nombre del modelo, no del despliegue que se creó.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code
+- id: D2-007
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Antes de escribir código, un analista quiere probar cómo responde un modelo desplegado con distintos mensajes
+    de sistema y temperaturas. ¿Dónde lo hace con el MENOR esfuerzo?
+  opciones:
+  - id: a
+    texto: Creando una aplicación con el SDK de Speech
+  - id: b
+    texto: En el área de pruebas (playground) del portal de Foundry
+  - id: c
+    texto: En el portal de Azure, en la factura de la suscripción
+  - id: d
+    texto: En el panel de guardarraíles
+  correctas:
+  - b
+  explicacion: Permite probar el modelo desplegado con mensajes de sistema y parámetros sin escribir código.
+  distractores:
+    a: Requiere código y es para voz.
+    c: No permite probar el modelo.
+    d: Configura los controles de contenido, no prueba respuestas.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code
+- id: D2-008
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un desarrollador nuevo en el equipo debe crear despliegues y probar modelos en un proyecto de Foundry. ¿Qué rol
+    le asigna el administrador para el trabajo diario?
+  opciones:
+  - id: a
+    texto: Foundry Agent Consumer
+  - id: b
+    texto: Lector de facturación
+  - id: c
+    texto: Foundry User (antes Azure AI User)
+  - id: d
+    texto: Propietario de la suscripción
+  correctas:
+  - c
+  explicacion: Es el rol para el desarrollo diario en un proyecto de Foundry.
+  distractores:
+    a: Es para quien solo usa un agente publicado, no para desarrollar.
+    b: Solo permite ver costes.
+    d: Da muchos más permisos de los necesarios.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry
+- id: D2-009
   dominio: 2
   tarea: '2.1'
   objetivo: 2.1.3
   tipo: multiple_choice
   dificultad: media
-  enunciado: Un equipo no quiere guardar claves en el código de su cliente de chat. ¿Qué usa con AIProjectClient?
+  enunciado: Un desarrollador revisa el cliente de chat que ha heredado de otro equipo y quiere entender cada línea. En este
+    fragmento, ¿qué hace get_openai_client()?
+  codigo:
+    lenguaje: python
+    fuente: 'project = AIProjectClient(endpoint=PUNTO, credential=DefaultAzureCredential())
+
+      openai = project.get_openai_client()
+
+      response = openai.responses.create(model="chat-soporte", input="Hola")
+
+      print(response.output_text)'
+  opciones:
+  - id: a
+    texto: Despliega un modelo nuevo en el proyecto
+  - id: b
+    texto: Crea un agente con instrucciones
+  - id: c
+    texto: Inicia sesión con una clave de API guardada en el código
+  - id: d
+    texto: Devuelve un cliente compatible con OpenAI apuntado al proyecto de Foundry
+  correctas:
+  - d
+  explicacion: Con ese cliente se llama a la API Responses del proyecto.
+  distractores:
+    a: No despliega nada; el despliegue se crea antes.
+    b: Los agentes se crean con agents.create_version.
+    c: La autenticación la hace DefaultAzureCredential con Microsoft Entra.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code
+- id: D2-010
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una empresa no quiere claves en el código de su cliente de chat de Foundry. ¿Qué clase usa para autenticarse
+    con Microsoft Entra?
   opciones:
   - id: a
     texto: DefaultAzureCredential
   - id: b
-    texto: Una clave en el mensaje de sistema
+    texto: PromptAgentDefinition
   - id: c
-    texto: recognize_once_async
+    texto: SpeechConfig
   - id: d
-    texto: prebuilt-read
+    texto: AIProjectClient
   correctas:
   - a
-  explicacion: Utiliza la identidad de Microsoft Entra.
+  explicacion: Usa la identidad de Microsoft Entra (por ejemplo, tras az login en local) sin guardar claves en el código.
   distractores:
-    b: Expone el secreto.
-    c: Es de reconocimiento de voz.
-    d: Es un analizador.
+    b: Define un agente; no autentica.
+    c: Configura Azure Speech, no la autenticación con Entra para Foundry.
+    d: Conecta con el proyecto, pero necesita una credencial.
   referencia: https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code
-- id: D2-004
+- id: D2-011
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo mantiene una aplicación escrita con azure-ai-projects 1.x para Foundry clásico y quiere usar el código
+    de los ejemplos actuales, que usan la versión 2. ¿Qué debe saber?
+  opciones:
+  - id: a
+    texto: La versión 2 solo funciona en JavaScript
+  - id: b
+    texto: Las versiones 2.x corresponden al Foundry nuevo y no son compatibles con las 1.x
+  - id: c
+    texto: Son compatibles y basta con actualizar el paquete
+  - id: d
+    texto: La versión 2 elimina la necesidad de autenticarse
+  correctas:
+  - b
+  explicacion: 'El inicio rápido avisa de que el código con 2.x no es compatible con 1.x: hay que migrar, no mezclar.'
+  distractores:
+    a: Hay versión 2 para Python, como en los ejemplos.
+    c: No lo son; el código cambia.
+    d: Sigue haciendo falta una credencial.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/sdk-overview
+- id: D2-012
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.3
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué DOS elementos necesita un cliente de chat de Python para hablar con un modelo desplegado en un proyecto
+    de Foundry con la API Responses? (Elige dos.)
+  opciones:
+  - id: a
+    texto: Un analizador de Content Understanding
+  - id: b
+    texto: El punto de conexión del proyecto
+  - id: c
+    texto: El identificador del hilo (thread) de Assistants
+  - id: d
+    texto: El nombre del despliegue en el parámetro model
+  - id: e
+    texto: Un fichero SSML
+  correctas:
+  - b
+  - d
+  explicacion: AIProjectClient se crea con el endpoint del proyecto. responses.create llama al despliegue por su nombre.
+  distractores:
+    a: No interviene en un chat.
+    c: Los threads son del modelo clásico; un chat simple no los necesita.
+    e: Es para síntesis de voz.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code
+- id: D2-013
   dominio: 2
   tarea: '2.1'
   objetivo: 2.1.4
   tipo: multiple_choice
   dificultad: media
-  enunciado: Se quiere un agente que consulte manuales en PDF sin escribir código. ¿Qué combinación encaja?
+  enunciado: Una agencia de viajes quiere un asistente que consulte horarios actualizados en Internet y reserve en su sistema
+    mediante una API propia. ¿Qué debe crear?
   opciones:
   - id: a
-    texto: Un agente alojado con código propio
+    texto: Un despliegue de un modelo de embeddings
   - id: b
-    texto: Un despliegue Batch
+    texto: Un analizador de Content Understanding
   - id: c
-    texto: Azure Vision
+    texto: Un agente con la herramienta de búsqueda web y una herramienta OpenAPI
   - id: d
-    texto: Un agente de prompt con búsqueda en ficheros
-  correctas:
-  - d
-  explicacion: Se define de forma declarativa y se le añade la herramienta.
-  distractores:
-    a: Exige programar y empaquetar.
-    b: Es asíncrono, no un agente.
-    c: No crea agentes.
-  referencia: https://learn.microsoft.com/en-us/azure/foundry/agents/overview
-- id: D2-005
-  dominio: 2
-  tarea: '2.1'
-  objetivo: 2.1.5
-  tipo: multiple_choice
-  dificultad: media
-  enunciado: Un cliente debe mantener el contexto entre varios mensajes con un agente. ¿Qué objeto usa en la API actual?
-  opciones:
-  - id: a
-    texto: Un thread de Assistants
-  - id: b
-    texto: Una conversación (conversations.create)
-  - id: c
-    texto: Un embedding
-  - id: d
-    texto: Un analizador
-  correctas:
-  - b
-  explicacion: Guarda los turnos.
-  distractores:
-    a: Es el nombre antiguo.
-    c: Representa contenido.
-    d: Extrae datos.
-  referencia: https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code
-- id: D2-006
-  dominio: 2
-  tarea: '2.2'
-  objetivo: 2.2.1
-  tipo: multiple_choice
-  dificultad: media
-  enunciado: Una aplicación debe detectar datos personales en textos con resultados estructurados y un servicio especializado.
-    ¿Qué usa?
-  opciones:
-  - id: a
-    texto: Azure Speech
-  - id: b
-    texto: gpt-image
-  - id: c
-    texto: Azure Language
-  - id: d
-    texto: prebuilt-video
+    texto: Un modelo de chat con temperatura alta
   correctas:
   - c
-  explicacion: Ofrece detección de datos personales.
+  explicacion: 'Un agente combina modelo, instrucciones y herramientas: la búsqueda web aporta datos actuales y OpenAPI llama
+    a su API.'
   distractores:
-    a: Trabaja con voz.
-    b: Genera imágenes.
-    d: Analiza vídeo.
-  referencia: https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview
-- id: D2-007
-  dominio: 2
-  tarea: '2.2'
-  objetivo: 2.2.2
-  tipo: multiple_choice
-  dificultad: media
-  enunciado: Se quiere una conversación hablada fluida sin encadenar a mano transcripción, modelo y síntesis. ¿Qué encaja?
-  opciones:
-  - id: a
-    texto: Un modelo multimodal con audio o Voice Live
-  - id: b
-    texto: Solo speech to text
-  - id: c
-    texto: Solo text to speech
-  - id: d
-    texto: Global Batch
-  correctas:
-  - a
-  explicacion: Gestiona la voz de principio a fin.
-  distractores:
-    b: Solo transcribe.
-    c: Solo lee en voz alta.
-    d: Es asíncrono.
-  referencia: https://learn.microsoft.com/en-us/azure/foundry/agents/overview
-- id: D2-008
-  dominio: 2
-  tarea: '2.2'
-  objetivo: 2.2.3
-  tipo: multiple_choice
-  dificultad: media
-  enunciado: Un programa usa recognize_once_async y corta grabaciones de diez minutos. ¿Por qué?
-  opciones:
-  - id: a
-    texto: Porque falta SSML
-  - id: b
-    texto: Porque el audio debe ser una imagen
-  - id: c
-    texto: Porque necesita una GPU local
-  - id: d
-    texto: Está pensado para frases de hasta 30 segundos
-  correctas:
-  - d
-  explicacion: Para más hace falta reconocimiento continuo o por lotes.
-  distractores:
-    a: SSML es de síntesis.
-    b: No tiene sentido.
-    c: El servicio está en Azure.
-  referencia: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/get-started-speech-to-text
-- id: D2-009
-  dominio: 2
-  tarea: '2.3'
-  objetivo: 2.3.1
-  tipo: multiple_choice
-  dificultad: media
-  enunciado: ¿Cómo se envía una foto local a un modelo con visión dentro de la petición?
-  opciones:
-  - id: a
-    texto: Como clave de API
-  - id: b
-    texto: Como datos en base64 en el contenido del mensaje de usuario
-  - id: c
-    texto: En el nombre del despliegue
-  - id: d
-    texto: Solo por correo
-  correctas:
-  - b
-  explicacion: También se admite una URL pública.
-  distractores:
-    a: No es una imagen.
-    c: No admite imágenes.
-    d: No es un mecanismo de la API.
-  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-with-vision
-- id: D2-010
-  dominio: 2
-  tarea: '2.3'
-  objetivo: 2.3.2
-  tipo: multiple_choice
-  dificultad: media
-  enunciado: Un equipo tiene un despliegue de dall-e-3 que ha dejado de funcionar. ¿Qué debe hacer?
-  opciones:
-  - id: a
-    texto: Bajar la temperatura
-  - id: b
-    texto: Cambiar de navegador
-  - id: c
-    texto: Usar un modelo de la serie gpt-image
-  - id: d
-    texto: Usar speech to text
-  correctas:
-  - c
-  explicacion: dall-e-3 se retiró el 4 de marzo de 2026.
-  distractores:
-    a: No recupera un modelo retirado.
-    b: No es la causa.
-    d: No genera imágenes.
-  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e
-- id: D2-011
-  dominio: 2
-  tarea: '2.3'
-  objetivo: 2.3.3
-  tipo: multiple_choice
-  dificultad: media
-  enunciado: Un proyecto nuevo necesita preguntas abiertas sobre fotos. ¿Qué opción conviene?
-  opciones:
-  - id: a
-    texto: Un modelo multimodal
-  - id: b
-    texto: Image Analysis 4.0
-  - id: c
-    texto: Azure Speech
-  - id: d
-    texto: Un modelo de embeddings
-  correctas:
-  - a
-  explicacion: Entiende la imagen y responde con lenguaje natural.
-  distractores:
-    b: Está obsoleto y se retirará.
-    c: Trabaja con voz.
-    d: No responde preguntas por sí solo.
-  referencia: https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview
-- id: D2-012
-  dominio: 2
-  tarea: '2.4'
-  objetivo: 2.4.1
-  tipo: multiple_choice
-  dificultad: media
-  enunciado: Una gestoría quiere el importe y la fecha de facturas con el MENOR esfuerzo. ¿Qué analizador usa de partida?
-  opciones:
-  - id: a
-    texto: prebuilt-video
-  - id: b
-    texto: prebuilt-callCenter
-  - id: c
-    texto: prebuilt-image
-  - id: d
-    texto: prebuilt-invoice
-  correctas:
-  - d
-  explicacion: Está preparado para facturas.
-  distractores:
-    a: Es para vídeo.
-    b: Es para llamadas.
-    c: Es genérico para imágenes.
-  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/prebuilt-analyzers
-- id: D2-013
-  dominio: 2
-  tarea: '2.4'
-  objetivo: 2.4.2
-  tipo: multiple_choice
-  dificultad: media
-  enunciado: De miles de fotos de vehículos se quiere un JSON con color y daños según un esquema. ¿Qué servicio encaja?
-  opciones:
-  - id: a
-    texto: Azure Speech
-  - id: b
-    texto: Azure Content Understanding
-  - id: c
-    texto: Azure Language
-  - id: d
-    texto: DALL-E 3
-  correctas:
-  - b
-  explicacion: Convierte imágenes en datos con un esquema.
-  distractores:
-    a: Trabaja con voz.
-    c: Trabaja con texto.
-    d: Está retirado y generaba imágenes.
-  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview
+    a: Sirve para buscar por significado, no para actuar.
+    b: Extrae información de contenido, no reserva.
+    d: Sin herramientas no puede consultar ni reservar.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/toolbox-overview
 - id: D2-014
   dominio: 2
-  tarea: '2.4'
-  objetivo: 2.4.3
+  tarea: '2.1'
+  objetivo: 2.1.4
   tipo: matching
   dificultad: media
-  enunciado: Empareja cada contenido con un analizador de Content Understanding.
+  enunciado: Empareja cada necesidad de un agente con la herramienta adecuada.
   prompts:
   - id: '1'
-    texto: Llamadas de atención al cliente
+    texto: Calcular estadísticas y dibujar un gráfico
   - id: '2'
-    texto: Vídeos de formación
+    texto: Usar herramientas expuestas con un protocolo estándar
   - id: '3'
-    texto: Audio general
+    texto: Consultar noticias de hoy
+  - id: '4'
+    texto: Responder con los PDF que el usuario sube
   opciones:
   - id: a
-    texto: prebuilt-video
+    texto: Servidor MCP
   - id: b
-    texto: prebuilt-audio
+    texto: Detección de objetos
   - id: c
-    texto: prebuilt-receipt
+    texto: Búsqueda de ficheros
   - id: d
-    texto: prebuilt-callCenter
+    texto: Intérprete de código
+  - id: e
+    texto: Búsqueda web
   correctas:
   - - '1'
     - d
   - - '2'
     - a
   - - '3'
-    - b
-  explicacion: Hay analizadores por tipo de contenido.
+    - e
+  - - '4'
+    - c
+  explicacion: La búsqueda de ficheros usa documentos subidos; el intérprete de código ejecuta cálculos; la búsqueda web trae
+    datos actuales; MCP conecta herramientas estándar.
   distractores:
-    c: Es para recibos.
-  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/prebuilt-analyzers
+    b: Es una técnica de visión, no una herramienta de agente.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/toolbox-overview
 - id: D2-015
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.4
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una empresa ya tiene un agente escrito con LangGraph y su propia lógica y quiere que Foundry lo ejecute y gestione.
+    ¿Qué tipo de agente usa?
+  opciones:
+  - id: a
+    texto: Un agente de prompt
+  - id: b
+    texto: Un agente de prompt con voz
+  - id: c
+    texto: Un despliegue Batch
+  - id: d
+    texto: Un agente alojado (hosted)
+  correctas:
+  - d
+  explicacion: Los agentes alojados empaquetan tu código y tu marco en un contenedor que ejecuta Foundry.
+  distractores:
+    a: Se define de forma declarativa sin código; no ejecuta tu lógica de LangGraph.
+    b: Añade voz a un agente declarativo; no ejecuta código propio.
+    c: Es un tipo de despliegue de modelos, no un tipo de agente.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/agents/overview
+- id: D2-016
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.4
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Un equipo prueba un agente en el portal y quiere ver qué herramientas usó en cada respuesta y comparar dos versiones.
+    ¿Qué DOS capacidades de Foundry lo permiten? (Elige dos.)
+  opciones:
+  - id: a
+    texto: El tipo de despliegue Developer
+  - id: b
+    texto: El analizador prebuilt-layout
+  - id: c
+    texto: La transcripción por lotes
+  - id: d
+    texto: Las versiones del agente
+  - id: e
+    texto: Las trazas del agente
+  correctas:
+  - d
+  - e
+  explicacion: Foundry guarda versiones que se pueden comparar o revertir. Muestran el recorrido de cada respuesta, incluidas
+    las herramientas usadas.
+  distractores:
+    a: Sirve para evaluar modelos ajustados, no agentes.
+    b: Es de Content Understanding.
+    c: Es de Azure Speech.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/agents/overview
+- id: D2-017
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.5
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En este fragmento, el segundo mensaje («¿Y si son cuatro?») se entiende en el contexto del primero. ¿Qué lo hace
+    posible?
+  codigo:
+    lenguaje: python
+    fuente: 'openai = project.get_openai_client(agent_name="asistente-viajes")
+
+      conversation = openai.conversations.create()
+
+      r1 = openai.responses.create(conversation=conversation.id, input="Tres días en Lisboa")
+
+      r2 = openai.responses.create(conversation=conversation.id, input="¿Y si son cuatro?")'
+  opciones:
+  - id: a
+    texto: Que las dos llamadas usan la misma conversación
+  - id: b
+    texto: Que el agente tiene la temperatura baja
+  - id: c
+    texto: Que get_openai_client guarda el historial en el disco local
+  - id: d
+    texto: Que se usa un thread de Assistants
+  correctas:
+  - a
+  explicacion: La conversación guarda los items de turnos anteriores, así que el agente recuerda el contexto.
+  distractores:
+    b: La temperatura no da memoria entre turnos.
+    c: El historial lo guarda la conversación en el servicio.
+    d: En el Foundry nuevo los threads se sustituyen por conversations.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate
+- id: D2-018
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.5
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada concepto del Foundry clásico con su equivalente en el Foundry nuevo.
+  prompts:
+  - id: '1'
+    texto: Assistants
+  - id: '2'
+    texto: Runs
+  - id: '3'
+    texto: Threads
+  opciones:
+  - id: a
+    texto: Analizadores
+  - id: b
+    texto: Responses
+  - id: c
+    texto: Despliegues Batch
+  - id: d
+    texto: Conversations
+  - id: e
+    texto: Agentes con versiones
+  correctas:
+  - - '1'
+    - e
+  - - '2'
+    - b
+  - - '3'
+    - d
+  explicacion: En el Foundry nuevo, la conversación sustituye al thread, la respuesta al run y el agente versionado al assistant.
+  distractores:
+    c: No tiene relación con los agentes.
+    a: Son de Content Understanding.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate
+- id: D2-019
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.5
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena las llamadas de una aplicación que crea un agente y mantiene con él una conversación de dos turnos.
+  opciones:
+  - id: a
+    texto: Enviar cada turno con responses.create indicando la conversación
+  - id: b
+    texto: Obtener el cliente del agente con get_openai_client(agent_name=...)
+  - id: c
+    texto: Crear la versión del agente con agents.create_version
+  - id: d
+    texto: Abrir una conversación con conversations.create
+  correctas:
+  - c
+  - b
+  - d
+  - a
+  explicacion: Primero existe el agente; después se obtiene un cliente para él, se abre una conversación y se envían los turnos
+    dentro de ella.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate
+- id: D2-020
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.5
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un desarrollador migra un agente de Foundry clásico y busca el AgentID (un GUID) para identificarlo en el código
+    nuevo. ¿Qué es lo correcto?
+  opciones:
+  - id: a
+    texto: Debe copiar el GUID en el parámetro model
+  - id: b
+    texto: Los agentes se identifican ahora por su nombre y su versión
+  - id: c
+    texto: El GUID se obtiene de la ficha del modelo en el catálogo
+  - id: d
+    texto: Debe crear un thread con ese GUID
+  correctas:
+  - b
+  explicacion: 'En el Foundry nuevo ya no hay un AgentID con GUID: se usan nombre y versión.'
+  distractores:
+    a: model lleva un despliegue; además, el agente no se identifica por GUID.
+    c: La ficha describe el modelo, no el agente.
+    d: Los threads se sustituyen por conversations.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/runtime-components
+- id: D2-021
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una tienda en línea quiere clasificar el sentimiento de 10 000 reseñas al día con un modelo generativo y guardar
+    el resultado en su base de datos. ¿Qué prompt es el MÁS adecuado?
+  opciones:
+  - id: a
+    texto: Uno que pida una opinión detallada de la reseña
+  - id: b
+    texto: Uno con temperatura 2 para captar matices
+  - id: c
+    texto: Uno que pida elegir entre positivo, negativo o neutro y responder solo con esa palabra
+  - id: d
+    texto: Uno que pida resumir la reseña
+  correctas:
+  - c
+  explicacion: Una lista cerrada de valores y un formato exacto hacen que la salida la pueda procesar un programa.
+  distractores:
+    a: Una respuesta libre es difícil de guardar y comparar.
+    b: Más variedad hace la salida menos previsible.
+    d: Un resumen no da la categoría de sentimiento.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview
+- id: D2-022
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un banco quiere enmascarar los datos personales de los mensajes de clientes antes de guardarlos para análisis.
+    ¿Qué opción es la MÁS adecuada?
+  opciones:
+  - id: a
+    texto: La síntesis de voz
+  - id: b
+    texto: El análisis de sentimiento de Azure Language
+  - id: c
+    texto: Un modelo de generación de imágenes
+  - id: d
+    texto: La detección de datos personales (PII) de Azure Language
+  correctas:
+  - d
+  explicacion: Es una función especializada, con resultados estructurados y recomendada para trabajo nuevo.
+  distractores:
+    a: Genera voz.
+    b: Mide la opinión, no localiza datos personales.
+    c: No procesa texto.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview
+- id: D2-023
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo necesita, en una sola llamada, clasificar el motivo de cada correo, detectar la urgencia y proponer
+    una respuesta breve. Las categorías cambian a menudo. ¿Qué opción es la MÁS adecuada?
+  opciones:
+  - id: a
+    texto: Un modelo generativo con instrucciones y un formato de salida definido
+  - id: b
+    texto: Un analizador de Content Understanding para vídeo
+  - id: c
+    texto: Tres funciones separadas de Azure Language encadenadas
+  - id: d
+    texto: Azure Speech con SSML
+  correctas:
+  - a
+  explicacion: La tarea es flexible y combina varias técnicas; un modelo generativo con instrucciones se adapta sin entrenar
+    nada.
+  distractores:
+    b: No procesa correos.
+    c: Language no propone respuestas y varias de sus funciones son heredadas; además, añade complejidad.
+    d: Es para voz.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview
+- id: D2-024
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una empresa multinacional quiere saber en qué idioma está escrito cada mensaje entrante para enviarlo al equipo
+    correcto. ¿Qué función de Azure Language usa?
+  opciones:
+  - id: a
+    texto: Identificación del idioma de Azure Speech
+  - id: b
+    texto: Detección de idioma
+  - id: c
+    texto: Resumen abstractivo
+  - id: d
+    texto: Extracción de frases clave
+  correctas:
+  - b
+  explicacion: Detecta el idioma y la variante de un texto, y Microsoft la recomienda para trabajo nuevo.
+  distractores:
+    a: Trabaja con audio, no con texto escrito.
+    c: Acorta el texto, no indica el idioma.
+    d: Saca temas, no el idioma.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview
+- id: D2-025
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una empresa quiere que los clientes hablen con un asistente y reciban la respuesta hablada con la MENOR latencia,
+    sin encadenar transcripción, modelo de texto y síntesis. ¿Qué opción es la MÁS adecuada?
+  opciones:
+  - id: a
+    texto: Un analizador prebuilt-audio de Content Understanding
+  - id: b
+    texto: Transcripción por lotes y después un modelo de texto
+  - id: c
+    texto: Un modelo de audio en tiempo real con la API Realtime
+  - id: d
+    texto: Solo la síntesis de voz de Azure Speech
+  correctas:
+  - c
+  explicacion: La API Realtime ofrece conversaciones de voz a voz de baja latencia con un modelo de audio.
+  distractores:
+    a: Extrae información de grabaciones, no conversa.
+    b: Es asíncrona y encadena servicios.
+    d: Lee texto, pero no entiende lo que dice el cliente.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/realtime-audio
+- id: D2-026
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: 'Un fabricante instala un agente de voz en el mostrador de una tienda ruidosa: los clientes interrumpen y quiere
+    un avatar en pantalla. ¿Qué opción cubre MEJOR esos requisitos?'
+  opciones:
+  - id: a
+    texto: Azure Speech con recognize_once_async
+  - id: b
+    texto: Un modelo de embeddings
+  - id: c
+    texto: La síntesis de voz con SSML
+  - id: d
+    texto: Voice Live
+  correctas:
+  - d
+  explicacion: Une reconocimiento, modelo generativo y síntesis, y añade supresión de ruido, cancelación de eco, detección
+    de interrupciones y avatares.
+  distractores:
+    a: Reconoce una frase; no gestiona interrupciones ni avatar.
+    b: No conversa.
+    c: Ajusta cómo suena la voz, pero no escucha ni gestiona turnos.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live
+- id: D2-027
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.2
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada necesidad de voz con la opción más adecuada.
+  prompts:
+  - id: '1'
+    texto: Solo transcribir las grabaciones de un día
+  - id: '2'
+    texto: Conversación hablada natural con un modelo
+  - id: '3'
+    texto: Solo leer en voz alta un aviso
+  - id: '4'
+    texto: Agente de voz con ruido ambiente e interrupciones
+  opciones:
+  - id: a
+    texto: Reconocimiento de voz de Azure Speech
+  - id: b
+    texto: Síntesis de voz de Azure Speech
+  - id: c
+    texto: Voice Live
+  - id: d
+    texto: API Realtime con un modelo de audio
+  - id: e
+    texto: Content Understanding prebuilt-video
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - d
+  - - '3'
+    - b
+  - - '4'
+    - c
+  explicacion: Realtime para voz a voz con un modelo; Voice Live cuando hay ruido, interrupciones o avatar; Speech cuando
+    solo se transcribe o solo se lee.
+  distractores:
+    e: Analiza vídeo; ninguna necesidad lo pide.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live
+- id: D2-028
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.2
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué DOS funciones añade Voice Live a una conversación de voz frente a encadenar por tu cuenta reconocimiento
+    y síntesis? (Elige dos.)
+  opciones:
+  - id: a
+    texto: Detección de interrupciones y de fin de turno
+  - id: b
+    texto: Extracción de campos de facturas
+  - id: c
+    texto: Generación de imágenes
+  - id: d
+    texto: Despliegue Batch con descuento
+  - id: e
+    texto: Supresión de ruido y cancelación de eco
+  correctas:
+  - a
+  - e
+  explicacion: Gestiona cuándo habla cada uno. Están incluidas para conversaciones en entornos reales.
+  distractores:
+    b: Es Content Understanding.
+    c: Es GPT-image.
+    d: Es un tipo de despliegue de modelos.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live
+- id: D2-029
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un centro de atención usa este código para transcribir llamadas de 20 minutos y solo obtiene la primera frase.
+    ¿Qué debe cambiar?
+  codigo:
+    lenguaje: python
+    fuente: 'speech_config = speechsdk.SpeechConfig(subscription=CLAVE, endpoint=PUNTO)
+
+      speech_config.speech_recognition_language = "es-ES"
+
+      audio_config = speechsdk.audio.AudioConfig(filename="llamada.wav")
+
+      reconocedor = speechsdk.SpeechRecognizer(speech_config=speech_config, audio_config=audio_config)
+
+      print(reconocedor.recognize_once_async().get().text)'
+  opciones:
+  - id: a
+    texto: Usar el reconocimiento continuo con start_continuous_recognition y el evento recognized
+  - id: b
+    texto: Cambiar el idioma a en-US
+  - id: c
+    texto: Subir la temperatura del modelo
+  - id: d
+    texto: Usar SpeechSynthesizer
+  correctas:
+  - a
+  explicacion: recognize_once_async reconoce una sola frase; para audios largos se usa el reconocimiento continuo.
+  distractores:
+    b: El idioma no es la causa de que se detenga tras una frase.
+    c: Speech no usa ese parámetro.
+    d: Sirve para síntesis (texto a voz).
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-recognize-speech?pivots=programming-language-python
+- id: D2-030
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En una aplicación con el SDK de Azure Speech, ¿qué objeto indica de dónde viene el audio (un fichero o el micrófono)?
+  opciones:
+  - id: a
+    texto: SpeechSynthesizer
+  - id: b
+    texto: AudioConfig
+  - id: c
+    texto: SpeechConfig
+  - id: d
+    texto: AIProjectClient
+  correctas:
+  - b
+  explicacion: Define el origen del audio que va a reconocerse.
+  distractores:
+    a: Genera voz a partir de texto.
+    c: Define el recurso (clave y punto de conexión) y el idioma.
+    d: Conecta con un proyecto de Foundry, no con el audio.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/get-started-speech-to-text?pivots=programming-language-python
+- id: D2-031
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una aseguradora debe transcribir 50 000 grabaciones antiguas de llamadas. No necesita los resultados al momento.
+    ¿Qué modo de reconocimiento es el MÁS adecuado?
+  opciones:
+  - id: a
+    texto: El reconocimiento en tiempo real
+  - id: b
+    texto: recognize_once_async en un bucle
+  - id: c
+    texto: La transcripción por lotes
+  - id: d
+    texto: Voice Live
+  correctas:
+  - c
+  explicacion: Está pensada para procesar grandes volúmenes de audio de forma asíncrona.
+  distractores:
+    a: Está pensado para audio en directo.
+    b: Reconoce una frase por llamada; no es práctico para miles de grabaciones.
+    d: Es para conversaciones en directo con agentes de voz.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview
+- id: D2-032
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.3
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena los pasos de una aplicación que transcribe un fichero de audio con el SDK de Azure Speech.
+  opciones:
+  - id: a
+    texto: Llamar al reconocimiento y leer el texto
+  - id: b
+    texto: Crear AudioConfig con el fichero
+  - id: c
+    texto: Crear SpeechConfig con el recurso y el idioma
+  - id: d
+    texto: Crear el SpeechRecognizer con las dos configuraciones
+  correctas:
+  - c
+  - b
+  - d
+  - a
+  explicacion: Primero se configura el servicio y el idioma, después el origen del audio; con ambos se crea el reconocedor
+    y, por último, se reconoce.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-recognize-speech?pivots=programming-language-python
+- id: D2-033
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una aplicación envía a un modelo con visión la foto de un parachoques y la pregunta «¿Qué daños ves?». ¿Dónde
+    va la imagen?
+  opciones:
+  - id: a
+    texto: En el mensaje de sistema
+  - id: b
+    texto: En el nombre del despliegue
+  - id: c
+    texto: En un analizador de Content Understanding obligatorio
+  - id: d
+    texto: En el contenido del mensaje de usuario, junto al texto, como URL o en base64
+  correctas:
+  - d
+  explicacion: Las imágenes se incluyen en el mensaje de usuario, como URL accesible o como datos en base64.
+  distractores:
+    a: El mensaje de sistema lleva instrucciones de comportamiento.
+    b: Solo identifica el despliegue.
+    c: No es necesario para preguntar a un modelo con visión.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-with-vision
+- id: D2-034
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una aplicación pregunta a un modelo con visión por cientos de fotos al día; solo necesita saber si es un coche
+    o una moto y quiere el MENOR consumo de tokens. ¿Qué valor de detail usa?
+  opciones:
+  - id: a
+    texto: low
+  - id: b
+    texto: max
+  - id: c
+    texto: auto
+  - id: d
+    texto: high
+  correctas:
+  - a
+  explicacion: 'Procesa una versión reducida de la imagen: es más rápido y consume menos tokens, suficiente para una idea
+    general.'
+  distractores:
+    b: No es un valor de detail para imágenes de entrada.
+    c: Deja la elección al modelo y no garantiza el menor consumo.
+    d: Analiza con más detalle y consume más tokens, innecesario para distinguir coche de moto.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-with-vision
+- id: D2-035
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una empresa quiere preguntar a un modelo por imágenes guardadas en un almacenamiento privado al que no se accede
+    desde Internet. ¿Qué opción permite enviarlas?
+  opciones:
+  - id: a
+    texto: Usar un modelo de embeddings de texto
+  - id: b
+    texto: Enviarlas codificadas en base64 en el mensaje
+  - id: c
+    texto: Subir la temperatura para que la encuentre
+  - id: d
+    texto: Poner la ruta del fichero local en el mensaje de sistema
+  correctas:
+  - b
+  explicacion: Si la URL no es accesible públicamente, la imagen puede ir como datos en base64.
+  distractores:
+    a: No interpreta imágenes.
+    c: La temperatura no tiene que ver con el acceso a la imagen.
+    d: El modelo no puede leer una ruta local, y el sistema no es el sitio de la imagen.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-with-vision
+- id: D2-036
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.1
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué DOS requisitos debe cumplir una aplicación para hacer preguntas sobre una foto a un modelo de Foundry? (Elige
+    dos.)
+  opciones:
+  - id: a
+    texto: Activar Azure Face
+  - id: b
+    texto: Desplegar el modelo como Developer
+  - id: c
+    texto: Crear antes un analizador personalizado
+  - id: d
+    texto: Incluir la imagen en el mensaje de usuario como URL accesible o base64
+  - id: e
+    texto: Usar un modelo con capacidad de visión
+  correctas:
+  - d
+  - e
+  explicacion: Es la forma de pasar la imagen al modelo. Solo los modelos con visión aceptan imágenes en la entrada.
+  distractores:
+    a: Solo es necesario para caras, y es de acceso limitado.
+    b: El tipo Developer solo sirve para evaluar modelos ajustados.
+    c: No hace falta Content Understanding para preguntar sobre una imagen.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-with-vision
+- id: D2-037
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo genera imágenes con un modelo GPT-image y quiere guardarlas como ficheros. ¿Cómo recibe la imagen?
+  opciones:
+  - id: a
+    texto: Como texto descriptivo de la imagen
+  - id: b
+    texto: Como un fichero SSML
+  - id: c
+    texto: Codificada en base64 en la respuesta
+  - id: d
+    texto: Como una URL temporal pública que caduca en una hora
+  correctas:
+  - c
+  explicacion: Los modelos GPT-image devuelven la imagen en base64, que la aplicación decodifica y guarda.
+  distractores:
+    a: Eso sería un modelo con visión describiendo, no generando.
+    b: SSML es para voz.
+    d: Estos modelos devuelven base64, no una URL.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e
+- id: D2-038
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una tienda quiere cambiar solo el fondo de las fotos de sus productos y conservar el producto intacto. ¿Qué capacidad
+    de los modelos GPT-image usa?
+  opciones:
+  - id: a
+    texto: Subir el número de imágenes n a 10
+  - id: b
+    texto: El detail high
+  - id: c
+    texto: Generar una imagen nueva sin la original
+  - id: d
+    texto: La edición con una máscara (inpainting)
+  correctas:
+  - d
+  explicacion: Con la imagen y una máscara, el modelo repinta solo la zona indicada.
+  distractores:
+    a: Da más variantes, no limita el cambio al fondo.
+    b: Es un parámetro de las imágenes de entrada para modelos con visión.
+    c: Crearía otra imagen; el producto no quedaría intacto.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e
+- id: D2-039
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una aplicación pide al modelo de imágenes algo que vulnera las políticas de contenido. ¿Qué ocurre?
+  opciones:
+  - id: a
+    texto: El filtro de contenido bloquea la petición y no se devuelve imagen
+  - id: b
+    texto: Se genera la imagen con una marca de agua
+  - id: c
+    texto: Se cambia automáticamente a dall-e-3
+  - id: d
+    texto: Se genera pero solo en baja calidad
+  correctas:
+  - a
+  explicacion: Las API de imagen incluyen un filtro de contenido que, si detecta contenido dañino, no devuelve imagen y la
+    llamada falla con un error de filtro.
+  distractores:
+    b: No se devuelve imagen.
+    c: dall-e-3 está retirado.
+    d: 'El filtro no rebaja la calidad: bloquea.'
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e
+- id: D2-040
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.2
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada parámetro o capacidad de la generación de imágenes con su efecto.
+  prompts:
+  - id: '1'
+    texto: Máscara
+  - id: '2'
+    texto: n
+  - id: '3'
+    texto: Calidad
+  - id: '4'
+    texto: Tamaño
+  opciones:
+  - id: a
+    texto: Temperatura de 0 a 2
+  - id: b
+    texto: Dimensiones de la imagen
+  - id: c
+    texto: Nivel de detalle de la imagen
+  - id: d
+    texto: Zona de la imagen que se edita
+  - id: e
+    texto: Número de imágenes que se generan
+  correctas:
+  - - '1'
+    - d
+  - - '2'
+    - e
+  - - '3'
+    - c
+  - - '4'
+    - b
+  explicacion: n fija cuántas imágenes; el tamaño, sus dimensiones; la calidad, el nivel de detalle; la máscara, la zona que
+    se repinta.
+  distractores:
+    a: Es un parámetro de los modelos de texto, no de la generación de imágenes.
+  referencia: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e
+- id: D2-041
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una empresa quiere extraer los mismos campos (marca, modelo, color) de 50 000 fotos de coches y guardarlos en
+    una tabla. ¿Qué opción es la MÁS adecuada?
+  opciones:
+  - id: a
+    texto: Azure Face
+  - id: b
+    texto: Content Understanding con un analizador de imágenes con esos campos
+  - id: c
+    texto: Image Analysis 4.0
+  - id: d
+    texto: Preguntar a un chat con visión foto a foto y copiar las respuestas
+  correctas:
+  - b
+  explicacion: Produce un resultado estructurado y repetible con un esquema de campos para muchas imágenes.
+  distractores:
+    a: Trabaja con caras, no con coches.
+    c: Está obsoleto; no se usa en proyectos nuevos.
+    d: Las respuestas libres son difíciles de normalizar en una tabla.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/prebuilt-analyzers
+- id: D2-042
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un servicio de atención quiere que los clientes envíen una foto y hagan preguntas libres sobre ella («¿Este enchufe
+    es compatible con mi cargador?»). ¿Qué opción es la MÁS adecuada?
+  opciones:
+  - id: a
+    texto: Un analizador prebuilt-read
+  - id: b
+    texto: Un modelo GPT-image
+  - id: c
+    texto: Un modelo multimodal con visión
+  - id: d
+    texto: La detección de objetos
+  correctas:
+  - c
+  explicacion: Responde preguntas abiertas sobre una imagen en una conversación.
+  distractores:
+    a: Solo lee texto; no responde preguntas abiertas.
+    b: Genera imágenes; no las interpreta.
+    d: Localiza objetos, pero no razona sobre compatibilidad.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/migration-options
+- id: D2-043
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un desarrollador quiere añadir a una app nueva la comparación de la cara del selfi con la del documento de identidad.
+    ¿Qué debe tener en cuenta?
+  opciones:
+  - id: a
+    texto: Basta con un modelo de embeddings de texto
+  - id: b
+    texto: Debe usar Image Analysis 4.0, que es el recomendado
+  - id: c
+    texto: Debe usar la generación de imágenes con máscara
+  - id: d
+    texto: Azure Face es de acceso limitado y requiere la aprobación de Microsoft
+  correctas:
+  - d
+  explicacion: El acceso a Face depende de criterios de elegibilidad y uso, y se solicita con un formulario.
+  distractores:
+    a: No compara caras.
+    b: Está obsoleto y no compara caras.
+    c: Edita imágenes, no compara caras.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/face/overview-identity
+- id: D2-044
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.3
+  tipo: matching
+  dificultad: alta
+  enunciado: Empareja cada necesidad de una aplicación con visión con la opción más adecuada.
+  prompts:
+  - id: '1'
+    texto: Crear la imagen de un producto que no existe
+  - id: '2'
+    texto: Leer el texto de documentos escaneados
+  - id: '3'
+    texto: Responder preguntas abiertas sobre una foto
+  - id: '4'
+    texto: Obtener campos fijos de miles de fotos
+  opciones:
+  - id: a
+    texto: Image Analysis 4.0
+  - id: b
+    texto: Modelo multimodal con visión
+  - id: c
+    texto: Content Understanding con prebuilt-read
+  - id: d
+    texto: Analizador de imágenes de Content Understanding
+  - id: e
+    texto: Modelo GPT-image
+  correctas:
+  - - '1'
+    - e
+  - - '2'
+    - c
+  - - '3'
+    - b
+  - - '4'
+    - d
+  explicacion: 'Preguntas abiertas: modelo con visión; texto: prebuilt-read; crear: GPT-image; campos repetibles: un analizador
+    con esquema.'
+  distractores:
+    a: Está obsoleto; no se elige en una aplicación nueva.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/migration-options
+- id: D2-045
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una gestoría quiere el importe, la fecha y el proveedor de miles de facturas con el MENOR esfuerzo de configuración.
+    ¿Qué analizador de Content Understanding usa como punto de partida?
+  opciones:
+  - id: a
+    texto: prebuilt-invoice
+  - id: b
+    texto: prebuilt-audio
+  - id: c
+    texto: prebuilt-videoSearch
+  - id: d
+    texto: prebuilt-layout
+  correctas:
+  - a
+  explicacion: Es el analizador predefinido para facturas; Microsoft recomienda copiarlo para producción.
+  distractores:
+    b: Es para audio.
+    c: Es para vídeo.
+    d: Devuelve la estructura del documento, no los campos de la factura.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/prebuilt-analyzers
+- id: D2-046
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo solo necesita el texto y las tablas de miles de PDF escaneados, sin campos generados, y quiere evitar
+    el coste de un modelo generativo. ¿Qué analizador usa?
+  opciones:
+  - id: a
+    texto: prebuilt-callCenter
+  - id: b
+    texto: prebuilt-layout
+  - id: c
+    texto: prebuilt-document con campos Generate
+  - id: d
+    texto: prebuilt-imageSearch
+  correctas:
+  - b
+  explicacion: Extrae texto con estructura (tablas, párrafos, figuras) sin usar un modelo generativo.
+  distractores:
+    a: Es para llamadas.
+    c: Usaría un modelo generativo, con su coste.
+    d: Describe imágenes.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/prebuilt-analyzers
+- id: D2-047
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo lleva a producción un analizador basado en prebuilt-invoice. ¿Qué recomienda Microsoft?
+  opciones:
+  - id: a
+    texto: Usar directamente el predefinido para recibir mejoras automáticas
+  - id: b
+    texto: Convertirlo en un analizador de vídeo
+  - id: c
+    texto: Copiar el analizador predefinido y usar la copia en producción
+  - id: d
+    texto: Desactivar la confianza para ganar velocidad
+  correctas:
+  - c
+  explicacion: La definición del predefinido puede cambiar entre versiones; la copia mantiene el comportamiento estable.
+  distractores:
+    a: Precisamente esos cambios pueden alterar los resultados en producción.
+    b: No tiene sentido para facturas.
+    d: Perdería la base para decidir qué se revisa.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/prebuilt-analyzers
+- id: D2-048
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.1
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada campo con el método de Content Understanding que lo obtiene.
+  prompts:
+  - id: '1'
+    texto: 'El tipo de documento: factura, albarán u otro'
+  - id: '2'
+    texto: Un resumen de las condiciones del contrato
+  - id: '3'
+    texto: El importe total que aparece en la factura
+  opciones:
+  - id: a
+    texto: Extract
+  - id: b
+    texto: Detect
+  - id: c
+    texto: Generate
+  - id: d
+    texto: Classify
+  - id: e
+    texto: Translate
+  correctas:
+  - - '1'
+    - d
+  - - '2'
+    - c
+  - - '3'
+    - a
+  explicacion: Extract copia un valor que aparece; Classify elige una categoría de una lista; Generate produce un valor nuevo.
+  distractores:
+    e: No es un método de los campos de Content Understanding.
+    b: No es un método de los campos de Content Understanding.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/best-practices
+- id: D2-049
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo diseña un analizador de imágenes de Content Understanding y quiere un campo con el valor exacto de
+    la matrícula usando el método Extract. ¿Qué ocurre?
+  opciones:
+  - id: a
+    texto: Hay que activar detail high
+  - id: b
+    texto: Funciona igual que en documentos
+  - id: c
+    texto: Hay que usar prebuilt-callCenter
+  - id: d
+    texto: Extract solo se admite en analizadores de documentos; en imágenes se usa Generate o Classify
+  correctas:
+  - d
+  explicacion: Las buenas prácticas indican que extract solo está disponible para documentos.
+  distractores:
+    a: Es un parámetro de los modelos con visión, no de Content Understanding.
+    b: 'No: en imágenes no hay Extract.'
+    c: Es para llamadas.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/best-practices
+- id: D2-050
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una aseguradora recibe fotos de siniestros y quiere clasificar cada una como «vehículo», «vivienda» u «otro»
+    en un sistema de expedientes. ¿Qué método de campo usa en Content Understanding?
+  opciones:
+  - id: a
+    texto: Classify
+  - id: b
+    texto: Generate
+  - id: c
+    texto: Transcribe
+  - id: d
+    texto: Extract
+  correctas:
+  - a
+  explicacion: Elige una categoría de una lista cerrada, y está disponible para imágenes.
+  distractores:
+    b: Produciría texto libre, no una categoría de una lista.
+    c: No es un método de campo, y sería para audio.
+    d: Solo existe en documentos.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/best-practices
+- id: D2-051
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo quiere preparar un buscador de imágenes y necesita una descripción de un párrafo de cada una. ¿Qué
+    analizador predefinido usa?
+  opciones:
+  - id: a
+    texto: prebuilt-audioSearch
+  - id: b
+    texto: prebuilt-imageSearch
+  - id: c
+    texto: prebuilt-read
+  - id: d
+    texto: prebuilt-invoice
+  correctas:
+  - b
+  explicacion: Genera una descripción de un párrafo de cada imagen, pensada para búsqueda (RAG).
+  distractores:
+    a: Es para audio.
+    c: Lee texto de documentos.
+    d: Es para facturas.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/prebuilt-analyzers
+- id: D2-052
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo extrae campos de fotos con Content Understanding y quiere mandar a revisión los resultados con confianza
+    menor de 0,80. ¿Qué debe saber?
+  opciones:
+  - id: a
+    texto: Debe cambiar a prebuilt-video
+  - id: b
+    texto: La confianza de las imágenes vale 1 por defecto
+  - id: c
+    texto: Solo los analizadores de documentos dan puntuación de confianza; para imágenes necesita otra regla de revisión
+  - id: d
+    texto: Basta con activar la confianza en el analizador de imágenes
+  correctas:
+  - c
+  explicacion: La confianza y el origen solo están disponibles en analizadores de documentos.
+  distractores:
+    a: Tampoco da confianza.
+    b: No se devuelve confianza en imágenes.
+    d: No existe para imágenes.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/best-practices
+- id: D2-053
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un centro de atención quiere, de cada llamada grabada, los temas tratados, el sentimiento y los puntos clave.
+    ¿Qué analizador predefinido es el MÁS adecuado?
+  opciones:
+  - id: a
+    texto: prebuilt-invoice
+  - id: b
+    texto: prebuilt-imageSearch
+  - id: c
+    texto: prebuilt-layout
+  - id: d
+    texto: prebuilt-callCenter
+  correctas:
+  - d
+  explicacion: 'Está pensado para grabaciones de llamadas: extrae temas, sentimiento y puntos clave.'
+  distractores:
+    a: Es para facturas.
+    b: Es para imágenes.
+    c: Es para documentos.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/prebuilt-analyzers
+- id: D2-054
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un centro de formación sube 300 vídeos de cursos y quiere dividirlos en partes con su transcripción y una descripción
+    para un buscador. ¿Qué analizador usa?
+  opciones:
+  - id: a
+    texto: prebuilt-videoSearch
+  - id: b
+    texto: prebuilt-read
+  - id: c
+    texto: prebuilt-documentSearch
+  - id: d
+    texto: prebuilt-audioSearch
+  correctas:
+  - a
+  explicacion: Divide los vídeos en segmentos por cambios de tema o de escena, con transcripción y descripción de cada uno.
+  distractores:
+    b: Lee texto de documentos.
+    c: Es para documentos.
+    d: Solo trabaja con audio y no describe lo que se ve.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/prebuilt-analyzers
+- id: D2-055
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo quiere clasificar automáticamente cada vídeo de su archivo como «formación», «marketing» u «otro» con
+    Content Understanding. ¿Qué recomienda la documentación?
+  opciones:
+  - id: a
+    texto: Convertir los vídeos a PDF
+  - id: b
+    texto: Definir las categorías de contenido e incluir una categoría «otro»
+  - id: c
+    texto: Usar la confianza para decidir la categoría
+  - id: d
+    texto: Usar el método Extract para el campo de categoría
+  correctas:
+  - b
+  explicacion: Sin una categoría de escape, el contenido se fuerza a una de las listadas.
+  distractores:
+    a: No es el procedimiento.
+    c: Los analizadores de vídeo no dan confianza.
+    d: Extract solo existe en documentos.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/best-practices
+- id: D2-056
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.3
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué DOS resultados puede obtener Content Understanding de una grabación de audio? (Elige dos.)
+  opciones:
+  - id: a
+    texto: Una puntuación de confianza por campo
+  - id: b
+    texto: Una imagen generada de los participantes
+  - id: c
+    texto: Un campo obtenido con Extract
+  - id: d
+    texto: La transcripción
+  - id: e
+    texto: Un resumen de la conversación
+  correctas:
+  - d
+  - e
+  explicacion: Los analizadores de audio transcriben la grabación. prebuilt-audioSearch genera un resumen de un párrafo.
+  distractores:
+    a: Solo la dan los analizadores de documentos.
+    b: Content Understanding no genera imágenes.
+    c: Extract solo existe en documentos.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/prebuilt-analyzers
+- id: D2-057
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.4
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena los pasos de una aplicación que extrae los campos de una factura con la API REST de Content Understanding.
+  opciones:
+  - id: a
+    texto: Leer la cabecera Operation-Location de la respuesta 202
+  - id: b
+    texto: Leer los campos y su confianza
+  - id: c
+    texto: Consultar con GET el resultado hasta que el estado sea Succeeded
+  - id: d
+    texto: Enviar el documento con POST al analizador
+  correctas:
+  - d
+  - a
+  - c
+  - b
+  explicacion: 'El análisis es asíncrono: el POST devuelve 202 con la dirección del resultado, se consulta hasta que termina
+    y después se leen los campos.'
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/quickstart/use-rest-api
+- id: D2-058
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.4
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una aplicación envía una factura al analizador con POST y recibe 202 Accepted. ¿Dónde están los campos extraídos?
+  opciones:
+  - id: a
+    texto: En un fichero SSML
+  - id: b
+    texto: En el cuerpo de la respuesta 202
+  - id: c
+    texto: En el resultado al que apunta la cabecera Operation-Location, que se consulta hasta que termina
+  - id: d
+    texto: En el registro de actividad de Azure
+  correctas:
+  - c
+  explicacion: 'El análisis es asíncrono: hay que consultar el resultado hasta que su estado sea Succeeded.'
+  distractores:
+    a: SSML es para voz.
+    b: La respuesta inicial solo indica que la operación se aceptó.
+    d: No contiene los resultados del análisis.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/quickstart/use-rest-api
+- id: D2-059
   dominio: 2
   tarea: '2.4'
   objetivo: 2.4.4
   tipo: multiple_choice
   dificultad: alta
-  enunciado: Un campo debe contener una categoría elegida de una lista según el documento. ¿Qué método de Content Understanding
-    se usa?
+  enunciado: Un equipo configura un analizador de facturas con campos Generate y Classify, pero las llamadas fallan porque
+    falta un recurso. ¿Qué necesita Content Understanding para esas funciones generativas?
   opciones:
   - id: a
-    texto: Extract
+    texto: Una voz personalizada de Azure Speech
   - id: b
-    texto: Generate
+    texto: Un recurso de Azure Face
   - id: c
-    texto: Classify
+    texto: Un despliegue Developer
   - id: d
-    texto: Transcribe
+    texto: Un modelo de chat desplegado en Foundry
   correctas:
-  - c
-  explicacion: Elige una categoría.
+  - d
+  explicacion: Las funciones generativas usan un modelo de chat desplegado; los analizadores de solo extracción como prebuilt-read
+    no lo necesitan.
   distractores:
-    a: Copia un valor que aparece.
-    b: Produce un valor nuevo, como un resumen.
-    d: No es uno de los tres métodos.
-  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview
+    a: No tiene relación.
+    b: No interviene en facturas.
+    c: Solo sirve para evaluar modelos ajustados.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/models-deployments
+- id: D2-060
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.4
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una empresa extrae datos de contratos. El campo «importe de la penalización» es crítico y el campo «observaciones»
+    no. ¿Qué umbrales de confianza propone Microsoft como punto de partida?
+  opciones:
+  - id: a
+    texto: Uno más alto para el campo crítico (0,90) que para el no crítico (0,70), ajustados con pruebas
+  - id: b
+    texto: Un umbral único de 0,50, igual para el importe y para las observaciones
+  - id: c
+    texto: Un umbral de 1,00 en los dos campos
+  - id: d
+    texto: Prescindir del umbral y revisar a mano cada contrato
+  correctas:
+  - a
+  explicacion: Microsoft sugiere como inicio 0,90 para campos críticos, 0,80 para importantes y 0,70 para no críticos, y fijarlos
+    experimentalmente.
+  distractores:
+    b: No distingue la importancia de los campos.
+    c: Mandaría casi todo a revisión.
+    d: Pierde la ventaja de la confianza.
+  referencia: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/best-practices

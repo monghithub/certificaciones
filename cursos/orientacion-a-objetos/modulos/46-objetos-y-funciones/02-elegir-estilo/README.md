@@ -85,5 +85,5 @@ F2:
 
 ## Referencias
 
-- dev.java, [Lambda Expressions](https://dev.java/learn/lambdas/).
+- dev.java, [Lambda Expressions](https://dev.java/learn/language/fp/lambdas/).
 - Documentación de Python, [Functional Programming HOWTO](https://docs.python.org/3/howto/functional.html).

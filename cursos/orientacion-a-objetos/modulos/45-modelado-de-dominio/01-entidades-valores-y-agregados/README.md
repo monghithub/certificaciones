@@ -82,4 +82,4 @@ Reglas para diseñarlos:
 ## Referencias
 
 - En «Informática Básica»: [Agregados](/c/informatica-basica/modulo/13-domain-driven-design/03-agregados) y [Por qué DDD](/c/informatica-basica/modulo/13-domain-driven-design/01-por-que-ddd).
-- dev.java, [Records](https://dev.java/learn/records/).
+- dev.java, [Records](https://dev.java/learn/language/oop/records/).
