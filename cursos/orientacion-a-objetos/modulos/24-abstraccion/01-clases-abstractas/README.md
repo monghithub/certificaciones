@@ -74,5 +74,5 @@ Son los mensajes reales de Java 25 y Python 3.15. En Python, la comprobación la
 ## Referencias
 
 - Oracle, [Abstract Methods and Classes](https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html).
-- dev.java, [Abstract Methods and Classes](https://dev.java/learn/inheritance/abstract-classes/).
+- dev.java, [Abstract Methods and Classes](https://dev.java/learn/language/oop/inheritance/abstract-classes/).
 - Documentación de Python, [`abc`](https://docs.python.org/3/library/abc.html).

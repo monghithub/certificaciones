@@ -70,4 +70,4 @@ Siguiendo el criterio del módulo de composición, la estrategia suele ser la op
 ## Referencias
 
 - En «Informática Básica»: [Patrones de comportamiento](/c/informatica-basica/modulo/02-patrones-de-diseno/04-comportamiento).
-- dev.java, [Interfaces](https://dev.java/learn/interfaces/) y [Abstract Methods and Classes](https://dev.java/learn/inheritance/abstract-classes/).
+- dev.java, [Interfaces](https://dev.java/learn/language/oop/interfaces/) y [Abstract Methods and Classes](https://dev.java/learn/language/oop/inheritance/abstract-classes/).

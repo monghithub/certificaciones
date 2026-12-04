@@ -92,5 +92,5 @@ Una interfaz con una sola implementación y sin perspectivas de tener otra es ce
 
 ## Referencias
 
-- dev.java, [Interfaces](https://dev.java/learn/interfaces/).
+- dev.java, [Interfaces](https://dev.java/learn/language/oop/interfaces/).
 - Documentación de Python, [`collections.abc`](https://docs.python.org/3/library/collections.abc.html) y [`typing.Protocol`](https://docs.python.org/3/library/typing.html#typing.Protocol).

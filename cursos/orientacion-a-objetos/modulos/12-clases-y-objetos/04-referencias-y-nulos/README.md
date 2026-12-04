@@ -86,6 +86,6 @@ Formas de evitarlo, de más a menos recomendable en este nivel:
 
 ## Referencias
 
-- dev.java, [Creating Objects](https://dev.java/learn/classes-objects/creating-objects/).
+- dev.java, [Creating Objects](https://dev.java/learn/language/oop/classes-objects/creating-objects/).
 - Documentación de Python, [A Word About Names and Objects](https://docs.python.org/3/tutorial/classes.html#a-word-about-names-and-objects).
 - Oracle, [`NullPointerException`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/NullPointerException.html) (Java 25) y [JEP 358: Helpful NullPointerExceptions](https://openjdk.org/jeps/358).

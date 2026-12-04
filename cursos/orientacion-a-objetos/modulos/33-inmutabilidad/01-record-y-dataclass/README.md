@@ -79,6 +79,6 @@ Las dos construcciones son **superficiales**: si un componente es una lista muta
 
 ## Referencias
 
-- dev.java, [Using Record to Model Immutable Data](https://dev.java/learn/records/).
+- dev.java, [Using Record to Model Immutable Data](https://dev.java/learn/language/oop/records/).
 - OpenJDK, [JEP 395: Records](https://openjdk.org/jeps/395).
 - Documentación de Python, [`dataclasses`](https://docs.python.org/3/library/dataclasses.html).

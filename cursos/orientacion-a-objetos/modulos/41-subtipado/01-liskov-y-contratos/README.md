@@ -99,5 +99,5 @@ X:
 
 ## Referencias
 
-- dev.java, [Polymorphism](https://dev.java/learn/inheritance/polymorphism/).
+- dev.java, [Polymorphism](https://dev.java/learn/language/oop/inheritance/polymorphism/).
 - En «Informática Básica»: [Sustitución de Liskov](/c/informatica-basica/modulo/01-principios-solid/03-sustitucion-de-liskov).

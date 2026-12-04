@@ -66,6 +66,6 @@ Una interfaz con un solo método (`Descuento`, `Suscriptor`) se puede sustituir 
 
 ## Referencias
 
-- dev.java, [Lambda Expressions](https://dev.java/learn/lambdas/).
+- dev.java, [Lambda Expressions](https://dev.java/learn/language/fp/lambdas/).
 - Oracle, [`java.util.function`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/package-summary.html) (Java 25).
 - Documentación de Python, [Functional Programming HOWTO](https://docs.python.org/3/howto/functional.html).

@@ -104,5 +104,5 @@ Esta distinción es central en el diseño guiado por el dominio (DDD), que se tr
 
 ## Referencias
 
-- dev.java, [Using Record to Model Immutable Data](https://dev.java/learn/records/).
+- dev.java, [Using Record to Model Immutable Data](https://dev.java/learn/language/oop/records/).
 - Documentación de Python, [`dataclasses`](https://docs.python.org/3/library/dataclasses.html).

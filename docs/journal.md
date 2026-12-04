@@ -928,3 +928,9 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Bancos:** se rehacen enteros (244 de examen y 244 de repaso, 4 de cada por objetivo) con el mismo script de apoyo que AI-901. `workspace.google.com` se añade a las fuentes oficiales para citar la política de datos de Gemini en Workspace.
 - **Simulacro:** la página oficial dice 90 minutos y entre 50 y 60 preguntas de opción múltiple. Decisión: 55 preguntas y solo opción múltiple (`examen.tipos`). Banco rotatorio de 89 preguntas inéditas que cubre los 61 objetivos; cuotas por intento D1 17, D2 19, D3 11 y D4 8.
 - **Pendiente:** el curso no tiene laboratorio. Queda por decidir si conviene uno, con las pruebas gratuitas de AI Studio, para un examen de perfil de negocio.
+
+### Enlaces de dev.java en «Programación orientada a objetos»
+
+- **Motivo:** pendiente anotado el 2026-12-03; el responsable pidió corregir los enlaces.
+- **Hecho:** cada ruta antigua se ha resuelto con la redirección que publica la propia página (`meta refresh`) y cada destino se ha comprobado (200, sin otra redirección). 266 enlaces en 78 ficheros; ningún otro curso usaba las rutas antiguas.
+- **Hallazgo:** `/learn/oop/` lleva a `/learn/language/oop/classes/`, y genéricos y lambdas están ahora en `/learn/language/fp/`.

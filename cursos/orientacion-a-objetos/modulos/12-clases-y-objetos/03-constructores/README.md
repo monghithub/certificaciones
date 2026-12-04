@@ -85,5 +85,5 @@ En Python, si defines dos `__init__`, el segundo **sustituye** al primero sin av
 
 ## Referencias
 
-- dev.java, [Calling Methods and Constructors](https://dev.java/learn/classes-objects/calling-methods-constructors/).
+- dev.java, [Calling Methods and Constructors](https://dev.java/learn/language/oop/classes-objects/calling-methods-constructors/).
 - Documentación de Python, [`object.__init__`](https://docs.python.org/3/reference/datamodel.html#object.__init__).

@@ -65,5 +65,5 @@ La delegación no es solo para envolver colecciones. El avisador del nivel Bási
 
 ## Referencias
 
-- dev.java, [Inheritance](https://dev.java/learn/inheritance/).
+- dev.java, [Inheritance](https://dev.java/learn/language/oop/inheritance/).
 - Documentación de Python, [Classes](https://docs.python.org/3/tutorial/classes.html).

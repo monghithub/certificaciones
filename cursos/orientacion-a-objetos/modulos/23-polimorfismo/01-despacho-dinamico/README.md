@@ -90,6 +90,6 @@ En Java solo se pueden enviar los mensajes que tiene el tipo declarado: si `Tria
 
 ## Referencias
 
-- dev.java, [Polymorphism](https://dev.java/learn/inheritance/polymorphism/).
+- dev.java, [Polymorphism](https://dev.java/learn/language/oop/inheritance/polymorphism/).
 - Oracle, [Polymorphism](https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html).
 - Documentación de Python, [Inheritance](https://docs.python.org/3/tutorial/classes.html#inheritance).
