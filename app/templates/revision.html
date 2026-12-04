@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block titulo %}Revisión del simulacro{% endblock %}
+{% block contenido %}
+<h1>Revisión antes de entregar</h1>
+<p class="suave">{{ total - sin_responder }} de {{ total }} respondidas · {{ sin_responder }} sin responder · {{ n_marcadas }} marcadas para revisar
+  {% if restante is not none %} · Tiempo restante: <span id="cronometro" class="crono" data-segundos="{{ restante }}" data-fin="{{ base }}/tests/{{ i.id }}/resultado">—</span>{% endif %}</p>
+<p>Pulsa un número para volver a esa pregunta. {% if i.filtro != 'estudio' %}Hasta entregar puedes cambiar cualquier respuesta.{% endif %}</p>
+<p class="filtros-revision">
+  <a class="btn{{ ' sec' if ver }}" href="{{ base }}/tests/{{ i.id }}/revision">Todas ({{ total }})</a>
+  <a class="btn{{ ' sec' if ver != 'sin' }}" href="{{ base }}/tests/{{ i.id }}/revision?ver=sin">Sin responder ({{ sin_responder }})</a>
+  <a class="btn{{ ' sec' if ver != 'marcadas' }}" href="{{ base }}/tests/{{ i.id }}/revision?ver=marcadas">Marcadas ({{ n_marcadas }})</a>
+</p>
+{% if filas %}
+<ol class="rejilla-revision">
+  {% for f in filas %}<li><a href="{{ base }}/tests/{{ i.id }}/p/{{ f.n }}" class="{{ 'respondida' if f.respondida else 'sin-responder' }}{{ ' marcada' if f.marcada }}"
+     aria-label="Pregunta {{ f.n }}: {{ 'respondida' if f.respondida else 'sin responder' }}{{ ', marcada' if f.marcada }}">{{ f.n }}{% if f.marcada %} ⚑{% endif %}</a></li>
+  {% endfor %}
+</ol>
+{% else %}<p class="suave">No hay preguntas en este filtro.</p>{% endif %}
+<div class="card">
+  {% if sin_responder or n_marcadas %}<p><strong>Atención:</strong> {% if sin_responder %}quedan {{ sin_responder }} sin responder, que cuentan como incorrectas{% endif %}{% if sin_responder and n_marcadas %} y {% endif %}{% if n_marcadas %}tienes {{ n_marcadas }} marcadas para revisar{% endif %}.</p>{% endif %}
+  <form method="post" action="{{ base }}/tests/{{ i.id }}/finalizar" style="margin:0"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <button type="submit">{{ 'Entregar de todos modos' if sin_responder or n_marcadas else 'Entregar simulacro' }}</button></form>
+</div>
+{% endblock %}

@@ -59,6 +59,7 @@ class Intento(Base):
     fin: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     limite_segundos: Mapped[int | None] = mapped_column(Integer, nullable=True)
     preguntas: Mapped[list] = mapped_column(JSON)  # ids de pregunta en orden
+    marcadas: Mapped[list | None] = mapped_column(JSON, nullable=True)  # simulacro: ids marcados para revisar
     respuestas: Mapped[list["IntentoRespuesta"]] = relationship(
         back_populates="intento", cascade="all, delete-orphan", order_by="IntentoRespuesta.id"
     )

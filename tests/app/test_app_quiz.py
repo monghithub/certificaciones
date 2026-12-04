@@ -157,7 +157,7 @@ def test_simulacro_oculta_explicaciones_hasta_finalizar(app):
     assert 'id="cronometro"' in html
     responder(c, iid, 1, {"r": "b"})
     html = c.get(f"/c/aif-c01/tests/{iid}/p/1").text
-    assert "Respuesta registrada" in html and "RAG incorpora" not in html
+    assert "Respuesta guardada" in html and "checked" in html and "RAG incorpora" not in html
     post(c, f"/c/aif-c01/tests/{iid}/finalizar")
     final = c.get(f"/c/aif-c01/tests/{iid}/resultado").text
     assert "1/3" in final and "RAG incorpora" in final and "orientativo" in final

@@ -34,7 +34,7 @@
     {% if f.r %}<span class="{{ 'ok-t' if f.r.correcta else 'mal-t' }}">{{ 'Acertada' if f.r.correcta else 'Fallada' }}</span>{% endif %}</p>
   {% else %}
   <p class="suave">{{ f.n }}. {{ f.p.id }} · {% if f.p.banco == 'libros' %}{{ f.p.origen or 'Libros' }}{% else %}Tarea {{ f.p.tarea }}{% endif %} ·
-    {% if not f.r %}<span class="mal-t">Sin responder</span>{% elif f.r.correcta %}<span class="ok-t">Correcta</span>{% else %}<span class="mal-t">Incorrecta</span>{% endif %}</p>
+    {% if not f.r %}<span class="mal-t">Sin responder</span>{% elif f.r.correcta %}<span class="ok-t">Correcta</span>{% else %}<span class="mal-t">Incorrecta</span>{% endif %}{% if f.marcada %} · ⚑ marcada para revisar{% endif %}</p>
   <p>{{ f.p.enunciado }}</p>
   {% if f.p.codigo %}<pre><code>{{ f.p.codigo.fuente }}</code></pre>{% endif %}
   {% if f.r and not f.r.correcta %}<p>Tu respuesta:</p><ul class="solucion">{% for l in legible(f.p, f.r.respuesta) %}<li>{{ l }}</li>{% endfor %}</ul>{% endif %}

@@ -194,7 +194,9 @@ def ver(iid: int, n: int, request: Request, c: Contenido = Depends(requiere_curs
                  "teoria": c.url_teoria(p.get("objetivo"))}
     return render(request, "pregunta.html", i=i, n=n, total=len(i.preguntas), p=vista_pregunta(c, pid), pid=pid,
                   respondida=resp is not None, retro=retro, simulacro=simulacro,
-                  restante=_segundos_restantes(i), hechas=len(i.respuestas))
+                  restante=_segundos_restantes(i), hechas=len(i.respuestas),
+                  es_simulacro=i.modo == "simulacro", marcada=pid in (i.marcadas or []),
+                  actual=_actual(resp) if resp and simulacro else None)
 
 
 @router.post("/{iid}/responder")
@@ -211,20 +213,89 @@ async def responder(iid: int, request: Request, n: int = Form(...), c: Contenido
     if not p:
         flash(request, "Esta pregunta ya no está disponible.", "error")
         return RedirectResponse(f"/c/{c.manifiesto.slug}/tests/{iid}/p/{min(n + 1, len(i.preguntas))}", 303)
-    if any(r.pregunta_id == pid for r in i.respuestas):
+    previa = next((x for x in i.respuestas if x.pregunta_id == pid), None)
+    # Solo el simulacro sin corrección deja cambiar la respuesta hasta entregar, como el examen real; en los demás modos
+    # ya se ha visto la solución.
+    if previa and not _sin_correccion(i):
         return RedirectResponse(f"/c/{c.manifiesto.slug}/tests/{iid}/p/{n}", 303)
+    form = await request.form()
     try:
-        r = leer_respuesta(p, await request.form())
+        r = leer_respuesta(p, form)
     except ValueError as e:
         flash(request, str(e), "error")
         return RedirectResponse(f"/c/{c.manifiesto.slug}/tests/{iid}/p/{n}", 303)
-    db.add(IntentoRespuesta(intento_id=i.id, pregunta_id=pid, dominio=p["dominio"], tarea=p["tarea"], tipo=p["tipo"],
-                            respuesta=r, correcta=corregir(p, r)))
+    if previa:
+        previa.respuesta, previa.correcta, previa.respondida = r, corregir(p, r), ahora()
+    else:
+        db.add(IntentoRespuesta(intento_id=i.id, pregunta_id=pid, dominio=p["dominio"], tarea=p["tarea"], tipo=p["tipo"],
+                                respuesta=r, correcta=corregir(p, r)))
     db.commit()
     if _sin_correccion(i):
-        siguiente = next((k for k, q in enumerate(i.preguntas, 1) if k > n and q not in {x.pregunta_id for x in i.respuestas} | {pid}), None)
-        return RedirectResponse(f"/c/{c.manifiesto.slug}/tests/{iid}/p/{siguiente}" if siguiente else f"/c/{c.manifiesto.slug}/tests/{iid}/p/{n}", 303)
+        respondidas = {x.pregunta_id for x in i.respuestas} | {pid}
+        siguiente = next((k for k, q in enumerate(i.preguntas, 1) if k > n and q not in respondidas), None)
+        if siguiente is None:
+            siguiente = next((k for k, q in enumerate(i.preguntas, 1) if q not in respondidas), None)
+        return RedirectResponse(f"/c/{c.manifiesto.slug}/tests/{iid}/" + (f"p/{siguiente}" if siguiente else "revision"), 303)
     return RedirectResponse(f"/c/{c.manifiesto.slug}/tests/{iid}/p/{n}", 303)
+
+
+def _actual(r: IntentoRespuesta) -> dict:
+    """Respuesta guardada en el formato del formulario, para volver a mostrarla marcada en el simulacro."""
+    if r.tipo in ("multiple_choice", "multiple_response"):
+        return {"r": list(r.respuesta)}
+    if r.tipo == "ordering":
+        return {f"o{k}": v for k, v in enumerate(r.respuesta, 1)}
+    if r.tipo == "completar":  # solo en los bancos de repaso, nunca en el simulacro
+        return {}
+    return {f"m_{a}": b for a, b in r.respuesta}
+
+
+def _poner_marca(i: Intento, pid: str, marcar: bool):
+    actuales = list(i.marcadas or [])
+    if marcar and pid not in actuales:
+        actuales.append(pid)
+    elif not marcar and pid in actuales:
+        actuales.remove(pid)
+    i.marcadas = actuales  # lista nueva: SQLAlchemy no detecta cambios dentro de un JSON
+
+
+@router.post("/{iid}/marcar")
+def marcar(iid: int, n: int = Form(...), volver: str = Form(""), c: Contenido = Depends(requiere_curso),
+           usuario: Usuario = Depends(requiere_usuario), db: Session = Depends(get_db)):
+    i = _intento(db, iid, usuario, c)
+    _cerrar_si_caducado(db, i)
+    base = f"/c/{c.manifiesto.slug}/tests/{iid}"
+    if i.fin:
+        return RedirectResponse(f"{base}/resultado", 303)
+    if i.modo != "simulacro":
+        raise HTTPException(400, "Solo se marcan preguntas en el simulacro")
+    if not 1 <= n <= len(i.preguntas):
+        raise HTTPException(404, "Pregunta fuera de rango")
+    pid = i.preguntas[n - 1]
+    _poner_marca(i, pid, pid not in (i.marcadas or []))
+    db.commit()
+    return RedirectResponse(f"{base}/revision" if volver == "revision" else f"{base}/p/{n}", 303)
+
+
+@router.get("/{iid}/revision")
+def revision(iid: int, request: Request, ver: str = "", c: Contenido = Depends(requiere_curso),
+             usuario: Usuario = Depends(requiere_usuario), db: Session = Depends(get_db)):
+    i = _intento(db, iid, usuario, c)
+    _cerrar_si_caducado(db, i)
+    if i.fin:
+        return RedirectResponse(f"/c/{c.manifiesto.slug}/tests/{iid}/resultado", 303)
+    if i.modo != "simulacro":
+        raise HTTPException(404, "Solo el simulacro tiene pantalla de revisión")
+    respondidas = {r.pregunta_id for r in i.respuestas}
+    marcadas = set(i.marcadas or [])
+    filas = [{"n": k, "id": pid, "respondida": pid in respondidas, "marcada": pid in marcadas} for k, pid in enumerate(i.preguntas, 1)]
+    sin = sum(not f["respondida"] for f in filas)
+    if ver == "sin":
+        filas = [f for f in filas if not f["respondida"]]
+    elif ver == "marcadas":
+        filas = [f for f in filas if f["marcada"]]
+    return render(request, "revision.html", i=i, filas=filas, ver=ver, total=len(i.preguntas), sin_responder=sin,
+                  n_marcadas=len(marcadas & set(i.preguntas)), restante=_segundos_restantes(i))
 
 
 @router.post("/{iid}/finalizar")
@@ -246,7 +317,8 @@ def resultado(iid: int, request: Request, c: Contenido = Depends(requiere_curso)
     filas = []
     for k, pid in enumerate(i.preguntas, 1):
         p, r = c.preguntas.get(pid), por_pregunta.get(pid)
-        filas.append({"n": k, "id": pid, "p": p, "r": r, "retirada": p is None, "teoria": c.url_teoria(p.get("objetivo")) if p else None})
+        filas.append({"n": k, "id": pid, "p": p, "r": r, "retirada": p is None, "teoria": c.url_teoria(p.get("objetivo")) if p else None,
+                      "marcada": pid in (i.marcadas or [])})
     desglose = stats.desglose_intento(i, c, marcar_debiles=i.modo == "simulacro")
     return render(request, "resultado.html", i=i, filas=filas, ok=desglose["ok"], total=desglose["total"], pct=desglose["pct"],
                   desglose=desglose, proveedor=c.manifiesto.proveedor,
