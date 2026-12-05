@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block titulo %}Incidencias{% endblock %}
+{% block contenido %}
+<h1>Incidencias</h1>
+<p class="suave">Errores que comunican los usuarios con el botón 🚩. Una sesión de Claude las recoge con <code>python -m app.incidencias</code> (skill <code>incidencias</code> del repositorio); también se pueden cerrar aquí.</p>
+<form method="get" action="/admin/incidencias" class="filtros" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+  <label>Estado <select name="estado"><option value="todas">Todos</option>{% for k, v in estados.items() %}<option value="{{ k }}"{% if filtro.estado == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+  <label>Curso <select name="curso"><option value="">Todos</option>{% for x in cursos %}<option value="{{ x }}"{% if filtro.curso == x %} selected{% endif %}>{{ x }}</option>{% endfor %}</select></label>
+  <button type="submit" class="sec">Filtrar</button>
+</form>
+{% if not filas %}
+  <div class="card"><p>No hay incidencias{% if filtro.estado or filtro.curso %} con estos filtros{% endif %}.</p></div>
+{% else %}
+<p class="suave">{{ filas|length }} incidencia{{ '' if filas|length == 1 else 's' }}.</p>
+<div class="tablawrap"><table>
+  <thead><tr><th>#</th><th>Qué pasa</th><th>Página</th><th>Usuario</th><th>Estado</th><th>Creada (UTC)</th></tr></thead>
+  <tbody>{% for i, autor in filas %}
+    <tr>
+      <td><a href="/admin/incidencias/{{ i.id }}">{{ i.id }}</a></td>
+      <td><a href="/admin/incidencias/{{ i.id }}">{{ i.texto|truncate(140) }}</a><br><span class="suave">{{ tipos.get(i.tipo, i.tipo) }}</span></td>
+      <td>{% if i.curso %}<code>{{ i.curso }}</code> · {% endif %}{{ i.titulo or i.url }}{% if i.pregunta_id %}<br><strong>{{ i.pregunta_id }}</strong>{% endif %}</td>
+      <td>{{ autor or '—' }}</td>
+      <td><span class="etiqueta incidencia-estado {{ i.estado }}">{{ estados.get(i.estado, i.estado) }}</span></td>
+      <td>{{ i.creada|fecha }}</td>
+    </tr>{% endfor %}
+  </tbody>
+</table></div>
+{% endif %}
+{% endblock %}

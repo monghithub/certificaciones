@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ### Añadido
 
+- **Incidencias de los usuarios** (2026-12-05): botón 🚩 en la cabecera de cada página para comunicar un error (con la página, la pregunta y el texto seleccionado), «Mis incidencias» con el estado y la respuesta, revisión en la administración y la orden `python -m app.incidencias` para que una sesión de Claude las recoja y las cierre (skill `incidencias`). Migración 0009.
 - **Informática Básica, lote 13** (2026-12-05): tres temas nuevos de la biblioteca, **Programación funcional** (módulo 42), **Clean Architecture** (43) e **Infraestructura como código** (44), y tres lecciones más en **Código limpio y refactorización** (34): manejo de errores; comentarios, documentación y formato; y clases, cohesión y revisión de código. El curso pasa a 45 temas, 231 lecciones y 1 919 preguntas de repaso.
 - **Consola: entrar con el correo del proxy** (2026-12-05): con `ACCESO_CABECERA_EMAIL`, quien ya se identificó en el proxy de autenticación (en atlas, oauth2-proxy con Google) entra sin contraseña si su correo está asignado a un usuario activo. Correo opcional y único por usuario en la administración (migración 0008); «Salir» suspende la entrada automática en ese navegador.
 - **Consola: búsqueda en el curso** (2026-12-04): buscador en el menú de cada curso, con resultados por apartado (ruta, fragmento resaltado y enlace al ancla) y entradas del glosario; sin tildes ni mayúsculas, con los alias del glosario como sinónimos y sin buscar en las preguntas.

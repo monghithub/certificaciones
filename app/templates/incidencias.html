@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block titulo %}Mis incidencias{% endblock %}
+{% block contenido %}
+<h1>🚩 Mis incidencias</h1>
+<p class="suave">Errores que has comunicado con el botón 🚩 de la cabecera. Cuando se revisan, aquí ves qué se ha hecho.</p>
+{% if not filas %}
+  <div class="card"><p>Aún no has comunicado ninguna. Si ves algo mal en una página, pulsa 🚩 arriba a la derecha.</p></div>
+{% else %}
+<div class="tablawrap"><table>
+  <thead><tr><th>#</th><th>Página</th><th>Qué contaste</th><th>Estado</th><th>Respuesta</th></tr></thead>
+  <tbody>{% for i in filas %}
+    <tr>
+      <td>{{ i.id }}<br><span class="suave">{{ i.creada|fecha }}</span></td>
+      <td><a href="{{ i.url }}">{{ i.titulo or i.url }}</a>{% if i.pregunta_id %}<br><span class="suave">Pregunta {{ i.pregunta_id }}</span>{% endif %}</td>
+      <td><span class="suave">{{ tipos.get(i.tipo, i.tipo) }}</span><br>{{ i.texto|truncate(200) }}</td>
+      <td><span class="etiqueta incidencia-estado {{ i.estado }}">{{ estados.get(i.estado, i.estado) }}</span></td>
+      <td>{{ i.nota or '—' }}</td>
+    </tr>{% endfor %}
+  </tbody>
+</table></div>
+{% endif %}
+{% endblock %}
