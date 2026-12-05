@@ -14,4 +14,4 @@
 
 - [x] 3.1 pytest: entrada, correo desconocido, desactivado, variable sin configurar, salir y volver, correo repetido
 - [x] 3.2 `docs/consola.md`, `docs/despliegue.md`, `compose.yaml`, CHANGELOG y journal
-- [ ] 3.3 Atlas: variable en `.env` y correo del responsable en su usuario
+- [x] 3.3 Atlas: variable en `.env` y correo del responsable en su usuario
