@@ -263,7 +263,7 @@ Total: 299 términos.
 - **Amazon ElastiCache** (ElastiCache, ElastiCache para Valkey). *Servicio.* Caché y almacén de datos en memoria totalmente gestionado (Valkey, Redis OSS, Memcached). Desde Valkey 8.2 ofrece búsqueda vectorial en memoria con latencias mínimas.
   - Usar cuando: Búsqueda semántica en tiempo real, caché semántica o memoria de agentes con latencias mínimas.
   - No usar cuando: Como almacén de una Bedrock Knowledge Base: no está admitido (sí OpenSearch Serverless o clústeres gestionados de OpenSearch, Aurora PostgreSQL, Neptune Analytics, S3 Vectors y terceros como Pinecone; ver el módulo 03).
-  - Referencia: <https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/vector-search-overview.html>
+  - Referencia: <https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/engine-versions.html>
 - **embedding** (embeddings, incrustaciones vectoriales). *Concepto.* Representación numérica (un vector) de un objeto del mundo real, como un texto o una imagen, que captura su significado. Objetos parecidos tienen embeddings cercanos, lo que permite buscar por similitud semántica.
   - Referencia: <https://aws.amazon.com/what-is/embeddings-in-machine-learning/>
 - **Amazon EMR** (EMR, Amazon Elastic MapReduce). *Servicio.* Plataforma gestionada de clústeres para ejecutar marcos de big data como Apache Hadoop y Apache Spark y procesar y analizar grandes volúmenes de datos.
