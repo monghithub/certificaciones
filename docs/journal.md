@@ -1029,3 +1029,11 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Hallazgo durante la corrección:** deshacer una migración que reconstruye una tabla con `batch_alter_table` borraba en cascada sus filas dependientes, porque la consola activa las claves ajenas de SQLite. Pasaba ya con la 0006 (respuestas de los intentos). Las bajadas de la 0006 y la 0007 usan ahora `ALTER TABLE … DROP COLUMN`, sin reconstruir la tabla. El despliegue de atlas no deshace migraciones (restaura la copia), así que no llegó a afectar a datos reales.
 - **Decisiones:** cerrar sesión no invalida las demás sesiones (sería cerrar en todos los dispositivos); `tzdata` entra en las dependencias para que la imagen tenga la zona `Europe/Madrid`.
 - **Pendiente:** comprobar en atlas que `FORWARDED_ALLOW_IPS` tiene la subred de la red `proxy`, para que el límite de intentos use la IP real del cliente.
+
+### 2026-12-05 · Consola: entrar con el correo del proxy
+
+- **Qué se pidió:** en atlas el responsable entra con Google en oauth2-proxy y la consola le volvía a pedir usuario y contraseña: «¿puedes configurarlo?».
+- **Qué se hizo:** cambio de OpenSpec `acceso-con-cabecera`, rama `feat/acceso-google`. La consola lee el correo de la cabecera que configura `ACCESO_CABECERA_EMAIL` (Traefik pasa `X-Auth-Request-Email` desde `auth-admins`), lo compara con el correo nuevo del usuario (migración 0008) y abre la sesión. «Salir» la suspende en ese navegador.
+- **Decisiones:** desactivado por defecto, porque sin proxy delante cualquiera podría inventarse la cabecera. Solo entran usuarios a los que el administrador ha asignado el correo, sin crear cuentas automáticamente. Una sesión con contraseña tiene prioridad sobre la cabecera. Quien entra con el correo no tiene que cambiar la contraseña inicial.
+- **Riesgo aceptado:** un contenedor de la red `proxy` que llame directamente a la consola podría inventarse la cabecera; en atlas todos son del responsable.
+- **Para estudiantes:** el *middleware* `auth-admins` solo deja pasar la lista de correos de administradores. Para dar acceso a otros, hay que añadir sus correos a esa lista o crear un *middleware* propio.

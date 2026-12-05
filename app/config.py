@@ -38,6 +38,9 @@ class Settings:
     ejecutar_migraciones: bool = True
     acceso_libre_usuario: str | None = None  # solo para despliegues en red local: entra sin login como este usuario
     consultas_token: str | None = None  # activa «Preguntar a Claude» y protege la API interna del trabajador
+    # Cabecera con el correo que pone un proxy de autenticación (p. ej., X-Auth-Request-Email de oauth2-proxy). Solo si
+    # todas las peticiones pasan por ese proxy: sin él, cualquiera podría inventarse la cabecera.
+    acceso_cabecera_email: str | None = None
 
     @classmethod
     def desde_entorno(cls, env=None) -> "Settings":
@@ -58,4 +61,5 @@ class Settings:
             admin_password=env.get("ADMIN_PASSWORD") or None,
             acceso_libre_usuario=(env.get("ACCESO_LIBRE_USUARIO") or "").strip().lower() or None,
             consultas_token=consultas,
+            acceso_cabecera_email=(env.get("ACCESO_CABECERA_EMAIL") or "").strip() or None,
         )

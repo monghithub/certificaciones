@@ -1,3 +1,5 @@
+import re
+
 from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import RedirectResponse
 from sqlalchemy import func, select
@@ -10,6 +12,19 @@ from ..security import USERNAME_RE, error_password, hashear
 from ..web import flash, render
 
 router = APIRouter(prefix="/admin", dependencies=[Depends(verificar_csrf), Depends(requiere_admin)])
+CORREO_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+
+
+def _error_correo(db: Session, correo: str, uid: int | None = None) -> str | None:
+    """Valida un correo ya normalizado (vacío = sin correo): formato y que no lo tenga otro usuario."""
+    if not correo:
+        return None
+    if len(correo) > 254 or not CORREO_RE.match(correo):
+        return "El correo no es válido."
+    otro = db.scalar(select(Usuario.id).where(Usuario.email == correo))
+    if otro is not None and otro != uid:
+        return "Ese correo ya lo tiene otro usuario."
+    return None
 
 
 def _admins_activos(db: Session, excluyendo: int | None = None) -> int:
@@ -48,11 +63,12 @@ def nuevo_form(request: Request):
 
 @router.post("/usuarios/nuevo")
 async def nuevo(request: Request, username: str = Form(""), nombre: str = Form(""), rol: str = Form("estudiante"),
-                password: str = Form(""), db: Session = Depends(get_db)):
+                password: str = Form(""), email: str = Form(""), db: Session = Depends(get_db)):
     catalogo = request.app.state.catalogo
     elegidos = [s for s in (await request.form()).getlist("cursos")]
     username = username.strip().lower()
     nombre = nombre.strip()
+    email = email.strip().lower()
     error = None
     if not USERNAME_RE.match(username):
         error = "El usuario debe tener 3–64 caracteres: letras minúsculas, números, punto, guion o guion bajo."
@@ -65,11 +81,12 @@ async def nuevo(request: Request, username: str = Form(""), nombre: str = Form("
     elif db.scalar(select(Usuario.id).where(Usuario.username == username)):
         error = "Ya existe un usuario con ese nombre de usuario."
     else:
-        error = error_password(password, request.app.state.settings.password_min_length)
+        error = _error_correo(db, email) or error_password(password, request.app.state.settings.password_min_length)
     if error:
         return render(request, "admin_nuevo.html", 400, roles=ROLES, error=error, cursos=list(catalogo),
-                      datos={"username": username, "nombre": nombre, "rol": rol, "cursos": elegidos})
-    u = Usuario(username=username, nombre=nombre, rol=rol, password_hash=hashear(password), activo=True, debe_cambiar_password=True)
+                      datos={"username": username, "nombre": nombre, "rol": rol, "cursos": elegidos, "email": email})
+    u = Usuario(username=username, nombre=nombre, rol=rol, password_hash=hashear(password), activo=True, debe_cambiar_password=True,
+                email=email or None)
     db.add(u)
     db.flush()
     for s in dict.fromkeys(elegidos):
@@ -123,15 +140,18 @@ def matricula(uid: int, request: Request, curso: str = Form(""), accion: str = F
 
 @router.post("/usuarios/{uid}/editar")
 def editar(uid: int, request: Request, nombre: str = Form(""), rol: str = Form(""), activo: str = Form(""),
-           db: Session = Depends(get_db)):
+           email: str = Form(""), db: Session = Depends(get_db)):
     u = _usuario(db, uid)
     quiere_activo = activo == "1"
+    email = email.strip().lower()
     if rol not in ROLES or not nombre.strip():
         flash(request, "Datos no válidos.", "error")
+    elif error := _error_correo(db, email, uid):
+        flash(request, error, "error")
     elif u.rol == "admin" and u.activo and (rol != "admin" or not quiere_activo) and _admins_activos(db, excluyendo=u.id) == 0:
         flash(request, "No se puede degradar ni desactivar al último administrador activo.", "error")
     else:
-        u.nombre, u.rol, u.activo = nombre.strip()[:128], rol, quiere_activo
+        u.nombre, u.rol, u.activo, u.email = nombre.strip()[:128], rol, quiere_activo, email or None
         db.commit()
         flash(request, "Usuario actualizado.", "ok")
     return RedirectResponse(f"/admin/usuarios/{uid}", 303)
