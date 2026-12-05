@@ -194,3 +194,18 @@ def test_conserva_los_ids_al_anadir_y_retirar_ejercicios(tmp_path, monkeypatch):
     despues = ids()
     assert despues["Pregunta B"] == antes["Pregunta B"]
     assert despues["Pregunta C"].endswith("003") and "Pregunta A" not in despues
+
+
+def test_enunciados_genericos_con_codigo_distinto_no_son_repetidos(tmp_path, monkeypatch):
+    temas = tmp_path / "temas"
+    _tema(temas)
+    uno = temas / "principios-solid" / "lecciones" / "01-responsabilidad-unica" / "ejercicios.yaml"
+    a = _mc("¿Qué imprime este código?", "L01-001")
+    b = {**_mc("¿Qué imprime  este código?", "L01-002"), "codigo": {"lenguaje": "python", "fuente": "print(2)\n"}}
+    uno.write_text(yaml.safe_dump([a, b, {**a, "id": "L01-003"}], allow_unicode=True), encoding="utf8")
+    destino = tmp_path / "cursos" / "informatica-basica"
+    monkeypatch.setattr(sys, "argv", ["x", str(temas), "--destino", str(destino)])
+    assert ic.main() == 0
+    modulo = next(d for d in (destino / "modulos").iterdir() if d.name.endswith("principios-solid"))
+    repaso = yaml.safe_load((modulo / "repaso.yaml").read_text(encoding="utf8"))
+    assert len(repaso) == 2  # el tercero sí repite enunciado y código
