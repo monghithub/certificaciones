@@ -59,6 +59,7 @@ def render(request: Request, nombre: str, status: int = 200, **ctx):
     ctx["min_password"] = request.app.state.settings.password_min_length
     libre = request.app.state.settings.acceso_libre_usuario
     ctx["acceso_libre"] = bool(libre and ctx["user"] and ctx["user"].username == libre)
+    ctx["via_cabecera"] = request.session.get("origen") == "cabecera"
     curso = getattr(request.state, "curso", None)
     ctx.setdefault("curso", curso)
     ctx.setdefault("base", f"/c/{curso.manifiesto.slug}" if curso else "")

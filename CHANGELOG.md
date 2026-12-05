@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ### Añadido
 
+- **Consola: entrar con el correo del proxy** (2026-12-05): con `ACCESO_CABECERA_EMAIL`, quien ya se identificó en el proxy de autenticación (en atlas, oauth2-proxy con Google) entra sin contraseña si su correo está asignado a un usuario activo. Correo opcional y único por usuario en la administración (migración 0008); «Salir» suspende la entrada automática en ese navegador.
 - **Consola: búsqueda en el curso** (2026-12-04): buscador en el menú de cada curso, con resultados por apartado (ruta, fragmento resaltado y enlace al ancla) y entradas del glosario; sin tildes ni mayúsculas, con los alias del glosario como sinónimos y sin buscar en las preguntas.
 - **Consola: preparación por objetivo** (2026-12-04): «Qué estudiar ahora» en «Mis estadísticas», con el estado de cada objetivo oficial (sin practicar, flojo, en progreso o dominado, según sus últimas 10 respuestas), los más flojos y un botón «Practicar este objetivo» (modo `objetivo`).
 - **Consola: marcar para revisar en el simulacro** (2026-12-04): marcar y desmarcar preguntas, cambiar respuestas hasta entregar (sin modo estudio) y pantalla de revisión con filtros antes de entregar, como en el examen real (migración 0006).

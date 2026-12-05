@@ -48,12 +48,22 @@ En ambos casos la contraseña es temporal: se obliga a cambiarla en el primer ac
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD` | No | Crea el primer administrador si no hay usuarios. |
 | `PORT` | No | Puerto local publicado por Docker Compose (8000). |
 | `FORWARDED_ALLOW_IPS` | No | IPs de proxies de confianza para `X-Forwarded-For`. |
+| `ACCESO_CABECERA_EMAIL` | No | **Solo detrás de un proxy de autenticación.** Cabecera con el correo identificado (por ejemplo, `X-Auth-Request-Email` de oauth2-proxy). Ver [Entrar con el correo del proxy](#entrar-con-el-correo-del-proxy). |
 | `ACCESO_LIBRE_USUARIO` | No | **Solo en red local.** Entra sin login como este usuario (existente y activo). Ver [Acceso libre](#acceso-libre-en-red-local). |
 | `CONSULTAS_TOKEN` | No | Activa «Preguntar a Claude» (≥ 32 caracteres) y protege la API interna de su trabajador. Vacío = desactivado. Ver [Preguntar a Claude](#preguntar-a-claude-en-los-tests). |
 
 ## Acceso libre en red local
 
 Si la consola solo es accesible desde una red de confianza (por ejemplo, detrás de Traefik con una restricción a la LAN), puede usarse sin login: con `ACCESO_LIBRE_USUARIO=<usuario>`, quien llega sin sesión entra automáticamente como ese usuario. La cabecera muestra «Acceso libre (red local)» y el menú de usuario ofrece «Cambiar de usuario», que lleva a la página de acceso para entrar con otra cuenta; al salir de esa cuenta se puede volver a entrar sin contraseña como el usuario libre. Si el usuario no existe o está desactivado, se vuelve a exigir login y se registra un aviso. CSRF, cabeceras de seguridad y el resto de protecciones no cambian.
+
+### Entrar con el correo del proxy
+
+Si delante de la consola hay un proxy que identifica a quien entra, como oauth2-proxy con una cuenta de Google detrás de Traefik, la consola puede usar esa identificación y no pedir contraseña. Con `ACCESO_CABECERA_EMAIL=X-Auth-Request-Email`, quien llega sin sesión con el correo de un usuario activo en esa cabecera entra como ese usuario. El correo se asigna a cada usuario en la administración (opcional y único).
+
+- Un correo que no tiene ningún usuario ve la página de acceso normal, y las contraseñas siguen funcionando.
+- Quien entra así no tiene que cambiar la contraseña inicial y el menú muestra «Identificado con tu correo».
+- «Salir» suspende la entrada automática en ese navegador. La página de acceso ofrece volver a entrar con el correo o con otra cuenta y su contraseña.
+- **Solo es seguro si todas las peticiones pasan por el proxy** y este sustituye la cabecera que mande el cliente (Traefik lo hace con `authResponseHeaders`). Sin proxy, cualquiera podría inventarse la cabecera y entrar como otro usuario. Por eso viene desactivado.
 
 > **Cuidado:** cualquiera que llegue a la consola tendrá los permisos de ese usuario (si es `admin`, también la gestión de usuarios). No lo actives si la consola es accesible desde internet.
 

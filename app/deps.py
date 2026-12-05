@@ -41,14 +41,34 @@ def usuario_acceso_libre(request: Request, db: Session) -> Usuario | None:
     return usuario
 
 
-def abrir_sesion(request: Request, usuario: Usuario):
-    """Sesión nueva para el usuario: conserva solo el token CSRF y guarda su versión de sesión."""
+def abrir_sesion(request: Request, usuario: Usuario, origen: str | None = None):
+    """Sesión nueva para el usuario: conserva solo el token CSRF y guarda su versión de sesión y cómo entró."""
     csrf = request.session.get("csrf")
     request.session.clear()
     request.session["uid"] = usuario.id
     request.session["sv"] = usuario.sesion_version or 0
+    if origen:
+        request.session["origen"] = origen
     if csrf:
         request.session["csrf"] = csrf
+
+
+def correo_cabecera(request: Request) -> str | None:
+    """Correo que pone el proxy de autenticación, si ACCESO_CABECERA_EMAIL está configurada."""
+    cabecera = request.app.state.settings.acceso_cabecera_email
+    correo = (request.headers.get(cabecera) or "").strip().lower() if cabecera else ""
+    return correo or None
+
+
+def usuario_por_cabecera(request: Request, db: Session, respetar_pausa: bool = True) -> Usuario | None:
+    """Usuario activo vinculado al correo del proxy. Tras «Salir» no se usa hasta que se pida (`sin_cabecera`)."""
+    if respetar_pausa and request.session.get("sin_cabecera"):
+        return None
+    correo = correo_cabecera(request)
+    if not correo:
+        return None
+    usuario = db.execute(select(Usuario).where(Usuario.email == correo)).scalar_one_or_none()
+    return usuario if usuario and usuario.activo else None
 
 
 def usuario_sin_forzar(request: Request, db: Session = Depends(get_db)) -> Usuario:
@@ -57,6 +77,11 @@ def usuario_sin_forzar(request: Request, db: Session = Depends(get_db)) -> Usuar
     # Una cookie de antes del último cambio de contraseña ya no vale (aunque esté firmada y sin caducar).
     if usuario and request.session.get("sv") != (usuario.sesion_version or 0):
         usuario = None
+    if (not usuario or not usuario.activo) and (por_correo := usuario_por_cabecera(request, db)):
+        abrir_sesion(request, por_correo, origen="cabecera")
+        por_correo.ultimo_acceso = ahora()
+        db.commit()
+        usuario = por_correo
     if not usuario or not usuario.activo:
         libre = usuario_acceso_libre(request, db)
         if not libre:
@@ -72,7 +97,8 @@ def usuario_sin_forzar(request: Request, db: Session = Depends(get_db)) -> Usuar
 
 
 def requiere_usuario(request: Request, usuario: Usuario = Depends(usuario_sin_forzar)) -> Usuario:
-    if usuario.debe_cambiar_password:
+    # Quien entra con el correo del proxy no usa la contraseña: no se le obliga a cambiarla.
+    if usuario.debe_cambiar_password and request.session.get("origen") != "cabecera":
         raise Redireccion("/cuenta/password")
     return usuario
 

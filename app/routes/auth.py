@@ -5,7 +5,7 @@ from fastapi.responses import RedirectResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..deps import abrir_sesion, get_db, usuario_acceso_libre, usuario_sin_forzar, verificar_csrf
+from ..deps import abrir_sesion, get_db, usuario_acceso_libre, usuario_por_cabecera, usuario_sin_forzar, verificar_csrf
 from ..models import Usuario, ahora
 from ..security import HASH_FICTICIO, error_password, hashear, verificar
 from ..web import flash, render
@@ -22,7 +22,20 @@ def login_form(request: Request, db: Session = Depends(get_db)):
     if request.session.get("uid"):
         return RedirectResponse("/", 303)
     # Con acceso libre también se muestra: es la vía para entrar con otra cuenta.
-    return render(request, "login.html", libre=usuario_acceso_libre(request, db))
+    return render(request, "login.html", libre=usuario_acceso_libre(request, db),
+                  por_correo=usuario_por_cabecera(request, db, respetar_pausa=False))
+
+
+@router.post("/login/cabecera")
+def login_cabecera(request: Request, db: Session = Depends(get_db)):
+    """Vuelve a entrar con el correo del proxy después de «Salir»."""
+    usuario = usuario_por_cabecera(request, db, respetar_pausa=False)
+    if not usuario:
+        return RedirectResponse("/login", 303)
+    abrir_sesion(request, usuario, origen="cabecera")
+    usuario.ultimo_acceso = ahora()
+    db.commit()
+    return RedirectResponse("/", 303)
 
 
 @router.post("/login")
@@ -48,10 +61,12 @@ def login(request: Request, username: str = Form(""), password: str = Form(""), 
 @router.post("/logout")
 def logout(request: Request):
     # Se conserva el token CSRF: así los formularios abiertos en otras pestañas (p. ej. el de acceso) siguen siendo válidos.
+    # Y se suspende la entrada con el correo del proxy: si no, se volvería a entrar al instante.
     csrf = request.session.get("csrf")
     request.session.clear()
     if csrf:
         request.session["csrf"] = csrf
+    request.session["sin_cabecera"] = True
     return RedirectResponse("/login", 303)
 
 

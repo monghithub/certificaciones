@@ -56,6 +56,8 @@ La consola queda en <http://127.0.0.1:8000>. Las demás opciones están en [cons
    ```
 
    La subred se consulta con `docker network inspect proxy --format '{{range .IPAM.Config}}{{.Subnet}}{{end}}'`.
+
+   Si el *middleware* es oauth2-proxy y Traefik pasa el correo identificado (`authResponseHeaders=X-Auth-Request-Email`), añade `ACCESO_CABECERA_EMAIL=X-Auth-Request-Email` y asigna a cada usuario su correo en la administración: entrará sin contraseña ([consola.md](consola.md#entrar-con-el-correo-del-proxy)).
 3. Comprueba y arranca:
 
    ```bash

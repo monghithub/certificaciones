@@ -9,6 +9,8 @@
     <label for="password">Contraseña</label><input id="password" name="password" type="password" autocomplete="current-password" required>
     <p><button type="submit">Entrar</button></p>
   </form>
+  {% if por_correo %}<form method="post" action="/login/cabecera" hx-boost="false"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <p><button type="submit">Entrar como {{ por_correo.nombre }} con tu correo identificado</button></p></form>{% endif %}
   {% if libre %}<p><a href="/" hx-boost="false">Entrar sin contraseña como {{ libre.nombre }}</a></p>{% endif %}
   <p class="suave">Las cuentas las crea el administrador.</p>
 </div>

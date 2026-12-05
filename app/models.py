@@ -26,6 +26,8 @@ class Usuario(Base):
     ultimo_acceso: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     # Se guarda en la cookie al entrar; cambiarla (nueva contraseña o restablecimiento) invalida las sesiones abiertas.
     sesion_version: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    # Correo con el que el proxy de autenticación identifica al usuario (ACCESO_CABECERA_EMAIL). Opcional y único.
+    email: Mapped[str | None] = mapped_column(String(254), unique=True, index=True, nullable=True)
 
 
 class Matricula(Base):
