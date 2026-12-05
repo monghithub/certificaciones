@@ -210,6 +210,76 @@
     c: Un patrón no tiene relación directa con el rendimiento.
     d: El compilador no sabe nada de patrones.
   referencia: https://en.wikipedia.org/wiki/Design_Patterns
+- id: R02-047
+  dominio: 1
+  tarea: '1.2'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada uno de estos patrones menos conocidos con su categoría de la GoF.
+  prompts:
+  - id: '1'
+    texto: Abstract Factory
+  - id: '2'
+    texto: Composite
+  - id: '3'
+    texto: State
+  - id: '4'
+    texto: Prototype
+  - id: '5'
+    texto: Visitor
+  - id: '6'
+    texto: Flyweight
+  opciones:
+  - id: a
+    texto: Creacional
+  - id: b
+    texto: Estructural
+  - id: c
+    texto: De comportamiento
+  - id: d
+    texto: Arquitectónico
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - a
+  - - '5'
+    - c
+  - - '6'
+    - b
+  explicacion: Abstract Factory y Prototype crean objetos (creacionales); Composite y Flyweight combinan o comparten objetos
+    (estructurales); State y Visitor reparten el comportamiento entre objetos (de comportamiento).
+  distractores:
+    d: Los patrones arquitectónicos, como la arquitectura hexagonal, no forman parte del catálogo de la GoF.
+  referencia: https://en.wikipedia.org/wiki/Design_Patterns
+- id: R02-048
+  dominio: 1
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué patrón de la GoF usas en casi cada bucle de Java, pero apenas escribes a mano porque viene en el lenguaje?
+  opciones:
+  - id: a
+    texto: Iterator
+  - id: b
+    texto: Interpreter
+  - id: c
+    texto: Mediator
+  - id: d
+    texto: Memento
+  correctas:
+  - a
+  explicacion: El for-each recorre cualquier Iterable pidiéndole un Iterator. El patrón está en java.util y en la sintaxis
+    del lenguaje, así que se usa a todas horas y se escribe muy pocas veces.
+  distractores:
+    b: Interpreter evalúa frases de un lenguaje pequeño; es de los patrones menos frecuentes.
+    c: Mediator coordina objetos que se afectan entre sí; no tiene que ver con recorrer colecciones.
+    d: Memento guarda instantáneas del estado de un objeto para deshacer; no interviene en los bucles.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Iterable.html
 - id: R02-009
   dominio: 1
   tarea: '2.1'
@@ -572,6 +642,215 @@
     d: Con el ámbito por defecto, todos los que lo inyectan reciben la misma instancia; en el laboratorio, ClientePagos se
       creó una vez.
   referencia: https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html
+- id: R02-049
+  dominio: 1
+  tarea: '2.6'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Una aplicación emite facturas en varios países. Cada país necesita su cálculo de impuestos y su numeración, y
+    no se deben mezclar los de dos países en la misma factura. ¿Qué patrón aplicarías?
+  opciones:
+  - id: a
+    texto: Builder, con un paso para los impuestos y otro para la numeración
+  - id: b
+    texto: Abstract Factory, con una fábrica por país que crea los dos objetos
+  - id: c
+    texto: Singleton, con una instancia de impuestos por país
+  - id: d
+    texto: Prototype, copiando una factura de cada país
+  correctas:
+  - b
+  explicacion: Impuestos y numeración son una familia de productos que varían juntos. Una fábrica por país los crea a la vez,
+    y el cliente, que solo recibe la fábrica, no puede combinar el IVA de un país con la numeración de otro.
+  distractores:
+    a: Builder construye un objeto paso a paso, pero no impide que se le pasen piezas de países distintos.
+    c: Singleton trata de cuántas instancias hay, no de qué objetos van juntos.
+    d: Copiar una factura no resuelve qué cálculo de impuestos y qué numeración se usan para crear las siguientes.
+  referencia: https://refactoring.guru/design-patterns/abstract-factory
+- id: R02-050
+  dominio: 1
+  tarea: '2.6'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con las clases de la lección, ¿qué devuelve esta llamada?
+  codigo:
+    lenguaje: java
+    fuente: |
+      record FiscalidadEspana() implements FiscalidadPais {
+          public Impuestos impuestos() { return base -> base.multiply(new BigDecimal("1.21")); }
+          public Numeracion numeracion() { return n -> "ES-%06d".formatted(n); }
+      }
+
+      record Facturacion(FiscalidadPais pais) {
+          String emitir(int n, BigDecimal base) {
+              return pais.numeracion().formatear(n) + " " + pais.impuestos().aplicar(base);
+          }
+      }
+
+      new Facturacion(new FiscalidadEspana()).emitir(7, new BigDecimal("100.00"));
+  opciones:
+  - id: a
+    texto: «ES-7 121.00»
+  - id: b
+    texto: «ES-000007 121.00»
+  - id: c
+    texto: «ES-000007 121.0000»
+  - id: d
+    texto: «ES-000007 100.00»
+  correctas:
+  - c
+  explicacion: '%06d rellena el número con ceros hasta seis cifras, y BigDecimal.multiply suma las escalas de los operandos:
+    100.00 (escala 2) por 1.21 (escala 2) da 121.0000 (escala 4). El cliente no sabe de qué país es; lo decide la fábrica
+    que recibe.'
+  distractores:
+    a: El formato %06d rellena con ceros a la izquierda hasta seis cifras.
+    b: multiply no redondea a dos decimales; la escala del resultado es la suma de las escalas, 4.
+    d: La fábrica española aplica el 21 % a la base antes de devolver el importe.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html
+- id: R02-051
+  dominio: 1
+  tarea: '2.6'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué diferencia a Abstract Factory de Factory Method?
+  opciones:
+  - id: a
+    texto: Abstract Factory se implementa con una clase abstracta y Factory Method con una interfaz
+  - id: b
+    texto: Factory Method crea objetos inmutables y Abstract Factory, objetos mutables
+  - id: c
+    texto: Abstract Factory reutiliza la misma instancia de cada producto en cada llamada
+  - id: d
+    texto: Factory Method crea un producto; Abstract Factory crea una familia de productos que deben ser de la misma variante
+  correctas:
+  - d
+  explicacion: Factory Method es un método que decide la clase concreta de un producto. Abstract Factory es un objeto con
+    un método de creación por producto, y cada implementación crea una familia coherente; a menudo cada uno de esos métodos
+    es un Factory Method.
+  distractores:
+    a: El nombre «abstract» no se refiere a la palabra clave de Java. Las dos variantes se pueden escribir con interfaces
+      o con clases abstractas.
+    b: Ninguno de los dos dice nada sobre la mutabilidad de lo que crea.
+    c: Cuántas instancias hay es cosa de Singleton o del ámbito del contenedor; una fábrica puede crear un producto nuevo
+      en cada llamada.
+  referencia: https://refactoring.guru/design-patterns/abstract-factory
+- id: R02-052
+  dominio: 1
+  tarea: '2.7'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué imprime este código?
+  codigo:
+    lenguaje: java
+    fuente: |
+      class Formulario implements Cloneable {
+          final List<String> campos = new ArrayList<>();
+
+          @Override public Formulario clone() {
+              try { return (Formulario) super.clone(); }
+              catch (CloneNotSupportedException e) { throw new AssertionError(e); }
+          }
+      }
+
+      var original = new Formulario();
+      original.campos.add("nombre");
+      var copia = original.clone();
+      copia.campos.add("email");
+      System.out.println(original.campos);
+  opciones:
+  - id: a
+    texto: '[nombre, email]'
+  - id: b
+    texto: '[nombre]'
+  - id: c
+    texto: '[email]'
+  - id: d
+    texto: Lanza CloneNotSupportedException
+  correctas:
+  - a
+  explicacion: Object.clone() hace una copia superficial. Copia la referencia a la lista, no la lista, así que original y
+    copia comparten la misma y el email aparece en las dos. Un constructor de copia con new ArrayList<>(otro.campos) lo evita.
+  distractores:
+    b: Sería el resultado con una copia profunda, por ejemplo con un constructor de copia.
+    c: La copia empieza con los mismos elementos que el original, no con una lista vacía.
+    d: La clase implementa Cloneable, así que Object.clone() no lanza la excepción.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html
+- id: R02-053
+  dominio: 1
+  tarea: '2.7'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un despacho tiene una decena de modelos de contrato ya configurados, y cada contrato nuevo es uno de ellos con
+    dos o tres cambios. ¿Qué encaja mejor?
+  opciones:
+  - id: a
+    texto: Un Builder que rellene cada contrato campo a campo
+  - id: b
+    texto: 'Prototype: guardar los modelos y crear cada contrato copiando uno y cambiando lo necesario'
+  - id: c
+    texto: Una Abstract Factory con una fábrica por modelo
+  - id: d
+    texto: Un Factory Method que reciba los campos del contrato como parámetros
+  correctas:
+  - b
+  explicacion: El punto de partida es un objeto ya configurado, no un objeto vacío. Prototype copia el modelo y ajusta la
+    copia; con un record inmutable, sus métodos with… dan cada variante sin tocar el original.
+  distractores:
+    a: Builder parte de cero y obligaría a repetir la configuración de cada modelo. Encaja cuando no hay un modelo previo
+      y hay muchos opcionales.
+    c: Abstract Factory crea familias de objetos distintos que van juntos; aquí hay un solo tipo de objeto con variantes.
+    d: Pasar los campos repite la configuración del modelo en cada llamada, que es lo que se quiere evitar.
+  referencia: https://refactoring.guru/design-patterns/prototype
+- id: R02-054
+  dominio: 1
+  tarea: '2.7'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una clase mutable con campos final que apuntan a listas necesita poder copiarse. Siguiendo Effective Java, ¿cómo
+    conviene hacerlo?
+  opciones:
+  - id: a
+    texto: Implementar Cloneable y sobrescribir clone() llamando a super.clone()
+  - id: b
+    texto: Serializar el objeto y deserializarlo para obtener la copia
+  - id: c
+    texto: Escribir un constructor de copia que cree listas nuevas con el contenido del original
+  - id: d
+    texto: Quitar el final de los campos para poder reasignarlos dentro de clone()
+  correctas:
+  - c
+  explicacion: El constructor de copia es código normal, pasa por las validaciones del constructor, respeta los campos final
+    y decide qué se copia en profundidad. Es lo que hacen las colecciones del JDK, como new ArrayList<>(otra).
+  distractores:
+    a: super.clone() da una copia superficial y, con campos final, no se pueden asignar listas nuevas a la copia.
+    b: Funciona en algunos casos, pero es lento, exige que todo sea Serializable y también se salta los constructores.
+    d: Renunciar a final para que encaje clone() empeora la clase; es el conflicto que señala Bloch.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Cloneable.html
+- id: R02-055
+  dominio: 1
+  tarea: '2.8'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué Prototype es el creacional que menos se escribe hoy en Java?
+  opciones:
+  - id: a
+    texto: Porque se considera un antipatrón, como el Singleton clásico
+  - id: b
+    texto: Porque Java no permite copiar objetos
+  - id: c
+    texto: Porque el ámbito prototype de Spring ya copia los beans automáticamente
+  - id: d
+    texto: Porque clone() se desaconseja y los records inmutables con métodos with… o los constructores de copia resuelven
+      la copia sin una jerarquía
+  correctas:
+  - d
+  explicacion: La idea de crear copiando un objeto configurado sigue siendo útil, pero en Java se resuelve con records y métodos
+    with… o con constructores de copia. clone() hace copias superficiales, choca con los campos final y se salta el constructor.
+  distractores:
+    a: Prototype no se considera un antipatrón; simplemente lo sustituyen herramientas del lenguaje.
+    b: Java copia objetos de muchas formas (constructores de copia, List.copyOf, records); lo que se evita es clone().
+    c: El ámbito prototype de Spring crea una instancia nueva con el constructor; no copia ninguna.
+  referencia: https://refactoring.guru/design-patterns/prototype
 - id: R02-022
   dominio: 1
   tarea: '3.1'
@@ -768,6 +1047,289 @@
     c: El patrón busca simplificar, no centralizar toda la lógica.
     d: Hacerla Singleton añadiría estado global sin resolver el problema.
   referencia: https://refactoring.guru/design-patterns/facade
+- id: R02-056
+  dominio: 1
+  tarea: '3.6'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Una aplicación tiene 3 tipos de aviso (normal, urgente, programado) y 4 canales (correo, SMS, push, Slack). Con
+    una subclase por combinación harían falta 12 clases. ¿Cuántas clases concretas hacen falta si se aplica Bridge?
+  opciones:
+  - id: a
+    texto: 7, tres avisos más cuatro canales
+  - id: b
+    texto: 4, una por canal
+  - id: c
+    texto: 12, porque cada combinación sigue necesitando su clase
+  - id: d
+    texto: 1, una clase genérica parametrizada
+  correctas:
+  - a
+  explicacion: Bridge separa las dos dimensiones en dos jerarquías unidas por una referencia. Cada aviso recibe un canal al
+    construirse, así que las clases se suman (3 + 4) en lugar de multiplicarse (3 × 4).
+  distractores:
+    b: Faltan las clases de la abstracción; los avisos urgente y programado se comportan distinto y necesitan su clase.
+    c: Es el número de clases con herencia, que es justo lo que Bridge evita al combinar en tiempo de ejecución.
+    d: Una sola clase tendría que resolver con condicionales todos los avisos y canales, que es el problema de partida.
+  referencia: https://refactoring.guru/design-patterns/bridge
+- id: R02-057
+  dominio: 1
+  tarea: '3.6'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con las clases Aviso y Canal de la lección, ¿qué imprime este código?
+  codigo:
+    lenguaje: java
+    fuente: |
+      class AvisoUrgente extends Aviso {
+          AvisoUrgente(Canal canal) { super(canal); }
+          void notificar(String destino, String asunto) {
+              canal.enviar(destino, "URGENTE: " + asunto);
+              canal.enviar(destino, "Recordatorio: " + asunto);
+          }
+      }
+      // Sms.enviar imprime "SMS a " + destino + ": " + texto
+      new AvisoUrgente(new Sms()).notificar("600111222", "Servidor caído");
+  opciones:
+  - id: a
+    texto: 'Una línea: «SMS a 600111222: Servidor caído»'
+  - id: b
+    texto: 'Dos líneas: «SMS a 600111222: URGENTE: Servidor caído» y «SMS a 600111222: Recordatorio: Servidor caído»'
+  - id: c
+    texto: Dos líneas por correo, porque el canal por defecto de Aviso es Email
+  - id: d
+    texto: No compila, porque AvisoUrgente no puede usar un campo de su clase padre
+  correctas:
+  - b
+  explicacion: La abstracción refinada (AvisoUrgente) decide qué mensajes enviar y el implementador recibido (Sms) decide
+    cómo se envían. Se llama dos veces a enviar, las dos por SMS.
+  distractores:
+    a: Es lo que haría AvisoNormal, que llama una sola vez al canal sin prefijo.
+    c: El canal no tiene valor por defecto; es el que se pasa al constructor, aquí un Sms.
+    d: El campo canal es protected, así que la subclase lo puede usar.
+  referencia: https://refactoring.guru/design-patterns/bridge
+- id: R02-058
+  dominio: 1
+  tarea: '3.8'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En Bridge y en Adapter una clase delega en otra que tiene una interfaz distinta. ¿Qué los distingue?
+  opciones:
+  - id: a
+    texto: Que Adapter usa composición y Bridge usa herencia múltiple
+  - id: b
+    texto: Que Bridge cambia la interfaz del objeto y Adapter la conserva
+  - id: c
+    texto: El momento y la intención; Adapter hace encajar a posteriori algo que ya existe, y Bridge se diseña de antemano
+      para que abstracción e implementación varíen por separado
+  - id: d
+    texto: Que Adapter solo sirve para bibliotecas de terceros y Bridge solo para código propio
+  correctas:
+  - c
+  explicacion: La forma es parecida, pero Adapter es un remedio para integrar una interfaz incompatible que no puedes cambiar,
+    mientras que Bridge es una decisión de diseño previa para que dos jerarquías crezcan de forma independiente.
+  distractores:
+    a: Los dos se basan en composición; Java ni siquiera tiene herencia múltiple de clases.
+    b: Es al revés en lo que importa; Adapter ofrece una interfaz distinta de la del adaptado.
+    d: Adapter también sirve con código propio antiguo, y la diferencia no es quién escribió el código sino cuándo y para
+      qué se aplica.
+  referencia: https://refactoring.guru/design-patterns/bridge
+- id: R02-059
+  dominio: 1
+  tarea: '3.5'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué devuelve envio.gramos()?
+  codigo:
+    lenguaje: java
+    fuente: |
+      sealed interface Elemento permits Producto, Caja { int gramos(); }
+      record Producto(String nombre, int gramos) implements Elemento {}
+      record Caja(int carton, List<Elemento> contenido) implements Elemento {
+          public int gramos() {
+              return carton + contenido.stream().mapToInt(Elemento::gramos).sum();
+          }
+      }
+
+      var envio = new Caja(200, List.of(
+              new Producto("libro", 900),
+              new Caja(100, List.of(new Producto("taza", 300), new Producto("taza", 300)))));
+  opciones:
+  - id: a
+    texto: '1500'
+  - id: b
+    texto: '1100'
+  - id: c
+    texto: '1700'
+  - id: d
+    texto: '1800'
+  correctas:
+  - d
+  explicacion: La caja exterior suma su cartón (200), el libro (900) y lo que devuelve la caja interior, que a su vez suma
+    su cartón y las dos tazas (100 + 300 + 300 = 700). En total, 1800. La recursión sale sola porque cada caja delega en sus
+    hijos.
+  distractores:
+    a: Suma solo los productos (900 + 300 + 300) y olvida el cartón de las cajas.
+    b: Se queda en el primer nivel (200 + 900) y no recorre la caja interior.
+    c: Olvida el cartón de la caja interior (200 + 900 + 600).
+  referencia: https://refactoring.guru/design-patterns/composite
+- id: R02-060
+  dominio: 1
+  tarea: '3.5'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: El menú de una web tiene opciones sueltas y submenús que contienen opciones y otros submenús. Quieres que pintar()
+    funcione igual sobre una opción y sobre un submenú entero. ¿Qué patrón aplicarías?
+  opciones:
+  - id: a
+    texto: Composite
+  - id: b
+    texto: Decorator
+  - id: c
+    texto: Flyweight
+  - id: d
+    texto: Facade
+  correctas:
+  - a
+  explicacion: Es una estructura en árbol en la que el cliente quiere tratar igual una hoja (la opción) y un grupo (el submenú).
+    Las dos implementan la misma interfaz y el submenú pinta delegando en sus hijos.
+  distractores:
+    b: Decorator envuelve a un solo objeto para añadirle comportamiento; aquí un submenú agrupa a muchos.
+    c: Flyweight comparte estado para ahorrar memoria; no resuelve cómo recorrer una jerarquía.
+    d: Una fachada simplifica el acceso a un subsistema; no modela una estructura recursiva.
+  referencia: https://refactoring.guru/design-patterns/composite
+- id: R02-061
+  dominio: 1
+  tarea: '3.8'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Tanto en Composite como en Decorator un objeto implementa la misma interfaz que lo que contiene. ¿Cuál es la
+    diferencia principal?
+  opciones:
+  - id: a
+    texto: Que en Composite las hojas y los compuestos tienen interfaces distintas
+  - id: b
+    texto: Que el decorador envuelve a un objeto para añadirle comportamiento y el compuesto agrupa a muchos hijos para agregar
+      sus resultados
+  - id: c
+    texto: Que Composite se usa en interfaces gráficas y Decorator en flujos de entrada y salida
+  - id: d
+    texto: Que Decorator solo admite una capa y Composite admite varios niveles
+  correctas:
+  - b
+  explicacion: Los dos son recursivos y comparten interfaz con lo que contienen, pero la intención y la cardinalidad cambian.
+    Decorator tiene un único envuelto y le añade algo; Composite tiene una lista de hijos y combina lo que devuelven.
+  distractores:
+    a: Al contrario; que hojas y compuestos compartan interfaz es la esencia de Composite.
+    c: Son ejemplos habituales, no la definición; los dos patrones aparecen en todo tipo de dominios.
+    d: Los decoradores también se apilan en muchas capas, como BufferedReader sobre InputStreamReader.
+  referencia: https://refactoring.guru/design-patterns/composite
+- id: R02-062
+  dominio: 1
+  tarea: '3.7'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con la configuración por defecto de la JVM, ¿qué imprime este código?
+  codigo:
+    lenguaje: java
+    fuente: |
+      Integer a = Integer.valueOf(127), b = Integer.valueOf(127);
+      Integer c = Integer.valueOf(128), d = Integer.valueOf(128);
+      System.out.println((a == b) + " " + (c == d) + " " + c.equals(d));
+  opciones:
+  - id: a
+    texto: true true true
+  - id: b
+    texto: false false true
+  - id: c
+    texto: true false true
+  - id: d
+    texto: true false false
+  correctas:
+  - c
+  explicacion: Integer.valueOf aplica Flyweight y devuelve objetos guardados en una caché para los valores de −128 a 127,
+    así que a y b son el mismo objeto. 128 queda fuera, se crean dos objetos y == compara referencias, por eso da false; equals
+    compara el valor y da true.
+  distractores:
+    a: Supondría que todos los valores están en caché; el rango garantizado va de −128 a 127.
+    b: Supondría que valueOf crea un objeto nuevo en cada llamada, sin caché.
+    d: equals compara el valor numérico, que es el mismo, aunque los objetos sean distintos.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html#valueOf(int)
+- id: R02-063
+  dominio: 1
+  tarea: '3.7'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En la aplicación de rutas de la lección, TipoMarcador es el objeto compartido de Flyweight. ¿Qué dato no debe
+    ir dentro de TipoMarcador?
+  opciones:
+  - id: a
+    texto: El color con el que se pinta ese tipo
+  - id: b
+    texto: El icono del tipo (gasolinera, farmacia…)
+  - id: c
+    texto: El nombre del tipo
+  - id: d
+    texto: La latitud y la longitud de cada marcador
+  correctas:
+  - d
+  explicacion: La posición cambia de un marcador a otro; es estado extrínseco y se guarda fuera, en Marcador. Si fuera dentro
+    del objeto compartido, habría que crear uno por marcador y se perdería el ahorro.
+  distractores:
+    a: El color depende del tipo y no del marcador concreto, así que es estado intrínseco.
+    b: El icono es igual para todos los marcadores de un tipo; es justo el estado intrínseco que conviene compartir.
+    c: El nombre identifica al tipo y es común a todos sus marcadores; además, la fábrica lo usa como clave.
+  referencia: https://refactoring.guru/design-patterns/flyweight
+- id: R02-064
+  dominio: 1
+  tarea: '3.7'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿Por qué el objeto compartido de Flyweight tiene que ser inmutable?
+  opciones:
+  - id: a
+    texto: Porque lo usan a la vez muchos objetos; si uno lo modificara, el cambio aparecería en todos los que lo comparten
+  - id: b
+    texto: Porque los records de Java no admiten campos mutables
+  - id: c
+    texto: Porque la fábrica no podría guardarlo en un HashMap
+  - id: d
+    texto: Porque los objetos inmutables ocupan menos memoria que los mutables
+  correctas:
+  - a
+  explicacion: El ahorro de Flyweight viene de que miles de contextos apuntan al mismo objeto. Si ese objeto cambiara, cambiaría
+    para todos a la vez; por eso el estado intrínseco se fija al crearlo y lo que varía se pasa desde fuera.
+  distractores:
+    b: Un record puede tener un campo de tipo mutable, como el byte[] del ejemplo; la inmutabilidad hay que garantizarla por
+      diseño.
+    c: Un HashMap puede guardar objetos mutables como valores; lo delicado es mutar las claves.
+    d: La inmutabilidad no reduce el tamaño de un objeto; lo que ahorra memoria es compartirlo.
+  referencia: https://refactoring.guru/design-patterns/flyweight
+- id: R02-065
+  dominio: 1
+  tarea: '3.9'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En una aplicación con Spring, ¿qué patrón estructural usas a diario aunque no lo escribas, cada vez que un método
+    lleva @Transactional?
+  opciones:
+  - id: a
+    texto: Flyweight
+  - id: b
+    texto: Proxy
+  - id: c
+    texto: Composite
+  - id: d
+    texto: Bridge
+  correctas:
+  - b
+  explicacion: Spring envuelve el bean en un proxy con su misma interfaz que abre y cierra la transacción alrededor de la
+    llamada. Por eso Proxy es de los estructurales que más se usan, aunque casi nunca se escriba a mano.
+  distractores:
+    a: Flyweight comparte estado entre muchos objetos para ahorrar memoria; es de los menos usados en aplicaciones de negocio.
+    c: Composite trata igual hojas y árboles; las transacciones no forman un árbol de objetos.
+    d: Bridge separa dos jerarquías que varían por separado; no interviene en las transacciones.
+  referencia: https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-decl-explained.html
 - id: R02-029
   dominio: 1
   tarea: '4.1'
@@ -823,7 +1385,7 @@
   referencia: https://refactoring.guru/design-patterns/observer
 - id: R02-031
   dominio: 1
-  tarea: '4.3'
+  tarea: '4.4'
   tipo: multiple_choice
   dificultad: media
   enunciado: Con el Editor de la lección, ¿cuál es el texto tras escribir("Hola"), escribir(" mundo") y deshacer()?
@@ -846,7 +1408,7 @@
   referencia: https://refactoring.guru/design-patterns/command
 - id: R02-032
   dominio: 1
-  tarea: '4.3'
+  tarea: '4.4'
   tipo: multiple_response
   dificultad: media
   enunciado: ¿Para qué sirve convertir operaciones en objetos con el patrón Command?
@@ -872,7 +1434,7 @@
   referencia: https://refactoring.guru/design-patterns/command
 - id: R02-033
   dominio: 1
-  tarea: '4.4'
+  tarea: '4.5'
   tipo: matching
   dificultad: media
   enunciado: Empareja cada característica con Template Method o Strategy.
@@ -959,6 +1521,608 @@
     b: Sería sumar en lugar de multiplicar.
     c: Es el tipo, no el resultado.
   referencia: https://refactoring.guru/design-patterns/strategy
+- id: R02-066
+  dominio: 1
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con los Aprobador de la lección, alguien monta la cadena en otro orden. ¿Qué devuelve la llamada?
+  codigo:
+    lenguaje: java
+    fuente: |
+      Aprobador otra = new HastaImporte("Dirección", 5_000,
+              new ExigeFactura(
+              new HastaImporte("Jefe de equipo", 500,
+              new Comite())));
+
+      otra.aprobar(new Gasto("Cena", 60, false));
+  opciones:
+  - id: a
+    texto: '"Rechazado: Cena no tiene factura"'
+  - id: b
+    texto: '"Jefe de equipo aprueba Cena"'
+  - id: c
+    texto: '"Dirección aprueba Cena"'
+  - id: d
+    texto: '"El comité revisará Cena"'
+  correctas:
+  - c
+  explicacion: El primer eslabón es HastaImporte de Dirección; 60 no supera 5 000, así que aprueba y la petición no llega
+    a ExigeFactura. En una cadena, el orden de los eslabones es parte de la lógica.
+  distractores:
+    a: Sería el resultado con ExigeFactura en primer lugar, como en la lección; aquí la petición no llega a ese eslabón.
+    b: El jefe de equipo está detrás de Dirección, que ya ha aprobado el gasto.
+    d: El comité solo recibe lo que nadie ha aprobado antes.
+  referencia: https://refactoring.guru/design-patterns/chain-of-responsibility
+- id: R02-067
+  dominio: 1
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Cada petición a una API pasa por varias comprobaciones (clave de API, límite de peticiones por minuto, permisos
+    del usuario). Cualquiera puede responder con un error y detener el proceso, y se quieren añadir o reordenar por configuración.
+    ¿Qué patrón encaja?
+  opciones:
+  - id: a
+    texto: Observer
+  - id: b
+    texto: Mediator
+  - id: c
+    texto: Template Method
+  - id: d
+    texto: Chain of Responsibility
+  correctas:
+  - d
+  explicacion: Cada comprobación es un eslabón que decide si responde y corta o si pasa la petición al siguiente. Es lo que
+    hacen los filtros de servlet y la SecurityFilterChain de Spring Security.
+  distractores:
+    a: En Observer todos los suscriptores reciben el aviso y ninguno puede detener a los demás.
+    b: Un mediador coordina objetos que se avisan entre sí; aquí hay una secuencia de pasos sobre una misma petición.
+    c: Template Method fija los pasos en una clase base al compilar; no permite reordenarlos ni añadirlos por configuración.
+  referencia: https://docs.spring.io/spring-security/reference/servlet/architecture.html
+- id: R02-068
+  dominio: 1
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un filtro de servlet y un decorador guardan los dos una referencia al siguiente objeto. ¿Qué convierte a un filtro
+    en eslabón de una cadena de responsabilidad y no en decorador?
+  opciones:
+  - id: a
+    texto: Que puede responder él mismo y no llamar a chain.doFilter, de modo que la petición no sigue
+  - id: b
+    texto: Que implementa una interfaz distinta de la del objeto al que llama
+  - id: c
+    texto: Que se configura en un fichero en lugar de en el código
+  - id: d
+    texto: Que añade comportamiento antes y después de llamar al siguiente
+  correctas:
+  - a
+  explicacion: Un decorador delega en el objeto envuelto y le añade algo; un eslabón de la cadena puede atender la petición
+    y cortarla. Un filtro que responde 401 sin llamar a chain.doFilter actúa como eslabón.
+  distractores:
+    b: Cambiar de interfaz es lo que hace Adapter; ni el decorador ni el eslabón lo necesitan.
+    c: Cómo se monte la cadena no cambia el patrón; también una cadena se puede montar en código, como en el ejemplo de gastos.
+    d: Añadir algo antes y después de delegar es justo lo que hace un decorador.
+  referencia: https://refactoring.guru/design-patterns/chain-of-responsibility
+- id: R02-069
+  dominio: 1
+  tarea: '4.7'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con el Pedido y los estados de la lección, ¿qué ocurre al ejecutar este código?
+  codigo:
+    lenguaje: java
+    fuente: |
+      var p = new Pedido();
+      p.pagar();
+      p.cancelar();
+      p.enviar();
+  opciones:
+  - id: a
+    texto: El pedido queda en Enviado
+  - id: b
+    texto: 'Lanza IllegalStateException: No se puede enviar un pedido Cancelado'
+  - id: c
+    texto: El pedido queda en Cancelado y enviar() no hace nada
+  - id: d
+    texto: Lanza IllegalStateException al cancelar, porque el pedido ya está pagado
+  correctas:
+  - b
+  explicacion: Pendiente pasa a Pagado al pagar, y Pagado a Cancelado al cancelar. Cancelado no sobrescribe enviar(), así
+    que se usa el método por defecto de la interfaz, que lanza la excepción.
+  distractores:
+    a: Cancelado no tiene transición a Enviado.
+    c: El método por defecto lanza una excepción; no ignora la operación en silencio.
+    d: Pagado sí sobrescribe cancelar() (con reembolso), así que esa transición está permitida.
+  referencia: https://refactoring.guru/design-patterns/state
+- id: R02-070
+  dominio: 1
+  tarea: '4.7'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: State y Strategy tienen el mismo diagrama de clases, un contexto que delega en un objeto intercambiable. ¿Qué
+    los distingue?
+  opciones:
+  - id: a
+    texto: State usa herencia y Strategy usa composición
+  - id: b
+    texto: En State el objeto delegado no puede tener métodos con lógica propia
+  - id: c
+    texto: En State, los propios estados deciden a cuál se pasa; en Strategy, el cliente elige desde fuera
+  - id: d
+    texto: Strategy solo admite un método y State admite varios
+  correctas:
+  - c
+  explicacion: Un estado representa la situación del contexto y conoce las transiciones a otros estados, que cambian muchas
+    veces durante la vida del objeto. Una estrategia es una forma de calcular algo que elige el cliente y que no conoce a
+    las demás.
+  distractores:
+    a: Los dos usan composición; la diferencia entre herencia y composición es la de Template Method frente a Strategy.
+    b: Cada estado tiene la lógica de su situación; en el ejemplo, Pagado reembolsa al cancelar.
+    d: Una estrategia puede tener varios métodos; con uno solo, además, basta una lambda.
+  referencia: https://refactoring.guru/design-patterns/state
+- id: R02-071
+  dominio: 1
+  tarea: '4.7'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En la versión sencilla con enum EstadoPedido y switch exhaustivos (sin default), se añade la constante DEVUELTO.
+    ¿Qué ocurre?
+  opciones:
+  - id: a
+    texto: Compila, y el error aparece solo cuando una prueba pasa por ese caso
+  - id: b
+    texto: Compila, y al pasar DEVUELTO el switch devuelve null
+  - id: c
+    texto: Compila, y al pasar DEVUELTO se ejecuta el primer caso
+  - id: d
+    texto: El código deja de compilar en cada switch que no cubre DEVUELTO
+  correctas:
+  - d
+  explicacion: Una expresión switch sobre un enum debe ser exhaustiva; si no hay default y falta una constante, el compilador
+    da un error. Así el compilador señala todos los sitios que hay que revisar, y por eso el enum con switch es una alternativa
+    razonable a State con pocos estados.
+  distractores:
+    a: Ese sería el comportamiento con un default que lanza una excepción, que precisamente oculta el aviso del compilador.
+    b: Una expresión switch no devuelve null por falta de caso; ni siquiera llega a compilar.
+    c: Los casos de una expresión switch con flecha no caen de uno a otro ni se elige uno por defecto.
+  referencia: https://docs.oracle.com/en/java/javase/21/language/switch-expressions.html
+- id: R02-072
+  dominio: 1
+  tarea: '4.9'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con el FormularioReserva de la lección, ¿cuánto valen f.cif.activo y f.enviar.activo tras este código?
+  codigo:
+    lenguaje: java
+    fuente: |
+      var f = new FormularioReserva();
+      f.nombre.escribir("Ana");
+      f.aEmpresa.marcar(true);
+  opciones:
+  - id: a
+    texto: cif.activo = true y enviar.activo = false
+  - id: b
+    texto: cif.activo = true y enviar.activo = true
+  - id: c
+    texto: cif.activo = false y enviar.activo = true
+  - id: d
+    texto: cif.activo = false y enviar.activo = false
+  correctas:
+  - a
+  explicacion: Al marcar la casilla, esta avisa al mediador, que activa el CIF y recalcula el botón. Con la casilla marcada
+    y el CIF vacío, enviar queda inactivo.
+  distractores:
+    b: El botón exige el CIF cuando la factura es a nombre de una empresa, y aún está vacío.
+    c: Sería el estado tras escribir el nombre, antes de marcar la casilla.
+    d: Sería el estado inicial, sin nombre ni casilla.
+  referencia: https://refactoring.guru/design-patterns/mediator
+- id: R02-073
+  dominio: 1
+  tarea: '4.9'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada característica con Mediator u Observer.
+  prompts:
+  - id: '1'
+    texto: El centro conoce a cada participante y actúa sobre él
+  - id: '2'
+    texto: El origen solo conoce la interfaz de quienes reaccionan
+  - id: '3'
+    texto: Las reglas de coordinación están en un solo objeto
+  - id: '4'
+    texto: Cada receptor decide por su cuenta cómo reaccionar al aviso
+  opciones:
+  - id: a
+    texto: Mediator
+  - id: b
+    texto: Observer
+  - id: c
+    texto: Chain of Responsibility
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - a
+  - - '4'
+    - b
+  explicacion: El mediador reduce una red de muchos con muchos a una estrella y concentra la lógica; Observer es una notificación
+    de uno a muchos en la que el sujeto no sabe qué hace cada suscriptor.
+  distractores:
+    c: En Chain of Responsibility no hay centro ni notificación a todos; la petición recorre los eslabones hasta que uno la
+      atiende.
+  referencia: https://refactoring.guru/design-patterns/mediator
+- id: R02-074
+  dominio: 1
+  tarea: '4.9'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En la pantalla de reservas de salas, la fecha, el número de asistentes, la sala y el catering se actualizan entre
+    sí (cambiar la sala limita los asistentes, cambiar la fecha filtra las salas libres…). Hoy cada control tiene referencias
+    a los otros tres y las reglas cambian cada mes. ¿Qué cambio de diseño aplicarías?
+  opciones:
+  - id: a
+    texto: Que cada control publique eventos y los demás se suscriban a los que les interesan
+  - id: b
+    texto: Pasar los cambios por una cadena de manejadores, uno por control
+  - id: c
+    texto: Un objeto pantalla que reciba los avisos de cada control y concentre las reglas
+  - id: d
+    texto: Una clase base Control con un método plantilla que fije el orden de actualización
+  correctas:
+  - c
+  explicacion: Es Mediator. Los controles dejan de conocerse y solo avisan; las reglas, que son lo que cambia, quedan en un
+    sitio. Si el mediador crece demasiado, se divide por zonas de la pantalla.
+  distractores:
+    a: Con eventos entre controles las dependencias siguen cruzadas, solo que menos visibles, y las reglas quedan repartidas
+      entre los suscriptores.
+    b: Una cadena pasa una petición de eslabón en eslabón; aquí cada cambio afecta a varios controles a la vez según reglas
+      comunes.
+    d: Un método plantilla fija un algoritmo con herencia; no resuelve que los controles se conozcan entre sí.
+  referencia: https://refactoring.guru/design-patterns/mediator
+- id: R02-075
+  dominio: 1
+  tarea: '4.10'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En PlanDeRuta, alguien cambia guardar() para no copiar la lista. ¿Qué imprime este código?
+  codigo:
+    lenguaje: java
+    fuente: |
+      // Instantanea guardar() { return new Copia(paradas, vehiculo); }
+
+      var plan = new PlanDeRuta();
+      plan.anadirParada("Madrid");
+      var copia = plan.guardar();
+      plan.anadirParada("Zaragoza");
+      plan.cambiarVehiculo("tren");
+      plan.restaurar(copia);
+      System.out.println(plan);
+  opciones:
+  - id: a
+    texto: coche [Madrid]
+  - id: b
+    texto: tren [Madrid, Zaragoza]
+  - id: c
+    texto: coche [Madrid, Zaragoza]
+  - id: d
+    texto: coche []
+  correctas:
+  - d
+  explicacion: El memento comparte la lista con el plan. Al añadir Zaragoza cambia también la copia, y al restaurar, paradas.clear()
+    vacía la única lista que hay, de modo que addAll no añade nada. El vehículo sí vuelve a coche, porque String es inmutable.
+  distractores:
+    a: Es lo que imprime con List.copyOf, que crea una lista independiente.
+    b: El vehículo sí se restaura, porque el memento guardó el valor de vehiculo.
+    c: Lo parece si se olvida que restaurar empieza con paradas.clear() sobre la misma lista que guarda el memento.
+  referencia: https://refactoring.guru/design-patterns/memento
+- id: R02-076
+  dominio: 1
+  tarea: '4.10'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un editor de fotos aplica filtros como el desenfoque, que no se pueden invertir a partir del resultado. Hay que
+    poder deshacer el último filtro. ¿Qué enfoque encaja mejor?
+  opciones:
+  - id: a
+    texto: Guardar un memento de la imagen antes de cada filtro y restaurarlo al deshacer
+  - id: b
+    texto: Command con un deshacer() que calcule la operación inversa del filtro
+  - id: c
+    texto: Observer, para que la imagen avise de cada cambio
+  - id: d
+    texto: State, con un estado por cada filtro aplicado
+  correctas:
+  - a
+  explicacion: Si la operación no tiene inversa, la única forma de volver atrás es haber guardado el estado previo. El coste
+    es la memoria; lo habitual es combinarlo con Command, que guarda el memento antes de ejecutarse.
+  distractores:
+    b: Command con operación inversa sirve cuando la inversa existe, como borrar lo escrito; un desenfoque pierde información.
+    c: Observer avisa de los cambios, pero no guarda nada a lo que volver.
+    d: Los filtros no son situaciones con transiciones entre ellas; State no guarda el contenido anterior.
+  referencia: https://refactoring.guru/design-patterns/memento
+- id: R02-077
+  dominio: 1
+  tarea: '4.10'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En PlanDeRuta, el record Copia es privado y el cuidador solo maneja la interfaz vacía Instantanea. ¿Para qué?
+  opciones:
+  - id: a
+    texto: Para que el memento ocupe menos memoria
+  - id: b
+    texto: Para que el cuidador guarde y devuelva instantáneas sin poder leer ni cambiar el estado del plan
+  - id: c
+    texto: Para que solo pueda existir una instantánea a la vez
+  - id: d
+    texto: Para que restaurar() acepte instantáneas creadas por otras clases
+  correctas:
+  - b
+  explicacion: Es la idea del patrón. El estado se guarda fuera del objeto sin romper su encapsulación; solo PlanDeRuta sabe
+    crear y leer una Copia.
+  distractores:
+    a: La visibilidad no cambia el tamaño del objeto; lo que pesa es copiar el estado.
+    c: El historial guarda tantas instantáneas como se quiera, en una pila.
+    d: restaurar() comprueba con un patrón de record que la instantánea sea una Copia y descarta las demás.
+  referencia: https://refactoring.guru/design-patterns/memento
+- id: R02-078
+  dominio: 1
+  tarea: '4.6'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué ocurre al ejecutar este código?
+  codigo:
+    lenguaje: java
+    fuente: |
+      List<String> pedidos = new ArrayList<>(List.of("P1", "P2", "P3"));
+      for (String p : pedidos) {
+          if (p.equals("P1")) pedidos.remove(p);
+      }
+      System.out.println(pedidos);
+  opciones:
+  - id: a
+    texto: Imprime [P2, P3]
+  - id: b
+    texto: Imprime [P1, P2, P3]
+  - id: c
+    texto: Lanza ConcurrentModificationException
+  - id: d
+    texto: Imprime [P2]
+  correctas:
+  - c
+  explicacion: El for-each usa el iterador de ArrayList, que es fail-fast. Tras borrar P1 con pedidos.remove, la lista ha
+    cambiado por una vía distinta del iterador, y la siguiente llamada a next() lo detecta y lanza ConcurrentModificationException.
+    Para borrar mientras se recorre, iterator.remove() o pedidos.removeIf(p -> p.equals("P1")).
+  distractores:
+    a: Es lo que se busca, y lo que se obtiene con removeIf; con el for-each, el iterador detecta el cambio antes de terminar.
+    b: El borrado sí llega a hacerse; el problema aparece después, en el siguiente next().
+    d: El bucle no se salta elementos en silencio; se detiene con una excepción.
+  referencia: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html
+- id: R02-079
+  dominio: 1
+  tarea: '4.6'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué diferencia hay entre recorrer una lista con lista.stream().filter(...).forEach(...) y hacerlo con un Iterator?
+  opciones:
+  - id: a
+    texto: Con Iterator la biblioteca controla el bucle; con Stream el cliente pide cada elemento
+  - id: b
+    texto: Stream recorre la colección en paralelo por defecto; Iterator la recorre en secuencia
+  - id: c
+    texto: Stream copia la lista antes de recorrerla, así que se puede modificar la original mientras tanto
+  - id: d
+    texto: Con Stream la biblioteca controla el bucle y el cliente pasa la operación; con Iterator el cliente controla el
+      bucle llamando a next()
+  correctas:
+  - d
+  explicacion: Es la diferencia entre iteración interna (Stream, forEach) e iteración externa (Iterator). En la interna, el
+    cliente describe qué hacer con cada elemento y la biblioteca decide cómo recorrer, lo que le permite, por ejemplo, paralelizar
+    si se le pide.
+  distractores:
+    a: Es justo al revés.
+    b: Un Stream es secuencial salvo que se pida parallel() o se cree con parallelStream().
+    c: Un Stream no copia la fuente; modificarla durante la operación también da problemas.
+  referencia: https://en.wikipedia.org/wiki/Iterator_pattern
+- id: R02-080
+  dominio: 1
+  tarea: '4.8'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Un editor tiene una jerarquía de nodos (Titulo, Parrafo, Imagen) que apenas cambia, pero cada mes piden una operación
+    nueva sobre el documento (exportar a HTML, a Markdown, contar palabras) y no quieres tocar las clases de los nodos cada
+    vez. ¿Qué patrón aplicarías?
+  opciones:
+  - id: a
+    texto: Visitor
+  - id: b
+    texto: Iterator
+  - id: c
+    texto: Observer
+  - id: d
+    texto: Template Method
+  correctas:
+  - a
+  explicacion: Visitor pone cada operación en su propia clase, con un método por tipo de nodo. Con una jerarquía estable,
+    añadir operaciones no toca los nodos. En Java 21, una interfaz sellada con switch de patrones es la alternativa ligera.
+  distractores:
+    b: Iterator resuelve cómo recorrer los nodos, no qué hacer con cada tipo.
+    c: Observer notifica cambios a suscriptores; aquí no hay cambios que avisar.
+    d: Template Method fija los pasos de un algoritmo en una clase base; obligaría a heredar de los nodos.
+  referencia: https://refactoring.guru/design-patterns/visitor
+- id: R02-081
+  dominio: 1
+  tarea: '4.8'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con el Visitante y los nodos de la lección, n.aceptar(contar) funciona, pero contar.visitar(n) no compila. ¿Por
+    qué?
+  codigo:
+    lenguaje: java
+    fuente: |
+      Nodo n = new Titulo("Informe anual");
+      var contar = new ContarPalabras();
+      int a = n.aceptar(contar);   // compila
+      int b = contar.visitar(n);   // error de compilación
+  opciones:
+  - id: a
+    texto: Porque visitar es privado en ContarPalabras
+  - id: b
+    texto: Porque la sobrecarga se elige al compilar por el tipo estático de n, que es Nodo, y no existe visitar(Nodo)
+  - id: c
+    texto: Porque Java elige la sobrecarga en tiempo de ejecución y todavía no sabe que n es un Titulo
+  - id: d
+    texto: Porque los records no pueden pasarse a métodos sobrecargados
+  correctas:
+  - b
+  explicacion: Java despacha por el tipo real solo del receptor; los argumentos cuentan por su tipo estático. Por eso hace
+    falta el doble despacho. n.aceptar(contar) se resuelve por el tipo real del nodo, y dentro, v.visitar(this) ya tiene this
+    con tipo Titulo, así que el compilador elige visitar(Titulo).
+  distractores:
+    a: Los métodos visitar son públicos; implementan la interfaz Visitante.
+    c: Es al revés. Si la sobrecarga se eligiera en tiempo de ejecución, no haría falta aceptar; y un error de este tipo saldría
+      al ejecutar, no al compilar.
+    d: Un record es una clase y se puede pasar a cualquier método que acepte su tipo.
+  referencia: https://en.wikipedia.org/wiki/Double_dispatch
+- id: R02-082
+  dominio: 1
+  tarea: '4.8'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Tienes sealed interface Nodo permits Titulo, Parrafo, Imagen y varias funciones con un switch de patrones sin
+    default sobre Nodo. Añades record Tabla(...) implements Nodo y lo incluyes en permits. ¿Qué ocurre al compilar el proyecto?
+  opciones:
+  - id: a
+    texto: Compila, y cada switch lanza una excepción cuando le llega una Tabla
+  - id: b
+    texto: Compila, y los switch devuelven null para la Tabla
+  - id: c
+    texto: Cada switch sin default deja de compilar hasta que trate el caso Tabla
+  - id: d
+    texto: Hay que añadir un método aceptar a Tabla para que los switch la reconozcan
+  correctas:
+  - c
+  explicacion: Sobre un tipo sellado, el compilador exige que el switch cubra todos los subtipos permitidos. Al añadir Tabla,
+    los switch dejan de ser exhaustivos y no compilan. Es la misma garantía que da la interfaz Visitante cuando se le añade
+    un método.
+  distractores:
+    a: Al recompilar, el error sale antes. La excepción (MatchException) solo aparece si se ejecuta código compilado antes
+      de añadir Tabla sin recompilarlo.
+    b: Un switch de patrones exhaustivo no tiene un resultado por defecto implícito.
+    d: aceptar pertenece al Visitor clásico; el switch de patrones mira el tipo real del valor sin ayuda.
+  referencia: https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html
+- id: R02-083
+  dominio: 1
+  tarea: '4.11'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: El departamento comercial quiere escribir sus propias reglas de descuento, como total > 100 y cliente = vip,
+    y guardarlas en una tabla. El equipo propone una clase por cada regla de la gramática y evaluar cada regla como un árbol
+    de esos objetos. ¿Qué patrón es?
+  opciones:
+  - id: a
+    texto: Command
+  - id: b
+    texto: Strategy
+  - id: c
+    texto: Builder
+  - id: d
+    texto: Interpreter
+  correctas:
+  - d
+  explicacion: Interpreter representa cada regla de la gramática con una clase; una frase es un árbol de esos objetos que
+    se evalúa con un contexto (aquí, el pedido).
+  distractores:
+    a: Command convierte una operación en un objeto para deshacerla o encolarla; no da significado a frases de un lenguaje.
+    b: Con Strategy cada regla sería código escrito por programadores, no una frase que escribe el negocio.
+    c: Builder construye un objeto paso a paso, pero no define qué significa ni cómo se evalúa.
+  referencia: https://en.wikipedia.org/wiki/Interpreter_pattern
+- id: R02-084
+  dominio: 1
+  tarea: '4.11'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con el Analizador de la lección, donde y se agrupa antes que o, ¿qué devuelve este código?
+  codigo:
+    lenguaje: java
+    fuente: |
+      Condicion regla = new Analizador("total > 100 y cliente = vip o cliente = empleado").analizar();
+      regla.evaluar(new Pedido(new BigDecimal("80"), "empleado"));
+  opciones:
+  - id: a
+    texto: 'true'
+  - id: b
+    texto: 'false'
+  - id: c
+    texto: Lanza IllegalArgumentException
+  - id: d
+    texto: No compila, porque Y y O no pueden contenerse entre sí
+  correctas:
+  - a
+  explicacion: El árbol es O(Y(total > 100, cliente = vip), cliente = empleado). La parte Y da false (80 no supera 100), pero
+    la parte derecha de O es cierta, así que el resultado es true. La precedencia de la gramática decide la forma del árbol.
+  distractores:
+    b: Sería el resultado si o se agrupara antes, total > 100 y (cliente = vip o cliente = empleado).
+    c: La regla está bien formada; el analizador solo lanza la excepción con palabras que sobran, que faltan o que no reconoce.
+    d: Y y O guardan cualquier Condicion, y ambos lo son; así se construyen árboles de cualquier profundidad.
+  referencia: https://en.wikipedia.org/wiki/Interpreter_pattern
+- id: R02-085
+  dominio: 1
+  tarea: '4.11'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: El lenguaje de reglas crece. Ahora piden paréntesis, funciones como hoy(), comparaciones de fechas y mensajes
+    de error que digan la línea y la columna. ¿Qué es lo más razonable?
+  opciones:
+  - id: a
+    texto: Ampliar el analizador escrito a mano con más métodos y casos en el switch
+  - id: b
+    texto: Usar un lenguaje de expresiones existente, como SpEL, o generar el parser a partir de la gramática con una herramienta
+      como ANTLR
+  - id: c
+    texto: Que los programadores escriban cada regla como una clase Strategy
+  - id: d
+    texto: Evaluar las reglas directamente con expresiones regulares, sin construir un árbol
+  correctas:
+  - b
+  explicacion: Interpreter con un analizador a mano rinde con gramáticas pequeñas. Con precedencias, paréntesis, funciones
+    y errores precisos, un generador de analizadores produce el parser a partir de la gramática, y un lenguaje existente ahorra
+    incluso escribirla. El árbol resultante se puede seguir evaluando con el mismo enfoque.
+  distractores:
+    a: Es posible, pero cada regla nueva complica un código que un generador produce y mantiene solo, y los mensajes de error
+      con posición hay que hacerlos a mano.
+    c: Las reglas dejarían de ser datos que escribe el negocio y cada cambio exigiría desplegar código.
+    d: Una expresión regular no reconoce paréntesis anidados a cualquier profundidad; hace falta una gramática.
+  referencia: https://docs.spring.io/spring-framework/reference/core/expressions.html
+- id: R02-086
+  dominio: 1
+  tarea: '4.12'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué Visitor se escribe cada vez menos en Java moderno?
+  opciones:
+  - id: a
+    texto: Porque Visitor solo sirve para recorrer listas, y para eso ya está Iterator
+  - id: b
+    texto: Porque Java 21 prohíbe la sobrecarga de métodos
+  - id: c
+    texto: Porque las interfaces sealed con switch de patrones (Java 21) recorren una jerarquía cerrada por tipo sin aceptar
+      ni interfaz Visitante
+  - id: d
+    texto: Porque el doble despacho dejó de funcionar con los records
+  correctas:
+  - c
+  explicacion: Con una jerarquía sellada, el switch de patrones elige el caso por el tipo real y el compilador avisa si falta
+    alguno. Eso hace el trabajo del visitante con menos código; Visitor sigue teniendo sentido cuando la jerarquía no se puede
+    sellar.
+  distractores:
+    a: Visitor añade operaciones a una jerarquía de tipos, no recorre listas.
+    b: La sobrecarga sigue existiendo; el visitante clásico depende de ella y funciona igual.
+    d: Los records pueden implementar aceptar como cualquier clase; el doble despacho funciona.
+  referencia: https://docs.oracle.com/en/java/javase/25/language/pattern-matching-switch.html
 - id: R02-036
   dominio: 1
   tarea: '5.1'
@@ -1189,7 +2353,7 @@
   referencia: https://refactoring.guru/design-patterns/decorator
 - id: R02-045
   dominio: 1
-  tarea: '4.4'
+  tarea: '4.5'
   tipo: completar
   dificultad: baja
   enunciado: Completa la subclase para que el informe de ventas rellene el paso que falta.
@@ -1216,6 +2380,35 @@
   explicacion: El paso variable se declara abstract en la base, y la subclase hereda (extends) y lo implementa. generar()
     fija el orden.
   referencia: https://refactoring.guru/design-patterns/template-method
+- id: R02-087
+  dominio: 1
+  tarea: '4.6'
+  tipo: completar
+  dificultad: baja
+  enunciado: 'Completa la clase Ruta para que se pueda recorrer con for (Parada p : ruta).'
+  codigo:
+    lenguaje: java
+    fuente: |
+      final class Ruta implements [[1]]<Parada> {
+          private final Parada[] paradas;
+
+          Ruta(Parada... paradas) { this.paradas = paradas.clone(); }
+
+          @Override
+          public Iterator<Parada> [[2]]() {
+              return Arrays.asList(paradas).iterator();
+          }
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - Iterable
+  - id: '2'
+    respuestas:
+    - iterator
+  explicacion: El for-each funciona sobre cualquier Iterable. El compilador traduce el bucle en una llamada a iterator() y
+    en llamadas a hasNext() y next() hasta que no quedan elementos. La clase no expone su array; solo entrega un iterador.
+  referencia: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Iterable.html
 - id: R02-046
   dominio: 1
   tarea: '5.1'
