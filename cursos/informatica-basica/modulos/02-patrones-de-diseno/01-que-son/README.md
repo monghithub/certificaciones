@@ -23,13 +23,13 @@ El valor más subestimado es el **nombre**. En una revisión de código, «esto 
 
 En 1994, Erich Gamma, Richard Helm, Ralph Johnson y John Vlissides publicaron *Design Patterns: Elements of Reusable Object-Oriented Software*. Por ser cuatro autores se les conoce como la **banda de los cuatro** (*Gang of Four*, GoF). El libro recoge **23 patrones** en tres categorías:
 
-| Categoría | Trata de | Patrones (en negrita, los de este tema) |
+| Categoría | Trata de | Patrones |
 |---|---|---|
-| **Creacionales** (5) | Cómo se crean los objetos | Abstract Factory, **Builder**, **Factory Method**, Prototype, **Singleton** |
-| **Estructurales** (7) | Cómo se combinan clases y objetos | **Adapter**, Bridge, Composite, **Decorator**, **Facade**, Flyweight, **Proxy** |
-| **De comportamiento** (11) | Cómo se reparten responsabilidades y se comunican los objetos | Chain of Responsibility, **Command**, Interpreter, Iterator, Mediator, Memento, **Observer**, State, **Strategy**, **Template Method**, Visitor |
+| **Creacionales** (5) | Cómo se crean los objetos | Abstract Factory, Builder, Factory Method, Prototype, Singleton |
+| **Estructurales** (7) | Cómo se combinan clases y objetos | Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy |
+| **De comportamiento** (11) | Cómo se reparten responsabilidades y se comunican los objetos | Chain of Responsibility, Command, Interpreter, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, Visitor |
 
-Este tema se centra en los que más aparecen en el código actual. Algunos de los demás están tan integrados en los lenguajes que apenas se escriben a mano (Iterator está en el `for` de Java y Python).
+Este tema recorre los 23, cada uno con su problema, su estructura genérica, un ejemplo en Java y cuándo conviene usarlo: los creacionales en la lección 2, los estructurales en la 3 y los de comportamiento en la 4. No todos pesan lo mismo hoy: Strategy, Observer, Builder o Decorator se escriben a menudo; otros están tan integrados en los lenguajes y las bibliotecas que apenas se escriben a mano (Iterator está en el `for` de Java y Python), y algunos, como Interpreter o Flyweight, resuelven problemas que aparecen poco. Por eso, dentro de cada lección van de más a menos usados, con una sección que explica el porqué, y la lección 5 trata de cuándo no usar un patrón.
 
 ## Los dos principios del libro
 

@@ -14,6 +14,18 @@
   referencia: https://en.wikipedia.org/wiki/Software_package_metrics
   alias:
   - abstracción A
+- id: abstract-factory
+  termino: Abstract Factory
+  categoria: tecnica
+  definicion: Patrón creacional que define una interfaz con un método de creación por cada producto de una familia; cada implementación
+    crea todos los productos de una misma variante, de modo que el cliente no puede mezclar variantes.
+  usar_cuando: Dos o más objetos varían juntos y mezclarlos es un error, como la fiscalidad de un país o los componentes de
+    un tema visual.
+  no_usar_cuando: Solo varía un producto (basta Factory Method) o las piezas no tienen que ir juntas.
+  referencia: https://refactoring.guru/design-patterns/abstract-factory
+  alias:
+  - fábrica abstracta
+  - fábricas abstractas
 - id: access-token
   termino: Token de acceso
   categoria: concepto
@@ -278,6 +290,17 @@
   - roles de aplicación
   - app roles
   - app role
+- id: arbol-de-sintaxis-abstracta
+  termino: Árbol de sintaxis abstracta
+  categoria: concepto
+  definicion: Representación en árbol de una frase de un lenguaje, en la que cada nodo es una construcción de la gramática
+    (una comparación, un y lógico) y sus hijos, las partes que combina. Los compiladores e intérpretes trabajan sobre él en
+    lugar de sobre el texto.
+  referencia: https://en.wikipedia.org/wiki/Abstract_syntax_tree
+  alias:
+  - AST
+  - árbol sintáctico
+  - abstract syntax tree
 - id: arbol-equilibrado
   termino: Árbol de búsqueda equilibrado
   categoria: concepto
@@ -559,6 +582,14 @@
   definicion: Función clásica de puntuación de la búsqueda por palabras que tiene en cuenta cuántas veces aparece un término
     y lo raro que es en el conjunto. Acierta con lo literal (nombres exactos, códigos de error).
   referencia: https://github.com/elara-labs/code-context-engine
+- id: bridge
+  termino: Bridge
+  categoria: tecnica
+  definicion: Patrón estructural que separa una abstracción de su implementación en dos jerarquías unidas por composición,
+    para que cada una pueda variar por separado.
+  usar_cuando: Una clase varía en dos dimensiones independientes y las subclases por combinación se multiplican.
+  no_usar_cuando: Solo hay una dimensión que varía; basta con una interfaz y sus implementaciones.
+  referencia: https://refactoring.guru/design-patterns/bridge
 - id: broker
   termino: Broker de mensajería
   categoria: tecnica
@@ -781,6 +812,17 @@
   alias:
   - grupos de control
   - control groups
+- id: chain-of-responsibility
+  termino: Chain of Responsibility
+  categoria: tecnica
+  definicion: Patrón de comportamiento que pasa una petición por una cadena de manejadores; cada uno decide si la atiende,
+    si la pasa al siguiente o si la corta, sin que el emisor sepa quién la atenderá.
+  usar_cuando: Varias reglas independientes se aplican en secuencia y se quieren añadir, quitar o reordenar (filtros de servlet,
+    SecurityFilterChain, aprobaciones por importe).
+  no_usar_cuando: Hay dos o tres casos fijos; un if o un switch se lee mejor.
+  referencia: https://refactoring.guru/design-patterns/chain-of-responsibility
+  alias:
+  - cadena de responsabilidad
 - id: chargeback
   termino: Chargeback
   categoria: tecnica
@@ -1208,6 +1250,15 @@
   referencia: https://en.wikipedia.org/wiki/Composition_over_inheritance
   alias:
   - composition over inheritance
+- id: composite
+  termino: Composite
+  categoria: tecnica
+  definicion: Patrón estructural que organiza objetos en árbol y hace que las hojas y los compuestos compartan interfaz, para
+    que el cliente los trate igual. El compuesto resuelve cada operación delegando en sus hijos.
+  usar_cuando: El modelo es jerárquico (cajas dentro de cajas, menús con submenús) y las operaciones tienen sentido en una
+    hoja y en un grupo.
+  no_usar_cuando: La estructura es plana o hojas y grupos no comparten operaciones.
+  referencia: https://refactoring.guru/design-patterns/composite
 - id: compresion-tree-sitter
   termino: Compresión con Tree-sitter
   categoria: tecnica
@@ -1302,6 +1353,15 @@
   alias:
   - eventual consistency
   - teorema CAP
+- id: constructor-de-copia
+  termino: Constructor de copia
+  categoria: tecnica
+  definicion: Constructor que recibe otro objeto de la misma clase y crea uno equivalente, decidiendo qué copia en profundidad.
+    Effective Java lo recomienda frente a clone(); las colecciones del JDK lo ofrecen, como new ArrayList<>(otra).
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Cloneable.html
+  alias:
+  - copy constructor
+  - constructores de copia
 - id: consulta-parametrizada
   termino: Consulta parametrizada
   categoria: tecnica
@@ -1399,6 +1459,24 @@
   alias:
   - copias defensivas
   - defensive copy
+- id: copia-profunda
+  termino: Copia profunda
+  categoria: concepto
+  definicion: Copia de un objeto que duplica también los objetos mutables a los que apunta, de modo que cambiar la copia no
+    afecta al original.
+  referencia: https://en.wikipedia.org/wiki/Object_copying
+  alias:
+  - deep copy
+  - copias profundas
+- id: copia-superficial
+  termino: Copia superficial
+  categoria: concepto
+  definicion: Copia de un objeto que duplica sus campos pero no los objetos a los que apuntan, así que original y copia comparten
+    esos objetos. Es lo que hace Object.clone() en Java.
+  referencia: https://en.wikipedia.org/wiki/Object_copying
+  alias:
+  - shallow copy
+  - copias superficiales
 - id: coreografia
   termino: Coreografía
   categoria: tecnica
@@ -1722,6 +1800,15 @@
   - stub
   - fake
   - spy
+- id: doble-despacho
+  termino: Doble despacho
+  categoria: tecnica
+  definicion: 'Técnica para elegir el método según el tipo real de dos objetos en lenguajes que solo despachan por el receptor,
+    como Java: una primera llamada virtual resuelve el tipo del primero y este llama al segundo pasándose a sí mismo (this),
+    lo que fija la sobrecarga. Es el mecanismo de Visitor.'
+  referencia: https://en.wikipedia.org/wiki/Double_dispatch
+  alias:
+  - double dispatch
 - id: doble-escritura
   termino: Doble escritura
   categoria: concepto
@@ -1902,7 +1989,6 @@
   alias:
   - fichero de estado
   - terraform.tfstate
-  - state
 - id: estado-deseado
   termino: Estado deseado
   categoria: concepto
@@ -1912,6 +1998,18 @@
   alias:
   - bucle de control
   - reconciliación
+- id: estado-extrinseco
+  termino: Estado extrínseco
+  categoria: concepto
+  definicion: En Flyweight, la parte del estado que cambia de un objeto a otro (por ejemplo, la posición). Se guarda fuera
+    del objeto compartido y se le pasa cuando hace falta.
+  referencia: https://refactoring.guru/design-patterns/flyweight
+- id: estado-intrinseco
+  termino: Estado intrínseco
+  categoria: concepto
+  definicion: En Flyweight, la parte del estado que es común a muchos objetos y no cambia. Se guarda en el objeto compartido,
+    que por eso debe ser inmutable.
+  referencia: https://refactoring.guru/design-patterns/flyweight
 - id: estampida
   termino: Estampida
   categoria: concepto
@@ -2265,6 +2363,17 @@
   alias:
   - implicit grant
   - implicit
+- id: flyweight
+  termino: Flyweight
+  categoria: tecnica
+  definicion: Patrón estructural que ahorra memoria compartiendo, entre muchos objetos parecidos, el estado común e inmutable
+    (estado intrínseco) y dejando fuera lo que cambia en cada uno (estado extrínseco). Una fábrica con caché entrega los objetos
+    compartidos.
+  usar_cuando: Hay muchísimos objetos que repiten los mismos datos y la memoria es un problema medido.
+  no_usar_cuando: Hay pocos objetos o casi todo su estado es distinto.
+  referencia: https://refactoring.guru/design-patterns/flyweight
+  alias:
+  - flyweights
 - id: focus
   termino: FOCUS
   categoria: concepto
@@ -2462,6 +2571,16 @@
   - generadores
   - generator
   - función generadora
+- id: generador-de-analizadores
+  termino: Generador de analizadores
+  categoria: tecnica
+  definicion: Herramienta que produce el código de un analizador sintáctico (parser) a partir de la descripción de una gramática,
+    como ANTLR. Conviene cuando la gramática tiene precedencias, paréntesis o funciones y se necesitan buenos mensajes de
+    error.
+  referencia: https://en.wikipedia.org/wiki/Compiler-compiler
+  alias:
+  - generadores de analizadores
+  - parser generator
 - id: genericos-ts
   termino: Genéricos
   categoria: concepto
@@ -2966,6 +3085,17 @@
   definicion: Tarjeta de red virtual del núcleo cuyo otro extremo es un programa. Firecracker conecta a ella la tarjeta del
     invitado.
   referencia: https://github.com/firecracker-microvm/firecracker/blob/main/docs/network-setup.md
+- id: interpreter
+  termino: Interpreter
+  categoria: tecnica
+  definicion: Patrón de comportamiento que representa cada regla de una gramática pequeña con una clase, de modo que cada
+    frase del lenguaje es un árbol de objetos que se evalúa con un contexto.
+  usar_cuando: Hay un lenguaje pequeño y estable (reglas, filtros, fórmulas) cuyas frases cambian más que el código.
+  no_usar_cuando: La gramática es grande o el rendimiento es crítico; entonces, un parser generado o un lenguaje de expresiones
+    existente.
+  referencia: https://en.wikipedia.org/wiki/Interpreter_pattern
+  alias:
+  - intérprete
 - id: introspeccion
   termino: Introspección
   categoria: tecnica
@@ -3039,6 +3169,28 @@
   alias:
   - ISP
   - segregación de interfaces
+- id: iteracion-interna
+  termino: Iteración interna
+  categoria: concepto
+  definicion: Estilo de recorrido en el que el cliente pasa la operación que se hace con cada elemento y la biblioteca controla
+    el bucle, como en Stream o forEach. En la iteración externa, con un Iterator, el cliente controla el bucle llamando a
+    next().
+  referencia: https://en.wikipedia.org/wiki/Iterator_pattern
+  alias:
+  - internal iteration
+- id: iterator
+  termino: Iterator
+  categoria: tecnica
+  definicion: Patrón de comportamiento que separa el recorrido de una colección de la propia colección. La colección entrega
+    un objeto iterador que guarda la posición y da el siguiente elemento, sin exponer cómo se guardan. En Java son Iterator
+    e Iterable, y el for-each lo usa por debajo.
+  usar_cuando: Una estructura propia (un árbol, una secuencia perezosa de páginas) se tiene que poder recorrer sin exponer
+    su representación.
+  no_usar_cuando: Basta con devolver una colección del JDK o un Stream, que ya traen su iterador.
+  referencia: https://refactoring.guru/design-patterns/iterator
+  alias:
+  - iterador
+  - iteradores
 - id: jailer
   termino: Jailer
   categoria: tecnica
@@ -3356,6 +3508,15 @@
   - mapeadores
   - protocol mapper
   - mapper
+- id: maquina-de-estados
+  termino: Máquina de estados
+  categoria: concepto
+  definicion: Modelo de un sistema con un conjunto finito de estados, uno de ellos el actual, y unas transiciones que, ante
+    cada evento, indican a qué estado se pasa. Es lo que implementa el patrón State.
+  referencia: https://en.wikipedia.org/wiki/Finite-state_machine
+  alias:
+  - máquinas de estados
+  - state machine
 - id: maquina-virtual
   termino: Máquina virtual
   categoria: concepto
@@ -3378,6 +3539,26 @@
   categoria: tecnica
   definicion: Herramienta oficial para probar servidores MCP sin un modelo, desde la web o la terminal.
   referencia: https://modelcontextprotocol.io/docs/tools/inspector
+- id: mediator
+  termino: Mediator
+  categoria: tecnica
+  definicion: Patrón de comportamiento en el que un grupo de objetos deja de comunicarse directamente y avisa a un mediador,
+    que concentra las reglas de coordinación y actúa sobre cada uno.
+  usar_cuando: Varios objetos se coordinan con reglas que cambian a menudo (controles de un formulario) y se quieren en un
+    solo sitio.
+  no_usar_cuando: La comunicación es de uno a muchos y en un solo sentido; basta Observer.
+  referencia: https://refactoring.guru/design-patterns/mediator
+  alias:
+  - mediador
+- id: memento
+  termino: Memento
+  categoria: tecnica
+  definicion: Patrón de comportamiento en el que un objeto crea una instantánea opaca de su estado y sabe restaurarse a partir
+    de ella, de modo que otro la guarda (para deshacer) sin acceder a sus atributos.
+  usar_cuando: Hay que volver a un estado anterior completo, por ejemplo porque la operación no tiene inversa.
+  no_usar_cuando: El estado es grande y cada operación sabe deshacerse; Command gasta menos memoria. Con objetos inmutables
+    basta conservar la referencia.
+  referencia: https://refactoring.guru/design-patterns/memento
 - id: memoizacion
   termino: Memoización
   categoria: tecnica
@@ -4444,6 +4625,18 @@
   alias:
   - typing.Protocol
   - Protocol
+- id: prototype
+  termino: Prototype
+  categoria: tecnica
+  definicion: Patrón creacional que crea objetos copiando uno ya configurado, el prototipo, y ajustando la copia. En Java
+    moderno se escribe con records inmutables y métodos with… o con constructores de copia, no con clone().
+  usar_cuando: Hay un catálogo de objetos preconfigurados de los que se crean variantes, o crear el objeto desde cero es caro.
+  no_usar_cuando: El objeto se crea con un constructor sencillo, o tiene muchas referencias mutables y no está claro qué copiar
+    en profundidad.
+  referencia: https://refactoring.guru/design-patterns/prototype
+  alias:
+  - prototipo
+  - prototipos
 - id: proveedor
   termino: Proveedor
   categoria: concepto
@@ -5527,6 +5720,14 @@
   referencia: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide
   alias:
   - starters
+- id: state
+  termino: State
+  categoria: tecnica
+  definicion: Patrón de comportamiento en el que un objeto delega en un objeto estado que cambia con su situación, de modo
+    que su comportamiento cambia sin condicionales; cada estado decide a cuál se pasa.
+  usar_cuando: Hay varios estados y varias operaciones cuyo comportamiento depende del estado, con lógica propia en cada uno.
+  no_usar_cuando: Pocos estados con transiciones triviales; basta un enum con un switch exhaustivo.
+  referencia: https://refactoring.guru/design-patterns/state
 - id: statefulset
   termino: StatefulSet
   categoria: concepto
@@ -6114,6 +6315,17 @@
   referencia: https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html#jls-17.4.5
   alias:
   - volatile
+- id: visitor
+  termino: Visitor
+  categoria: tecnica
+  definicion: Patrón de comportamiento que saca las operaciones de una jerarquía de tipos a objetos visitantes, con un método
+    por tipo. Cada tipo implementa aceptar(visitante) y llama al método que le corresponde, gracias al doble despacho.
+  usar_cuando: La jerarquía es estable y las operaciones sobre ella crecen, o no se puede sellar la jerarquía.
+  no_usar_cuando: Se añaden tipos a menudo, o en Java 21 la jerarquía se puede sellar y basta un switch de patrones.
+  referencia: https://refactoring.guru/design-patterns/visitor
+  alias:
+  - visitante
+  - visitantes
 - id: vm-exit
   termino: Salida de la VM
   categoria: concepto

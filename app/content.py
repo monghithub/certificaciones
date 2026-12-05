@@ -12,6 +12,7 @@ from markdown_it import MarkdownIt
 
 from curso import alcance
 from curso import autores as autores_mod
+from curso import curvas
 from curso import glosario as glosario_mod
 from curso.anclas import GeneradorAnclas
 from curso.cobertura import descripciones as descripciones_cobertura
@@ -82,6 +83,16 @@ def _md(contenido: "Contenido | None" = None) -> MarkdownIt:
         return _pestana(tokens, idx, bloque, env)
 
     md.add_render_rule("fence", fence)
+    imagen_normal = md.renderer.rules["image"]
+
+    def imagen(renderer, tokens, idx, options, env):  # ![texto](curva:n2): gráfica de crecimiento dibujada aquí
+        src = tokens[idx].attrGet("src") or ""
+        if src.startswith("curva:"):
+            alt = renderer.renderInlineAsText(tokens[idx].children or [], options, env)
+            return curvas.svg(src.removeprefix("curva:"), alt) or _escapar(alt)
+        return imagen_normal(tokens, idx, options, env)
+
+    md.add_render_rule("image", imagen)
 
     def marcar_texto(state, fuente, clave, boton):
         """Hace pulsable la primera aparición de cada nombre de `fuente` en cada apartado."""
