@@ -423,3 +423,14 @@ def test_simulacro_rotatorio_avisa_de_preguntas_que_no_salen_nunca(repo):
     assert ("cursos/aif-c01/modulos/06-simulacro/preguntas.yaml:S-008: no puede salir nunca: con ella, el dominio 3 cubriría "
             "menos objetivos distintos (tipo multiple_response, objetivo 3.1.1); cambia su objetivo o su tipo") in avisos, avisos
     assert any("preguntas que salen en todos los intentos:" in i and "S-009" in i for i in info), info
+
+
+def test_repaso_mismo_enunciado_generico_con_otro_codigo_no_es_copia(repo):
+    con_repaso(repo)
+    enunciado = "¿Qué imprime este código?"
+    a = {**pregunta_repaso("R3-001", enunciado=enunciado), "codigo": {"lenguaje": "python", "fuente": "print(1)\n"}}
+    b = {**pregunta_repaso("R3-002", enunciado=enunciado), "codigo": {"lenguaje": "python", "fuente": "print(2)\n"}}
+    repaso(repo, [a, b])
+    assert not any("repite el enunciado" in e for e in validar(repo, minimos=False)[0])
+    repaso(repo, [a, {**a, "id": "R3-002"}])
+    assert any("repite el enunciado de R3-001" in e for e in validar(repo, minimos=False)[0])

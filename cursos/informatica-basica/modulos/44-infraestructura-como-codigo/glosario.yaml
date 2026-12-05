@@ -1,0 +1,400 @@
+- id: infraestructura-como-codigo
+  termino: Infraestructura como código
+  alias:
+  - infrastructure as code
+  - IaC
+  categoria: tecnica
+  definicion: Práctica de describir servidores, redes, bases de datos y demás infraestructura en ficheros de código que se
+    versionan, se revisan, se prueban y se aplican con herramientas automáticas, en lugar de configurarla a mano.
+  usar_cuando: La infraestructura se va a recrear, cambiar a menudo o repetir en varios entornos, o la tiene que revisar y
+    auditar más de una persona.
+  no_usar_cuando: Es un experimento de usar y tirar que nadie va a repetir; ahí basta la consola o la línea de órdenes, y
+    se pasa a código en cuanto el recurso tenga que durar.
+  referencia: https://martinfowler.com/bliki/InfrastructureAsCode.html
+- id: declarativo
+  termino: Enfoque declarativo
+  alias:
+  - declarativo
+  - declarativa
+  - declarativos
+  categoria: concepto
+  definicion: Forma de describir la infraestructura indicando el estado final deseado («quiero tres servidores»), y dejando
+    que la herramienta calcule qué pasos hacen falta para llegar a él desde el estado actual.
+  referencia: https://developer.hashicorp.com/terraform/language
+- id: imperativo
+  termino: Enfoque imperativo
+  alias:
+  - imperativo
+  - imperativa
+  - procedimental
+  categoria: concepto
+  definicion: Forma de cambiar la infraestructura escribiendo la secuencia de órdenes que hay que ejecutar («crea un servidor,
+    luego otro»). El resultado depende de desde dónde se parte y de que cada paso se ejecute una sola vez.
+  referencia: https://martinfowler.com/bliki/InfrastructureAsCode.html
+- id: idempotencia
+  termino: Idempotencia
+  alias:
+  - idempotente
+  - idempotentes
+  categoria: concepto
+  definicion: Propiedad de una operación que, repetida varias veces, deja el sistema igual que si se hubiera ejecutado una
+    sola. En infraestructura como código, volver a aplicar la misma configuración sin cambios no debe cambiar nada.
+  referencia: https://docs.ansible.com/projects/ansible/latest/getting_started/introduction.html
+- id: deriva
+  termino: Deriva
+  alias:
+  - drift
+  - deriva de configuración
+  categoria: concepto
+  definicion: Diferencia entre la infraestructura real y la que describe el código, normalmente por cambios manuales o por
+    otra herramienta. Terraform y OpenTofu la detectan al refrescar el estado durante el plan.
+  referencia: https://developer.hashicorp.com/terraform/cli/commands/plan
+- id: infraestructura-inmutable
+  termino: Infraestructura inmutable
+  alias:
+  - servidor inmutable
+  - servidores inmutables
+  categoria: tecnica
+  definicion: Patrón en el que los servidores no se modifican una vez creados; cada cambio construye una imagen nueva y sustituye
+    las instancias antiguas. Evita la deriva y hace que volver atrás sea desplegar la versión anterior.
+  usar_cuando: Servidores o contenedores sin estado que se pueden reemplazar, construidos desde una imagen versionada.
+  no_usar_cuando: Sistemas con datos locales que no se pueden recrear, como una base de datos en una sola máquina; ahí se
+    separan los datos a un volumen o servicio aparte y lo demás se trata como inmutable.
+  referencia: https://martinfowler.com/bliki/ImmutableServer.html
+- id: servidor-copo-de-nieve
+  termino: Servidor copo de nieve
+  alias:
+  - snowflake server
+  - copo de nieve
+  - copos de nieve
+  categoria: concepto
+  definicion: Servidor configurado a mano durante años, único e imposible de reproducir, porque nadie sabe exactamente qué
+    tiene ni podría volver a montarlo igual. Es el problema que la infraestructura como código quiere evitar.
+  referencia: https://martinfowler.com/bliki/SnowflakeServer.html
+- id: terraform
+  termino: Terraform
+  categoria: tecnica
+  definicion: Herramienta de HashiCorp (empresa de IBM desde 2025) para crear y cambiar infraestructura de forma declarativa
+    con el lenguaje HCL y proveedores para cientos de plataformas. Desde la versión 1.6.0 (2023) se distribuye con la licencia
+    Business Source License 1.1, que no es de código abierto.
+  usar_cuando: Quieres el producto de HashiCorp con su ecosistema comercial (HCP Terraform) o tu organización ya lo usa y
+    su licencia no le afecta.
+  no_usar_cuando: Necesitas una licencia de código abierto o vas a ofrecer un producto que compita con los de HashiCorp; en
+    ese caso usa OpenTofu, compatible con el mismo lenguaje.
+  referencia: https://developer.hashicorp.com/terraform/language
+- id: opentofu
+  termino: OpenTofu
+  alias:
+  - tofu
+  categoria: tecnica
+  definicion: Bifurcación (fork) de código abierto de Terraform nacida en 2023 tras el cambio de licencia, con licencia MPL
+    2.0. Es proyecto de la Linux Foundation y de la CNCF (sandbox desde abril de 2025). Usa el mismo lenguaje HCL y los mismos
+    proveedores, y añade funciones propias como el cifrado del estado.
+  usar_cuando: Quieres una herramienta de código abierto con gobierno neutral, o necesitas cifrar el estado sin depender de
+    un servicio externo.
+  no_usar_cuando: Dependes de funciones exclusivas de Terraform o de HCP Terraform; en ese caso sigue con Terraform.
+  referencia: https://opentofu.org/docs/
+- id: bsl
+  termino: Business Source License
+  alias:
+  - BSL
+  - BUSL
+  - BSL 1.1
+  categoria: concepto
+  definicion: Licencia de código fuente disponible que permite usar el código, pero restringe el uso en productos que compitan
+    con el del licenciante, y que pasa a ser una licencia abierta tras una fecha de cambio. En Terraform, la fecha de cambio
+    es cuatro años después de publicar cada versión, y la licencia de destino es MPL 2.0.
+  referencia: https://github.com/hashicorp/terraform/blob/main/LICENSE
+- id: hcl
+  termino: HCL
+  alias:
+  - HashiCorp Configuration Language
+  categoria: concepto
+  definicion: Lenguaje de configuración de Terraform y OpenTofu, formado por bloques (resource, variable, output…) con argumentos
+    y expresiones. Los ficheros llevan la extensión .tf.
+  referencia: https://developer.hashicorp.com/terraform/language
+- id: pulumi
+  termino: Pulumi
+  categoria: tecnica
+  definicion: Herramienta de infraestructura como código (Apache 2.0) en la que la infraestructura se escribe con lenguajes
+    de programación generales (TypeScript, Python, Go, .NET, Java) o con YAML, y que también guarda un estado.
+  usar_cuando: El equipo prefiere escribir la infraestructura con su lenguaje habitual, con funciones, clases y pruebas unitarias.
+  no_usar_cuando: Quieres un lenguaje limitado que obligue a configuraciones simples y que lean igual personas sin perfil
+    de desarrollo; ahí encaja mejor Terraform u OpenTofu.
+  referencia: https://www.pulumi.com/docs/iac/concepts/
+- id: ansible
+  termino: Ansible
+  categoria: tecnica
+  definicion: Herramienta de automatización (GPL 3.0) sin agentes que se conecta por SSH y ejecuta tareas descritas en playbooks
+    YAML. Sus módulos son idempotentes. Se usa sobre todo para configurar máquinas que ya existen.
+  usar_cuando: Hay que instalar y configurar software en servidores o equipos de red existentes.
+  no_usar_cuando: Hay que crear y destruir recursos de una plataforma y seguir qué existe; para eso usa Terraform u OpenTofu,
+    que guardan un estado.
+  referencia: https://docs.ansible.com/projects/ansible/latest/getting_started/introduction.html
+- id: cloudformation
+  termino: AWS CloudFormation
+  alias:
+  - CloudFormation
+  categoria: tecnica
+  definicion: Servicio de AWS para describir recursos de AWS en plantillas JSON o YAML. Solo sirve para AWS, y el estado lo
+    guarda el propio servicio. En esta biblioteca solo se menciona.
+  referencia: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+- id: bicep
+  termino: Bicep
+  categoria: concepto
+  definicion: Lenguaje declarativo de Microsoft para describir recursos de Azure, que se traduce a plantillas de Azure Resource
+    Manager. Solo sirve para Azure. En esta biblioteca solo se menciona.
+  referencia: https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview
+- id: crossplane
+  termino: Crossplane
+  categoria: tecnica
+  definicion: Proyecto de la CNCF (Apache 2.0) que gestiona infraestructura externa desde Kubernetes, como recursos de Kubernetes
+    que unos controladores reconcilian de forma continua.
+  usar_cuando: La organización ya opera todo con Kubernetes y GitOps y quiere que la infraestructura se reconcilie igual que
+    las aplicaciones.
+  no_usar_cuando: No hay un clúster de Kubernetes que mantener; en ese caso Terraform u OpenTofu en un pipeline es más sencillo.
+  referencia: https://www.crossplane.io/
+- id: proveedor
+  termino: Proveedor
+  alias:
+  - proveedores
+  - provider
+  - providers
+  categoria: concepto
+  definicion: Complemento de Terraform u OpenTofu que traduce los recursos de HCL a llamadas a la API de una plataforma (Docker,
+    una nube, GitHub…). Se declara en required_providers con su origen y su versión, y lo descarga init.
+  referencia: https://developer.hashicorp.com/terraform/language/providers
+- id: recurso
+  termino: Recurso
+  alias:
+  - recursos
+  - resource
+  categoria: concepto
+  definicion: Bloque resource que describe un objeto de infraestructura que Terraform crea, cambia y destruye (un contenedor,
+    un fichero, una red). Su dirección es tipo.nombre, por ejemplo docker_container.web.
+  referencia: https://developer.hashicorp.com/terraform/language/resources
+- id: fuente-de-datos
+  termino: Fuente de datos
+  alias:
+  - fuentes de datos
+  - data source
+  - data sources
+  categoria: concepto
+  definicion: Bloque data que solo lee información de algo que ya existe (un fichero, una imagen, una red creada por otro
+    equipo) para usarla en la configuración. No crea ni cambia nada.
+  referencia: https://developer.hashicorp.com/terraform/language/data-sources
+- id: variable-de-entrada
+  termino: Variable de entrada
+  alias:
+  - variables de entrada
+  - input variable
+  categoria: concepto
+  definicion: Parámetro de una configuración o de un módulo (bloque variable), con tipo, descripción, valor por defecto opcional
+    y reglas de validación. Se da con -var, con ficheros .tfvars o con variables de entorno TF_VAR_nombre.
+  referencia: https://developer.hashicorp.com/terraform/language/values/variables
+- id: salida
+  termino: Salida
+  alias:
+  - salidas
+  - output
+  - outputs
+  categoria: concepto
+  definicion: Valor que una configuración o un módulo expone (bloque output), para mostrarlo tras apply o para que lo use
+    otro módulo.
+  referencia: https://developer.hashicorp.com/terraform/language/values/outputs
+- id: plan
+  termino: Plan de ejecución
+  alias:
+  - terraform plan
+  - tofu plan
+  - plan guardado
+  categoria: concepto
+  definicion: Propuesta de cambios que calcula Terraform comparando la configuración con el estado refrescado. Indica qué
+    se crea (+), cambia (~), reemplaza (-/+) o destruye (-). Se puede guardar con -out y aplicar exactamente ese plan después.
+  referencia: https://developer.hashicorp.com/terraform/cli/commands/plan
+- id: fichero-de-bloqueo
+  termino: Fichero de bloqueo de dependencias
+  alias:
+  - .terraform.lock.hcl
+  - lock file
+  - fichero de bloqueo
+  categoria: concepto
+  definicion: Fichero .terraform.lock.hcl que init crea con la versión exacta y los hashes de cada proveedor elegido. Se versiona
+    en Git para que todo el equipo y la CI usen los mismos binarios. No registra las versiones de los módulos.
+  referencia: https://developer.hashicorp.com/terraform/language/files/dependency-lock
+- id: estado
+  termino: Estado de Terraform
+  alias:
+  - fichero de estado
+  - terraform.tfstate
+  - state
+  categoria: concepto
+  definicion: Registro (terraform.tfstate) que relaciona cada recurso de la configuración con el objeto real que representa,
+    con sus atributos. Terraform lo necesita para saber qué gestiona y calcular el plan. Contiene los valores en claro, incluidos
+    los secretos.
+  referencia: https://developer.hashicorp.com/terraform/language/state
+- id: backend
+  termino: Backend
+  alias:
+  - backends
+  - backend remoto
+  - backends remotos
+  categoria: concepto
+  definicion: Lugar donde Terraform guarda el estado. El local es un fichero en el directorio; los remotos (S3, PostgreSQL,
+    HCP Terraform…) lo comparten entre el equipo y la CI, y la mayoría lo bloquea durante cada operación.
+  referencia: https://developer.hashicorp.com/terraform/language/backend
+- id: bloqueo-de-estado
+  termino: Bloqueo del estado
+  alias:
+  - state locking
+  - bloqueo de estado
+  categoria: tecnica
+  definicion: Mecanismo por el que una operación que puede escribir el estado lo bloquea para que nadie más lo cambie a la
+    vez. Si el bloqueo queda huérfano, se libera con force-unlock después de comprobar que no hay nadie trabajando.
+  referencia: https://developer.hashicorp.com/terraform/language/state/locking
+- id: cifrado-de-estado
+  termino: Cifrado del estado
+  alias:
+  - state encryption
+  categoria: tecnica
+  definicion: Función de OpenTofu (desde la 1.7) que cifra el estado y los planes guardados en el cliente, con una clave derivada
+    de una frase (pbkdf2) o de un gestor de claves, antes de enviarlos al backend.
+  referencia: https://opentofu.org/docs/language/state/encryption/
+- id: bloque-import
+  termino: Bloque import
+  alias:
+  - import block
+  - bloques import
+  categoria: tecnica
+  definicion: Bloque que declara en el código que un objeto que ya existe debe pasar a gestionarse con una dirección de recurso.
+    Se ve en el plan antes de aplicarlo y puede generar un borrador de configuración con -generate-config-out.
+  referencia: https://developer.hashicorp.com/terraform/language/import
+- id: bloque-moved
+  termino: Bloque moved
+  alias:
+  - moved block
+  - bloques moved
+  categoria: tecnica
+  definicion: Bloque que indica que un recurso o módulo ha cambiado de dirección (por un renombrado o al meterlo en un módulo),
+    para que Terraform mueva su entrada en el estado en vez de destruirlo y crearlo de nuevo.
+  referencia: https://developer.hashicorp.com/terraform/language/modules/develop/refactoring
+- id: bloque-removed
+  termino: Bloque removed
+  alias:
+  - removed block
+  - bloques removed
+  categoria: tecnica
+  definicion: Bloque que saca un recurso de la configuración y decide qué pasa con el objeto real; con lifecycle destroy =
+    false, Terraform deja de gestionarlo sin destruirlo.
+  referencia: https://developer.hashicorp.com/terraform/language/block/removed
+- id: modulo
+  termino: Módulo
+  alias:
+  - módulos
+  - module
+  - modules
+  categoria: concepto
+  definicion: Carpeta de ficheros .tf con variables de entrada y salidas que se reutiliza con un bloque module. Toda configuración
+    es un módulo (el raíz) que puede llamar a otros, locales, del registro o de un repositorio Git.
+  referencia: https://developer.hashicorp.com/terraform/language/modules
+- id: modulo-raiz
+  termino: Módulo raíz
+  alias:
+  - root module
+  categoria: concepto
+  definicion: Directorio desde el que se ejecutan init, plan y apply. Tiene su propio estado y su backend, y suele limitarse
+    a llamar a módulos con los valores de un entorno.
+  referencia: https://developer.hashicorp.com/terraform/language/modules
+- id: registro
+  termino: Registro de módulos
+  alias:
+  - registro público
+  - Terraform Registry
+  - registro de OpenTofu
+  categoria: tecnica
+  definicion: Catálogo público de proveedores y módulos con versiones (registry.terraform.io para Terraform y registry.opentofu.org
+    para OpenTofu). Los módulos se citan como espacio/nombre/proveedor con un argumento version.
+  referencia: https://developer.hashicorp.com/terraform/language/modules/sources
+- id: workspace
+  termino: Workspace
+  alias:
+  - workspaces
+  - espacio de trabajo
+  categoria: concepto
+  definicion: Instancia con nombre del estado de una misma configuración y un mismo backend. Permite tener varias copias (default,
+    pro…) sin duplicar el directorio, pero todas comparten código, backend y credenciales.
+  usar_cuando: Copias temporales o de prueba de la misma infraestructura, por ejemplo una por rama.
+  no_usar_cuando: Entornos que necesitan credenciales, permisos o diferencias propias, como desarrollo y producción; usa un
+    directorio (un módulo raíz) por entorno que llame a los mismos módulos.
+  referencia: https://developer.hashicorp.com/terraform/cli/workspaces
+- id: tflint
+  termino: TFLint
+  categoria: tecnica
+  definicion: Linter de código abierto (MPL 2.0) para Terraform que detecta errores y malas prácticas que validate no ve,
+    como variables sin usar o falta de required_version, y que admite reglas por plataforma con plugins.
+  referencia: https://github.com/terraform-linters/tflint
+- id: checkov
+  termino: Checkov
+  categoria: tecnica
+  definicion: Analizador estático de código abierto (Apache 2.0) que busca configuraciones inseguras en Terraform, Kubernetes,
+    Dockerfile y otros formatos con cientos de reglas, como puertos de administración abiertos a Internet.
+  referencia: https://www.checkov.io/
+- id: trivy
+  termino: Trivy
+  categoria: tecnica
+  definicion: Escáner de seguridad de código abierto (Apache 2.0) de Aqua Security que busca vulnerabilidades, secretos y
+    configuraciones inseguras; con trivy config analiza Terraform. Ha absorbido a tfsec.
+  referencia: https://trivy.dev/
+- id: politica-como-codigo
+  termino: Política como código
+  alias:
+  - policy as code
+  categoria: tecnica
+  definicion: Reglas de la organización (qué está permitido) escritas como código y evaluadas automáticamente, por ejemplo
+    sobre el plan de Terraform en JSON antes de aplicarlo.
+  referencia: https://www.openpolicyagent.org/docs/policy-language
+- id: opa
+  termino: Open Policy Agent
+  alias:
+  - OPA
+  - Rego
+  categoria: tecnica
+  definicion: Motor de políticas de código abierto (Apache 2.0) de la CNCF. Las políticas se escriben en el lenguaje Rego
+    y se evalúan sobre cualquier documento JSON.
+  referencia: https://www.openpolicyagent.org/docs/policy-language
+- id: conftest
+  termino: Conftest
+  categoria: tecnica
+  definicion: Herramienta de código abierto (Apache 2.0) que aplica políticas Rego de OPA a ficheros de configuración, como
+    el plan de Terraform en JSON, y falla si alguna regla deny se cumple.
+  referencia: https://www.conftest.dev/
+- id: sentinel
+  termino: Sentinel
+  categoria: tecnica
+  definicion: Lenguaje de políticas de HashiCorp que se usa en sus productos comerciales, como HCP Terraform. En este tema
+    solo se menciona.
+  referencia: https://developer.hashicorp.com/sentinel
+- id: terraform-test
+  termino: terraform test
+  alias:
+  - tofu test
+  - .tftest.hcl
+  categoria: tecnica
+  definicion: Marco de pruebas incluido en Terraform (desde la 1.6) y en OpenTofu. Las pruebas se escriben en ficheros .tftest.hcl
+    con bloques run que hacen plan o apply y comprueban condiciones con assert; admiten proveedores simulados.
+  referencia: https://developer.hashicorp.com/terraform/language/tests
+- id: oidc
+  termino: Credenciales efímeras con OIDC
+  alias:
+  - OIDC
+  - OpenID Connect
+  categoria: tecnica
+  definicion: Forma de que un pipeline obtenga credenciales de corta duración de un proveedor de nube presentando un token
+    firmado por la plataforma de CI (por ejemplo, GitHub Actions), sin guardar claves de larga duración como secretos.
+  referencia: https://docs.github.com/en/actions/concepts/security/openid-connect
+- id: atlantis
+  termino: Atlantis
+  categoria: tecnica
+  definicion: Servidor de código abierto (Apache 2.0) que ejecuta terraform plan y apply desde los comentarios de las pull
+    requests, bloquea cada directorio mientras la PR está abierta y publica el plan en ella.
+  referencia: https://www.runatlantis.io/

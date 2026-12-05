@@ -1,0 +1,1836 @@
+- id: R42-001
+  dominio: 1
+  tarea: '1.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué dos condiciones cumple una función pura?
+  opciones:
+  - id: a
+    texto: Es corta y no usa bucles
+  - id: b
+    texto: Con los mismos argumentos devuelve el mismo resultado, y no tiene efectos secundarios
+  - id: c
+    texto: No lanza excepciones y tiene tipos en todos sus parámetros
+  - id: d
+    texto: Se declara con lambda o con una función flecha
+  correctas:
+  - b
+  explicacion: La pureza habla de qué lee y qué cambia la función. Si solo depende de sus argumentos y no modifica nada visible
+    desde fuera, es pura, tenga la forma que tenga.
+  distractores:
+    a: Una función larga y con bucles puede ser pura si solo trabaja con variables locales. Lo que importa es de qué depende
+      y qué cambia.
+    c: Los tipos no deciden la pureza. Lanzar excepciones complica el razonamiento (lección 4), pero no es lo que define una
+      función pura.
+    d: Una lambda puede tener efectos (escribir en consola, añadir a una lista externa), y un método normal puede ser puro.
+  referencia: https://docs.python.org/3/howto/functional.html
+- id: R42-002
+  dominio: 1
+  tarea: '1.1'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué funciones de Python tienen efectos secundarios? Marca todas las que correspondan.
+  opciones:
+  - id: a
+    texto: 'def caduca(f): return f < date.today()'
+  - id: b
+    texto: 'def con_iva(base): return base * 1.21'
+  - id: c
+    texto: 'def anadir(lista, x): lista.append(x); return lista'
+  - id: d
+    texto: 'def ordenar(xs): return sorted(xs)'
+  - id: e
+    texto: 'def saludar(nombre): print(f"Hola, {nombre}")'
+  correctas:
+  - a
+  - c
+  - e
+  explicacion: caduca lee el reloj, así que mañana la misma llamada puede dar otro resultado; anadir modifica la lista de
+    quien la llama; saludar escribe en la consola. Las tres dependen del mundo exterior o lo cambian.
+  distractores:
+    b: Solo depende de su argumento y no cambia nada. Es pura.
+    d: sorted devuelve una lista nueva y deja la original intacta. Sería impura con xs.sort(), que ordena la lista recibida.
+  referencia: https://docs.python.org/3/howto/functional.html
+- id: R42-003
+  dominio: 1
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué imprime este programa?
+  codigo:
+    lenguaje: python
+    fuente: |
+      total = 0
+
+
+      def anadir(precio):
+          global total
+          total += precio
+          return total
+
+
+      print(anadir(10) + anadir(10))
+  opciones:
+  - id: a
+    texto: '20'
+  - id: b
+    texto: '10'
+  - id: c
+    texto: '40'
+  - id: d
+    texto: '30'
+  correctas:
+  - d
+  explicacion: La primera llamada devuelve 10 y deja total en 10; la segunda devuelve 20. La suma es 30. El resultado depende
+    de cuántas veces se haya llamado antes, que es justo lo que una función pura evita.
+  distractores:
+    a: Sería el resultado de una función pura que devolviera 10 en cada llamada, o el de guardar anadir(10) en una variable
+      y sumarla dos veces.
+    b: Es lo que devuelve solo la primera llamada.
+    c: Supondría que la segunda llamada devuelve 30. Cada llamada suma 10 al total acumulado, no lo duplica.
+  referencia: https://docs.python.org/3/howto/functional.html
+- id: R42-004
+  dominio: 1
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un revisor propone sustituir dos llamadas iguales, calcular_descuento(pedido) + calcular_descuento(pedido), por
+    una variable que guarde el resultado y se sume dos veces. ¿Qué propiedad de calcular_descuento hace que el cambio no altere
+    el resultado?
+  opciones:
+  - id: a
+    texto: Que sea referencialmente transparente
+  - id: b
+    texto: Que sea un método estático
+  - id: c
+    texto: Que se ejecute rápido
+  - id: d
+    texto: Que esté anotada con tipos
+  correctas:
+  - a
+  explicacion: Si la llamada se puede sustituir por su valor sin cambiar el programa, da igual hacerla una vez o dos. Si calcular_descuento
+    tuviera efectos (un contador de usos, una lectura del reloj), el cambio podría alterar el resultado.
+  distractores:
+    b: Un método estático puede leer y modificar variables estáticas, como anadir en la teoría.
+    c: La velocidad es una razón para hacer el cambio, no una garantía de que sea correcto.
+    d: Los tipos dicen qué entra y qué sale, no si la función cambia algo por el camino.
+  referencia: https://docs.python.org/3/howto/functional.html
+- id: R42-005
+  dominio: 1
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En TypeScript se llama a una función guardada en una variable con f(x). ¿Por qué en Java hay que escribir f.apply(x)?
+  opciones:
+  - id: a
+    texto: Porque apply hace una copia defensiva del argumento antes de llamar a la función
+  - id: b
+    texto: 'Porque Java no tiene tipos función: la lambda es un objeto que implementa una interfaz funcional, y apply es su
+      método'
+  - id: c
+    texto: Porque en Java las lambdas solo pueden llamarse desde un stream
+  - id: d
+    texto: Porque apply ejecuta la función en otro hilo
+  correctas:
+  - b
+  explicacion: Function<T, R>, Predicate<T> o Supplier<T> son interfaces con un solo método abstracto. La lambda se convierte
+    en una instancia de esa interfaz y se invoca llamando a ese método (apply, test, get…).
+  distractores:
+    a: apply no copia nada; pasa el argumento tal cual a la lambda.
+    c: Una lambda se puede llamar en cualquier sitio con su método; los streams solo son un uso frecuente.
+    d: apply se ejecuta en el mismo hilo que lo llama, como cualquier método.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/package-summary.html
+- id: R42-006
+  dominio: 1
+  tarea: '1.1'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada llamada de Java con lo que hace en términos de pureza.
+  prompts:
+  - id: '1'
+    texto: LocalDate.now()
+  - id: '2'
+    texto: Collections.sort(lista)
+  - id: '3'
+    texto: Files.writeString(ruta, texto)
+  - id: '4'
+    texto: Math.max(a, b)
+  opciones:
+  - id: a
+    texto: Lee un estado que cambia con el tiempo
+  - id: b
+    texto: Muta el argumento que recibe
+  - id: c
+    texto: Hace entrada y salida
+  - id: d
+    texto: Es pura
+  - id: e
+    texto: Crea una copia ordenada
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: now() depende del reloj; Collections.sort ordena la lista que le pasan; writeString escribe en disco; Math.max
+    solo depende de a y b. Los tres primeros son efectos; el último no.
+  distractores:
+    e: Lo hace lista.stream().sorted().toList(), no Collections.sort, que ordena la lista original.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html
+- id: R42-007
+  dominio: 1
+  tarea: '1.1'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En un módulo de Python, IVA es una variable global que el código de configuración cambia al arrancar y que una
+    pantalla de administración puede cambiar después. ¿Es pura la función def con_iva(base) que devuelve base * (1 + IVA /
+    100)?
+  opciones:
+  - id: a
+    texto: Sí, porque no modifica ninguna variable
+  - id: b
+    texto: No, porque multiplica números decimales
+  - id: c
+    texto: Sí, porque las variables globales de Python son constantes
+  - id: d
+    texto: 'No: lee un estado que puede cambiar, así que la misma base puede dar resultados distintos'
+  correctas:
+  - d
+  explicacion: La pureza tiene dos condiciones. No modificar nada es solo una; la otra es depender únicamente de los argumentos.
+    La versión pura recibe el tipo como argumento, con_iva(base, iva), y quien la llama decide qué IVA usar.
+  distractores:
+    a: 'Cumple la segunda condición (sin efectos), pero no la primera: el resultado depende de algo que no es un argumento.'
+    b: Multiplicar decimales es un cálculo puro. Los problemas de redondeo de float son de precisión, no de pureza.
+    c: Python no tiene constantes; una variable global en mayúsculas es una convención y se puede reasignar.
+  referencia: https://docs.python.org/3/howto/functional.html
+- id: R42-008
+  dominio: 1
+  tarea: '1.1'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿Qué imprime este código de TypeScript?
+  codigo:
+    lenguaje: typescript
+    fuente: |
+      const precios = [30, 10, 20];
+      const masBarato = (xs: number[]) => xs.sort((a, b) => a - b)[0];
+      console.log(masBarato(precios), precios);
+  opciones:
+  - id: a
+    texto: 10 [ 10, 20, 30 ]
+  - id: b
+    texto: 30 [ 30, 10, 20 ]
+  - id: c
+    texto: 10 [ 30, 10, 20 ]
+  - id: d
+    texto: Un error de compilación, porque sort no devuelve nada
+  correctas:
+  - a
+  explicacion: sort ordena el propio array y lo devuelve, así que masBarato cambia precios aunque parezca solo una consulta.
+    Con xs.toSorted((a, b) => a - b)[0], o con Math.min(...xs), precios quedaría intacto.
+  distractores:
+    b: Supone que la función devuelve el primer elemento sin ordenar.
+    c: Sería la salida con toSorted, que trabaja sobre una copia.
+    d: sort devuelve el mismo array ya ordenado, así que [0] es válido y compila.
+  referencia: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted
+- id: R42-009
+  dominio: 1
+  tarea: '1.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Varios hilos leen a la vez la misma lista de tarifas. ¿Qué ventaja da que esa lista sea inmutable?
+  opciones:
+  - id: a
+    texto: Los hilos se ejecutan más rápido porque la lista ocupa menos memoria
+  - id: b
+    texto: Se puede compartir sin cerrojos, porque nadie puede modificarla mientras otro la lee
+  - id: c
+    texto: Java la convierte en un stream paralelo
+  - id: d
+    texto: La lista se copia automáticamente en cada hilo
+  correctas:
+  - b
+  explicacion: Las condiciones de carrera aparecen cuando un hilo escribe mientras otro lee o escribe. Si nadie escribe, no
+    hay carrera posible y no hace falta sincronizar.
+  distractores:
+    a: Una lista inmutable no ocupa menos por serlo. La ventaja es de corrección, no de memoria.
+    c: Ser inmutable no cambia cómo se recorre. Un stream paralelo hay que pedirlo.
+    d: Precisamente no hace falta copiarla; todos los hilos comparten la misma.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html
+- id: R42-010
+  dominio: 1
+  tarea: '1.4'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué describe mejor el estilo funcional en Java, TypeScript o Python?
+  opciones:
+  - id: a
+    texto: Usar solo funciones estáticas, sin clases
+  - id: b
+    texto: Reescribir el programa sin bucles ni variables
+  - id: c
+    texto: Aplicar donde compensa funciones puras, datos inmutables y composición, en un lenguaje que también permite mutar
+      y hacer efectos
+  - id: d
+    texto: Cambiar a Haskell para la lógica de negocio
+  correctas:
+  - c
+  explicacion: Los tres son lenguajes multiparadigma. El estilo funcional es un conjunto de técnicas que se combinan con el
+    código imperativo y orientado a objetos; los efectos siguen existiendo, pero se separan de la lógica.
+  distractores:
+    a: Un record con métodos que devuelven valores nuevos es funcional; una función estática que modifica una variable global
+      no lo es.
+    b: Un bucle local que no cambia nada visible fuera es compatible con una función pura. Lo importante es la pureza hacia
+      fuera.
+    d: Haskell es un lenguaje funcional; el estilo se aplica en el lenguaje que ya se usa.
+  referencia: https://docs.python.org/3/howto/functional.html
+- id: R42-011
+  dominio: 1
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué imprime este código de Python?
+  codigo:
+    lenguaje: python
+    fuente: |
+      a = [1, 2]
+      b = a
+      b.append(3)
+      print(a)
+  opciones:
+  - id: a
+    texto: '[1, 2]'
+  - id: b
+    texto: '[3]'
+  - id: c
+    texto: Un error, porque a no se ha modificado
+  - id: d
+    texto: '[1, 2, 3]'
+  correctas:
+  - d
+  explicacion: b = a no copia la lista; las dos variables apuntan al mismo objeto mutable (aliasing). El append hecho a través
+    de b se ve a través de a. Con b = a.copy() o con una tupla no pasaría.
+  distractores:
+    a: Sería la salida si b fuera una copia, por ejemplo con list(a) o a.copy().
+    b: append añade al final; no sustituye el contenido.
+    c: No hay ningún error. a y b son dos nombres del mismo objeto.
+  referencia: https://docs.python.org/3/library/copy.html
+- id: R42-012
+  dominio: 1
+  tarea: '2.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué imprime este programa de Java?
+  codigo:
+    lenguaje: java
+    fuente: |
+      record Equipo(String nombre, List<String> miembros) {}
+
+      var miembros = new ArrayList<>(List.of("Ana"));
+      var e = new Equipo("core", miembros);
+      miembros.add("Luis");
+      System.out.println(e.miembros().size());
+  opciones:
+  - id: a
+    texto: '2'
+  - id: b
+    texto: '1'
+  - id: c
+    texto: No compila, porque los campos de un record son final
+  - id: d
+    texto: UnsupportedOperationException
+  correctas:
+  - a
+  explicacion: El campo miembros es final, pero apunta a la misma ArrayList que sigue modificando el código de fuera. La inmutabilidad
+    del record es superficial. Con miembros = List.copyOf(miembros) en el constructor compacto, imprimiría 1.
+  distractores:
+    b: Sería el resultado con una copia defensiva en el constructor compacto.
+    c: final impide reasignar el campo, no modificar el objeto al que apunta; el código compila.
+    d: Esa excepción la lanzan las listas de List.of y List.copyOf. Aquí la lista es una ArrayList.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html
+- id: R42-013
+  dominio: 1
+  tarea: '2.2'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué mecanismos impiden los cambios solo al compilar, sin ningún efecto en ejecución? Marca todos los que correspondan.
+  opciones:
+  - id: a
+    texto: readonly en una propiedad de TypeScript
+  - id: b
+    texto: Object.freeze en JavaScript o TypeScript
+  - id: c
+    texto: as const en TypeScript
+  - id: d
+    texto: '@dataclass(frozen=True) en Python'
+  - id: e
+    texto: List.copyOf en Java
+  correctas:
+  - a
+  - c
+  explicacion: readonly y as const son información de tipos; TypeScript la borra al generar JavaScript, así que en ejecución
+    el objeto se puede modificar. Los otros tres actúan en ejecución con una excepción o un error.
+  distractores:
+    b: Object.freeze actúa en ejecución sobre el primer nivel; en modo estricto, asignar lanza TypeError.
+    d: Asignar a un campo lanza FrozenInstanceError al ejecutar.
+    e: La lista devuelta lanza UnsupportedOperationException al intentar cambiarla.
+  referencia: https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html
+- id: R42-014
+  dominio: 1
+  tarea: '2.2'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿Qué imprime este código de TypeScript?
+  codigo:
+    lenguaje: typescript
+    fuente: |
+      const config = Object.freeze({ reintentos: 3, hosts: ["a"] });
+      config.hosts.push("b");
+      console.log(config.hosts.length);
+  opciones:
+  - id: a
+    texto: '1'
+  - id: b
+    texto: Un error de compilación en push
+  - id: c
+    texto: '2'
+  - id: d
+    texto: TypeError en ejecución
+  correctas:
+  - c
+  explicacion: Object.freeze solo congela las propiedades del propio objeto. hosts no se puede reasignar, pero el array al
+    que apunta no está congelado. El tipo devuelto, Readonly<…>, tampoco es profundo, así que push compila.
+  distractores:
+    a: Sería el resultado si freeze congelara también los objetos anidados, que no lo hace.
+    b: Readonly solo marca como de solo lectura las propiedades de primer nivel; hosts sigue siendo string[].
+    d: El TypeError salta al asignar a una propiedad congelada, como config.reintentos = 5, no al modificar el array anidado.
+  referencia: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze
+- id: R42-015
+  dominio: 1
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué imprime este código de Python?
+  codigo:
+    lenguaje: python
+    fuente: |
+      from dataclasses import dataclass, replace
+
+
+      @dataclass(frozen=True)
+      class Punto:
+          x: int
+          y: int
+
+
+      p = Punto(1, 2)
+      q = replace(p, x=5)
+      print(p, q)
+  opciones:
+  - id: a
+    texto: Punto(x=1, y=2) Punto(x=5, y=0)
+  - id: b
+    texto: Punto(x=5, y=2) Punto(x=5, y=2)
+  - id: c
+    texto: FrozenInstanceError
+  - id: d
+    texto: Punto(x=1, y=2) Punto(x=5, y=2)
+  correctas:
+  - d
+  explicacion: replace crea un objeto nuevo llamando al constructor con los campos de p y los cambios indicados. p no se toca,
+    que es lo que permite seguir usándolo con confianza.
+  distractores:
+    a: Los campos que no se indican se copian del original; y vale 2 en los dos.
+    b: replace no modifica el original; si lo hiciera, frozen=True lo impediría.
+    c: 'El error salta al asignar un campo (p.x = 5). replace no asigna: construye otro objeto.'
+  referencia: https://docs.python.org/3/library/dataclasses.html
+- id: R42-016
+  dominio: 1
+  tarea: '2.3'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada operación de TypeScript que muta con su alternativa que crea una copia.
+  prompts:
+  - id: '1'
+    texto: precios.sort((a, b) => a - b)
+  - id: '2'
+    texto: precios.reverse()
+  - id: '3'
+    texto: precios[0] = 5
+  - id: '4'
+    texto: pedido.cliente = "luis"
+  opciones:
+  - id: a
+    texto: precios.toSorted((a, b) => a - b)
+  - id: b
+    texto: precios.toReversed()
+  - id: c
+    texto: precios.with(0, 5)
+  - id: d
+    texto: '{ ...pedido, cliente: "luis" }'
+  - id: e
+    texto: Object.freeze(pedido)
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: Los métodos de ES2023 (toSorted, toReversed, toSpliced, with) devuelven un array nuevo y dejan el original.
+    Para objetos se usa la sintaxis de propagación, que copia las propiedades y sustituye las indicadas.
+  distractores:
+    e: Object.freeze impide cambios en el objeto, pero no crea una copia con el cliente cambiado.
+  referencia: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/with
+- id: R42-017
+  dominio: 1
+  tarea: '2.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una estructura persistente crea la versión nueva reutilizando nodos de la anterior en lugar de copiarlos. ¿Qué
+    hace que eso sea seguro?
+  opciones:
+  - id: a
+    texto: Que los nodos se guardan en memoria compartida del sistema operativo
+  - id: b
+    texto: 'Que los nodos compartidos son inmutables: ninguna versión puede cambiarlos'
+  - id: c
+    texto: Que el recolector de basura copia los nodos cuando dos versiones los usan
+  - id: d
+    texto: Que cada versión se usa desde un único hilo
+  correctas:
+  - b
+  explicacion: Si un nodo compartido pudiera modificarse, el cambio aparecería en todas las versiones que lo usan, que es
+    el problema del aliasing. Al ser inmutables, compartirlos es indistinguible de copiarlos, pero mucho más barato.
+  distractores:
+    a: La memoria compartida entre procesos no tiene relación con esta técnica; las versiones viven en el mismo proceso.
+    c: El recolector de basura libera lo que nadie usa; no copia objetos para separarlos.
+    d: Las estructuras persistentes se pueden usar desde varios hilos precisamente porque son inmutables.
+  referencia: https://pyrsistent.readthedocs.io/en/latest/intro.html
+- id: R42-018
+  dominio: 1
+  tarea: '2.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una función de Python lee un fichero de 100 000 líneas y devuelve los pedidos válidos. Nadie más ve la colección
+    mientras se construye. ¿Qué opción es la más adecuada?
+  opciones:
+  - id: a
+    texto: Construir una tupla nueva en cada línea con resultado = resultado + (pedido,)
+  - id: b
+    texto: Usar pyrsistent para no mutar la colección
+  - id: c
+    texto: Ir añadiendo a una lista local y devolverla al final, si hace falta como tupla
+  - id: d
+    texto: Usar una lista global que otras funciones vayan completando
+  correctas:
+  - c
+  explicacion: Una mutación local que nadie ve desde fuera no rompe la pureza de la función, y construir con append es O(n).
+    Al devolver una tupla (o una lista que nadie vuelve a tocar), quien la recibe trabaja con un valor.
+  distractores:
+    a: Cada suma copia la tupla entera; con n líneas, el coste total es O(n²).
+    b: Funciona, pero añade una dependencia y es más lento que una lista local para algo que nadie comparte mientras se construye.
+    d: Una lista global compartida es justo el estado mutable que conviene evitar.
+  referencia: https://docs.python.org/3/howto/functional.html
+- id: R42-019
+  dominio: 1
+  tarea: '2.2'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿Qué imprime este código de Python?
+  codigo:
+    lenguaje: python
+    fuente: |
+      from types import MappingProxyType
+
+      base = {"general": 21}
+      vista = MappingProxyType(base)
+      base["general"] = 0
+      print(vista["general"])
+  opciones:
+  - id: a
+    texto: '21'
+  - id: b
+    texto: KeyError
+  - id: c
+    texto: TypeError, porque la vista es de solo lectura
+  - id: d
+    texto: '0'
+  correctas:
+  - d
+  explicacion: MappingProxyType es una vista de solo lectura del diccionario original, no una copia. Impide escribir a través
+    de la vista, pero refleja los cambios que se hagan en base. Para un diccionario inmutable de verdad, frozendict (Python
+    3.15) o una vista sobre una copia que nadie más tenga.
+  distractores:
+    a: Sería el resultado con una copia, por ejemplo frozendict(base) en Python 3.15.
+    b: La clave existe en base y, por tanto, en la vista.
+    c: El TypeError salta al escribir a través de la vista (vista["general"] = 0); aquí se escribe en base.
+  referencia: https://docs.python.org/3/library/types.html
+- id: R42-020
+  dominio: 1
+  tarea: '3.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué operación devuelve una secuencia con el mismo número de elementos que la original, cada uno transformado
+    por una función?
+  opciones:
+  - id: a
+    texto: map
+  - id: b
+    texto: reduce
+  - id: c
+    texto: sorted
+  - id: d
+    texto: filter
+  correctas:
+  - a
+  explicacion: map aplica la función a cada elemento y devuelve tantos resultados como elementos había. Es la forma de pasar
+    de una lista de líneas a una lista de subtotales.
+  distractores:
+    b: reduce combina todos los elementos en un único valor.
+    c: sorted devuelve los mismos elementos, sin transformar, en otro orden.
+    d: filter puede devolver menos elementos, y los devuelve sin transformar.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html
+- id: R42-021
+  dominio: 1
+  tarea: '3.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué imprime este código de Java?
+  codigo:
+    lenguaje: java
+    fuente: |
+      System.out.println(Stream.of(1, 2, 3, 4, 5)
+              .filter(n -> n % 2 == 1)
+              .map(n -> n * n)
+              .reduce(0, Integer::sum));
+  opciones:
+  - id: a
+    texto: '55'
+  - id: b
+    texto: '35'
+  - id: c
+    texto: '9'
+  - id: d
+    texto: '[1, 9, 25]'
+  correctas:
+  - b
+  explicacion: filter deja los impares (1, 3, 5), map los eleva al cuadrado (1, 9, 25) y reduce los suma partiendo de 0. 1
+    + 9 + 25 = 35.
+  distractores:
+    a: Es la suma de los cuadrados de todos, del 1 al 5. El filter deja fuera los pares.
+    c: Es el resultado de sumar sin elevar al cuadrado (1 + 3 + 5).
+    d: Sería la lista antes de reduce. reduce devuelve un único valor.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html
+- id: R42-022
+  dominio: 1
+  tarea: '3.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En TypeScript, un pedido sin líneas llega a lineas.map(subtotal).reduce((a, b) => a + b). ¿Qué ocurre?
+  opciones:
+  - id: a
+    texto: Devuelve 0
+  - id: b
+    texto: Devuelve undefined
+  - id: c
+    texto: 'Lanza TypeError: Reduce of empty array with no initial value'
+  - id: d
+    texto: Devuelve NaN
+  correctas:
+  - c
+  explicacion: Sin valor inicial, reduce toma el primer elemento como acumulado; con un array vacío no hay ninguno y lanza
+    un error. Pasando el 0 como segundo argumento, devuelve 0.
+  distractores:
+    a: Es lo que devuelve con reduce((a, b) => a + b, 0).
+    b: reduce no devuelve undefined en este caso; lanza una excepción.
+    d: NaN aparecería al sumar undefined a un número, pero aquí no llega a sumarse nada.
+  referencia: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce
+- id: R42-023
+  dominio: 1
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿Qué imprime este código de Python?
+  codigo:
+    lenguaje: python
+    fuente: |
+      funciones = [lambda x: x * i for i in range(3)]
+      print([f(10) for f in funciones])
+  opciones:
+  - id: a
+    texto: '[0, 10, 20]'
+  - id: b
+    texto: '[0, 0, 0]'
+  - id: c
+    texto: '[10, 10, 10]'
+  - id: d
+    texto: '[20, 20, 20]'
+  correctas:
+  - d
+  explicacion: Las tres lambdas usan la misma variable i, y Python la busca al llamarlas, no al crearlas (enlace tardío).
+    Cuando se llaman, el bucle ya ha terminado con i = 2. Con lambda x, i=i, el valor se fija al crear cada lambda y sale
+    [0, 10, 20].
+  distractores:
+    a: Es lo que se espera a primera vista y lo que da la versión con i=i como valor por defecto.
+    b: Supondría que i vale 0 al llamar, que es su primer valor, no el último.
+    c: Supondría que i vale 1 al llamar.
+  referencia: https://docs.python.org/3/faq/programming.html#why-do-lambdas-defined-in-a-loop-with-different-values-all-return-the-same-result
+- id: R42-024
+  dominio: 1
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué línea de este método de Java no compila?
+  codigo:
+    lenguaje: java
+    fuente: |
+      List<String> nombres = List.of("ana", "luis");
+      String prefijo = "Sr./Sra. ";                            // A
+      int procesados = 0;                                      // B
+      nombres.forEach(n -> System.out.println(prefijo + n));   // C
+      nombres.forEach(n -> procesados++);                      // D
+  opciones:
+  - id: a
+    texto: D, porque la lambda modifica una variable local
+  - id: b
+    texto: C, porque prefijo no está declarada como final
+  - id: c
+    texto: B, porque una variable que se usa en una lambda debe ser un objeto
+  - id: d
+    texto: 'Ninguna línea falla: el código compila'
+  correctas:
+  - a
+  explicacion: 'Una lambda solo puede usar variables locales final o efectivamente finales. prefijo no se reasigna, así que
+    se puede capturar aunque no lleve final. procesados++ la modifica, y el compilador responde: local variables referenced
+    from a lambda expression must be final or effectively final.'
+  distractores:
+    b: prefijo es efectivamente final, porque no se reasigna; no hace falta escribir final.
+    c: Las lambdas capturan variables de tipos primitivos sin problema, siempre que no cambien.
+    d: La línea D no compila. Para contar, se usa count() del stream o un bucle for.
+  referencia: https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html
+- id: R42-025
+  dominio: 1
+  tarea: '3.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué imprime este código de Java?
+  codigo:
+    lenguaje: java
+    fuente: |
+      Function<Integer, Integer> doble = x -> x * 2;
+      Function<Integer, Integer> masTres = x -> x + 3;
+      System.out.println(doble.andThen(masTres).apply(5) + " " + doble.compose(masTres).apply(5));
+  opciones:
+  - id: a
+    texto: 16 13
+  - id: b
+    texto: 13 16
+  - id: c
+    texto: 16 16
+  - id: d
+    texto: 13 13
+  correctas:
+  - b
+  explicacion: doble.andThen(masTres) aplica primero doble y luego masTres, 5 × 2 + 3 = 13. doble.compose(masTres) aplica
+    primero masTres y luego doble, (5 + 3) × 2 = 16.
+  distractores:
+    a: Intercambia el significado de andThen y compose.
+    c: Supone que las dos aplican primero masTres.
+    d: Supone que el orden no importa; con una suma y un producto, sí importa.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html
+- id: R42-026
+  dominio: 1
+  tarea: '3.3'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada fragmento con la técnica que usa.
+  prompts:
+  - id: '1'
+    texto: partial(precio_final, iva=21)
+  - id: '2'
+    texto: 'const conIva = (iva: number) => (c: number) => c * (100 + iva) / 100'
+  - id: '3'
+    texto: menos100.andThen(masIva)
+  - id: '4'
+    texto: 'def con_descuento(p): return lambda c: c * (100 - p) // 100'
+  opciones:
+  - id: a
+    texto: Aplicación parcial
+  - id: b
+    texto: Currying
+  - id: c
+    texto: Composición
+  - id: d
+    texto: Closure que fabrica una función
+  - id: e
+    texto: Plegado
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: partial fija el argumento iva; conIva está escrita como cadena de funciones de un argumento; andThen encadena
+    dos funciones; con_descuento devuelve una lambda que recuerda p.
+  distractores:
+    e: El plegado combina los elementos de una secuencia en un valor, como reduce. Ninguno de los fragmentos recorre una secuencia.
+  referencia: https://docs.python.org/3/library/functools.html
+- id: R42-027
+  dominio: 1
+  tarea: '3.1'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Con los números del 1 al 4, reduce(0, (a, b) -> a - b) da −10 en un stream secuencial y otro valor en uno paralelo.
+    ¿Qué condición de la documentación de Java incumple la función?
+  opciones:
+  - id: a
+    texto: Que el valor inicial sea distinto de 0
+  - id: b
+    texto: Que la función no lance excepciones
+  - id: c
+    texto: Que el stream esté ordenado
+  - id: d
+    texto: Que la operación sea asociativa, para poder combinar los trozos en cualquier agrupación
+  correctas:
+  - d
+  explicacion: En paralelo, el stream reduce trozos por separado y luego los combina. Eso solo da el mismo resultado si (a
+    op b) op c es igual que a op (b op c). La resta no lo cumple; la suma sí.
+  distractores:
+    a: 0 es el elemento neutro de la suma, que es lo que pide la documentación para la identidad.
+    b: La resta no lanza excepciones; el problema está en cómo se agrupan las operaciones.
+    c: Stream.of está ordenado. El orden se respeta; lo que cambia es la agrupación.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html
+- id: R42-028
+  dominio: 1
+  tarea: '3.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un pipeline de Java tiene una lambda de seis líneas dentro de un map. ¿Qué cambio lo hace más legible sin cambiar
+    lo que calcula?
+  opciones:
+  - id: a
+    texto: Extraer la lambda a un método con nombre y usar una referencia a método
+  - id: b
+    texto: Añadir un peek que imprima cada elemento
+  - id: c
+    texto: Pasar todo el pipeline a un único reduce
+  - id: d
+    texto: Convertir el stream en paralelo
+  correctas:
+  - a
+  explicacion: .map(Linea::subtotal) se lee como una frase. El método con nombre, además, se puede probar por separado.
+  distractores:
+    b: peek añade un efecto (imprimir) y no mejora la lectura del cálculo.
+    c: Un reduce que hace de map y filter a la vez es más difícil de leer, no menos.
+    d: Paralelizar cambia cómo se ejecuta, no cómo se lee, y solo compensa con muchos datos.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html
+- id: R42-029
+  dominio: 1
+  tarea: '3.4'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena los pasos de un pipeline de Java que obtiene, sin repetidos, los clientes con algún pedido de más de 100
+    €.
+  opciones:
+  - id: a
+    texto: pedidos.stream()
+  - id: b
+    texto: .filter(p -> p.centimos() > 10_000)
+  - id: c
+    texto: .map(Pedido::cliente)
+  - id: d
+    texto: .distinct()
+  - id: e
+    texto: .toList()
+  correctas:
+  - a
+  - b
+  - c
+  - d
+  - e
+  explicacion: Primero se filtra, mientras el elemento aún es un Pedido con su importe; luego se transforma en el cliente;
+    después se quitan los repetidos; y toList, la operación terminal, dispara el cálculo y crea la lista.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html
+- id: R42-030
+  dominio: 1
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cuántos valores distintos puede tener record Envio(boolean urgente, boolean regalo)?
+  opciones:
+  - id: a
+    texto: '2'
+  - id: b
+    texto: '3'
+  - id: c
+    texto: '4'
+  - id: d
+    texto: '8'
+  correctas:
+  - c
+  explicacion: Un record es un tipo producto. Cada campo tiene 2 valores y se combinan todos con todos, así que hay 2 × 2
+    = 4 envíos distintos.
+  distractores:
+    a: Serían los valores de un solo boolean.
+    b: Sería 1 + 2, el recuento de un tipo suma, no de un producto.
+    d: Serían tres campos boolean (2 × 2 × 2).
+  referencia: https://openjdk.org/jeps/395
+- id: R42-031
+  dominio: 1
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un tipo suma tiene dos casos, Pendiente (sin datos) y Pagado(boolean conFactura). ¿Cuántos valores distintos
+    admite?
+  opciones:
+  - id: a
+    texto: '2'
+  - id: b
+    texto: '1'
+  - id: c
+    texto: '4'
+  - id: d
+    texto: '3'
+  correctas:
+  - d
+  explicacion: En un tipo suma, los valores de los casos se suman. Pendiente aporta 1 valor y Pagado aporta 2 (con factura
+    o sin ella), así que hay 1 + 2 = 3.
+  distractores:
+    a: Cuenta los casos, pero no los valores dentro de Pagado.
+    b: Solo cuenta Pendiente.
+    c: Multiplica (2 × 2), que es como se cuenta un tipo producto.
+  referencia: https://openjdk.org/jeps/409
+- id: R42-032
+  dominio: 1
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué modelo de pedido hace imposible representar un pedido cancelado que tenga fecha de envío?
+  opciones:
+  - id: a
+    texto: Una interfaz sellada con un record Cancelado(String motivo) y un record Enviado(LocalDate enviadoEl)
+  - id: b
+    texto: Una clase Pedido con setters que lancen una excepción si se combinan mal
+  - id: c
+    texto: record Pedido(String estado, LocalDate enviadoEl), con estado igual a "CANCELADO" o "ENVIADO"
+  - id: d
+    texto: record Pedido(boolean cancelado, LocalDate enviadoEl), con un comentario que diga que no se combinen
+  correctas:
+  - a
+  explicacion: Cada caso del tipo suma lleva solo sus datos. Cancelado no tiene campo de fecha de envío, así que no hay forma
+    de construir esa combinación; no hace falta validarla en ningún sitio.
+  distractores:
+    b: El error se detecta al ejecutar, y cada setter nuevo tiene que acordarse de comprobarlo.
+    c: Una cadena admite cualquier texto y el campo de fecha sigue existiendo en todos los estados.
+    d: El tipo admite la combinación; el comentario solo pide que no se use.
+  referencia: https://openjdk.org/jeps/409
+- id: R42-033
+  dominio: 1
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Forma es una interfaz sellada con Circulo y Rectangulo, y area usa un switch sin default que trata los dos. ¿Qué
+    pasa al añadir Triangulo a la cláusula permits sin tocar area?
+  opciones:
+  - id: a
+    texto: Compila, y area lanza MatchException al recibir un triángulo
+  - id: b
+    texto: 'No compila: the switch expression does not cover all possible input values'
+  - id: c
+    texto: Compila, y area devuelve 0 para los triángulos
+  - id: d
+    texto: Compila con un aviso que se puede ignorar
+  correctas:
+  - b
+  explicacion: Como el tipo es sellado, el compilador conoce todos los casos y exige que el switch los trate. El error señala
+    cada switch que hay que actualizar; con un default, el triángulo caería en él sin avisar.
+  distractores:
+    a: Ese error en ejecución es justo lo que evita la comprobación al compilar.
+    c: Un switch de Java no tiene valor por defecto implícito.
+    d: Es un error de compilación, no un aviso.
+  referencia: https://openjdk.org/jeps/441
+- id: R42-034
+  dominio: 1
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En Python se añade Triangulo a type Forma = Circulo | Rectangulo | Triangulo, pero area, que termina en case
+    _ con assert_never(f), no se actualiza. No se pasa mypy. ¿Qué ocurre al ejecutar area(Triangulo(2, 3))?
+  opciones:
+  - id: a
+    texto: Error de sintaxis al importar el módulo
+  - id: b
+    texto: Devuelve None, porque ningún case devuelve nada
+  - id: c
+    texto: 'AssertionError: Expected code to be unreachable, but got: Triangulo(base=2, altura=3)'
+  - id: d
+    texto: Devuelve 3.0, el área del triángulo
+  correctas:
+  - c
+  explicacion: Python no comprueba los tipos al ejecutar; el aviso al escribir el código lo da mypy. En ejecución, assert_never
+    lanza un AssertionError, así que el fallo al menos no pasa desapercibido.
+  distractores:
+    a: El código es válido; Python no analiza las uniones al importar.
+    b: Sin assert_never sería None, un fallo silencioso. assert_never lo convierte en un error visible.
+    d: Ninguna rama calcula el área del triángulo.
+  referencia: https://docs.python.org/3/library/typing.html
+- id: R42-035
+  dominio: 1
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué imprime este código de Java?
+  codigo:
+    lenguaje: java
+    fuente: |
+      Optional<String> r = Optional.of("  ")
+              .map(String::strip)
+              .filter(s -> !s.isEmpty())
+              .map(String::toUpperCase);
+      System.out.println(r.orElse("vacío"));
+  opciones:
+  - id: a
+    texto: (dos espacios)
+  - id: b
+    texto: Una cadena vacía
+  - id: c
+    texto: NoSuchElementException
+  - id: d
+    texto: vacío
+  correctas:
+  - d
+  explicacion: strip deja una cadena vacía, filter la descarta y el Optional queda vacío; el último map ya no se aplica y
+    orElse devuelve el valor alternativo.
+  distractores:
+    a: strip quita los espacios en el primer map.
+    b: Sería el resultado sin el filter.
+    c: Esa excepción la lanza get u orElseThrow con un Optional vacío; orElse devuelve el valor alternativo.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html
+- id: R42-036
+  dominio: 1
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Según la documentación de Java, ¿para qué está pensado sobre todo Optional?
+  opciones:
+  - id: a
+    texto: Como tipo de retorno de un método cuando hay que representar que no hay resultado
+  - id: b
+    texto: Como tipo de los campos de las entidades que pueden quedar vacíos
+  - id: c
+    texto: Como parámetro de los métodos con argumentos opcionales
+  - id: d
+    texto: Para sustituir los null de las colecciones
+  correctas:
+  - a
+  explicacion: La nota de la API lo dice así, y añade que una variable de tipo Optional no debe ser null. Como campo o parámetro
+    añade una capa sin ventaja; ahí se usa un campo que puede ser null tratado dentro de la clase o una sobrecarga sin el
+    parámetro.
+  distractores:
+    b: Un campo Optional no es serializable y complica el objeto; se guarda el valor o null y se ofrece un método que devuelva
+      Optional.
+    c: Obliga a quien llama a envolver los argumentos; una sobrecarga sin el parámetro es más clara.
+    d: Para «no hay elementos» basta con una colección vacía.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html
+- id: R42-037
+  dominio: 1
+  tarea: '4.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con el Resultado de la lección, ¿qué devuelve leerEntero("abc").flatMap(L4::validarEdad)?
+  opciones:
+  - id: a
+    texto: Fallo con el motivo «edad fuera de rango»
+  - id: b
+    texto: Fallo con el motivo «abc» no es un número, sin llamar a validarEdad
+  - id: c
+    texto: Lanza NumberFormatException
+  - id: d
+    texto: Ok con el valor 0
+  correctas:
+  - b
+  explicacion: leerEntero captura la excepción y devuelve un Fallo. flatMap, ante un Fallo, no llama a la función y devuelve
+    el mismo motivo. Es el cortocircuito de los errores como valores.
+  distractores:
+    a: validarEdad no llega a ejecutarse, porque no hay ningún número que validar.
+    c: La excepción de parseInt se captura dentro de leerEntero y se convierte en un valor.
+    d: Un texto que no es un número no se convierte en 0; se informa del error.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html
+- id: R42-038
+  dominio: 1
+  tarea: '4.4'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿En qué casos encaja mejor devolver un Result que lanzar una excepción? Marca todos los que correspondan.
+  opciones:
+  - id: a
+    texto: Validar los datos de un formulario que ha escrito un usuario
+  - id: b
+    texto: Convertir a fecha un texto que llega en un fichero CSV
+  - id: c
+    texto: La base de datos no responde
+  - id: d
+    texto: Comprobar si una cuenta tiene saldo suficiente antes de una transferencia
+  - id: e
+    texto: Un índice fuera de rango causado por un error de programación
+  correctas:
+  - a
+  - b
+  - d
+  explicacion: Los tres son errores esperados que forman parte del flujo normal y que quien llama tiene que tratar; el Result
+    los deja a la vista en la firma.
+  distractores:
+    c: Es un fallo de infraestructura que se trata lejos, normalmente con reintentos o una respuesta de error genérica. Ahí
+      encaja una excepción.
+    e: Un error de programación no se trata, se corrige. Que salte una excepción y se vea es lo deseable.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html
+- id: R42-039
+  dominio: 1
+  tarea: '4.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: validarEdad devuelve Resultado<Integer>. ¿De qué tipo es leerEntero("20").map(L4::validarEdad)?
+  opciones:
+  - id: a
+    texto: No compila, porque map no admite funciones que devuelvan un Resultado
+  - id: b
+    texto: Resultado<Integer>
+  - id: c
+    texto: Integer
+  - id: d
+    texto: Resultado<Resultado<Integer>>
+  correctas:
+  - d
+  explicacion: map envuelve en un Ok lo que devuelva la función, y la función ya devuelve un Resultado. Por eso existe flatMap,
+    que aplica la función sin volver a envolver.
+  distractores:
+    a: map admite cualquier función; el problema es el anidamiento, no la compilación.
+    b: Es el tipo de flatMap(L4::validarEdad).
+    c: Ni map ni flatMap sacan el valor del Resultado; para eso hay que hacer un switch.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html
+- id: R42-040
+  dominio: 1
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Una función recursiva que suma una lista de un millón de elementos con xs[0] + suma(xs[1:]) falla por falta de
+    memoria de pila. ¿Qué ocupa esa memoria?
+  opciones:
+  - id: a
+    texto: Un marco por cada llamada que aún no ha terminado, con sus variables y el punto de retorno
+  - id: b
+    texto: Las copias de la lista, que se guardan en la pila
+  - id: c
+    texto: El código de la función, que se copia en cada llamada
+  - id: d
+    texto: El resultado final, que no cabe en un entero
+  correctas:
+  - a
+  explicacion: Cada llamada espera a la siguiente para hacer su suma, así que hay un millón de marcos apilados a la vez. Al
+    superar el tamaño de la pila se produce el desbordamiento.
+  distractores:
+    b: Las listas viven en el montón (heap); en la pila solo hay referencias. Las copias de xs[1:] gastan memoria y tiempo,
+      pero no son lo que desborda la pila.
+    c: El código de la función existe una sola vez; lo que se apila es el estado de cada llamada.
+    d: Los enteros de Python no tienen límite de tamaño, y un desbordamiento aritmético (en Java, un long que da la vuelta
+      en silencio) no gasta memoria de pila.
+  referencia: https://docs.python.org/3/library/sys.html
+- id: R42-041
+  dominio: 1
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cuál de estas funciones de Python hace una llamada de cola?
+  opciones:
+  - id: a
+    texto: 'def fact(n): return 1 if n == 0 else n * fact(n - 1)'
+  - id: b
+    texto: 'def fact(n, acc=1): return acc if n == 0 else fact(n - 1, acc * n)'
+  - id: c
+    texto: 'def longitud(xs): return 0 if not xs else 1 + longitud(xs[1:])'
+  - id: d
+    texto: 'def fib(n): return n if n < 2 else fib(n - 1) + fib(n - 2)'
+  correctas:
+  - b
+  explicacion: Lo último que hace esa versión de fact es llamarse a sí misma; el trabajo pendiente viaja en el acumulador
+    acc. En CPython, aun así, ocupa un marco por llamada, porque el intérprete no elimina las llamadas de cola.
+  distractores:
+    a: Después de la llamada queda una multiplicación pendiente.
+    c: Después de la llamada queda sumar 1.
+    d: Después de las dos llamadas queda sumarlas.
+  referencia: https://gvanrossum.github.io/neopythonic/tail-recursion-elimination.html
+- id: R42-042
+  dominio: 1
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Python 3.15, con la configuración por defecto, se llama a sumar_hasta(5_000), una función con recursión de
+    cola que no tiene errores. ¿Qué ocurre?
+  opciones:
+  - id: a
+    texto: Devuelve 12502500, porque Python convierte la recursión de cola en un bucle
+  - id: b
+    texto: El intérprete se queda sin memoria y el sistema operativo lo cierra
+  - id: c
+    texto: 'RecursionError: maximum recursion depth exceeded'
+  - id: d
+    texto: Devuelve 12502500, pero tarda varios minutos
+  correctas:
+  - c
+  explicacion: CPython no elimina las llamadas de cola y su límite de recursión por defecto es 1000 niveles. Al superarlo
+    lanza RecursionError, antes de llegar a agotar la pila real.
+  distractores:
+    a: CPython no hace esa conversión. Kotlin con tailrec, sí.
+    b: El límite de recursión existe justo para lanzar una excepción antes de que se desborde la pila de C y el intérprete
+      se cierre.
+    d: El problema no es el tiempo; a los 1000 niveles se detiene con una excepción.
+  referencia: https://docs.python.org/3/library/sys.html
+- id: R42-043
+  dominio: 1
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿Qué argumentos dio Guido van Rossum en 2009 para no eliminar las llamadas de cola en Python?
+  opciones:
+  - id: a
+    texto: Que la recursión es más lenta que un bucle
+  - id: b
+    texto: Que la especificación de Python prohíbe las funciones recursivas
+  - id: c
+    texto: Que el recolector de basura de CPython no lo permite
+  - id: d
+    texto: Que borraría marcos de las trazas de error y que el código que dependiera de ello fallaría en los intérpretes que
+      no lo hicieran
+  correctas:
+  - d
+  explicacion: Una traza de error sin los marcos eliminados es más difícil de depurar, y si unas implementaciones de Python
+    lo hicieran y otras no, el mismo programa funcionaría en unas y desbordaría la pila en otras. Añadía también que en Python
+    lo normal es recorrer con bucles y secuencias.
+  distractores:
+    a: El argumento no era de velocidad. En lenguajes que eliminan las llamadas de cola, la recursión de cola cuesta lo mismo
+      que un bucle.
+    b: Python permite la recursión; lo que no hace es optimizar las llamadas de cola.
+    c: El recolector de basura no tiene relación con esta decisión.
+  referencia: https://gvanrossum.github.io/neopythonic/tail-recursion-elimination.html
+- id: R42-044
+  dominio: 1
+  tarea: '5.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué imprime este código de Python?
+  codigo:
+    lenguaje: python
+    fuente: |
+      from functools import reduce
+
+      print(reduce(lambda acc, x: acc - x, [1, 2, 3, 4], 0))
+  opciones:
+  - id: a
+    texto: '-10'
+  - id: b
+    texto: '-2'
+  - id: c
+    texto: '10'
+  - id: d
+    texto: '2'
+  correctas:
+  - a
+  explicacion: reduce es un plegado por la izquierda. Parte de 0 y resta cada elemento en orden, ((((0 − 1) − 2) − 3) − 4)
+    = −10.
+  distractores:
+    b: Es el resultado del plegado por la derecha, 1 − (2 − (3 − (4 − 0))).
+    c: Es la suma de los elementos; aquí se restan.
+    d: No corresponde a ninguna agrupación de esta resta partiendo de 0.
+  referencia: https://docs.python.org/3/library/functools.html
+- id: R42-045
+  dominio: 1
+  tarea: '5.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿Qué imprime este código de TypeScript?
+  codigo:
+    lenguaje: typescript
+    fuente: |
+      console.log([1, 2, 3, 4].reduceRight((acc, x) => x - acc, 0));
+  opciones:
+  - id: a
+    texto: '-10'
+  - id: b
+    texto: '-2'
+  - id: c
+    texto: '2'
+  - id: d
+    texto: '10'
+  correctas:
+  - b
+  explicacion: reduceRight empieza por el final. Con x - acc, calcula 4 − 0 = 4, luego 3 − 4 = −1, luego 2 − (−1) = 3 y por
+    último 1 − 3 = −2, es decir, 1 − (2 − (3 − (4 − 0))).
+  distractores:
+    a: Es el plegado por la izquierda con acc - x.
+    c: Sale si se calcula acc - x en cada paso de reduceRight, que no es lo que dice la función.
+    d: Sería sumar en lugar de restar.
+  referencia: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce
+- id: R42-046
+  dominio: 1
+  tarea: '5.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué imprime este código de Java?
+  codigo:
+    lenguaje: java
+    fuente: |
+      Optional<Integer> primero = Stream.of(1, 2, 3, 4, 5)
+              .peek(n -> System.out.println("filtro " + n))
+              .filter(n -> n % 2 == 0)
+              .peek(n -> System.out.println("map " + n))
+              .map(n -> n * 10)
+              .findFirst();
+      System.out.println(primero.get());
+  opciones:
+  - id: a
+    texto: filtro 1 … filtro 5, luego map 2 y map 4, y por último 20
+  - id: b
+    texto: Solo 20, porque peek no se ejecuta
+  - id: c
+    texto: filtro 1, filtro 2, map 2 y 20
+  - id: d
+    texto: filtro 1, filtro 2, filtro 3, filtro 4, filtro 5, map 2 y 20
+  correctas:
+  - c
+  explicacion: Las operaciones intermedias son perezosas y procesan los elementos de uno en uno. findFirst pide un elemento;
+    el 1 no pasa el filtro, el 2 sí, se transforma en 20 y el stream se detiene. 3, 4 y 5 no se procesan.
+  distractores:
+    a: Así funcionaría si cada operación procesara la lista entera antes de pasar a la siguiente, como los métodos de los
+      arrays de JavaScript.
+    b: peek se ejecuta para cada elemento que llega a él; lo que no hay son elementos de más.
+    d: El stream no termina de filtrar todos antes de transformar; cada elemento recorre todo el pipeline.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html
+- id: R42-047
+  dominio: 1
+  tarea: '5.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué imprime este código de Python?
+  codigo:
+    lenguaje: python
+    fuente: |
+      cuadrados = (n * n for n in range(5))
+      print(sum(cuadrados), sum(cuadrados))
+  opciones:
+  - id: a
+    texto: 30 30
+  - id: b
+    texto: 0 30
+  - id: c
+    texto: TypeError, porque no se puede sumar un generador
+  - id: d
+    texto: 30 0
+  correctas:
+  - d
+  explicacion: Una expresión generadora produce sus valores una sola vez. La primera suma la agota (0 + 1 + 4 + 9 + 16 = 30)
+    y la segunda recorre un generador vacío y da 0, sin avisar. Con corchetes, una lista, saldría 30 30.
+  distractores:
+    a: Es lo que daría una lista por comprensión, que se puede recorrer varias veces.
+    b: La primera suma es la que consume los valores.
+    c: sum acepta cualquier iterable, incluidos los generadores.
+  referencia: https://docs.python.org/3/howto/functional.html
+- id: R42-048
+  dominio: 1
+  tarea: '5.4'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué construcciones evalúan sus elementos de forma perezosa? Marca todas las que correspondan.
+  opciones:
+  - id: a
+    texto: Un filter seguido de un map en un Stream de Java
+  - id: b
+    texto: Una expresión generadora de Python, (n * n for n in xs)
+  - id: c
+    texto: naturales().map((n) => n * 10) sobre un generador de JavaScript
+  - id: d
+    texto: '[1, 2, 3].map((n) => n * 10) en JavaScript'
+  - id: e
+    texto: Una lista por comprensión de Python, [n * n for n in xs]
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Las operaciones intermedias de los streams, las expresiones generadoras y los ayudantes de iteradores de ECMAScript
+    2025 no calculan nada hasta que alguien pide los elementos, y los calculan de uno en uno.
+  distractores:
+    d: Array.prototype.map crea el array completo al momento.
+    e: Los corchetes crean una lista completa al momento; los paréntesis crearían un generador.
+  referencia: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator
+- id: R42-049
+  dominio: 1
+  tarea: '5.2'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada situación, en Java o Python, con la opción más adecuada.
+  prompts:
+  - id: '1'
+    texto: Sumar los importes de una lista de dos millones de pedidos
+  - id: '2'
+    texto: Recorrer un árbol de categorías de cinco niveles
+  - id: '3'
+    texto: Recorrer un grafo de dependencias que puede tener caminos de cien mil nodos
+  - id: '4'
+    texto: Escribir en Kotlin una búsqueda con recursión de cola sin riesgo de desbordar la pila
+  opciones:
+  - id: a
+    texto: Un bucle, sum, reduce o un stream
+  - id: b
+    texto: Una función recursiva
+  - id: c
+    texto: Un bucle con una pila o una cola explícita
+  - id: d
+    texto: Marcar la función con tailrec
+  - id: e
+    texto: Subir el límite de recursión a diez millones
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: Para secuencias, la recursión no aporta y desborda la pila; para estructuras poco profundas, la recursión es
+    lo más claro; para las profundas, una pila explícita en el montón; y Kotlin convierte en bucle la recursión de cola si
+    se le pide con tailrec.
+  distractores:
+    e: La documentación de Python avisa de que un límite demasiado alto puede hacer que el intérprete se cierre, y en Java
+      el límite real es el tamaño de la pila. Para estructuras profundas, un bucle con pila explícita.
+  referencia: https://kotlinlang.org/docs/functions.html
+- id: R42-050
+  dominio: 1
+  tarea: '6.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: En el diseño «núcleo funcional, cáscara imperativa», ¿qué hace la cáscara?
+  opciones:
+  - id: a
+    texto: Toma las decisiones de negocio más importantes
+  - id: b
+    texto: Guarda en caché los resultados del núcleo
+  - id: c
+    texto: Reúne los datos de fuera (ficheros, reloj, base de datos), llama al núcleo y ejecuta lo que este decide
+  - id: d
+    texto: Comprueba los tipos del núcleo en ejecución
+  correctas:
+  - c
+  explicacion: La cáscara es una capa fina con los efectos y sin lógica de negocio. Las decisiones están en el núcleo, que
+    son funciones puras que reciben todo como argumento.
+  distractores:
+    a: Las decisiones van en el núcleo, donde se prueban sin efectos. Una cáscara con lógica pierde la ventaja del diseño.
+    b: Cachear puede ser útil, pero no es la función de la cáscara.
+    d: Los tipos los comprueba el compilador o el verificador; la cáscara se ocupa de los efectos.
+  referencia: https://www.destroyallsoftware.com/screencasts/catalog/functional-core-imperative-shell
+- id: R42-051
+  dominio: 1
+  tarea: '6.1'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: En una aplicación de facturación, ¿qué tareas pertenecen al núcleo funcional? Marca todas las que correspondan.
+  opciones:
+  - id: a
+    texto: Decidir qué facturas están vencidas a una fecha dada
+  - id: b
+    texto: Calcular el recargo de una factura vencida
+  - id: c
+    texto: Leer la fecha de hoy con date.today()
+  - id: d
+    texto: Componer el texto del aviso para el cliente
+  - id: e
+    texto: Enviar el aviso por correo
+  correctas:
+  - a
+  - b
+  - d
+  explicacion: Las tres son decisiones o transformaciones que dependen solo de sus datos de entrada. Con la fecha como argumento,
+    se prueban con un assert.
+  distractores:
+    c: Leer el reloj es un efecto; lo hace la cáscara y pasa la fecha al núcleo.
+    e: Enviar un correo es un efecto; la cáscara ejecuta lo que el núcleo ha decidido.
+  referencia: https://www.destroyallsoftware.com/screencasts/catalog/functional-core-imperative-shell
+- id: R42-052
+  dominio: 1
+  tarea: '6.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: def caducados() devuelve [p for p in repositorio.todos() if p.vence < date.today()]. ¿Qué cambio la convierte
+    en una función pura fácil de probar?
+  opciones:
+  - id: a
+    texto: Que reciba los productos y la fecha como argumentos, def caducados(productos, hoy), y que la cáscara los obtenga
+  - id: b
+    texto: Convertir el repositorio en una variable global
+  - id: c
+    texto: Probarla con unittest.mock.patch sobre date.today y el repositorio
+  - id: d
+    texto: Cachear el resultado con functools.cache
+  correctas:
+  - a
+  explicacion: Con todo lo que necesita como argumento, la función solo depende de ellos. La prueba pasa una lista y una fecha;
+    leer el repositorio y el reloj queda en la cáscara.
+  distractores:
+    b: Una variable global es otra dependencia oculta; la función seguiría sin ser pura.
+    c: Funciona, pero la función sigue siendo impura y la prueba depende de cómo está escrita por dentro.
+    d: Cachear una función impura devolvería productos caducados de ayer.
+  referencia: https://www.destroyallsoftware.com/screencasts/catalog/functional-core-imperative-shell
+- id: R42-053
+  dominio: 1
+  tarea: '6.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una prueba de Hypothesis falla con una lista de 40 elementos. ¿Qué hace la herramienta antes de informar del
+    fallo?
+  opciones:
+  - id: a
+    texto: Repite la misma entrada 100 veces para confirmar el fallo
+  - id: b
+    texto: Busca una entrada más sencilla que también falle, para mostrar un contraejemplo pequeño
+  - id: c
+    texto: Marca la prueba como inestable y la salta
+  - id: d
+    texto: Muestra las 100 entradas que ha generado
+  correctas:
+  - b
+  explicacion: Es la reducción de contraejemplos (shrinking). En el ejemplo de la lección, en lugar de un importe aleatorio
+    enorme, muestra 1 céntimo entre 2 personas, y el error se entiende al instante.
+  distractores:
+    a: Las 100 entradas por defecto son distintas; la fase de reducción busca entradas cada vez más simples.
+    c: Un fallo se informa; no se salta.
+    d: Mostraría ruido. Se muestra el caso mínimo que falla.
+  referencia: https://hypothesis.readthedocs.io/en/latest/
+- id: R42-054
+  dominio: 1
+  tarea: '6.2'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Hypothesis prueba la propiedad sum(repartir_ingenuo(total, n)) == total, con total entre 0 y 1 000 000 y n entre
+    1 y 50. ¿Qué contraejemplo es más probable que muestre?
+  codigo:
+    lenguaje: python
+    fuente: |
+      def repartir_ingenuo(total: int, personas: int) -> list[int]:
+          return [total // personas] * personas
+  opciones:
+  - id: a
+    texto: total=0, n=1
+  - id: b
+    texto: total=999999, n=50
+  - id: c
+    texto: total=1, n=2
+  - id: d
+    texto: 'Ninguno: la propiedad se cumple'
+  correctas:
+  - c
+  explicacion: La división entera pierde el resto. El caso más sencillo en que hay resto es 1 céntimo entre 2 personas, que
+    da [0, 0] y suma 0. Al reducir el contraejemplo, Hypothesis llega a ese caso.
+  distractores:
+    a: 0 entre 1 da [0], que suma 0. La propiedad se cumple.
+    b: También falla, pero no es un caso mínimo; la reducción lo simplifica.
+    d: Falla en cuanto total no es múltiplo de n.
+  referencia: https://hypothesis.readthedocs.io/en/latest/
+- id: R42-055
+  dominio: 1
+  tarea: '6.2'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada propiedad con su tipo.
+  prompts:
+  - id: '1'
+    texto: La suma de las partes de un reparto es el total
+  - id: '2'
+    texto: json.loads(json.dumps(x)) == x
+  - id: '3'
+    texto: La ordenación optimizada da lo mismo que sorted
+  - id: '4'
+    texto: Ser cliente VIP no encarece un pedido
+  opciones:
+  - id: a
+    texto: Invariante
+  - id: b
+    texto: Ida y vuelta
+  - id: c
+    texto: Comparar con una versión sencilla
+  - id: d
+    texto: Relación entre entradas
+  - id: e
+    texto: Ejemplo concreto
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: Una invariante se cumple siempre en el resultado; la ida y vuelta comprueba que una operación deshace la otra;
+    la comparación usa una versión lenta y obvia como referencia; y la relación compara el resultado de dos entradas que difieren
+    en algo.
+  distractores:
+    e: Un ejemplo concreto fija una entrada y su salida esperada; ninguna de estas frases lo hace.
+  referencia: https://hypothesis.readthedocs.io/en/latest/
+- id: R42-056
+  dominio: 1
+  tarea: '6.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un stream paralelo de Java añade los pares del 0 al 99 999 a un ArrayList con forEach(pares::add). ¿Qué ocurre
+    y qué se debe hacer?
+  opciones:
+  - id: a
+    texto: Puede perder elementos o lanzar ArrayIndexOutOfBoundsException; hay que dejar que el stream construya la lista
+      con toList
+  - id: b
+    texto: No compila, porque forEach no admite referencias a métodos
+  - id: c
+    texto: Se queda bloqueado, y hay que añadir synchronized a forEach
+  - id: d
+    texto: Funciona igual que en secuencial, solo más rápido
+  correctas:
+  - a
+  explicacion: ArrayList no admite escrituras concurrentes. En tres ejecuciones con JDK 25 dio 19096 elementos y dos excepciones.
+    Con .boxed().toList(), el stream construye la lista y siempre da 50000.
+  distractores:
+    b: forEach admite cualquier Consumer, también una referencia a método.
+    c: No se bloquea; corrompe la lista. Sincronizar la lista funcionaría, pero anularía la ventaja del paralelo; lo correcto
+      es no tener efectos.
+    d: El efecto compartido rompe el resultado en paralelo; la documentación desaconseja los efectos en las operaciones de
+      los streams.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html
+- id: R42-057
+  dominio: 1
+  tarea: '6.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: reduce((acc, x) => [...acc, x * 2], []) tarda unos 400 ms con 20 000 elementos. ¿Cuánto cabe esperar con 40 000?
+  opciones:
+  - id: a
+    texto: Unos 800 ms
+  - id: b
+    texto: Alrededor de 1,6 s
+  - id: c
+    texto: Unos 400 ms, porque reduce es lineal
+  - id: d
+    texto: Menos de 10 ms, porque V8 optimiza la sintaxis de propagación
+  correctas:
+  - b
+  explicacion: Cada paso copia el acumulador entero, así que el trabajo total crece con n². Al duplicar n, el tiempo se multiplica
+    por unos cuatro; con Node 26 se midieron 1,6–1,7 s. Con map son 1–2 ms.
+  distractores:
+    a: Sería un crecimiento lineal; aquí cada paso cuesta más que el anterior.
+    c: reduce recorre una vez, pero el trabajo de cada paso (la copia) crece con el tamaño del acumulador.
+    d: La medición muestra lo contrario; la copia se hace en cada paso.
+  referencia: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax
+- id: R42-058
+  dominio: 1
+  tarea: '6.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una simulación actualiza una matriz de 1000 × 1000 en cada paso, durante miles de pasos. Ninguna otra parte del
+    programa ve la matriz mientras se calcula. ¿Qué opción es más adecuada?
+  opciones:
+  - id: a
+    texto: Reescribir el bucle como una recursión con la matriz como acumulador
+  - id: b
+    texto: Crear una matriz nueva e inmutable en cada paso
+  - id: c
+    texto: Mutar la matriz dentro de una función que recibe el estado inicial y devuelve el final
+  - id: d
+    texto: Usar un stream paralelo con forEach que escriba en la matriz
+  correctas:
+  - c
+  explicacion: La mutación es local y nadie la ve, así que desde fuera la función sigue siendo pura; y se ahorran miles de
+    copias de un millón de celdas.
+  distractores:
+    a: Miles de pasos recursivos desbordarían la pila en la JVM o en CPython.
+    b: Copiar un millón de celdas en cada paso multiplica el coste sin ninguna ventaja, porque nadie comparte las versiones
+      intermedias.
+    d: Escribir desde varios hilos en una estructura compartida es justo el efecto que rompe los streams paralelos.
+  referencia: https://docs.python.org/3/howto/functional.html
+- id: R42-059
+  dominio: 1
+  tarea: '6.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Se memoiza con functools.cache una función precio(producto_id) que consulta la tarifa en la base de datos. ¿Qué
+    problema aparece?
+  opciones:
+  - id: a
+    texto: functools.cache no acepta enteros como argumento
+  - id: b
+    texto: Cada llamada se vuelve más lenta
+  - id: c
+    texto: La función deja de ser recursiva
+  - id: d
+    texto: Si la tarifa cambia, la caché sigue devolviendo el precio antiguo
+  correctas:
+  - d
+  explicacion: Memoizar supone que la misma entrada da siempre el mismo resultado, es decir, que la función es pura. precio
+    depende de la base de datos; su caché devuelve datos viejos sin avisar.
+  distractores:
+    a: Los enteros son hashables y valen como clave de la caché.
+    b: Las llamadas repetidas se vuelven más rápidas; el problema es que pueden ser incorrectas.
+    c: La memoización no cambia si una función es recursiva o no.
+  referencia: https://docs.python.org/3/library/functools.html
+- id: R42-060
+  dominio: 1
+  tarea: '1.3'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa la llamada en Java y el tipo de la función en TypeScript.
+  codigo:
+    lenguaje: java
+    fuente: |
+      // Java
+      Function<Integer, Integer> doble = x -> x * 2;
+      int seis = doble.[[1]](3);
+
+      // TypeScript
+      const triple: (x: number) [[2]] number = (x) => x * 3;
+  huecos:
+  - id: '1'
+    respuestas:
+    - apply
+  - id: '2'
+    respuestas:
+    - =>
+  explicacion: En Java la lambda es una instancia de la interfaz funcional Function, cuyo único método abstracto es apply.
+    TypeScript tiene tipos función propios, que se escriben con la flecha entre los parámetros y el tipo devuelto.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html
+- id: R42-061
+  dominio: 1
+  tarea: '2.2'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa el constructor compacto para que el record sea inmutable de verdad.
+  codigo:
+    lenguaje: java
+    fuente: |
+      record Pedido(String cliente, List<String> lineas) {
+          Pedido {
+              lineas = List.[[1]](lineas);
+          }
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - copyOf
+  explicacion: List.copyOf crea una copia inmodificable. Si quien pasó la lista la cambia después, el pedido no lo nota; y
+    si alguien intenta cambiar p.lineas(), salta UnsupportedOperationException.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html
+- id: R42-062
+  dominio: 1
+  tarea: '3.1'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa el pipeline de TypeScript que calcula el total en céntimos de las líneas de la categoría libros.
+  codigo:
+    lenguaje: typescript
+    fuente: |
+      const totalLibros = lineas
+        .filter((l) => l.categoria === "libros")
+        .[[1]]((l) => l.centimos * l.cantidad)
+        .reduce((acc, c) => acc + c, [[2]]);
+  huecos:
+  - id: '1'
+    respuestas:
+    - map
+  - id: '2'
+    respuestas:
+    - '0'
+  explicacion: map convierte cada línea en su subtotal y reduce los suma. El 0 es el valor inicial, el elemento neutro de
+    la suma, y es lo que se devuelve si no hay ningún libro.
+  referencia: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce
+- id: R42-063
+  dominio: 1
+  tarea: '4.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la comprobación de exhaustividad en TypeScript y en Python.
+  codigo:
+    lenguaje: typescript
+    fuente: |
+      // TypeScript
+      default: {
+        const imposible: [[1]] = f;
+        return imposible;
+      }
+
+      # Python, con from typing import assert_never
+      case _:
+          assert_[[2]](f)
+  huecos:
+  - id: '1'
+    respuestas:
+    - never
+  - id: '2'
+    respuestas:
+    - never
+  explicacion: never es el tipo sin valores. Si se han tratado todos los casos, en esa rama no queda ninguno y la asignación
+    es válida; si falta uno, el compilador o mypy indican cuál.
+  referencia: https://www.typescriptlang.org/docs/handbook/2/narrowing.html
+- id: R42-064
+  dominio: 1
+  tarea: '5.4'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa los dos fragmentos para tomar solo los primeros elementos de una secuencia infinita.
+  codigo:
+    lenguaje: python
+    fuente: |
+      # Python
+      import itertools
+      primeros_pares = list(itertools.[[1]](itertools.count(0, 2), 3))   # [0, 2, 4]
+
+      // Java
+      List<Integer> potencias = Stream.iterate(1, n -> n * 2).[[2]](8).toList();
+  huecos:
+  - id: '1'
+    respuestas:
+    - islice
+  - id: '2'
+    respuestas:
+    - limit
+  explicacion: count y Stream.iterate generan secuencias infinitas; islice y limit cortan después de n elementos. Como todo
+    es perezoso, solo se calculan los que se piden. Sin el corte, list o toList no terminarían.
+  referencia: https://docs.python.org/3/library/itertools.html
+- id: R42-065
+  dominio: 1
+  tarea: '6.2'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa la prueba basada en propiedades con Hypothesis.
+  codigo:
+    lenguaje: python
+    fuente: |
+      from hypothesis import given, [[1]] as st
+
+
+      @[[2]](st.lists(st.integers()))
+      def test_ordenar_no_cambia_la_longitud(xs):
+          assert len(sorted(xs)) == len(xs)
+  huecos:
+  - id: '1'
+    respuestas:
+    - strategies
+  - id: '2'
+    respuestas:
+    - given
+  explicacion: El módulo strategies describe qué entradas generar (aquí, listas de enteros) y el decorador given hace que
+    la prueba se ejecute con muchas de ellas, 100 por defecto.
+  referencia: https://hypothesis.readthedocs.io/en/latest/

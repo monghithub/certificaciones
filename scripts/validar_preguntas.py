@@ -35,6 +35,13 @@ def normalizar(texto: str) -> str:
     return " ".join(re.sub(r"[^\w\s]", " ", str(texto).lower()).split())
 
 
+def huella(p: dict) -> str:
+    """Enunciado normalizado y código de la pregunta (solo sin espacios repetidos: en el código, la puntuación cuenta).
+    Dos preguntas con el mismo enunciado genérico («¿Qué imprime este código?») y distinto código no son copias."""
+    codigo = p.get("codigo") if isinstance(p.get("codigo"), dict) else {}
+    return normalizar(p["enunciado"]) + "\n" + " ".join(str(codigo.get("fuente") or "").split())
+
+
 def palabras(texto: str) -> set[str]:
     """Palabras significativas (más de 3 letras) de un texto normalizado."""
     return {w for w in normalizar(texto).split() if len(w) > 3}
@@ -233,11 +240,11 @@ def _validar_curso(raiz: Path, curso: Manifiesto, validador, minimos: bool, info
             if p.get("enunciado"):
                 clave = palabras(f"{p['enunciado']} {texto_correctas(p)}")
                 if es_repaso:
-                    repasos.append((str(rel), pid, normalizar(p["enunciado"])))
+                    repasos.append((str(rel), pid, huella(p)))
                 elif f.parent.name == curso.simulacro:
-                    simulacro.append((str(rel), pid, normalizar(p["enunciado"]), p.get("dominio"), clave))
+                    simulacro.append((str(rel), pid, huella(p), p.get("dominio"), clave))
                 else:
-                    enunciados_modulos.setdefault(normalizar(p["enunciado"]), pid)
+                    enunciados_modulos.setdefault(huella(p), pid)
                     palabras_modulos.append((pid, p.get("dominio"), clave))
         tipos = Counter(p.get("tipo") for p in datos if isinstance(p, dict))
         posiciones = Counter((p.get("correctas") or [None])[0] for p in datos

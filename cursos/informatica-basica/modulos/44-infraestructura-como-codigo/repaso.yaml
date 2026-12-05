@@ -1,0 +1,1572 @@
+- id: R44-001
+  dominio: 7
+  tarea: '1.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Un servidor lleva tres años recibiendo cambios a mano y nadie sabría montar otro igual. ¿Cómo se llama esta situación?
+  opciones:
+  - id: a
+    texto: Infraestructura inmutable
+  - id: b
+    texto: Servidor copo de nieve
+  - id: c
+    texto: Servidor idempotente
+  - id: d
+    texto: Servidor fénix
+  correctas:
+  - b
+  explicacion: Un servidor copo de nieve es único e irrepetible porque se ha configurado a mano durante años. La infraestructura
+    como código lo evita describiendo la máquina en ficheros que se pueden volver a aplicar.
+  distractores:
+    a: Es justo lo contrario, servidores que no se modifican tras crearse y que se reemplazan en cada cambio.
+    c: La idempotencia es una propiedad de las operaciones (repetirlas no cambia nada), no de un servidor configurado a mano.
+    d: Un servidor fénix es uno que se destruye y se recrea desde cero con regularidad, la cura para los copos de nieve.
+  referencia: https://martinfowler.com/bliki/SnowflakeServer.html
+- id: R44-002
+  dominio: 7
+  tarea: '1.1'
+  tipo: multiple_response
+  dificultad: baja
+  enunciado: ¿Qué ventajas aporta describir la infraestructura en ficheros versionados en Git?
+  opciones:
+  - id: a
+    texto: Los cambios se revisan en una pull request antes de aplicarse
+  - id: b
+    texto: El historial dice quién cambió qué y cuándo
+  - id: c
+    texto: Se pueden crear entornos iguales repitiendo el mismo código
+  - id: d
+    texto: La infraestructura deja de costar dinero
+  - id: e
+    texto: Ya no hace falta entender la plataforma en la que se despliega
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: El código se trata como el de la aplicación, con revisión, historial y repetición. Así se audita y se recrean
+    entornos en minutos.
+  distractores:
+    d: Los recursos cuestan lo mismo; el código, como mucho, ayuda a estimar y controlar el coste.
+    e: Hay que seguir entendiendo la plataforma, porque el código describe sus recursos con sus mismos conceptos.
+  referencia: https://martinfowler.com/bliki/InfrastructureAsCode.html
+- id: R44-003
+  dominio: 7
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Ejecutas dos veces seguidas este script. ¿Qué pasa la segunda vez?
+  codigo:
+    lenguaje: bash
+    fuente: |
+      docker run -d --name web -p 127.0.0.1:18080:80 nginx:1.29-alpine
+  opciones:
+  - id: a
+    texto: Docker no hace nada porque el contenedor ya existe
+  - id: b
+    texto: Docker crea un segundo contenedor con el mismo nombre
+  - id: c
+    texto: Docker reemplaza el contenedor por uno nuevo
+  - id: d
+    texto: Docker falla porque el nombre web ya está en uso
+  correctas:
+  - d
+  explicacion: La orden es imperativa, así que vuelve a intentar crear el contenedor. Docker responde con un error de conflicto
+    porque el nombre ya existe. Para repetirla sin error habría que añadir comprobaciones.
+  distractores:
+    a: Eso sería un comportamiento idempotente, que docker run no tiene; es lo que hace una herramienta declarativa.
+    b: Los nombres de contenedor son únicos en un mismo Docker.
+    c: docker run no reemplaza nada; para eso habría que borrar el contenedor antes.
+  referencia: https://martinfowler.com/bliki/InfrastructureAsCode.html
+- id: R44-004
+  dominio: 7
+  tarea: '1.2'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada concepto con su descripción.
+  prompts:
+  - id: '1'
+    texto: Declarativo
+  - id: '2'
+    texto: Imperativo
+  - id: '3'
+    texto: Idempotente
+  opciones:
+  - id: a
+    texto: Describe el resultado y la herramienta calcula los pasos
+  - id: b
+    texto: Describe la secuencia de pasos que hay que ejecutar
+  - id: c
+    texto: Repetirlo deja el sistema igual que hacerlo una vez
+  - id: d
+    texto: Se ejecuta en paralelo en varias máquinas
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Declarativo es el qué; imperativo, el cómo. La idempotencia es la propiedad que hace seguro repetir una operación,
+    y las herramientas declarativas la dan por diseño.
+  distractores:
+    d: Ejecutar en paralelo es una cuestión de rendimiento, no de enfoque ni de idempotencia.
+  referencia: https://developer.hashicorp.com/terraform/language
+- id: R44-005
+  dominio: 7
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un compañero abrió a mano un puerto en producción para resolver una incidencia. Al día siguiente, el plan de
+    Terraform propone cerrarlo. ¿Qué es lo correcto?
+  opciones:
+  - id: a
+    texto: Aplicar el plan sin más, porque el código manda
+  - id: b
+    texto: Decidir si el cambio era necesario; si lo era, llevarlo al código y revisarlo antes de aplicar
+  - id: c
+    texto: Borrar el estado para que Terraform deje de ver la diferencia
+  - id: d
+    texto: Dejar de usar Terraform en ese entorno
+  correctas:
+  - b
+  explicacion: Es deriva. Si el cambio era bueno, se lleva al código; si no, se aplica el plan y se deshace. Lo que no se
+    hace es ignorarla.
+  distractores:
+    a: Si el puerto hacía falta, aplicar a ciegas rompería de nuevo el servicio. Hay que entender el cambio primero.
+    c: Sin estado, Terraform no sabría qué gestiona y propondría crearlo todo otra vez.
+    d: Abandonar la herramienta deja el entorno sin control; la deriva se resuelve llevando los cambios al código.
+  referencia: https://developer.hashicorp.com/terraform/cli/commands/plan
+- id: R44-006
+  dominio: 7
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo quiere evitar la deriva en sus servidores de aplicación sin estado. ¿Qué práctica la elimina de raíz?
+  opciones:
+  - id: a
+    texto: Revisar a mano la configuración de cada servidor una vez al mes
+  - id: b
+    texto: Ejecutar un script por SSH cada noche que reinstale los paquetes
+  - id: c
+    texto: Construir una imagen nueva en cada cambio y reemplazar los servidores en vez de modificarlos
+  - id: d
+    texto: Prohibir el acceso a la consola web, pero mantener el acceso por SSH
+  correctas:
+  - c
+  explicacion: Con infraestructura inmutable nadie modifica un servidor en marcha, así que no hay nada que derive; volver
+    atrás es desplegar la imagen anterior.
+  distractores:
+    a: Detecta la deriva tarde y a mano; no la evita.
+    b: Corrige parte de la deriva a posteriori, pero el servidor sigue modificándose en marcha y cualquier otro cambio manual
+      se mantiene.
+    d: Mientras alguien pueda entrar por SSH y cambiar el servidor, puede haber deriva.
+  referencia: https://martinfowler.com/bliki/ImmutableServer.html
+- id: R44-007
+  dominio: 7
+  tarea: '1.4'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada situación con la herramienta que mejor encaja.
+  prompts:
+  - id: '1'
+    texto: Crear redes, bases de datos y DNS en varias plataformas con un lenguaje sencillo
+  - id: '2'
+    texto: El equipo quiere escribir la infraestructura en TypeScript con sus pruebas unitarias
+  - id: '3'
+    texto: Instalar y configurar paquetes en 50 servidores que ya existen
+  - id: '4'
+    texto: Todo se opera desde Kubernetes y se reconcilia con GitOps
+  opciones:
+  - id: a
+    texto: Terraform u OpenTofu
+  - id: b
+    texto: Pulumi
+  - id: c
+    texto: Ansible
+  - id: d
+    texto: Crossplane
+  - id: e
+    texto: Un script de bash con docker run
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: Terraform y OpenTofu aprovisionan con HCL; Pulumi usa lenguajes generales; Ansible configura máquinas existentes;
+    Crossplane gestiona infraestructura como recursos de Kubernetes.
+  distractores:
+    e: Un script imperativo no es idempotente ni sabe qué creó antes; sirve para tareas puntuales, no para mantener infraestructura.
+  referencia: https://www.pulumi.com/docs/iac/concepts/
+- id: R44-008
+  dominio: 7
+  tarea: '1.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué Ansible no es la mejor opción para crear y destruir los recursos de una plataforma?
+  opciones:
+  - id: a
+    texto: Porque no guarda un estado con lo que creó, así que no sabe qué borrar cuando algo desaparece del código
+  - id: b
+    texto: Porque sus módulos no son idempotentes
+  - id: c
+    texto: Porque solo funciona en una nube concreta
+  - id: d
+    texto: Porque necesita instalar un agente en cada máquina
+  correctas:
+  - a
+  explicacion: Ansible ejecuta tareas sobre lo que le indicas, pero no recuerda qué creó. Terraform y OpenTofu guardan un
+    estado y por eso pueden destruir lo que sale del código.
+  distractores:
+    b: Sus módulos son idempotentes; es una de sus ventajas.
+    c: Ansible no depende de ninguna nube.
+    d: Ansible no usa agentes; se conecta por SSH.
+  referencia: https://docs.ansible.com/projects/ansible/latest/getting_started/introduction.html
+- id: R44-009
+  dominio: 7
+  tarea: '1.5'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena estos hechos de más antiguo a más reciente.
+  opciones:
+  - id: a
+    texto: HashiCorp anuncia el paso de Terraform a la BSL 1.1
+  - id: b
+    texto: La Linux Foundation acoge el fork con el nombre OpenTofu
+  - id: c
+    texto: Se publica OpenTofu 1.6.0, primera versión estable
+  - id: d
+    texto: IBM completa la compra de HashiCorp
+  - id: e
+    texto: La CNCF acepta OpenTofu como proyecto sandbox
+  correctas:
+  - a
+  - b
+  - c
+  - d
+  - e
+  explicacion: Agosto de 2023 (BSL), septiembre de 2023 (Linux Foundation), enero de 2024 (OpenTofu 1.6.0), febrero de 2025
+    (IBM) y abril de 2025 (CNCF).
+  referencia: https://www.linuxfoundation.org/press/announcing-opentofu
+- id: R44-010
+  dominio: 7
+  tarea: '1.5'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Según el fichero LICENSE de Terraform, ¿qué uso de las versiones con BSL queda restringido?
+  opciones:
+  - id: a
+    texto: Usarlo en producción dentro de una empresa
+  - id: b
+    texto: Usarlo con proveedores de terceros que no sean de HashiCorp
+  - id: c
+    texto: Ofrecerlo a terceros como producto alojado o integrado que compita con las versiones de pago de IBM
+  - id: d
+    texto: Modificar la configuración HCL de tus propios proyectos
+  correctas:
+  - c
+  explicacion: La concesión adicional de la licencia permite el uso en producción, también el interno, salvo ofrecerlo a terceros
+    como producto competidor. Cada versión pasa a MPL 2.0 cuatro años después de publicarse.
+  distractores:
+    a: El uso interno en producción está permitido expresamente; la licencia aclara que no es una oferta competidora.
+    b: Los proveedores son independientes de la licencia del núcleo.
+    d: La licencia afecta al programa Terraform, no a los ficheros de configuración que escribes.
+  referencia: https://github.com/hashicorp/terraform/blob/main/LICENSE
+- id: R44-011
+  dominio: 7
+  tarea: '2.1'
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada bloque de HCL con lo que hace.
+  prompts:
+  - id: '1'
+    texto: resource
+  - id: '2'
+    texto: data
+  - id: '3'
+    texto: variable
+  - id: '4'
+    texto: output
+  opciones:
+  - id: a
+    texto: Crea, cambia y destruye un objeto de infraestructura
+  - id: b
+    texto: Lee algo que ya existe sin gestionarlo
+  - id: c
+    texto: Parámetro de entrada con tipo y validación
+  - id: d
+    texto: Valor que se muestra al aplicar o que lee otro módulo
+  - id: e
+    texto: Descarga los proveedores de la configuración
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: resource gestiona el ciclo de vida de un objeto; data solo lee; variable parametriza; output expone valores.
+  distractores:
+    e: Descargar proveedores lo hace la orden terraform init a partir de required_providers; no es un bloque.
+  referencia: https://developer.hashicorp.com/terraform/language
+- id: R44-012
+  dominio: 7
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En la configuración de la lección no se indica en ningún sitio el orden de creación. ¿Por qué Terraform crea
+    random_pet.servicio antes que local_file.config?
+  opciones:
+  - id: a
+    texto: Porque local_file.config usa random_pet.servicio.id, y esa referencia crea una dependencia en el grafo
+  - id: b
+    texto: Porque Terraform crea los recursos por orden alfabético de tipo
+  - id: c
+    texto: Porque local_file.config lleva un depends_on implícito hacia el resto de recursos
+  - id: d
+    texto: Porque random_pet aparece antes en el fichero
+  correctas:
+  - a
+  explicacion: Las referencias entre recursos forman un grafo de dependencias. Terraform crea primero lo que otros necesitan
+    y en paralelo lo que no está relacionado.
+  distractores:
+    b: No hay orden alfabético; manda el grafo.
+    c: No existe ese depends_on implícito. depends_on solo se escribe cuando la dependencia no se ve en las referencias.
+    d: El orden de los bloques en los ficheros no importa; Terraform lee la carpeta entera.
+  referencia: https://developer.hashicorp.com/terraform/language/resources
+- id: R44-013
+  dominio: 7
+  tarea: '2.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con la restricción version = "~> 3.9", ¿qué versiones del proveedor se aceptan?
+  opciones:
+  - id: a
+    texto: Exactamente la 3.9.0
+  - id: b
+    texto: La 3.9 o superior, pero menor que la 4.0
+  - id: c
+    texto: La 3.9 o una superior, incluida la 4.x
+  - id: d
+    texto: De la 3.9.0 a la 3.9.x, sin llegar a la 3.10
+  correctas:
+  - b
+  explicacion: El operador ~> permite que solo crezca la última cifra indicada. Con dos cifras (3.9) se aceptan 3.9, 3.10…
+    pero no 4.0, que podría traer cambios incompatibles.
+  distractores:
+    a: Una versión exacta se escribe con = 3.9.0.
+    c: Eso sería >= 3.9, que dejaría pasar una versión mayor incompatible.
+    d: Ese es el efecto de ~> 3.9.0, con tres cifras.
+  referencia: https://developer.hashicorp.com/terraform/language/expressions/version-constraints
+- id: R44-014
+  dominio: 7
+  tarea: '2.2'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué afirmaciones sobre el fichero .terraform.lock.hcl son correctas?
+  opciones:
+  - id: a
+    texto: Se guarda en Git para que el equipo y la CI usen las mismas versiones de proveedores
+  - id: b
+    texto: Incluye hashes que permiten detectar un binario de proveedor manipulado
+  - id: c
+    texto: Para actualizar a una versión más nueva dentro de la restricción se usa terraform init -upgrade
+  - id: d
+    texto: Registra también las versiones de los módulos del registro
+  - id: e
+    texto: Se regenera en cada plan, por eso no hace falta guardarlo
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: El fichero fija la versión elegida de cada proveedor y sus hashes. Se versiona, y init lo reutiliza hasta que
+    se pide -upgrade.
+  distractores:
+    d: Solo registra proveedores. Las versiones de los módulos se fijan con su argumento version.
+    e: Lo crea y lo actualiza init, no plan, y sin él cada init podría elegir una versión distinta.
+  referencia: https://developer.hashicorp.com/terraform/language/files/dependency-lock
+- id: R44-015
+  dominio: 7
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Tienes TF_VAR_entorno=pre en el entorno, un terraform.tfvars con entorno = "pro" y ejecutas terraform plan -var
+    entorno=dev. ¿Qué valor usa el plan?
+  opciones:
+  - id: a
+    texto: pre
+  - id: b
+    texto: pro
+  - id: c
+    texto: El valor por defecto de la variable
+  - id: d
+    texto: dev
+  correctas:
+  - d
+  explicacion: La línea de órdenes tiene la mayor precedencia. Sin -var ganaría el fichero terraform.tfvars, y sin él, la
+    variable de entorno. Se comprobó con Terraform 1.17.3.
+  distractores:
+    a: La variable de entorno tiene menos precedencia que los ficheros .tfvars y que -var.
+    b: El fichero .tfvars gana a la variable de entorno, pero pierde frente a -var.
+    c: El valor por defecto solo se usa si no se da la variable de ninguna otra forma.
+  referencia: https://developer.hashicorp.com/terraform/language/values/variables
+- id: R44-016
+  dominio: 7
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Tu configuración necesita el identificador de una red que creó y mantiene otro equipo con su propia configuración.
+    ¿Qué bloque usas?
+  opciones:
+  - id: a
+    texto: Un bloque data que lea la red existente
+  - id: b
+    texto: Un bloque resource con los mismos argumentos que la red
+  - id: c
+    texto: Un bloque output con el identificador escrito a mano
+  - id: d
+    texto: Un bloque locals que la cree si no existe
+  correctas:
+  - a
+  explicacion: Una fuente de datos lee lo que gestiona otro, sin crearlo ni cambiarlo. Así la red sigue siendo responsabilidad
+    de su equipo.
+  distractores:
+    b: Un resource intentaría crear una red nueva y gestionarla desde tu configuración.
+    c: Escribir el identificador a mano funciona hasta que la red cambie; además output expone valores, no los lee.
+    d: locals solo calcula valores; no crea ni lee infraestructura.
+  referencia: https://developer.hashicorp.com/terraform/language/data-sources
+- id: R44-017
+  dominio: 7
+  tarea: '2.4'
+  tipo: ordering
+  dificultad: baja
+  enunciado: Ordena los pasos para crear por primera vez la infraestructura de una carpeta nueva y retirarla después.
+  opciones:
+  - id: a
+    texto: terraform init
+  - id: b
+    texto: terraform plan
+  - id: c
+    texto: terraform apply
+  - id: d
+    texto: terraform destroy
+  correctas:
+  - a
+  - b
+  - c
+  - d
+  explicacion: init prepara la carpeta y descarga los proveedores; plan muestra los cambios sin hacerlos; apply los ejecuta;
+    destroy retira todo lo gestionado.
+  referencia: https://developer.hashicorp.com/terraform/cli/commands/plan
+- id: R44-018
+  dominio: 7
+  tarea: '2.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Cambias el entorno de dev a pre y el plan muestra esto. ¿Qué significa?
+  codigo:
+    lenguaje: text
+    fuente: |
+      # random_pet.servicio must be replaced
+          ~ prefix    = "dev" -> "pre" # forces replacement
+      Plan: 2 to add, 0 to change, 2 to destroy.
+  opciones:
+  - id: a
+    texto: Que el recurso se modificará sin recrearse
+  - id: b
+    texto: Que el plan ha fallado y hay que repetir init
+  - id: c
+    texto: Que prefix no se puede cambiar en un objeto existente, así que se destruirá y se creará otro
+  - id: d
+    texto: Que el recurso se creará dos veces
+  correctas:
+  - c
+  explicacion: forces replacement marca el argumento que obliga a reemplazar el objeto. Con datos (una base de datos, un volumen)
+    reemplazar significa perderlos, por eso hay que buscar esta marca antes de aplicar.
+  distractores:
+    a: Un cambio sin recrear se marca con ~ y aparece en «to change», no en «to destroy».
+    b: El plan se ha calculado bien; solo propone un reemplazo.
+    d: Los dos «to add» son dos recursos distintos que se reemplazan, no uno creado dos veces.
+  referencia: https://developer.hashicorp.com/terraform/cli/commands/plan
+- id: R44-019
+  dominio: 7
+  tarea: '2.4'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué hace terraform plan con la infraestructura?
+  opciones:
+  - id: a
+    texto: Borra los recursos que ya no están en el código
+  - id: b
+    texto: Aplica los cambios que no tienen riesgo y deja el resto para apply
+  - id: c
+    texto: Solo comprueba la sintaxis de los ficheros, sin acceder a la infraestructura
+  - id: d
+    texto: La lee y propone cambios, pero no cambia nada
+  correctas:
+  - d
+  explicacion: plan refresca el estado real, lo compara con la configuración y muestra el plan. Los cambios solo se hacen
+    con apply.
+  distractores:
+    a: Borrar es tarea de apply (o destroy) después de que el plan lo proponga.
+    b: plan no aplica nada, ni siquiera los cambios inocuos.
+    c: Eso es terraform validate.
+  referencia: https://developer.hashicorp.com/terraform/cli/commands/plan
+- id: R44-020
+  dominio: 7
+  tarea: '3.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Para qué necesita Terraform el estado?
+  opciones:
+  - id: a
+    texto: Para relacionar cada dirección del código con el objeto real que gestiona
+  - id: b
+    texto: Para guardar una copia de seguridad de los ficheros .tf
+  - id: c
+    texto: Para guardar las versiones de los proveedores descargados
+  - id: d
+    texto: Para registrar quién ejecutó cada apply
+  correctas:
+  - a
+  explicacion: El estado dice qué objeto real corresponde a cada recurso. Sin él, Terraform no sabría qué gestiona ni qué
+    destruir cuando algo sale del código.
+  distractores:
+    b: El código se guarda en Git; el estado no contiene los ficheros .tf.
+    c: Las versiones de los proveedores van en el fichero de bloqueo, .terraform.lock.hcl.
+    d: Quién aplicó se ve en la auditoría del backend o de la CI, no es la función del estado.
+  referencia: https://developer.hashicorp.com/terraform/language/state
+- id: R44-021
+  dominio: 7
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Ana está aplicando un cambio y Bruno lanza terraform plan sobre el mismo backend remoto con bloqueo. ¿Qué pasa?
+  opciones:
+  - id: a
+    texto: Bruno ve el estado a medio escribir de Ana
+  - id: b
+    texto: Bruno recibe Error acquiring the state lock, salvo que espere con -lock-timeout
+  - id: c
+    texto: El plan de Bruno cancela el apply de Ana
+  - id: d
+    texto: Los dos escriben el estado y gana el último
+  correctas:
+  - b
+  explicacion: El bloqueo impide que dos operaciones usen el estado a la vez. Bruno puede reintentar después o esperar con
+    -lock-timeout.
+  distractores:
+    a: Precisamente el bloqueo evita leer un estado que se está escribiendo.
+    c: Una operación no cancela a otra; la segunda simplemente no obtiene el bloqueo.
+    d: Eso es lo que ocurre sin bloqueo, y por eso se puede corromper o perder el estado.
+  referencia: https://developer.hashicorp.com/terraform/language/state/locking
+- id: R44-022
+  dominio: 7
+  tarea: '3.2'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué afirmaciones sobre los backends son correctas?
+  opciones:
+  - id: a
+    texto: El bloque backend no admite variables; los valores por entorno se pasan con -backend-config
+  - id: b
+    texto: Con S3, desde Terraform 1.11 el bloqueo se hace con use_lockfile y DynamoDB queda obsoleto para esto
+  - id: c
+    texto: El backend pg guarda el estado en PostgreSQL y lo bloquea
+  - id: d
+    texto: El backend local es la opción recomendada para un equipo de varias personas
+  - id: e
+    texto: Las credenciales del backend se escriben en el bloque backend para que todos las tengan
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: El backend se configura antes de evaluar variables, por eso se completa con -backend-config o variables de
+    entorno. S3 y pg ofrecen bloqueo.
+  distractores:
+    d: Con el backend local cada persona tiene su propio estado; en equipo hace falta uno remoto y compartido.
+    e: Las credenciales nunca van en el código; se dan por variables de entorno o credenciales efímeras.
+  referencia: https://developer.hashicorp.com/terraform/language/backend
+- id: R44-023
+  dominio: 7
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una salida tiene sensitive = true y terraform output muestra <sensitive>. ¿Dónde puede seguir apareciendo el
+    valor en claro?
+  opciones:
+  - id: a
+    texto: 'En ningún sitio: sensitive lo cifra'
+  - id: b
+    texto: Solo en los registros del proveedor
+  - id: c
+    texto: Solo en el código HCL
+  - id: d
+    texto: En el estado y en los planes guardados, y con terraform output -raw
+  correctas:
+  - d
+  explicacion: sensitive solo oculta el valor en la salida de la consola. Se comprobó en la lección que la contraseña aparecía
+    en claro en el estado guardado en PostgreSQL.
+  distractores:
+    a: sensitive no cifra nada; para cifrar el estado está la función de OpenTofu o el cifrado del backend.
+    b: El estado lo contiene en claro, sean cuales sean los registros del proveedor.
+    c: Una contraseña generada por random_password no está en el código, pero sí en el estado.
+  referencia: https://developer.hashicorp.com/terraform/language/state/sensitive-data
+- id: R44-024
+  dominio: 7
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Quieres que el backend nunca vea el estado en claro, sin depender de un servicio externo. ¿Qué opción lo consigue?
+  opciones:
+  - id: a
+    texto: Usar el bloque encryption de OpenTofu, que cifra el estado en el cliente
+  - id: b
+    texto: Marcar las variables y salidas como sensitive
+  - id: c
+    texto: Activar el cifrado en reposo del almacenamiento del backend
+  - id: d
+    texto: Guardar el estado en un repositorio Git privado
+  correctas:
+  - a
+  explicacion: El cifrado del estado de OpenTofu cifra antes de enviar, así que el backend solo guarda datos cifrados. Terraform
+    no tiene esta función y rechaza el bloque.
+  distractores:
+    b: sensitive solo oculta valores en pantalla.
+    c: Con cifrado en reposo, el servicio de almacenamiento descifra al leer; quien tenga acceso al objeto lo ve en claro.
+    d: Git no cifra y conserva el secreto en el historial para siempre.
+  referencia: https://opentofu.org/docs/language/state/encryption/
+- id: R44-025
+  dominio: 7
+  tarea: '3.4'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada situación con el bloque que la resuelve desde el código.
+  prompts:
+  - id: '1'
+    texto: Una contraseña creada a mano debe pasar a gestionarse
+  - id: '2'
+    texto: Has renombrado random_password.heredada a random_password.bd
+  - id: '3'
+    texto: Un recurso pasa a otro equipo y no debe destruirse
+  opciones:
+  - id: a
+    texto: import
+  - id: b
+    texto: moved
+  - id: c
+    texto: removed con destroy = false
+  - id: d
+    texto: depends_on
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: import adopta lo que existe, moved cambia la dirección sin recrear y removed deja de gestionar. Los tres se
+    ven en el plan y se revisan en la pull request.
+  distractores:
+    d: depends_on declara dependencias de orden entre recursos; no cambia qué gestiona el estado.
+  referencia: https://developer.hashicorp.com/terraform/language/modules/develop/refactoring
+- id: R44-026
+  dominio: 7
+  tarea: '3.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Importas un contenedor creado a mano y el plan muestra esto. ¿Qué haces?
+  codigo:
+    lenguaje: text
+    fuente: |
+      # docker_container.heredado must be replaced
+      # Warning: this will destroy the imported resource
+      Plan: 1 to import, 1 to add, 0 to change, 1 to destroy.
+  opciones:
+  - id: a
+    texto: 'Aplicar: el reemplazo es parte normal de importar'
+  - id: b
+    texto: Borrar el estado y volver a planificar
+  - id: c
+    texto: No aplicar; ajustar la configuración hasta que el plan solo diga to import, o recrear el recurso en una ventana
+      de mantenimiento
+  - id: d
+    texto: Usar la orden terraform import en vez del bloque, que no reemplaza
+  correctas:
+  - c
+  explicacion: Un plan de importación correcto solo importa. Si propone destruir, la configuración no coincide con el objeto
+    real y aplicar destruiría lo que se quería adoptar.
+  distractores:
+    a: Importar no debería reemplazar nada; aquí destruiría el contenedor.
+    b: Borrar el estado no arregla la diferencia entre configuración y realidad.
+    d: La orden importa igual, y el siguiente plan propondría el mismo reemplazo, solo que sin la revisión previa.
+  referencia: https://developer.hashicorp.com/terraform/language/import
+- id: R44-027
+  dominio: 7
+  tarea: '3.5'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un apply se cortó porque se apagó el portátil y ahora el estado aparece bloqueado. ¿Qué haces primero?
+  opciones:
+  - id: a
+    texto: 'Esperar: el bloqueo caduca solo a la hora'
+  - id: b
+    texto: Borrar la tabla o el fichero del estado
+  - id: c
+    texto: Aplicar con -lock=false
+  - id: d
+    texto: Comprobar en el mensaje quién tiene el bloqueo y que nadie esté aplicando; después, terraform force-unlock con
+      su ID
+  correctas:
+  - d
+  explicacion: force-unlock libera un bloqueo huérfano. Antes hay que asegurarse de que nadie sigue trabajando, porque liberar
+    el bloqueo de un apply en marcha permite dos escrituras a la vez.
+  distractores:
+    a: Los bloqueos de los backends no caducan por tiempo en general; hay que liberarlos.
+    b: Borrar el estado hace que Terraform olvide todo lo que gestiona.
+    c: Desactivar el bloqueo es justo lo que puede corromper el estado si hay otra operación.
+  referencia: https://developer.hashicorp.com/terraform/cli/commands/force-unlock
+- id: R44-028
+  dominio: 7
+  tarea: '3.5'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Ejecutas terraform state mv terraform_data.a terraform_data.b, pero no cambias el código, que sigue diciendo
+    terraform_data "a". ¿Qué propondrá el siguiente plan?
+  opciones:
+  - id: a
+    texto: Destruir terraform_data.b, que no está en el código, y crear terraform_data.a
+  - id: b
+    texto: Mover de nuevo el recurso a terraform_data.a
+  - id: c
+    texto: Ningún cambio, porque el estado ya está movido
+  - id: d
+    texto: Un error, porque el estado y el código no coinciden
+  correctas:
+  - a
+  explicacion: state mv solo cambia el estado. Si el código no se cambia a la vez, Terraform ve un recurso de sobra y otro
+    que falta. Por eso es preferible el bloque moved, que cambia los dos juntos.
+  distractores:
+    b: Terraform no deshace movimientos por su cuenta; trata las direcciones como objetos distintos.
+    c: Solo no habría cambios si el código también dijera terraform_data "b".
+    d: No es un error; es una diferencia normal entre código y estado que el plan resuelve destruyendo y creando.
+  referencia: https://developer.hashicorp.com/terraform/cli/commands/state/mv
+- id: R44-029
+  dominio: 7
+  tarea: '4.1'
+  tipo: matching
+  dificultad: baja
+  enunciado: Si un módulo fuera una función, ¿qué parte del módulo corresponde a cada idea?
+  prompts:
+  - id: '1'
+    texto: Los parámetros de la función
+  - id: '2'
+    texto: Lo que devuelve la función
+  - id: '3'
+    texto: La llamada a la función
+  opciones:
+  - id: a
+    texto: Bloques variable del módulo
+  - id: b
+    texto: Bloques output del módulo
+  - id: c
+    texto: Bloque module en el módulo raíz
+  - id: d
+    texto: Bloque provider del módulo
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Las variables son la entrada, las salidas lo que se expone y el bloque module la llamada. Los recursos quedan
+    dentro, como las variables locales de una función.
+  distractores:
+    d: Los proveedores los configura el módulo raíz; un módulo reutilizable solo declara cuáles necesita en required_providers.
+  referencia: https://developer.hashicorp.com/terraform/language/modules
+- id: R44-030
+  dominio: 7
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Desde el módulo raíz quieres usar el sufijo aleatorio que el módulo servicio genera con random_id.sufijo. ¿Cómo
+    se hace?
+  opciones:
+  - id: a
+    texto: Con module.pedidos.random_id.sufijo.hex
+  - id: b
+    texto: Con un bloque data que lea random_id.sufijo
+  - id: c
+    texto: Añadiendo una salida en el módulo y leyendo module.pedidos.<salida>
+  - id: d
+    texto: Con var.sufijo, porque las variables del módulo son visibles fuera
+  correctas:
+  - c
+  explicacion: Desde fuera solo se ve lo que el módulo expone con output. Los recursos internos están encapsulados.
+  distractores:
+    a: Las direcciones internas no son accesibles desde el módulo raíz; solo sus salidas.
+    b: random_id no tiene fuente de datos, y leer el interior de un módulo rompería su encapsulación.
+    d: Las variables son la entrada del módulo; no exponen valores calculados dentro.
+  referencia: https://developer.hashicorp.com/terraform/language/values/outputs
+- id: R44-031
+  dominio: 7
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cómo fijas la versión de un módulo propio que está en otro repositorio Git?
+  opciones:
+  - id: a
+    texto: Con version = "1.4.0" dentro del bloque module
+  - id: b
+    texto: Con source apuntando a la rama main
+  - id: c
+    texto: Con el fichero .terraform.lock.hcl, que registra el commit descargado
+  - id: d
+    texto: Con source = "git::https://…/modulos-infra.git//servicio?ref=v1.4.0"
+  correctas:
+  - d
+  explicacion: En Git, la versión se fija con ?ref= y una etiqueta o un commit. Una rama cambia sin avisar.
+  distractores:
+    a: version solo funciona con módulos de un registro.
+    b: La rama main se mueve con cada commit; dos init en días distintos traerían código diferente.
+    c: El fichero de bloqueo solo registra proveedores, no módulos.
+  referencia: https://developer.hashicorp.com/terraform/language/modules/sources
+- id: R44-032
+  dominio: 7
+  tarea: '4.2'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Vas a usar un módulo del registro público en producción. ¿Qué conviene hacer?
+  opciones:
+  - id: a
+    texto: Fijar su versión con el argumento version
+  - id: b
+    texto: Revisar qué recursos crea y quién lo mantiene
+  - id: c
+    texto: Al subir de versión, hacer init -upgrade y revisar el plan
+  - id: d
+    texto: Omitir version para recibir las correcciones automáticamente
+  - id: e
+    texto: Copiar el módulo a mano en cada entorno para no depender del registro
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Un módulo de terceros es una dependencia más. Se fija, se revisa y se actualiza a propósito viendo el plan.
+  distractores:
+    d: Sin version, un init puede traer una versión mayor con cambios incompatibles en producción.
+    e: Copiarlo en cada entorno multiplica el mantenimiento y las versiones divergen. Si hace falta independencia, se replica
+      en un registro privado.
+  referencia: https://developer.hashicorp.com/terraform/language/modules/sources
+- id: R44-033
+  dominio: 7
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Con count sobre la lista ["pedidos", "pagos", "envios"] quitas "pedidos". ¿Qué propone el plan?
+  codigo:
+    lenguaje: hcl
+    fuente: |
+      resource "terraform_data" "servicio" {
+        count = length(var.servicios)
+        input = var.servicios[count.index]
+      }
+  opciones:
+  - id: a
+    texto: Destruir solo terraform_data.servicio[0]
+  - id: b
+    texto: Cambiar [0] a pagos y [1] a envios, y destruir [2]
+  - id: c
+    texto: Ningún cambio hasta que se ejecute init
+  - id: d
+    texto: Reemplazar los tres recursos
+  correctas:
+  - b
+  explicacion: Con count las instancias se identifican por posición. Al quitar el primero, todos se desplazan y el último
+    índice sobra. Se comprobó con Terraform 1.17.3, Plan 0 to add, 2 to change, 1 to destroy.
+  distractores:
+    a: Eso es lo que pasa con for_each, que identifica por clave.
+    c: init no influye; el plan ya ve el cambio de la lista.
+    d: terraform_data cambia input sin reemplazarse, así que se actualizan, no se recrean.
+  referencia: https://developer.hashicorp.com/terraform/language/meta-arguments/count
+- id: R44-034
+  dominio: 7
+  tarea: '4.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Desarrollo y producción deben usar credenciales distintas y solo el equipo de operaciones puede cambiar producción.
+    ¿Cómo organizas los entornos?
+  opciones:
+  - id: a
+    texto: Un workspace por entorno en la misma configuración
+  - id: b
+    texto: Una sola configuración con una variable entorno
+  - id: c
+    texto: Un directorio por entorno, cada uno con su backend, que llama a los mismos módulos
+  - id: d
+    texto: Un único estado con prefijos en los nombres de los recursos
+  correctas:
+  - c
+  explicacion: Cada directorio es un módulo raíz con su backend, sus credenciales y su control de acceso. La documentación
+    de Terraform desaconseja los workspaces cuando hacen falta credenciales separadas.
+  distractores:
+    a: Los workspaces comparten backend y credenciales; nada impide aplicar en el equivocado.
+    b: Con una variable, el estado y las credenciales siguen siendo los mismos para los dos entornos.
+    d: Un único estado mezcla los dos entornos y un error en uno puede tocar el otro.
+  referencia: https://developer.hashicorp.com/terraform/cli/workspaces
+- id: R44-035
+  dominio: 7
+  tarea: '4.4'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Para qué casos sí encajan los workspaces?
+  opciones:
+  - id: a
+    texto: Separar la red, la base de datos y las aplicaciones de un sistema grande
+  - id: b
+    texto: Guardar versiones anteriores del estado
+  - id: c
+    texto: Separar producción de desarrollo con permisos distintos
+  - id: d
+    texto: Copias temporales de la misma infraestructura, por ejemplo una por rama, para probar
+  correctas:
+  - d
+  explicacion: Un workspace es otra instancia del estado de la misma configuración y el mismo backend. Sirve para copias de
+    prueba que comparten todo lo demás.
+  distractores:
+    a: Descomponer un sistema requiere configuraciones separadas, cada una con su estado.
+    b: Las versiones anteriores del estado las guarda el backend (por ejemplo, el versionado de objetos) o las copias de seguridad.
+    c: Para permisos distintos, directorios con backends distintos.
+  referencia: https://developer.hashicorp.com/terraform/cli/workspaces
+- id: R44-036
+  dominio: 7
+  tarea: '4.5'
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: ¿Qué señales indican que la búsqueda de DRY ha ido demasiado lejos?
+  opciones:
+  - id: a
+    texto: Un módulo que envuelve un solo recurso y reexpone todos sus argumentos
+  - id: b
+    texto: Un módulo con veinte variables booleanas para cubrir cada caso
+  - id: c
+    texto: Para entender un entorno hay que leer cuatro niveles de módulos anidados
+  - id: d
+    texto: Tres entornos que llaman al mismo módulo con valores distintos
+  - id: e
+    texto: Un módulo de red reutilizado por varios equipos con su versión fijada
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: El objetivo es que cada entorno se lea de un vistazo. Las capas que no aportan, los módulos configurables para
+    todo y el anidamiento profundo lo impiden.
+  distractores:
+    d: Es justo el uso previsto, una pequeña repetición en cada entorno que deja claro qué hay en él.
+    e: Es reutilización sana, con una interfaz estable y versionada.
+  referencia: https://developer.hashicorp.com/terraform/language/modules/develop/composition
+- id: R44-037
+  dominio: 7
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: En la CI quieres que el trabajo falle si algún fichero .tf no tiene el formato canónico, sin modificar nada.
+    ¿Qué orden usas?
+  opciones:
+  - id: a
+    texto: terraform validate
+  - id: b
+    texto: terraform fmt -check -recursive
+  - id: c
+    texto: terraform fmt -recursive
+  - id: d
+    texto: terraform plan -check
+  correctas:
+  - b
+  explicacion: Con -check, fmt no reescribe nada y termina con error si algún fichero no está formateado. -recursive incluye
+    las subcarpetas, como los módulos.
+  distractores:
+    a: validate comprueba sintaxis, referencias y tipos, no el formato.
+    c: Sin -check, fmt reescribe los ficheros y no falla; en la CI el cambio se perdería.
+    d: plan no tiene esa opción y no comprueba el formato.
+  referencia: https://developer.hashicorp.com/terraform/cli/commands/fmt
+- id: R44-038
+  dominio: 7
+  tarea: '5.1'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué problemas detecta TFLint con su conjunto de reglas recomendado que terraform validate deja pasar?
+  opciones:
+  - id: a
+    texto: Una variable declarada que no se usa
+  - id: b
+    texto: Un bloque terraform sin required_version
+  - id: c
+    texto: Una referencia a un recurso que no existe
+  - id: d
+    texto: Un argumento con un tipo incorrecto
+  - id: e
+    texto: Que el SSH esté abierto a Internet en un grupo de seguridad
+  correctas:
+  - a
+  - b
+  explicacion: Las dos son configuraciones válidas para validate, pero TFLint las marca (terraform_unused_declarations y terraform_required_version).
+  distractores:
+    c: Las referencias inexistentes ya las detecta validate.
+    d: Los tipos también los comprueba validate.
+    e: Eso lo buscan los analizadores de seguridad como Checkov o Trivy.
+  referencia: https://github.com/terraform-linters/tflint-ruleset-terraform
+- id: R44-039
+  dominio: 7
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: terraform validate da Success, pero el apply falla porque la imagen de contenedor indicada no existe. ¿Por qué
+    validate no lo detectó?
+  opciones:
+  - id: a
+    texto: Porque faltaba ejecutar fmt antes
+  - id: b
+    texto: Porque el fichero de bloqueo estaba desactualizado
+  - id: c
+    texto: Porque validate solo revisa el módulo raíz
+  - id: d
+    texto: Porque validate solo comprueba la configuración (sintaxis, referencias y tipos) sin acceder a la infraestructura
+  correctas:
+  - d
+  explicacion: Para validate, el nombre de la imagen es una cadena válida. Que exista solo se sabe al hablar con la plataforma,
+    en el plan o en el apply.
+  distractores:
+    a: fmt solo da formato y no influye en lo que detecta validate.
+    b: El fichero de bloqueo fija versiones de proveedores; no tiene que ver con que una imagen exista.
+    c: validate revisa también los módulos llamados.
+  referencia: https://developer.hashicorp.com/terraform/cli/commands/validate
+- id: R44-040
+  dominio: 7
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Checkov marca un bucket público, pero ese bucket sirve una web estática y debe ser público. ¿Qué haces?
+  opciones:
+  - id: a
+    texto: Suprimir esa regla en ese recurso con un comentario que explique el motivo
+  - id: b
+    texto: Desactivar Checkov en el repositorio
+  - id: c
+    texto: Ejecutar Checkov con --quiet para no ver el hallazgo
+  - id: d
+    texto: Desactivar esa regla para toda la organización
+  correctas:
+  - a
+  explicacion: La supresión puntual y explicada (#checkov:skip=… dentro del bloque) deja constancia de la decisión y mantiene
+    la regla para el resto.
+  distractores:
+    b: Se pierden todas las demás comprobaciones.
+    c: --quiet solo oculta las comprobaciones superadas; el hallazgo sigue fallando.
+    d: Otros buckets que no deben ser públicos quedarían sin vigilar.
+  referencia: https://www.checkov.io/
+- id: R44-041
+  dominio: 7
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Checkov y Trivy no encuentran nada en una configuración que solo usa los proveedores local y random. ¿Qué conclusión
+    es correcta?
+  opciones:
+  - id: a
+    texto: La configuración es segura
+  - id: b
+    texto: Ninguna de sus reglas aplica a esos proveedores; las reglas propias deben ir en otra parte, como una política
+  - id: c
+    texto: Hay que ejecutar init antes de analizar para que encuentren algo
+  - id: d
+    texto: Las herramientas no han funcionado y hay que reinstalarlas
+  correctas:
+  - b
+  explicacion: Los analizadores traen reglas sobre todo para nubes y Kubernetes. Sin reglas que apliquen no hay hallazgos,
+    lo que no prueba que el código sea seguro.
+  distractores:
+    a: Un análisis limpio solo dice que no se activó ninguna regla.
+    c: Analizan los ficheros .tf sin init; el resultado sería el mismo.
+    d: Funcionaron; simplemente no tienen reglas para esos recursos.
+  referencia: https://trivy.dev/
+- id: R44-042
+  dominio: 7
+  tarea: '5.3'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena los pasos para evaluar una política con Conftest sobre lo que va a cambiar.
+  opciones:
+  - id: a
+    texto: terraform plan -out=plan.bin
+  - id: b
+    texto: terraform show -json plan.bin > plan.json
+  - id: c
+    texto: conftest test plan.json
+  - id: d
+    texto: terraform apply plan.bin, si la política pasa
+  correctas:
+  - a
+  - b
+  - c
+  - d
+  explicacion: Se guarda el plan, se convierte a JSON, se evalúa la política y solo si pasa se aplica ese mismo plan.
+  referencia: https://www.conftest.dev/
+- id: R44-043
+  dominio: 7
+  tarea: '5.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Para qué sirve expect_failures = [var.replicas] en un bloque run?
+  opciones:
+  - id: a
+    texto: Para ignorar los errores de esa variable durante la prueba
+  - id: b
+    texto: Para marcar la variable como sensible
+  - id: c
+    texto: Para reintentar la prueba si falla
+  - id: d
+    texto: Para que la prueba pase solo si la validación de var.replicas rechaza el valor dado
+  correctas:
+  - d
+  explicacion: Prueba el caso negativo, que la validación rechaza lo que debe. Si la validación no fallara, la prueba fallaría.
+  distractores:
+    a: No ignora el fallo, sino que exige que ese fallo ocurra.
+    b: Lo sensible se marca con sensitive = true en la variable.
+    c: terraform test no reintenta pruebas.
+  referencia: https://developer.hashicorp.com/terraform/language/tests
+- id: R44-044
+  dominio: 7
+  tarea: '5.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Quieres probar la lógica de nombres de un módulo en cada pull request, en segundos y sin cuenta de nube. ¿Qué
+    usas?
+  opciones:
+  - id: a
+    texto: terraform test con mock_provider y valores fijos para los atributos que importan
+  - id: b
+    texto: terraform validate
+  - id: c
+    texto: Un run con apply real contra una cuenta de pruebas
+  - id: d
+    texto: Checkov con reglas de nombres
+  correctas:
+  - a
+  explicacion: Un proveedor simulado no llama a ninguna API y devuelve los valores indicados, así que la prueba es rápida,
+    gratis y predecible.
+  distractores:
+    b: validate no evalúa valores calculados como el nombre final.
+    c: Necesita credenciales, tarda y cuesta; se reserva para comprobar que el proveedor acepta la configuración.
+    d: Checkov analiza seguridad sobre el código; no ejecuta la lógica del módulo.
+  referencia: https://developer.hashicorp.com/terraform/language/tests/mocking
+- id: R44-045
+  dominio: 7
+  tarea: '5.5'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena las comprobaciones de la más barata (sin credenciales, segundos) a la más cara.
+  opciones:
+  - id: a
+    texto: terraform fmt -check
+  - id: b
+    texto: terraform validate
+  - id: c
+    texto: TFLint y análisis de seguridad
+  - id: d
+    texto: terraform plan con credenciales
+  - id: e
+    texto: Conftest sobre el plan en JSON
+  correctas:
+  - a
+  - b
+  - c
+  - d
+  - e
+  explicacion: Las primeras no necesitan nada más que los ficheros. El plan necesita credenciales y estado, y la política
+    sobre el plan necesita el plan.
+  referencia: https://developer.hashicorp.com/terraform/cli/commands/validate
+- id: R44-046
+  dominio: 7
+  tarea: '6.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: En una pull request de infraestructura, ¿qué debe ver el revisor además del diff del código?
+  opciones:
+  - id: a
+    texto: El resultado de los tests unitarios de la aplicación
+  - id: b
+    texto: El fichero de estado completo
+  - id: c
+    texto: 'El plan: qué se va a crear, cambiar o destruir'
+  - id: d
+    texto: La lista de proveedores descargados
+  correctas:
+  - c
+  explicacion: Un cambio pequeño en el código puede provocar un reemplazo o una destrucción. El plan lo muestra, y es lo que
+    se aprueba.
+  distractores:
+    a: Son de la aplicación; no dicen qué pasará con la infraestructura.
+    b: El estado contiene secretos en claro y no dice qué va a cambiar.
+    d: Los proveedores están en el fichero de bloqueo y no describen cambios.
+  referencia: https://developer.hashicorp.com/terraform/tutorials/automation/automate-terraform
+- id: R44-047
+  dominio: 7
+  tarea: '6.1'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: El pipeline guardó plan.bin, alguien aplicó otro cambio en el mismo estado y después se ejecuta terraform apply
+    plan.bin. ¿Qué pasa?
+  opciones:
+  - id: a
+    texto: Terraform aplica solo la parte del plan que no entra en conflicto
+  - id: b
+    texto: Terraform aplica el plan y deshace el otro cambio
+  - id: c
+    texto: Terraform recalcula el plan y lo aplica sin preguntar
+  - id: d
+    texto: Terraform lo rechaza con Saved plan is stale y no aplica nada
+  correctas:
+  - d
+  explicacion: Un plan guardado solo se aplica sobre el mismo estado con el que se calculó. Si cambió, hay que planificar
+    y revisar de nuevo. Se comprobó con Terraform 1.17.3.
+  distractores:
+    a: El plan se aplica entero o no se aplica.
+    b: Precisamente para evitar eso Terraform comprueba que el estado no ha cambiado.
+    c: Con un plan guardado no se recalcula nada; esa es su gracia.
+  referencia: https://developer.hashicorp.com/terraform/cli/commands/apply
+- id: R44-048
+  dominio: 7
+  tarea: '6.1'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué piezas del flujo de trabajo de la lección protegen el entorno de producción?
+  opciones:
+  - id: a
+    texto: 'environment: produccion en el trabajo de apply, con revisores obligatorios'
+  - id: b
+    texto: Un rol de solo lectura para el plan y otro para el apply
+  - id: c
+    texto: concurrency para que no haya dos ejecuciones a la vez
+  - id: d
+    texto: 'terraform_wrapper: false'
+  - id: e
+    texto: TF_IN_AUTOMATION=1
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: La aprobación del entorno, la separación de roles y la ejecución de una en una evitan cambios sin revisar,
+    permisos de más y carreras sobre el estado.
+  distractores:
+    d: Solo hace que el script reciba la salida y el código de salida de Terraform sin el envoltorio de la acción.
+    e: Solo adapta la salida de Terraform a la automatización.
+  referencia: https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments
+- id: R44-049
+  dominio: 7
+  tarea: '6.2'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada código de salida de terraform plan -detailed-exitcode con su significado.
+  prompts:
+  - id: '1'
+    texto: '0'
+  - id: '2'
+    texto: '1'
+  - id: '3'
+    texto: '2'
+  opciones:
+  - id: a
+    texto: 'No hay cambios: la realidad coincide con el código'
+  - id: b
+    texto: El plan ha fallado
+  - id: c
+    texto: El plan propone cambios
+  - id: d
+    texto: El estado está bloqueado y hay que esperar
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Con -detailed-exitcode, el 2 deja de ser un error y pasa a significar «hay cambios». Un trabajo programado
+    lo usa para avisar de la deriva.
+  distractores:
+    d: Un bloqueo es un error más del plan y da 1, no un código propio.
+  referencia: https://developer.hashicorp.com/terraform/cli/commands/plan
+- id: R44-050
+  dominio: 7
+  tarea: '6.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El plan programado de cada mañana devuelve 2 porque la plataforma añade sola una etiqueta a los recursos. ¿Qué
+    haces?
+  opciones:
+  - id: a
+    texto: Aplicar cada mañana para quitar la etiqueta
+  - id: b
+    texto: Desactivar el trabajo programado
+  - id: c
+    texto: Ignorar ese atributo con lifecycle ignore_changes y un comentario que diga por qué
+  - id: d
+    texto: Cambiar el trabajo para que trate el 2 como éxito
+  correctas:
+  - c
+  explicacion: Si un atributo cambia por diseño de la plataforma, se le dice a Terraform que no lo vigile. Así el aviso de
+    deriva vuelve a significar algo.
+  distractores:
+    a: La plataforma la volvería a poner; es una pelea sin fin y cambios inútiles a diario.
+    b: Se pierde la detección de los cambios manuales de verdad.
+    d: Ocultaría también la deriva real.
+  referencia: https://developer.hashicorp.com/terraform/cli/commands/plan
+- id: R44-051
+  dominio: 7
+  tarea: '6.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué ventaja tiene que el pipeline obtenga credenciales con OIDC en vez de usar una clave de acceso guardada
+    como secreto?
+  opciones:
+  - id: a
+    texto: Que las credenciales tienen más permisos
+  - id: b
+    texto: Que el plan se ejecuta más rápido
+  - id: c
+    texto: Que no hace falta configurar nada en el proveedor de nube
+  - id: d
+    texto: 'Que no hay ninguna clave de larga duración que se pueda filtrar: las credenciales son temporales y se entregan
+      solo si el token cumple las condiciones del rol'
+  correctas:
+  - d
+  explicacion: El proveedor de nube confía en los tokens que firma GitHub, comprueba el repositorio, la rama o el entorno,
+    y entrega un token de acceso de corta duración para ese trabajo.
+  distractores:
+    a: Los permisos los decide el rol; OIDC solo cambia cómo se obtienen las credenciales.
+    b: No influye en la velocidad del plan.
+    c: Hay que registrar a GitHub como proveedor de identidad y crear el rol con sus condiciones.
+  referencia: https://docs.github.com/en/actions/concepts/security/openid-connect
+- id: R44-052
+  dominio: 7
+  tarea: '6.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿Por qué es bueno que las pull requests que vienen de un fork no reciban secretos ni el permiso id-token write?
+  opciones:
+  - id: a
+    texto: Porque el plan ejecuta código de la PR y los proveedores pueden ejecutar programas, así que alguien externo podría
+      usar las credenciales
+  - id: b
+    texto: Porque los forks no pueden ejecutar terraform plan
+  - id: c
+    texto: Porque así el plan es más rápido
+  - id: d
+    texto: Porque los forks usan otra versión de Terraform
+  correctas:
+  - a
+  explicacion: Un plan no es inofensivo. Una fuente de datos como external ejecuta un programa, y con credenciales de nube
+    cualquiera podría leer o cambiar recursos.
+  distractores:
+    b: Pueden ejecutarlo, pero sin credenciales no llegará a leer la infraestructura.
+    c: La velocidad no tiene que ver; es una medida de seguridad.
+    d: La versión la fija el flujo de trabajo, no el origen de la PR.
+  referencia: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+- id: R44-053
+  dominio: 7
+  tarea: '6.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿En qué se diferencia el pipeline de la lección de un agente de GitOps como Crossplane?
+  opciones:
+  - id: a
+    texto: El pipeline no usa Git
+  - id: b
+    texto: El pipeline empuja los cambios tras una aprobación y solo avisa de la deriva; el agente reconcilia de forma continua
+      y la corrige solo
+  - id: c
+    texto: El agente necesita una pull request para cada corrección de deriva
+  - id: d
+    texto: El pipeline no es declarativo
+  correctas:
+  - b
+  explicacion: Los dos parten de un estado declarativo en Git. Cambia quién aplica y cuándo, empuje con aprobación frente
+    a reconciliación continua.
+  distractores:
+    a: El código vive en Git en los dos casos.
+    c: Al revés, el agente corrige la deriva por su cuenta; la PR es el camino del pipeline.
+    d: Terraform y OpenTofu son declarativos.
+  referencia: https://opengitops.dev/
+- id: R44-054
+  dominio: 7
+  tarea: '6.5'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada situación con la forma de aplicar más adecuada.
+  prompts:
+  - id: '1'
+    texto: Un equipo cambia la infraestructura de producción varias veces por semana
+  - id: '2'
+    texto: Un laboratorio personal de una semana
+  - id: '3'
+    texto: El DNS principal de la empresa, que cambia una vez al año
+  opciones:
+  - id: a
+    texto: Pipeline con plan en la PR, aprobación del entorno y apply del plan guardado
+  - id: b
+    texto: plan y apply en local
+  - id: c
+    texto: Plan revisado en la PR y apply manual por dos personas
+  - id: d
+    texto: Cambios en la consola web sin código
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: La automatización compensa con cambios frecuentes y varias personas. Con poco uso o mucho riesgo, se mantiene
+    el código y el plan revisado, pero el apply puede ser manual.
+  distractores:
+    d: Sin código se pierde el historial, la revisión y la posibilidad de recrear; en ningún caso de la lista compensa.
+  referencia: https://developer.hashicorp.com/terraform/tutorials/automation/automate-terraform
+- id: R44-055
+  dominio: 7
+  tarea: '2.2'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa el bloque para exigir el proveedor random de HashiCorp con versiones 3.x a partir de la 3.9.
+  codigo:
+    lenguaje: hcl
+    fuente: |
+      terraform {
+        [[1]] {
+          random = {
+            source  = "[[2]]"
+            version = "[[3]]"
+          }
+        }
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - required_providers
+  - id: '2'
+    respuestas:
+    - hashicorp/random
+  - id: '3'
+    respuestas:
+    - ~> 3.9
+  explicacion: required_providers declara cada proveedor con su origen (espacio/nombre en el registro) y su restricción de
+    versión.
+  referencia: https://developer.hashicorp.com/terraform/language/providers
+- id: R44-056
+  dominio: 7
+  tarea: '3.4'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa el bloque para renombrar el recurso sin destruirlo.
+  codigo:
+    lenguaje: hcl
+    fuente: |
+      [[1]] {
+        [[2]] = random_password.heredada
+        to   = random_password.bd
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - moved
+  - id: '2'
+    respuestas:
+    - from
+  explicacion: El bloque moved con from y to hace que Terraform mueva la entrada en el estado. El plan lo muestra como has
+    moved to, sin destruir ni crear.
+  referencia: https://developer.hashicorp.com/terraform/language/modules/develop/refactoring
+- id: R44-057
+  dominio: 7
+  tarea: '4.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la llamada para crear una instancia del módulo por cada servicio del mapa, con el nombre como clave
+    y las réplicas como valor.
+  codigo:
+    lenguaje: hcl
+    fuente: |
+      module "servicio" {
+        source   = "../../modulos/servicio"
+        [[1]] = local.servicios
+
+        nombre     = [[2]]
+        replicas   = [[3]]
+        entorno    = "pro"
+        directorio = "${path.root}/salida"
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - for_each
+  - id: '2'
+    respuestas:
+    - each.key
+  - id: '3'
+    respuestas:
+    - each.value
+  explicacion: for_each recorre el mapa; each.key es la clave (el nombre) y each.value el valor (las réplicas). Las instancias
+    quedan como module.servicio["pedidos"].
+  referencia: https://developer.hashicorp.com/terraform/language/meta-arguments/for_each
+- id: R44-058
+  dominio: 7
+  tarea: '5.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la política para que falle si el plan destruye algún recurso.
+  codigo:
+    lenguaje: rego
+    fuente: "package main\n\nimport rego.v1\n\n[[1]] contains msg if {\n\tsome cambio in input.[[2]]\n\t\"[[3]]\" in cambio.change.actions\n\
+      \tmsg := sprintf(\"%s se destruirá\", [cambio.address])\n}\n"
+  huecos:
+  - id: '1'
+    respuestas:
+    - deny
+  - id: '2'
+    respuestas:
+    - resource_changes
+  - id: '3'
+    respuestas:
+    - delete
+  explicacion: Las reglas deny hacen fallar a Conftest. El plan en JSON lista cada cambio en resource_changes, con sus acciones
+    (create, update, delete…).
+  referencia: https://www.conftest.dev/
+- id: R44-059
+  dominio: 7
+  tarea: '6.3'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa los permisos del trabajo para que pueda pedir el token OIDC y leer el repositorio.
+  codigo:
+    lenguaje: yaml
+    fuente: |
+      jobs:
+        plan:
+          runs-on: ubuntu-latest
+          permissions:
+            contents: [[1]]
+            [[2]]: write
+  huecos:
+  - id: '1'
+    respuestas:
+    - read
+  - id: '2'
+    respuestas:
+    - id-token
+  explicacion: id-token write permite pedir el token OIDC; contents read basta para hacer checkout. Al declarar permissions,
+    lo que no se nombra queda sin permiso.
+  referencia: https://docs.github.com/en/actions/concepts/security/openid-connect

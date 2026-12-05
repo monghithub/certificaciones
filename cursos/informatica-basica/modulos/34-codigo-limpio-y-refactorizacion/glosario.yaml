@@ -175,3 +175,189 @@
   definicion: Copia del código con un cambio pequeño (> por >=, un número por otro). Las pruebas deberían detectarlo; si no,
     sobrevive.
   referencia: https://pitest.org/
+- id: codigo-de-retorno
+  termino: Código de retorno
+  alias:
+  - códigos de retorno
+  - código de error
+  categoria: concepto
+  definicion: Valor especial (-1, 0, False) que una función devuelve para indicar que ha fallado. Quien llama puede no comprobarlo,
+    y entonces el error se trata como un dato normal, como el -1 que se resta del total de un pedido.
+  usar_cuando: En lenguajes sin excepciones, como C o Go, comprobándolo en cada llamada.
+  no_usar_cuando: En Python o Java para señalar errores; lanza una excepción con nombre o devuelve un Result.
+  referencia: https://docs.python.org/3/tutorial/errors.html
+- id: excepcion
+  termino: Excepción
+  alias:
+  - excepciones
+  - exception
+  categoria: concepto
+  definicion: Mecanismo para señalar un error que interrumpe el flujo normal y sube por la pila de llamadas hasta que alguien
+    la captura. Si nadie lo hace, el programa se detiene y muestra dónde ocurrió. En Python, las propias heredan de Exception.
+  usar_cuando: Cuando la función no puede cumplir su tarea y quien sabe tratar el error está más arriba.
+  no_usar_cuando: Para errores esperados que hay que acumular, como los de un formulario; ahí encaja mejor un Result o una
+    lista de errores.
+  referencia: https://docs.python.org/3/library/exceptions.html
+- id: fallar-pronto
+  termino: Fallar pronto
+  alias:
+  - fail fast
+  - Fail Fast
+  categoria: tecnica
+  definicion: Detectar un problema en cuanto aparece y detenerse de forma visible, en lugar de seguir con un valor por defecto.
+    El error aparece junto a su causa y se depura antes. Lo describió Jim Shore en IEEE Software (2004).
+  usar_cuando: Al recibir datos de fuera (peticiones, ficheros, configuración), comprobándolos en la frontera.
+  no_usar_cuando: Con assert para validar datos de entrada, porque python -O los elimina; usa un if y una excepción.
+  referencia: https://martinfowler.com/ieeeSoftware/failFast.pdf
+- id: caso-especial
+  termino: Caso especial
+  alias:
+  - casos especiales
+  - Special Case
+  - Introduce Special Case
+  - Null Object
+  categoria: tecnica
+  definicion: Objeto que representa un caso particular (un cliente anónimo, un cliente desconocido) con su propio comportamiento,
+    para que el código no tenga que comprobar None en cada sitio. La refactorización que lo crea es Introduce Special Case,
+    también llamada Introduce Null Object.
+  usar_cuando: Cuando muchas funciones comprueban el mismo valor especial y hacen lo mismo con él.
+  no_usar_cuando: Cuando la ausencia es un error para quien llama; ahí conviene lanzar una excepción con nombre.
+  referencia: https://refactoring.com/catalog/introduceSpecialCase.html
+- id: tipo-result
+  termino: Tipo Result
+  alias:
+  - Result
+  - errores como valores
+  categoria: tecnica
+  definicion: Tipo de retorno con dos variantes, Ok con el valor y Err con el error, que obliga a quien llama a tratar los
+    dos casos. Es el tipo estándar de Rust para errores esperados y recuperables. Python no lo trae, pero se puede escribir
+    con dos dataclass y match.
+  usar_cuando: Para errores esperados que forman parte del dominio, sobre todo si hay que acumular varios antes de responder.
+  no_usar_cuando: Para errores inesperados que se tratan lejos, como una base de datos caída; ahí encaja una excepción.
+  referencia: https://doc.rust-lang.org/std/result/
+- id: eafp
+  termino: EAFP
+  alias:
+  - LBYL
+  categoria: concepto
+  definicion: Easier to ask for forgiveness than permission. Estilo habitual de Python que intenta la operación y captura
+    la excepción si falla, frente a LBYL (look before you leap), que comprueba antes con un if.
+  referencia: https://docs.python.org/3/glossary.html
+- id: gestor-de-contexto
+  termino: Gestor de contexto
+  alias:
+  - gestores de contexto
+  - context manager
+  categoria: concepto
+  definicion: Objeto que controla lo que pasa al entrar y salir de un bloque with de Python. Los ficheros lo son, y por eso
+    with open(...) los cierra aunque haya una excepción.
+  usar_cuando: Para ficheros, conexiones, bloqueos y cualquier recurso que haya que liberar.
+  no_usar_cuando: Para limpiezas que no son un recurso y aparecen una sola vez, donde un try/finally es más directo.
+  referencia: https://docs.python.org/3/glossary.html
+- id: try-with-resources
+  termino: try-with-resources
+  categoria: tecnica
+  definicion: Forma del try de Java (desde Java SE 7) que declara recursos y los cierra al terminar, haya excepción o no.
+    Admite cualquier objeto que implemente AutoCloseable.
+  referencia: https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html
+- id: docstring
+  termino: Docstring
+  alias:
+  - docstrings
+  categoria: concepto
+  definicion: Cadena que aparece como primera instrucción de un módulo, una clase o una función. Python la guarda en el atributo
+    `__doc__` del objeto, y la muestran help() y los editores. Sus convenciones están en PEP 257.
+  referencia: https://peps.python.org/pep-0257/
+- id: pep-8
+  termino: PEP 8
+  categoria: concepto
+  definicion: Guía de estilo del código Python, con la sangría, la longitud de línea (79), los espacios y las convenciones
+    de nombres. Da más peso a la consistencia dentro de un proyecto que a la propia guía.
+  referencia: https://peps.python.org/pep-0008/
+- id: pep-257
+  termino: PEP 257
+  categoria: concepto
+  definicion: Convenciones de los docstrings de Python (2001). Comillas dobles triples, una línea de resumen y, en las funciones,
+    el comportamiento, los argumentos, el valor devuelto, los efectos secundarios y las excepciones.
+  referencia: https://peps.python.org/pep-0257/
+- id: doctest
+  termino: doctest
+  categoria: tecnica
+  definicion: Módulo de Python que busca en los docstrings fragmentos con forma de sesión interactiva (>>>), los ejecuta y
+    comprueba que dan lo que dicen. Mantiene los ejemplos de la documentación al día.
+  usar_cuando: Para ejemplos cortos que documentan cómo se usa una función.
+  no_usar_cuando: Para casos límite y errores; van en pruebas de pytest con nombre.
+  referencia: https://docs.python.org/3/library/doctest.html
+- id: formateador
+  termino: Formateador
+  alias:
+  - formateadores
+  - formatter
+  categoria: tecnica
+  definicion: Herramienta que reescribe el código con un estilo fijo (espacios, saltos de línea, comillas) sin cambiar su
+    comportamiento. ruff format y Black son formateadores de Python.
+  usar_cuando: En todo proyecto con más de una persona, comprobado en la integración continua.
+  no_usar_cuando: Mezclado con otros cambios la primera vez que se aplica; va en un commit solo de formato.
+  referencia: https://docs.astral.sh/ruff/formatter/
+- id: codigo-comentado
+  termino: Código comentado
+  alias:
+  - commented-out code
+  categoria: concepto
+  definicion: Código desactivado con comentarios «por si hace falta». Nadie sabe si sigue siendo útil y nadie se atreve a
+    borrarlo. El historial de Git ya lo guarda; ruff lo detecta con ERA001.
+  referencia: https://docs.astral.sh/ruff/rules/commented-out-code/
+- id: cohesion
+  termino: Cohesión
+  alias:
+  - cohesiva
+  - cohesivas
+  categoria: concepto
+  definicion: Grado en que los elementos de un módulo o una clase tienen que ver entre sí. En una clase se ve en qué atributos
+    usa cada método; los que solo usa un método suelen señalar otra clase. Viene del diseño estructurado de Larry Constantine.
+  referencia: https://en.wikipedia.org/wiki/Cohesion_(computer_science)
+- id: estructura-de-datos
+  termino: Estructura de datos
+  alias:
+  - estructuras de datos
+  categoria: concepto
+  definicion: En diseño, un tipo que expone sus datos y no tiene comportamiento propio, como una dataclass, un diccionario
+    o un record de Java. Facilita añadir operaciones nuevas como funciones, y dificulta añadir tipos nuevos.
+  usar_cuando: Para datos que viajan entre capas o sistemas sin reglas propias.
+  no_usar_cuando: Mezclada con reglas de negocio y atributos públicos que todos modifican (un híbrido); si tiene reglas, conviértela
+    en un objeto que oculte sus datos.
+  referencia: https://blog.cleancoder.com/uncle-bob/2019/06/16/ObjectsAndDataStructures.html
+- id: ley-de-demeter
+  termino: Ley de Deméter
+  alias:
+  - Law of Demeter
+  categoria: concepto
+  definicion: Pauta de diseño de 1987 (proyecto Demeter, Universidad Northeastern) según la cual un método solo llama a métodos
+    de su objeto, sus parámetros, los objetos que crea y sus atributos. Evita cadenas como a.b().c() que atan a quien llama
+    a la estructura interna de otros objetos.
+  usar_cuando: Con objetos que tienen reglas, para que un cambio en su estructura no obligue a tocar a quien los usa.
+  no_usar_cuando: Al pie de la letra sobre estructuras de datos sin reglas; navegar sus campos está bien y los métodos que
+    solo delegan sobran.
+  referencia: https://en.wikipedia.org/wiki/Law_of_Demeter
+- id: tell-dont-ask
+  termino: Tell, don't ask
+  alias:
+  - Tell Don't Ask
+  - tell don't ask
+  categoria: concepto
+  definicion: Pauta que propone decir a un objeto que haga una operación en lugar de pedirle sus datos para decidir fuera.
+    Fowler la asocia a Andy Hunt y Dave Thomas y la ve como un paso para juntar datos y comportamiento.
+  no_usar_cuando: Como excusa para eliminar todos los métodos de consulta; un objeto puede dar información sin dejar de serlo.
+  referencia: https://martinfowler.com/bliki/TellDontAsk.html
+- id: revision-de-codigo
+  termino: Revisión de código
+  alias:
+  - revisiones de código
+  - code review
+  categoria: tecnica
+  definicion: Lectura de un cambio por otra persona antes de integrarlo. Busca errores y, sobre todo, mantiene la salud del
+    código y reparte el conocimiento. Un cambio se aprueba si mejora claramente la salud del código, aunque no sea perfecto.
+  usar_cuando: En cada cambio pequeño, después de que la integración continua haya comprobado el formato, las reglas y las
+    pruebas.
+  no_usar_cuando: Para discutir formato o estilo que puede comprobar una herramienta; automatízalo antes.
+  referencia: https://google.github.io/eng-practices/review/reviewer/standard.html

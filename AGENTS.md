@@ -118,7 +118,7 @@ Además del banco de examen, cada módulo de teoría tiene `repaso.yaml`: pregun
 - **Una idea por pregunta**: un concepto, servicio, métrica o criterio. Se admiten enunciados cortos (no se aplica el aviso de «enunciado muy corto»).
 - **Solo lo que dice la teoría del módulo:** cada pregunta se apoya en una afirmación ya verificada del módulo y cita la misma fuente oficial; no introduce datos nuevos.
 - **Explicaciones que enseñan:** 2–4 frases con el concepto y una pista para recordarlo; cada distractor explica por qué no es la respuesta y qué es en realidad.
-- Se mantienen las reglas 2, 3, 4, 7 y 8 de la calidad del banco de examen. El validador falla si un enunciado de repaso repite el de una pregunta de examen.
+- Se mantienen las reglas 2, 3, 4, 7 y 8 de la calidad del banco de examen. El validador falla si un enunciado de repaso repite el de una pregunta de examen (una pregunta repetida es la que tiene el mismo enunciado y el mismo `codigo`: un enunciado genérico como «¿Qué imprime este código?» con otro código es otra pregunta).
 
 Antes de cada commit: `python scripts/validar_preguntas.py && python scripts/comprobar_cobertura.py --preguntas && python -m pytest`. Revisa también los `AVISO` del validador.
 

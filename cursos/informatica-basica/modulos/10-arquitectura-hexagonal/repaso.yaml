@@ -285,6 +285,38 @@
   distractores:
     c: Los puertos son interfaces hacia el exterior, no conceptos del negocio.
   referencia: https://martinfowler.com/bliki/ValueObject.html
+- id: R10-048
+  dominio: 3
+  tarea: '2.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué imprime este código?
+  codigo:
+    lenguaje: java
+    fuente: |
+      var nueve = LocalDateTime.of(2026, 12, 1, 9, 0);
+      var a = new FranjaHoraria(nueve, nueve.plusHours(1));
+      var b = new FranjaHoraria(nueve.plusHours(1), nueve.plusHours(2));
+      var c = new FranjaHoraria(nueve, nueve.plusHours(1));
+      System.out.println(a.seSolapaCon(b) + " " + a.equals(c));
+  opciones:
+  - id: a
+    texto: false true
+  - id: b
+    texto: true false
+  - id: c
+    texto: false false
+  - id: d
+    texto: true true
+  correctas:
+  - a
+  explicacion: La franja de 9 a 10 y la de 10 a 11 son contiguas, no se solapan (inicio de a antes del fin de b, pero el inicio
+    de b no es anterior al fin de a). Y un record compara por valor, así que dos franjas con los mismos datos son iguales.
+  distractores:
+    b: Además de fallar el solape, un record implementa equals comparando sus componentes, no la identidad del objeto.
+    c: Acierta el solape, pero los records son iguales cuando sus componentes lo son.
+    d: Las franjas contiguas no se solapan con la regla del ejemplo (isBefore es estricto).
+  referencia: https://martinfowler.com/bliki/ValueObject.html
 - id: R10-011
   dominio: 3
   tarea: '2.3'

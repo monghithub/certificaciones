@@ -113,6 +113,21 @@ def importar_autores(origen: Path, destino: Path) -> int:
     return len(autores)
 
 
+def clave_pregunta(p: dict) -> str:
+    """Identidad de una pregunta: su enunciado y su código, normalizados. Solo el enunciado no basta: hay enunciados
+    genéricos («¿Qué imprime este código?») con códigos distintos."""
+    fuente = (p.get("codigo") or {}).get("fuente") or ""
+    return " ".join(p["enunciado"].lower().split()) + "\n" + " ".join(fuente.split())
+
+
+def ids_de_repaso(fichero: Path) -> dict[str, str]:
+    """Clave (enunciado y código) -> id de cada pregunta de un banco de repaso ya importado (vacío si no existe)."""
+    if not fichero.is_file():
+        return {}
+    return {clave_pregunta(p): p["id"] for p in yaml.safe_load(fichero.read_text(encoding="utf8")) or []
+            if p.get("enunciado") and p.get("id")}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("origen", type=Path)
@@ -136,6 +151,7 @@ def main() -> int:
     validador = Draft202012Validator(json.loads((RAIZ / "schemas" / "pregunta.schema.json").read_text(encoding="utf8")))
     destino: Path = args.destino
     previos = [d for d in (destino / "modulos").iterdir() if re.match(r"\d\d-", d.name)] if (destino / "modulos").is_dir() else []
+    ids_previos = {d.name.split("-", 1)[1]: ids_de_repaso(d / "repaso.yaml") for d in previos}
     if (destino / "modulos").exists():
         shutil.rmtree(destino / "modulos")
     (destino / "modulos").mkdir(parents=True)
@@ -158,7 +174,20 @@ def main() -> int:
         requisitos = [modulo_de[r] for r in t.get("requisitos") or () if r in modulo_de]  # los planificados no existen aún
         volcar(mod / "tema.yaml", {"titulo": t["titulo"], "area": dict(areas)[t["area"]], "nivel": t.get("nivel"),
                                    "resumen": t.get("resumen"), "origen": t["slug"], "requisitos": requisitos})
-        repaso, seq, completar = [], 0, []
+        # Cada pregunta conserva el id que ya tenía (por su enunciado y su código): los intentos lo guardan. Las nuevas toman los
+        # números siguientes al mayor usado, y los de preguntas retiradas no se reutilizan.
+        previos_tema = ids_previos.get(t["slug"], {})
+        seq = max((int(i[-3:]) for i in previos_tema.values()), default=0)
+        repaso, completar = [], []
+
+        def numero_de(e) -> int:
+            nonlocal seq
+            anterior = previos_tema.get(clave_pregunta(e))
+            if anterior:
+                return int(anterior[-3:])
+            seq += 1
+            return seq
+
         for lec in sorted(p for p in (t["_dir"] / "lecciones").iterdir() if p.is_dir()):
             (mod / lec.name).mkdir()
             texto = (lec / "README.md").read_text(encoding="utf8")
@@ -171,7 +200,7 @@ def main() -> int:
             (mod / lec.name / "README.md").write_text(texto, encoding="utf8")
             ej = lec / "ejercicios.yaml"
             for e in (yaml.safe_load(ej.read_text(encoding="utf8")) or []) if ej.is_file() else []:
-                clave = " ".join(e["enunciado"].lower().split())
+                clave = clave_pregunta(e)
                 if clave in enunciados:  # la misma pregunta en otro tema
                     repetidas += 1
                     continue
@@ -179,19 +208,19 @@ def main() -> int:
                 if e.get("tipo") == "completar":
                     completar.append((lec.name, e))
                     continue
-                seq += 1
-                p = {"id": f"R{n:02d}-{seq:03d}", "dominio": dominio_de[t["area"]], "tarea": str(e["objetivo"])}
+                num = numero_de(e)
+                p = {"id": f"R{n:02d}-{num:03d}", "dominio": dominio_de[t["area"]], "tarea": str(e["objetivo"])}
                 p |= {k: e[k] for k in CAMPOS_PREGUNTA if k in e}
                 if p["tipo"] == "multiple_choice":
-                    reubicar(p, seq)
+                    reubicar(p, num)
                 errs = list(validador.iter_errors(p))
                 if errs:
                     invalidas.append(f"{t['slug']}/{lec.name}/{e.get('id')}: {errs[0].message}")
                     continue
                 repaso.append(p)
         for leccion, e in completar:
-            seq += 1
-            p = {"id": f"R{n:02d}-{seq:03d}", "dominio": dominio_de[t["area"]], "tarea": str(e["objetivo"])}
+            num = numero_de(e)
+            p = {"id": f"R{n:02d}-{num:03d}", "dominio": dominio_de[t["area"]], "tarea": str(e["objetivo"])}
             p |= {k: e[k] for k in CAMPOS_PREGUNTA if k in e}
             errs = list(validador.iter_errors(p))
             if errs:

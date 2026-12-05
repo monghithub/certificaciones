@@ -1,0 +1,506 @@
+- id: arquitectura-limpia
+  termino: Clean Architecture
+  alias:
+  - arquitectura limpia
+  categoria: tecnica
+  definicion: Estilo de arquitectura que Robert C. Martin publicó en 2012 y desarrolló en su libro de 2017. Organiza el código
+    en círculos concéntricos (entidades, casos de uso, adaptadores de interfaz, frameworks y drivers) y exige que las dependencias
+    del código fuente apunten solo hacia dentro.
+  usar_cuando: Hay reglas de negocio con peso propio que deben vivir años, probarse sin infraestructura y sobrevivir a cambios
+    de framework, base de datos o interfaz.
+  no_usar_cuando: Es un CRUD fino, un prototipo o un servicio pequeño de un equipo pequeño; ahí unas capas sencillas o porciones
+    verticales cuestan menos y bastan.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: regla-de-dependencias
+  termino: Regla de dependencias
+  alias:
+  - regla de dependencia
+  - Dependency Rule
+  categoria: concepto
+  definicion: Norma central de Clean Architecture. Las dependencias del código fuente solo pueden apuntar hacia los círculos
+    interiores. Nada de un círculo interior puede nombrar algo declarado en uno exterior, ni siquiera un formato de datos.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: circulos
+  termino: Círculos de Clean Architecture
+  alias:
+  - círculos concéntricos
+  - círculo interior
+  - círculos interiores
+  - círculo exterior
+  - círculos exteriores
+  categoria: concepto
+  definicion: Los anillos del diagrama de Clean Architecture. De dentro afuera, entidades, casos de uso, adaptadores de interfaz
+    y frameworks y drivers. Son un esquema, no un número fijo; puede haber más si se cumple la regla de dependencias.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: entidades
+  termino: Entidades
+  alias:
+  - entidad
+  categoria: concepto
+  definicion: Círculo central. Contiene las reglas de negocio críticas y los datos que usan. Pueden ser objetos con métodos
+    o estructuras de datos con funciones; lo que importa es que no dependen de ninguna aplicación concreta.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: regla-de-negocio-critica
+  termino: Regla de negocio crítica
+  alias:
+  - reglas de negocio críticas
+  - regla de la empresa
+  - reglas de la empresa
+  categoria: concepto
+  definicion: Regla que hace ganar o ahorrar dinero al negocio y que existiría aunque no hubiera software, por ejemplo calcular
+    la multa por devolver tarde un libro. Vive en las entidades.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: regla-de-aplicacion
+  termino: Regla de aplicación
+  alias:
+  - reglas de aplicación
+  - reglas específicas de la aplicación
+  categoria: concepto
+  definicion: Regla que solo tiene sentido porque el proceso está automatizado, por ejemplo qué datos pide la pantalla, en
+    qué orden se comprueban y qué se devuelve. Vive en los casos de uso.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: caso-de-uso
+  termino: Caso de uso
+  alias:
+  - casos de uso
+  - use case
+  - use cases
+  categoria: concepto
+  definicion: Círculo que describe una operación del sistema automatizado (prestar un libro). Recibe un modelo de petición,
+    coordina a las entidades, usa gateways para los datos y entrega un modelo de respuesta. No sabe nada de la interfaz ni
+    de la base de datos.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: interactor
+  termino: Interactor
+  alias:
+  - interactors
+  - interactores
+  categoria: tecnica
+  definicion: Nombre que da Martin a la clase que implementa un caso de uso. Implementa la frontera de entrada y llama a la
+    frontera de salida.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: modelo-de-peticion
+  termino: Modelo de petición
+  alias:
+  - modelos de petición
+  - request model
+  categoria: concepto
+  definicion: Estructura de datos simple con la entrada de un caso de uso. No contiene entidades ni tipos de un framework
+    (ni JSON, ni objetos de la petición HTTP).
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: modelo-de-respuesta
+  termino: Modelo de respuesta
+  alias:
+  - modelos de respuesta
+  - response model
+  categoria: concepto
+  definicion: Estructura de datos simple con el resultado de un caso de uso. No contiene entidades ni formato de pantalla;
+    la fecha va como fecha, no como texto.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: frontera
+  termino: Frontera
+  alias:
+  - fronteras
+  - boundary
+  - boundaries
+  - frontera arquitectónica
+  categoria: concepto
+  definicion: Línea que separa partes del software que cambian por motivos distintos (el negocio y la base de datos, por ejemplo).
+    Las dependencias de código que la cruzan van en un solo sentido, hacia la parte de más alto nivel.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: frontera-de-entrada
+  termino: Frontera de entrada
+  alias:
+  - input boundary
+  categoria: concepto
+  definicion: Interfaz que declara el caso de uso para que el controlador lo invoque. Es el equivalente de un puerto de entrada
+    de hexagonal.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: frontera-de-salida
+  termino: Frontera de salida
+  alias:
+  - output boundary
+  - Use Case Output Port
+  - puerto de salida del caso de uso
+  categoria: concepto
+  definicion: Interfaz que declara el caso de uso para entregar su resultado. La implementa el presentador, en un círculo
+    exterior, de modo que el flujo de control sale hacia fuera mientras la dependencia apunta hacia dentro.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: adaptadores-de-interfaz
+  termino: Adaptadores de interfaz
+  alias:
+  - Interface Adapters
+  - adaptador de interfaz
+  categoria: concepto
+  definicion: Tercer círculo. Convierte datos entre el formato que conviene a los casos de uso y el que conviene a lo exterior
+    (web, base de datos). Aquí viven controladores, presentadores, view models y gateways implementados.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: frameworks-y-drivers
+  termino: Frameworks y drivers
+  alias:
+  - Frameworks and Drivers
+  categoria: concepto
+  definicion: Círculo exterior. Herramientas como el framework web, la base de datos, el servidor o el sistema de mensajería.
+    Casi todo es configuración o código de pegamento; es donde están los detalles.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: controlador
+  termino: Controlador
+  alias:
+  - controladores
+  - controller
+  categoria: concepto
+  definicion: Adaptador que recibe la entrada de un framework (una petición HTTP, un mensaje), la convierte en un modelo de
+    petición y llama a la frontera de entrada del caso de uso. No decide nada de negocio.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: presentador
+  termino: Presentador
+  alias:
+  - presentadores
+  - presenter
+  - presenters
+  categoria: tecnica
+  definicion: Adaptador que implementa la frontera de salida. Recibe el modelo de respuesta y lo convierte en un view model
+    con todo listo para mostrar (textos, fechas formateadas, código de estado). Es la parte que se puede probar de la pareja
+    presentador y vista.
+  referencia: https://martinfowler.com/bliki/HumbleObject.html
+- id: view-model
+  termino: View model
+  alias:
+  - view models
+  - modelo de vista
+  - modelos de vista
+  categoria: concepto
+  definicion: Estructura de datos que prepara el presentador para la vista, con valores ya formateados como texto. La vista
+    solo lo copia en la pantalla o en el JSON, sin decidir nada.
+  referencia: https://martinfowler.com/bliki/HumbleObject.html
+- id: gateway
+  termino: Gateway
+  alias:
+  - gateways
+  - interfaz de acceso a datos
+  categoria: tecnica
+  definicion: Interfaz que declara el caso de uso para leer o guardar datos (buscar un socio, guardar un préstamo). La implementa
+    un adaptador de base de datos en un círculo exterior. Equivale a un puerto de salida de hexagonal.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: humble-object
+  termino: Humble Object
+  alias:
+  - objeto humilde
+  - objetos humildes
+  categoria: tecnica
+  definicion: Patrón de pruebas que separa un comportamiento difícil de probar (pintar una pantalla, hablar con la base de
+    datos) en un objeto mínimo, sin lógica, y deja la lógica en otro objeto fácil de probar. Lo describe Gerard Meszaros;
+    el nombre viene del «humble dialog» de Michael Feathers.
+  usar_cuando: Una parte del código depende de algo lento o difícil de controlar en una prueba (interfaz, red, base de datos).
+  no_usar_cuando: La parte difícil ya es trivial o la lógica es tan poca que separarla solo añade una clase; entonces basta
+    una prueba de integración.
+  referencia: https://martinfowler.com/bliki/HumbleObject.html
+- id: frontera-parcial
+  termino: Frontera parcial
+  alias:
+  - fronteras parciales
+  categoria: tecnica
+  definicion: Frontera que se prepara sin pagar su coste completo. Martin describe tres formas. Saltarse el último paso (componentes
+    separados que se compilan y despliegan juntos), una frontera en una dimensión (una interfaz Strategy) y una fachada.
+  usar_cuando: Se intuye que una frontera hará falta, pero hoy no compensa la frontera completa con sus interfaces en los
+    dos sentidos.
+  no_usar_cuando: No hay ninguna señal de que la frontera vaya a hacer falta; preparar fronteras por si acaso es sobreingeniería.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: inversion-de-dependencias
+  termino: Inversión de dependencias
+  alias:
+  - principio de inversión de dependencias
+  - DIP
+  - Dependency Inversion Principle
+  categoria: concepto
+  definicion: Principio SOLID por el que el código de alto nivel no depende del de bajo nivel, sino que los dos dependen de
+    una abstracción que pertenece al de alto nivel. Es lo que permite que el flujo de control salga hacia fuera mientras la
+    dependencia apunta hacia dentro.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: flujo-de-control
+  termino: Flujo de control
+  alias:
+  - flujos de control
+  categoria: concepto
+  definicion: Orden en que se ejecuta el código en tiempo de ejecución (quién llama a quién). En Clean Architecture va del
+    controlador al caso de uso y de este al presentador, mientras que las dependencias del código fuente apuntan siempre hacia
+    dentro.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: politica
+  termino: Política
+  alias:
+  - políticas
+  - policy
+  categoria: concepto
+  definicion: En el libro de Martin, cada regla o procedimiento que transforma entradas en salidas. Un programa es un conjunto
+    de políticas, y la arquitectura las agrupa según cambien por los mismos motivos y al mismo ritmo.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: nivel-de-una-politica
+  termino: Nivel de una política
+  alias:
+  - alto nivel
+  - bajo nivel
+  categoria: concepto
+  definicion: Distancia de una política a las entradas y salidas del sistema. Cuanto más lejos de la entrada y la salida,
+    más alto es su nivel. Las dependencias de código deben ir de las políticas de bajo nivel a las de alto nivel.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: detalle
+  termino: Detalle según Martin
+  categoria: concepto
+  definicion: Lo que las reglas de negocio no necesitan conocer para funcionar. La base de datos, la web, el framework y los
+    dispositivos. Martin defiende tratarlos como plugins de las reglas de negocio y retrasar las decisiones sobre ellos.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: arquitectura-de-plugins
+  termino: Arquitectura de plugins
+  alias:
+  - plugin
+  - plugins
+  categoria: concepto
+  definicion: Forma de ver el sistema en la que el núcleo de negocio no conoce sus extensiones y estas se enchufan a él implementando
+    sus interfaces. En Clean Architecture la web, la base de datos y hasta el main son plugins del núcleo.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: componente-main
+  termino: Componente Main
+  alias:
+  - componente principal
+  - Main
+  categoria: concepto
+  definicion: El componente más sucio y de más bajo nivel. Crea las fábricas, las estrategias y los adaptadores, los conecta
+    y entrega el control al núcleo. En Spring Boot equivale a la clase de la aplicación y a las clases de configuración.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: componente
+  termino: Componente
+  alias:
+  - componentes
+  categoria: concepto
+  definicion: Unidad de despliegue, la más pequeña que se puede publicar como parte de un sistema; en Java, un fichero JAR.
+    Los principios de componentes de Martin deciden qué clases van juntas y cómo dependen los componentes entre sí.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: rep
+  termino: Principio de equivalencia entre reutilización y publicación
+  alias:
+  - REP
+  - Reuse/Release Equivalence Principle
+  categoria: concepto
+  definicion: Lo que se reutiliza es lo que se publica. Un componente que otros reutilizan necesita versiones numeradas y
+    notas de cambios, y sus clases deben tener un tema común que tenga sentido publicar junto.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: ccp
+  termino: Principio de cierre común
+  alias:
+  - CCP
+  - Common Closure Principle
+  categoria: concepto
+  definicion: Agrupar en un componente las clases que cambian por los mismos motivos y al mismo tiempo, y separar las que
+    cambian por motivos distintos. Es la responsabilidad única aplicada a componentes.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: crp
+  termino: Principio de reutilización común
+  alias:
+  - CRP
+  - Common Reuse Principle
+  categoria: concepto
+  definicion: No obligar a quien usa un componente a depender de clases que no necesita. Las clases que se usan juntas van
+    juntas; las demás, a otro componente. Es la segregación de interfaces aplicada a componentes.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: adp
+  termino: Principio de dependencias acíclicas
+  alias:
+  - ADP
+  - Acyclic Dependencies Principle
+  categoria: concepto
+  definicion: El grafo de dependencias entre componentes no debe tener ciclos. Un ciclo se rompe con inversión de dependencias
+    (una interfaz en el componente adecuado) o sacando lo común a un componente nuevo.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: sdp
+  termino: Principio de dependencias estables
+  alias:
+  - SDP
+  - Stable Dependencies Principle
+  categoria: concepto
+  definicion: Depender en la dirección de la estabilidad. Un componente debe depender de componentes más estables que él,
+    es decir, con menor inestabilidad I.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: sap
+  termino: Principio de abstracciones estables
+  alias:
+  - SAP
+  - Stable Abstractions Principle
+  categoria: concepto
+  definicion: Un componente debe ser tan abstracto como estable. Los componentes estables, de los que dependen muchos, deben
+    estar hechos sobre todo de interfaces y clases abstractas para poder extenderse sin cambiarlos.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: fan-in
+  termino: Fan-in
+  alias:
+  - dependencias entrantes
+  - acoplamiento aferente
+  - Ca
+  categoria: metrica
+  definicion: Número de clases de fuera de un componente que dependen de alguna clase de dentro.
+  referencia: https://en.wikipedia.org/wiki/Software_package_metrics
+- id: fan-out
+  termino: Fan-out
+  alias:
+  - dependencias salientes
+  - acoplamiento eferente
+  - Ce
+  categoria: metrica
+  definicion: Número de clases de dentro de un componente que dependen de alguna clase de fuera.
+  referencia: https://en.wikipedia.org/wiki/Software_package_metrics
+- id: inestabilidad
+  termino: Inestabilidad
+  alias:
+  - inestabilidad I
+  - estabilidad
+  categoria: metrica
+  definicion: I = Fan-out / (Fan-in + Fan-out), entre 0 y 1. Con I = 0 el componente es máximamente estable (muchos dependen
+    de él y él de nadie); con I = 1, máximamente inestable.
+  referencia: https://en.wikipedia.org/wiki/Software_package_metrics
+- id: abstraccion
+  termino: Grado de abstracción
+  alias:
+  - abstracción A
+  categoria: metrica
+  definicion: A = Na / Nc, el número de clases abstractas e interfaces dividido entre el total de clases del componente. Va
+    de 0 (todo concreto) a 1 (todo abstracto).
+  referencia: https://en.wikipedia.org/wiki/Software_package_metrics
+- id: secuencia-principal
+  termino: Secuencia principal
+  alias:
+  - main sequence
+  categoria: concepto
+  definicion: Recta que une los puntos (A = 1, I = 0) y (A = 0, I = 1) en el gráfico de abstracción frente a inestabilidad.
+    Los componentes sobre ella son tan abstractos como estables.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: distancia
+  termino: Distancia a la secuencia principal
+  alias:
+  - distancia D
+  categoria: metrica
+  definicion: D = |A + I − 1|, entre 0 y 1. Con D = 0 el componente está sobre la secuencia principal; cuanto más se acerque
+    a 1, más cerca está de una de las dos zonas de exclusión.
+  referencia: https://en.wikipedia.org/wiki/Software_package_metrics
+- id: zona-de-dolor
+  termino: Zona de dolor
+  alias:
+  - Zone of Pain
+  categoria: concepto
+  definicion: Región cercana a (A = 0, I = 0), con componentes concretos y estables. Muchos dependen de ellos y no se pueden
+    extender sin cambiarlos. Solo duele si el componente es volátil; una biblioteca concreta que casi nunca cambia puede vivir
+    ahí sin problema.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: zona-de-inutilidad
+  termino: Zona de inutilidad
+  alias:
+  - Zone of Uselessness
+  categoria: concepto
+  definicion: Región cercana a (A = 1, I = 1), con componentes muy abstractos de los que nadie depende. Suelen ser interfaces
+    o clases abstractas que se quedaron sin usar.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: screaming-architecture
+  termino: Screaming Architecture
+  alias:
+  - arquitectura que grita
+  categoria: concepto
+  definicion: Idea de Martin (2011) de que la estructura de primer nivel de un proyecto debe decir de qué trata el sistema
+    (préstamos, socios, catálogo) y no con qué framework está hecho.
+  referencia: https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html
+- id: paquete-por-capas
+  termino: Paquete por capas
+  alias:
+  - package by layer
+  - por capas
+  categoria: tecnica
+  definicion: Organizar los paquetes por papel técnico (web, servicio, repositorio). Es sencillo para empezar, pero no dice
+    de qué trata el sistema y permite saltarse capas.
+  usar_cuando: La aplicación es pequeña y tiene pocas funcionalidades.
+  no_usar_cuando: Crece el número de funcionalidades o de equipos; entonces conviene organizar por funcionalidad o por componente.
+  referencia: https://simonbrown.je/modular-monolith/
+- id: paquete-por-funcionalidad
+  termino: Paquete por funcionalidad
+  alias:
+  - package by feature
+  - por funcionalidad
+  categoria: tecnica
+  definicion: Organizar los paquetes por concepto de negocio (préstamos, socios), con todas las clases de esa funcionalidad
+    juntas. Muestra el dominio y concentra los cambios.
+  usar_cuando: Se quiere que la estructura grite el dominio y que un cambio de negocio toque un solo paquete.
+  no_usar_cuando: Dentro de cada funcionalidad hay que separar reglas de negocio e infraestructura con fronteras comprobables;
+    entonces se combina con círculos o puertos dentro de cada paquete.
+  referencia: https://simonbrown.je/modular-monolith/
+- id: paquete-por-componente
+  termino: Paquete por componente
+  alias:
+  - package by component
+  - por componente
+  categoria: tecnica
+  definicion: Propuesta de Simon Brown que agrupa la lógica de negocio y la persistencia de un componente de grano grueso
+    en un paquete, con una sola interfaz pública. El resto de clases no son públicas, así que el compilador impide saltarse
+    la frontera.
+  usar_cuando: Se quiere que el compilador haga cumplir las fronteras en Java sin módulos ni herramientas externas.
+  no_usar_cuando: El componente crece tanto que un solo paquete con todo junto se vuelve difícil de leer; entonces se divide
+    en subcomponentes o se usan módulos.
+  referencia: https://simonbrown.je/modular-monolith/
+- id: porcion-vertical
+  termino: Arquitectura de porciones verticales
+  alias:
+  - Vertical Slice Architecture
+  - vertical slices
+  - vertical slice
+  - porciones verticales
+  - porción vertical
+  categoria: tecnica
+  definicion: Propuesta de Jimmy Bogard (2018) que organiza el código por petición (una porción por caso), desde la entrada
+    hasta los datos, con poco acoplamiento entre porciones y mucho dentro de cada una. Cada porción elige su propio diseño.
+  usar_cuando: Las peticiones son muy distintas entre sí y el equipo sabe refactorizar cuando una porción crece.
+  no_usar_cuando: Muchas peticiones comparten reglas de negocio ricas que hay que proteger en un único modelo; entonces conviene
+    un núcleo de entidades común.
+  referencia: https://www.jimmybogard.com/vertical-slice-architecture/
+- id: dto
+  termino: DTO
+  alias:
+  - DTOs
+  - Data Transfer Object
+  - objeto de transferencia de datos
+  categoria: tecnica
+  definicion: Objeto que solo lleva datos entre dos partes del sistema, sin comportamiento. En Clean Architecture, los datos
+    que cruzan una frontera son estructuras simples de este tipo, no entidades ni filas de la base de datos.
+  referencia: https://martinfowler.com/eaaCatalog/dataTransferObject.html
+- id: estrategia-de-mapeo
+  termino: Estrategia de mapeo
+  alias:
+  - estrategias de mapeo
+  - mapeo entre fronteras
+  categoria: tecnica
+  definicion: Decisión sobre cuántos modelos hay a cada lado de una frontera y quién convierte entre ellos. Tom Hombergs distingue
+    sin mapeo, mapeo en los dos sentidos, mapeo completo y mapeo en un sentido.
+  usar_cuando: Hay que decidir conscientemente cuánto mapeo pagar en cada caso de uso, en vez de aplicar el máximo en todas
+    partes.
+  referencia: https://leanpub.com/get-your-hands-dirty-on-clean-architecture
+- id: archunit
+  termino: ArchUnit
+  categoria: tecnica
+  definicion: Biblioteca de Java que comprueba reglas de arquitectura (dependencias entre paquetes, capas, ciclos) como pruebas
+    de JUnit, analizando el bytecode.
+  usar_cuando: Se quiere que la regla de dependencias falle en la CI y no dependa de la revisión de código.
+  no_usar_cuando: El proyecto no está en la JVM; en Python, por ejemplo, import-linter hace un papel parecido.
+  referencia: https://www.archunit.org/userguide/html/000_Index.html
+- id: arquitectura-hexagonal
+  termino: Arquitectura hexagonal
+  alias:
+  - hexagonal
+  - puertos y adaptadores
+  categoria: tecnica
+  definicion: Estilo de Alistair Cockburn que separa la aplicación de su entorno con puertos (interfaces de la aplicación)
+    y adaptadores (traducciones a cada tecnología). Clean Architecture la reconoce como una de sus fuentes; tiene su propio
+    tema.
+  referencia: https://alistair.cockburn.us/hexagonal-architecture/
+- id: arquitectura-cebolla
+  termino: Arquitectura cebolla
+  alias:
+  - Onion Architecture
+  categoria: tecnica
+  definicion: Estilo de Jeffrey Palermo (2008) con el modelo de dominio en el centro y el acoplamiento siempre hacia el centro.
+    Otra de las fuentes que cita Martin.
+  referencia: https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/

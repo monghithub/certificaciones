@@ -1038,3 +1038,13 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Riesgo aceptado:** un contenedor de la red `proxy` que llame directamente a la consola podría inventarse la cabecera; en atlas todos son del responsable.
 - **Para estudiantes:** el *middleware* `auth-admins` solo deja pasar la lista de correos de administradores. Para dar acceso a otros, hay que añadir sus correos a esa lista o crear un *middleware* propio.
 - **Configurado en atlas** (PR #85): `ACCESO_CABECERA_EMAIL=X-Auth-Request-Email` en `.env` (copia previa en `.env.antes-acceso-correo`) y el correo del responsable en su usuario. La copia del repositorio en atlas estaba en la #73 y se actualizó con `git pull --ff-only`, porque su `compose.yaml` no pasaba la variable. Comprobado: con el correo se entra; sin él o con uno desconocido, a la página de acceso.
+
+### 2026-12-05 · Informática Básica: lote 13 de la biblioteca
+
+- **Qué se pidió:** «en informatica basica se te ocurre mas contenido interesante? clean arquitectura? clean code?». El responsable eligió los cuatro temas propuestos y pidió hacerlos en paralelo.
+- **Qué se hizo:** los temas se escribieron en la biblioteca (`conocimiento`, rama `temas/lote-13`, PR monghithub/conocimiento#23), con un agente por tema, y se importaron aquí. Módulos nuevos: 42 Programación funcional, 43 Clean Architecture y 44 Infraestructura como código. El 34 gana tres lecciones. Los cuatro temas quedan pendientes de revisión independiente en la biblioteca.
+- **Dos fallos del importador, corregidos antes de importar:**
+  - Numeraba las preguntas por posición, así que una lección nueva en un tema ya importado movía los ids de sus «completar», y los intentos guardados habrían apuntado a otras preguntas. Ahora cada pregunta conserva su id por su enunciado y su código. Comprobado: los 1 694 ids anteriores siguen en la misma pregunta.
+  - Daba por repetidas las preguntas con un enunciado genérico y distinto código («¿Qué imprime este código de Python?»), y habría descartado 13 de programación funcional. El validador tenía el mismo criterio y se alinea. Se recuperan también dos preguntas antiguas que se descartaban.
+- **También:** tres cambios del módulo 36 hechos aquí a mano se llevaron a la biblioteca; si no, la importación los habría deshecho.
+- **Pendiente:** fusionar las dos PR (la de la biblioteca y esta) y desplegar, con la confirmación del responsable; revisión independiente de los cuatro temas.
