@@ -162,3 +162,35 @@ def test_cada_tema_conserva_su_glosario(tmp_path, monkeypatch):
     assert datos_hex["diagramas"]["0"]["A"]["texto"].startswith("Interfaz")
     ids, datos_vm = leccion("vm")  # del requisito (redes) hereda el término «Puerto», pero no el alias «anfitrión»
     assert ids == {"kvm", "puerto"} and datos_vm["conceptos"]["puerto"]["texto"].startswith("Número")
+
+
+def _mc(enunciado: str, ident: str) -> dict:
+    return {**EJERCICIOS[0], "id": ident, "enunciado": enunciado}
+
+
+def test_conserva_los_ids_al_anadir_y_retirar_ejercicios(tmp_path, monkeypatch):
+    """Los intentos guardan los ids: una lección nueva o un ejercicio retirado no deben mover los demás."""
+    temas = tmp_path / "temas"
+    _tema(temas)
+    lecciones = temas / "principios-solid" / "lecciones"
+    uno = lecciones / "01-responsabilidad-unica" / "ejercicios.yaml"
+    uno.write_text(yaml.safe_dump([_mc("Pregunta A", "L01-001"), _mc("Pregunta B", "L01-002")], allow_unicode=True),
+                   encoding="utf8")
+    destino = tmp_path / "cursos" / "informatica-basica"
+    monkeypatch.setattr(sys, "argv", ["x", str(temas), "--destino", str(destino)])
+
+    def ids():
+        modulo = next(d for d in (destino / "modulos").iterdir() if d.name.endswith("principios-solid"))
+        return {p["enunciado"]: p["id"] for p in yaml.safe_load((modulo / "repaso.yaml").read_text(encoding="utf8"))}
+
+    assert ic.main() == 0
+    antes = ids()
+    assert sorted(antes.values()) == [antes["Pregunta A"][:-3] + "001", antes["Pregunta A"][:-3] + "002"]
+    # Se retira A y una lección anterior en el orden gana una pregunta nueva: B conserva su id y C toma el siguiente libre.
+    uno.write_text(yaml.safe_dump([_mc("Pregunta B", "L01-001")], allow_unicode=True), encoding="utf8")
+    (lecciones / "02-abierto-cerrado" / "ejercicios.yaml").write_text(
+        yaml.safe_dump([_mc("Pregunta C", "L02-001")], allow_unicode=True), encoding="utf8")
+    assert ic.main() == 0
+    despues = ids()
+    assert despues["Pregunta B"] == antes["Pregunta B"]
+    assert despues["Pregunta C"].endswith("003") and "Pregunta A" not in despues
