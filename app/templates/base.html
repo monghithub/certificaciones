@@ -13,6 +13,8 @@
 <script src="{{ static('mermaid.min.js') }}" defer></script>
 <script src="{{ static('app.js') }}" defer></script>
 </head>
+{# Pregunta de la página, si la hay (página de una pregunta de test o de una duda): se adjunta a la incidencia. #}
+{% set pid_incidencia = (p.id if p is defined and p is mapping and p.id is defined else (pid if pid is defined and pid is string else '')) %}
 <body hx-boost="true" hx-headers='{"X-CSRF-Token": "{{ csrf }}"}' class="bg-base-100 text-base-content">
 
 <!-- Layout con Sidebar -->
@@ -91,6 +93,14 @@
       {% endif %}
       {% endif %}
 
+      {% if user %}
+      <div class="divider my-2"></div>
+      <a href="/incidencias" class="btn btn-ghost btn-block justify-start gap-2 {% if request.path == '/incidencias' %}btn-active{% endif %}">
+        <span class="w-5 text-center" aria-hidden="true">🚩</span>
+        <span>Mis incidencias</span>
+      </a>
+      {% endif %}
+
       {% if user.rol == 'admin' %}
       <div class="divider my-2"></div>
       <div class="text-xs font-semibold text-base-content/60 px-2 py-1">ADMINISTRACIÓN</div>
@@ -103,6 +113,10 @@
       <a href="/admin/cursos" class="btn btn-ghost btn-block justify-start gap-2">
         <span class="w-5 text-center" aria-hidden="true">📚</span>
         <span>Cursos</span>
+      </a>
+      <a href="/admin/incidencias" class="btn btn-ghost btn-block justify-start gap-2">
+        <span class="w-5 text-center" aria-hidden="true">🚩</span>
+        <span>Incidencias</span>
       </a>
       {% if consultas %}
       <a href="/admin/dudas" class="btn btn-ghost btn-block justify-start gap-2">
@@ -136,6 +150,14 @@
         <button type="button" class="btn btn-ghost btn-circle btn-sm" data-alternar-tema aria-label="Cambiar tema" title="Cambiar tema">
           <span class="text-lg" aria-hidden="true">◐</span><span class="sr-only" data-tema-etiqueta>Claro</span>
         </button>
+
+        {% if user %}
+        <!-- Comunicar un error de esta página (con JavaScript se abre en un modal) -->
+        <a href="/incidencias/nueva?url={{ request.url.path|urlencode }}{% if pid_incidencia %}&amp;pregunta={{ pid_incidencia|urlencode }}{% endif %}" data-reportar hx-boost="false"
+           class="btn btn-ghost btn-circle btn-sm" aria-label="Comunicar un error en esta página" title="Comunicar un error en esta página">
+          <span class="text-lg" aria-hidden="true">🚩</span>
+        </a>
+        {% endif %}
 
         <!-- Dropdown usuario -->
         {% if user %}
@@ -196,6 +218,19 @@
     </section>
   </div>
 </dialog>
+
+{% if user %}
+<!-- Modal para comunicar una incidencia -->
+<dialog id="modal-incidencia" aria-labelledby="mi-titulo" class="modal-concepto">
+  <div class="mc-cuerpo">
+    <header class="mc-cab">
+      <div class="mc-cab-texto"><h2 id="mi-titulo" tabindex="-1">🚩 Comunicar un error</h2></div>
+      <button type="button" class="mc-cerrar" data-inc-cerrar aria-label="Cerrar">✕</button>
+    </header>
+    {% with url_origen=request.url.path, pregunta=pid_incidencia, tipos=tipos_incidencia %}{% include "_incidencia_form.html" %}{% endwith %}
+  </div>
+</dialog>
+{% endif %}
 
 </body>
 </html>

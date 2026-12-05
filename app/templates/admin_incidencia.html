@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block titulo %}Incidencia #{{ inc.id }}{% endblock %}
+{% block contenido %}
+<p class="suave"><a href="/admin/incidencias">Incidencias</a> › #{{ inc.id }}</p>
+<h1>Incidencia #{{ inc.id }} <span class="etiqueta incidencia-estado {{ inc.estado }}">{{ estados.get(inc.estado, inc.estado) }}</span></h1>
+<dl class="incidencia-datos">
+  <dt>Qué pasa</dt><dd>{{ tipos.get(inc.tipo, inc.tipo) }}</dd>
+  <dt>Usuario</dt><dd>{{ autor.username if autor else '(usuario borrado)' }}</dd>
+  <dt>Creada (UTC)</dt><dd>{{ inc.creada|fecha }}{% if inc.actualizada != inc.creada %} · actualizada {{ inc.actualizada|fecha }}{% endif %}</dd>
+  <dt>Página</dt><dd><a href="{{ inc.url }}">{{ inc.titulo or inc.url }}</a> <code>{{ inc.url }}</code></dd>
+  {% if inc.pregunta_id %}<dt>Pregunta</dt><dd><code>{{ inc.pregunta_id }}</code></dd>{% endif %}
+  {% for f in ficheros %}<dt>Fichero</dt><dd><code>{{ f }}</code></dd>{% endfor %}
+  {% if biblioteca %}<dt>Origen</dt><dd>Biblioteca de conocimiento, <code>{{ biblioteca }}</code>: se corrige allí y se reimporta.</dd>{% endif %}
+</dl>
+{% if inc.cita %}<blockquote class="incidencia-cita">{{ inc.cita }}</blockquote>{% endif %}
+<div class="card"><p style="white-space:pre-wrap">{{ inc.texto }}</p></div>
+<h2>Cerrar o cambiar de estado</h2>
+<form method="post" action="/admin/incidencias/{{ inc.id }}" class="incidencia-form">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Estado <select name="estado">{% for k, v in estados.items() %}<option value="{{ k }}"{% if inc.estado == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+  <label>Nota para el usuario <span class="suave">(qué se ha hecho o por qué no procede)</span>
+    <textarea name="nota" rows="4" maxlength="2000">{{ inc.nota or '' }}</textarea></label>
+  <div class="incidencia-botones"><button type="submit">Guardar</button></div>
+</form>
+{% endblock %}

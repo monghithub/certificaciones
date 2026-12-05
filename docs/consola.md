@@ -69,7 +69,7 @@ Si delante de la consola hay un proxy que identifica a quien entra, como oauth2-
 
 ## Qué se guarda
 
-Usuarios (nombre de usuario, nombre, rol, hash argon2 de la contraseña, fecha de alta y último acceso), sus matrículas por curso, secciones leídas y completadas por curso, cada intento de test con sus respuestas y, si está activado «Preguntar a Claude», las conversaciones con Claude (dudas, respuestas e identificador de la sesión de Claude Code). No se guardan contraseñas en claro ni se registran en logs. El administrador puede ver el progreso y las estadísticas de todos los usuarios.
+Usuarios (nombre de usuario, nombre, rol, hash argon2 de la contraseña, fecha de alta y último acceso), sus matrículas por curso, secciones leídas y completadas por curso, cada intento de test con sus respuestas y, si está activado «Preguntar a Claude», las conversaciones con Claude (dudas, respuestas e identificador de la sesión de Claude Code) y las incidencias que comunica cada usuario (página, pregunta, texto seleccionado y lo que cuenta; se conservan si se borra el usuario, sin autor). No se guardan contraseñas en claro ni se registran en logs. El administrador puede ver el progreso y las estadísticas de todos los usuarios.
 
 ## Seguridad
 
@@ -165,6 +165,14 @@ cd $CONSULTAS_DIR && env -i HOME=… PATH=… LANG=… USER=… XDG_RUNTIME_DIR=
 - **Contenido que lee Claude:** podría contener instrucciones (por ejemplo, en los libros). Se mitiga con herramientas solo de lectura limitadas a las carpetas del curso y de los libros, web solo de la documentación de AWS, rutas sensibles denegadas, entorno mínimo y la respuesta mostrada como Markdown sin HTML ni imágenes.
 - **El token:** se trata como `SECRET_KEY` (en el `.env` de la consola y en `~/.config/consultas-claude.env` con permisos 600, nunca en Git). La API no acepta peticiones que lleguen por el proxy.
 - **Respuestas incorrectas:** se pide la URL oficial que respalda la respuesta y el panel recuerda que prevalece la documentación.
+
+## Incidencias
+
+Cada página tiene un botón 🚩 en la cabecera para comunicar un error. Abre un formulario (en un modal; sin JavaScript, en `/incidencias/nueva`) que guarda la página con su ancla, la pregunta si es la página de una pregunta, el texto que el usuario tenía seleccionado al pulsar 🚩, el tipo de error y lo que cuenta. Hasta 20 por usuario cada 24 horas.
+
+- **Mis incidencias** (`/incidencias`, en el menú): las del usuario, con su estado (Abierta, En revisión, Resuelta, Descartada) y la nota con que se cerraron.
+- **Administración → Incidencias** (`/admin/incidencias`): todas, filtradas por estado y curso. La ficha indica en qué fichero del repositorio está, probablemente, lo señalado y, si el módulo viene de la biblioteca de conocimiento, el tema de origen. Desde ahí se cambia el estado y se escribe la nota.
+- **Desde un terminal**, para que una sesión de Claude las recoja: `python -m app.incidencias listar|ver|tomar|resolver|descartar|reabrir` dentro del contenedor. El procedimiento completo está en el skill del repositorio `.claude/skills/incidencias/SKILL.md` (`/incidencias`).
 
 ## Mapa de servicios
 

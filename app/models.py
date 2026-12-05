@@ -1,4 +1,4 @@
-"""Modelo de datos: usuarios, progreso de lectura, intentos de cuestionario y consultas a Claude."""
+"""Modelo de datos: usuarios, progreso de lectura, intentos de cuestionario, consultas a Claude e incidencias."""
 from datetime import datetime, timezone
 
 from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
@@ -133,3 +133,27 @@ class ConsultaOlvido(Base):
     texto: Mapped[str] = mapped_column(Text)  # primer mensaje del usuario, el que se guarda en la caché
     sesion_claude: Mapped[str | None] = mapped_column(String(64), nullable=True)
     creado: Mapped[datetime] = mapped_column(DateTime, default=ahora)
+
+
+TIPOS_INCIDENCIA = {"error": "Dato o explicación incorrecta", "pregunta": "Pregunta o respuesta incorrecta",
+                    "confuso": "Se entiende mal", "enlace": "Enlace o diagrama roto", "otro": "Otra cosa"}
+ESTADOS_INCIDENCIA = {"abierta": "Abierta", "en_curso": "En revisión", "resuelta": "Resuelta", "descartada": "Descartada"}
+
+
+class Incidencia(Base):
+    """Error del contenido o de la consola que comunica un usuario desde la página donde lo ve. La revisa un
+    administrador o una sesión de Claude (`python -m app.incidencias`), que la cierra con una nota que el usuario ve."""
+    __tablename__ = "incidencia"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    usuario_id: Mapped[int | None] = mapped_column(ForeignKey("usuario.id", ondelete="SET NULL"), nullable=True, index=True)
+    curso: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    url: Mapped[str] = mapped_column(String(500))  # ruta de la página, con su ancla
+    titulo: Mapped[str] = mapped_column(String(200), default="")  # título de la página
+    pregunta_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    tipo: Mapped[str] = mapped_column(String(16))
+    texto: Mapped[str] = mapped_column(Text)
+    cita: Mapped[str | None] = mapped_column(Text, nullable=True)  # texto que el usuario tenía seleccionado
+    estado: Mapped[str] = mapped_column(String(16), default="abierta", index=True)
+    nota: Mapped[str | None] = mapped_column(Text, nullable=True)  # respuesta al cerrarla, visible para el usuario
+    creada: Mapped[datetime] = mapped_column(DateTime, default=ahora)
+    actualizada: Mapped[datetime] = mapped_column(DateTime, default=ahora)
