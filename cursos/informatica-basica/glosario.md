@@ -2,10 +2,14 @@
 
 Términos del curso en orden alfabético, con sus variantes en inglés y en español. **Fichero generado** con `python scripts/generar_glosario.py` a partir de `glosario.yaml`: no lo edites a mano; edita el YAML y vuelve a generarlo. Los servicios se ordenan sin los prefijos «Amazon» y «AWS» (Amazon S3 aparece en la S).
 
-Total: 729 términos.
+Total: 751 términos.
 
 ## A
 
+- **Abstract Factory** (fábrica abstracta, fábricas abstractas). *Técnica.* Patrón creacional que define una interfaz con un método de creación por cada producto de una familia; cada implementación crea todos los productos de una misma variante, de modo que el cliente no puede mezclar variantes.
+  - Usar cuando: Dos o más objetos varían juntos y mezclarlos es un error, como la fiscalidad de un país o los componentes de un tema visual.
+  - No usar cuando: Solo varía un producto (basta Factory Method) o las piezas no tienen que ir juntas.
+  - Referencia: <https://refactoring.guru/design-patterns/abstract-factory>
 - **Acción requerida** (acciones requeridas, required actions). *Concepto.* Tarea que el usuario debe completar en su siguiente inicio de sesión, como verificar el correo, actualizar la contraseña o configurar un segundo factor.
   - Referencia: <https://www.keycloak.org/docs/latest/server_admin/index.html>
 - **ACID**. *Concepto.* Las cuatro garantías de una transacción: atomicidad (todo o nada), consistencia (respeta las reglas), aislamiento (las transacciones concurrentes no se pisan) y durabilidad (lo confirmado no se pierde).
@@ -71,6 +75,8 @@ Total: 729 términos.
   - Referencia: <https://git-scm.com/book/en/v2/Git-Internals-Git-Objects>
 - **Árbol de búsqueda equilibrado** (TreeMap, árbol rojo-negro). *Concepto.* Árbol que mantiene las claves ordenadas y su altura en O(log n), de modo que buscar, insertar y borrar cuestan O(log n) y permite consultas por orden y rango.
   - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeMap.html>
+- **Árbol de sintaxis abstracta** (AST, árbol sintáctico, abstract syntax tree). *Concepto.* Representación en árbol de una frase de un lenguaje, en la que cada nodo es una construcción de la gramática (una comparación, un y lógico) y sus hijos, las partes que combina. Los compiladores e intérpretes trabajan sobre él en lugar de sobre el texto.
+  - Referencia: <https://en.wikipedia.org/wiki/Abstract_syntax_tree>
 - **ArchUnit**. *Técnica.* Biblioteca de Java para escribir pruebas que comprueban reglas de arquitectura, como dependencias entre paquetes o capas.
   - Referencia: <https://www.archunit.org/userguide/html/000_Index.html>
 - **Argo CD** (Application, selfHeal, prune). *Técnica.* Herramienta de GitOps para Kubernetes que compara los manifiestos de un repositorio con el clúster y los sincroniza.
@@ -142,6 +148,10 @@ Total: 729 términos.
   - Referencia: <https://en.wikipedia.org/wiki/Optimistic_concurrency_control>
 - **BM25**. *Técnica.* Función clásica de puntuación de la búsqueda por palabras que tiene en cuenta cuántas veces aparece un término y lo raro que es en el conjunto. Acierta con lo literal (nombres exactos, códigos de error).
   - Referencia: <https://github.com/elara-labs/code-context-engine>
+- **Bridge**. *Técnica.* Patrón estructural que separa una abstracción de su implementación en dos jerarquías unidas por composición, para que cada una pueda variar por separado.
+  - Usar cuando: Una clase varía en dos dimensiones independientes y las subclases por combinación se multiplican.
+  - No usar cuando: Solo hay una dimensión que varía; basta con una interfaz y sus implementaciones.
+  - Referencia: <https://refactoring.guru/design-patterns/bridge>
 - **Broker de mensajería** (broker, brokers). *Técnica.* Servidor intermedio que recibe mensajes de los productores, los guarda y los entrega a los consumidores, como Kafka o RabbitMQ.
   - Referencia: <https://kafka.apache.org/41/getting-started/introduction/>
 - **Bucle de eventos** (event loop, asyncio). *Concepto.* Mecanismo de asyncio que ejecuta corrutinas en un solo hilo y cambia de una a otra cuando esperan con await. Una llamada bloqueante lo detiene para todas.
@@ -207,6 +217,10 @@ Total: 729 términos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc5280.html>
 - **cgroups** (grupos de control, control groups). *Concepto.* Función del núcleo Linux que organiza procesos en grupos y limita y mide su uso de recursos (CPU, memoria, E/S). Docker la usa para los límites de los contenedores.
   - Referencia: <https://man7.org/linux/man-pages/man7/cgroups.7.html>
+- **Chain of Responsibility** (cadena de responsabilidad). *Técnica.* Patrón de comportamiento que pasa una petición por una cadena de manejadores; cada uno decide si la atiende, si la pasa al siguiente o si la corta, sin que el emisor sepa quién la atenderá.
+  - Usar cuando: Varias reglas independientes se aplican en secuencia y se quieren añadir, quitar o reordenar (filtros de servlet, SecurityFilterChain, aprobaciones por importe).
+  - No usar cuando: Hay dos o tres casos fijos; un if o un switch se lee mejor.
+  - Referencia: <https://refactoring.guru/design-patterns/chain-of-responsibility>
 - **Chargeback**. *Técnica.* Cargar a cada equipo el coste de su uso en su presupuesto.
   - Referencia: <https://www.finops.org/framework/capabilities/>
 - **Checkov**. *Técnica.* Analizador estático de código abierto (Apache 2.0) que busca configuraciones inseguras en Terraform, Kubernetes, Dockerfile y otros formatos con cientos de reglas, como puertos de administración abiertos a Internet.
@@ -310,6 +324,10 @@ Total: 729 términos.
   - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html>
 - **Composición sobre herencia** (composition over inheritance). *Concepto.* Principio del libro de la GoF que aconseja preferir la composición de objetos a la herencia de clases para reutilizar comportamiento, porque acopla menos y permite cambiar las piezas en tiempo de ejecución.
   - Referencia: <https://en.wikipedia.org/wiki/Composition_over_inheritance>
+- **Composite**. *Técnica.* Patrón estructural que organiza objetos en árbol y hace que las hojas y los compuestos compartan interfaz, para que el cliente los trate igual. El compuesto resuelve cada operación delegando en sus hijos.
+  - Usar cuando: El modelo es jerárquico (cajas dentro de cajas, menús con submenús) y las operaciones tienen sentido en una hoja y en un grupo.
+  - No usar cuando: La estructura es plana o hojas y grupos no comparten operaciones.
+  - Referencia: <https://refactoring.guru/design-patterns/composite>
 - **Compresión con Tree-sitter** (--compress). *Técnica.* Opción de Repomix que analiza el código con Tree-sitter para conservar sus elementos clave (clases, funciones, firmas) y quitar las implementaciones, de modo que se mantiene la estructura con muchos menos tokens.
   - Usar cuando: Interesa la forma del proyecto (módulos, clases, firmas).
   - No usar cuando: Hay que entender la lógica de una función o encontrar sus llamadas, que están en los cuerpos.
@@ -341,6 +359,8 @@ Total: 729 términos.
   - Referencia: <https://www.allthingsdistributed.com/2008/12/eventually_consistent.html>
 - **Construcción multietapa** (multi-stage, multietapa). *Técnica.* Dockerfile con varias instrucciones FROM en el que una etapa compila y otra, más ligera, copia solo el resultado. Reduce el tamaño y la superficie de ataque de la imagen final.
   - Referencia: <https://docs.docker.com/build/building/multi-stage/>
+- **Constructor de copia** (copy constructor, constructores de copia). *Técnica.* Constructor que recibe otro objeto de la misma clase y crea uno equivalente, decidiendo qué copia en profundidad. Effective Java lo recomienda frente a clone(); las colecciones del JDK lo ofrecen, como new ArrayList<>(otra).
+  - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Cloneable.html>
 - **Consulta parametrizada** (prepared statement, parámetros enlazados). *Técnica.* Consulta en la que los valores se envían aparte del texto SQL, con marcadores como ?, de modo que nunca se interpretan como código.
   - Referencia: <https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html>
 - **containerd**. *Técnica.* Gestor del ciclo de vida de contenedores e imágenes que usan Docker y Kubernetes y que delega en un runtime OCI.
@@ -366,6 +386,10 @@ Total: 729 términos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc6265>
 - **Copia defensiva** (copias defensivas, defensive copy). *Técnica.* Copiar una colección mutable al recibirla (o al devolverla) para que quien la pasó no pueda cambiar el objeto después. En un record de Java se hace en el constructor compacto con List.copyOf.
   - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html>
+- **Copia profunda** (deep copy, copias profundas). *Concepto.* Copia de un objeto que duplica también los objetos mutables a los que apunta, de modo que cambiar la copia no afecta al original.
+  - Referencia: <https://en.wikipedia.org/wiki/Object_copying>
+- **Copia superficial** (shallow copy, copias superficiales). *Concepto.* Copia de un objeto que duplica sus campos pero no los objetos a los que apuntan, así que original y copia comparten esos objetos. Es lo que hace Object.clone() en Java.
+  - Referencia: <https://en.wikipedia.org/wiki/Object_copying>
 - **Coreografía** (choreography). *Técnica.* Forma de coordinar una saga en la que cada servicio reacciona a los eventos de los demás, sin un coordinador central.
   - Referencia: <https://microservices.io/patterns/data/saga.html>
 - **Corrutina** (async def, await, corrutinas). *Concepto.* Función declarada con async def que puede suspenderse con await mientras espera, cediendo el control al bucle de eventos.
@@ -440,6 +464,8 @@ Total: 729 términos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc1034.html>
 - **Doble de prueba** (dobles de prueba, mock, mocks, stub, fake, spy). *Técnica.* Objeto que sustituye a una dependencia real en una prueba: dummy, stub, spy, mock o fake, según lo que simule y compruebe.
   - Referencia: <https://martinfowler.com/bliki/TestDouble.html>
+- **Doble despacho** (double dispatch). *Técnica.* Técnica para elegir el método según el tipo real de dos objetos en lenguajes que solo despachan por el receptor, como Java: una primera llamada virtual resuelve el tipo del primero y este llama al segundo pasándose a sí mismo (this), lo que fija la sobrecarga. Es el mecanismo de Visitor.
+  - Referencia: <https://en.wikipedia.org/wiki/Double_dispatch>
 - **Doble escritura** (dual write). *Concepto.* Escribir en la base de datos y publicar en el broker como dos operaciones separadas: si una falla, quedan incoherentes.
   - Referencia: <https://microservices.io/patterns/data/transactional-outbox.html>
 - **Docker Compose** (Compose, compose.yaml). *Técnica.* Herramienta para definir y ejecutar aplicaciones de varios contenedores con un fichero YAML (servicios, redes y volúmenes) y un solo comando.
@@ -493,10 +519,14 @@ Total: 729 términos.
   - Referencia: <https://genai.owasp.org/top-10-for-llm-applications-2026/>
 - **Error de serialización** (serialization failure, could not serialize access). *Concepto.* Error que PostgreSQL devuelve en REPEATABLE READ o SERIALIZABLE cuando confirmar la transacción violaría el aislamiento. La aplicación debe repetir la transacción.
   - Referencia: <https://www.postgresql.org/docs/current/transaction-iso.html>
-- **Estado de Terraform** (fichero de estado, terraform.tfstate, state). *Concepto.* Registro (terraform.tfstate) que relaciona cada recurso de la configuración con el objeto real que representa, con sus atributos. Terraform lo necesita para saber qué gestiona y calcular el plan. Contiene los valores en claro, incluidos los secretos.
+- **Estado de Terraform** (fichero de estado, terraform.tfstate). *Concepto.* Registro (terraform.tfstate) que relaciona cada recurso de la configuración con el objeto real que representa, con sus atributos. Terraform lo necesita para saber qué gestiona y calcular el plan. Contiene los valores en claro, incluidos los secretos.
   - Referencia: <https://developer.hashicorp.com/terraform/language/state>
 - **Estado deseado** (bucle de control, reconciliación). *Concepto.* Modelo de Kubernetes en el que se declara cómo debe estar el sistema y unos controladores comparan continuamente el estado real con el deseado y actúan para acercarlos.
   - Referencia: <https://kubernetes.io/docs/concepts/architecture/controller/>
+- **Estado extrínseco**. *Concepto.* En Flyweight, la parte del estado que cambia de un objeto a otro (por ejemplo, la posición). Se guarda fuera del objeto compartido y se le pasa cuando hace falta.
+  - Referencia: <https://refactoring.guru/design-patterns/flyweight>
+- **Estado intrínseco**. *Concepto.* En Flyweight, la parte del estado que es común a muchos objetos y no cambia. Se guarda en el objeto compartido, que por eso debe ser inmutable.
+  - Referencia: <https://refactoring.guru/design-patterns/flyweight>
 - **Estampida** (cache stampede, thundering herd). *Concepto.* Muchas peticiones encuentran a la vez una clave caducada y van todas al origen, que se satura justo cuando la caché debía protegerlo.
   - Referencia: <https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/>
 - **Estilo de arquitectura** (architectural style). *Concepto.* Conjunto de reglas sobre cómo se reparten las responsabilidades de un sistema y en qué dirección pueden ir sus dependencias, con unas ventajas y unos costes conocidos.
@@ -601,6 +631,10 @@ Total: 729 términos.
 - **Flujo implícito** (implicit grant, implicit). *Técnica.* Flujo antiguo en el que el token se devolvía directamente en la URL de redirección. El RFC 9700 indica que los clientes no deberían usarlo; se sustituye por el flujo de código con PKCE.
   - No usar cuando: En aplicaciones nuevas, nunca.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9700>
+- **Flyweight** (flyweights). *Técnica.* Patrón estructural que ahorra memoria compartiendo, entre muchos objetos parecidos, el estado común e inmutable (estado intrínseco) y dejando fuera lo que cambia en cada uno (estado extrínseco). Una fábrica con caché entrega los objetos compartidos.
+  - Usar cuando: Hay muchísimos objetos que repiten los mismos datos y la memoria es un problema medido.
+  - No usar cuando: Hay pocos objetos o casi todo su estado es distinto.
+  - Referencia: <https://refactoring.guru/design-patterns/flyweight>
 - **FOCUS**. *Concepto.* Especificación abierta que normaliza los datos de coste y uso de distintos proveedores de nube, IA y software como servicio.
   - Referencia: <https://focus.finops.org/>
 - **Formateador** (formateadores, formatter). *Técnica.* Herramienta que reescribe el código con un estilo fijo (espacios, saltos de línea, comillas) sin cambiar su comportamiento. ruff format y Black son formateadores de Python.
@@ -656,6 +690,8 @@ Total: 729 términos.
   - Referencia: <https://peps.python.org/pep-0255/>
 - **Generador aleatorio criptográfico** (CSPRNG, secrets). *Técnica.* Generador de números aleatorios cuyas salidas no se pueden predecir. En Python es el módulo secrets; el módulo random no sirve para seguridad.
   - Referencia: <https://docs.python.org/3/library/secrets.html>
+- **Generador de analizadores** (generadores de analizadores, parser generator). *Técnica.* Herramienta que produce el código de un analizador sintáctico (parser) a partir de la descripción de una gramática, como ANTLR. Conviene cuando la gramática tiene precedencias, paréntesis o funciones y se necesitan buenos mensajes de error.
+  - Referencia: <https://en.wikipedia.org/wiki/Compiler-compiler>
 - **Genéricos** (generics, keyof). *Concepto.* Tipos y funciones parametrizados por otros tipos (function primero<T>(lista: T[])), con restricciones como K extends keyof T.
   - Referencia: <https://www.typescriptlang.org/docs/handbook/2/generics.html>
 - **Gestión de secretos** (gestor de secretos, vault, rotación de secretos). *Técnica.* Guardar, repartir, auditar y rotar las contraseñas, claves y tokens de las aplicaciones fuera del código, con acceso mínimo y caducidad.
@@ -801,6 +837,10 @@ Total: 729 términos.
   - Referencia: <https://github.com/firecracker-microvm/firecracker/blob/main/docs/network-setup.md>
 - **Intermediación de identidad** (identity brokering, proveedor de identidad externo). *Técnica.* Permitir que los usuarios inicien sesión en Keycloak con otro proveedor (Google, Microsoft Entra ID, otro Keycloak) mediante OIDC o SAML.
   - Referencia: <https://www.keycloak.org/docs/latest/server_admin/index.html#_identity_broker>
+- **Interpreter** (intérprete). *Técnica.* Patrón de comportamiento que representa cada regla de una gramática pequeña con una clase, de modo que cada frase del lenguaje es un árbol de objetos que se evalúa con un contexto.
+  - Usar cuando: Hay un lenguaje pequeño y estable (reglas, filtros, fórmulas) cuyas frases cambian más que el código.
+  - No usar cuando: La gramática es grande o el rendimiento es crítico; entonces, un parser generado o un lenguaje de expresiones existente.
+  - Referencia: <https://en.wikipedia.org/wiki/Interpreter_pattern>
 - **Interruptor** (circuit breaker). *Técnica.* Componente que, tras varios fallos, deja de llamar a un servicio durante un tiempo y falla al instante, para no esperar en vano ni empeorar su situación.
   - Referencia: <https://martinfowler.com/bliki/CircuitBreaker.html>
 - **Interruptor de funcionalidad** (feature flag, feature toggle). *Técnica.* Condición configurable que activa o desactiva una funcionalidad sin desplegar, para separar el despliegue del lanzamiento.
@@ -821,6 +861,12 @@ Total: 729 términos.
   - Referencia: <https://genai.owasp.org/top-10-for-llm-applications-2026/>
 - **Inyección SQL** (SQL injection, SQLi). *Concepto.* Ataque en el que datos de entrada se interpretan como parte de la consulta SQL. Se evita con consultas parametrizadas.
   - Referencia: <https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html>
+- **Iteración interna** (internal iteration). *Concepto.* Estilo de recorrido en el que el cliente pasa la operación que se hace con cada elemento y la biblioteca controla el bucle, como en Stream o forEach. En la iteración externa, con un Iterator, el cliente controla el bucle llamando a next().
+  - Referencia: <https://en.wikipedia.org/wiki/Iterator_pattern>
+- **Iterator** (iterador, iteradores). *Técnica.* Patrón de comportamiento que separa el recorrido de una colección de la propia colección. La colección entrega un objeto iterador que guarda la posición y da el siguiente elemento, sin exponer cómo se guardan. En Java son Iterator e Iterable, y el for-each lo usa por debajo.
+  - Usar cuando: Una estructura propia (un árbol, una secuencia perezosa de páginas) se tiene que poder recorrer sin exponer su representación.
+  - No usar cuando: Basta con devolver una colección del JDK o un Stream, que ya traen su iterador.
+  - Referencia: <https://refactoring.guru/design-patterns/iterator>
 
 ## J
 
@@ -901,10 +947,20 @@ Total: 729 términos.
   - Referencia: <https://www.keycloak.org/docs/latest/server_admin/index.html#_audience>
 - **Mapeador de protocolo** (mapeadores, protocol mapper, mapper). *Concepto.* Regla que añade o transforma claims en los tokens (atributos de usuario, grupos, audiencias, roles).
   - Referencia: <https://www.keycloak.org/docs/latest/server_admin/index.html>
+- **Máquina de estados** (máquinas de estados, state machine). *Concepto.* Modelo de un sistema con un conjunto finito de estados, uno de ellos el actual, y unas transiciones que, ante cada evento, indican a qué estado se pasa. Es lo que implementa el patrón State.
+  - Referencia: <https://en.wikipedia.org/wiki/Finite-state_machine>
 - **Máquina virtual** (máquinas virtuales, VM). *Concepto.* Emulación de un ordenador completo, con su propio sistema operativo y núcleo, sobre un hipervisor. Aísla más que un contenedor, pero pesa más y arranca más despacio.
   - Referencia: <https://docs.docker.com/learn/content/what-is-a-container/>
 - **MCP Inspector**. *Técnica.* Herramienta oficial para probar servidores MCP sin un modelo, desde la web o la terminal.
   - Referencia: <https://modelcontextprotocol.io/docs/tools/inspector>
+- **Mediator** (mediador). *Técnica.* Patrón de comportamiento en el que un grupo de objetos deja de comunicarse directamente y avisa a un mediador, que concentra las reglas de coordinación y actúa sobre cada uno.
+  - Usar cuando: Varios objetos se coordinan con reglas que cambian a menudo (controles de un formulario) y se quieren en un solo sitio.
+  - No usar cuando: La comunicación es de uno a muchos y en un solo sentido; basta Observer.
+  - Referencia: <https://refactoring.guru/design-patterns/mediator>
+- **Memento**. *Técnica.* Patrón de comportamiento en el que un objeto crea una instantánea opaca de su estado y sabe restaurarse a partir de ella, de modo que otro la guarda (para deshacer) sin acceder a sus atributos.
+  - Usar cuando: Hay que volver a un estado anterior completo, por ejemplo porque la operación no tiene inversa.
+  - No usar cuando: El estado es grande y cada operación sabe deshacerse; Command gasta menos memoria. Con objetos inmutables basta conservar la referencia.
+  - Referencia: <https://refactoring.guru/design-patterns/memento>
 - **Memoización** (memoization, @cache). *Técnica.* Guardar el resultado de una función para cada argumento y reutilizarlo, evitando repetir cálculos en recursiones con subproblemas repetidos.
   - Referencia: <https://docs.python.org/3/library/functools.html#functools.cache>
 - **Método HTTP** (métodos HTTP, método, verbo HTTP). *Concepto.* La acción que pide la petición sobre el recurso, como GET, POST, PUT, DELETE o PATCH. Cada método tiene una semántica definida, y de ella depende si es seguro o idempotente.
@@ -1229,6 +1285,10 @@ Total: 729 términos.
   - Referencia: <https://protobuf.dev/programming-guides/proto3/>
 - **Protocolo** (typing.Protocol, Protocol). *Concepto.* Tipo de Python que define una interfaz estructural: cualquier clase con los métodos indicados lo cumple, sin necesidad de heredar de él. Lo comprueban los verificadores de tipos estáticos.
   - Referencia: <https://docs.python.org/3/library/typing.html#typing.Protocol>
+- **Prototype** (prototipo, prototipos). *Técnica.* Patrón creacional que crea objetos copiando uno ya configurado, el prototipo, y ajustando la copia. En Java moderno se escribe con records inmutables y métodos with… o con constructores de copia, no con clone().
+  - Usar cuando: Hay un catálogo de objetos preconfigurados de los que se crean variantes, o crear el objeto desde cero es caro.
+  - No usar cuando: El objeto se crea con un constructor sencillo, o tiene muchas referencias mutables y no está claro qué copiar en profundidad.
+  - Referencia: <https://refactoring.guru/design-patterns/prototype>
 - **Proveedor** (proveedores, provider, providers). *Concepto.* Complemento de Terraform u OpenTofu que traduce los recursos de HCL a llamadas a la API de una plataforma (Docker, una nube, GitHub…). Se declara en required\_providers con su origen y su versión, y lo descarga init.
   - Referencia: <https://developer.hashicorp.com/terraform/language/providers>
 - **Proxy**. *Técnica.* Patrón estructural que coloca un sustituto con la misma interfaz delante de un objeto para controlar el acceso a él (carga perezosa, permisos, llamadas remotas, caché).
@@ -1517,6 +1577,10 @@ Total: 729 términos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc5861.html>
 - **Starter** (starters). *Técnica.* Dependencia que agrupa lo necesario para una tecnología (por ejemplo, spring-boot-starter-webmvc). En Spring Boot 4, cada starter tiene un compañero de pruebas (…-test).
   - Referencia: <https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide>
+- **State**. *Técnica.* Patrón de comportamiento en el que un objeto delega en un objeto estado que cambia con su situación, de modo que su comportamiento cambia sin condicionales; cada estado decide a cuál se pasa.
+  - Usar cuando: Hay varios estados y varias operaciones cuyo comportamiento depende del estado, con lógica propia en cada uno.
+  - No usar cuando: Pocos estados con transiciones triviales; basta un enum con un switch exhaustivo.
+  - Referencia: <https://refactoring.guru/design-patterns/state>
 - **StatefulSet**. *Concepto.* Controlador para aplicaciones con estado (bases de datos) que da a cada pod una identidad estable (nombre y almacenamiento propios) y un orden de arranque y parada.
   - Referencia: <https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/>
 - **Strategy** (estrategia). *Técnica.* Patrón de comportamiento que encapsula una familia de algoritmos intercambiables tras una interfaz común, para elegir uno en tiempo de ejecución.
@@ -1681,6 +1745,10 @@ Total: 729 términos.
   - Referencia: <https://docs.kernel.org/driver-api/virtio/virtio.html>
 - **Visibilidad** (volatile). *Concepto.* Garantía de que lo que escribe un hilo lo ve otro. Sin una relación «ocurre antes» (volatile, synchronized, un cerrojo), un hilo puede no ver nunca el cambio.
   - Referencia: <https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html#jls-17.4.5>
+- **Visitor** (visitante, visitantes). *Técnica.* Patrón de comportamiento que saca las operaciones de una jerarquía de tipos a objetos visitantes, con un método por tipo. Cada tipo implementa aceptar(visitante) y llama al método que le corresponde, gracias al doble despacho.
+  - Usar cuando: La jerarquía es estable y las operaciones sobre ella crecen, o no se puede sellar la jerarquía.
+  - No usar cuando: Se añaden tipos a menudo, o en Java 21 la jerarquía se puede sellar y basta un switch de patrones.
+  - Referencia: <https://refactoring.guru/design-patterns/visitor>
 - **Volumen** (volúmenes). *Concepto.* Almacenamiento gestionado por Docker que vive fuera del sistema de ficheros del contenedor y persiste aunque el contenedor se elimine.
   - Usar cuando: Datos que deben sobrevivir al contenedor (bases de datos, ficheros subidos).
   - Referencia: <https://docs.docker.com/engine/storage/volumes/>

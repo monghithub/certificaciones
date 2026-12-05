@@ -7,16 +7,29 @@
 - **2.3** Explicar qué decide Singleton y por qué se considera un antipatrón.
 - **2.4** Sustituirlo por una instancia única inyectada y, si no hay más remedio, escribirlo de forma segura.
 - **2.5** Decidir dónde encaja una instancia única y en qué ámbito es única de verdad.
+- **2.6** Usar Abstract Factory para crear familias de objetos que deben ir juntos y distinguirlo de Factory Method.
+- **2.7** Usar Prototype para crear objetos copiando uno ya configurado, y copiar en Java sin `clone()`.
+- **2.8** Explicar qué creacionales se usan más hoy y por qué otros se escriben poco.
 
-> **Patrones creacionales de esta lección:** cómo se crean los objetos.
+> **Patrones creacionales de esta lección:** cómo se crean los objetos. Van de más a menos usados hoy; el porqué, en [De más a menos usado](#de-más-a-menos-usado).
 >
 > | Patrón | Problema que resuelve | Idea en una línea | Hoy |
 > |---|---|---|---|
 > | [Factory Method](#factory-method) | Qué clase concreta crear depende de un dato, y esa decisión no debe repartirse por el código | Un método decide qué crear y devuelve el tipo abstracto | Muy usado, sobre todo como método estático (`List.of`, `Path.of`) |
 > | [Builder](#builder) | Un objeto con muchos atributos opcionales y reglas de validez entre ellos | Un objeto auxiliar acumula los datos y construye el resultado al final, validándolo | Útil con muchos opcionales; con pocos, basta un record o un constructor |
 > | [Singleton](#singleton-una-sola-instancia-sí-acceso-global-no) | Que haya una sola instancia de algo compartido | La clase se crea a sí misma y se alcanza con `getInstance()` | Se evita el patrón; se usa una instancia única inyectada (ámbito singleton de Spring) |
->
-> Los otros dos creacionales de la GoF, Abstract Factory y Prototype, quedan fuera de este tema.
+> | [Abstract Factory](#abstract-factory) | Varios objetos relacionados deben crearse de la misma variante, sin mezclarlas | Una interfaz con un método de creación por producto; cada implementación crea una familia completa | En el JDK (`DocumentBuilderFactory`, `java.sql.Connection`); en aplicaciones, la familia se elige en la configuración |
+> | [Prototype](#prototype) | Crear un objeto parecido a otro ya configurado sin repetir su configuración | Se copia un objeto existente y se ajusta la copia | Sin `clone()`: constructores de copia, `List.copyOf` y records con métodos `with…` |
+
+## De más a menos usado
+
+El orden de la lección es el de uso en el código actual: cuántas veces lo escribirás o te lo encontrarás en el JDK y en los frameworks. Conocer los últimos sigue sirviendo, porque dan nombre a soluciones que aparecen de vez en cuando y salen en revisiones y entrevistas.
+
+1. **[Factory Method](#factory-method)**. Está en casi cualquier API: `List.of`, `Path.of`, `LocalDate.of` o `HttpClient.newHttpClient()` deciden qué clase concreta devolver. Lo escribes cada vez que un método estático o un *bean* de configuración elige la implementación.
+2. **[Builder](#builder)**. Es la forma habitual de crear objetos con muchos opcionales: `HttpRequest.newBuilder()`, `StringBuilder`, `ProcessBuilder` o el `@Builder` de Lombok. Lo usas a diario y lo escribes cuando un constructor crece.
+3. **[Singleton](#singleton-una-sola-instancia-sí-acceso-global-no)**. Una instancia única está en toda aplicación con Spring: es el ámbito por defecto. Lo que se evita es el patrón clásico con `getInstance()`, y entender por qué es de lo más preguntado sobre patrones.
+4. **[Abstract Factory](#abstract-factory)**. Menos frecuente: solo hace falta cuando varios objetos deben ir juntos por familias (país, proveedor, tema visual). Hoy ese papel lo hace a menudo la configuración del contenedor (`@Profile`), aunque sigue en el JDK (`DocumentBuilderFactory`).
+5. **[Prototype](#prototype)**. El menos escrito en Java: `clone()` se desaconseja y los records inmutables con métodos `with…` o los constructores de copia resuelven la copia sin jerarquía. Importa como idea, y en JavaScript, donde es el mecanismo del lenguaje.
 
 ## Factory Method
 
@@ -611,26 +624,272 @@ La unicidad en todo el sistema es un problema de **sistemas distribuidos**, no d
 | Una tarea que se ejecuta una sola vez entre réplicas | Elección de líder o cerrojo distribuido con caducidad, y tarea idempotente |
 | Un dato que todas las réplicas deben ver igual | Un almacén compartido (base de datos, Redis), no memoria del proceso |
 
+## Abstract Factory
+
+**Problema:** el programa necesita varios objetos relacionados que solo funcionan bien juntos, como el cálculo de impuestos y la numeración de facturas de un mismo país. Si cada uno se elige por separado, nada impide mezclar el IVA español con la numeración portuguesa.
+
+**Solución:** una interfaz con un método de creación por cada producto de la **familia**; cada implementación crea todos los productos de una misma variante.
+
+**Estructura genérica:**
+
+```mermaid
+classDiagram
+    direction LR
+    class Cliente
+    class FabricaAbstracta {
+        <<interface>>
+        +crearProductoA() ProductoA
+        +crearProductoB() ProductoB
+    }
+    class FabricaConcreta
+    class ProductoA {
+        <<interface>>
+    }
+    class ProductoB {
+        <<interface>>
+    }
+    class ProductoA1
+    class ProductoB1
+    FabricaConcreta ..|> FabricaAbstracta
+    ProductoA1 ..|> ProductoA
+    ProductoB1 ..|> ProductoB
+    Cliente --> FabricaAbstracta : usa
+    Cliente ..> ProductoA : usa
+    Cliente ..> ProductoB : usa
+    FabricaConcreta ..> ProductoA1 : crea
+    FabricaConcreta ..> ProductoB1 : crea
+```
+
+```nodos
+Cliente:
+  titulo: Cliente
+  texto: Recibe una fábrica y le pide los productos. Solo conoce las interfaces, así que no puede mezclar variantes por error. En el ejemplo, Facturacion.
+FabricaAbstracta:
+  concepto: abstract-factory
+FabricaConcreta:
+  titulo: Fábrica concreta
+  texto: Una por variante. Crea todos los productos de su familia, y solo de ella. En el ejemplo, FiscalidadEspana o FiscalidadPortugal.
+ProductoA:
+  titulo: Producto abstracto A
+  texto: Uno de los tipos de la familia, visto desde el cliente. En el ejemplo, Impuestos.
+ProductoB:
+  titulo: Producto abstracto B
+  texto: Otro tipo de la familia, que debe ir con un A de la misma variante. En el ejemplo, Numeracion.
+ProductoA1:
+  titulo: Producto concreto A1
+  texto: La implementación de A para una variante. En el ejemplo, el IVA del 21 %.
+ProductoB1:
+  titulo: Producto concreto B1
+  texto: La implementación de B para la misma variante. En el ejemplo, la serie ES-000001.
+```
+
+Así queda con un caso concreto, la fiscalidad de las facturas por país:
+
+```java
+// Productos abstractos de la familia
+interface Impuestos { BigDecimal aplicar(BigDecimal base); }
+interface Numeracion { String formatear(int n); }
+
+// Fábrica abstracta: un método por producto
+interface FiscalidadPais {
+    Impuestos impuestos();
+    Numeracion numeracion();
+}
+
+// Fábricas concretas: cada una crea una familia completa y coherente
+record FiscalidadEspana() implements FiscalidadPais {
+    public Impuestos impuestos() { return base -> base.multiply(new BigDecimal("1.21")); }
+    public Numeracion numeracion() { return n -> "ES-%06d".formatted(n); }
+}
+
+record FiscalidadPortugal() implements FiscalidadPais {
+    public Impuestos impuestos() { return base -> base.multiply(new BigDecimal("1.23")); }
+    public Numeracion numeracion() { return n -> "PT-%06d".formatted(n); }
+}
+
+// El cliente solo ve interfaces: no sabe de qué país es
+record Facturacion(FiscalidadPais pais) {
+    String emitir(int n, BigDecimal base) {
+        return pais.numeracion().formatear(n) + " " + pais.impuestos().aplicar(base);
+    }
+}
+```
+
+La familia se elige **una vez**, al arrancar, y se pasa al cliente:
+
+```java
+FiscalidadPais pais = switch (config.pais()) {
+    case "ES" -> new FiscalidadEspana();
+    case "PT" -> new FiscalidadPortugal();
+    default -> throw new IllegalArgumentException("País sin fiscalidad: " + config.pais());
+};
+new Facturacion(pais).emitir(7, new BigDecimal("100.00"));   // ES-000007 121.0000
+```
+
+Añadir Francia es añadir una fábrica concreta con sus productos, sin tocar `Facturacion`. Añadir un producto nuevo a la familia (por ejemplo, el texto legal del pie) es más caro: cambia la interfaz `FiscalidadPais` y **todas** sus implementaciones. Es la asimetría conocida del patrón: crecer en variantes es fácil; crecer en productos, no.
+
+**Cuándo usarlo:** cuando hay dos o más productos que varían **juntos** y mezclarlos es un error: la fiscalidad de un país, los componentes visuales de un tema claro u oscuro, los objetos de acceso a datos de un proveedor de base de datos.
+
+**Cuándo no:** si solo hay un producto que varía, basta Factory Method. Si las variantes no tienen que ir juntas, cada pieza se puede inyectar por separado. Con una sola variante y sin otra a la vista, la interfaz es una capa que no aporta nada.
+
+**Cómo aparece hoy:**
+
+- En el JDK, `javax.xml.parsers.DocumentBuilderFactory.newInstance()` devuelve la fábrica de la implementación XML configurada, y `javax.xml.transform.TransformerFactory` hace lo mismo para las transformaciones. En JDBC, cada controlador da su propia `java.sql.Connection`, que crea objetos de la misma familia: `createStatement()`, `prepareStatement(...)`, `createBlob()`.
+- En Swing, cada `javax.swing.LookAndFeel` aporta, con sus `UIDefaults`, los delegados de dibujo (`ComponentUI`) de todos los componentes con un mismo estilo.
+- En aplicaciones con Spring, la fábrica suele ser un *bean* elegido en la configuración (con `@Profile` o, en Spring Boot, `@ConditionalOnProperty`). El `switch` de arriba lo hace el contenedor.
+
+Las fábricas concretas suelen implementar cada método como un Factory Method, y basta una instancia de cada una, que en Spring es un *bean* del ámbito por defecto.
+
+| | Factory Method | Abstract Factory |
+|---|---|---|
+| Qué crea | **Un** producto | Una **familia** de productos relacionados |
+| Forma | Un método (a menudo estático, o sobrescrito por subclases) | Un objeto con varios métodos de creación |
+| Cómo varía | Por herencia o por un parámetro del método | Pasando al cliente otra fábrica (composición) |
+| Qué garantiza | Que el cliente no conozca la clase concreta | Eso, y además que los productos sean de la misma variante |
+| Ejemplo | `exportadorPara("csv")` | `FiscalidadPais` con `impuestos()` y `numeracion()` |
+
+## Prototype
+
+**Problema:** hace falta un objeto muy parecido a otro que ya existe y que costó configurar, como un contrato de alquiler a partir de la plantilla del despacho. Construirlo desde cero obliga a repetir esa configuración y a conocer su clase concreta.
+
+**Solución:** se **copia** un objeto ya configurado, el prototipo, y se ajusta la copia.
+
+**Estructura genérica:**
+
+```mermaid
+classDiagram
+    direction LR
+    class Cliente
+    class Registro {
+        -prototipos Map
+        +obtener(clave) Prototipo
+    }
+    class Prototipo {
+        <<interface>>
+        +copiar() Prototipo
+    }
+    class PrototipoConcreto {
+        -campos
+        +copiar() Prototipo
+    }
+    PrototipoConcreto ..|> Prototipo
+    Registro o-- Prototipo : guarda
+    Cliente --> Registro : pide por clave
+    Cliente ..> Prototipo : copia y ajusta
+```
+
+```nodos
+Cliente:
+  titulo: Cliente
+  texto: Pide un prototipo por su nombre, lo copia y cambia lo que necesita. No llama a ningún constructor de la clase concreta.
+Registro:
+  titulo: Registro de prototipos
+  texto: Guarda objetos ya configurados con una clave. Es opcional; en el ejemplo, un Map de plantillas.
+Prototipo:
+  concepto: prototype
+PrototipoConcreto:
+  titulo: Prototipo concreto
+  texto: Sabe copiarse a sí mismo, incluido lo que no es visible desde fuera. En el ejemplo, Plantilla.
+```
+
+Así queda con un caso concreto, plantillas de contratos. En Java moderno el prototipo suele ser un **record inmutable**, y la copia ajustada la dan sus métodos `with…` (aquí, `conTitulo` y `conClausula`), que devuelven un record nuevo con un campo cambiado:
+
+```java
+record Plantilla(String titulo, List<String> clausulas, boolean firmaDigital) {
+    Plantilla { clausulas = List.copyOf(clausulas); }       // copia defensiva e inmutable
+
+    Plantilla conTitulo(String t) { return new Plantilla(t, clausulas, firmaDigital); }
+
+    Plantilla conClausula(String c) {
+        var nuevas = new ArrayList<>(clausulas);
+        nuevas.add(c);
+        return new Plantilla(titulo, nuevas, firmaDigital);
+    }
+}
+
+// Registro de prototipos: objetos ya configurados
+Map<String, Plantilla> prototipos = Map.of(
+        "alquiler", new Plantilla("Alquiler", List.of("Objeto", "Duración", "Fianza"), true),
+        "servicios", new Plantilla("Servicios", List.of("Objeto", "Precio"), false));
+
+Plantilla p = prototipos.get("alquiler").conTitulo("Alquiler local 3B").conClausula("Mascotas");
+// p.clausulas()                         -> [Objeto, Duración, Fianza, Mascotas]
+// prototipos.get("alquiler").clausulas() -> [Objeto, Duración, Fianza], intacto
+```
+
+Como el record es inmutable, la copia puede **compartir** la lista con el original sin riesgo: nadie puede cambiarla. Solo se crea una lista nueva cuando hay que modificarla.
+
+### El problema de `clone()` en Java
+
+Java trae el patrón de serie: `Object.clone()` y la interfaz `Cloneable`. Joshua Bloch, en *Effective Java* («Override clone judiciously»), desaconseja usarlos en código nuevo, y el motivo se ve en pocas líneas:
+
+```java
+class Formulario implements Cloneable {
+    final List<String> campos = new ArrayList<>();
+
+    @Override public Formulario clone() {
+        try { return (Formulario) super.clone(); }          // copia campo a campo
+        catch (CloneNotSupportedException e) { throw new AssertionError(e); }
+    }
+}
+
+var original = new Formulario();
+original.campos.add("nombre");
+var copia = original.clone();
+copia.campos.add("email");
+System.out.println(original.campos);    // [nombre, email]: comparten la misma lista
+```
+
+| Problema de `clone()` | Por qué |
+|---|---|
+| **Copia superficial** por defecto | Copia las referencias, no los objetos a los que apuntan. Original y copia comparten la lista |
+| Choca con `final` | Para hacer una **copia profunda** habría que asignar una lista nueva al campo de la copia, y un campo `final` no se puede reasignar fuera del constructor |
+| `Cloneable` no declara `clone()` | Es una interfaz vacía que solo cambia el comportamiento de `Object.clone()`; sin ella, lanza `CloneNotSupportedException` |
+| Crea el objeto sin pasar por un constructor | Se salta las validaciones que el constructor hace |
+
+La alternativa que propone Bloch es un **constructor de copia** (o un método estático de copia), que es código normal, respeta `final` y decide qué se copia en profundidad:
+
+```java
+Formulario(Formulario otro) { this.campos = new ArrayList<>(otro.campos); }
+```
+
+Es lo que hacen las colecciones del JDK: `new ArrayList<>(otra)`, `new HashMap<>(otro)` o, para copias inmutables, `List.copyOf` y `Map.copyOf`. La excepción en la que `clone()` sí es cómodo son los arrays: `int[] copia = original.clone();` funciona sin conversión ni excepciones.
+
+**Cuándo usarlo:** cuando hay un catálogo de objetos preconfigurados (plantillas, configuraciones por defecto, figuras de un editor) y se crean variantes a partir de ellos, o cuando crear el objeto desde cero es caro (lee de disco, hace cálculos) y copiarlo no.
+
+**Cuándo no:** si el objeto se crea con un constructor sencillo, copiar no ahorra nada. Si tiene muchas referencias a objetos mutables, decidir qué se copia en profundidad y qué se comparte es fácil de hacer mal.
+
+**Cómo aparece hoy:** rara vez como jerarquía con `copiar()`. Se ve en los records con métodos `with…`, en los constructores de copia y en las copias de colecciones. En JavaScript, la herencia por prototipos lleva la idea al lenguaje: `Object.create(proto)` crea un objeto que delega en otro. El ámbito `prototype` de Spring, en cambio, **no copia** nada: crea una instancia nueva con el constructor cada vez que se pide el *bean*; solo comparte el nombre.
+
+| | Builder | Prototype |
+|---|---|---|
+| Punto de partida | Nada: se rellenan los datos uno a uno | Un objeto ya configurado |
+| Cuándo encaja | Muchos opcionales y reglas de validez | Muchas variantes de pocos modelos base |
+| Dónde se valida | En `build()`, al final | En el constructor del prototipo; la copia hereda un estado ya válido |
+| En Java moderno | Clase `Builder` interna con interfaz fluida | Record con métodos `with…` o constructor de copia |
+
+Se combinan bien: un Builder puede arrancar de un prototipo (`Pedido.desde(plantilla).linea("x").build()`) en lugar de desde cero.
+
 ## Puntos clave
 
-- Factory Method concentra en un sitio la decisión de qué clase concreta crear; el cliente usa el tipo abstracto.
-- La variante de método de fábrica estático (`List.of`) es la más común hoy.
-- Builder construye paso a paso objetos con muchos opcionales y valida al final; el resultado puede ser inmutable.
-- Para pocos atributos obligatorios, un record o un constructor es mejor que un Builder.
+- Factory Method concentra en un sitio la decisión de qué clase concreta crear; hoy su forma más común es el método de fábrica estático (`List.of`).
+- Builder construye paso a paso objetos con muchos opcionales y valida al final; con pocos atributos obligatorios basta un record o un constructor.
 - Singleton mezcla tres decisiones: cuántas instancias, quién las crea y cómo se llega a ellas. La primera es legítima; las otras dos son el problema.
-- Su acceso estático oculta dependencias, comparte estado entre pruebas y no deja sustituirlo por un doble.
-- Sin sincronizar, la inicialización perezosa creó varias instancias en un tercio de las rondas con 8 hilos.
-- La alternativa es una instancia única creada en la raíz de composición e inyectada por interfaz; en Spring Boot, un @Component o @Service recibido por el constructor.
-- «Patrón Singleton» (la clase se hace única y se alcanza con getInstance()) y «ámbito singleton» (el contenedor crea una instancia por bean y la inyecta) son cosas distintas: el primero se evita y el segundo es lo recomendado.
-- Si hace falta un Singleton clásico, enum u holder; la doble comprobación solo es correcta con volatile.
-- Encaja en objetos inmutables, recursos únicos del proceso y el logger; no en configuración, repositorios, reloj ni datos del usuario.
+- Su acceso estático oculta dependencias, comparte estado entre pruebas y no deja sustituirlo por un doble; sin sincronizar, la inicialización perezosa creó varias instancias en un tercio de las rondas con 8 hilos.
+- La alternativa es una instancia única creada en la raíz de composición e inyectada por interfaz; en Spring Boot, un `@Component` o `@Service` recibido por el constructor.
+- «Patrón Singleton» (la clase se hace única y se alcanza con `getInstance()`) y «ámbito singleton» (el contenedor crea una instancia por bean y la inyecta) son cosas distintas: el primero se evita y el segundo es lo recomendado.
+- Si hace falta un Singleton clásico, enum u holder (la doble comprobación solo es correcta con `volatile`). Encaja en objetos inmutables, recursos únicos del proceso y el logger; no en configuración, repositorios, reloj ni datos del usuario.
 - «Único» es por cargador, contenedor, proceso o réplica. Para que algo ocurra una vez en todo el sistema hace falta un líder o un cerrojo distribuido, y una tarea idempotente.
+- Abstract Factory crea familias de productos que deben ir juntos, normalmente con un Factory Method por producto; cambiar de familia es pasar otra fábrica, y añadir un producto obliga a cambiar todas.
+- Prototype crea objetos copiando uno ya configurado. En Java moderno se hace con records inmutables y métodos `with…` o con constructores de copia, no con `clone()`, que copia en superficie, choca con los campos `final` y se salta el constructor.
 
 ## Referencias
 
-- Refactoring.Guru, [Factory Method](https://refactoring.guru/design-patterns/factory-method), [Builder](https://refactoring.guru/design-patterns/builder) y [Singleton](https://refactoring.guru/design-patterns/singleton).
-- Wikipedia, [Anti-pattern](https://en.wikipedia.org/wiki/Anti-pattern), [Initialization-on-demand holder idiom](https://en.wikipedia.org/wiki/Initialization-on-demand_holder_idiom) y [Double-checked locking](https://en.wikipedia.org/wiki/Double-checked_locking).
+- Refactoring.Guru, [Factory Method](https://refactoring.guru/design-patterns/factory-method), [Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory), [Builder](https://refactoring.guru/design-patterns/builder), [Prototype](https://refactoring.guru/design-patterns/prototype) y [Singleton](https://refactoring.guru/design-patterns/singleton).
+- Wikipedia, [Abstract factory pattern](https://en.wikipedia.org/wiki/Abstract_factory_pattern), [Prototype pattern](https://en.wikipedia.org/wiki/Prototype_pattern), [Anti-pattern](https://en.wikipedia.org/wiki/Anti-pattern), [Initialization-on-demand holder idiom](https://en.wikipedia.org/wiki/Initialization-on-demand_holder_idiom) y [Double-checked locking](https://en.wikipedia.org/wiki/Double-checked_locking).
 - Spring Framework, [Bean Scopes](https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html), con la diferencia entre el *bean* singleton y el patrón de la GoF.
 - Microsoft, [Service lifetimes](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/service-lifetimes) en la inyección de dependencias de .NET.
 - Oracle, [The Java Language Specification, 12.4.2 Detailed Initialization Procedure](https://docs.oracle.com/javase/specs/jls/se25/html/jls-12.html#jls-12.4.2) y [java.time.Clock](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Clock.html).
+- Oracle, [javax.xml.parsers.DocumentBuilderFactory](https://docs.oracle.com/en/java/javase/25/docs/api/java.xml/javax/xml/parsers/DocumentBuilderFactory.html), [java.sql.Connection](https://docs.oracle.com/en/java/javase/25/docs/api/java.sql/java/sql/Connection.html), [Object.clone()](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#clone()) y [Cloneable](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Cloneable.html).
+- Joshua Bloch, *Effective Java*, 3.ª ed. (Addison-Wesley, 2018), «Item 13: Override clone judiciously».
 - Kubernetes, [Leases](https://kubernetes.io/docs/concepts/architecture/leases/).

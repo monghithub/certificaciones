@@ -16,7 +16,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
 from curso.correccion import HUECO  # noqa: E402
-from curso import diagramas, glosario, simulacro as composicion  # noqa: E402
+from curso import curvas, diagramas, glosario, simulacro as composicion  # noqa: E402
 from curso.manifiesto import Manifiesto, descubrir  # noqa: E402
 
 TOLERANCIA = 10
@@ -319,7 +319,7 @@ def validar(raiz: Path, minimos: bool = True, cursos: list[str] | None = None, i
     for curso in manifiestos.values():
         e, a, r = _validar_curso(raiz, curso, validador, minimos, info)
         errores += e + glosario.validar(curso.carpeta, raiz / "schemas") + diagramas.validar(
-            curso.carpeta, raiz / "schemas", estilo=(curso.carpeta / "fuentes").is_dir())
+            curso.carpeta, raiz / "schemas", estilo=(curso.carpeta / "fuentes").is_dir()) + curvas.validar(curso.carpeta)
         avisos += a
         resumen.update(r)
     return errores, avisos, resumen
