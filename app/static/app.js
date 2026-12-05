@@ -132,6 +132,7 @@
       if (t.closest("[data-alternar-tema]")) { alternarTema(); return; }
       if (t.closest("[data-alternar-menu]")) { alternarMenu(); return; }
       if (clicPrueba(t)) return;
+      if (clicIncidencia(t, ev)) return;
       var au = t.closest("[data-autor]");
       if (au) { ev.preventDefault(); mostrar(datos.autores[au.getAttribute("data-autor")], au); return; }
       var c = t.closest("[data-concepto]");
@@ -142,6 +143,10 @@
       if (dlg && t === dlg) cerrar();                // clic en el fondo
       else if (t.closest(".mc-cerrar") || t.closest(".mc-enlace-interno")) cerrar();
     });
+    // La selección se lee al pulsar (antes de que el clic la pierda): es la cita que se adjunta a la incidencia.
+    document.addEventListener("pointerdown", function (ev) {
+      if (ev.target.closest && ev.target.closest("[data-reportar]")) citaIncidencia = seleccion();
+    }, true);
     document.addEventListener("keydown", function (ev) {
       var caja = ev.target.closest && ev.target.closest("[data-caja]");
       if (caja && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); mostrar(infoDeCaja(caja), caja); }
@@ -524,6 +529,48 @@
     if (!dlg || !dlg.contains(t)) return false;
     if (t === dlg || t.closest("[data-mp-cerrar]") || t.closest("[data-mp-teoria]")) { cerrarPrueba(); return !t.closest("[data-mp-teoria]"); }
     if (t.closest("[data-mp-otra]")) { pedirPregunta(); return true; }
+    return true;
+  }
+
+  // ------------------------------------------------------------------ incidencias (botón 🚩 de la cabecera)
+  var citaIncidencia = "";
+
+  function seleccion() {
+    var s = window.getSelection ? String(window.getSelection()) : "";
+    return s.replace(/\s+/g, " ").trim().slice(0, 500);
+  }
+
+  function abrirIncidencia(boton) {
+    var dlg = $("#modal-incidencia");
+    if (!dlg || typeof dlg.showModal !== "function") return false;   // sin <dialog>: se sigue el enlace a la página
+    var cita = citaIncidencia || seleccion();
+    citaIncidencia = "";
+    $("[data-inc-url]", dlg).value = location.pathname + location.search + location.hash;
+    $("[data-inc-titulo]", dlg).value = document.title.replace(/ · [^·]*$/, "");
+    $("[data-inc-cita]", dlg).value = cita;
+    var ver = $("[data-inc-cita-ver]", dlg);
+    ver.textContent = cita ? "«" + cita + "»" : "";
+    ver.hidden = !cita;
+    var pid = boton && boton.getAttribute("data-pregunta");
+    if (pid) {
+      $("[data-inc-pregunta]", dlg).value = pid;
+      $$("[data-inc-pregunta-texto]", dlg).forEach(function (el) { el.textContent = pid; });
+      var caja = $("[data-inc-pregunta-caja]", dlg);
+      if (caja) caja.hidden = false;
+    }
+    if (!dlg.open) dlg.showModal();
+    var area = $("textarea", dlg);
+    if (area) area.focus();
+    return true;
+  }
+
+  // Devuelve true si el clic era del botón 🚩 o del modal de incidencias
+  function clicIncidencia(t, ev) {
+    var b = t.closest("[data-reportar]");
+    if (b) { if (abrirIncidencia(b)) ev.preventDefault(); return true; }
+    var dlg = $("#modal-incidencia");
+    if (!dlg || !dlg.contains(t)) return false;
+    if (t === dlg || t.closest("[data-inc-cerrar]")) dlg.close();
     return true;
   }
 

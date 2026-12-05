@@ -26,8 +26,8 @@
 .card { background: var(--panel); border: 1px solid var(--borde); border-radius: 14px; padding: 18px; margin: 12px 0; box-shadow: var(--sombra); }
 .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 .suave { color: var(--suave); font-size: .92rem; }
-:where(main) button:where(:not(.btn)) { background: var(--acento-bg); color: var(--acento-fuerte); border: 1px solid var(--acento-borde); border-radius: 10px; padding: 8px 16px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: background .15s, border-color .15s; }
-:where(main) button:where(:not(.btn)):hover { background: var(--acento-hover); }
+:where(main, #modal-incidencia) button:where(:not(.btn, .mc-cerrar)) { background: var(--acento-bg); color: var(--acento-fuerte); border: 1px solid var(--acento-borde); border-radius: 10px; padding: 8px 16px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: background .15s, border-color .15s; }
+:where(main, #modal-incidencia) button:where(:not(.btn, .mc-cerrar)):hover { background: var(--acento-hover); }
 :where(main) button.sec:where(:not(.btn)) { background: transparent; color: var(--suave); border: 1px solid var(--borde); font-weight: 500; }
 :where(main) button.sec:where(:not(.btn)):hover { background: var(--acento-bg); color: var(--acento-fuerte); }
 button.link { background: none; color: var(--acento-fuerte); border: 0; padding: 0; font-weight: 400; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
@@ -355,6 +355,19 @@ button.concepto.autor { text-decoration: underline dotted color-mix(in srgb, cur
 .resultados-busqueda li { margin: 14px 0; }
 .resultados-busqueda p { margin: 2px 0; }
 .resultados-busqueda mark { background: var(--aviso-bg); color: inherit; padding: 0 2px; border-radius: 3px; }
+
+/* Incidencias: formulario (modal 🚩 y página), estados y ficha de la administración */
+.incidencia-form { display: grid; gap: 12px; margin-top: 8px; }
+.incidencia-form label { display: grid; gap: 4px; font-weight: 600; }
+.incidencia-form textarea, .incidencia-form select { width: 100%; font-weight: 400; }
+.incidencia-botones { display: flex; gap: 8px; justify-content: flex-end; }
+.incidencia-cita { margin: 0; padding: 6px 12px; border-left: 3px solid var(--borde); color: var(--suave); font-style: italic; }
+.etiqueta.incidencia-estado.abierta { background: var(--aviso-bg); }
+.etiqueta.incidencia-estado.en_curso { color: var(--acento-fuerte); border-color: var(--acento-borde); background: var(--acento-bg); }
+.etiqueta.incidencia-estado.resuelta { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, transparent); background: var(--ok-bg); }
+.incidencia-datos { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; }
+.incidencia-datos dt { font-weight: 600; color: var(--suave); }
+
 /* Gráficas de crecimiento: ![O(n)](curva:n) en las lecciones importadas de la biblioteca */
 .curva { display: block; overflow: visible; }
 .curva .eje { stroke: var(--suave); stroke-width: 1; fill: none; }

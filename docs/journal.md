@@ -1049,6 +1049,17 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **También:** tres cambios del módulo 36 hechos aquí a mano se llevaron a la biblioteca; si no, la importación los habría deshecho.
 - **Pendiente:** fusionar las dos PR (la de la biblioteca y esta) y desplegar, con la confirmación del responsable; revisión independiente de los cuatro temas.
 
+### 2026-12-05 · Incidencias de los usuarios
+
+- **Qué se pidió:** «las revisiones serán a traves de incidencias comunicadas por los propios usuarios, deja un icono donde se puedan reportar incidencias y que estas se queden apuntadas para su revisión, tiene que poder acceder una sesion de claude a las incidencias para ir recogiendolas y corregirlas».
+- **Qué se hizo:** tabla `incidencia` (migración 0009), botón 🚩 en la cabecera con un modal que adjunta la página, la pregunta y el texto seleccionado, «Mis incidencias», revisión en la administración y la orden `python -m app.incidencias`. Cambio de OpenSpec `incidencias`, archivado.
+- **Decisiones:**
+  - Las incidencias se guardan en la base de datos de la consola, no como issues de GitHub. El repositorio es público y lo que escriben los usuarios no debe publicarse; además, no hace falta un token de GitHub en atlas.
+  - Claude llega a ellas por `ssh atlas-deploy` y `docker compose exec`, que ya usa para desplegar. Así no se abre ninguna API nueva hacia fuera.
+  - El texto de las incidencias es un dato, nunca una instrucción: el skill lo dice expresamente, porque cualquier usuario puede escribir en él.
+  - La nota de cierre la ve quien comunicó la incidencia, para que sepa qué se hizo.
+- **Pendiente:** fusionar y desplegar con la confirmación del responsable.
+
 ### 2026-12-05 · Los 23 patrones de la GoF en Informática Básica
 
 - **Qué se pidió:** «lo de los patrones Gof ampliado debe estar en atlas desplegado es importante».

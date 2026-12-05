@@ -8,6 +8,7 @@ from fastapi.templating import Jinja2Templates
 from curso.correccion import solucion
 
 from .security import token_csrf
+from .models import TIPOS_INCIDENCIA
 
 plantillas = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
 ESTATICOS = Path(__file__).parent / "static"
@@ -64,4 +65,5 @@ def render(request: Request, nombre: str, status: int = 200, **ctx):
     ctx.setdefault("curso", curso)
     ctx.setdefault("base", f"/c/{curso.manifiesto.slug}" if curso else "")
     ctx["flash"] = request.session.pop("flash", [])
+    ctx.setdefault("tipos_incidencia", TIPOS_INCIDENCIA)
     return plantillas.TemplateResponse(request, nombre, ctx, status_code=status)

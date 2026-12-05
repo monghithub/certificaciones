@@ -1,0 +1,15 @@
+{# Formulario de incidencia: en el modal de la cabecera (app.js rellena url, titulo y cita al abrirlo) y en /incidencias/nueva. #}
+<form method="post" action="/incidencias" class="incidencia-form">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <input type="hidden" name="url" value="{{ url_origen }}" data-inc-url>
+  <input type="hidden" name="titulo" value="" data-inc-titulo>
+  <input type="hidden" name="pregunta" value="{{ pregunta }}" data-inc-pregunta>
+  <input type="hidden" name="cita" value="" data-inc-cita>
+  <p class="suave">Se apuntará esta página{% if pregunta %} y la pregunta <strong data-inc-pregunta-texto>{{ pregunta }}</strong>{% else %}<span data-inc-pregunta-caja hidden> y la pregunta <strong data-inc-pregunta-texto></strong></span>{% endif %}. Si seleccionas el texto erróneo antes de pulsar 🚩, se adjunta también.</p>
+  <blockquote class="incidencia-cita" data-inc-cita-ver hidden></blockquote>
+  <label>Qué pasa
+    <select name="tipo">{% for k, v in tipos.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></label>
+  <label>Cuéntalo <span class="suave">(qué está mal y, si lo sabes, qué debería decir)</span>
+    <textarea name="descripcion" rows="5" maxlength="2000" required></textarea></label>
+  <div class="incidencia-botones"><button type="submit">Enviar</button></div>
+</form>
