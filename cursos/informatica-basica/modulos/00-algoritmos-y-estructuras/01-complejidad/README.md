@@ -26,14 +26,16 @@ n=1,000,000: lista    3942.2 µs | conjunto  0.04 µs
 
 ## Clases habituales
 
-| Clase | Nombre | Ejemplo | Si n se multiplica por 10 |
-|---|---|---|---|
-| O(1) | Constante | Acceso por índice, búsqueda en un conjunto | Igual |
-| O(log n) | Logarítmica | Búsqueda binaria | Unos pasos más |
-| O(n) | Lineal | Recorrer una lista | ×10 |
-| O(n log n) | Casi lineal | Ordenar | Algo más de ×10 |
-| O(n²) | Cuadrática | Comparar todos con todos | ×100 |
-| O(2ⁿ) | Exponencial | Fibonacci recursivo ingenuo | Inviable muy pronto |
+| Clase | Nombre | Cómo crece | Ejemplo | Si n se multiplica por 10 | Pasos con n = 10 · 100 · 1000 |
+|---|---|---|---|---|---|
+| O(1) | Constante | ![O(1), constante](curva:1) | Acceso por índice, búsqueda en un conjunto | Igual | 1 · 1 · 1 |
+| O(log n) | Logarítmica | ![O(log n), logarítmica](curva:log) | Búsqueda binaria | Unos pasos más | ≈3 · ≈7 · ≈10 |
+| O(n) | Lineal | ![O(n), lineal](curva:n) | Recorrer una lista | ×10 | 10 · 100 · 1000 |
+| O(n log n) | Casi lineal | ![O(n log n), casi lineal](curva:nlogn) | Ordenar | Algo más de ×10 | ≈33 · ≈664 · ≈10 000 |
+| O(n²) | Cuadrática | ![O(n²), cuadrática](curva:n2) | Comparar todos con todos | ×100 | 100 · 10 000 · 1 000 000 |
+| O(2ⁿ) | Exponencial | ![O(2ⁿ), exponencial](curva:2n) | Fibonacci recursivo ingenuo | Inviable muy pronto | 1024 · ≈10³⁰ · ≈10³⁰¹ |
+
+La columna **Cómo crece** dibuja cada fórmula para n de 0 a 20: en horizontal, el tamaño de la entrada; en vertical, los pasos, cada gráfica a su escala, con el valor que alcanza en n = 20. la constante no se mueve, la logarítmica sube rápido y se aplana, la lineal sube recta, la cuadrática se curva hacia arriba y la exponencial apenas se mueve hasta que se dispara. Para comparar tamaños entre clases, mira la última columna: con n = 1000, un algoritmo O(n²) da un millón de pasos y uno O(2ⁿ) más que átomos hay en el universo observable (unos 10⁸⁰).
 
 ## Estimar y medir
 

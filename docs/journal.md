@@ -1048,3 +1048,10 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
   - Daba por repetidas las preguntas con un enunciado genérico y distinto código («¿Qué imprime este código de Python?»), y habría descartado 13 de programación funcional. El validador tenía el mismo criterio y se alinea. Se recuperan también dos preguntas antiguas que se descartaban.
 - **También:** tres cambios del módulo 36 hechos aquí a mano se llevaron a la biblioteca; si no, la importación los habría deshecho.
 - **Pendiente:** fusionar las dos PR (la de la biblioteca y esta) y desplegar, con la confirmación del responsable; revisión independiente de los cuatro temas.
+
+### 2026-12-05 · Los 23 patrones de la GoF en Informática Básica
+
+- **Qué se pidió:** «lo de los patrones Gof ampliado debe estar en atlas desplegado es importante».
+- **Qué se hizo:** la ampliación del tema de patrones (rama `temas/patrones-gof-completo` de la biblioteca, del 2026-11-22) no se había fusionado nunca. Se integra en la biblioteca (PR aparte, rama `temas/patrones-gof`) y se reimporta aquí: el módulo 02 pasa a tener los 23 patrones y 87 preguntas de repaso. La misma rama traía las gráficas de crecimiento (`curva:<id>`) de la lección de complejidad, así que se portan a la consola (`curso/curvas.py`, regla de imagen en `app/content.py`, estilos y validación).
+- **Decisiones:** se copia el módulo de gráficas de la biblioteca tal cual, para que las dos consolas dibujen lo mismo; las variables de color coinciden. Los ids del banco de repaso se conservan (46 antiguos, 41 nuevos).
+- **Comprobado:** validadores, cobertura, glosario, 1595 tests, Mermaid (32 diagramas) y markdownlint; en Chromium, los 23 patrones con su apartado, los 29 diagramas de clases dibujados y las 6 gráficas de la lección de complejidad, sin errores de JavaScript.
