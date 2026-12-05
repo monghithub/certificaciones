@@ -1012,6 +1012,850 @@
     c: Extraer función da nombre a una idea. Cortar por la mitad no extrae ninguna.
     d: La complejidad total no baja al repartirla. Cada mitad conserva sus decisiones.
   referencia: https://docs.astral.sh/ruff/rules/complex-structure/
+- id: R34-041
+  dominio: 8
+  tarea: '6.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué imprime este código? El libro cuesta 20,80 € con IVA.
+  codigo:
+    lenguaje: python
+    fuente: |
+      from pedidos import IVA, IVA_GENERAL
+
+
+      def importe_linea(linea):
+          if linea["cant"] <= 0:
+              return -1  # código de error: cantidad no válida
+          return linea["precio"] * linea["cant"] * IVA.get(linea["tipo"], IVA_GENERAL)
+
+
+      lineas = [
+          {"tipo": "libro", "precio": 20, "cant": 1},
+          {"tipo": "otro", "precio": 30, "cant": 0},
+      ]
+      print(round(sum(importe_linea(linea) for linea in lineas), 2))
+  opciones:
+  - id: a
+    texto: '20.8'
+  - id: b
+    texto: '19.8'
+  - id: c
+    texto: Un error, porque la segunda línea tiene cantidad 0
+  - id: d
+    texto: '-1'
+  correctas:
+  - b
+  explicacion: El -1 que señala el error se suma como si fuera un importe, así que el total baja de 20,80 a 19,80 sin ningún
+    aviso. Es el problema de los códigos de retorno, que quien llama puede no mirar. Con una excepción, el programa se habría
+    parado en la línea mala.
+  distractores:
+    a: Sería el resultado si la línea mala se ignorara, pero el -1 entra en la suma.
+    c: Devolver -1 no lanza nada. Para que fallara habría que lanzar una excepción.
+    d: El -1 es solo el valor de la segunda línea; sum lo añade al de la primera.
+  referencia: https://docs.python.org/3/tutorial/errors.html
+- id: R34-042
+  dominio: 8
+  tarea: '6.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: buscar_cliente devuelve None si el id no existe, y total_pedido interpreta cliente=None como «pedido sin cliente,
+    sin gastos de envío». ¿Qué ocurre con total_pedido([libro de 20 €], buscar_cliente("c9"), 2) si c9 no existe?
+  opciones:
+  - id: a
+    texto: 'Lanza TypeError: ''NoneType'' object is not subscriptable'
+  - id: b
+    texto: Devuelve 24.3, el total con el envío estándar
+  - id: c
+    texto: 'Devuelve 20.8: el pedido sale sin gastos de envío y sin ningún aviso'
+  - id: d
+    texto: 'Lanza KeyError: ''c9'''
+  correctas:
+  - c
+  explicacion: El None de «no lo he encontrado» entra por la misma puerta que el None de «sin cliente», y total_pedido devuelve
+    solo el subtotal con IVA. Un mismo None con dos significados convierte un error en un resultado aparentemente válido.
+  distractores:
+    a: Es lo que pasa en es_vip, que indexa el None. total_pedido comprueba antes si el cliente es None y no llega a indexarlo.
+    b: Para cobrar envío necesita el país del cliente, y con None sale antes de calcularlo.
+    d: Lo daría CLIENTES["c9"]. buscar_cliente usa get, que devuelve None en lugar de lanzar.
+  referencia: https://refactoring.com/catalog/introduceSpecialCase.html
+- id: R34-043
+  dominio: 8
+  tarea: '6.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: buscar_cliente lanza ClienteNoEncontrado, total_pedido llama a funciones que lanzan LineaNoValida y atender_peticion
+    recibe la petición HTTP. Las dos excepciones heredan de ErrorDePedido. ¿Dónde conviene capturarlas?
+  opciones:
+  - id: a
+    texto: En ningún sitio del código; el framework ya responde con un error interno
+  - id: b
+    texto: En cada función que las lanza, para que no se escapen
+  - id: c
+    texto: En total_pedido, devolviendo 0 si algo falla
+  - id: d
+    texto: En atender_peticion, para traducirlas a una respuesta 400 con el mensaje
+  correctas:
+  - d
+  explicacion: Se captura donde se puede hacer algo útil. La frontera es la única capa que sabe contestar al usuario, y ErrorDePedido
+    le permite capturar todos los errores de datos con un solo except. Los demás errores, que son fallos del programa, siguen
+    subiendo.
+  distractores:
+    a: El usuario recibiría un error interno por un dato suyo que podría corregir. Los errores de datos se traducen a una
+      respuesta que diga qué falla.
+    b: Capturar justo donde se lanza anula la excepción. Esas funciones no saben qué hacer con el error; por eso lo lanzan.
+    c: Un total de 0 € es un dato falso, el mismo problema que el código de retorno ignorado.
+  referencia: https://docs.python.org/3/tutorial/errors.html
+- id: R34-044
+  dominio: 8
+  tarea: '6.2'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: importe_linea lanza LineaNoValida si la cantidad no es mayor que 0. ¿Qué afirmaciones sobre este código son correctas?
+    Marca todas las que correspondan.
+  codigo:
+    lenguaje: python
+    fuente: |
+      def total_seguro(lineas):
+          try:
+              return sum(importe_linea(linea) for linea in lineas)
+          except Exception:
+              return 0
+  opciones:
+  - id: a
+    texto: Un KeyError por una clave mal escrita en importe_linea acaba como un total de 0 €
+  - id: b
+    texto: Captura también KeyboardInterrupt, así que Ctrl+C no para el programa
+  - id: c
+    texto: ruff 0.17.6, con su configuración por defecto, lo marca con BLE001
+  - id: d
+    texto: Es correcto, porque captura la clase base de los errores del dominio
+  - id: e
+    texto: Una línea con cantidad 0 produce un pedido de 0 € sin aviso
+  correctas:
+  - a
+  - c
+  - e
+  explicacion: except Exception captura los errores de datos y también los fallos de programación, y los convierte en un 0.
+    ruff 0.17.6 lo avisa por defecto con BLE001 (blind-except). Lo correcto es capturar el tipo concreto (ErrorDePedido) en
+    la frontera.
+  distractores:
+    b: KeyboardInterrupt hereda de BaseException, no de Exception. Lo captura un except sin tipo (E722), no este.
+    d: La clase base del dominio es ErrorDePedido. Exception es la de casi todos los errores de Python.
+  referencia: https://docs.astral.sh/ruff/rules/blind-except/
+- id: R34-045
+  dominio: 8
+  tarea: '6.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué imprime este programa al ejecutarlo con python -O?
+  codigo:
+    lenguaje: python
+    fuente: |
+      def gastos(tipo_envio):
+          assert tipo_envio in (1, 2), f"tipo de envío desconocido: {tipo_envio}"
+          return 5 if tipo_envio == 1 else 3.5
+
+
+      print(gastos(3))
+  opciones:
+  - id: a
+    texto: 'AssertionError: tipo de envío desconocido: 3'
+  - id: b
+    texto: '3.5'
+  - id: c
+    texto: None
+  - id: d
+    texto: '5'
+  correctas:
+  - b
+  explicacion: Con -O, Python no genera código para los assert, así que el 3 llega al return y se cobra como envío estándar.
+    Por eso los datos de entrada se validan con un if y una excepción, no con assert.
+  distractores:
+    a: Es lo que imprime sin -O. Con optimización, el assert desaparece.
+    c: La función siempre llega a un return con valor.
+    d: Solo el 1 da 5; el 3 cae en la rama del else.
+  referencia: https://docs.python.org/3/reference/simple_stmts.html
+- id: R34-046
+  dominio: 8
+  tarea: '6.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: total_pedido cobra como estándar cualquier tipo de envío distinto de 1. Un equipo añade comprobar_tipo_envio
+    en la frontera para rechazar todo lo que no sea 1 o 2, en el mismo commit en que extrae funciones de calc. ¿Qué problema
+    tiene?
+  opciones:
+  - id: a
+    texto: 'Ninguno: fallar pronto es una refactorización más'
+  - id: b
+    texto: La comprobación tendría que ir dentro de gastos_de_envio, no en la frontera
+  - id: c
+    texto: Mezcla un cambio de comportamiento con una refactorización; rechazar el 3 debería ir en un paso aparte, con su
+      prueba
+  - id: d
+    texto: Debería usar assert, que es más corto
+  correctas:
+  - c
+  explicacion: Antes, un 3 daba un total; ahora da un error. Es un cambio de comportamiento deseado, pero no una refactorización.
+    Si va mezclado y algo falla, no se sabe cuál de los dos cambios lo ha roto, y quien ya enviaba otros valores puede necesitar
+    un aviso.
+  distractores:
+    a: Refactorizar no cambia el comportamiento observable, y aquí cambia a propósito.
+    b: La frontera es donde entran los datos; comprobar allí hace que el error aparezca junto a su causa.
+    d: assert desaparece con python -O; no sirve para validar datos de entrada.
+  referencia: https://martinfowler.com/ieeeSoftware/failFast.pdf
+- id: R34-047
+  dominio: 8
+  tarea: '6.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un formulario de pedido tiene ocho campos y el usuario quiere ver todos los errores a la vez, no corregirlos
+    de uno en uno. ¿Qué enfoque encaja mejor en la validación?
+  opciones:
+  - id: a
+    texto: Lanzar una excepción en el primer campo no válido
+  - id: b
+    texto: Devolver None si algo falla
+  - id: c
+    texto: Usar assert en cada campo
+  - id: d
+    texto: Devolver cada error como valor (Result o una lista de errores) y acumularlos
+  correctas:
+  - d
+  explicacion: Una validación que falla es un resultado esperado. Devolver los errores como valores permite recorrer todos
+    los campos y mostrarlos juntos, que es el argumento de Fowler para sustituir las excepciones por una notificación en las
+    validaciones.
+  distractores:
+    a: La primera excepción corta la validación y el usuario ve un solo error por intento.
+    b: None no dice qué campo falla ni por qué.
+    c: Con python -O los assert desaparecen, y el primero que falla también corta la validación.
+  referencia: https://martinfowler.com/articles/replaceThrowWithNotification.html
+- id: R34-048
+  dominio: 8
+  tarea: '6.4'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada situación con la forma de señalar el resultado que mejor encaja.
+  prompts:
+  - id: '1'
+    texto: Validar un formulario y mostrar todos los errores juntos
+  - id: '2'
+    texto: La base de datos no responde en mitad de un cálculo
+  - id: '3'
+    texto: Buscar en una caché donde no encontrar la clave es normal
+  - id: '4'
+    texto: Un pedido sin cliente que tiene su propia regla de envío
+  opciones:
+  - id: a
+    texto: Result o lista de errores
+  - id: b
+    texto: Excepción
+  - id: c
+    texto: None con el tipo anotado (X | None)
+  - id: d
+    texto: Un caso especial (objeto propio)
+  - id: e
+    texto: Código de retorno -1
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: Los errores esperados que se acumulan van como valores; los inesperados que se tratan lejos, como excepciones.
+    None es aceptable cuando no encontrar es normal y la firma lo dice, y un «vacío» con comportamiento propio merece un caso
+    especial.
+  distractores:
+    e: Un -1 se puede sumar o ignorar sin querer, como pasó con importe_linea. En Python hay alternativas mejores para todos
+      estos casos.
+  referencia: https://docs.python.org/3/glossary.html
+- id: R34-049
+  dominio: 8
+  tarea: '6.5'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: La prueba de caracterización de la lección 4 leía lo esperado con json.load(open("esperado.json")). ¿Qué le pasa
+    y cómo se corrige?
+  opciones:
+  - id: a
+    texto: json.load no acepta ficheros abiertos; hay que pasarle la ruta
+  - id: b
+    texto: El cierre del fichero queda en manos del recolector de basura; se corrige con with open(...) as f
+  - id: c
+    texto: Abre el fichero en modo escritura y lo vacía
+  - id: d
+    texto: 'Nada: open cierra el fichero al terminar de leerlo'
+  correctas:
+  - b
+  explicacion: Nada cierra el fichero explícitamente. python -X dev muestra un ResourceWarning y ruff lo marca con SIM115.
+    Con with, el fichero se cierra al salir del bloque, también si json.load lanza una excepción.
+  distractores:
+    a: json.load recibe un objeto fichero; json.loads recibe una cadena. Ninguno recibe una ruta.
+    c: open sin modo abre para lectura ("r").
+    d: open no sabe cuándo se ha terminado de leer; el fichero queda abierto hasta que se cierra o se recolecta.
+  referencia: https://docs.astral.sh/ruff/rules/open-file-with-context-handler/
+- id: R34-050
+  dominio: 8
+  tarea: '7.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cuál de estos comentarios de total_pedido aporta información que el código no da?
+  opciones:
+  - id: a
+    texto: '# suma el subtotal con IVA'
+  - id: b
+    texto: '# si el cliente es VIP, aplica el descuento VIP'
+  - id: c
+    texto: '# El descuento va antes del envío y puede quitar el envío gratis; pendiente de confirmar con negocio'
+  - id: d
+    texto: '# devuelve el importe redondeado'
+  correctas:
+  - c
+  explicacion: Explica una consecuencia de una decisión y una duda abierta, que no se deducen leyendo el código. Es el caso
+    del VIP que paga más envío de la lección 4.
+  distractores:
+    a: Repite lo que ya dice subtotal_con_iva(lineas).
+    b: Traduce a palabras el if cliente["vip"] de la línea siguiente.
+    d: Repite el return round(importe, 2). Si el redondeo cambia y el comentario no, mentirá.
+  referencia: https://peps.python.org/pep-0008/
+- id: R34-051
+  dominio: 8
+  tarea: '7.1'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Cuáles de estos comentarios son un olor? Marca todos los que correspondan.
+  opciones:
+  - id: a
+    texto: Tres líneas de código antiguo comentado «por si hace falta»
+  - id: b
+    texto: '# TODO: revisar esto'
+  - id: c
+    texto: '# Límite fijado por la normativa de envíos; ver incidencia #214'
+  - id: d
+    texto: '# 5 € el urgente, en una línea que ya cobra 6 €'
+  - id: e
+    texto: Un docstring que dice qué excepción lanza la función
+  correctas:
+  - a
+  - b
+  - d
+  explicacion: El código comentado crea dudas que nadie resuelve (Git ya lo guarda), el TODO no dice qué ni dónde se sigue,
+    y el comentario que contradice el código es peor que ninguno, como dice PEP 8.
+  distractores:
+    c: Explica por qué existe un límite y enlaza dónde se decidió. Es información que el código no puede contar.
+    e: Las excepciones que lanza una función son parte de su contrato, y PEP 257 pide documentarlas.
+  referencia: https://peps.python.org/pep-0008/
+- id: R34-052
+  dominio: 8
+  tarea: '7.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con ruff 0.17.6 y las reglas ERA001, TD002, TD003 y FIX002 activadas, ¿cuál de estos comentarios pasa sin ningún
+    aviso aunque sea un olor?
+  opciones:
+  - id: a
+    texto: '# suma el subtotal'
+  - id: b
+    texto: '# importe += 10'
+  - id: c
+    texto: '# TODO: revisar esto'
+  - id: d
+    texto: '# TODO(ana): quitar el alias calc'
+  correctas:
+  - a
+  explicacion: Para saber si un comentario repite el código hay que entender el código, y eso no lo hace un linter. ERA001
+    detecta código comentado, y las reglas TD y FIX, los TODO incompletos o pendientes.
+  distractores:
+    b: Parece código, y ERA001 (commented-out-code) lo marca.
+    c: Lo marcan TD002 (sin autor), TD003 (sin incidencia) y FIX002 (TODO pendiente).
+    d: Tiene autor, pero TD003 avisa de que falta el enlace a la incidencia y FIX002, de que hay un TODO.
+  referencia: https://docs.astral.sh/ruff/rules/commented-out-code/
+- id: R34-053
+  dominio: 8
+  tarea: '7.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Según PEP 257, ¿qué debería contar el docstring de buscar_cliente(id_cliente), que lanza ClienteNoEncontrado
+    si el id no existe?
+  opciones:
+  - id: a
+    texto: 'La firma: buscar_cliente(id_cliente) -> dict'
+  - id: b
+    texto: Qué devuelve y que lanza ClienteNoEncontrado si el cliente no existe
+  - id: c
+    texto: El autor y la fecha de la última modificación
+  - id: d
+    texto: Que por dentro usa try/except KeyError sobre el diccionario CLIENTES
+  correctas:
+  - b
+  explicacion: El docstring es para quien llama. PEP 257 pide documentar el comportamiento, los argumentos, el valor devuelto,
+    los efectos secundarios y las excepciones que se lanzan.
+  distractores:
+    a: PEP 257 pide no repetir la firma, que ya se obtiene por introspección.
+    c: Eso lo guarda Git (git log, git blame), y se desfasa en el primer cambio.
+    d: Es un detalle de implementación; si cambia, el docstring mentiría. Si hace falta explicarlo, va en un comentario.
+  referencia: https://peps.python.org/pep-0257/
+- id: R34-054
+  dominio: 8
+  tarea: '7.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El docstring de total_pedido tiene un ejemplo que da 24.3. Alguien sube el envío estándar de 3,50 a 4 € y no
+    toca el docstring. ¿Qué evita que el ejemplo quede mintiendo?
+  opciones:
+  - id: a
+    texto: Una revisión anual de la documentación
+  - id: b
+    texto: Mover el ejemplo a la wiki del proyecto
+  - id: c
+    texto: Ejecutar los ejemplos en la integración continua con pytest --doctest-modules
+  - id: d
+    texto: Anotar los tipos de la función
+  correctas:
+  - c
+  explicacion: doctest ejecuta el ejemplo y compara la salida. Con el envío a 4 €, el total sería 24.8 y la prueba fallaría
+    en el mismo cambio que lo provoca.
+  distractores:
+    a: Llega meses tarde, y depende de que alguien lo mire con cuidado.
+    b: Lejos del código se desfasa antes, porque nadie lo mira al cambiar la función.
+    d: Los tipos documentan qué entra y qué sale, no el valor del resultado.
+  referencia: https://docs.python.org/3/library/doctest.html
+- id: R34-055
+  dominio: 8
+  tarea: '7.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cómo deja ruff format 0.17.6 la línea TIPOS = ["libro", "comida", "otro",], que cabe de sobra en 88 caracteres?
+  opciones:
+  - id: a
+    texto: En una línea y con comillas simples
+  - id: b
+    texto: En una línea, quitando la coma final
+  - id: c
+    texto: Igual que está, porque ya cabe en la línea
+  - id: d
+    texto: Un elemento por línea, con la coma final
+  correctas:
+  - d
+  explicacion: La coma final (magic trailing comma) le indica que debe dejar un elemento por línea aunque quepa. Sin esa coma,
+    la lista quedaría en una línea.
+  distractores:
+    a: ruff format usa comillas dobles por defecto.
+    b: Es lo que haría con la lista sin coma final, pero aquí la coma manda.
+    c: El formateador normaliza también los espacios y la coma; el resultado no queda como está.
+  referencia: https://docs.astral.sh/ruff/formatter/
+- id: R34-056
+  dominio: 8
+  tarea: '7.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: PEP 8 recomienda líneas de 79 caracteres y ruff format usa 88 por defecto. En un equipo, la mitad quiere 79 y
+    la otra mitad 88. ¿Qué conviene hacer?
+  opciones:
+  - id: a
+    texto: Elegir un valor, escribirlo en line-length de pyproject.toml y dejar que el formateador lo aplique
+  - id: b
+    texto: Usar 79 porque lo dice PEP 8, aunque haya que formatear a mano
+  - id: c
+    texto: Que cada persona configure su editor como prefiera
+  - id: d
+    texto: Discutirlo en cada revisión de código
+  correctas:
+  - a
+  explicacion: Para PEP 8, la consistencia dentro de un proyecto pesa más que la propia guía. Lo que importa es que haya un
+    único valor, escrito en la configuración y aplicado por una herramienta.
+  distractores:
+    b: PEP 8 admite hasta 99 si el equipo lo acuerda; formatear a mano es lo que el formateador evita.
+    c: Cada fichero acabaría con un estilo distinto, y los cambios de formato se mezclarían con los de verdad.
+    d: Es exactamente el tiempo que el formateador ahorra.
+  referencia: https://peps.python.org/pep-0008/
+- id: R34-057
+  dominio: 8
+  tarea: '7.5'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena estos puntos de control del estilo desde el que avisa antes hasta el último que puede detectar un problema
+    de formato.
+  opciones:
+  - id: a
+    texto: Revisión de código por otra persona
+  - id: b
+    texto: El editor, al guardar el fichero
+  - id: c
+    texto: El hook de pre-commit (ruff-check y ruff-format)
+  - id: d
+    texto: La integración continua con ruff format --check
+  correctas:
+  - b
+  - c
+  - d
+  - a
+  explicacion: Cuanto antes llega el aviso, más barato es corregirlo. La integración continua es la que no se puede saltar,
+    y así la revisión humana ya no tiene que mirar el formato.
+  referencia: https://docs.astral.sh/ruff/integrations/
+- id: R34-058
+  dominio: 8
+  tarea: '7.5'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo activa D103 (función pública sin docstring) en un proyecto con 400 funciones sin documentar, y la integración
+    continua se pone en rojo. ¿Qué conviene hacer?
+  opciones:
+  - id: a
+    texto: Desactivar D103 hasta tener tiempo de documentarlo todo
+  - id: b
+    texto: Escribir 400 docstrings de una línea en un solo commit
+  - id: c
+    texto: Marcar los avisos actuales con ruff check --add-noqa y exigir la regla en el código nuevo
+  - id: d
+    texto: Subir la regla solo como aviso en el editor, sin integración continua
+  correctas:
+  - c
+  explicacion: --add-noqa congela los avisos que ya existen y la regla protege desde hoy el código nuevo. Las marcas se quitan
+    al pasar por cada función, con la regla del campamento.
+  distractores:
+    a: Ese tiempo no suele llegar, y mientras tanto el código nuevo también sale sin documentar.
+    b: Docstrings escritos con prisa para callar al linter suelen repetir el nombre de la función y no aportan.
+    d: Un aviso que se puede ignorar acaba ignorándose; la integración continua es la que no se salta.
+  referencia: https://docs.astral.sh/ruff/settings/
+- id: R34-059
+  dominio: 8
+  tarea: '8.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: GestorPedidos tiene los atributos lineas, cliente, tipo_envio, correo y ruta_csv, y los métodos total, confirmar
+    y exportar. ¿Qué indica mejor que la clase reúne cosas distintas?
+  opciones:
+  - id: a
+    texto: Que tiene cinco atributos
+  - id: b
+    texto: Que usa la biblioteca csv
+  - id: c
+    texto: Que sus métodos son cortos
+  - id: d
+    texto: Que correo solo lo usa confirmar y ruta_csv solo lo usa exportar
+  correctas:
+  - d
+  explicacion: Los atributos que solo usa un método forman un grupo aparte. Cada grupo cambia por un motivo distinto (tarifas,
+    plantilla del correo, formato del fichero) y se puede extraer a su propia clase.
+  distractores:
+    a: Una clase cohesiva puede tener cinco atributos si todos sus métodos los usan. Lo que importa es cómo se reparten.
+    b: Usar una biblioteca no es un problema; lo es mezclar la exportación con el cálculo en la misma clase.
+    c: Métodos cortos no dicen nada de si tienen que ver entre sí.
+  referencia: https://en.wikipedia.org/wiki/Cohesion_(computer_science)
+- id: R34-060
+  dominio: 8
+  tarea: '8.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una clase de 200 líneas lee un formato de fichero antiguo. Todos sus métodos trabajan sobre el mismo búfer y
+    el mismo estado de lectura, y solo cambia cuando cambia el formato. ¿Qué conviene hacer?
+  opciones:
+  - id: a
+    texto: 'Dejarla: tiene un solo propósito y sus métodos comparten los datos'
+  - id: b
+    texto: Pasar cada método a una función suelta
+  - id: c
+    texto: Extraer una clase por cada tipo de registro aunque compartan el estado
+  - id: d
+    texto: Partirla en clases de menos de 50 líneas
+  correctas:
+  - a
+  explicacion: Una clase es pequeña por sus responsabilidades, no por sus líneas. Si todos los métodos usan los mismos datos
+    y la clase cambia por un único motivo, su cohesión es alta, y partirla solo repartiría la lectura.
+  distractores:
+    b: El búfer y el estado compartido tendrían que pasarse de función en función; la clase existe para guardarlos.
+    c: Si comparten el estado, separarlas obliga a que se lo pasen o se lo pidan unas a otras.
+    d: Un límite de líneas no mide la cohesión, y partir por tamaño crea clases que dependen del estado de las otras.
+  referencia: https://en.wikipedia.org/wiki/Cohesion_(computer_science)
+- id: R34-061
+  dominio: 8
+  tarea: '8.2'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada clase con lo que es.
+  prompts:
+  - id: '1'
+    texto: '@dataclass(frozen=True) class Direccion con calle y pais, sin métodos'
+  - id: '2'
+    texto: class Pedido con _lineas y _cliente, que ofrece total() y pais_de_envio()
+  - id: '3'
+    texto: Clase con atributos públicos que otros módulos leen y modifican, y además métodos con reglas de negocio
+  opciones:
+  - id: a
+    texto: Estructura de datos
+  - id: b
+    texto: Objeto
+  - id: c
+    texto: Híbrido
+  - id: d
+    texto: Interfaz
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: La estructura expone datos sin reglas; el objeto oculta sus datos y ofrece operaciones. El híbrido mezcla las
+    dos cosas y tiene los inconvenientes de ambas, así que conviene evitarlo.
+  distractores:
+    d: Una interfaz declara operaciones sin implementarlas. Ninguna de estas clases es una declaración sin implementación.
+  referencia: https://docs.python.org/3/library/dataclasses.html
+- id: R34-062
+  dominio: 8
+  tarea: '8.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Sobre las líneas de pedido se van a añadir muchas operaciones nuevas (peso, volumen, aranceles), y los tipos
+    de línea no van a cambiar. ¿Qué diseño facilita ese cambio?
+  opciones:
+  - id: a
+    texto: Una clase híbrida con atributos públicos y, además, las operaciones como métodos
+  - id: b
+    texto: Una clase por tipo de línea, con un método por operación
+  - id: c
+    texto: Líneas como estructuras de datos y cada operación en una función nueva
+  - id: d
+    texto: 'Da igual: los dos diseños facilitan lo mismo'
+  correctas:
+  - c
+  explicacion: Con estructuras y funciones, una operación nueva es una función nueva y las estructuras no cambian. Con objetos
+    pasa al revés, es fácil añadir tipos y costoso añadir operaciones. Robert C. Martin lo llama antisimetría entre datos
+    y objetos.
+  distractores:
+    a: El híbrido dificulta añadir tanto operaciones como tipos.
+    b: Cada operación nueva obligaría a añadir un método a cada clase. Este diseño encaja cuando lo que crece son los tipos.
+    d: Cada diseño facilita un tipo de cambio distinto; por eso conviene saber cuál se espera.
+  referencia: https://blog.cleancoder.com/uncle-bob/2019/06/16/ObjectsAndDataStructures.html
+- id: R34-063
+  dominio: 8
+  tarea: '8.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un pedido puede tener ahora una dirección de entrega distinta de la del cliente. Hoy, diez funciones de otros
+    módulos calculan el envío con pedido.cliente.direccion.pais. ¿Qué diseño hace que este cambio toque un solo sitio?
+  opciones:
+  - id: a
+    texto: Añadir pedido.entrega y cambiar las diez funciones para que la miren primero
+  - id: b
+    texto: Copiar el país de entrega en cliente.direccion.pais al crear el pedido
+  - id: c
+    texto: Guardar el país en una variable global
+  - id: d
+    texto: Que las funciones llamen a pedido.pais_de_envio() y que solo ese método sepa de dónde sale el país
+  correctas:
+  - d
+  explicacion: La cadena ata a cada función a la estructura interna de pedido, cliente y dirección. Con pais_de_envio(), quien
+    llama solo habla con el pedido, y la regla nueva cambia un método.
+  distractores:
+    a: Funciona, pero hay que cambiar diez sitios y es fácil olvidar uno. Es justo lo que la Ley de Deméter quiere evitar.
+    b: Cambia la dirección del cliente, que es otro dato, y el siguiente pedido de ese cliente saldría con una dirección equivocada.
+    c: Un estado global oculta de dónde viene el dato y se rompe con dos pedidos a la vez.
+  referencia: https://en.wikipedia.org/wiki/Law_of_Demeter
+- id: R34-064
+  dominio: 8
+  tarea: '8.3'
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: ¿Qué afirmaciones sobre la Ley de Deméter son correctas? Marca todas las que correspondan.
+  opciones:
+  - id: a
+    texto: Encadenar cliente.direccion.pais sobre dataclass sin reglas es un problema menor que atravesar objetos para decidir
+      fuera de ellos
+  - id: b
+    texto: texto.strip().lower() la incumple, porque tiene dos puntos
+  - id: c
+    texto: Aplicada al pie de la letra puede obligar a escribir muchos métodos que solo delegan
+  - id: d
+    texto: Un método puede llamar a métodos de sus parámetros
+  - id: e
+    texto: Prohíbe que un objeto tenga métodos de consulta
+  correctas:
+  - a
+  - c
+  - d
+  explicacion: La ley permite hablar con el propio objeto, los parámetros, los objetos creados y los atributos. Importa sobre
+    todo con objetos que tienen reglas; sobre estructuras de datos, encadenar es navegar datos. Su coste conocido son los
+    métodos que solo delegan.
+  distractores:
+    b: Cada llamada devuelve un valor nuevo calculado del anterior, no la estructura interna de otro objeto. Contar puntos
+      es solo un resumen de la ley.
+    e: Las consultas están permitidas; lo que evita es recorrer los objetos que devuelven otros objetos.
+  referencia: https://en.wikipedia.org/wiki/Law_of_Demeter
+- id: R34-065
+  dominio: 8
+  tarea: '8.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué imprime este código? PedidoAbierto es una dataclass con lineas, cliente y tipo_envio. El libro cuesta 20,80
+    € con IVA, el descuento VIP es del 5 % por debajo de 100 € y el envío estándar a Francia cuesta 25 €.
+  codigo:
+    lenguaje: python
+    fuente: |
+      def importe_a_cobrar(pedido):
+          importe = subtotal_con_iva(pedido.lineas)
+          if pedido.cliente.vip:
+              importe = descuento_vip(importe)
+          pais = pedido.cliente.direccion.pais
+          return round(importe + gastos_de_envio(importe, pais, pedido.tipo_envio), 2)
+
+
+      ana = Cliente("Ana", True, Direccion("Mayor 1", "FR"))
+      linea = {"tipo": "libro", "precio": 20, "cant": 1}
+      print(importe_a_cobrar(PedidoAbierto([linea], ana, 2)))
+  opciones:
+  - id: a
+    texto: '45.8'
+  - id: b
+    texto: '44.76'
+  - id: c
+    texto: '19.76'
+  - id: d
+    texto: '23.26'
+  correctas:
+  - b
+  explicacion: 20,80 × 0,95 = 19,76 por ser VIP, más 25 € de envío estándar internacional. pedido.total() da lo mismo; la
+    diferencia es que importe_a_cobrar pregunta los datos y aplica las reglas fuera del pedido, y hay que cambiarla a mano
+    si cambian.
+  distractores:
+    a: Es el total sin descuento VIP (20,80 + 25).
+    c: Es el importe con descuento, sin sumar el envío.
+    d: Sería con envío estándar nacional (19,76 + 3,50), pero el país es Francia.
+  referencia: https://martinfowler.com/bliki/TellDontAsk.html
+- id: R34-066
+  dominio: 8
+  tarea: '8.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué posición tiene Martin Fowler sobre tell, don't ask?
+  opciones:
+  - id: a
+    texto: Que hay que eliminar los métodos de consulta de las clases
+  - id: b
+    texto: Que es la regla central de la orientación a objetos y la aplica sin excepciones
+  - id: c
+    texto: 'Que no la usa como regla: busca juntar datos y comportamiento, y avisa contra quitar todas las consultas'
+  - id: d
+    texto: Que solo tiene sentido en lenguajes sin getters
+  correctas:
+  - c
+  explicacion: Fowler la ve como un paso hacia lo que de verdad busca, poner juntos los datos y el comportamiento que los
+    usa. Avisa de quienes intentan eliminar todos los métodos de consulta, porque a veces un objeto colabora bien dando información.
+  distractores:
+    a: Es precisamente el extremo del que avisa.
+    b: Dice que no la usa como regla.
+    d: No la relaciona con el lenguaje, sino con dónde están los datos y el comportamiento.
+  referencia: https://martinfowler.com/bliki/TellDontAsk.html
+- id: R34-067
+  dominio: 8
+  tarea: '8.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En una revisión ves que una función consulta la base de datos dos veces por cada línea del pedido, y el pedido
+    puede tener cientos de líneas. ¿Qué comentario sigue la guía de revisión de Google?
+  opciones:
+  - id: a
+    texto: '«Nit: consultas de más.»'
+  - id: b
+    texto: «¿Por qué has hecho esto así?»
+  - id: c
+    texto: «Esto está mal, rehazlo.»
+  - id: d
+    texto: «Esta función hace dos consultas por línea; con una consulta para todo el pedido bastaría y evitaríamos cientos
+      de viajes a la base de datos.»
+  correctas:
+  - d
+  explicacion: Habla del código y no de la persona, explica el problema y por qué importa, y sugiere una dirección. Así quien
+    escribió el cambio puede decidir cómo arreglarlo y aprende algo para la próxima vez.
+  distractores:
+    a: Nit marca un detalle que se puede ignorar, y cientos de consultas de más no lo son.
+    b: Suena a reproche hacia la persona y no explica qué problema se ve.
+    c: No dice qué está mal ni por qué, y no es cortés.
+  referencia: https://google.github.io/eng-practices/review/reviewer/comments.html
+- id: R34-068
+  dominio: 8
+  tarea: '8.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Te llega para revisar un cambio de 1500 líneas que mueve y renombra el módulo de pedidos y, de paso, corrige
+    el redondeo del IVA. ¿Qué es lo más útil?
+  opciones:
+  - id: a
+    texto: 'Pedir que se separe en dos cambios: el movimiento y renombrado por un lado, el arreglo del redondeo por otro'
+  - id: b
+    texto: Aprobarlo para no frenar al equipo, porque las pruebas pasan
+  - id: c
+    texto: Revisar solo el arreglo del redondeo y dar por bueno el resto
+  - id: d
+    texto: Rechazarlo y pedir que no se renombre el módulo
+  correctas:
+  - a
+  explicacion: La refactorización y el cambio de comportamiento van en cambios distintos, como en la lección 3, y la guía
+    de Google lo pide también para la revisión. Separados, el renombrado se revisa rápido y el arreglo no queda escondido
+    entre 1500 líneas.
+  distractores:
+    b: Las pruebas pasando no dicen si el arreglo del redondeo es correcto ni si cambia algún importe.
+    c: Entre 1500 líneas movidas es difícil hasta encontrar dónde está el arreglo.
+    d: Renombrar puede ser una buena mejora; el problema es mezclarlo con el arreglo.
+  referencia: https://google.github.io/eng-practices/review/developer/small-cls.html
+- id: R34-069
+  dominio: 8
+  tarea: '8.5'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué conviene comprobar de forma automática, antes de que el cambio llegue a la persona que revisa? Marca todas
+    las que correspondan.
+  opciones:
+  - id: a
+    texto: Que el código está formateado (ruff format --check)
+  - id: b
+    texto: Que el diseño encaja con el resto del sistema
+  - id: c
+    texto: Que no hay excepciones capturadas a ciegas ni código comentado (ruff check)
+  - id: d
+    texto: Que los nombres dicen para qué sirve cada cosa
+  - id: e
+    texto: Que las pruebas pasan (pytest)
+  correctas:
+  - a
+  - c
+  - e
+  explicacion: Lo que una herramienta comprueba bien no debería costar tiempo de una persona. Así la revisión se centra en
+    lo que solo una persona juzga.
+  distractores:
+    b: Saber si un diseño encaja exige entender el sistema; es lo primero que mira quien revisa.
+    d: Un linter no sabe si un nombre revela la intención; es una de las preguntas de la lista de comprobación.
+  referencia: https://google.github.io/eng-practices/review/reviewer/looking-for.html
+- id: R34-070
+  dominio: 8
+  tarea: '8.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un cambio mejora claramente el cálculo del envío y tiene pruebas, pero tú habrías llamado importe_final a la
+    variable que se llama total. ¿Qué haces?
+  opciones:
+  - id: a
+    texto: Cambiar tú el nombre en su rama sin decir nada
+  - id: b
+    texto: No aprobarlo hasta que cambie el nombre
+  - id: c
+    texto: Aprobarlo y dejar el nombre como sugerencia marcada con «Nit:»
+  - id: d
+    texto: No comentar nada para no molestar
+  correctas:
+  - c
+  explicacion: Se aprueba un cambio cuando mejora claramente la salud del código, aunque no sea perfecto. Una preferencia
+    personal se marca con Nit para que se pueda ignorar sin bloquear.
+  distractores:
+    a: Quien escribió el cambio es responsable de él, y la revisión también sirve para aprender; cambiarlo en silencio no
+      ayuda a ninguna de las dos cosas.
+    b: Bloquear un cambio útil por gusto frena al equipo sin mejorar el código.
+    d: Una sugerencia marcada como Nit no molesta y puede ser útil; callarla pierde la ocasión.
+  referencia: https://google.github.io/eng-practices/review/reviewer/standard.html
 - id: R34-038
   dominio: 8
   tarea: '3.3'
@@ -1086,3 +1930,56 @@
   explicacion: extend-select añade reglas a las de por defecto; select las sustituiría. El umbral de C901 se configura en
     la sección mccabe, el nombre de la herramienta original de la que viene la regla.
   referencia: https://docs.astral.sh/ruff/settings/
+- id: R34-071
+  dominio: 8
+  tarea: '6.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa buscar_cliente para que lance ClienteNoEncontrado y conserve el KeyError original como causa.
+  codigo:
+    lenguaje: python
+    fuente: |
+      def buscar_cliente(id_cliente):
+          try:
+              return CLIENTES[id_cliente]
+          except KeyError as err:
+              [[1]] ClienteNoEncontrado(
+                  f"no hay ningún cliente con id {id_cliente!r}"
+              ) [[2]] err
+  huecos:
+  - id: '1'
+    respuestas:
+    - raise
+  - id: '2'
+    respuestas:
+    - from
+  explicacion: raise … from err guarda el KeyError en __cause__, y Python muestra las dos excepciones unidas por «The above
+    exception was the direct cause of the following exception». La regla B904 de ruff avisa si falta el from dentro de un
+    except.
+  referencia: https://docs.python.org/3/reference/simple_stmts.html
+- id: R34-072
+  dominio: 8
+  tarea: '7.3'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa el docstring de descuento_vip con las comillas que pide PEP 257 y un ejemplo que doctest pueda ejecutar.
+  codigo:
+    lenguaje: python
+    fuente: |
+      def descuento_vip(importe):
+          [[1]]Aplica el descuento VIP: 10 % por encima de 100 €, 5 % en el resto.
+
+          [[2]] descuento_vip(200)
+          180.0
+          """
+          return importe * (0.9 if importe > VIP_DESCUENTO_MAYOR_DESDE else 0.95)
+  huecos:
+  - id: '1'
+    respuestas:
+    - '"""'
+  - id: '2'
+    respuestas:
+    - '>>>'
+  explicacion: PEP 257 pide comillas dobles triples. doctest busca las líneas que empiezan por >>>, las ejecuta y compara
+    la salida con la línea siguiente; aquí, 200 × 0,9 = 180.0.
+  referencia: https://docs.python.org/3/library/doctest.html

@@ -6,6 +6,14 @@
   alias:
   - Arrange, Act, Assert
   - AAA
+- id: abstraccion
+  termino: Grado de abstracción
+  categoria: metrica
+  definicion: A = Na / Nc, el número de clases abstractas e interfaces dividido entre el total de clases del componente. Va
+    de 0 (todo concreto) a 1 (todo abstracto).
+  referencia: https://en.wikipedia.org/wiki/Software_package_metrics
+  alias:
+  - abstracción A
 - id: access-token
   termino: Token de acceso
   categoria: concepto
@@ -77,6 +85,15 @@
   alias:
   - adaptadores de salida
   - adaptador secundario
+- id: adaptadores-de-interfaz
+  termino: Adaptadores de interfaz
+  categoria: concepto
+  definicion: Tercer círculo. Convierte datos entre el formato que conviene a los casos de uso y el que conviene a lo exterior
+    (web, base de datos). Aquí viven controladores, presentadores, view models y gateways implementados.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+  alias:
+  - Interface Adapters
+  - adaptador de interfaz
 - id: adapter
   termino: Adapter
   categoria: tecnica
@@ -86,6 +103,15 @@
   referencia: https://refactoring.guru/design-patterns/adapter
   alias:
   - adaptador
+- id: adp
+  termino: Principio de dependencias acíclicas
+  categoria: concepto
+  definicion: El grafo de dependencias entre componentes no debe tener ciclos. Un ciclo se rompe con inversión de dependencias
+    (una interfaz en el componente adecuado) o sacando lo común a un componente nuevo.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  alias:
+  - ADP
+  - Acyclic Dependencies Principle
 - id: adr
   termino: Registro de decisión de arquitectura
   categoria: tecnica
@@ -149,6 +175,15 @@
   alias:
   - at least once
   - al menos una vez
+- id: aliasing
+  termino: Aliasing
+  categoria: concepto
+  definicion: Situación en la que dos variables apuntan al mismo objeto mutable, de modo que un cambio hecho a través de una
+    se ve en la otra. Es la fuente de muchos errores que la inmutabilidad evita.
+  referencia: https://docs.python.org/3/library/copy.html
+  alias:
+  - alias compartido
+  - referencia compartida
 - id: alpn
   termino: ALPN
   categoria: concepto
@@ -194,6 +229,15 @@
   alias:
   - type hints
   - anotaciones de tipo
+- id: ansible
+  termino: Ansible
+  categoria: tecnica
+  definicion: Herramienta de automatización (GPL 3.0) sin agentes que se conecta por SSH y ejecuta tareas descritas en playbooks
+    YAML. Sus módulos son idempotentes. Se usa sobre todo para configurar máquinas que ya existen.
+  usar_cuando: Hay que instalar y configurar software en servidores o equipos de red existentes.
+  no_usar_cuando: Hay que crear y destruir recursos de una plataforma y seguir qué existe; para eso usa Terraform u OpenTofu,
+    que guardan un estado.
+  referencia: https://docs.ansible.com/projects/ansible/latest/getting_started/introduction.html
 - id: antipatron
   termino: Antipatrón
   categoria: concepto
@@ -213,6 +257,17 @@
   - API gateway
   - BFF
   - backend for frontend
+- id: aplicacion-parcial
+  termino: Aplicación parcial
+  categoria: tecnica
+  definicion: Fijar algunos argumentos de una función y obtener otra función que espera el resto. En Python, functools.partial(precio_final,
+    iva=21).
+  usar_cuando: Para adaptar una función general a un caso concreto que se usa muchas veces o para pasarla a map o sorted.
+  no_usar_cuando: Si una función con nombre propio (def precio_con_iva_general) se lee mejor; entonces, esa función.
+  referencia: https://docs.python.org/3/library/functools.html
+  alias:
+  - aplicar parcialmente
+  - partial application
 - id: app-role
   termino: Rol de aplicación
   categoria: concepto
@@ -255,6 +310,15 @@
   referencia: https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/
   alias:
   - Onion Architecture
+- id: arquitectura-de-plugins
+  termino: Arquitectura de plugins
+  categoria: concepto
+  definicion: Forma de ver el sistema en la que el núcleo de negocio no conoce sus extensiones y estas se enchufan a él implementando
+    sus interfaces. En Clean Architecture la web, la base de datos y hasta el main son plugins del núcleo.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  alias:
+  - plugin
+  - plugins
 - id: arquitectura-en-capas
   termino: Arquitectura en capas
   categoria: tecnica
@@ -292,6 +356,12 @@
   definicion: Reparto de cada gasto al equipo, producto o entorno que lo genera, mediante cuentas, etiquetas y reglas para
     lo compartido.
   referencia: https://www.finops.org/framework/capabilities/
+- id: atlantis
+  termino: Atlantis
+  categoria: tecnica
+  definicion: Servidor de código abierto (Apache 2.0) que ejecuta terraform plan y apply desde los comentarios de las pull
+    requests, bloquea cada directorio mientras la PR está abierta y publica el plan en ella.
+  referencia: https://www.runatlantis.io/
 - id: atomicos
   termino: Variables atómicas
   categoria: tecnica
@@ -352,9 +422,18 @@
     construir una cadena de firmas, a través de intermedios, hasta una de ellas.
   referencia: https://letsencrypt.org/certificates/
   alias:
-  - CA
   - autoridades de certificación
   - cadena de confianza
+- id: backend
+  termino: Backend
+  categoria: concepto
+  definicion: Lugar donde Terraform guarda el estado. El local es un fichero en el directorio; los remotos (S3, PostgreSQL,
+    HCP Terraform…) lo comparten entre el equipo y la CI, y la mayoría lo bloquea durante cada operación.
+  referencia: https://developer.hashicorp.com/terraform/language/backend
+  alias:
+  - backends
+  - backend remoto
+  - backends remotos
 - id: backstage
   termino: Backstage
   categoria: tecnica
@@ -398,6 +477,12 @@
   alias:
   - BFS
   - breadth-first search
+- id: bicep
+  termino: Bicep
+  categoria: concepto
+  definicion: Lenguaje declarativo de Microsoft para describir recursos de Azure, que se traduce a plantillas de Azure Resource
+    Manager. Solo sirve para Azure. En esta biblioteca solo se menciona.
+  referencia: https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview
 - id: bind-mount
   termino: Bind mount
   categoria: concepto
@@ -415,6 +500,42 @@
   referencia: https://git-scm.com/book/en/v2/Git-Internals-Git-Objects
   alias:
   - blobs
+- id: bloque-import
+  termino: Bloque import
+  categoria: tecnica
+  definicion: Bloque que declara en el código que un objeto que ya existe debe pasar a gestionarse con una dirección de recurso.
+    Se ve en el plan antes de aplicarlo y puede generar un borrador de configuración con -generate-config-out.
+  referencia: https://developer.hashicorp.com/terraform/language/import
+  alias:
+  - import block
+  - bloques import
+- id: bloque-moved
+  termino: Bloque moved
+  categoria: tecnica
+  definicion: Bloque que indica que un recurso o módulo ha cambiado de dirección (por un renombrado o al meterlo en un módulo),
+    para que Terraform mueva su entrada en el estado en vez de destruirlo y crearlo de nuevo.
+  referencia: https://developer.hashicorp.com/terraform/language/modules/develop/refactoring
+  alias:
+  - moved block
+  - bloques moved
+- id: bloque-removed
+  termino: Bloque removed
+  categoria: tecnica
+  definicion: Bloque que saca un recurso de la configuración y decide qué pasa con el objeto real; con lifecycle destroy =
+    false, Terraform deja de gestionarlo sin destruirlo.
+  referencia: https://developer.hashicorp.com/terraform/language/block/removed
+  alias:
+  - removed block
+  - bloques removed
+- id: bloqueo-de-estado
+  termino: Bloqueo del estado
+  categoria: tecnica
+  definicion: Mecanismo por el que una operación que puede escribir el estado lo bloquea para que nadie más lo cambie a la
+    vez. Si el bloqueo queda huérfano, se libera con force-unlock después de comprobar que no hay nadie trabajando.
+  referencia: https://developer.hashicorp.com/terraform/language/state/locking
+  alias:
+  - state locking
+  - bloqueo de estado
 - id: bloqueo-optimista
   termino: Bloqueo optimista
   categoria: tecnica
@@ -447,6 +568,17 @@
   alias:
   - broker
   - brokers
+- id: bsl
+  termino: Business Source License
+  categoria: concepto
+  definicion: Licencia de código fuente disponible que permite usar el código, pero restringe el uso en productos que compitan
+    con el del licenciante, y que pasa a ser una licencia abierta tras una fecha de cambio. En Terraform, la fecha de cambio
+    es cuatro años después de publicar cada versión, y la licencia de destino es MPL 2.0.
+  referencia: https://github.com/hashicorp/terraform/blob/main/LICENSE
+  alias:
+  - BSL
+  - BUSL
+  - BSL 1.1
 - id: bucle-eventos
   termino: Bucle de eventos
   categoria: concepto
@@ -583,12 +715,35 @@
   alias:
   - casos de uso
   - servicio de aplicación
+- id: caso-especial
+  termino: Caso especial
+  categoria: tecnica
+  definicion: Objeto que representa un caso particular (un cliente anónimo, un cliente desconocido) con su propio comportamiento,
+    para que el código no tenga que comprobar None en cada sitio. La refactorización que lo crea es Introduce Special Case,
+    también llamada Introduce Null Object.
+  usar_cuando: Cuando muchas funciones comprueban el mismo valor especial y hacen lo mismo con él.
+  no_usar_cuando: Cuando la ausencia es un error para quien llama; ahí conviene lanzar una excepción con nombre.
+  referencia: https://refactoring.com/catalog/introduceSpecialCase.html
+  alias:
+  - casos especiales
+  - Special Case
+  - Introduce Special Case
+  - Null Object
 - id: catalogo-de-software
   termino: Catálogo de software
   categoria: concepto
   definicion: Registro de los componentes, API y sistemas de una organización con sus responsables. En Backstage se alimenta
     de ficheros catalog-info.yaml.
   referencia: https://backstage.io/docs/features/software-catalog/descriptor-format
+- id: ccp
+  termino: Principio de cierre común
+  categoria: concepto
+  definicion: Agrupar en un componente las clases que cambian por los mismos motivos y al mismo tiempo, y separar las que
+    cambian por motivos distintos. Es la responsabilidad única aplicada a componentes.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  alias:
+  - CCP
+  - Common Closure Principle
 - id: cdc
   termino: Captura de cambios de datos
   categoria: tecnica
@@ -631,6 +786,12 @@
   categoria: tecnica
   definicion: Cargar a cada equipo el coste de su uso en su presupuesto.
   referencia: https://www.finops.org/framework/capabilities/
+- id: checkov
+  termino: Checkov
+  categoria: tecnica
+  definicion: Analizador estático de código abierto (Apache 2.0) que busca configuraciones inseguras en Terraform, Kubernetes,
+    Dockerfile y otros formatos con cientos de reglas, como puertos de administración abiertos a Internet.
+  referencia: https://www.checkov.io/
 - id: chunking-sintactico
   termino: Troceado por árbol sintáctico
   categoria: tecnica
@@ -659,6 +820,14 @@
   - AEAD
   - AES-GCM
   - ChaCha20-Poly1305
+- id: cifrado-de-estado
+  termino: Cifrado del estado
+  categoria: tecnica
+  definicion: Función de OpenTofu (desde la 1.7) que cifra el estado y los planes guardados en el cliente, con una clave derivada
+    de una frase (pbkdf2) o de un gestor de claves, antes de enviarlos al backend.
+  referencia: https://opentofu.org/docs/language/state/encryption/
+  alias:
+  - state encryption
 - id: circuit-breaker
   termino: Interruptor
   categoria: tecnica
@@ -667,6 +836,18 @@
   referencia: https://martinfowler.com/bliki/CircuitBreaker.html
   alias:
   - circuit breaker
+- id: circulos
+  termino: Círculos de Clean Architecture
+  categoria: concepto
+  definicion: Los anillos del diagrama de Clean Architecture. De dentro afuera, entidades, casos de uso, adaptadores de interfaz
+    y frameworks y drivers. Son un esquema, no un número fijo; puede haber más si se cumple la regla de dependencias.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+  alias:
+  - círculos concéntricos
+  - círculo interior
+  - círculos interiores
+  - círculo exterior
+  - círculos exteriores
 - id: claude-context
   termino: Claude Context
   categoria: tecnica
@@ -776,6 +957,29 @@
   - cliente confidencial
   - clientes públicos
   - clientes confidenciales
+- id: closure
+  termino: Closure
+  categoria: concepto
+  definicion: Función que recuerda las variables del ámbito donde se creó y puede usarlas después, cuando ese ámbito ya ha
+    terminado. Permite fabricar funciones configuradas (con_descuento(20)) y guardar estado privado.
+  usar_cuando: Para crear funciones a partir de parámetros (fábricas de funciones) y para callbacks que necesitan datos del
+    contexto.
+  no_usar_cuando: Para estado mutable compartido difícil de seguir; si el estado crece, una clase o un objeto con nombre se
+    entiende mejor.
+  referencia: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures
+  alias:
+  - closures
+  - clausura
+  - clausuras
+  - cierre léxico
+- id: cloudformation
+  termino: AWS CloudFormation
+  categoria: tecnica
+  definicion: Servicio de AWS para describir recursos de AWS en plantillas JSON o YAML. Solo sirve para AWS, y el estado lo
+    guarda el propio servicio. En esta biblioteca solo se menciona.
+  referencia: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+  alias:
+  - CloudFormation
 - id: cobertura
   termino: Cobertura de código
   categoria: metrica
@@ -808,6 +1012,14 @@
   definicion: Servidor MCP local (licencia MIT, un solo binario) que construye un grafo de código persistente con Tree-sitter
     y SQLite y lo expone con herramientas como get_architecture, trace_path o detect_changes. No incluye ningún modelo.
   referencia: https://github.com/DeusData/codebase-memory-mcp
+- id: codigo-comentado
+  termino: Código comentado
+  categoria: concepto
+  definicion: Código desactivado con comentarios «por si hace falta». Nadie sabe si sigue siendo útil y nadie se atreve a
+    borrarlo. El historial de Git ya lo guarda; ruff lo detecta con ERA001.
+  referencia: https://docs.astral.sh/ruff/rules/commented-out-code/
+  alias:
+  - commented-out code
 - id: codigo-de-estado
   termino: Código de estado
   categoria: concepto
@@ -817,6 +1029,17 @@
   alias:
   - códigos de estado
   - status code
+- id: codigo-de-retorno
+  termino: Código de retorno
+  categoria: concepto
+  definicion: Valor especial (-1, 0, False) que una función devuelve para indicar que ha fallado. Quien llama puede no comprobarlo,
+    y entonces el error se trata como un dato normal, como el -1 que se resta del total de un pedido.
+  usar_cuando: En lenguajes sin excepciones, como C o Go, comprobándolo en cada llamada.
+  no_usar_cuando: En Python o Java para señalar errores; lanza una excepción con nombre o devuelve un Result.
+  referencia: https://docs.python.org/3/tutorial/errors.html
+  alias:
+  - códigos de retorno
+  - código de error
 - id: codigo-de-salida
   termino: Código de salida
   categoria: concepto
@@ -911,6 +1134,14 @@
   referencia: https://git-scm.com/book/en/v2/Git-Internals-Git-Objects
   alias:
   - commits
+- id: comparticion-estructural
+  termino: Compartición estructural
+  categoria: tecnica
+  definicion: 'Técnica de las estructuras persistentes: la versión nueva apunta a las partes de la anterior que no han cambiado,
+    en lugar de copiarlas. Solo es segura porque esas partes son inmutables.'
+  referencia: https://pyrsistent.readthedocs.io/en/latest/intro.html
+  alias:
+  - structural sharing
 - id: compensacion
   termino: Transacción compensatoria
   categoria: concepto
@@ -935,6 +1166,33 @@
   definicion: Resultado futuro que se puede componer (thenCombine, thenCompose), limitar en el tiempo (completeOnTimeout,
     orTimeout) y recuperar de errores (exceptionally) sin bloquear.
   referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html
+- id: componente
+  termino: Componente
+  categoria: concepto
+  definicion: Unidad de despliegue, la más pequeña que se puede publicar como parte de un sistema; en Java, un fichero JAR.
+    Los principios de componentes de Martin deciden qué clases van juntas y cómo dependen los componentes entre sí.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  alias:
+  - componentes
+- id: componente-main
+  termino: Componente Main
+  categoria: concepto
+  definicion: El componente más sucio y de más bajo nivel. Crea las fábricas, las estrategias y los adaptadores, los conecta
+    y entrega el control al núcleo. En Spring Boot equivale a la clase de la aplicación y a las clases de configuración.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  alias:
+  - componente principal
+  - Main
+- id: composicion
+  termino: Composición de funciones
+  categoria: tecnica
+  definicion: Crear una función nueva encadenando otras, de modo que la salida de una es la entrada de la siguiente. En Java,
+    f.andThen(g) aplica f y luego g, y f.compose(g) aplica g y luego f.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html
+  alias:
+  - composición
+  - componer
+  - function composition
 - id: composicion-api
   termino: Composición de APIs
   categoria: tecnica
@@ -1008,6 +1266,12 @@
   alias:
   - '@ConfigurationProperties'
   - ConfigurationProperties
+- id: conftest
+  termino: Conftest
+  categoria: tecnica
+  definicion: Herramienta de código abierto (Apache 2.0) que aplica políticas Rego de OPA a ficheros de configuración, como
+    el plan de Terraform en JSON, y falla si alguna regla deny se cumple.
+  referencia: https://www.conftest.dev/
 - id: confused-deputy
   termino: Confused deputy
   categoria: concepto
@@ -1103,6 +1367,15 @@
   alias:
   - hashCode
   - equals
+- id: controlador
+  termino: Controlador
+  categoria: concepto
+  definicion: Adaptador que recibe la entrada de un framework (una petición HTTP, un mensaje), la convierte en un modelo de
+    petición y llama a la frontera de entrada del caso de uso. No decide nada de negocio.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+  alias:
+  - controladores
+  - controller
 - id: conventional-commits
   termino: Conventional Commits
   categoria: tecnica
@@ -1117,6 +1390,15 @@
   referencia: https://www.rfc-editor.org/rfc/rfc6265
   alias:
   - cookies
+- id: copia-defensiva
+  termino: Copia defensiva
+  categoria: tecnica
+  definicion: Copiar una colección mutable al recibirla (o al devolverla) para que quien la pasó no pueda cambiar el objeto
+    después. En un record de Java se hace en el constructor compacto con List.copyOf.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html
+  alias:
+  - copias defensivas
+  - defensive copy
 - id: coreografia
   termino: Coreografía
   categoria: tecnica
@@ -1180,6 +1462,24 @@
   - clave pública
   - clave privada
   - asimétrica
+- id: crossplane
+  termino: Crossplane
+  categoria: tecnica
+  definicion: Proyecto de la CNCF (Apache 2.0) que gestiona infraestructura externa desde Kubernetes, como recursos de Kubernetes
+    que unos controladores reconcilian de forma continua.
+  usar_cuando: La organización ya opera todo con Kubernetes y GitOps y quiere que la infraestructura se reconcilie igual que
+    las aplicaciones.
+  no_usar_cuando: No hay un clúster de Kubernetes que mantener; en ese caso Terraform u OpenTofu en un pipeline es más sencillo.
+  referencia: https://www.crossplane.io/
+- id: crp
+  termino: Principio de reutilización común
+  categoria: concepto
+  definicion: No obligar a quien usa un componente a depender de clases que no necesita. Las clases que se usan juntas van
+    juntas; las demás, a otro componente. Es la segregación de interfaces aplicada a componentes.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  alias:
+  - CRP
+  - Common Reuse Principle
 - id: csp
   termino: Content Security Policy
   categoria: concepto
@@ -1222,6 +1522,19 @@
   alias:
   - WITH
   - expresión de tabla común
+- id: currying
+  termino: Currying
+  categoria: tecnica
+  definicion: 'Transformar una función de varios argumentos en una cadena de funciones de un argumento: f(a, b) pasa a ser
+    f(a)(b). Facilita la aplicación parcial. Toma el nombre del lógico Haskell Curry.'
+  usar_cuando: En TypeScript, para fabricar funciones configuradas con flechas encadenadas.
+  no_usar_cuando: En Java, donde Function<A, Function<B, C>> se lee mal; una BiFunction o un método con dos parámetros es
+    más claro.
+  referencia: https://www.typescriptlang.org/docs/handbook/2/functions.html
+  alias:
+  - currificar
+  - currificada
+  - currificación
 - id: ddd
   termino: Domain-Driven Design
   categoria: tecnica
@@ -1241,6 +1554,16 @@
   - dead letter queue
   - DLQ
   - cola de mensajes muertos
+- id: declarativo
+  termino: Enfoque declarativo
+  categoria: concepto
+  definicion: Forma de describir la infraestructura indicando el estado final deseado («quiero tres servidores»), y dejando
+    que la herramienta calcule qué pasos hacen falta para llegar a él desde el estado actual.
+  referencia: https://developer.hashicorp.com/terraform/language
+  alias:
+  - declarativo
+  - declarativa
+  - declarativos
 - id: decorator
   termino: Decorator
   categoria: tecnica
@@ -1300,6 +1623,16 @@
   alias:
   - drift
   - OutOfSync
+- id: desbordamiento-de-pila
+  termino: Desbordamiento de pila
+  categoria: concepto
+  definicion: Error que se produce cuando la pila de llamadas supera su tamaño máximo, normalmente por una recursión demasiado
+    profunda. En Java es StackOverflowError, en Python RecursionError y en Node RangeError.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/StackOverflowError.html
+  alias:
+  - stack overflow
+  - StackOverflowError
+  - RecursionError
 - id: descriptor
   termino: Descriptor de fichero
   categoria: concepto
@@ -1324,6 +1657,12 @@
   referencia: https://martinfowler.com/bliki/ContinuousDelivery.html
   alias:
   - continuous deployment
+- id: detalle
+  termino: Detalle según Martin
+  categoria: concepto
+  definicion: Lo que las reglas de negocio no necesitan conocer para funcionar. La base de datos, la web, el framework y los
+    dispositivos. Martin defiende tratarlos como plugins de las reglas de negocio y retrasar las decisiones sobre ellos.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
 - id: deuda-tecnica
   termino: Deuda técnica
   categoria: concepto
@@ -1353,6 +1692,14 @@
   - direcciones IP
   - IPv4
   - IPv6
+- id: distancia
+  termino: Distancia a la secuencia principal
+  categoria: metrica
+  definicion: D = |A + I − 1|, entre 0 y 1. Con D = 0 el componente está sobre la secuencia principal; cuanto más se acerque
+    a 1, más cerca está de una de las dos zonas de exclusión.
+  referencia: https://en.wikipedia.org/wiki/Software_package_metrics
+  alias:
+  - distancia D
 - id: dns
   termino: DNS
   categoria: concepto
@@ -1396,6 +1743,22 @@
   categoria: tecnica
   definicion: Fichero de texto con las instrucciones para construir una imagen (FROM, RUN, COPY, CMD…).
   referencia: https://docs.docker.com/reference/dockerfile/
+- id: docstring
+  termino: Docstring
+  categoria: concepto
+  definicion: Cadena que aparece como primera instrucción de un módulo, una clase o una función. Python la guarda en el atributo
+    `__doc__` del objeto, y la muestran help() y los editores. Sus convenciones están en PEP 257.
+  referencia: https://peps.python.org/pep-0257/
+  alias:
+  - docstrings
+- id: doctest
+  termino: doctest
+  categoria: tecnica
+  definicion: Módulo de Python que busca en los docstrings fragmentos con forma de sesión interactiva (>>>), los ejecuta y
+    comprueba que dan lo que dicen. Mantiene los ejemplos de la documentación al día.
+  usar_cuando: Para ejemplos cortos que documentan cómo se usa una función.
+  no_usar_cuando: Para casos límite y errores; van en pruebas de pytest con nombre.
+  referencia: https://docs.python.org/3/library/doctest.html
 - id: documento
   termino: Base de datos de documentos
   categoria: tecnica
@@ -1413,6 +1776,24 @@
   referencia: https://martinfowler.com/bliki/AnemicDomainModel.html
   alias:
   - modelo de dominio
+- id: dto
+  termino: DTO
+  categoria: tecnica
+  definicion: Objeto que solo lleva datos entre dos partes del sistema, sin comportamiento. En Clean Architecture, los datos
+    que cruzan una frontera son estructuras simples de este tipo, no entidades ni filas de la base de datos.
+  referencia: https://martinfowler.com/eaaCatalog/dataTransferObject.html
+  alias:
+  - DTOs
+  - Data Transfer Object
+  - objeto de transferencia de datos
+- id: eafp
+  termino: EAFP
+  categoria: concepto
+  definicion: Easier to ask for forgiveness than permission. Estilo habitual de Python que intenta la operación y captura
+    la excepción si falla, frente a LBYL (look before you leap), que comprueba antes con un if.
+  referencia: https://docs.python.org/3/glossary.html
+  alias:
+  - LBYL
 - id: ecb
   termino: Modo ECB
   categoria: concepto
@@ -1434,6 +1815,27 @@
   referencia: https://martinfowler.com/articles/201701-event-driven.html
   alias:
   - event-carried state transfer
+- id: efectivamente-final
+  termino: Efectivamente final
+  categoria: concepto
+  definicion: En Java, variable local que no se reasigna después de inicializarse, aunque no lleve final. Una lambda solo
+    puede usar variables locales que sean final o efectivamente finales.
+  referencia: https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html
+  alias:
+  - efectivamente finales
+  - effectively final
+- id: efecto-secundario
+  termino: Efecto secundario
+  categoria: concepto
+  definicion: Cambio observable fuera de una función (modificar una variable global o un argumento, escribir en disco, en
+    la red o en la consola) o lectura de algo que puede cambiar sin que la función lo controle (el reloj, un número aleatorio,
+    una base de datos).
+  referencia: https://docs.python.org/3/howto/functional.html
+  alias:
+  - efectos secundarios
+  - efectos
+  - side effect
+  - side effects
 - id: elicitation
   termino: Elicitation
   categoria: concepto
@@ -1490,6 +1892,17 @@
   alias:
   - serialization failure
   - could not serialize access
+- id: estado
+  termino: Estado de Terraform
+  categoria: concepto
+  definicion: Registro (terraform.tfstate) que relaciona cada recurso de la configuración con el objeto real que representa,
+    con sus atributos. Terraform lo necesita para saber qué gestiona y calcular el plan. Contiene los valores en claro, incluidos
+    los secretos.
+  referencia: https://developer.hashicorp.com/terraform/language/state
+  alias:
+  - fichero de estado
+  - terraform.tfstate
+  - state
 - id: estado-deseado
   termino: Estado deseado
   categoria: concepto
@@ -1516,6 +1929,17 @@
   referencia: https://martinfowler.com/architecture/
   alias:
   - architectural style
+- id: estrategia-de-mapeo
+  termino: Estrategia de mapeo
+  categoria: tecnica
+  definicion: Decisión sobre cuántos modelos hay a cada lado de una frontera y quién convierte entre ellos. Tom Hombergs distingue
+    sin mapeo, mapeo en los dos sentidos, mapeo completo y mapeo en un sentido.
+  usar_cuando: Hay que decidir conscientemente cuánto mapeo pagar en cada caso de uso, en vez de aplicar el máximo en todas
+    partes.
+  referencia: https://leanpub.com/get-your-hands-dirty-on-clean-architecture
+  alias:
+  - estrategias de mapeo
+  - mapeo entre fronteras
 - id: estrechamiento
   termino: Estrechamiento
   categoria: tecnica
@@ -1524,6 +1948,32 @@
   referencia: https://www.typescriptlang.org/docs/handbook/2/narrowing.html
   alias:
   - narrowing
+- id: estructura-de-datos
+  termino: Estructura de datos
+  categoria: concepto
+  definicion: En diseño, un tipo que expone sus datos y no tiene comportamiento propio, como una dataclass, un diccionario
+    o un record de Java. Facilita añadir operaciones nuevas como funciones, y dificulta añadir tipos nuevos.
+  usar_cuando: Para datos que viajan entre capas o sistemas sin reglas propias.
+  no_usar_cuando: Mezclada con reglas de negocio y atributos públicos que todos modifican (un híbrido); si tiene reglas, conviértela
+    en un objeto que oculte sus datos.
+  referencia: https://blog.cleancoder.com/uncle-bob/2019/06/16/ObjectsAndDataStructures.html
+  alias:
+  - estructuras de datos
+- id: estructura-persistente
+  termino: Estructura de datos persistente
+  categoria: concepto
+  definicion: Colección inmutable cuyas operaciones de «modificación» devuelven una versión nueva y conservan la anterior,
+    reutilizando la parte que no cambia (compartición estructural). Inserción y acceso en tiempo logarítmico en lugar de copiar
+    todo.
+  usar_cuando: Si se crean muchas versiones de una colección grande y hay que conservar las anteriores (deshacer, historial,
+    estado compartido).
+  no_usar_cuando: Para colecciones pequeñas o que se construyen una vez; ahí basta con List.of, tuplas o arrays con readonly.
+  referencia: https://pyrsistent.readthedocs.io/en/latest/intro.html
+  alias:
+  - estructuras persistentes
+  - estructura persistente
+  - estructuras de datos persistentes
+  - persistent data structure
 - id: etag
   termino: ETag
   categoria: concepto
@@ -1548,6 +1998,20 @@
   - label
   - labels
   - selector
+- id: evaluacion-perezosa
+  termino: Evaluación perezosa
+  categoria: concepto
+  definicion: Estrategia que calcula un valor solo cuando se necesita y solo hasta donde se necesita. Los streams de Java,
+    los generadores de Python y los iteradores de JavaScript son perezosos; permiten trabajar con secuencias infinitas.
+  usar_cuando: Con secuencias grandes o infinitas, o cuando se necesita solo el principio (findFirst, islice, take).
+  no_usar_cuando: Si hay que recorrer los datos varias veces; entonces, materializar una lista, porque un stream o un generador
+    se consume una sola vez.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html
+  alias:
+  - perezosa
+  - perezoso
+  - pereza
+  - lazy evaluation
 - id: event-sourcing
   termino: Event sourcing
   categoria: tecnica
@@ -1568,6 +2032,18 @@
   alias:
   - eventos
   - evento de dominio
+- id: excepcion
+  termino: Excepción
+  categoria: concepto
+  definicion: Mecanismo para señalar un error que interrumpe el flujo normal y sube por la pila de llamadas hasta que alguien
+    la captura. Si nadie lo hace, el programa se detiene y muestra dónde ocurrió. En Python, las propias heredan de Exception.
+  usar_cuando: Cuando la función no puede cumplir su tarea y quien sabe tratar el error está más arriba.
+  no_usar_cuando: Para errores esperados que hay que acumular, como los de un formulario; ahí encaja mejor un Result o una
+    lista de errores.
+  referencia: https://docs.python.org/3/library/exceptions.html
+  alias:
+  - excepciones
+  - exception
 - id: executor
   termino: Ejecutor
   categoria: tecnica
@@ -1577,6 +2053,16 @@
   alias:
   - ExecutorService
   - pool de hilos
+- id: exhaustividad
+  termino: Comprobación de exhaustividad
+  categoria: tecnica
+  definicion: Comprobación del compilador o del verificador de tipos de que un switch o un match trata todos los casos de
+    un tipo suma. Java la hace con tipos sellados, TypeScript con never y mypy con assert_never.
+  referencia: https://mypy.readthedocs.io/en/stable/literal_types.html#exhaustiveness-checking
+  alias:
+  - exhaustividad
+  - exhaustivo
+  - exhaustiveness checking
 - id: explain
   termino: EXPLAIN
   categoria: tecnica
@@ -1619,6 +2105,17 @@
   - fail closed
   - fail open
   - fallar abierto
+- id: fallar-pronto
+  termino: Fallar pronto
+  categoria: tecnica
+  definicion: Detectar un problema en cuanto aparece y detenerse de forma visible, en lugar de seguir con un valor por defecto.
+    El error aparece junto a su causa y se depura antes. Lo describió Jim Shore en IEEE Software (2004).
+  usar_cuando: Al recibir datos de fuera (peticiones, ficheros, configuración), comprobándolos en la frontera.
+  no_usar_cuando: Con assert para validar datos de entrada, porque python -O los elimina; usa un if y una excepción.
+  referencia: https://martinfowler.com/ieeeSoftware/failFast.pdf
+  alias:
+  - fail fast
+  - Fail Fast
 - id: fallo-cascada
   termino: Fallo en cascada
   categoria: concepto
@@ -1635,6 +2132,24 @@
   referencia: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
   alias:
   - fallos parciales
+- id: fan-in
+  termino: Fan-in
+  categoria: metrica
+  definicion: Número de clases de fuera de un componente que dependen de alguna clase de dentro.
+  referencia: https://en.wikipedia.org/wiki/Software_package_metrics
+  alias:
+  - dependencias entrantes
+  - acoplamiento aferente
+  - Ca
+- id: fan-out
+  termino: Fan-out
+  categoria: metrica
+  definicion: Número de clases de dentro de un componente que dependen de alguna clase de fuera.
+  referencia: https://en.wikipedia.org/wiki/Software_package_metrics
+  alias:
+  - dependencias salientes
+  - acoplamiento eferente
+  - Ce
 - id: fast-forward
   termino: Avance rápido
   categoria: concepto
@@ -1668,6 +2183,23 @@
   - ficheros compactos
   - compact source files
   - void main()
+- id: fichero-de-bloqueo
+  termino: Fichero de bloqueo de dependencias
+  categoria: concepto
+  definicion: Fichero .terraform.lock.hcl que init crea con la versión exacta y los hashes de cada proveedor elegido. Se versiona
+    en Git para que todo el equipo y la CI usen los mismos binarios. No registra las versiones de los módulos.
+  referencia: https://developer.hashicorp.com/terraform/language/files/dependency-lock
+  alias:
+  - .terraform.lock.hcl
+  - lock file
+- id: filter
+  termino: filter
+  categoria: tecnica
+  definicion: Operación de orden superior que se queda con los elementos que cumplen un predicado (una función que devuelve
+    verdadero o falso).
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html
+  alias:
+  - filtrar
 - id: finops
   termino: FinOps
   categoria: concepto
@@ -1698,6 +2230,21 @@
   referencia: https://docs.pytest.org/en/stable/how-to/fixtures.html
   alias:
   - fixtures
+- id: flatmap
+  termino: flatMap
+  categoria: tecnica
+  definicion: 'Variante de map para funciones que ya devuelven un contenedor (Optional, Result, Stream): aplica la función
+    y aplana el resultado, en lugar de dejar un Optional dentro de otro.'
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html
+- id: flujo-de-control
+  termino: Flujo de control
+  categoria: concepto
+  definicion: Orden en que se ejecuta el código en tiempo de ejecución (quién llama a quién). En Clean Architecture va del
+    controlador al caso de uso y de este al presentador, mientras que las dependencias del código fuente apuntan siempre hacia
+    dentro.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+  alias:
+  - flujos de control
 - id: flujo-de-trabajo
   termino: Flujo de trabajo con LLM
   categoria: tecnica
@@ -1734,6 +2281,17 @@
   alias:
   - force-with-lease
   - force-if-includes
+- id: formateador
+  termino: Formateador
+  categoria: tecnica
+  definicion: Herramienta que reescribe el código con un estilo fijo (espacios, saltos de línea, comillas) sin cambiar su
+    comportamiento. ruff format y Black son formateadores de Python.
+  usar_cuando: En todo proyecto con más de una persona, comprobado en la integración continua.
+  no_usar_cuando: Mezclado con otros cambios la primera vez que se aplica; va en un commit solo de formato.
+  referencia: https://docs.astral.sh/ruff/formatter/
+  alias:
+  - formateadores
+  - formatter
 - id: fragmentacion
   termino: Fragmentación
   categoria: tecnica
@@ -1743,12 +2301,70 @@
   alias:
   - chunking
   - chunks
+- id: frameworks-y-drivers
+  termino: Frameworks y drivers
+  categoria: concepto
+  definicion: Círculo exterior. Herramientas como el framework web, la base de datos, el servidor o el sistema de mensajería.
+    Casi todo es configuración o código de pegamento; es donde están los detalles.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+  alias:
+  - Frameworks and Drivers
+- id: frontera
+  termino: Frontera
+  categoria: concepto
+  definicion: Línea que separa partes del software que cambian por motivos distintos (el negocio y la base de datos, por ejemplo).
+    Las dependencias de código que la cruzan van en un solo sentido, hacia la parte de más alto nivel.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  alias:
+  - fronteras
+  - boundary
+  - boundaries
+  - frontera arquitectónica
 - id: frontera-de-aislamiento
   termino: Frontera de aislamiento
   categoria: concepto
   definicion: Límite que separa a un programa del resto del sistema. Su seguridad depende del guardián que la vigila y de
     lo que se le puede pedir.
   referencia: https://gvisor.dev/docs/architecture_guide/security/
+- id: frontera-de-entrada
+  termino: Frontera de entrada
+  categoria: concepto
+  definicion: Interfaz que declara el caso de uso para que el controlador lo invoque. Es el equivalente de un puerto de entrada
+    de hexagonal.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  alias:
+  - input boundary
+- id: frontera-de-salida
+  termino: Frontera de salida
+  categoria: concepto
+  definicion: Interfaz que declara el caso de uso para entregar su resultado. La implementa el presentador, en un círculo
+    exterior, de modo que el flujo de control sale hacia fuera mientras la dependencia apunta hacia dentro.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+  alias:
+  - output boundary
+  - Use Case Output Port
+  - puerto de salida del caso de uso
+- id: frontera-parcial
+  termino: Frontera parcial
+  categoria: tecnica
+  definicion: Frontera que se prepara sin pagar su coste completo. Martin describe tres formas. Saltarse el último paso (componentes
+    separados que se compilan y despliegan juntos), una frontera en una dimensión (una interfaz Strategy) y una fachada.
+  usar_cuando: Se intuye que una frontera hará falta, pero hoy no compensa la frontera completa con sus interfaces en los
+    dos sentidos.
+  no_usar_cuando: No hay ninguna señal de que la frontera vaya a hacer falta; preparar fronteras por si acaso es sobreingeniería.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  alias:
+  - fronteras parciales
+- id: fuente-de-datos
+  termino: Fuente de datos
+  categoria: concepto
+  definicion: Bloque data que solo lee información de algo que ya existe (un fichero, una imagen, una red creada por otro
+    equipo) para usarla en la configuración. No crea ni cambia nada.
+  referencia: https://developer.hashicorp.com/terraform/language/data-sources
+  alias:
+  - fuentes de datos
+  - data source
+  - data sources
 - id: funcion-aptitud
   termino: Función de aptitud
   categoria: tecnica
@@ -1757,6 +2373,30 @@
   referencia: https://www.thoughtworks.com/radar/techniques/architectural-fitness-function
   alias:
   - fitness function
+- id: funcion-de-orden-superior
+  termino: Función de orden superior
+  categoria: concepto
+  definicion: Función que recibe otras funciones como argumento o devuelve una función. map, filter, reduce, sorted con key
+    o Function.andThen son ejemplos.
+  usar_cuando: Para separar el recorrido (genérico) de lo que se hace con cada elemento (específico) y para fabricar funciones
+    configuradas.
+  no_usar_cuando: Si la cadena de funciones anidadas se entiende peor que un bucle con nombres claros; entonces, un bucle
+    o funciones con nombre.
+  referencia: https://docs.python.org/3/library/functools.html
+  alias:
+  - funciones de orden superior
+  - higher-order function
+  - higher-order functions
+- id: funcion-de-primera-clase
+  termino: Función de primera clase
+  categoria: concepto
+  definicion: 'Función que el lenguaje trata como un valor más: se guarda en una variable, se pasa como argumento y se devuelve
+    como resultado. Java lo consigue con lambdas que implementan interfaces funcionales.'
+  referencia: https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html
+  alias:
+  - funciones de primera clase
+  - funciones como valores
+  - first-class function
 - id: funcion-de-ventana
   termino: Función de ventana
   categoria: concepto
@@ -1777,11 +2417,33 @@
   - hash
   - resumen
   - SHA-256
+- id: funcion-pura
+  termino: Función pura
+  categoria: concepto
+  definicion: Función que, con los mismos argumentos, devuelve siempre el mismo resultado y no tiene efectos secundarios.
+    Solo depende de sus argumentos y no cambia nada visible desde fuera.
+  usar_cuando: Para cálculos, reglas de negocio y validaciones; si necesita la fecha o un dato externo, se le pasa como argumento.
+  no_usar_cuando: Para la entrada y salida en sí (leer ficheros, guardar, enviar); eso va en código con efectos, concentrado
+    en el borde del programa.
+  referencia: https://docs.python.org/3/howto/functional.html
+  alias:
+  - funciones puras
+  - pure function
+  - purely functional
 - id: garak
   termino: garak
   categoria: tecnica
   definicion: Escáner abierto de vulnerabilidades de LLM (NVIDIA, Apache 2.0) organizado en sondas y detectores.
   referencia: https://github.com/NVIDIA/garak
+- id: gateway
+  termino: Gateway
+  categoria: tecnica
+  definicion: Interfaz que declara el caso de uso para leer o guardar datos (buscar un socio, guardar un préstamo). La implementa
+    un adaptador de base de datos en un círculo exterior. Equivale a un puerto de salida de hexagonal.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  alias:
+  - gateways
+  - interfaz de acceso a datos
 - id: gatherers
   termino: Stream gatherers
   categoria: concepto
@@ -1790,6 +2452,16 @@
   alias:
   - Gatherers
   - gather
+- id: generador
+  termino: Generador
+  categoria: tecnica
+  definicion: Función que produce sus valores de uno en uno con yield y se suspende entre ellos (def con yield en Python,
+    function* en JavaScript). Devuelve un iterador perezoso que se consume una sola vez.
+  referencia: https://peps.python.org/pep-0255/
+  alias:
+  - generadores
+  - generator
+  - función generadora
 - id: genericos-ts
   termino: Genéricos
   categoria: concepto
@@ -1809,6 +2481,17 @@
   - gestor de secretos
   - vault
   - rotación de secretos
+- id: gestor-de-contexto
+  termino: Gestor de contexto
+  categoria: concepto
+  definicion: Objeto que controla lo que pasa al entrar y salir de un bloque with de Python. Los ficheros lo son, y por eso
+    with open(...) los cierra aunque haya una excepción.
+  usar_cuando: Para ficheros, conexiones, bloqueos y cualquier recurso que haya que liberar.
+  no_usar_cuando: Para limpiezas que no son un recurso y aparecen una sola vez, donde un try/finally es más directo.
+  referencia: https://docs.python.org/3/glossary.html
+  alias:
+  - gestores de contexto
+  - context manager
 - id: github-actions
   termino: GitHub Actions
   categoria: tecnica
@@ -1936,6 +2619,14 @@
   - consistent hashing
   - anillo
   - nodos virtuales
+- id: hcl
+  termino: HCL
+  categoria: concepto
+  definicion: Lenguaje de configuración de Terraform y OpenTofu, formado por bloques (resource, variable, output…) con argumentos
+    y expresiones. Los ficheros llevan la extensión .tf.
+  referencia: https://developer.hashicorp.com/terraform/language
+  alias:
+  - HashiCorp Configuration Language
 - id: head
   termino: HEAD
   categoria: concepto
@@ -2031,6 +2722,25 @@
   definicion: HTTP sobre QUIC, un transporte sobre UDP con TLS 1.3 integrado. Evita que la pérdida de un paquete bloquee los
     demás flujos. Se define en el RFC 9114.
   referencia: https://www.rfc-editor.org/rfc/rfc9114
+- id: humble-object
+  termino: Humble Object
+  categoria: tecnica
+  definicion: Patrón de pruebas que separa un comportamiento difícil de probar (pintar una pantalla, hablar con la base de
+    datos) en un objeto mínimo, sin lógica, y deja la lógica en otro objeto fácil de probar. Lo describe Gerard Meszaros;
+    el nombre viene del «humble dialog» de Michael Feathers.
+  usar_cuando: Una parte del código depende de algo lento o difícil de controlar en una prueba (interfaz, red, base de datos).
+  no_usar_cuando: La parte difícil ya es trivial o la lógica es tan poca que separarla solo añade una clase; entonces basta
+    una prueba de integración.
+  referencia: https://martinfowler.com/bliki/HumbleObject.html
+  alias:
+  - objeto humilde
+  - objetos humildes
+- id: hypothesis
+  termino: Hypothesis
+  categoria: tecnica
+  definicion: Biblioteca de Python para pruebas basadas en propiedades. Con @given y estrategias (st.integers, st.lists) genera
+    entradas, 100 por defecto, y si una falla busca un ejemplo mínimo que la reproduzca.
+  referencia: https://hypothesis.readthedocs.io/en/latest/
 - id: id-token
   termino: ID token
   categoria: concepto
@@ -2075,6 +2785,16 @@
   alias:
   - imágenes
   - imagen de contenedor
+- id: imperativo
+  termino: Enfoque imperativo
+  categoria: concepto
+  definicion: Forma de cambiar la infraestructura escribiendo la secuencia de órdenes que hay que ejecutar («crea un servidor,
+    luego otro»). El resultado depende de desde dónde se parte y de que cada paso se ejecute una sola vez.
+  referencia: https://martinfowler.com/bliki/InfrastructureAsCode.html
+  alias:
+  - imperativo
+  - imperativa
+  - procedimental
 - id: import-linter
   termino: import-linter
   categoria: tecnica
@@ -2108,6 +2828,15 @@
   referencia: https://radon.readthedocs.io/en/latest/commandline.html
   alias:
   - maintainability index
+- id: inestabilidad
+  termino: Inestabilidad
+  categoria: metrica
+  definicion: I = Fan-out / (Fan-in + Fan-out), entre 0 y 1. Con I = 0 el componente es máximamente estable (muchos dependen
+    de él y él de nadie); con I = 1, máximamente inestable.
+  referencia: https://en.wikipedia.org/wiki/Software_package_metrics
+  alias:
+  - inestabilidad I
+  - estabilidad
 - id: infracost
   termino: Infracost
   categoria: tecnica
@@ -2115,12 +2844,61 @@
   usar_cuando: Quieres ver el coste de un cambio durante la revisión.
   no_usar_cuando: Quieres medir lo que ya se ejecuta en un clúster; para eso está OpenCost.
   referencia: https://github.com/infracost/infracost
+- id: infraestructura-como-codigo
+  termino: Infraestructura como código
+  categoria: tecnica
+  definicion: Práctica de describir servidores, redes, bases de datos y demás infraestructura en ficheros de código que se
+    versionan, se revisan, se prueban y se aplican con herramientas automáticas, en lugar de configurarla a mano.
+  usar_cuando: La infraestructura se va a recrear, cambiar a menudo o repetir en varios entornos, o la tiene que revisar y
+    auditar más de una persona.
+  no_usar_cuando: Es un experimento de usar y tirar que nadie va a repetir; ahí basta la consola o la línea de órdenes, y
+    se pasa a código en cuanto el recurso tenga que durar.
+  referencia: https://martinfowler.com/bliki/InfrastructureAsCode.html
+  alias:
+  - infrastructure as code
+  - IaC
+- id: infraestructura-inmutable
+  termino: Infraestructura inmutable
+  categoria: tecnica
+  definicion: Patrón en el que los servidores no se modifican una vez creados; cada cambio construye una imagen nueva y sustituye
+    las instancias antiguas. Evita la deriva y hace que volver atrás sea desplegar la versión anterior.
+  usar_cuando: Servidores o contenedores sin estado que se pueden reemplazar, construidos desde una imagen versionada.
+  no_usar_cuando: Sistemas con datos locales que no se pueden recrear, como una base de datos en una sola máquina; ahí se
+    separan los datos a un volumen o servicio aparte y lo demás se trata como inmutable.
+  referencia: https://martinfowler.com/bliki/ImmutableServer.html
+  alias:
+  - servidor inmutable
+  - servidores inmutables
 - id: ingress
   termino: Ingress
   categoria: concepto
   definicion: Objeto que define reglas de enrutado HTTP y HTTPS desde fuera del clúster hacia Services, por nombre de host
     y ruta. Necesita un controlador de Ingress instalado. La Gateway API es su evolución.
   referencia: https://kubernetes.io/docs/concepts/services-networking/ingress/
+- id: inmutabilidad
+  termino: Inmutabilidad
+  categoria: concepto
+  definicion: Propiedad de un dato que no puede cambiar después de crearse. Para «modificarlo» se crea otro valor con el cambio.
+    En Java, TypeScript y Python hay que pedirla (record con List.copyOf, readonly, frozen=True, tuplas).
+  usar_cuando: En objetos valor, mensajes, configuración y cualquier dato compartido entre funciones o hilos.
+  no_usar_cuando: En bucles calientes que construyen colecciones grandes elemento a elemento; ahí se usa una colección mutable
+    local y se devuelve al final (o una estructura persistente).
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html
+  alias:
+  - inmutable
+  - inmutables
+  - immutability
+- id: inmutabilidad-superficial
+  termino: Inmutabilidad superficial
+  categoria: concepto
+  definicion: 'Inmutabilidad que solo protege el primer nivel: los campos no se reasignan, pero los objetos a los que apuntan
+    pueden cambiar. Les pasa a los records de Java, a las dataclasses congeladas, a las tuplas, a readonly, a as const y a
+    Object.freeze.'
+  referencia: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze
+  alias:
+  - superficial
+  - shallow immutability
+  - shallowly immutable
 - id: instantanea-de-microvm
   termino: Instantánea de microVM
   categoria: tecnica
@@ -2138,6 +2916,15 @@
   alias:
   - CI
   - continuous integration
+- id: interactor
+  termino: Interactor
+  categoria: tecnica
+  definicion: Nombre que da Martin a la clase que implementa un caso de uso. Implementa la frontera de entrada y llama a la
+    frontera de salida.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  alias:
+  - interactors
+  - interactores
 - id: interbloqueo-java
   termino: Interbloqueo
   categoria: concepto
@@ -2164,6 +2951,15 @@
   referencia: https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html
   alias:
   - interfaces
+- id: interfaz-funcional
+  termino: Interfaz funcional
+  categoria: concepto
+  definicion: En Java, interfaz con un solo método abstracto (Function, Predicate, Supplier, Consumer, BiFunction). Una lambda
+    o una referencia a método se convierte en una instancia suya, y se invoca con ese método (apply, test, get, accept).
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/package-summary.html
+  alias:
+  - interfaces funcionales
+  - functional interface
 - id: interfaz-tap
   termino: Interfaz TAP
   categoria: concepto
@@ -2349,6 +3145,17 @@
   referencia: https://kafka.apache.org/41/design/design/
   alias:
   - retraso del consumidor
+- id: lambda
+  termino: Lambda
+  categoria: concepto
+  definicion: 'Función anónima escrita como expresión: x -> x + 1 en Java, (x) => x + 1 en TypeScript, lambda x: x + 1 en
+    Python. En Python solo admite una expresión; para algo más largo se usa def.'
+  referencia: https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html
+  alias:
+  - lambdas
+  - función flecha
+  - funciones flecha
+  - arrow function
 - id: lazy-import
   termino: Importación diferida
   categoria: concepto
@@ -2413,6 +3220,18 @@
   referencia: https://martinfowler.com/bliki/ConwaysLaw.html
   alias:
   - Conway's law
+- id: ley-de-demeter
+  termino: Ley de Deméter
+  categoria: concepto
+  definicion: Pauta de diseño de 1987 (proyecto Demeter, Universidad Northeastern) según la cual un método solo llama a métodos
+    de su objeto, sus parámetros, los objetos que crea y sus atributos. Evita cadenas como a.b().c() que atan a quien llama
+    a la estructura interna de otros objetos.
+  usar_cuando: Con objetos que tienen reglas, para que un cambio en su estructura no obligue a tocar a quien los usa.
+  no_usar_cuando: Al pie de la letra sobre estructuras de datos sin reglas; navegar sus campos está bien y los métodos que
+    solo delegan sobran.
+  referencia: https://en.wikipedia.org/wiki/Law_of_Demeter
+  alias:
+  - Law of Demeter
 - id: linealizabilidad
   termino: Linealizabilidad
   categoria: concepto
@@ -2512,6 +3331,14 @@
   - identidades administradas
   - managed identity
   - managed identities
+- id: map
+  termino: map
+  categoria: tecnica
+  definicion: Operación de orden superior que aplica una función a cada elemento y devuelve una colección (o un stream o un
+    iterador) con los resultados, del mismo tamaño que la original.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html
+  alias:
+  - mapear
 - id: mapa-de-contextos
   termino: Mapa de contextos
   categoria: tecnica
@@ -2673,6 +3500,24 @@
   alias:
   - modelo de dominio anémico
   - anemic domain model
+- id: modelo-de-peticion
+  termino: Modelo de petición
+  categoria: concepto
+  definicion: Estructura de datos simple con la entrada de un caso de uso. No contiene entidades ni tipos de un framework
+    (ni JSON, ni objetos de la petición HTTP).
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  alias:
+  - modelos de petición
+  - request model
+- id: modelo-de-respuesta
+  termino: Modelo de respuesta
+  categoria: concepto
+  definicion: Estructura de datos simple con el resultado de un caso de uso. No contiene entidades ni formato de pantalla;
+    la fecha va como fecha, no como texto.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  alias:
+  - modelos de respuesta
+  - response model
 - id: modelo-relacional
   termino: Modelo relacional
   categoria: concepto
@@ -2701,6 +3546,24 @@
   categoria: concepto
   definicion: Modo del procesador con acceso a toda la memoria y los dispositivos. Un fallo en este modo puede hundir el sistema.
   referencia: https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode
+- id: modulo
+  termino: Módulo
+  categoria: concepto
+  definicion: Carpeta de ficheros .tf con variables de entrada y salidas que se reutiliza con un bloque module. Toda configuración
+    es un módulo (el raíz) que puede llamar a otros, locales, del registro o de un repositorio Git.
+  referencia: https://developer.hashicorp.com/terraform/language/modules
+  alias:
+  - módulos
+  - module
+  - modules
+- id: modulo-raiz
+  termino: Módulo raíz
+  categoria: concepto
+  definicion: Directorio desde el que se ejecutan init, plan y apply. Tiene su propio estado y su backend, y suele limitarse
+    a llamar a módulos con los valores de un entorno.
+  referencia: https://developer.hashicorp.com/terraform/language/modules
+  alias:
+  - root module
 - id: monolito-distribuido
   termino: Monolito distribuido
   categoria: concepto
@@ -2828,6 +3691,15 @@
   - READ COMMITTED
   - REPEATABLE READ
   - SERIALIZABLE
+- id: nivel-de-una-politica
+  termino: Nivel de una política
+  categoria: concepto
+  definicion: Distancia de una política a las entradas y salidas del sistema. Cuanto más lejos de la entrada y la salida,
+    más alto es su nivel. Las dependencias de código deben ir de las políticas de bajo nivel a las de alto nivel.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  alias:
+  - alto nivel
+  - bajo nivel
 - id: nonce
   termino: Nonce
   categoria: concepto
@@ -2872,6 +3744,18 @@
   referencia: https://martinfowler.com/articles/201701-event-driven.html
   alias:
   - event notification
+- id: nucleo-funcional
+  termino: Núcleo funcional, cáscara imperativa
+  categoria: tecnica
+  definicion: Diseño que pone las decisiones en funciones puras sobre datos inmutables (el núcleo) y deja la entrada y salida,
+    el reloj y la base de datos en una capa fina sin lógica (la cáscara). Lo popularizó Gary Bernhardt en 2012.
+  usar_cuando: En cualquier aplicación con lógica de negocio que merezca pruebas unitarias rápidas y sin dobles.
+  no_usar_cuando: En scripts pequeños que solo mueven datos de un sitio a otro sin decisiones; separar capas no aporta.
+  referencia: https://www.destroyallsoftware.com/screencasts/catalog/functional-core-imperative-shell
+  alias:
+  - núcleo funcional
+  - cáscara imperativa
+  - functional core, imperative shell
 - id: nucleo-monolitico
   termino: Núcleo monolítico
   categoria: concepto
@@ -2987,6 +3871,15 @@
   referencia: https://openid.net/specs/openid-connect-core-1_0.html
   alias:
   - OIDC
+- id: opa
+  termino: Open Policy Agent
+  categoria: tecnica
+  definicion: Motor de políticas de código abierto (Apache 2.0) de la CNCF. Las políticas se escriben en el lenguaje Rego
+    y se evalúan sobre cualquier documento JSON.
+  referencia: https://www.openpolicyagent.org/docs/policy-language
+  alias:
+  - OPA
+  - Rego
 - id: open-codebase-index
   termino: open-codebase-index
   categoria: tecnica
@@ -3018,6 +3911,30 @@
   alias:
   - OTel
   - OTLP
+- id: opentofu
+  termino: OpenTofu
+  categoria: tecnica
+  definicion: Bifurcación (fork) de código abierto de Terraform nacida en 2023 tras el cambio de licencia, con licencia MPL
+    2.0. Es proyecto de la Linux Foundation y de la CNCF (sandbox desde abril de 2025). Usa el mismo lenguaje HCL y los mismos
+    proveedores, y añade funciones propias como el cifrado del estado.
+  usar_cuando: Quieres una herramienta de código abierto con gobierno neutral, o necesitas cifrar el estado sin depender de
+    un servicio externo.
+  no_usar_cuando: Dependes de funciones exclusivas de Terraform o de HCP Terraform; en ese caso sigue con Terraform.
+  referencia: https://opentofu.org/docs/
+  alias:
+  - tofu
+- id: optional
+  termino: Optional
+  categoria: concepto
+  definicion: Tipo que representa un valor que puede faltar. En Java, Optional<T> con map, flatMap, filter y orElse; en TypeScript
+    y Python se usa la unión con undefined o None. La documentación de Java lo recomienda sobre todo como tipo de retorno.
+  usar_cuando: Como tipo de retorno de una búsqueda que puede no encontrar nada.
+  no_usar_cuando: En Java, como campo, parámetro o elemento de colección; ahí, un campo que puede ser null tratado dentro
+    de la clase, una sobrecarga sin el parámetro o una colección vacía.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html
+  alias:
+  - Maybe
+  - Option
 - id: ordenacion-estable
   termino: Ordenación estable
   categoria: concepto
@@ -3075,6 +3992,42 @@
   - cursor
   - keyset
   - paginación por clave
+- id: paquete-por-capas
+  termino: Paquete por capas
+  categoria: tecnica
+  definicion: Organizar los paquetes por papel técnico (web, servicio, repositorio). Es sencillo para empezar, pero no dice
+    de qué trata el sistema y permite saltarse capas.
+  usar_cuando: La aplicación es pequeña y tiene pocas funcionalidades.
+  no_usar_cuando: Crece el número de funcionalidades o de equipos; entonces conviene organizar por funcionalidad o por componente.
+  referencia: https://simonbrown.je/modular-monolith/
+  alias:
+  - package by layer
+  - por capas
+- id: paquete-por-componente
+  termino: Paquete por componente
+  categoria: tecnica
+  definicion: Propuesta de Simon Brown que agrupa la lógica de negocio y la persistencia de un componente de grano grueso
+    en un paquete, con una sola interfaz pública. El resto de clases no son públicas, así que el compilador impide saltarse
+    la frontera.
+  usar_cuando: Se quiere que el compilador haga cumplir las fronteras en Java sin módulos ni herramientas externas.
+  no_usar_cuando: El componente crece tanto que un solo paquete con todo junto se vuelve difícil de leer; entonces se divide
+    en subcomponentes o se usan módulos.
+  referencia: https://simonbrown.je/modular-monolith/
+  alias:
+  - package by component
+  - por componente
+- id: paquete-por-funcionalidad
+  termino: Paquete por funcionalidad
+  categoria: tecnica
+  definicion: Organizar los paquetes por concepto de negocio (préstamos, socios), con todas las clases de esa funcionalidad
+    juntas. Muestra el dominio y concentra los cambios.
+  usar_cuando: Se quiere que la estructura grite el dominio y que un cambio de negocio toque un solo paquete.
+  no_usar_cuando: Dentro de cada funcionalidad hay que separar reglas de negocio e infraestructura con fronteras comprobables;
+    entonces se combina con círculos o puertos dentro de cada paquete.
+  referencia: https://simonbrown.je/modular-monolith/
+  alias:
+  - package by feature
+  - por funcionalidad
 - id: parametrizacion
   termino: Parametrización
   categoria: tecnica
@@ -3118,6 +4071,18 @@
   referencia: https://openjdk.org/jeps/441
   alias:
   - pattern matching
+- id: pep-257
+  termino: PEP 257
+  categoria: concepto
+  definicion: Convenciones de los docstrings de Python (2001). Comillas dobles triples, una línea de resumen y, en las funciones,
+    el comportamiento, los argumentos, el valor devuelto, los efectos secundarios y las excepciones.
+  referencia: https://peps.python.org/pep-0257/
+- id: pep-8
+  termino: PEP 8
+  categoria: concepto
+  definicion: Guía de estilo del código Python, con la sangría, la longitud de línea (79), los espacios y las convenciones
+    de nombres. Da más peso a la consistencia dentro de un proyecto que a la propia guía.
+  referencia: https://peps.python.org/pep-0008/
 - id: percentil
   termino: Percentil
   categoria: metrica
@@ -3225,6 +4190,15 @@
   referencia: https://tiswww.case.edu/php/chet/bash/bashref.html#The-Set-Builtin
   alias:
   - set -o pipefail
+- id: pipeline
+  termino: Pipeline
+  categoria: tecnica
+  definicion: 'Cadena de transformaciones aplicadas a una colección o a un valor, una detrás de otra: filter, luego map, luego
+    reduce. En Java con Streams, en TypeScript con los métodos de los arrays y en Python con comprensiones y generadores.'
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html
+  alias:
+  - pipelines
+  - tubería
 - id: piramide-de-pruebas
   termino: Pirámide de pruebas
   categoria: concepto
@@ -3244,6 +4218,16 @@
   - Proof Key for Code Exchange
   - code_verifier
   - code_challenge
+- id: plan
+  termino: Plan de ejecución
+  categoria: concepto
+  definicion: Propuesta de cambios que calcula Terraform comparando la configuración con el estado refrescado. Indica qué
+    se crea (+), cambia (~), reemplaza (-/+) o destruye (-). Se puede guardar con -out y aplicar exactamente ese plan después.
+  referencia: https://developer.hashicorp.com/terraform/cli/commands/plan
+  alias:
+  - terraform plan
+  - tofu plan
+  - plan guardado
 - id: plataforma-interna
   termino: Plataforma interna
   categoria: concepto
@@ -3251,6 +4235,17 @@
   referencia: https://tag-app-delivery.cncf.io/whitepapers/platforms/
   alias:
   - plataformas internas
+- id: plegado
+  termino: Plegado
+  categoria: concepto
+  definicion: 'Recorrido que reduce una secuencia a un valor combinando elementos con un acumulador. Por la izquierda agrupa
+    ((0: 1): 2): 3; por la derecha, 1: (2: (3: 0)). Con una operación asociativa, como la suma, dan lo mismo.'
+  referencia: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce
+  alias:
+  - plegados
+  - fold
+  - foldLeft
+  - foldRight
 - id: pod
   termino: Pod
   categoria: concepto
@@ -3265,6 +4260,23 @@
   definicion: Capacidad de tratar objetos de tipos distintos a través de una misma interfaz, de modo que cada uno responda
     a la misma llamada con su propio comportamiento.
   referencia: https://en.wikipedia.org/wiki/Polymorphism_(computer_science)
+- id: politica
+  termino: Política
+  categoria: concepto
+  definicion: En el libro de Martin, cada regla o procedimiento que transforma entradas en salidas. Un programa es un conjunto
+    de políticas, y la arquitectura las agrupa según cambien por los mismos motivos y al mismo ritmo.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  alias:
+  - políticas
+  - policy
+- id: politica-como-codigo
+  termino: Política como código
+  categoria: tecnica
+  definicion: Reglas de la organización (qué está permitido) escritas como código y evaluadas automáticamente, por ejemplo
+    sobre el plan de Terraform en JSON antes de aplicarlo.
+  referencia: https://www.openpolicyagent.org/docs/policy-language
+  alias:
+  - policy as code
 - id: politica-de-expulsion
   termino: Política de expulsión
   categoria: concepto
@@ -3284,6 +4296,21 @@
   referencia: https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy
   alias:
   - same-origin policy
+- id: porcion-vertical
+  termino: Arquitectura de porciones verticales
+  categoria: tecnica
+  definicion: Propuesta de Jimmy Bogard (2018) que organiza el código por petición (una porción por caso), desde la entrada
+    hasta los datos, con poco acoplamiento entre porciones y mucho dentro de cada una. Cada porción elige su propio diseño.
+  usar_cuando: Las peticiones son muy distintas entre sí y el equipo sabe refactorizar cuando una porción crece.
+  no_usar_cuando: Muchas peticiones comparten reglas de negocio ricas que hay que proteger en un único modelo; entonces conviene
+    un núcleo de entidades común.
+  referencia: https://www.jimmybogard.com/vertical-slice-architecture/
+  alias:
+  - Vertical Slice Architecture
+  - vertical slices
+  - vertical slice
+  - porciones verticales
+  - porción vertical
 - id: postcondicion
   termino: Postcondición
   categoria: concepto
@@ -3309,6 +4336,17 @@
   alias:
   - preflight
   - verificación previa
+- id: presentador
+  termino: Presentador
+  categoria: tecnica
+  definicion: Adaptador que implementa la frontera de salida. Recibe el modelo de respuesta y lo convierte en un view model
+    con todo listo para mostrar (textos, fechas formateadas, código de estado). Es la parte que se puede probar de la pareja
+    presentador y vista.
+  referencia: https://martinfowler.com/bliki/HumbleObject.html
+  alias:
+  - presentadores
+  - presenter
+  - presenters
 - id: preview
   termino: Característica preliminar
   categoria: concepto
@@ -3353,6 +4391,21 @@
   referencia: https://kafka.apache.org/41/configuration/producer-configs/
   alias:
   - enable.idempotence
+- id: programacion-funcional
+  termino: Programación funcional
+  categoria: concepto
+  definicion: Forma de programar que construye el programa combinando funciones que reciben datos y devuelven datos nuevos,
+    sin cambiar nada fuera de ellas. Puede ser un paradigma completo (Haskell, Clojure) o un estilo que se aplica donde compensa
+    en un lenguaje multiparadigma (Java, TypeScript, Python).
+  usar_cuando: En la lógica de negocio, los cálculos y las transformaciones de datos, que ganan en facilidad de prueba y de
+    razonamiento.
+  no_usar_cuando: Para forzar todo el programa a no tener efectos; la entrada y salida, la base de datos y la interfaz se
+    dejan en una capa imperativa en el borde (núcleo funcional, cáscara imperativa).
+  referencia: https://docs.python.org/3/howto/functional.html
+  alias:
+  - estilo funcional
+  - enfoque funcional
+  - functional programming
 - id: prompt-mcp
   termino: Prompt MCP
   categoria: concepto
@@ -3391,6 +4444,16 @@
   alias:
   - typing.Protocol
   - Protocol
+- id: proveedor
+  termino: Proveedor
+  categoria: concepto
+  definicion: Complemento de Terraform u OpenTofu que traduce los recursos de HCL a llamadas a la API de una plataforma (Docker,
+    una nube, GitHub…). Se declara en required_providers con su origen y su versión, y lo descarga init.
+  referencia: https://developer.hashicorp.com/terraform/language/providers
+  alias:
+  - proveedores
+  - provider
+  - providers
 - id: proxy
   termino: Proxy
   categoria: tecnica
@@ -3413,6 +4476,19 @@
   alias:
   - proyecciones
   - modelo de lectura
+- id: prueba-basada-en-propiedades
+  termino: Prueba basada en propiedades
+  categoria: tecnica
+  definicion: Prueba que enuncia una propiedad que debe cumplirse para cualquier entrada válida (la suma de las partes es
+    el total) y deja que una herramienta genere muchas entradas para intentar refutarla. Hypothesis (Python), fast-check (TypeScript)
+    y jqwik (Java).
+  usar_cuando: 'En funciones puras con propiedades claras: conversiones de ida y vuelta, invariantes, comparación con una
+    implementación sencilla.'
+  no_usar_cuando: Si no hay una propiedad general que comprobar; entonces, pruebas con ejemplos concretos.
+  referencia: https://hypothesis.readthedocs.io/en/latest/
+  alias:
+  - pruebas basadas en propiedades
+  - property-based testing
 - id: prueba-de-caracterizacion
   termino: Prueba de caracterización
   categoria: tecnica
@@ -3495,6 +4571,15 @@
   - puertos de salida
   - puerto secundario
   - driven port
+- id: pulumi
+  termino: Pulumi
+  categoria: tecnica
+  definicion: Herramienta de infraestructura como código (Apache 2.0) en la que la infraestructura se escribe con lenguajes
+    de programación generales (TypeScript, Python, Go, .NET, Java) o con YAML, y que también guarda un estado.
+  usar_cuando: El equipo prefiere escribir la infraestructura con su lenguaje habitual, con funciones, clases y pruebas unitarias.
+  no_usar_cuando: Quieres un lenguaje limitado que obligue a configuraciones simples y que lean igual personas sin perfil
+    de desarrollo; ahí encaja mejor Terraform u OpenTofu.
+  referencia: https://www.pulumi.com/docs/iac/concepts/
 - id: punto-a-punto
   termino: Canal punto a punto
   categoria: tecnica
@@ -3630,6 +4715,30 @@
   alias:
   - record patterns
   - deconstrucción
+- id: recursion
+  termino: Recursión
+  categoria: tecnica
+  definicion: Técnica en la que una función se llama a sí misma con un problema más pequeño hasta llegar a un caso base. Cada
+    llamada ocupa un marco en la pila hasta que termina.
+  no_usar_cuando: Para recorrer secuencias largas en Java, TypeScript o Python, que no eliminan las llamadas de cola; ahí,
+    un bucle, reduce o un stream.
+  referencia: https://gvanrossum.github.io/neopythonic/tail-recursion-elimination.html
+  alias:
+  - recursiva
+  - recursivo
+  - recursivas
+  - recursion
+- id: recursion-de-cola
+  termino: Recursión de cola
+  categoria: concepto
+  definicion: Recursión en la que la llamada recursiva es lo último que hace la función, de modo que no queda trabajo pendiente.
+    Un compilador puede convertirla en un bucle (Kotlin con tailrec, Scala); la JVM, CPython y V8 no lo hacen.
+  referencia: https://kotlinlang.org/docs/functions.html
+  alias:
+  - llamada de cola
+  - llamadas de cola
+  - tail call
+  - tail recursion
 - id: recurso
   termino: Recurso
   categoria: concepto
@@ -3656,6 +4765,28 @@
   referencia: https://redis.io/docs/latest/develop/data-types/
   alias:
   - Valkey
+- id: reduccion-de-contraejemplos
+  termino: Reducción de contraejemplos
+  categoria: tecnica
+  definicion: Fase de las pruebas basadas en propiedades que, tras encontrar una entrada que falla, busca otra más sencilla
+    que también falle, para que el error se entienda.
+  referencia: https://hypothesis.readthedocs.io/en/latest/
+  alias:
+  - shrinking
+  - contraejemplo mínimo
+- id: reduce
+  termino: reduce
+  categoria: tecnica
+  definicion: Operación de orden superior que combina todos los elementos en un único valor con una función de dos argumentos
+    (acumulado y elemento) y, normalmente, un valor inicial. Es un plegado por la izquierda.
+  usar_cuando: Para sumas, máximos o agrupaciones cuando no hay una función ya hecha; antes, mirar si sum, max, Collectors
+    o groupingBy lo resuelven.
+  no_usar_cuando: Para construir colecciones copiándolas en cada paso, que es cuadrático; ahí, map, filter o un bucle con
+    una colección local.
+  referencia: https://docs.python.org/3/library/functools.html
+  alias:
+  - reducción
+  - reducir
 - id: refactorizacion
   termino: Refactorización
   categoria: tecnica
@@ -3723,12 +4854,31 @@
   - registros DNS
   - registro A
   - registro CNAME
+- id: regla-de-aplicacion
+  termino: Regla de aplicación
+  categoria: concepto
+  definicion: Regla que solo tiene sentido porque el proceso está automatizado, por ejemplo qué datos pide la pantalla, en
+    qué orden se comprueban y qué se devuelve. Vive en los casos de uso.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  alias:
+  - reglas de aplicación
+  - reglas específicas de la aplicación
 - id: regla-de-dependencias
   termino: Regla de dependencias
   categoria: concepto
   definicion: Las dependencias del código solo apuntan hacia dentro, de la infraestructura a la aplicación y de la aplicación
     al dominio. Nada de dentro conoce a nada de fuera.
   referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: regla-de-negocio-critica
+  termino: Regla de negocio crítica
+  categoria: concepto
+  definicion: Regla que hace ganar o ahorrar dinero al negocio y que existiría aunque no hubiera software, por ejemplo calcular
+    la multa por devolver tarde un libro. Vive en las entidades.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  alias:
+  - reglas de negocio críticas
+  - regla de la empresa
+  - reglas de la empresa
 - id: regla-del-campamento
   termino: Regla del campamento
   categoria: tecnica
@@ -3781,6 +4931,15 @@
   alias:
   - monotonic
   - time.monotonic
+- id: rep
+  termino: Principio de equivalencia entre reutilización y publicación
+  categoria: concepto
+  definicion: Lo que se reutiliza es lo que se publica. Un componente que otros reutilizan necesita versiones numeradas y
+    notas de cambios, y sus clases deben tener un tema común que tenga sentido publicar junto.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  alias:
+  - REP
+  - Reuse/Release Equivalence Principle
 - id: replica-set
   termino: Conjunto de réplicas
   categoria: concepto
@@ -3883,6 +5042,19 @@
   - CHECK
   - NOT NULL
   - UNIQUE
+- id: result
+  termino: Result
+  categoria: tecnica
+  definicion: 'Tipo suma con dos casos: éxito con un valor (Ok) o fallo con un motivo (Fallo, Err). El error forma parte del
+    tipo de retorno, y map y flatMap encadenan pasos que se detienen en el primer fallo.'
+  usar_cuando: Para errores esperados que quien llama debe tratar (validaciones, conversiones), sobre todo si hay que encadenar
+    pasos.
+  no_usar_cuando: Para fallos inesperados o que se tratan lejos (base de datos caída, error de programación); ahí, excepciones.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html
+  alias:
+  - Resultado
+  - Either
+  - errores como valores
 - id: retencion
   termino: Retención
   categoria: concepto
@@ -3899,6 +5071,18 @@
   referencia: https://git-scm.com/docs/git-revert
   alias:
   - git revert
+- id: revision-de-codigo
+  termino: Revisión de código
+  categoria: tecnica
+  definicion: Lectura de un cambio por otra persona antes de integrarlo. Busca errores y, sobre todo, mantiene la salud del
+    código y reparte el conocimiento. Un cambio se aprueba si mejora claramente la salud del código, aunque no sea perfecto.
+  usar_cuando: En cada cambio pequeño, después de que la integración continua haya comprobado el formato, las reglas y las
+    pruebas.
+  no_usar_cuando: Para discutir formato o estilo que puede comprobar una herramienta; automatízalo antes.
+  referencia: https://google.github.io/eng-practices/review/reviewer/standard.html
+  alias:
+  - revisiones de código
+  - code review
 - id: rol-de-cliente
   termino: Rol de cliente
   categoria: concepto
@@ -3952,6 +5136,16 @@
   referencia: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
   alias:
   - salt
+- id: salida
+  termino: Salida
+  categoria: concepto
+  definicion: Valor que una configuración o un módulo expone (bloque output), para mostrarlo tras apply o para que lo use
+    otro módulo.
+  referencia: https://developer.hashicorp.com/terraform/language/values/outputs
+  alias:
+  - salidas
+  - output
+  - outputs
 - id: saludo-tcp
   termino: Saludo en tres pasos
   categoria: concepto
@@ -3968,6 +5162,15 @@
     otro sitio; Lax solo en navegaciones de nivel superior con métodos seguros; None siempre, y exige Secure.
   usar_cuando: Proteges una cookie de sesión frente a CSRF; Lax es un buen punto de partida.
   referencia: https://datatracker.ietf.org/doc/draft-ietf-httpbis-rfc6265bis/
+- id: sap
+  termino: Principio de abstracciones estables
+  categoria: concepto
+  definicion: Un componente debe ser tan abstracto como estable. Los componentes estables, de los que dependen muchos, deben
+    estar hechos sobre todo de interfaces y clases abstractas para poder extenderse sin cambiarlos.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  alias:
+  - SAP
+  - Stable Abstractions Principle
 - id: satisfies
   termino: satisfies
   categoria: tecnica
@@ -3990,6 +5193,23 @@
   alias:
   - ScopedValue
   - scoped values
+- id: screaming-architecture
+  termino: Screaming Architecture
+  categoria: concepto
+  definicion: Idea de Martin (2011) de que la estructura de primer nivel de un proyecto debe decir de qué trata el sistema
+    (préstamos, socios, catálogo) y no con qué framework está hecho.
+  referencia: https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html
+  alias:
+  - arquitectura que grita
+- id: sdp
+  termino: Principio de dependencias estables
+  categoria: concepto
+  definicion: Depender en la dirección de la estabilidad. Un componente debe depender de componentes más estables que él,
+    es decir, con menor inestabilidad I.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  alias:
+  - SDP
+  - Stable Dependencies Principle
 - id: sealed
   termino: Clase sellada
   categoria: concepto
@@ -4011,6 +5231,14 @@
   definicion: Objeto para datos confidenciales (contraseñas, tokens). Sus valores van en base64, que es una codificación,
     no un cifrado; por defecto se guardan sin cifrar en etcd.
   referencia: https://kubernetes.io/docs/concepts/configuration/secret/
+- id: secuencia-principal
+  termino: Secuencia principal
+  categoria: concepto
+  definicion: Recta que une los puntos (A = 1, I = 0) y (A = 0, I = 1) en el gráfico de abstracción frente a inestabilidad.
+    Los componentes sobre ella son tan abstractos como estables.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  alias:
+  - main sequence
 - id: select-for-update
   termino: SELECT … FOR UPDATE
   categoria: tecnica
@@ -4044,6 +5272,12 @@
   alias:
   - golden signals
   - cuatro señales doradas
+- id: sentinel
+  termino: Sentinel
+  categoria: tecnica
+  definicion: Lenguaje de políticas de HashiCorp que se usa en sus productos comerciales, como HCP Terraform. En este tema
+    solo se menciona.
+  referencia: https://developer.hashicorp.com/sentinel
 - id: sentry
   termino: Sentry
   categoria: concepto
@@ -4083,6 +5317,16 @@
   referencia: https://www.domainlanguage.com/ddd/reference/
   alias:
   - domain service
+- id: servidor-copo-de-nieve
+  termino: Servidor copo de nieve
+  categoria: concepto
+  definicion: Servidor configurado a mano durante años, único e imposible de reproducir, porque nadie sabe exactamente qué
+    tiene ni podría volver a montarlo igual. Es el problema que la infraestructura como código quiere evitar.
+  referencia: https://martinfowler.com/bliki/SnowflakeServer.html
+  alias:
+  - snowflake server
+  - copo de nieve
+  - copos de nieve
 - id: servidor-de-autorizacion
   termino: Servidor de autorización
   categoria: concepto
@@ -4298,6 +5542,15 @@
   referencia: https://refactoring.guru/design-patterns/strategy
   alias:
   - estrategia
+- id: stream
+  termino: Stream
+  categoria: tecnica
+  definicion: Secuencia de elementos de java.util.stream con operaciones intermedias perezosas (filter, map) y una operación
+    terminal (toList, reduce, findFirst) que dispara el cálculo. Se consume una sola vez.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html
+  alias:
+  - Streams
+  - Java Streams
 - id: streamable-http
   termino: Streamable HTTP
   categoria: concepto
@@ -4385,6 +5638,16 @@
   - desarrollo guiado por pruebas
   - Test-Driven Development
   - rojo, verde, refactorizar
+- id: tell-dont-ask
+  termino: Tell, don't ask
+  categoria: concepto
+  definicion: Pauta que propone decir a un objeto que haga una operación en lugar de pedirle sus datos para decidir fuera.
+    Fowler la asocia a Andy Hunt y Dave Thomas y la ve como un paso para juntar datos y comportamiento.
+  no_usar_cuando: Como excusa para eliminar todos los métodos de consulta; un objeto puede dar información sin dejar de serlo.
+  referencia: https://martinfowler.com/bliki/TellDontAsk.html
+  alias:
+  - Tell Don't Ask
+  - tell don't ask
 - id: tema-kafka
   termino: Tema
   categoria: concepto
@@ -4422,6 +5685,26 @@
   - tenants
   - inquilino
   - tenant ID
+- id: terraform
+  termino: Terraform
+  categoria: tecnica
+  definicion: Herramienta de HashiCorp (empresa de IBM desde 2025) para crear y cambiar infraestructura de forma declarativa
+    con el lenguaje HCL y proveedores para cientos de plataformas. Desde la versión 1.6.0 (2023) se distribuye con la licencia
+    Business Source License 1.1, que no es de código abierto.
+  usar_cuando: Quieres el producto de HashiCorp con su ecosistema comercial (HCP Terraform) o tu organización ya lo usa y
+    su licencia no le afecta.
+  no_usar_cuando: Necesitas una licencia de código abierto o vas a ofrecer un producto que compita con los de HashiCorp; en
+    ese caso usa OpenTofu, compatible con el mismo lenguaje.
+  referencia: https://developer.hashicorp.com/terraform/language
+- id: terraform-test
+  termino: terraform test
+  categoria: tecnica
+  definicion: Marco de pruebas incluido en Terraform (desde la 1.6) y en OpenTofu. Las pruebas se escriben en ficheros .tftest.hcl
+    con bloques run que hacen plan o apply y comprueban condiciones con assert; admiten proveedores simulados.
+  referencia: https://developer.hashicorp.com/terraform/language/tests
+  alias:
+  - tofu test
+  - .tftest.hcl
 - id: test-slice
   termino: Prueba por capa
   categoria: tecnica
@@ -4446,6 +5729,12 @@
   alias:
   - bloques de texto
   - text blocks
+- id: tflint
+  termino: TFLint
+  categoria: tecnica
+  definicion: Linter de código abierto (MPL 2.0) para Terraform que detecta errores y malas prácticas que validate no ve,
+    como variables sin usar o falta de required_version, y que admite reglas por plataforma con plugins.
+  referencia: https://github.com/terraform-linters/tflint
 - id: time-wait
   termino: TIME_WAIT
   categoria: concepto
@@ -4468,6 +5757,49 @@
   referencia: https://www.typescriptlang.org/docs/handbook/type-compatibility.html
   alias:
   - structural typing
+- id: tipo-algebraico
+  termino: Tipo de datos algebraico
+  categoria: concepto
+  definicion: 'Tipo construido combinando otros con dos operaciones: el producto (un valor tiene a la vez varios campos, como
+    un record) y la suma (un valor es uno de varios casos, como una interfaz sellada o una unión discriminada).'
+  usar_cuando: Para modelar datos con un conjunto cerrado de casos, cada uno con sus datos, y dejar que el compilador compruebe
+    que se tratan todos.
+  no_usar_cuando: Si los casos los añaden otros equipos o extensiones; entonces, una interfaz abierta con polimorfismo.
+  referencia: https://openjdk.org/jeps/409
+  alias:
+  - tipos de datos algebraicos
+  - tipos algebraicos
+  - tipo algebraico
+  - algebraic data type
+  - ADT
+- id: tipo-producto
+  termino: Tipo producto
+  categoria: concepto
+  definicion: 'Tipo cuyos valores tienen a la vez varios componentes: un record, una dataclass, una tupla o un objeto de TypeScript.
+    El número de valores posibles es el producto de los de sus componentes.'
+  referencia: https://openjdk.org/jeps/395
+  alias:
+  - tipos producto
+  - product type
+- id: tipo-result
+  termino: Tipo Result
+  categoria: tecnica
+  definicion: Tipo de retorno con dos variantes, Ok con el valor y Err con el error, que obliga a quien llama a tratar los
+    dos casos. Es el tipo estándar de Rust para errores esperados y recuperables. Python no lo trae, pero se puede escribir
+    con dos dataclass y match.
+  usar_cuando: Para errores esperados que forman parte del dominio, sobre todo si hay que acumular varios antes de responder.
+  no_usar_cuando: Para errores inesperados que se tratan lejos, como una base de datos caída; ahí encaja una excepción.
+  referencia: https://doc.rust-lang.org/std/result/
+- id: tipo-suma
+  termino: Tipo suma
+  categoria: concepto
+  definicion: 'Tipo cuyos valores son uno de varios casos cerrados: una interfaz sellada de Java, una unión discriminada de
+    TypeScript o una unión de clases en Python. El número de valores posibles es la suma de los de cada caso.'
+  referencia: https://openjdk.org/jeps/409
+  alias:
+  - tipos suma
+  - sum type
+  - unión etiquetada
 - id: tipos-utilitarios
   termino: Tipos utilitarios
   categoria: tecnica
@@ -4540,6 +5872,15 @@
   referencia: https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html
   alias:
   - '@Transactional'
+- id: transparencia-referencial
+  termino: Transparencia referencial
+  categoria: concepto
+  definicion: Propiedad de una expresión que se puede sustituir por su valor sin cambiar el comportamiento del programa. Las
+    llamadas a funciones puras la cumplen; por eso se pueden extraer a variables, reordenar o cachear sin riesgo.
+  referencia: https://www.cse.chalmers.se/~rjmh/Papers/whyfp.html
+  alias:
+  - referencialmente transparente
+  - referential transparency
 - id: transporte-stdio
   termino: Transporte stdio
   categoria: concepto
@@ -4579,6 +5920,12 @@
   definicion: Generador de analizadores sintácticos incrementales que convierte el código de muchos lenguajes en su árbol
     sintáctico. Lo usan las herramientas del tema para comprimir, trocear o construir grafos de código.
   referencia: https://tree-sitter.github.io/tree-sitter/
+- id: trivy
+  termino: Trivy
+  categoria: tecnica
+  definicion: Escáner de seguridad de código abierto (Apache 2.0) de Aqua Security que busca vulnerabilidades, secretos y
+    configuraciones inseguras; con trivy config analiza Terraform. Ha absorbido a tfsec.
+  referencia: https://trivy.dev/
 - id: trunk-based
   termino: Desarrollo basado en el tronco
   categoria: tecnica
@@ -4586,6 +5933,12 @@
   referencia: https://trunkbaseddevelopment.com/
   alias:
   - trunk-based development
+- id: try-with-resources
+  termino: try-with-resources
+  categoria: tecnica
+  definicion: Forma del try de Java (desde Java SE 7) que declara recursos y los cierra al terminar, haya excepción o no.
+    Admite cualquier objeto que implemente AutoCloseable.
+  referencia: https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html
 - id: tsc
   termino: tsc
   categoria: tecnica
@@ -4610,15 +5963,6 @@
   alias:
   - caducidad
   - EXPIRE
-- id: tuberia
-  termino: Tubería
-  categoria: tecnica
-  definicion: Une la salida estándar de un comando con la entrada del siguiente (cmd1 | cmd2). El código de la tubería es
-    el del último comando, salvo con set -o pipefail.
-  referencia: https://tiswww.case.edu/php/chet/bash/bashref.html#Pipelines
-  alias:
-  - pipe
-  - tuberías
 - id: type-stripping
   termino: Eliminación de tipos
   categoria: tecnica
@@ -4728,6 +6072,15 @@
   definicion: 'Inferencia de tipo para variables locales (JEP 286, Java 10): el compilador deduce el tipo a partir del valor
     inicial.'
   referencia: https://openjdk.org/jeps/286
+- id: variable-de-entrada
+  termino: Variable de entrada
+  categoria: concepto
+  definicion: Parámetro de una configuración o de un módulo (bloque variable), con tipo, descripción, valor por defecto opcional
+    y reglas de validación. Se da con -var, con ficheros .tfvars o con variables de entorno TF_VAR_nombre.
+  referencia: https://developer.hashicorp.com/terraform/language/values/variables
+  alias:
+  - variables de entrada
+  - input variable
 - id: ventana-contexto
   termino: Ventana de contexto
   categoria: concepto
@@ -4737,6 +6090,16 @@
   alias:
   - context window
   - contexto
+- id: view-model
+  termino: View model
+  categoria: concepto
+  definicion: Estructura de datos que prepara el presentador para la vista, con valores ya formateados como texto. La vista
+    solo lo copia en la pantalla o en el JSON, sin decidir nada.
+  referencia: https://martinfowler.com/bliki/HumbleObject.html
+  alias:
+  - view models
+  - modelo de vista
+  - modelos de vista
 - id: virtio
   termino: virtio
   categoria: concepto
@@ -4817,6 +6180,18 @@
   alias:
   - workload identity federation
   - credencial federada
+- id: workspace
+  termino: Workspace
+  categoria: concepto
+  definicion: Instancia con nombre del estado de una misma configuración y un mismo backend. Permite tener varias copias (default,
+    pro…) sin duplicar el directorio, pero todas comparten código, backend y credenciales.
+  usar_cuando: Copias temporales o de prueba de la misma infraestructura, por ejemplo una por rama.
+  no_usar_cuando: Entornos que necesitan credenciales, permisos o diferencias propias, como desarrollo y producción; usa un
+    directorio (un módulo raíz) por entorno que llame a los mismos módulos.
+  referencia: https://developer.hashicorp.com/terraform/cli/workspaces
+  alias:
+  - workspaces
+  - espacio de trabajo
 - id: write-behind
   termino: Write-behind
   categoria: tecnica
@@ -4877,3 +6252,20 @@
   alias:
   - z.infer
   - safeParse
+- id: zona-de-dolor
+  termino: Zona de dolor
+  categoria: concepto
+  definicion: Región cercana a (A = 0, I = 0), con componentes concretos y estables. Muchos dependen de ellos y no se pueden
+    extender sin cambiarlos. Solo duele si el componente es volátil; una biblioteca concreta que casi nunca cambia puede vivir
+    ahí sin problema.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  alias:
+  - Zone of Pain
+- id: zona-de-inutilidad
+  termino: Zona de inutilidad
+  categoria: concepto
+  definicion: Región cercana a (A = 1, I = 1), con componentes muy abstractos de los que nadie depende. Suelen ser interfaces
+    o clases abstractas que se quedaron sin usar.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  alias:
+  - Zone of Uselessness

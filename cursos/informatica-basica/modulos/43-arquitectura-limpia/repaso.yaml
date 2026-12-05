@@ -1,0 +1,1930 @@
+- id: R43-001
+  dominio: 3
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: La biblioteca cobra 20 céntimos por cada día que un libro se devuelve tarde, y lo hacía igual cuando apuntaba
+    los préstamos en fichas de papel. ¿En qué círculo va esa regla?
+  opciones:
+  - id: a
+    texto: Casos de uso
+  - id: b
+    texto: Entidades
+  - id: c
+    texto: Adaptadores de interfaz
+  - id: d
+    texto: Frameworks y drivers
+  correctas:
+  - b
+  explicacion: Es una regla de negocio crítica, que existiría aunque no hubiera software. Por eso va en las entidades, el
+    círculo central, donde ningún cambio técnico la toca.
+  distractores:
+    a: Los casos de uso guardan las reglas que solo existen porque el proceso está automatizado (qué se comprueba y en qué
+      orden), no las reglas que ya aplicaba la biblioteca en papel.
+    c: Los adaptadores convierten datos entre el dentro y el fuera; si la multa se calculara ahí, cada interfaz nueva tendría
+      que repetirla.
+    d: Es el círculo de las herramientas (framework web, base de datos); poner ahí una regla de negocio la ataría a un detalle.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: R43-002
+  dominio: 3
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué dice la regla de dependencias de Clean Architecture?
+  opciones:
+  - id: a
+    texto: Cada círculo solo puede llamar en tiempo de ejecución al círculo inmediatamente interior
+  - id: b
+    texto: Los círculos exteriores no pueden conocer a los interiores, para que el negocio sea reutilizable
+  - id: c
+    texto: 'Las dependencias del código fuente solo apuntan hacia dentro: lo interior no nombra nada de lo exterior'
+  - id: d
+    texto: Las entidades y los casos de uso deben estar en proyectos separados para no depender entre sí
+  correctas:
+  - c
+  explicacion: La regla habla de dependencias de código fuente (imports, nombres, formatos de datos) y de su sentido, hacia
+    dentro. No limita las llamadas en ejecución ni obliga a separar proyectos.
+  distractores:
+    a: La regla no restringe el flujo de control; de hecho, el caso de uso llama al presentador, que está fuera, mediante
+      una interfaz.
+    b: Es justo al revés. Lo exterior sí conoce a lo interior; lo que no puede ocurrir es que lo interior conozca a lo exterior.
+    d: Los casos de uso dependen de las entidades, y eso es correcto porque apunta hacia dentro. Separar proyectos es una
+      decisión de empaquetado, no la regla.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: R43-003
+  dominio: 3
+  tarea: '1.2'
+  tipo: matching
+  dificultad: baja
+  enunciado: Relaciona cada pieza del sistema de préstamos con el círculo al que pertenece.
+  prompts:
+  - id: '1'
+    texto: Prestamo.multaCentimos(), que calcula la multa por retraso
+  - id: '2'
+    texto: PrestarLibroInteractor, que coordina los pasos de un préstamo
+  - id: '3'
+    texto: SociosJdbc, que busca un socio con una consulta SQL
+  - id: '4'
+    texto: Spring MVC y la base de datos H2
+  opciones:
+  - id: a
+    texto: Entidades
+  - id: b
+    texto: Casos de uso
+  - id: c
+    texto: Adaptadores de interfaz
+  - id: d
+    texto: Frameworks y drivers
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: La multa es una regla crítica (entidad); el interactor es la regla de la aplicación (caso de uso); la clase
+    que sabe SQL convierte entre el gateway y la base de datos (adaptador); el framework y el motor de base de datos son herramientas
+    (círculo exterior).
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: R43-004
+  dominio: 3
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Este método está en el caso de uso. No importa ninguna clase de los adaptadores. ¿Cumple la regla de dependencias?
+  codigo:
+    lenguaje: java
+    fuente: |
+      // paquete casosdeuso
+      import java.sql.ResultSet;
+      import java.sql.SQLException;
+
+      public RespuestaPrestamo prestar(ResultSet filaSocio, String isbn) throws SQLException {
+          int multa = filaSocio.getInt("multa_centimos");
+          // ...
+      }
+  opciones:
+  - id: a
+    texto: 'No: recibe un formato de datos de la base de datos, que pertenece a un círculo exterior'
+  - id: b
+    texto: 'Sí: ResultSet es de la biblioteca estándar de Java, igual que LocalDate'
+  - id: c
+    texto: 'Sí: la regla solo prohíbe importar clases escritas por el propio equipo'
+  - id: d
+    texto: 'No: un caso de uso no puede lanzar excepciones comprobadas'
+  correctas:
+  - a
+  explicacion: La regla prohíbe también los formatos de datos de fuera. Una fila de JDBC con nombres de columna obliga al
+    caso de uso a conocer el esquema de la base de datos. El adaptador debe convertirla en un Socio o en una estructura simple
+    antes de cruzar.
+  distractores:
+    b: Que viva en el JDK no la hace neutral. ResultSet es la forma que tiene JDBC de entregar filas, y nombrar columnas ata
+      el caso de uso a la base de datos; LocalDate, en cambio, es un valor sin relación con ningún detalle.
+    c: La regla incluye cualquier nombre o formato declarado fuera, también los de frameworks y bibliotecas de terceros.
+    d: Lanzar excepciones no está prohibido; el problema es qué tipo recibe, no cómo informa de los errores.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: R43-005
+  dominio: 3
+  tarea: '1.3'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Una clase del paquete casosdeuso tiene estos imports. ¿Cuáles violan la regla de dependencias? Marca todos los
+    que la violan.
+  opciones:
+  - id: a
+    texto: import java.time.LocalDate;
+  - id: b
+    texto: import com.ejemplo.biblioteca.prestamos.entidades.Socio;
+  - id: c
+    texto: import org.springframework.stereotype.Service;
+  - id: d
+    texto: import com.ejemplo.biblioteca.prestamos.adaptadores.web.VistaPrestamo;
+  - id: e
+    texto: import jakarta.persistence.Entity;
+  - id: f
+    texto: import java.util.Optional;
+  correctas:
+  - c
+  - d
+  - e
+  explicacion: Spring y JPA son frameworks, el círculo más exterior, y VistaPrestamo es un view model de los adaptadores.
+    Las entidades están dentro, y LocalDate y Optional son tipos de valor del lenguaje, que no pertenecen a ningún círculo
+    del sistema.
+  distractores:
+    a: LocalDate es un tipo de valor del lenguaje. No ata el caso de uso a ningún detalle que vayas a cambiar.
+    b: Las entidades están en el círculo interior; que el caso de uso dependa de ellas es lo esperado.
+    f: Optional es parte del lenguaje, no de un framework ni de un círculo exterior.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: R43-006
+  dominio: 3
+  tarea: '1.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué imprime este programa?
+  codigo:
+    lenguaje: java
+    fuente: |
+      interface Salida { void mostrar(String texto); }
+
+      class CasoDeUso {
+          private final Salida salida;
+          CasoDeUso(Salida salida) { this.salida = salida; }
+          void ejecutar() {
+              System.out.print("A");
+              salida.mostrar("B");
+              System.out.print("C");
+          }
+      }
+
+      class Presentador implements Salida {
+          public void mostrar(String texto) { System.out.print("[" + texto + "]"); }
+      }
+
+      // en main:
+      System.out.print("0");
+      new CasoDeUso(new Presentador()).ejecutar();
+  opciones:
+  - id: a
+    texto: 0AC[B]
+  - id: b
+    texto: 0ABC
+  - id: c
+    texto: 0A[B]C
+  - id: d
+    texto: A[B]C0
+  correctas:
+  - c
+  explicacion: El control entra en el caso de uso (A), sale hacia el presentador a través de la interfaz ([B]) y vuelve (C).
+    El caso de uso no nombra a Presentador, pero en ejecución lo llama. Esa es la diferencia entre flujo de control y dependencia
+    de código.
+  distractores:
+    a: La llamada a mostrar es síncrona; el presentador imprime antes de que el caso de uso siga con C.
+    b: El presentador añade corchetes; mostrar no imprime el texto tal cual.
+    d: El 0 se imprime en main antes de crear y ejecutar el caso de uso.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: R43-007
+  dominio: 3
+  tarea: '1.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El caso de uso tiene que entregar el resultado a un presentador que está en el círculo de adaptadores. ¿Cómo
+    lo hace sin violar la regla de dependencias?
+  opciones:
+  - id: a
+    texto: Devolviendo el view model ya formateado para que el controlador lo pinte
+  - id: b
+    texto: Publicando un evento en Kafka que el presentador consume
+  - id: c
+    texto: Recibiendo la clase PresentadorPrestamoWeb por el constructor
+  - id: d
+    texto: Llamando a una interfaz que declara el propio caso de uso y que el presentador implementa
+  correctas:
+  - d
+  explicacion: Es la inversión de dependencias aplicada a la salida. La interfaz (frontera de salida) pertenece al círculo
+    de casos de uso; el presentador depende de ella al implementarla, y el caso de uso solo conoce la interfaz.
+  distractores:
+    a: Formatear el view model es trabajo del presentador. Si lo hace el caso de uso, mete formato de pantalla en un círculo
+      interior. Devolver un modelo de respuesta simple sí sería aceptable.
+    b: Un intermediario de mensajes añade infraestructura y asincronía sin necesidad; además, el caso de uso dependería del
+      cliente de Kafka.
+    c: Recibir la clase concreta obliga al caso de uso a nombrarla, que es justo lo que prohíbe la regla. Debe recibir la
+      interfaz.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: R43-008
+  dominio: 3
+  tarea: '1.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo ya aplica arquitectura hexagonal. ¿Qué le aporta Clean Architecture que hexagonal no distingue?
+  opciones:
+  - id: a
+    texto: Separar dentro del núcleo las reglas de la empresa (entidades) de las de la aplicación (casos de uso)
+  - id: b
+    texto: Usar interfaces para hablar con el exterior
+  - id: c
+    texto: Que el negocio no dependa de la base de datos
+  - id: d
+    texto: Poder probar el negocio sin arrancar el servidor web
+  correctas:
+  - a
+  explicacion: Hexagonal trata la aplicación como un interior único rodeado de puertos. Clean Architecture parte ese interior
+    en dos círculos, entidades y casos de uso, con la regla de dependencias también entre ellos, y añade el vocabulario de
+    la salida (presentadores, view models).
+  distractores:
+    b: Los puertos de hexagonal ya son interfaces; es la misma técnica.
+    c: Hexagonal ya consigue que el negocio no dependa de la base de datos, con puertos de salida.
+    d: Probar sin infraestructura es precisamente la motivación original de hexagonal.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: R43-009
+  dominio: 3
+  tarea: '1.5'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿Cuál de estas políticas del sistema de préstamos es de más alto nivel, en el sentido que da Martin al nivel?
+  opciones:
+  - id: a
+    texto: Leer el JSON de la petición y extraer el socio y el ISBN
+  - id: b
+    texto: Calcular la multa a partir de la fecha de vencimiento y la de devolución
+  - id: c
+    texto: Dar formato dd/MM/yyyy a la fecha de vencimiento para la respuesta
+  - id: d
+    texto: Convertir el motivo de rechazo en un código HTTP 409
+  correctas:
+  - b
+  explicacion: El nivel es la distancia a las entradas y salidas. Calcular la multa no sabe de dónde vienen las fechas ni
+    adónde va el resultado; las otras tres están pegadas a la entrada (JSON) o a la salida (formato, HTTP).
+  distractores:
+    a: Leer el JSON está en contacto directo con la entrada; es de bajo nivel y cambiaría si cambiara el protocolo.
+    c: El formato de la fecha depende de quién la muestra; está pegado a la salida.
+    d: Los códigos HTTP son un detalle de la web; si la salida fuera una cola o una consola, no existirían.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: R43-010
+  dominio: 3
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo anota la entidad Socio con @Entity y @Id de JPA para no escribir un mapeo aparte. Argumenta que no
+    ha importado ninguna clase de sus adaptadores. ¿Qué es lo correcto?
+  opciones:
+  - id: a
+    texto: Cumple la regla, porque JPA es un estándar de Jakarta EE y no un framework concreto
+  - id: b
+    texto: 'Cumple la regla: las anotaciones no son código ejecutable y no cuentan como dependencia'
+  - id: c
+    texto: 'Viola la regla: la entidad depende de un framework, el círculo más exterior, aunque sean solo anotaciones'
+  - id: d
+    texto: Viola la regla solo si la aplicación usa Hibernate como implementación de JPA
+  correctas:
+  - c
+  explicacion: Las anotaciones se importan y hay que tenerlas en el classpath para compilar, así que la entidad nombra algo
+    de fuera. Puede ser una concesión pragmática consciente (la lección 6 la trata), pero es una violación de la regla.
+  distractores:
+    a: Ser un estándar no cambia de círculo a JPA. Sigue siendo una tecnología de persistencia, un detalle.
+    b: Para compilar Socio hace falta la biblioteca de JPA; eso es una dependencia de código fuente, que es de lo que habla
+      la regla.
+    d: La dependencia existe con cualquier implementación, porque las anotaciones son de la API de JPA, no de Hibernate.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: R43-011
+  dominio: 3
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Cuando alguien teclea un número de socio que no existe, el sistema responde «socio desconocido» y no sigue. ¿Dónde
+    va esa regla?
+  opciones:
+  - id: a
+    texto: En la base de datos, con una clave foránea
+  - id: b
+    texto: En la entidad Socio, porque trata de socios
+  - id: c
+    texto: En el controlador, porque es una validación de la entrada
+  - id: d
+    texto: En el caso de uso, porque solo existe porque el proceso está automatizado
+  correctas:
+  - d
+  explicacion: Con fichas de papel nadie «teclea un número que no existe». Es una regla de la aplicación, del guion del sistema,
+    y va en el interactor.
+  distractores:
+    a: Una restricción de la base de datos es un detalle de fuera; además, buscar un socio que no existe no viola ninguna
+      clave, simplemente no devuelve filas.
+    b: Que hable de socios no la hace crítica. La entidad Socio contiene reglas que la biblioteca aplicaría sin software,
+      como el límite de préstamos.
+    c: El controlador solo convierte la entrada. Decidir qué pasa si el socio no existe es una decisión del caso de uso, que
+      debe cumplirse entre por donde entre la petición.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: R43-012
+  dominio: 3
+  tarea: '2.1'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Cuáles de estas reglas son reglas de negocio críticas y deben ir en las entidades? Marca todas las que lo son.
+  opciones:
+  - id: a
+    texto: Un préstamo vence a los 21 días
+  - id: b
+    texto: El quiosco de autoservicio pide el PIN del carné antes de prestar
+  - id: c
+    texto: Un socio con una multa pendiente no puede llevarse libros
+  - id: d
+    texto: La fecha de vencimiento se muestra en formato dd/MM/yyyy
+  - id: e
+    texto: Cada día de retraso cuesta 20 céntimos
+  - id: f
+    texto: Se comprueba al socio antes de mirar si queda un ejemplar
+  correctas:
+  - a
+  - c
+  - e
+  explicacion: El plazo, la prohibición por multa y el importe de la multa existían cuando la biblioteca trabajaba en papel.
+    Son reglas críticas y viven en Prestamo y Socio.
+  distractores:
+    b: El PIN existe por el quiosco, una aplicación concreta. Es una regla de esa aplicación, no de la biblioteca.
+    d: El formato de una fecha no es una regla de negocio, es presentación; lo decide el presentador.
+    f: El orden de las comprobaciones es el guion de este sistema, una regla de la aplicación que va en el interactor.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: R43-013
+  dominio: 3
+  tarea: '2.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué problema tiene este método de la entidad Prestamo?
+  codigo:
+    lenguaje: java
+    fuente: |
+      public int multaCentimos() {
+          long diasDeRetraso = ChronoUnit.DAYS.between(vence(), LocalDate.now());
+          return diasDeRetraso <= 0 ? 0 : Math.toIntExact(diasDeRetraso * MULTA_DIARIA_CENTIMOS);
+      }
+  opciones:
+  - id: a
+    texto: Que usa ChronoUnit, que pertenece a un framework externo
+  - id: b
+    texto: Que depende del reloj de la máquina, así que su resultado cambia según el día en que se ejecute
+  - id: c
+    texto: Que el cálculo da un día de más cuando se devuelve el mismo día del vencimiento
+  - id: d
+    texto: Que una entidad no debe hacer cálculos, solo guardar datos
+  correctas:
+  - b
+  explicacion: Con LocalDate.now() la regla deja de ser una función pura. Una prueba que pasa hoy puede fallar mañana, y no
+    se puede calcular la multa de una devolución pasada. La fecha de devolución debe llegar como parámetro.
+  distractores:
+    a: ChronoUnit es de java.time, la biblioteca estándar; no es un círculo exterior.
+    c: Si se devuelve el día del vencimiento, la diferencia es 0 y la multa es 0; no hay día de más.
+    d: Las entidades de Martin contienen reglas, no solo datos. Una entidad sin cálculos sería un modelo anémico.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: R43-014
+  dominio: 3
+  tarea: '2.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con la entidad Socio de la lección (máximo de 3 préstamos), ¿qué imprime este código?
+  codigo:
+    lenguaje: java
+    fuente: |
+      public Optional<Impedimento> impedimentoParaPrestar() {
+          if (multaPendienteCentimos > 0) {
+              return Optional.of(Impedimento.MULTA_PENDIENTE);
+          }
+          if (prestamosActivos >= MAXIMO_PRESTAMOS) {
+              return Optional.of(Impedimento.LIMITE_DE_PRESTAMOS);
+          }
+          return Optional.empty();
+      }
+
+      // en main: nombre, préstamos activos, multa pendiente en céntimos
+      System.out.println(new Socio("Luis", 3, 50).impedimentoParaPrestar());
+  opciones:
+  - id: a
+    texto: Optional[LIMITE_DE_PRESTAMOS]
+  - id: b
+    texto: Optional.empty
+  - id: c
+    texto: Optional[MULTA_PENDIENTE]
+  - id: d
+    texto: Optional[MULTA_PENDIENTE, LIMITE_DE_PRESTAMOS]
+  correctas:
+  - c
+  explicacion: Luis incumple las dos condiciones, pero el método devuelve en la primera que se cumple, y la multa se comprueba
+    antes que el límite. Un Optional contiene como mucho un valor.
+  distractores:
+    a: Sería la respuesta si no tuviera multa. La comprobación de la multa va primero y corta la ejecución.
+    b: Tiene 50 céntimos de multa y 3 préstamos; no puede llevarse libros.
+    d: Optional guarda un solo valor; para devolver varios impedimentos haría falta una lista.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: R43-015
+  dominio: 3
+  tarea: '2.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con la entidad Prestamo de la lección (21 días de plazo, 20 céntimos por día de retraso), ¿qué imprime este código?
+  codigo:
+    lenguaje: java
+    fuente: |
+      var p = new Prestamo(new SocioId(1), "9780000000017", LocalDate.of(2026, 12, 10));
+      System.out.println(p.multaCentimos(LocalDate.of(2027, 1, 5)));
+  opciones:
+  - id: a
+    texto: '0'
+  - id: b
+    texto: '120'
+  - id: c
+    texto: '520'
+  - id: d
+    texto: '100'
+  correctas:
+  - d
+  explicacion: Vence el 31 de diciembre (10 + 21 días). Del 31 de diciembre al 5 de enero hay 5 días de retraso, y 5 × 20
+    = 100 céntimos.
+  distractores:
+    a: El libro se devuelve después del vencimiento, así que hay multa.
+    b: Serían 6 días. ChronoUnit.DAYS.between no cuenta el día de inicio y el de fin a la vez; del 31 al 5 hay 5 días.
+    c: Son 26 días contados desde el inicio del préstamo; la multa se cuenta desde el vencimiento, no desde el principio.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: R43-016
+  dominio: 3
+  tarea: '2.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cuál de estos modelos de respuesta del caso de uso PrestarLibro sigue mejor las recomendaciones de Clean Architecture?
+  opciones:
+  - id: a
+    texto: record RespuestaPrestamo(String nombreSocio, String isbn, LocalDate vence)
+  - id: b
+    texto: record RespuestaPrestamo(Prestamo prestamo, Socio socio)
+  - id: c
+    texto: record RespuestaPrestamo(String nombreSocio, String isbn, String vence) con vence = "22/12/2026"
+  - id: d
+    texto: ResponseEntity<RespuestaPrestamo> con el código 201
+  correctas:
+  - a
+  explicacion: Es una estructura simple, sin entidades y sin formato de pantalla. La fecha viaja como dato y el presentador
+    decide cómo mostrarla.
+  distractores:
+    b: Lleva las entidades enteras; los adaptadores podrían llamar a sus métodos y la respuesta cambiaría cada vez que cambiara
+      una entidad.
+    c: El texto con formato es una decisión de la vista. Otro cliente que quiera la fecha en ISO 8601 obligaría a tocar el
+      caso de uso.
+    d: ResponseEntity es de Spring; el caso de uso dependería del framework web, el círculo más exterior.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: R43-017
+  dominio: 3
+  tarea: '2.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un compañero propone que PrestarLibro devuelva directamente el Prestamo, «que ya tiene todos los datos». ¿Cuál
+    es el mejor argumento en contra?
+  opciones:
+  - id: a
+    texto: Que Java no permite devolver records desde una interfaz
+  - id: b
+    texto: Que la entidad y la respuesta cambian por motivos distintos, y unirlas obliga a tocar una cuando cambia la otra
+  - id: c
+    texto: Que copiar los datos en otro objeto es más rápido que devolver la entidad
+  - id: d
+    texto: Que la entidad no se puede convertir a JSON
+  correctas:
+  - b
+  explicacion: La entidad cambia cuando cambian las reglas de la biblioteca; la respuesta, cuando cambia lo que necesita quien
+    la recibe. Unirlas acopla dos motivos de cambio y expone métodos de negocio a los adaptadores.
+  distractores:
+    a: Una interfaz puede devolver cualquier tipo, records incluidos.
+    c: Copiar datos es algo más lento, no más rápido. El argumento no es de rendimiento sino de acoplamiento.
+    d: Jackson convierte un record a JSON sin problema. Poder hacerlo no significa que convenga.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: R43-018
+  dominio: 3
+  tarea: '2.3'
+  tipo: matching
+  dificultad: media
+  enunciado: Relaciona cada tipo del caso de uso PrestarLibro con su papel en Clean Architecture.
+  prompts:
+  - id: '1'
+    texto: PrestarLibro
+  - id: '2'
+    texto: PresentadorPrestamo
+  - id: '3'
+    texto: Socios
+  - id: '4'
+    texto: PeticionPrestamo
+  opciones:
+  - id: a
+    texto: Gateway
+  - id: b
+    texto: Frontera de entrada
+  - id: c
+    texto: Modelo de petición
+  - id: d
+    texto: Frontera de salida
+  - id: e
+    texto: View model
+  correctas:
+  - - '1'
+    - b
+  - - '2'
+    - d
+  - - '3'
+    - a
+  - - '4'
+    - c
+  explicacion: El controlador llama a PrestarLibro (entrada); el interactor entrega el resultado a PresentadorPrestamo (salida);
+    Socios es la interfaz de acceso a datos (gateway); PeticionPrestamo es la estructura simple con la entrada.
+  distractores:
+    e: El view model lo prepara el presentador en el círculo de adaptadores (lección 3); ningún tipo del caso de uso lo es.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: R43-019
+  dominio: 3
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿Qué es lo más discutible de esta versión del interactor?
+  codigo:
+    lenguaje: java
+    fuente: |
+      Socio socio = encontrado.get();
+      if (socio.multaPendienteCentimos() > 0 || socio.prestamosActivos() >= 3) {
+          presentador.rechazado(Motivo.NO_PUEDE_PRESTAR);
+          return;
+      }
+      if (!prestamos.ejemplarDisponible(peticion.isbn())) {
+          presentador.rechazado(Motivo.EJEMPLAR_NO_DISPONIBLE);
+          return;
+      }
+  opciones:
+  - id: a
+    texto: Que comprueba el ejemplar después del socio
+  - id: b
+    texto: Que tiene sentencias if; un interactor debería limitarse a delegar
+  - id: c
+    texto: Que usa un gateway para saber si hay ejemplares
+  - id: d
+    texto: Que reimplementa una regla crítica de la biblioteca que corresponde a la entidad Socio
+  correctas:
+  - d
+  explicacion: La multa pendiente y el límite de tres préstamos son reglas de la biblioteca. Escritas aquí, se duplican, y
+    otro caso de uso (renovar) podría olvidarlas. El interactor debe preguntar a la entidad.
+  distractores:
+    a: El orden de las comprobaciones es una regla de la aplicación y es legítimo que la decida el interactor.
+    b: El interactor sí tiene reglas, las de la aplicación; el problema no son los if, sino qué regla contienen.
+    c: Consultar datos a través de un gateway es exactamente lo que debe hacer el caso de uso.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: R43-020
+  dominio: 3
+  tarea: '2.3'
+  tipo: ordering
+  dificultad: baja
+  enunciado: Ordena los pasos que sigue PrestarLibroInteractor cuando el préstamo se concede.
+  opciones:
+  - id: a
+    texto: Buscar al socio con el gateway Socios
+  - id: b
+    texto: Preguntar a la entidad Socio si hay algún impedimento
+  - id: c
+    texto: Comprobar con el gateway Prestamos que queda un ejemplar
+  - id: d
+    texto: Crear el Prestamo con la fecha del reloj y guardarlo
+  - id: e
+    texto: Entregar la RespuestaPrestamo al presentador
+  correctas:
+  - a
+  - b
+  - c
+  - d
+  - e
+  explicacion: Primero se obtiene lo necesario, después deciden las reglas (de la entidad y de la aplicación), se guarda y,
+    al final, se entrega el resultado. Avisar antes de guardar podría anunciar un préstamo que no llega a registrarse.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: R43-021
+  dominio: 3
+  tarea: '3.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué debe hacer el controlador REST del caso de uso PrestarLibro?
+  opciones:
+  - id: a
+    texto: Comprobar si el socio tiene multas antes de llamar al caso de uso, para ahorrar trabajo
+  - id: b
+    texto: Convertir el JSON en un modelo de petición, llamar a la frontera de entrada y devolver lo que prepare el presentador
+  - id: c
+    texto: Llamar al gateway Socios para cargar el socio y pasárselo al caso de uso
+  - id: d
+    texto: Dar formato a la fecha de vencimiento antes de devolverla
+  correctas:
+  - b
+  explicacion: El controlador es un adaptador de entrada. Traduce el formato del framework a datos simples y delega; no decide
+    reglas ni formatea la salida.
+  distractores:
+    a: Es una regla de la biblioteca; en el controlador solo se aplicaría a las peticiones web y se duplicaría.
+    c: Cargar datos es parte del caso de uso. Si el controlador usa los gateways, el caso de uso deja de controlar su propio
+      guion.
+    d: El formato es trabajo del presentador. Así se prueba sin servidor y el controlador queda sin lógica.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: R43-022
+  dominio: 3
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cuál de estas decisiones corresponde al presentador?
+  opciones:
+  - id: a
+    texto: Que un socio con una multa pendiente no pueda llevarse libros
+  - id: b
+    texto: Que, si el socio no existe, el caso de uso no siga con las demás comprobaciones
+  - id: c
+    texto: Que el rechazo por límite se muestre como «Ha alcanzado el límite de préstamos» con un 409
+  - id: d
+    texto: Que el préstamo dure 21 días
+  correctas:
+  - c
+  explicacion: El texto del mensaje y el código HTTP son decisiones de presentación. El presentador las toma a partir del
+    Motivo que le entrega el caso de uso.
+  distractores:
+    a: Es una regla crítica de la biblioteca; va en la entidad Socio.
+    b: Es el guion del sistema, una regla de la aplicación que decide el interactor.
+    d: Es una regla crítica; va en la entidad Prestamo.
+  referencia: https://martinfowler.com/bliki/HumbleObject.html
+- id: R43-023
+  dominio: 3
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En la pareja formada por el presentador y la vista que escribe el JSON, ¿cuál es el objeto humilde del patrón
+    Humble Object?
+  opciones:
+  - id: a
+    texto: El presentador, porque solo recibe datos del caso de uso
+  - id: b
+    texto: El caso de uso, porque no sabe nada de la web
+  - id: c
+    texto: El view model, porque no tiene métodos
+  - id: d
+    texto: La vista, porque solo copia el view model en la salida y no tiene lógica que probar
+  correctas:
+  - d
+  explicacion: El objeto humilde es la parte difícil de probar, reducida al mínimo. La vista toca la salida real y no decide
+    nada; toda la lógica de presentación está en el presentador, que se prueba con facilidad.
+  distractores:
+    a: El presentador es la parte que se prueba; concentra la lógica precisamente para que la vista no tenga ninguna.
+    b: El caso de uso no forma parte de esta pareja; además, tiene reglas de la aplicación que probar.
+    c: El view model es la estructura de datos que pasa del uno al otro, no uno de los dos objetos del patrón.
+  referencia: https://martinfowler.com/bliki/HumbleObject.html
+- id: R43-024
+  dominio: 3
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con el PresentadorPrestamoWeb de la lección, ¿qué valen estado() y vista() después de esta llamada?
+  codigo:
+    lenguaje: java
+    fuente: |
+      var presentador = new PresentadorPrestamoWeb();
+      presentador.rechazado(Motivo.LIMITE_DE_PRESTAMOS);
+      System.out.println(presentador.estado() + " " + presentador.vista());
+  opciones:
+  - id: a
+    texto: 409 VistaPrestamo[mensaje=Ha alcanzado el límite de préstamos, devolverAntesDe=null]
+  - id: b
+    texto: 404 VistaPrestamo[mensaje=Ha alcanzado el límite de préstamos, devolverAntesDe=null]
+  - id: c
+    texto: 0 null
+  - id: d
+    texto: 409 VistaPrestamo[mensaje=LIMITE_DE_PRESTAMOS, devolverAntesDe=null]
+  correctas:
+  - a
+  explicacion: Solo SOCIO_DESCONOCIDO da 404; el resto de rechazos son 409. El switch convierte el motivo en un mensaje legible,
+    y un record se imprime con el formato Nombre[campo=valor, ...].
+  distractores:
+    b: El 404 se reserva para el socio desconocido; el límite de préstamos es un conflicto con el estado del socio (409).
+    c: El método rechazado asigna estado y vista; ya no están en sus valores iniciales.
+    d: El presentador no copia el nombre del enum; lo traduce a un texto para el usuario.
+  referencia: https://martinfowler.com/bliki/HumbleObject.html
+- id: R43-025
+  dominio: 3
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un compañero propone declarar PresentadorPrestamoWeb como @Component de Spring e inyectar la misma instancia
+    en el controlador, «para no crear un objeto por petición». ¿Qué ocurre?
+  opciones:
+  - id: a
+    texto: 'Nada: Spring crea una copia del bean para cada hilo'
+  - id: b
+    texto: Dos peticiones simultáneas comparten los campos estado y vista, y una puede devolver la respuesta de la otra
+  - id: c
+    texto: No compila, porque un presentador no puede ser un bean de Spring
+  - id: d
+    texto: Mejora el rendimiento sin efectos secundarios, porque el presentador no guarda nada entre llamadas
+  correctas:
+  - b
+  explicacion: El presentador guarda estado entre la llamada del caso de uso y la lectura del controlador. Un bean singleton
+    es compartido por todas las peticiones, así que con concurrencia los datos se mezclan. Por eso se crea uno por petición
+    (o se usa un ámbito de petición).
+  distractores:
+    a: El ámbito por defecto de un bean es singleton, una instancia para toda la aplicación, no una por hilo.
+    c: Compila sin problema; el fallo aparece en ejecución, con carga concurrente.
+    d: Sí guarda algo, estado y vista, desde que el caso de uso lo llama hasta que el controlador lo lee.
+  referencia: https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html
+- id: R43-026
+  dominio: 3
+  tarea: '3.3'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Cuáles de estos datos pueden cruzar la frontera hacia el caso de uso sin violar la regla de dependencias? Marca
+    todos los que pueden.
+  opciones:
+  - id: a
+    texto: Un record PeticionPrestamo(long socioId, String isbn) declarado en el círculo de casos de uso
+  - id: b
+    texto: El HttpServletRequest de la petición
+  - id: c
+    texto: Un LocalDate con la fecha de devolución
+  - id: d
+    texto: El ResultSet de la consulta del socio
+  - id: e
+    texto: Una clase SocioJpa anotada con @Entity
+  - id: f
+    texto: Un long con el número de socio
+  correctas:
+  - a
+  - c
+  - f
+  explicacion: Cruzan estructuras simples y tipos del lenguaje. Los objetos de la web y de la base de datos se convierten
+    en el adaptador antes de cruzar.
+  distractores:
+    b: Es un tipo de la API de Servlet, del círculo exterior. El controlador extrae de él lo necesario.
+    d: Es el formato de filas de JDBC; el gateway lo convierte en una entidad.
+    e: Es un objeto de persistencia con anotaciones de JPA; el caso de uso dependería de JPA.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: R43-027
+  dominio: 3
+  tarea: '3.4'
+  tipo: matching
+  dificultad: media
+  enunciado: Relaciona cada forma de frontera parcial con lo que la caracteriza.
+  prompts:
+  - id: '1'
+    texto: Saltarse el último paso
+  - id: '2'
+    texto: Frontera en una dimensión
+  - id: '3'
+    texto: Fachada
+  opciones:
+  - id: a
+    texto: Una clase concreta ofrece todos los servicios y reparte las llamadas, sin inversión de dependencias
+  - id: b
+    texto: Se separa como si fueran componentes independientes, pero se compila y despliega todo junto
+  - id: c
+    texto: Una sola interfaz, al estilo Strategy, que el cliente usa y otra clase implementa
+  - id: d
+    texto: Interfaces a los dos lados, modelos de entrada y salida y componentes desplegados por separado
+  correctas:
+  - - '1'
+    - b
+  - - '2'
+    - c
+  - - '3'
+    - a
+  explicacion: Las tres preparan una separación sin pagarla entera. Saltarse el último paso mantiene la estructura pero no
+    el despliegue; la de una dimensión se queda en una interfaz; la fachada ni siquiera invierte la dependencia.
+  distractores:
+    d: Es una frontera completa, justo lo que las fronteras parciales evitan pagar.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: R43-028
+  dominio: 3
+  tarea: '3.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: El caso de uso RecordarVencimientos avisa hoy por consola. El responsable cree que en unos meses habrá avisos
+    por correo, pero no hay fecha ni otro equipo implicado. ¿Qué frontera conviene ahora?
+  opciones:
+  - id: a
+    texto: 'Una frontera en una dimensión: una interfaz Avisos que el caso de uso usa y la consola implementa'
+  - id: b
+    texto: Una fachada que reúna los avisos y el resto de servicios de la biblioteca
+  - id: c
+    texto: Una frontera completa, con módulos Maven separados para los avisos
+  - id: d
+    texto: 'Ninguna: escribir directamente en System.out desde el caso de uso'
+  correctas:
+  - a
+  explicacion: Hay una señal concreta de que la implementación cambiará, pero no la necesidad de compilar y desplegar aparte.
+    Una interfaz Strategy cuesta poco y permite añadir el correo sin tocar el caso de uso.
+  distractores:
+    b: Una fachada no invierte la dependencia; el caso de uso seguiría dependiendo de las implementaciones de detrás.
+    c: Separar módulos y despliegues tiene un coste que hoy nada justifica; no hay otro equipo ni otra cadencia de despliegue.
+    d: Escribir en la consola desde el caso de uso lo ata a un detalle, justo lo que va a cambiar.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: R43-029
+  dominio: 3
+  tarea: '3.5'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo cambia la firma del caso de uso a RespuestaPrestamo prestar(PeticionPrestamo p) y deja que el controlador
+    pase la respuesta al presentador. ¿Viola la regla de dependencias?
+  opciones:
+  - id: a
+    texto: Sí, porque el caso de uso devuelve datos a un círculo exterior
+  - id: b
+    texto: 'No: RespuestaPrestamo pertenece al círculo de casos de uso y el controlador depende de ella hacia dentro'
+  - id: c
+    texto: No, pero obliga a que el caso de uso formatee la fecha
+  - id: d
+    texto: Sí, porque el presentador ya no implementa ninguna interfaz del caso de uso
+  correctas:
+  - b
+  explicacion: Devolver un valor no crea ninguna dependencia de lo interior hacia lo exterior. Es una variante válida y habitual
+    en frameworks de petición y respuesta; el formato sigue en el presentador.
+  distractores:
+    a: La regla habla de dependencias de código, no del sentido en que viajan los datos. Quien devuelve no conoce a quien
+      recibe.
+    c: La respuesta sigue llevando un LocalDate; el presentador le da formato igual que antes.
+    d: Que el presentador no implemente una interfaz del caso de uso no crea ninguna dependencia nueva hacia fuera; solo cambia
+      quién lo llama.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: R43-030
+  dominio: 3
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Según el razonamiento de Martin sobre los ORM (JPA, Hibernate), ¿en qué lado de la frontera deben vivir?
+  opciones:
+  - id: a
+    texto: En los casos de uso, porque deciden qué datos se cargan
+  - id: b
+    texto: En las entidades, porque devuelven objetos de negocio con sus reglas
+  - id: c
+    texto: En el círculo de adaptadores, junto a los gateways implementados, porque cargan estructuras de datos desde la base
+      de datos
+  - id: d
+    texto: 'En ninguno: Clean Architecture prohíbe usar un ORM'
+  correctas:
+  - c
+  explicacion: Martin señala que un ORM no devuelve objetos con reglas de negocio, sino estructuras de datos cargadas de las
+    tablas. Es un detalle de persistencia y pertenece al lado de la base de datos, detrás de los gateways.
+  distractores:
+    a: El caso de uso decide qué necesita a través de la interfaz del gateway, pero no conoce cómo se obtiene.
+    b: Las clases que maneja el ORM reflejan tablas, no reglas críticas; mezclarlas con las entidades ata las reglas al esquema.
+    d: No lo prohíbe; lo coloca fuera. Se puede usar JPA dentro de la implementación de un gateway.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: R43-031
+  dominio: 3
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: En el libro de Martin, ¿qué es un componente?
+  opciones:
+  - id: a
+    texto: Una clase anotada con @Component de Spring
+  - id: b
+    texto: Cada uno de los cuatro círculos de la arquitectura
+  - id: c
+    texto: Un microservicio con su propia base de datos
+  - id: d
+    texto: Una unidad de despliegue, como un fichero JAR, que se puede publicar como parte del sistema
+  correctas:
+  - d
+  explicacion: Un componente es la unidad más pequeña que se despliega o publica (en Java, un JAR). Los principios de componentes
+    deciden qué clases van en cada uno y cómo dependen entre sí.
+  distractores:
+    a: '@Component es una anotación de Spring para registrar beans; no tiene que ver con la unidad de despliegue.'
+    b: Los círculos son una organización lógica; un círculo puede repartirse en varios componentes y un componente puede ser
+      un trozo de un círculo.
+    c: Un microservicio puede contener varios componentes; el concepto es más pequeño y no exige proceso ni base de datos
+      propios.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: R43-032
+  dominio: 3
+  tarea: '4.2'
+  tipo: matching
+  dificultad: baja
+  enunciado: Relaciona cada principio de componentes con lo que pide.
+  prompts:
+  - id: '1'
+    texto: REP
+  - id: '2'
+    texto: CCP
+  - id: '3'
+    texto: CRP
+  - id: '4'
+    texto: ADP
+  - id: '5'
+    texto: SDP
+  - id: '6'
+    texto: SAP
+  opciones:
+  - id: a
+    texto: Lo que se reutiliza es lo que se publica con versión
+  - id: b
+    texto: Agrupar las clases que cambian por el mismo motivo y al mismo tiempo
+  - id: c
+    texto: No obligar a depender de clases que no se usan
+  - id: d
+    texto: Sin ciclos en el grafo de dependencias entre componentes
+  - id: e
+    texto: Depender en la dirección de la estabilidad
+  - id: f
+    texto: Ser tan abstracto como estable
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  - - '5'
+    - e
+  - - '6'
+    - f
+  explicacion: Los tres primeros son de cohesión (qué va junto) y los tres últimos de acoplamiento (cómo dependen los componentes).
+    CCP y CRP son la responsabilidad única y la segregación de interfaces llevadas al nivel de componentes.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: R43-033
+  dominio: 3
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El JAR biblioteca-reglas contiene el cálculo de multas y un generador de informes en PDF. La web de socios solo
+    usa las multas, pero recibe una versión nueva cada vez que cambia el PDF. ¿Qué principio se está descuidando?
+  opciones:
+  - id: a
+    texto: 'REP: el JAR no tiene número de versión'
+  - id: b
+    texto: 'CRP: obliga a quien solo usa las multas a depender también del PDF'
+  - id: c
+    texto: 'ADP: hay un ciclo entre la web y el JAR'
+  - id: d
+    texto: 'SAP: el JAR debería ser más abstracto'
+  correctas:
+  - b
+  explicacion: El principio de reutilización común pide separar lo que no se usa junto. Si las multas y el PDF estuvieran
+    en componentes distintos, los cambios del PDF no llegarían a quien solo usa las multas.
+  distractores:
+    a: El enunciado dice que se publican versiones; el problema es qué contiene cada versión, no que falte el número.
+    c: Nada indica que el JAR dependa de la web; la dependencia va en un solo sentido.
+    d: Hacerlo más abstracto no evita que un cambio del PDF genere una versión que la web tiene que recibir.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: R43-034
+  dominio: 3
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Cada vez que la biblioteca cambia una regla de préstamo, el equipo tiene que modificar y publicar cuatro JAR
+    distintos. ¿Qué principio se está descuidando?
+  opciones:
+  - id: a
+    texto: CRP, porque los JAR tienen clases que nadie usa
+  - id: b
+    texto: SDP, porque los JAR dependen de otros más inestables
+  - id: c
+    texto: CCP, porque las clases que cambian por el mismo motivo están repartidas en varios componentes
+  - id: d
+    texto: REP, porque se publican demasiadas versiones
+  correctas:
+  - c
+  explicacion: El principio de cierre común pide que lo que cambia junto esté junto. Si una regla de préstamo está repartida
+    en cuatro JAR, cada cambio de negocio se convierte en cuatro publicaciones.
+  distractores:
+    a: El síntoma no es depender de clases sobrantes, sino tener que tocar muchos componentes por un solo motivo.
+    b: El enunciado no dice nada de la dirección de las dependencias, solo de cuántos componentes cambian.
+    d: Publicar muchas versiones es la consecuencia; la causa es cómo están agrupadas las clases.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: R43-035
+  dominio: 3
+  tarea: '4.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un componente tiene 6 clases de fuera que dependen de él (Fan-in = 6) y 2 clases suyas que dependen de otros
+    componentes (Fan-out = 2). ¿Cuánto vale su inestabilidad I?
+  opciones:
+  - id: a
+    texto: 0,75
+  - id: b
+    texto: 0,33
+  - id: c
+    texto: '3'
+  - id: d
+    texto: 0,25
+  correctas:
+  - d
+  explicacion: I = Fan-out / (Fan-in + Fan-out) = 2 / (6 + 2) = 0,25. Es bastante estable, porque muchos dependen de él y
+    él de pocos.
+  distractores:
+    a: Es Fan-in / (Fan-in + Fan-out), la fórmula invertida; daría la «estabilidad», no la inestabilidad.
+    b: Es Fan-out / Fan-in; falta sumar Fan-out en el denominador.
+    c: Es Fan-in / Fan-out; I está siempre entre 0 y 1.
+  referencia: https://en.wikipedia.org/wiki/Software_package_metrics
+- id: R43-036
+  dominio: 3
+  tarea: '4.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué imprime este código?
+  codigo:
+    lenguaje: java
+    fuente: |
+      static double distancia(int fanIn, int fanOut, int abstractas, int clases) {
+          double i = (double) fanOut / (fanIn + fanOut);
+          double a = (double) abstractas / clases;
+          return Math.abs(a + i - 1);
+      }
+
+      // en main:
+      System.out.println(distancia(3, 1, 2, 8));
+  opciones:
+  - id: a
+    texto: '0.5'
+  - id: b
+    texto: '1.0'
+  - id: c
+    texto: '0.25'
+  - id: d
+    texto: '0.75'
+  correctas:
+  - a
+  explicacion: I = 1 / (3 + 1) = 0,25 y A = 2 / 8 = 0,25. D = |0,25 + 0,25 − 1| = 0,5. El componente está a medio camino de
+    la zona de dolor.
+  distractores:
+    b: Saldría con división entera, que deja I y A a 0; aquí los casts a double lo evitan.
+    c: Es el valor de I (o de A) por separado, no la distancia.
+    d: Es 1 − I (o 1 − A); la distancia suma las dos métricas antes de restar 1.
+  referencia: https://en.wikipedia.org/wiki/Software_package_metrics
+- id: R43-037
+  dominio: 3
+  tarea: '4.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Alguien quita los casts a double. ¿Qué imprime ahora?
+  codigo:
+    lenguaje: java
+    fuente: |
+      static double distancia(int fanIn, int fanOut, int abstractas, int clases) {
+          double i = fanOut / (fanIn + fanOut);
+          double a = abstractas / clases;
+          return Math.abs(a + i - 1);
+      }
+
+      // en main:
+      System.out.println(distancia(3, 1, 2, 8));
+  opciones:
+  - id: a
+    texto: '0.5'
+  - id: b
+    texto: '1.0'
+  - id: c
+    texto: 'No compila: no se puede asignar un int a un double'
+  - id: d
+    texto: '0.0'
+  correctas:
+  - b
+  explicacion: 1 / 4 y 2 / 8 son divisiones enteras y valen 0; después se convierten a 0.0. D = |0 + 0 − 1| = 1.0. Con división
+    entera, I y A solo pueden valer 0 o 1, así que el resultado casi nunca es el correcto.
+  distractores:
+    a: Es el resultado correcto con aritmética decimal, pero aquí la división se hace entre enteros antes de asignarse al
+      double.
+    c: Java convierte un int en double automáticamente en la asignación (conversión de ensanchamiento); compila sin avisos.
+    d: Saldría si una de las dos métricas valiera 1 y la otra 0; con división entera, aquí las dos valen 0.
+  referencia: https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.17.2
+- id: R43-038
+  dominio: 3
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El paquete prestamos usa la clase Avisador del paquete avisos, y Avisador recibe un Prestamo. Los préstamos son
+    el negocio y los avisos cambiarán de canal. ¿Cómo se rompe el ciclo?
+  opciones:
+  - id: a
+    texto: Moviendo Avisador al paquete prestamos
+  - id: b
+    texto: Declarando una interfaz en avisos que Prestamo implemente
+  - id: c
+    texto: Declarando una interfaz Avisos en prestamos que Avisador implemente
+  - id: d
+    texto: Usando reflexión para que prestamos llame a Avisador sin importarlo
+  correctas:
+  - c
+  explicacion: Se invierte la flecha que va del componente estable (prestamos) al inestable (avisos). La interfaz pertenece
+    a quien la necesita; avisos depende de prestamos y prestamos ya no depende de nada que cambie más que él.
+  distractores:
+    a: Mezcla el detalle (el canal de avisos) con el negocio; deja de haber ciclo porque deja de haber dos componentes.
+    b: Invierte la flecha equivocada. El negocio pasaría a depender del componente de avisos, el más inestable.
+    d: Oculta la dependencia en lugar de quitarla; el acoplamiento sigue ahí y las herramientas ya no lo ven.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: R43-039
+  dominio: 3
+  tarea: '4.4'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Estas son algunas dependencias entre componentes, con la inestabilidad I de cada uno. ¿Cuáles violan el principio
+    de dependencias estables? Marca todas las que lo violan.
+  opciones:
+  - id: a
+    texto: web (I = 1) depende de casosdeuso (I = 0,375)
+  - id: b
+    texto: entidades (I = 0) depende de web (I = 1)
+  - id: c
+    texto: casosdeuso (I = 0,375) depende de entidades (I = 0)
+  - id: d
+    texto: informes (I = 0,3) depende de plantillas (I = 0,9)
+  - id: e
+    texto: persistencia (I = 1) depende de entidades (I = 0)
+  correctas:
+  - b
+  - d
+  explicacion: SDP pide depender de componentes más estables, con una I menor. En b y d un componente estable depende de uno
+    más inestable, así que lo que debería cambiar con facilidad queda frenado.
+  distractores:
+    a: Va de I = 1 a I = 0,375, hacia lo más estable.
+    c: Va de 0,375 a 0, hacia lo más estable.
+    e: Va de 1 a 0, hacia lo más estable.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: R43-040
+  dominio: 3
+  tarea: '4.5'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: El cálculo deja al componente entidades con I = 0, A = 0 y D = 1, en la zona de dolor. Sus reglas cambian unas
+    pocas veces al año. ¿Qué es lo más razonable?
+  opciones:
+  - id: a
+    texto: 'Aceptarlo: la zona de dolor solo duele si el componente cambia a menudo, y este cambia poco'
+  - id: b
+    texto: Convertir Socio y Prestamo en interfaces para acercarlo a la secuencia principal
+  - id: c
+    texto: Hacer que entidades dependa de otros componentes para subir su I
+  - id: d
+    texto: Dividir entidades en un JAR por clase
+  correctas:
+  - a
+  explicacion: Un componente concreto y estable es un problema cuando es volátil, porque cada cambio arrastra a muchos. Unas
+    reglas que cambian poco, y que cuando cambian deben afectar a los casos de uso, pueden vivir ahí. La métrica plantea la
+    pregunta; la volatilidad la responde.
+  distractores:
+    b: Mejoraría el número a cambio de indirección sin beneficio, con interfaces de una sola implementación.
+    c: Subir I añadiendo dependencias hacia fuera rompería la regla de dependencias, que es mucho peor que una D alta.
+    d: Cada JAR seguiría siendo concreto y estable; además, multiplicaría las publicaciones sin resolver nada.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: R43-041
+  dominio: 3
+  tarea: '4.4'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Un componente está formado solo por interfaces (A = 1) y ninguna clase de fuera depende de él (I = 1). ¿Dónde
+    está?
+  opciones:
+  - id: a
+    texto: En la zona de dolor
+  - id: b
+    texto: En la zona de inutilidad
+  - id: c
+    texto: Sobre la secuencia principal
+  - id: d
+    texto: En el centro del gráfico, con D = 0,5
+  correctas:
+  - b
+  explicacion: D = |1 + 1 − 1| = 1, en la esquina (I = 1, A = 1). Son abstracciones que nadie usa; lo normal es borrarlas
+    o hacerlas concretas.
+  distractores:
+    a: La zona de dolor es la esquina opuesta, con componentes concretos (A = 0) y estables (I = 0).
+    c: Sobre la secuencia principal D = 0; aquí D = 1.
+    d: El centro sería A = 0,5 e I = 0,5, que da D = 0, no 0,5.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: R43-042
+  dominio: 3
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué estructura de primer nivel sigue mejor la idea de Screaming Architecture en el sistema de la biblioteca?
+  opciones:
+  - id: a
+    texto: controllers/, services/, repositories/, entities/
+  - id: b
+    texto: entidades/, casosdeuso/, adaptadores/, frameworks/
+  - id: c
+    texto: prestamos/, socios/, catalogo/, multas/
+  - id: d
+    texto: main/, test/, resources/
+  correctas:
+  - c
+  explicacion: La estructura de primer nivel debe decir de qué trata el sistema. Con préstamos, socios, catálogo y multas
+    se reconoce una biblioteca antes de abrir ningún fichero.
+  distractores:
+    a: Grita el framework; cualquier aplicación Spring tiene esa forma, sea una biblioteca o una tienda.
+    b: Grita la arquitectura, no el negocio. Los círculos tienen sentido dentro de cada concepto de negocio, no en el primer
+      nivel.
+    d: Es la convención de Maven para fuentes y recursos; no dice nada del sistema.
+  referencia: https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html
+- id: R43-043
+  dominio: 3
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo pasa de organizar por capas a organizar por funcionalidad (prestamos/, socios/), pero todas las clases
+    siguen siendo public. ¿Qué problema sigue sin resolver?
+  opciones:
+  - id: a
+    texto: Que la estructura no muestra el negocio
+  - id: b
+    texto: Que un cambio en los préstamos obliga a tocar varios paquetes
+  - id: c
+    texto: Que no se puede desplegar cada funcionalidad por separado
+  - id: d
+    texto: Que nada impide que el controlador use el repositorio directamente y se salte el servicio
+  correctas:
+  - d
+  explicacion: Organizar por funcionalidad hace que la estructura grite el negocio y agrupa lo que cambia junto, pero con
+    todo public las capas dentro de cada paquete siguen sin fronteras comprobables.
+  distractores:
+    a: Esa es precisamente la ventaja de organizar por funcionalidad; ya grita el negocio.
+    b: Con las clases de los préstamos en un mismo paquete, un cambio de préstamos se queda en ese paquete.
+    c: Ninguna de las cuatro organizaciones de paquetes busca despliegues separados; eso es un tema de componentes o servicios,
+      no del problema planteado.
+  referencia: https://simonbrown.je/modular-monolith/
+- id: R43-044
+  dominio: 3
+  tarea: '5.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: La clase PrestamosEnMemoria del paquete biblioteca.prestamos se declara sin public. ¿Qué ocurre al compilar esta
+    clase del paquete biblioteca.web?
+  codigo:
+    lenguaje: java
+    fuente: |
+      package biblioteca.web;
+
+      import biblioteca.prestamos.PrestamosEnMemoria;
+
+      public class Atajo {
+          PrestamosEnMemoria datos = new PrestamosEnMemoria();
+      }
+  opciones:
+  - id: a
+    texto: 'No compila: javac indica que PrestamosEnMemoria no es pública en biblioteca.prestamos y no se puede usar desde
+      fuera del paquete'
+  - id: b
+    texto: Compila, pero falla al ejecutar con IllegalAccessError
+  - id: c
+    texto: Compila y funciona, porque está en el mismo proyecto
+  - id: d
+    texto: Compila con un aviso de visibilidad
+  correctas:
+  - a
+  explicacion: Sin modificador de acceso, una clase solo es visible dentro de su paquete. javac rechaza el import y cada uso
+    con el error «is not public in biblioteca.prestamos; cannot be accessed from outside package». Es lo que aprovecha la
+    organización por componente.
+  distractores:
+    b: El fallo se detecta antes, al compilar; IllegalAccessError aparece cuando se mezclan clases compiladas por separado.
+    c: El proyecto no importa; la visibilidad se decide por paquete.
+    d: No es un aviso, es un error; la compilación se detiene.
+  referencia: https://docs.oracle.com/javase/specs/jls/se21/html/jls-6.html#jls-6.6.1
+- id: R43-045
+  dominio: 3
+  tarea: '5.2'
+  tipo: matching
+  dificultad: media
+  enunciado: Relaciona cada forma de organizar los paquetes con su descripción.
+  prompts:
+  - id: '1'
+    texto: Por capas
+  - id: '2'
+    texto: Por funcionalidad
+  - id: '3'
+    texto: Puertos y adaptadores
+  - id: '4'
+    texto: Por componente
+  opciones:
+  - id: a
+    texto: Un paquete por concepto de negocio con todas sus clases juntas
+  - id: b
+    texto: 'Un paquete por papel técnico: web, servicio, datos'
+  - id: c
+    texto: Un paquete con la lógica y la persistencia de un componente, con una sola interfaz pública
+  - id: d
+    texto: Un dentro con el dominio y un fuera con la infraestructura, con dependencias hacia dentro
+  - id: e
+    texto: Una porción por petición, cada una con su propio diseño
+  correctas:
+  - - '1'
+    - b
+  - - '2'
+    - a
+  - - '3'
+    - d
+  - - '4'
+    - c
+  explicacion: Son las cuatro organizaciones que compara Simon Brown. Solo la organización por componente usa la visibilidad
+    de paquete para que el compilador impida los atajos.
+  distractores:
+    e: Es la arquitectura de porciones verticales de Jimmy Bogard, una alternativa a estas cuatro que organiza por petición.
+  referencia: https://simonbrown.je/modular-monolith/
+- id: R43-046
+  dominio: 3
+  tarea: '5.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En el caso del tema, los círculos son subpaquetes (prestamos.entidades, prestamos.casosdeuso, prestamos.adaptadores.web…).
+    ¿Por qué se comprueba la regla de dependencias con ArchUnit y no con la visibilidad de paquete?
+  opciones:
+  - id: a
+    texto: Porque la visibilidad de paquete solo funciona con módulos de Java
+  - id: b
+    texto: Porque Spring no puede crear beans de clases sin public
+  - id: c
+    texto: Porque las clases que cruzan de un subpaquete a otro tienen que ser public, y la visibilidad no distingue hacia
+      dentro de hacia fuera
+  - id: d
+    texto: Porque ArchUnit compila más deprisa que javac
+  correctas:
+  - c
+  explicacion: Para que el controlador use PrestarLibro, la interfaz debe ser pública. Una vez pública, también podría usarla
+    una entidad, y javac no lo impediría. La regla «solo hacia dentro» necesita una comprobación que entienda de círculos.
+  distractores:
+    a: La visibilidad de paquete es parte del lenguaje desde Java 1.0 y funciona sin módulos.
+    b: Spring crea sin problema beans de clases sin public; en el caso del tema, PrestamoController y SociosJdbc no son públicas.
+    d: ArchUnit no sustituye al compilador; analiza las clases ya compiladas dentro de una prueba.
+  referencia: https://www.archunit.org/userguide/html/000_Index.html
+- id: R43-047
+  dominio: 3
+  tarea: '5.4'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué rasgos corresponden a la Vertical Slice Architecture tal como la describe Jimmy Bogard? Marca todos los
+    que correspondan.
+  opciones:
+  - id: a
+    texto: Organizar el código por petición, de la entrada a los datos
+  - id: b
+    texto: Poco acoplamiento entre porciones y mucho dentro de cada una
+  - id: c
+    texto: Que cada petición pase obligatoriamente por controlador, servicio y repositorio
+  - id: d
+    texto: Que cada porción elija su propio diseño, de SQL directo a un modelo de dominio rico
+  - id: e
+    texto: Prohibir el modelo de dominio y usar solo scripts de transacción
+  - id: f
+    texto: Contar con un equipo que sepa detectar olores de código y refactorizar
+  correctas:
+  - a
+  - b
+  - d
+  - f
+  explicacion: Bogard propone acoplar a lo largo del eje de cambio (la petición), dejar que cada porción decida su diseño
+    y refactorizar cuando una crece; avisa de que sin esa habilidad del equipo no encaja.
+  distractores:
+    c: Es lo que critica de las arquitecturas por capas y limpia; en las porciones no hay capas obligatorias.
+    e: No lo prohíbe; propone empezar simple y llevar la lógica al dominio cuando aparezcan olores.
+  referencia: https://www.jimmybogard.com/vertical-slice-architecture/
+- id: R43-048
+  dominio: 3
+  tarea: '5.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un servicio tiene 30 peticiones. 25 son consultas sin reglas de negocio y 5 son operaciones con reglas críticas
+    que comparten entidades. ¿Qué organización encaja mejor?
+  opciones:
+  - id: a
+    texto: Círculos para las 5 operaciones con reglas y porciones directas para las 25 consultas
+  - id: b
+    texto: Las 30 como porciones con SQL directo, sin entidades
+  - id: c
+    texto: Las 30 por los cuatro círculos, para que todo sea homogéneo
+  - id: d
+    texto: Un microservicio para las consultas y otro para las operaciones
+  correctas:
+  - a
+  explicacion: Las reglas compartidas merecen un núcleo de entidades protegido; las consultas sin reglas no ganan nada con
+    interactores y gateways. Mezclar las dos ideas paga el coste solo donde aporta.
+  distractores:
+    b: Las reglas críticas acabarían repartidas o duplicadas en las porciones que las necesitan.
+    c: 25 consultas con interactor, gateway, presentador y mapeos añaden mucho código sin ninguna regla que proteger.
+    d: Separar en servicios añade red y despliegues; el problema es de organización del código, no de despliegue.
+  referencia: https://www.jimmybogard.com/vertical-slice-architecture/
+- id: R43-049
+  dominio: 3
+  tarea: '5.5'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué quiere decir Martin con «la base de datos es un detalle»?
+  opciones:
+  - id: a
+    texto: Que el diseño de los datos no importa y se puede improvisar
+  - id: b
+    texto: Que el modelo de datos importa, pero la tecnología que los guarda es un mecanismo que las reglas no deben conocer
+  - id: c
+    texto: Que conviene usar bases de datos en memoria también en producción
+  - id: d
+    texto: Que hay que evitar las bases de datos relacionales
+  correctas:
+  - b
+  explicacion: Martin separa la estructura de los datos, que sí es relevante, de la tecnología que los mueve entre el disco
+    y la memoria. Las reglas de negocio no deberían saber si hay SQL, documentos o ficheros.
+  distractores:
+    a: El modelo de datos es importante para la arquitectura; lo secundario es el mecanismo de almacenamiento.
+    c: Las bases de datos en memoria son útiles en pruebas; lo que dice es que la elección no debe afectar a las reglas.
+    d: No dice nada contra ningún tipo de base de datos; dice que el núcleo no debe depender de la elección.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: R43-050
+  dominio: 3
+  tarea: '5.5'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: En una aplicación Spring Boot organizada con Clean Architecture, ¿qué hace el papel del componente Main?
+  opciones:
+  - id: a
+    texto: El interactor del caso de uso principal
+  - id: b
+    texto: Las entidades, porque son lo más importante
+  - id: c
+    texto: La clase con @SpringBootApplication y las clases @Configuration que crean y conectan los objetos
+  - id: d
+    texto: El controlador REST, porque recibe las peticiones
+  correctas:
+  - c
+  explicacion: Main es el componente más sucio y de más bajo nivel. Crea los adaptadores, los conecta con los casos de uso
+    y arranca el sistema. En Spring Boot, eso lo hacen la clase de la aplicación y las clases de configuración.
+  distractores:
+    a: El interactor es una regla de la aplicación; no crea ni conecta nada.
+    b: Las entidades son el círculo central, lo más alejado de Main.
+    d: El controlador es un adaptador que usa un caso de uso ya creado; no monta el sistema.
+  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+- id: R43-051
+  dominio: 3
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Según el artículo Screaming Architecture, ¿qué relación debe tener la arquitectura con los frameworks?
+  opciones:
+  - id: a
+    texto: Anotar las entidades con el framework para que la estructura muestre la tecnología
+  - id: b
+    texto: Elegir el framework primero, porque define la estructura de la aplicación
+  - id: c
+    texto: Evitarlos y escribir a mano el servidor web y el acceso a datos
+  - id: d
+    texto: Usarlos como herramientas, a distancia, de modo que los casos de uso se puedan probar sin ellos
+  correctas:
+  - d
+  explicacion: Martin dice que los frameworks son herramientas y no formas de vida. Se usan, pero la arquitectura gira en
+    torno a los casos de uso, que deben poder probarse sin servidor, sin base de datos y sin framework.
+  distractores:
+    a: Anotar las entidades ata el núcleo al framework, lo contrario de mantenerlo a distancia.
+    b: Es lo que el artículo critica; el framework acaba gritando más que el negocio.
+    c: No propone renunciar a los frameworks, sino mantenerlos en los círculos exteriores.
+  referencia: https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html
+- id: R43-052
+  dominio: 3
+  tarea: '6.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: En el servicio de préstamos, ¿dónde se crea el PrestarLibroInteractor y se le pasan sus gateways?
+  opciones:
+  - id: a
+    texto: En ConfiguracionPrestamos, con un método @Bean
+  - id: b
+    texto: En el propio interactor, anotado con @Service
+  - id: c
+    texto: En PrestamoController, con new en cada petición
+  - id: d
+    texto: En la entidad Socio, que sabe qué gateways necesita
+  correctas:
+  - a
+  explicacion: La clase de configuración hace de componente Main. Es el único sitio que conoce a la vez el interactor y las
+    implementaciones JDBC, y así el interactor no necesita ninguna anotación de Spring.
+  distractores:
+    b: Con @Service el caso de uso dependería de Spring; en el caso del tema no lleva anotaciones.
+    c: El controlador tendría que conocer las implementaciones de los gateways, y se crearía un interactor por petición sin
+      necesidad.
+    d: Las entidades no conocen ni los casos de uso ni los gateways; están en el círculo central.
+  referencia: https://docs.spring.io/spring-framework/reference/core/beans/java/bean-annotation.html
+- id: R43-053
+  dominio: 3
+  tarea: '6.2'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena lo que ocurre cuando llega un POST /prestamos que acaba concediéndose.
+  opciones:
+  - id: a
+    texto: El controlador convierte el JSON en una PeticionPrestamo y llama al caso de uso
+  - id: b
+    texto: El interactor busca al socio a través del gateway Socios
+  - id: c
+    texto: La entidad Socio indica que no hay impedimentos
+  - id: d
+    texto: El interactor guarda el Prestamo y llama a concedido() del presentador
+  - id: e
+    texto: El controlador lee estado() y vista() del presentador y responde con un 201
+  correctas:
+  - a
+  - b
+  - c
+  - d
+  - e
+  explicacion: El control entra por el controlador, recorre el caso de uso (que consulta gateways y entidades), sale hacia
+    el presentador por la frontera de salida y vuelve al controlador, que solo copia lo preparado en la respuesta HTTP.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: R43-054
+  dominio: 3
+  tarea: '6.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué PrestarLibroInteractorTest puede probar el caso de uso sin arrancar Spring ni la base de datos?
+  opciones:
+  - id: a
+    texto: Porque usa H2, que es una base de datos en memoria
+  - id: b
+    texto: Porque anota la clase con @SpringBootTest y Spring sustituye los gateways
+  - id: c
+    texto: Porque el interactor recibe interfaces del propio caso de uso por el constructor, y la prueba le pasa lambdas y
+      un presentador espía
+  - id: d
+    texto: Porque los casos de uso no necesitan pruebas, solo las entidades
+  correctas:
+  - c
+  explicacion: El interactor solo depende de Socios, Prestamos, PresentadorPrestamo y Clock. La prueba los sustituye por implementaciones
+    mínimas, sin anotaciones ni contenedor, y el reloj fijo hace exacta la fecha.
+  distractores:
+    a: Esa prueba no usa ninguna base de datos; los préstamos se guardan en una lista.
+    b: '@SpringBootTest arrancaría la aplicación entera; es lo que hace la prueba de extremo a extremo, no esta.'
+    d: El caso de uso tiene reglas de la aplicación (qué se comprueba y qué se responde) que hay que probar.
+  referencia: https://junit.org/
+- id: R43-055
+  dominio: 3
+  tarea: '6.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Alguien añade @Service al PrestarLibroInteractor. ¿Qué prueba de ArquitecturaTest falla?
+  opciones:
+  - id: a
+    texto: reglaDeDependencias, porque los casos de uso pasan a acceder a los adaptadores
+  - id: b
+    texto: 'Ninguna: las anotaciones no cuentan como dependencias para ArchUnit'
+  - id: c
+    texto: Las dos, porque Spring es una capa más
+  - id: d
+    texto: centroSinFrameworks, porque una clase de casosdeuso queda anotada con una clase de org.springframework
+  correctas:
+  - d
+  explicacion: La regla centroSinFrameworks prohíbe que entidades y casos de uso dependan de org.springframework, jakarta
+    o tools.jackson. ArchUnit cuenta las anotaciones como dependencias y el fallo dice «is annotated with <org.springframework.stereotype.Service>».
+  distractores:
+    a: Spring no está en ninguna de las capas definidas; reglaDeDependencias solo considera dependencias entre ellas.
+    b: ArchUnit sí trata las anotaciones como dependencias; así se detectó en la ejecución de referencia.
+    c: reglaDeDependencias se define con consideringOnlyDependenciesInLayers y Spring no es una de sus capas.
+  referencia: https://www.archunit.org/userguide/html/000_Index.html
+- id: R43-056
+  dominio: 3
+  tarea: '6.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: La entidad Socio empieza a devolver un Motivo, el enum del paquete casosdeuso. ¿Qué dice ArquitecturaTest?
+  opciones:
+  - id: a
+    texto: 'Falla reglaDeDependencias: la capa Entidades accede a CasosDeUso, que solo pueden usar Adaptadores y Configuracion'
+  - id: b
+    texto: Pasa, porque Motivo es un enum y no una clase
+  - id: c
+    texto: Pasa, porque los casos de uso y las entidades están en el mismo paquete prestamos
+  - id: d
+    texto: Falla centroSinFrameworks, porque Motivo es de un framework
+  correctas:
+  - a
+  explicacion: Las entidades son el círculo central y no pueden nombrar nada de los casos de uso. Por eso la entidad tiene
+    su propio enum, Impedimento, y el interactor lo traduce a Motivo.
+  distractores:
+    b: Un enum es una clase para ArchUnit y para Java; la dependencia cuenta igual.
+    c: Los dos están bajo prestamos, pero en subpaquetes distintos, y las capas se definen por esos subpaquetes.
+    d: Motivo es una clase propia del caso de uso, no de un framework; la regla que falla es la de dependencias entre círculos.
+  referencia: https://www.archunit.org/userguide/html/000_Index.html
+- id: R43-057
+  dominio: 3
+  tarea: '6.4'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Cuáles de estas críticas a Clean Architecture son razonables en las circunstancias que se indican? Marca todas
+    las que lo son.
+  opciones:
+  - id: a
+    texto: En un CRUD sin reglas, interfaces con una sola implementación y cuatro paquetes son sobreingeniería
+  - id: b
+    texto: Impide probar el negocio sin base de datos
+  - id: c
+    texto: Cuando los modelos de cada lado son casi idénticos, mapear en cada frontera es código repetido
+  - id: d
+    texto: Obliga a desplegar cada círculo como un microservicio
+  - id: e
+    texto: En REST síncrono, pasar un presentador al caso de uso es incómodo
+  - id: f
+    texto: Prohíbe usar Spring en el proyecto
+  correctas:
+  - a
+  - c
+  - e
+  explicacion: Son costes reales cuando no hay reglas que proteger, cuando los modelos no difieren o cuando el framework es
+    de petición y respuesta. Cada uno tiene alternativa (capas sencillas, otra estrategia de mapeo, devolver la respuesta).
+  distractores:
+    b: Es al revés; probar el negocio sin infraestructura es uno de sus objetivos.
+    d: Los círculos son una organización del código; el caso del tema es un único despliegue.
+    f: Spring se usa en los círculos exteriores; lo que se evita es que entre en el núcleo.
+  referencia: https://www.jimmybogard.com/vertical-slice-architecture/
+- id: R43-058
+  dominio: 3
+  tarea: '6.4'
+  tipo: matching
+  dificultad: media
+  enunciado: Relaciona cada estrategia de mapeo de Tom Hombergs con la situación en la que encaja.
+  prompts:
+  - id: '1'
+    texto: Sin mapeo
+  - id: '2'
+    texto: Mapeo en los dos sentidos
+  - id: '3'
+    texto: Mapeo completo
+  opciones:
+  - id: a
+    texto: Cada operación tiene una entrada con validaciones propias
+  - id: b
+    texto: Una operación CRUD sencilla en la que todas las capas comparten modelo
+  - id: c
+    texto: Los modelos de la web, del dominio y de la base de datos difieren de verdad
+  - id: d
+    texto: Hay que desplegar cada capa en un servidor distinto
+  correctas:
+  - - '1'
+    - b
+  - - '2'
+    - c
+  - - '3'
+    - a
+  explicacion: Hombergs propone decidir el mapeo por frontera y por caso de uso. Sin mapeo para lo trivial, en los dos sentidos
+    cuando los modelos difieren, y completo cuando cada operación necesita su propia entrada.
+  distractores:
+    d: Las estrategias de mapeo tratan de cuántos modelos hay en el código, no de dónde se despliega cada capa.
+  referencia: https://leanpub.com/get-your-hands-dirty-on-clean-architecture
+- id: R43-059
+  dominio: 3
+  tarea: '6.5'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Dos personas mantienen un servicio interno de administración. Son pantallas de alta, baja y consulta sobre tres
+    tablas, sin reglas de negocio. ¿Qué es lo más razonable?
+  opciones:
+  - id: a
+    texto: Los cuatro círculos completos, con presentadores y ArchUnit, para estar preparados
+  - id: b
+    texto: Un único fichero con todo el código, sin paquetes
+  - id: c
+    texto: Un microservicio por tabla
+  - id: d
+    texto: Organización por funcionalidad con capas sencillas, y extraer fronteras si aparecen reglas
+  correctas:
+  - d
+  explicacion: Sin reglas que proteger, los círculos añaden coste sin beneficio. Una estructura por funcionalidad grita el
+    negocio y deja la puerta abierta a separar fronteras cuando haga falta.
+  distractores:
+    a: Prepararse para lo que no se sabe si llegará es la sobreingeniería que critican los detractores; las fronteras se pueden
+      añadir después.
+    b: Lo directo está bien para un script que se tira, pero un servicio que se mantiene necesita al menos una organización
+      por funcionalidad.
+    c: Multiplica despliegues y red para un problema de organización del código.
+  referencia: https://martinfowler.com/bliki/PresentationDomainDataLayering.html
+- id: R43-060
+  dominio: 3
+  tarea: '6.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo decide anotar sus entidades con @Entity de JPA para ahorrarse una clase de persistencia por entidad.
+    ¿Qué convierte esa decisión en una concesión aceptable y no en un descuido?
+  opciones:
+  - id: a
+    texto: Que esté documentada (por ejemplo, en un ADR) y recogida como excepción explícita en la prueba de arquitectura
+  - id: b
+    texto: Que use Hibernate en lugar de otra implementación de JPA
+  - id: c
+    texto: Que el equipo sea pequeño
+  - id: d
+    texto: Que las anotaciones vayan en los getters y no en los campos
+  correctas:
+  - a
+  explicacion: La concesión tiene un precio (las reglas críticas dependen del esquema y de JPA). Escribirla deja claro que
+    fue una decisión con sus motivos, y la excepción en ArchUnit evita que otras dependencias de framework entren sin que
+    nadie las vea.
+  distractores:
+    b: La dependencia es de la API de JPA, sea cual sea la implementación.
+    c: El tamaño del equipo puede justificar la decisión, pero no la hace visible ni la limita.
+    d: Dónde se ponen las anotaciones no cambia la dependencia; la entidad sigue importando JPA.
+  referencia: https://www.archunit.org/userguide/html/000_Index.html
+- id: R43-061
+  dominio: 3
+  tarea: '6.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En la prueba de extremo a extremo, el primer POST /prestamos de Ana devuelve 201 y el segundo, idéntico, devuelve
+    409. ¿Por qué?
+  opciones:
+  - id: a
+    texto: Porque Ana ha alcanzado el límite de tres préstamos
+  - id: b
+    texto: Porque solo había un ejemplar y ya está prestado
+  - id: c
+    texto: Porque el reloj de la prueba avanza un día entre las dos
+  - id: d
+    texto: Porque el controlador rechaza peticiones repetidas
+  correctas:
+  - b
+  explicacion: data.sql deja un único ejemplar disponible de ese ISBN. El primer préstamo lo descuenta, así que el interactor
+    rechaza el segundo con EJEMPLAR_NO_DISPONIBLE y el presentador lo convierte en 409.
+  distractores:
+    a: Ana empieza con 0 préstamos; tras el primero tiene 1, lejos del límite de 3.
+    c: El reloj de la prueba está fijo y, además, la fecha no influye en si se concede el préstamo.
+    d: El controlador no tiene ninguna lógica; delega todo en el caso de uso.
+  referencia: https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html
+- id: R43-062
+  dominio: 3
+  tarea: '1.4'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa el código para que el caso de uso entregue su resultado al presentador sin depender de él.
+  codigo:
+    lenguaje: java
+    fuente: |
+      // paquete casosdeuso
+      public [[1]] PresentadorPrestamo {
+          void concedido(RespuestaPrestamo respuesta);
+      }
+
+      // paquete adaptadores.web
+      public final class PresentadorPrestamoWeb [[2]] PresentadorPrestamo {
+          // ...
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - interface
+  - id: '2'
+    respuestas:
+    - implements
+  explicacion: El caso de uso declara una interfaz en su propio círculo (la frontera de salida) y el presentador, fuera, la
+    implementa. Así la dependencia de código apunta hacia dentro aunque el control salga hacia fuera.
+  referencia: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- id: R43-063
+  dominio: 3
+  tarea: '2.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el interactor para que pregunte a la entidad y use el reloj inyectado.
+  codigo:
+    lenguaje: java
+    fuente: |
+      Socio socio = encontrado.get();
+      Optional<Impedimento> impedimento = socio.[[1]]();
+      if (impedimento.isPresent()) {
+          presentador.rechazado(traducir(impedimento.get()));
+          return;
+      }
+      // ...
+      Prestamo prestamo = new Prestamo(socio.id(), peticion.isbn(), LocalDate.now([[2]]));
+  huecos:
+  - id: '1'
+    respuestas:
+    - impedimentoParaPrestar
+  - id: '2'
+    respuestas:
+    - reloj
+    - this.reloj
+  explicacion: La decisión de si el socio puede llevarse el libro es de la entidad (impedimentoParaPrestar). La fecha sale
+    del Clock inyectado, para que las pruebas puedan fijarla.
+  referencia: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html
+- id: R43-064
+  dominio: 3
+  tarea: '3.1'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa el controlador para que construya el modelo de petición y devuelva el estado que decidió el presentador.
+  codigo:
+    lenguaje: java
+    fuente: |
+      @PostMapping("/prestamos")
+      ResponseEntity<VistaPrestamo> prestar(@RequestBody CuerpoPrestamo cuerpo) {
+          var presentador = new PresentadorPrestamoWeb();
+          prestarLibro.ejecutar(new [[1]](cuerpo.socioId(), cuerpo.isbn()), presentador);
+          return ResponseEntity.status(presentador.[[2]]()).body(presentador.vista());
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - PeticionPrestamo
+  - id: '2'
+    respuestas:
+    - estado
+  explicacion: El controlador convierte el cuerpo JSON (CuerpoPrestamo) en el modelo de petición del caso de uso, y toma del
+    presentador el código HTTP y el view model ya preparados.
+  referencia: https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/responseentity.html
+- id: R43-065
+  dominio: 3
+  tarea: '4.4'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el cálculo de la inestabilidad y de la distancia a la secuencia principal.
+  codigo:
+    lenguaje: java
+    fuente: |
+      double i = (double) [[1]] / (fanIn + fanOut);
+      double a = (double) abstractas / clases;
+      double d = Math.abs(a + i [[2]] 1);
+  huecos:
+  - id: '1'
+    respuestas:
+    - fanOut
+  - id: '2'
+    respuestas:
+    - '-'
+  explicacion: I = Fan-out / (Fan-in + Fan-out) y D = |A + I − 1|. Con I = 0 y A = 1, o con I = 1 y A = 0, la distancia es
+    0.
+  referencia: https://en.wikipedia.org/wiki/Software_package_metrics
+- id: R43-066
+  dominio: 3
+  tarea: '5.3'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa el componente para que solo la interfaz sea visible desde fuera del paquete y la fábrica cree la implementación
+    oculta.
+  codigo:
+    lenguaje: java
+    fuente: |
+      package biblioteca.prestamos;
+
+      [[1]] interface Prestamos {
+          LocalDate prestar(long socioId, String isbn);
+
+          static Prestamos crear() {
+              return new [[2]](new PrestamosEnMemoria());
+          }
+      }
+
+      class ServicioPrestamos implements Prestamos { /* ... */ }
+      class PrestamosEnMemoria { /* ... */ }
+  huecos:
+  - id: '1'
+    respuestas:
+    - public
+  - id: '2'
+    respuestas:
+    - ServicioPrestamos
+  explicacion: La interfaz es lo único público del componente. La fábrica estática vive en el mismo paquete, así que puede
+    crear ServicioPrestamos aunque no sea pública; desde fuera solo se ve Prestamos.
+  referencia: https://simonbrown.je/modular-monolith/
+- id: R43-067
+  dominio: 3
+  tarea: '6.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa las dos reglas de ArquitecturaTest.
+  codigo:
+    lenguaje: java
+    fuente: |
+      static final ArchRule reglaDeDependencias = layeredArchitecture()
+              .consideringOnlyDependenciesInLayers()
+              .layer("Entidades").definedBy("..entidades..")
+              .layer("CasosDeUso").definedBy("..casosdeuso..")
+              .layer("Adaptadores").definedBy("..adaptadores..")
+              .layer("Configuracion").definedBy("..configuracion..")
+              .whereLayer("CasosDeUso").mayOnlyBeAccessedByLayers("Adaptadores", "Configuracion")
+              .whereLayer("Entidades").mayOnlyBeAccessedByLayers("CasosDeUso", "[[1]]", "Configuracion");
+
+      static final ArchRule centroSinFrameworks = noClasses()
+              .that().resideInAnyPackage("..entidades..", "..casosdeuso..")
+              .should().[[2]]().resideInAnyPackage("org.springframework..");
+  huecos:
+  - id: '1'
+    respuestas:
+    - Adaptadores
+  - id: '2'
+    respuestas:
+    - dependOnClassesThat
+  explicacion: Las entidades las pueden usar todos los círculos exteriores, adaptadores incluidos (el gateway JDBC crea entidades).
+    La segunda regla prohíbe que el núcleo dependa de clases de Spring.
+  referencia: https://www.archunit.org/userguide/html/000_Index.html

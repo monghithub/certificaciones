@@ -2,7 +2,7 @@
 
 Términos del curso en orden alfabético, con sus variantes en inglés y en español. **Fichero generado** con `python scripts/generar_glosario.py` a partir de `glosario.yaml`: no lo edites a mano; edita el YAML y vuelve a generarlo. Los servicios se ordenan sin los prefijos «Amazon» y «AWS» (Amazon S3 aparece en la S).
 
-Total: 587 términos.
+Total: 729 términos.
 
 ## A
 
@@ -26,6 +26,8 @@ Total: 587 términos.
   - Referencia: <https://alistair.cockburn.us/hexagonal-architecture/>
 - **Adaptador de salida** (adaptadores de salida, adaptador secundario). *Concepto.* Adaptador que implementa un puerto de salida con una tecnología concreta, por ejemplo un repositorio JPA o un cliente HTTP.
   - Referencia: <https://alistair.cockburn.us/hexagonal-architecture/>
+- **Adaptadores de interfaz** (Interface Adapters, adaptador de interfaz). *Concepto.* Tercer círculo. Convierte datos entre el formato que conviene a los casos de uso y el que conviene a lo exterior (web, base de datos). Aquí viven controladores, presentadores, view models y gateways implementados.
+  - Referencia: <https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html>
 - **Adapter** (adaptador). *Técnica.* Patrón estructural que envuelve un objeto con una interfaz incompatible para que encaje en la interfaz que espera el cliente.
   - Usar cuando: Hay que integrar una biblioteca o un sistema externo cuya interfaz no se puede cambiar.
   - Referencia: <https://refactoring.guru/design-patterns/adapter>
@@ -39,6 +41,8 @@ Total: 587 términos.
   - Referencia: <https://modelcontextprotocol.io/docs/getting-started/intro>
 - **Agregado** (aggregate, raíz del agregado). *Técnica.* Grupo de objetos del dominio que se trata como una unidad de consistencia, con una raíz que es el único punto de acceso y que garantiza sus invariantes. Se carga y se guarda entero.
   - Referencia: <https://martinfowler.com/bliki/DDD_Aggregate.html>
+- **Aliasing** (alias compartido, referencia compartida). *Concepto.* Situación en la que dos variables apuntan al mismo objeto mutable, de modo que un cambio hecho a través de una se ve en la otra. Es la fuente de muchos errores que la inmutabilidad evita.
+  - Referencia: <https://docs.python.org/3/library/copy.html>
 - **ALPN** (Application-Layer Protocol Negotiation). *Concepto.* Extensión de TLS con la que cliente y servidor acuerdan, durante el saludo, qué protocolo de aplicación usarán sobre la conexión (h2 o http/1.1).
   - Referencia: <https://www.rfc-editor.org/rfc/rfc7301>
 - **Alucinación** (hallucination, confabulación). *Concepto.* Respuesta del modelo que suena plausible pero es falsa o inventada, porque genera texto probable, no comprobado.
@@ -51,10 +55,18 @@ Total: 587 términos.
   - Referencia: <https://modelcontextprotocol.io/docs/learn/architecture>
 - **Anotación de tipo** (type hints, anotaciones de tipo). *Concepto.* Indicación del tipo de una variable, parámetro o retorno (nombre: str). Python no la comprueba al ejecutar; la usan herramientas como mypy, Pydantic o FastAPI.
   - Referencia: <https://docs.python.org/3/library/typing.html>
+- **Ansible**. *Técnica.* Herramienta de automatización (GPL 3.0) sin agentes que se conecta por SSH y ejecuta tareas descritas en playbooks YAML. Sus módulos son idempotentes. Se usa sobre todo para configurar máquinas que ya existen.
+  - Usar cuando: Hay que instalar y configurar software en servidores o equipos de red existentes.
+  - No usar cuando: Hay que crear y destruir recursos de una plataforma y seguir qué existe; para eso usa Terraform u OpenTofu, que guardan un estado.
+  - Referencia: <https://docs.ansible.com/projects/ansible/latest/getting_started/introduction.html>
 - **Antipatrón** (antipatrones, anti-pattern). *Concepto.* Solución habitual a un problema que parece útil pero suele producir más problemas de los que resuelve, como el uso indiscriminado de Singleton o los objetos dios.
   - Referencia: <https://en.wikipedia.org/wiki/Anti-pattern>
 - **Apache Kafka** (Kafka). *Técnica.* Plataforma distribuida de flujos de eventos que guarda los eventos en registros particionados y replicados, de los que los consumidores leen a su ritmo. Desde la versión 4.0 solo funciona en modo KRaft, sin ZooKeeper.
   - Referencia: <https://kafka.apache.org/41/getting-started/introduction/>
+- **Aplicación parcial** (aplicar parcialmente, partial application). *Técnica.* Fijar algunos argumentos de una función y obtener otra función que espera el resto. En Python, functools.partial(precio\_final, iva=21).
+  - Usar cuando: Para adaptar una función general a un caso concreto que se usa muchas veces o para pasarla a map o sorted.
+  - No usar cuando: Si una función con nombre propio (def precio\_con\_iva\_general) se lee mejor; entonces, esa función.
+  - Referencia: <https://docs.python.org/3/library/functools.html>
 - **Árbol** (tree, árboles). *Concepto.* Objeto de Git que representa un directorio. Lista nombres, permisos y el hash del blob o del árbol de cada entrada.
   - Referencia: <https://git-scm.com/book/en/v2/Git-Internals-Git-Objects>
 - **Árbol de búsqueda equilibrado** (TreeMap, árbol rojo-negro). *Concepto.* Árbol que mantiene las claves ordenadas y su altura en O(log n), de modo que buscar, insertar y borrar cuestan O(log n) y permite consultas por orden y rango.
@@ -65,6 +77,12 @@ Total: 587 términos.
   - Referencia: <https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/>
 - **Arquitectura cebolla** (Onion Architecture). *Técnica.* Variante descrita por Jeffrey Palermo en 2008, con el modelo de dominio en el centro y anillos de servicios a su alrededor; comparte con hexagonal la regla de que las dependencias apuntan hacia el centro.
   - Referencia: <https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/>
+- **Arquitectura de plugins** (plugin, plugins). *Concepto.* Forma de ver el sistema en la que el núcleo de negocio no conoce sus extensiones y estas se enchufan a él implementando sus interfaces. En Clean Architecture la web, la base de datos y hasta el main son plugins del núcleo.
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
+- **Arquitectura de porciones verticales** (Vertical Slice Architecture, vertical slices, vertical slice, porciones verticales, porción vertical). *Técnica.* Propuesta de Jimmy Bogard (2018) que organiza el código por petición (una porción por caso), desde la entrada hasta los datos, con poco acoplamiento entre porciones y mucho dentro de cada una. Cada porción elige su propio diseño.
+  - Usar cuando: Las peticiones son muy distintas entre sí y el equipo sabe refactorizar cuando una porción crece.
+  - No usar cuando: Muchas peticiones comparten reglas de negocio ricas que hay que proteger en un único modelo; entonces conviene un núcleo de entidades común.
+  - Referencia: <https://www.jimmybogard.com/vertical-slice-architecture/>
 - **Arquitectura en capas** (arquitectura de tres capas, capas tradicionales). *Técnica.* Organización en capas apiladas (presentación, negocio, datos) en la que cada capa usa la de debajo. En su forma clásica, el negocio depende de la capa de datos.
   - Referencia: <https://martinfowler.com/bliki/PresentationDomainDataLayering.html>
 - **Arquitectura hexagonal** (puertos y adaptadores, Ports and Adapters, hexagonal). *Técnica.* Estilo de arquitectura, descrito por Alistair Cockburn en 2005, que separa la aplicación de su entorno con puertos (interfaces definidas por la aplicación) y adaptadores (traducciones a cada tecnología), de modo que pueda funcionar igual con usuarios, programas, pruebas o scripts, y sin su base de datos real.
@@ -75,6 +93,8 @@ Total: 587 términos.
   - Referencia: <https://12factor.net/es/build-release-run>
 - **Asignación de costes**. *Técnica.* Reparto de cada gasto al equipo, producto o entorno que lo genera, mediante cuentas, etiquetas y reglas para lo compartido.
   - Referencia: <https://www.finops.org/framework/capabilities/>
+- **Atlantis**. *Técnica.* Servidor de código abierto (Apache 2.0) que ejecuta terraform plan y apply desde los comentarios de las pull requests, bloquea cada directorio mientras la PR está abierta y publica el plan en ella.
+  - Referencia: <https://www.runatlantis.io/>
 - **Atributo de calidad** (quality attribute, ISO 25010). *Concepto.* Característica no funcional que se busca en un sistema, como la mantenibilidad, el rendimiento, la fiabilidad o la seguridad; la norma ISO/IEC 25010 las clasifica.
   - Referencia: <https://iso25000.com/en/iso-25000-standards/iso-25010>
 - **Atributos de cookie** (HttpOnly, Secure). *Técnica.* Opciones de Set-Cookie que protegen la sesión: HttpOnly impide leerla desde JavaScript, Secure exige HTTPS y SameSite limita su envío desde otros sitios.
@@ -83,13 +103,15 @@ Total: 587 términos.
   - Referencia: <https://docs.spring.io/spring-boot/reference/using/auto-configuration.html>
 - **Autoinvocación** (self-invocation). *Concepto.* Llamada de un método de un bean a otro método del mismo bean. No pasa por el proxy, así que anotaciones como @Transactional no se aplican.
   - Referencia: <https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html>
-- **Autoridad de certificación** (CA, autoridades de certificación, cadena de confianza). *Concepto.* Entidad que firma certificados. El cliente confía en un conjunto de raíces y acepta un certificado si puede construir una cadena de firmas, a través de intermedios, hasta una de ellas.
+- **Autoridad de certificación** (autoridades de certificación, cadena de confianza). *Concepto.* Entidad que firma certificados. El cliente confía en un conjunto de raíces y acepta un certificado si puede construir una cadena de firmas, a través de intermedios, hasta una de ellas.
   - Referencia: <https://letsencrypt.org/certificates/>
 - **Avance rápido** (fast-forward). *Concepto.* Fusión en la que la rama destino no tiene commits propios desde que se separaron, así que basta con mover su referencia hacia delante. No crea commit de fusión.
   - Referencia: <https://git-scm.com/docs/git-merge>
 
 ## B
 
+- **Backend** (backends, backend remoto, backends remotos). *Concepto.* Lugar donde Terraform guarda el estado. El local es un fichero en el directorio; los remotos (S3, PostgreSQL, HCP Terraform…) lo comparten entre el equipo y la CI, y la mayoría lo bloquea durante cada operación.
+  - Referencia: <https://developer.hashicorp.com/terraform/language/backend>
 - **Backstage**. *Técnica.* Marco abierto (Apache 2.0) para construir portales de desarrollo, creado por Spotify y alojado en la CNCF en fase de incubación.
   - Usar cuando: Hay muchos servicios y equipo para mantener el portal.
   - No usar cuando: Hay pocos servicios; basta una página de enlaces y plantillas de repositorio.
@@ -100,12 +122,22 @@ Total: 587 términos.
   - Referencia: <https://microservices.io/patterns/data/database-per-service.html>
 - **Bean Validation** (Valid, NotBlank, Jakarta Validation). *Técnica.* Especificación para declarar restricciones con anotaciones (@NotBlank, @DecimalMin) y validarlas; Spring la aplica a los cuerpos de las peticiones marcados con @Valid.
   - Referencia: <https://docs.spring.io/spring-boot/reference/io/validation.html>
+- **Bicep**. *Concepto.* Lenguaje declarativo de Microsoft para describir recursos de Azure, que se traduce a plantillas de Azure Resource Manager. Solo sirve para Azure. En esta biblioteca solo se menciona.
+  - Referencia: <https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview>
 - **Bind mount** (bind mounts, montaje enlazado). *Concepto.* Montaje de un fichero o carpeta del anfitrión dentro del contenedor. Útil en desarrollo y para configuración; depende de la estructura de carpetas del anfitrión.
   - Referencia: <https://docs.docker.com/engine/storage/bind-mounts/>
 - **Blob** (blobs). *Concepto.* Objeto de Git que guarda el contenido de un fichero, sin su nombre. Su identificador es el hash de ese contenido, así que dos ficheros iguales comparten blob.
   - Referencia: <https://git-scm.com/book/en/v2/Git-Internals-Git-Objects>
 - **Bloque de texto** (bloques de texto, text blocks). *Concepto.* Literal de cadena de varias líneas delimitado por tres comillas (JEP 378, Java 15), útil para JSON, SQL o HTML.
   - Referencia: <https://openjdk.org/jeps/378>
+- **Bloque import** (import block, bloques import). *Técnica.* Bloque que declara en el código que un objeto que ya existe debe pasar a gestionarse con una dirección de recurso. Se ve en el plan antes de aplicarlo y puede generar un borrador de configuración con -generate-config-out.
+  - Referencia: <https://developer.hashicorp.com/terraform/language/import>
+- **Bloque moved** (moved block, bloques moved). *Técnica.* Bloque que indica que un recurso o módulo ha cambiado de dirección (por un renombrado o al meterlo en un módulo), para que Terraform mueva su entrada en el estado en vez de destruirlo y crearlo de nuevo.
+  - Referencia: <https://developer.hashicorp.com/terraform/language/modules/develop/refactoring>
+- **Bloque removed** (removed block, bloques removed). *Técnica.* Bloque que saca un recurso de la configuración y decide qué pasa con el objeto real; con lifecycle destroy = false, Terraform deja de gestionarlo sin destruirlo.
+  - Referencia: <https://developer.hashicorp.com/terraform/language/block/removed>
+- **Bloqueo del estado** (state locking, bloqueo de estado). *Técnica.* Mecanismo por el que una operación que puede escribir el estado lo bloquea para que nadie más lo cambie a la vez. Si el bloqueo queda huérfano, se libera con force-unlock después de comprobar que no hay nadie trabajando.
+  - Referencia: <https://developer.hashicorp.com/terraform/language/state/locking>
 - **Bloqueo optimista** (optimistic locking, columna de versión). *Técnica.* Detectar conflictos al escribir en lugar de bloquear al leer: se guarda un número de versión y la actualización solo se aplica si la versión no ha cambiado desde la lectura.
   - Referencia: <https://en.wikipedia.org/wiki/Optimistic_concurrency_control>
 - **BM25**. *Técnica.* Función clásica de puntuación de la búsqueda por palabras que tiene en cuenta cuántas veces aparece un término y lo raro que es en el conjunto. Acierta con lo literal (nombres exactos, códigos de error).
@@ -118,6 +150,8 @@ Total: 587 términos.
   - Usar cuando: Un objeto tiene muchos atributos opcionales o reglas de validez entre ellos.
   - No usar cuando: El objeto tiene pocos atributos obligatorios; basta un constructor o un record.
   - Referencia: <https://refactoring.guru/design-patterns/builder>
+- **Business Source License** (BSL, BUSL, BSL 1.1). *Concepto.* Licencia de código fuente disponible que permite usar el código, pero restringe el uso en productos que compitan con el del licenciante, y que pasa a ser una licencia abierta tras una fecha de cambio. En Terraform, la fecha de cambio es cuatro años después de publicar cada versión, y la licencia de destino es MPL 2.0.
+  - Referencia: <https://github.com/hashicorp/terraform/blob/main/LICENSE>
 - **Búsqueda binaria** (binary search, bisect). *Técnica.* Búsqueda en una secuencia ordenada que descarta la mitad en cada paso: O(log n).
   - Referencia: <https://docs.python.org/3/library/bisect.html>
 - **Búsqueda en anchura** (BFS, breadth-first search). *Técnica.* Recorrido de un grafo por niveles con una cola; encuentra el camino con menos aristas en grafos sin pesos.
@@ -161,6 +195,10 @@ Total: 587 términos.
   - Referencia: <https://tag-app-delivery.cncf.io/whitepapers/platforms/>
 - **Caso de uso** (casos de uso, servicio de aplicación). *Concepto.* Operación que la aplicación ofrece (reservar, cancelar, consultar). Orquesta el trabajo (carga, pide al dominio que decida, guarda, notifica), pero no decide las reglas de negocio.
   - Referencia: <https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html>
+- **Caso especial** (casos especiales, Special Case, Introduce Special Case, Null Object). *Técnica.* Objeto que representa un caso particular (un cliente anónimo, un cliente desconocido) con su propio comportamiento, para que el código no tenga que comprobar None en cada sitio. La refactorización que lo crea es Introduce Special Case, también llamada Introduce Null Object.
+  - Usar cuando: Cuando muchas funciones comprueban el mismo valor especial y hacen lo mismo con él.
+  - No usar cuando: Cuando la ausencia es un error para quien llama; ahí conviene lanzar una excepción con nombre.
+  - Referencia: <https://refactoring.com/catalog/introduceSpecialCase.html>
 - **Catálogo de software**. *Concepto.* Registro de los componentes, API y sistemas de una organización con sus responsables. En Backstage se alimenta de ficheros catalog-info.yaml.
   - Referencia: <https://backstage.io/docs/features/software-catalog/descriptor-format>
 - **Cerrojo** (synchronized, ReentrantLock, lock). *Técnica.* Mecanismo de exclusión mutua; solo un hilo a la vez ejecuta la sección protegida. synchronized es el integrado en el lenguaje, y ReentrantLock añade intentos con plazo e interrupción.
@@ -171,11 +209,17 @@ Total: 587 términos.
   - Referencia: <https://man7.org/linux/man-pages/man7/cgroups.7.html>
 - **Chargeback**. *Técnica.* Cargar a cada equipo el coste de su uso en su presupuesto.
   - Referencia: <https://www.finops.org/framework/capabilities/>
+- **Checkov**. *Técnica.* Analizador estático de código abierto (Apache 2.0) que busca configuraciones inseguras en Terraform, Kubernetes, Dockerfile y otros formatos con cientos de reglas, como puertos de administración abiertos a Internet.
+  - Referencia: <https://www.checkov.io/>
 - **CIDR** (notación CIDR, prefijo de red). *Concepto.* Notación que indica una red con su dirección y el número de bits fijos del prefijo. 192.168.1.0/24 son las 256 direcciones de 192.168.1.0 a 192.168.1.255.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc4632.html>
 - **Cifrado autenticado** (AEAD, AES-GCM, ChaCha20-Poly1305). *Técnica.* Cifrado que además de ocultar el contenido detecta cualquier modificación, con una etiqueta de autenticación. AES-GCM y ChaCha20-Poly1305 son los habituales.
   - Usar cuando: Cifras datos con una clave simétrica; es la opción por defecto.
   - Referencia: <https://cryptography.io/en/latest/hazmat/primitives/aead/>
+- **Cifrado del estado** (state encryption). *Técnica.* Función de OpenTofu (desde la 1.7) que cifra el estado y los planes guardados en el cliente, con una clave derivada de una frase (pbkdf2) o de un gestor de claves, antes de enviarlos al backend.
+  - Referencia: <https://opentofu.org/docs/language/state/encryption/>
+- **Círculos de Clean Architecture** (círculos concéntricos, círculo interior, círculos interiores, círculo exterior, círculos exteriores). *Concepto.* Los anillos del diagrama de Clean Architecture. De dentro afuera, entidades, casos de uso, adaptadores de interfaz y frameworks y drivers. Son un esquema, no un número fijo; puede haber más si se cumple la regla de dependencias.
+  - Referencia: <https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html>
 - **Clase sellada** (clases selladas, sealed, permits). *Concepto.* Clase o interfaz que declara qué tipos pueden extenderla o implementarla (JEP 409, Java 17). El compilador conoce todas las variantes.
   - Referencia: <https://openjdk.org/jeps/409>
 - **Claude Context**. *Técnica.* Servidor MCP de Zilliz (licencia MIT) para búsqueda híbrida de código con Milvus o Zilliz Cloud y embeddings de OpenAI, VoyageAI, Gemini u Ollama. Reindexa de forma incremental con árboles de Merkle.
@@ -201,6 +245,12 @@ Total: 587 términos.
   - Referencia: <https://modelcontextprotocol.io/docs/learn/architecture>
 - **Cliente OAuth** (cliente público, cliente confidencial, clientes públicos, clientes confidenciales). *Concepto.* Aplicación que pide acceso a un recurso en nombre del usuario. Es confidencial si puede guardar un secreto (un backend) y pública si no puede (una SPA o una aplicación móvil).
   - Referencia: <https://www.rfc-editor.org/rfc/rfc6749>
+- **Closure** (closures, clausura, clausuras, cierre léxico). *Concepto.* Función que recuerda las variables del ámbito donde se creó y puede usarlas después, cuando ese ámbito ya ha terminado. Permite fabricar funciones configuradas (con\_descuento(20)) y guardar estado privado.
+  - Usar cuando: Para crear funciones a partir de parámetros (fábricas de funciones) y para callbacks que necesitan datos del contexto.
+  - No usar cuando: Para estado mutable compartido difícil de seguir; si el estado crece, una clase o un objeto con nombre se entiende mejor.
+  - Referencia: <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures>
+- **AWS CloudFormation** (CloudFormation). *Técnica.* Servicio de AWS para describir recursos de AWS en plantillas JSON o YAML. Solo sirve para AWS, y el estado lo guarda el propio servicio. En esta biblioteca solo se menciona.
+  - Referencia: <https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html>
 - **Cobertura de código** (cobertura, coverage). *Métrica.* Porcentaje del código que ejecutan las pruebas. Sirve para encontrar partes sin probar, pero un valor alto no garantiza que las pruebas comprueben algo.
   - Referencia: <https://martinfowler.com/bliki/TestCoverage.html>
 - **Code Context Engine** (CCE). *Técnica.* Servidor MCP local (licencia MIT) que guarda vectores, índice BM25 y grafo de llamadas en SQLite, calcula embeddings en CPU o con Ollama y comprime los fragmentos que devuelve.
@@ -209,8 +259,14 @@ Total: 587 términos.
   - Referencia: <https://martinfowler.com/bliki/CodeSmell.html>
 - **codebase-memory-mcp**. *Técnica.* Servidor MCP local (licencia MIT, un solo binario) que construye un grafo de código persistente con Tree-sitter y SQLite y lo expone con herramientas como get\_architecture, trace\_path o detect\_changes. No incluye ningún modelo.
   - Referencia: <https://github.com/DeusData/codebase-memory-mcp>
+- **Código comentado** (commented-out code). *Concepto.* Código desactivado con comentarios «por si hace falta». Nadie sabe si sigue siendo útil y nadie se atreve a borrarlo. El historial de Git ya lo guarda; ruff lo detecta con ERA001.
+  - Referencia: <https://docs.astral.sh/ruff/rules/commented-out-code/>
 - **Código de estado** (códigos de estado, status code). *Concepto.* Número de tres cifras de la respuesta que indica el resultado. La primera cifra da la clase, 1xx informativo, 2xx éxito, 3xx redirección, 4xx error del cliente y 5xx error del servidor.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9110#section-15>
+- **Código de retorno** (códigos de retorno, código de error). *Concepto.* Valor especial (-1, 0, False) que una función devuelve para indicar que ha fallado. Quien llama puede no comprobarlo, y entonces el error se trata como un dato normal, como el -1 que se resta del total de un pedido.
+  - Usar cuando: En lenguajes sin excepciones, como C o Go, comprobándolo en cada llamada.
+  - No usar cuando: En Python o Java para señalar errores; lanza una excepción con nombre o devuelve un Result.
+  - Referencia: <https://docs.python.org/3/tutorial/errors.html>
 - **Código de salida** (códigos de salida, exit code, $?). *Concepto.* Número de 0 a 255 que devuelve un proceso al terminar. 0 es éxito y cualquier otro, fallo. Si lo mata una señal, la shell informa 128 más el número de la señal (143 para SIGTERM, 137 para SIGKILL).
   - Referencia: <https://tiswww.case.edu/php/chet/bash/bashref.html#Exit-Status>
 - **Código heredado** (legacy code, código legado). *Concepto.* Para Michael Feathers, el código sin pruebas, sea antiguo o no. Cambiarlo es arriesgado porque nada avisa si se rompe el comportamiento.
@@ -238,18 +294,28 @@ Total: 587 términos.
   - Referencia: <https://git-scm.com/book/en/v2/Git-Internals-Git-Objects>
 - **Commit de fusión** (fusión de tres vías, merge commit). *Concepto.* Commit con dos o más padres que une historias que han divergido. Git lo calcula a partir del ancestro común y las dos puntas.
   - Referencia: <https://git-scm.com/docs/git-merge>
+- **Compartición estructural** (structural sharing). *Técnica.* Técnica de las estructuras persistentes: la versión nueva apunta a las partes de la anterior que no han cambiado, en lugar de copiarlas. Solo es segura porque esas partes son inmutables.
+  - Referencia: <https://pyrsistent.readthedocs.io/en/latest/intro.html>
 - **Complejidad ciclomática** (complejidad de McCabe, McCabe). *Métrica.* Número de caminos independientes de una función. Se calcula sumando uno al número de puntos de decisión (if, bucles, operadores lógicos). Cuanto más alta, más casos hay que entender y probar.
   - Referencia: <https://docs.astral.sh/ruff/rules/complex-structure/>
 - **CompletableFuture**. *Técnica.* Resultado futuro que se puede componer (thenCombine, thenCompose), limitar en el tiempo (completeOnTimeout, orTimeout) y recuperar de errores (exceptionally) sin bloquear.
   - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html>
+- **Componente** (componentes). *Concepto.* Unidad de despliegue, la más pequeña que se puede publicar como parte de un sistema; en Java, un fichero JAR. Los principios de componentes de Martin deciden qué clases van juntas y cómo dependen los componentes entre sí.
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
+- **Componente Main** (componente principal, Main). *Concepto.* El componente más sucio y de más bajo nivel. Crea las fábricas, las estrategias y los adaptadores, los conecta y entrega el control al núcleo. En Spring Boot equivale a la clase de la aplicación y a las clases de configuración.
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
 - **Composición de APIs** (API composition). *Técnica.* Resolver una consulta que necesita datos de varios servicios llamando a cada uno y combinando las respuestas.
   - Referencia: <https://microservices.io/patterns/data/api-composition.html>
+- **Composición de funciones** (composición, componer, function composition). *Técnica.* Crear una función nueva encadenando otras, de modo que la salida de una es la entrada de la siguiente. En Java, f.andThen(g) aplica f y luego g, y f.compose(g) aplica g y luego f.
+  - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html>
 - **Composición sobre herencia** (composition over inheritance). *Concepto.* Principio del libro de la GoF que aconseja preferir la composición de objetos a la herencia de clases para reutilizar comportamiento, porque acopla menos y permite cambiar las piezas en tiempo de ejecución.
   - Referencia: <https://en.wikipedia.org/wiki/Composition_over_inheritance>
 - **Compresión con Tree-sitter** (--compress). *Técnica.* Opción de Repomix que analiza el código con Tree-sitter para conservar sus elementos clave (clases, funciones, firmas) y quitar las implementaciones, de modo que se mantiene la estructura con muchos menos tokens.
   - Usar cuando: Interesa la forma del proyecto (módulos, clases, firmas).
   - No usar cuando: Hay que entender la lógica de una función o encontrar sus llamadas, que están en los cuerpos.
   - Referencia: <https://github.com/yamadashy/repomix>
+- **Comprobación de exhaustividad** (exhaustividad, exhaustivo, exhaustiveness checking). *Técnica.* Comprobación del compilador o del verificador de tipos de que un switch o un match trata todos los casos de un tipo suma. Java la hace con tipos sellados, TypeScript con never y mypy con assert\_never.
+  - Referencia: <https://mypy.readthedocs.io/en/stable/literal_types.html#exhaustiveness-checking>
 - **Concurrencia estructurada** (StructuredTaskScope). *Técnica.* Forma de lanzar subtareas concurrentes dentro de un ámbito, de modo que terminan todas juntas; si una falla, las demás se cancelan. En noviembre de 2026 sigue en preview (séptima en JDK 27).
   - Referencia: <https://openjdk.org/jeps/533>
 - **Concurrencia optimista** (If-Match, actualización condicional). *Técnica.* El cliente envía con If-Match el ETag de la versión que leyó, y el servidor solo aplica el cambio si sigue siendo la actual. Si no, responde 412 y el cliente vuelve a leer.
@@ -261,6 +327,8 @@ Total: 587 términos.
   - Referencia: <https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html>
 - **ConfigMap**. *Concepto.* Objeto que guarda configuración no confidencial en pares clave-valor, para inyectarla en los pods como variables de entorno o ficheros.
   - Referencia: <https://kubernetes.io/docs/concepts/configuration/configmap/>
+- **Conftest**. *Técnica.* Herramienta de código abierto (Apache 2.0) que aplica políticas Rego de OPA a ficheros de configuración, como el plan de Terraform en JSON, y falla si alguna regla deny se cumple.
+  - Referencia: <https://www.conftest.dev/>
 - **Confused deputy**. *Concepto.* Ataque en el que un intermediario con más privilegios que quien lo usa acaba actuando en su nombre sin el consentimiento debido.
   - Referencia: <https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices>
 - **Conjunto de réplicas** (replica set, primario, secundario). *Concepto.* Grupo de servidores de MongoDB con los mismos datos: un primario recibe las escrituras y los secundarios las replican; si el primario cae, se elige otro.
@@ -290,10 +358,14 @@ Total: 587 términos.
 - **Contrato primero** (contract-first, diseño guiado por el contrato). *Técnica.* Escribir y acordar la especificación OpenAPI antes que el código, y generar o validar la implementación a partir de ella. Lo contrario es generar el contrato desde el código.
   - Usar cuando: Varios equipos dependen de la API y quieren trabajar en paralelo.
   - Referencia: <https://spec.openapis.org/oas/latest.html>
+- **Controlador** (controladores, controller). *Concepto.* Adaptador que recibe la entrada de un framework (una petición HTTP, un mensaje), la convierte en un modelo de petición y llama a la frontera de entrada del caso de uso. No decide nada de negocio.
+  - Referencia: <https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html>
 - **Conventional Commits**. *Técnica.* Convención para los mensajes de commit, con un tipo y un ámbito opcional delante (feat(api), fix, docs…), que permite generar cambios de versión y notas de publicación de forma automática.
   - Referencia: <https://www.conventionalcommits.org/en/v1.0.0/>
 - **Cookie** (cookies). *Concepto.* Dato que el servidor pide guardar al navegador con Set-Cookie y que este reenvía en la cabecera Cookie de las peticiones siguientes. Da estado a un protocolo que no lo tiene.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc6265>
+- **Copia defensiva** (copias defensivas, defensive copy). *Técnica.* Copiar una colección mutable al recibirla (o al devolverla) para que quien la pasó no pueda cambiar el objeto después. En un record de Java se hace en el constructor compacto con List.copyOf.
+  - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html>
 - **Coreografía** (choreography). *Técnica.* Forma de coordinar una saga en la que cada servicio reacciona a los eventos de los demás, sin un coordinador central.
   - Referencia: <https://microservices.io/patterns/data/saga.html>
 - **Corrutina** (async def, await, corrutinas). *Concepto.* Función declarada con async def que puede suspenderse con await mientras espera, cediendo el control al bucle de eventos.
@@ -312,10 +384,18 @@ Total: 587 términos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc6749>
 - **Criptografía de clave pública** (clave pública, clave privada, asimétrica). *Concepto.* Criptografía con un par de claves. La privada se guarda y la pública se reparte. Sirve para firmar, cifrar para alguien o acordar un secreto común sin haberlo compartido antes.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc8032.html>
+- **Crossplane**. *Técnica.* Proyecto de la CNCF (Apache 2.0) que gestiona infraestructura externa desde Kubernetes, como recursos de Kubernetes que unos controladores reconcilian de forma continua.
+  - Usar cuando: La organización ya opera todo con Kubernetes y GitOps y quiere que la infraestructura se reconcilie igual que las aplicaciones.
+  - No usar cuando: No hay un clúster de Kubernetes que mantener; en ese caso Terraform u OpenTofu en un pipeline es más sencillo.
+  - Referencia: <https://www.crossplane.io/>
 - **CSRF** (cross-site request forgery). *Concepto.* Ataque que hace que el navegador de la víctima envíe una petición autenticada no deseada a otro sitio. Se mitiga con SameSite en las cookies y con tokens anti-CSRF.
   - Referencia: <https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html>
 - **CTE** (WITH, expresión de tabla común). *Concepto.* Consulta con nombre definida con WITH que se usa como una tabla dentro de la consulta principal. Hace legibles las consultas complejas y permite consultas recursivas.
   - Referencia: <https://www.postgresql.org/docs/current/queries-with.html>
+- **Currying** (currificar, currificada, currificación). *Técnica.* Transformar una función de varios argumentos en una cadena de funciones de un argumento: f(a, b) pasa a ser f(a)(b). Facilita la aplicación parcial. Toma el nombre del lógico Haskell Curry.
+  - Usar cuando: En TypeScript, para fabricar funciones configuradas con flechas encadenadas.
+  - No usar cuando: En Java, donde Function<A, Function<B, C>> se lee mal; una BiFunction o un método con dos parámetros es más claro.
+  - Referencia: <https://www.typescriptlang.org/docs/handbook/2/functions.html>
 
 ## D
 
@@ -334,6 +414,8 @@ Total: 587 términos.
   - Referencia: <https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/>
 - **Desarrollo basado en el tronco** (trunk-based development). *Técnica.* Modelo de ramas en el que todos integran en la rama principal con ramas de vida muy corta (horas o pocos días).
   - Referencia: <https://trunkbaseddevelopment.com/>
+- **Desbordamiento de pila** (stack overflow, StackOverflowError, RecursionError). *Concepto.* Error que se produce cuando la pila de llamadas supera su tamaño máximo, normalmente por una recursión demasiado profunda. En Java es StackOverflowError, en Python RecursionError y en Node RangeError.
+  - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/StackOverflowError.html>
 - **Descriptor de fichero** (stdin, stdout, stderr, descriptores). *Concepto.* Número con el que un proceso se refiere a un fichero abierto. Todo proceso empieza con 0 (entrada estándar), 1 (salida estándar) y 2 (salida de errores).
   - Referencia: <https://tiswww.case.edu/php/chet/bash/bashref.html#Redirections>
 - **Desnormalización**. *Técnica.* Introducir redundancia de forma deliberada (copiar datos o guardar valores calculados) para acelerar lecturas, a cambio de tener que mantenerla coherente.
@@ -344,12 +426,16 @@ Total: 587 términos.
   - Referencia: <https://martinfowler.com/bliki/CanaryRelease.html>
 - **Despliegue continuo** (continuous deployment). *Técnica.* Cada cambio que supera la tubería llega a producción automáticamente, sin aprobación manual.
   - Referencia: <https://martinfowler.com/bliki/ContinuousDelivery.html>
+- **Detalle según Martin**. *Concepto.* Lo que las reglas de negocio no necesitan conocer para funcionar. La base de datos, la web, el framework y los dispositivos. Martin defiende tratarlos como plugins de las reglas de negocio y retrasar las decisiones sobre ellos.
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
 - **Deuda técnica** (technical debt, deuda). *Concepto.* Metáfora de Ward Cunningham: las deficiencias de calidad interna funcionan como una deuda cuyos intereses son el esfuerzo extra que cuesta cada cambio. Puede ser deliberada o inadvertida, y prudente o imprudente.
   - Usar cuando: Para decidir qué limpiar primero, que es lo que se toca a menudo y por eso paga más intereses.
   - No usar cuando: Como excusa para todo; el código de una zona que casi nadie toca puede no merecer el pago.
   - Referencia: <https://martinfowler.com/bliki/TechnicalDebtQuadrant.html>
 - **Dirección IP** (direcciones IP, IPv4, IPv6). *Concepto.* Identificador de una interfaz de red. IPv4 usa 32 bits (192.168.1.10) e IPv6, 128 bits (2a04:4e42:600::347).
   - Referencia: <https://www.rfc-editor.org/rfc/rfc791.html>
+- **Distancia a la secuencia principal** (distancia D). *Métrica.* D = |A + I − 1|, entre 0 y 1. Con D = 0 el componente está sobre la secuencia principal; cuanto más se acerque a 1, más cerca está de una de las dos zonas de exclusión.
+  - Referencia: <https://en.wikipedia.org/wiki/Software_package_metrics>
 - **DNS** (Domain Name System, sistema de nombres de dominio). *Concepto.* Base de datos distribuida y jerárquica que traduce nombres (curl.se) a datos como direcciones IP. La raíz delega en los dominios de primer nivel y estos en los servidores autoritativos de cada dominio.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc1034.html>
 - **Doble de prueba** (dobles de prueba, mock, mocks, stub, fake, spy). *Técnica.* Objeto que sustituye a una dependencia real en una prueba: dummy, stub, spy, mock o fake, según lo que simule y compruebe.
@@ -360,15 +446,29 @@ Total: 587 términos.
   - Referencia: <https://docs.docker.com/compose/>
 - **Dockerfile**. *Técnica.* Fichero de texto con las instrucciones para construir una imagen (FROM, RUN, COPY, CMD…).
   - Referencia: <https://docs.docker.com/reference/dockerfile/>
+- **Docstring** (docstrings). *Concepto.* Cadena que aparece como primera instrucción de un módulo, una clase o una función. Python la guarda en el atributo `\_\_doc\_\_` del objeto, y la muestran help() y los editores. Sus convenciones están en PEP 257.
+  - Referencia: <https://peps.python.org/pep-0257/>
+- **doctest**. *Técnica.* Módulo de Python que busca en los docstrings fragmentos con forma de sesión interactiva (>>>), los ejecuta y comprueba que dan lo que dicen. Mantiene los ejemplos de la documentación al día.
+  - Usar cuando: Para ejemplos cortos que documentan cómo se usa una función.
+  - No usar cuando: Para casos límite y errores; van en pruebas de pytest con nombre.
+  - Referencia: <https://docs.python.org/3/library/doctest.html>
 - **Domain-Driven Design** (DDD, diseño guiado por el dominio). *Técnica.* Enfoque de Eric Evans en su libro de 2004 que centra el diseño del software en un modelo del dominio del negocio, construido junto con los expertos y expresado en su lenguaje.
   - Referencia: <https://martinfowler.com/bliki/DomainDrivenDesign.html>
 - **Dominio** (modelo de dominio). *Concepto.* Parte del código que representa los conceptos y las reglas del negocio. En hexagonal no depende de frameworks, bases de datos ni protocolos.
   - Referencia: <https://martinfowler.com/bliki/AnemicDomainModel.html>
+- **DTO** (DTOs, Data Transfer Object, objeto de transferencia de datos). *Técnica.* Objeto que solo lleva datos entre dos partes del sistema, sin comportamiento. En Clean Architecture, los datos que cruzan una frontera son estructuras simples de este tipo, no entidades ni filas de la base de datos.
+  - Referencia: <https://martinfowler.com/eaaCatalog/dataTransferObject.html>
 
 ## E
 
+- **EAFP** (LBYL). *Concepto.* Easier to ask for forgiveness than permission. Estilo habitual de Python que intenta la operación y captura la excepción si falla, frente a LBYL (look before you leap), que comprueba antes con un if.
+  - Referencia: <https://docs.python.org/3/glossary.html>
 - **Economía unitaria**. *Métrica.* Coste dividido por una unidad de valor del negocio, como un pedido, un usuario activo o una petición a un modelo.
   - Referencia: <https://www.finops.org/framework/capabilities/>
+- **Efectivamente final** (efectivamente finales, effectively final). *Concepto.* En Java, variable local que no se reasigna después de inicializarse, aunque no lleve final. Una lambda solo puede usar variables locales que sean final o efectivamente finales.
+  - Referencia: <https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html>
+- **Efecto secundario** (efectos secundarios, efectos, side effect, side effects). *Concepto.* Cambio observable fuera de una función (modificar una variable global o un argumento, escribir en disco, en la red o en la consola) o lectura de algo que puede cambiar sin que la función lo controle (el reloj, un número aleatorio, una base de datos).
+  - Referencia: <https://docs.python.org/3/howto/functional.html>
 - **Ejecutor** (ExecutorService, pool de hilos). *Técnica.* Servicio que ejecuta tareas en un grupo de hilos y devuelve un Future por cada una. Separa qué se hace de cómo se reparte entre hilos.
   - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ExecutorService.html>
 - **Elicitation**. *Concepto.* Función de MCP con la que un servidor pide datos al usuario a través del cliente, mediante un formulario o llevándolo a una URL.
@@ -377,6 +477,10 @@ Total: 587 términos.
   - Referencia: <https://nodejs.org/api/typescript.html>
 - **Embeber o referenciar** (embedding, referencing). *Técnica.* Decisión de modelado en bases de documentos: incluir los datos relacionados dentro del documento (se leen juntos) o guardarlos aparte con una referencia (crecen o se usan por separado).
   - Referencia: <https://www.mongodb.com/docs/manual/data-modeling/embedding/>
+- **Enfoque declarativo** (declarativo, declarativa, declarativos). *Concepto.* Forma de describir la infraestructura indicando el estado final deseado («quiero tres servidores»), y dejando que la herramienta calcule qué pasos hacen falta para llegar a él desde el estado actual.
+  - Referencia: <https://developer.hashicorp.com/terraform/language>
+- **Enfoque imperativo** (imperativo, imperativa, procedimental). *Concepto.* Forma de cambiar la infraestructura escribiendo la secuencia de órdenes que hay que ejecutar («crea un servidor, luego otro»). El resultado depende de desde dónde se parte y de que cada paso se ejecute una sola vez.
+  - Referencia: <https://martinfowler.com/bliki/InfrastructureAsCode.html>
 - **Entidad** (entidades). *Concepto.* Objeto del dominio con identidad propia que se mantiene aunque cambien sus datos (una sala, un pedido).
   - Referencia: <https://martinfowler.com/bliki/ValueObject.html>
 - **Entidad de servicio** (service principal, entidades de servicio, aplicación empresarial). *Concepto.* Instancia local de una aplicación en un tenant concreto. Define qué puede hacer la aplicación en ese tenant: quién tiene acceso, qué permisos se le concedieron. Hay una en cada tenant donde se usa la aplicación.
@@ -389,26 +493,47 @@ Total: 587 términos.
   - Referencia: <https://genai.owasp.org/top-10-for-llm-applications-2026/>
 - **Error de serialización** (serialization failure, could not serialize access). *Concepto.* Error que PostgreSQL devuelve en REPEATABLE READ o SERIALIZABLE cuando confirmar la transacción violaría el aislamiento. La aplicación debe repetir la transacción.
   - Referencia: <https://www.postgresql.org/docs/current/transaction-iso.html>
+- **Estado de Terraform** (fichero de estado, terraform.tfstate, state). *Concepto.* Registro (terraform.tfstate) que relaciona cada recurso de la configuración con el objeto real que representa, con sus atributos. Terraform lo necesita para saber qué gestiona y calcular el plan. Contiene los valores en claro, incluidos los secretos.
+  - Referencia: <https://developer.hashicorp.com/terraform/language/state>
 - **Estado deseado** (bucle de control, reconciliación). *Concepto.* Modelo de Kubernetes en el que se declara cómo debe estar el sistema y unos controladores comparan continuamente el estado real con el deseado y actúan para acercarlos.
   - Referencia: <https://kubernetes.io/docs/concepts/architecture/controller/>
 - **Estampida** (cache stampede, thundering herd). *Concepto.* Muchas peticiones encuentran a la vez una clave caducada y van todas al origen, que se satura justo cuando la caché debía protegerlo.
   - Referencia: <https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/>
 - **Estilo de arquitectura** (architectural style). *Concepto.* Conjunto de reglas sobre cómo se reparten las responsabilidades de un sistema y en qué dirección pueden ir sus dependencias, con unas ventajas y unos costes conocidos.
   - Referencia: <https://martinfowler.com/architecture/>
+- **Estrategia de mapeo** (estrategias de mapeo, mapeo entre fronteras). *Técnica.* Decisión sobre cuántos modelos hay a cada lado de una frontera y quién convierte entre ellos. Tom Hombergs distingue sin mapeo, mapeo en los dos sentidos, mapeo completo y mapeo en un sentido.
+  - Usar cuando: Hay que decidir conscientemente cuánto mapeo pagar en cada caso de uso, en vez de aplicar el máximo en todas partes.
+  - Referencia: <https://leanpub.com/get-your-hands-dirty-on-clean-architecture>
 - **Estrechamiento** (narrowing). *Técnica.* Reducción del tipo de una variable dentro de un bloque gracias a una comprobación (typeof, ===, in), de modo que el compilador sabe qué tipo concreto tiene.
   - Referencia: <https://www.typescriptlang.org/docs/handbook/2/narrowing.html>
+- **Estructura de datos** (estructuras de datos). *Concepto.* En diseño, un tipo que expone sus datos y no tiene comportamiento propio, como una dataclass, un diccionario o un record de Java. Facilita añadir operaciones nuevas como funciones, y dificulta añadir tipos nuevos.
+  - Usar cuando: Para datos que viajan entre capas o sistemas sin reglas propias.
+  - No usar cuando: Mezclada con reglas de negocio y atributos públicos que todos modifican (un híbrido); si tiene reglas, conviértela en un objeto que oculte sus datos.
+  - Referencia: <https://blog.cleancoder.com/uncle-bob/2019/06/16/ObjectsAndDataStructures.html>
+- **Estructura de datos persistente** (estructuras persistentes, estructura persistente, estructuras de datos persistentes, persistent data structure). *Concepto.* Colección inmutable cuyas operaciones de «modificación» devuelven una versión nueva y conservan la anterior, reutilizando la parte que no cambia (compartición estructural). Inserción y acceso en tiempo logarítmico en lugar de copiar todo.
+  - Usar cuando: Si se crean muchas versiones de una colección grande y hay que conservar las anteriores (deshacer, historial, estado compartido).
+  - No usar cuando: Para colecciones pequeñas o que se construyen una vez; ahí basta con List.of, tuplas o arrays con readonly.
+  - Referencia: <https://pyrsistent.readthedocs.io/en/latest/intro.html>
 - **ETag** (etiqueta de entidad). *Concepto.* Identificador de una versión concreta de una representación. El cliente lo reenvía en If-None-Match, y el servidor responde 304 si no ha cambiado.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9110#section-8.8.3>
 - **etcd**. *Técnica.* Almacén clave-valor distribuido y consistente donde el plano de control guarda todo el estado del clúster.
   - Referencia: <https://kubernetes.io/docs/concepts/overview/components/>
 - **Etiqueta** (etiquetas, label, labels, selector). *Concepto.* Par clave-valor que se asigna a los objetos (app=web). Los selectores usan las etiquetas para elegir objetos, por ejemplo qué pods gestiona un Deployment o a qué pods envía tráfico un Service.
   - Referencia: <https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/>
+- **Evaluación perezosa** (perezosa, perezoso, pereza, lazy evaluation). *Concepto.* Estrategia que calcula un valor solo cuando se necesita y solo hasta donde se necesita. Los streams de Java, los generadores de Python y los iteradores de JavaScript son perezosos; permiten trabajar con secuencias infinitas.
+  - Usar cuando: Con secuencias grandes o infinitas, o cuando se necesita solo el principio (findFirst, islice, take).
+  - No usar cuando: Si hay que recorrer los datos varias veces; entonces, materializar una lista, porque un stream o un generador se consume una sola vez.
+  - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html>
 - **Event sourcing** (almacén de eventos, event store). *Técnica.* Patrón en el que cada cambio de estado se guarda como un evento y el estado se reconstruye reprocesándolos; el almacén de eventos es la fuente de verdad.
   - Usar cuando: Hace falta un historial completo y auditable, o reconstruir el estado de cualquier momento.
   - No usar cuando: Un CRUD normal basta; añade complejidad en consultas, versiones de eventos y migraciones.
   - Referencia: <https://martinfowler.com/eaaDev/EventSourcing.html>
 - **Evento** (eventos, evento de dominio). *Concepto.* Hecho que ya ha ocurrido en el dominio y que se comunica a otros, nombrado en pasado (PedidoConfirmado). Quien lo emite no espera respuesta.
   - Referencia: <https://martinfowler.com/articles/201701-event-driven.html>
+- **Excepción** (excepciones, exception). *Concepto.* Mecanismo para señalar un error que interrumpe el flujo normal y sube por la pila de llamadas hasta que alguien la captura. Si nadie lo hace, el programa se detiene y muestra dónde ocurrió. En Python, las propias heredan de Exception.
+  - Usar cuando: Cuando la función no puede cumplir su tarea y quien sabe tratar el error está más arriba.
+  - No usar cuando: Para errores esperados que hay que acumular, como los de un formulario; ahí encaja mejor un Result o una lista de errores.
+  - Referencia: <https://docs.python.org/3/library/exceptions.html>
 - **EXPLAIN**. *Técnica.* Orden que muestra el plan con el que el motor ejecutará una consulta (recorrido secuencial, uso de índices, costes estimados). EXPLAIN ANALYZE además la ejecuta y mide.
   - Referencia: <https://www.postgresql.org/docs/current/using-explain.html>
 - **Expresión switch** (switch expressions). *Concepto.* switch que devuelve un valor, con etiquetas case -> sin caídas entre casos (JEP 361, Java 14). Con tipos sellados, el compilador exige cubrir todos los casos.
@@ -427,10 +552,18 @@ Total: 587 términos.
   - Referencia: <https://refactoring.guru/design-patterns/factory-method>
 - **Fallar cerrado** (fail closed, fail open, fallar abierto). *Concepto.* Ante un error inesperado en un control de seguridad, denegar el acceso en lugar de permitirlo.
   - Referencia: <https://owasp.org/Top10/2025/A10_2025-Mishandling_of_Exceptional_Conditions/>
+- **Fallar pronto** (fail fast, Fail Fast). *Técnica.* Detectar un problema en cuanto aparece y detenerse de forma visible, en lugar de seguir con un valor por defecto. El error aparece junto a su causa y se depura antes. Lo describió Jim Shore en IEEE Software (2004).
+  - Usar cuando: Al recibir datos de fuera (peticiones, ficheros, configuración), comprobándolos en la frontera.
+  - No usar cuando: Con assert para validar datos de entrada, porque python -O los elimina; usa un if y una excepción.
+  - Referencia: <https://martinfowler.com/ieeeSoftware/failFast.pdf>
 - **Fallo en cascada** (cascading failure). *Concepto.* Situación en la que la lentitud o caída de un servicio agota los recursos de los que lo llaman y se propaga por el sistema.
   - Referencia: <https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker>
 - **Fallo parcial** (fallos parciales). *Concepto.* Una parte del sistema falla mientras el resto sigue funcionando. Quien espera una respuesta no puede distinguir un nodo caído de uno lento o de una red que pierde mensajes.
   - Referencia: <https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/>
+- **Fan-in** (dependencias entrantes, acoplamiento aferente, Ca). *Métrica.* Número de clases de fuera de un componente que dependen de alguna clase de dentro.
+  - Referencia: <https://en.wikipedia.org/wiki/Software_package_metrics>
+- **Fan-out** (dependencias salientes, acoplamiento eferente, Ce). *Métrica.* Número de clases de dentro de un componente que dependen de alguna clase de fuera.
+  - Referencia: <https://en.wikipedia.org/wiki/Software_package_metrics>
 - **FastAPI**. *Técnica.* Framework web de Python que usa las anotaciones de tipo para validar peticiones con Pydantic, inyectar dependencias y generar la documentación OpenAPI.
   - Referencia: <https://fastapi.tiangolo.com/tutorial/dependencies/>
 - **Federación de identidades de carga de trabajo** (workload identity federation, credencial federada). *Técnica.* Configuración en la que un registro de aplicación o una identidad administrada confía en los tokens de otro proveedor (GitHub Actions, Kubernetes, Google), de modo que la carga de trabajo obtiene tokens de Entra ID sin guardar secretos.
@@ -439,8 +572,12 @@ Total: 587 términos.
   - Referencia: <https://www.keycloak.org/docs/latest/server_admin/index.html#_user-storage-federation>
 - **Fichero de bloqueo** (uv.lock, lockfile). *Concepto.* Fichero que fija las versiones exactas de todas las dependencias, directas e indirectas, para que todos los entornos instalen lo mismo.
   - Referencia: <https://docs.astral.sh/uv/concepts/projects/sync/>
+- **Fichero de bloqueo de dependencias** (.terraform.lock.hcl, lock file). *Concepto.* Fichero .terraform.lock.hcl que init crea con la versión exacta y los hashes de cada proveedor elegido. Se versiona en Git para que todo el equipo y la CI usen los mismos binarios. No registra las versiones de los módulos.
+  - Referencia: <https://developer.hashicorp.com/terraform/language/files/dependency-lock>
 - **Fichero fuente compacto** (ficheros compactos, compact source files, void main()). *Concepto.* Programa sin declarar la clase, con un método main de instancia (JEP 512, Java 25), pensado para empezar a programar y para scripts.
   - Referencia: <https://openjdk.org/jeps/512>
+- **filter** (filtrar). *Técnica.* Operación de orden superior que se queda con los elementos que cumplen un predicado (una función que devuelve verdadero o falso).
+  - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html>
 - **Filtros de Repomix** (repomixignore). *Técnica.* Reglas que deciden qué entra en el paquete. Repomix respeta .gitignore, .ignore y .repomixignore, y admite patrones con --include e --ignore.
   - Referencia: <https://github.com/yamadashy/repomix>
 - **FinOps**. *Concepto.* Marco operativo y práctica cultural para maximizar el valor de negocio de la tecnología con responsabilidad económica compartida entre ingeniería, finanzas y negocio.
@@ -453,6 +590,10 @@ Total: 587 términos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc8032.html>
 - **Fixture** (fixtures). *Técnica.* En pytest, función que prepara lo que una prueba necesita (un objeto, una conexión) y lo entrega como parámetro; puede limpiar al terminar y compartirse entre pruebas.
   - Referencia: <https://docs.pytest.org/en/stable/how-to/fixtures.html>
+- **flatMap**. *Técnica.* Variante de map para funciones que ya devuelven un contenedor (Optional, Result, Stream): aplica la función y aplana el resultado, en lugar de dejar un Optional dentro de otro.
+  - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html>
+- **Flujo de control** (flujos de control). *Concepto.* Orden en que se ejecuta el código en tiempo de ejecución (quién llama a quién). En Clean Architecture va del controlador al caso de uso y de este al presentador, mientras que las dependencias del código fuente apuntan siempre hacia dentro.
+  - Referencia: <https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html>
 - **Flujo de trabajo con LLM** (flujos de trabajo). *Técnica.* Sistema que orquesta LLM y herramientas por caminos fijados en el código, más predecible y fácil de probar que un agente.
   - Usar cuando: Los pasos de la tarea se conocen de antemano.
   - No usar cuando: El camino depende de cada caso.
@@ -462,18 +603,46 @@ Total: 587 términos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9700>
 - **FOCUS**. *Concepto.* Especificación abierta que normaliza los datos de coste y uso de distintos proveedores de nube, IA y software como servicio.
   - Referencia: <https://focus.finops.org/>
+- **Formateador** (formateadores, formatter). *Técnica.* Herramienta que reescribe el código con un estilo fijo (espacios, saltos de línea, comillas) sin cambiar su comportamiento. ruff format y Black son formateadores de Python.
+  - Usar cuando: En todo proyecto con más de una persona, comprobado en la integración continua.
+  - No usar cuando: Mezclado con otros cambios la primera vez que se aplica; va en un commit solo de formato.
+  - Referencia: <https://docs.astral.sh/ruff/formatter/>
 - **Fragmentación** (chunking, chunks). *Técnica.* División de los documentos en trozos de tamaño adecuado antes de calcular sus embeddings, para recuperar solo las partes relevantes.
   - Referencia: <https://arxiv.org/abs/2005.11401>
+- **Frameworks y drivers** (Frameworks and Drivers). *Concepto.* Círculo exterior. Herramientas como el framework web, la base de datos, el servidor o el sistema de mensajería. Casi todo es configuración o código de pegamento; es donde están los detalles.
+  - Referencia: <https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html>
+- **Frontera** (fronteras, boundary, boundaries, frontera arquitectónica). *Concepto.* Línea que separa partes del software que cambian por motivos distintos (el negocio y la base de datos, por ejemplo). Las dependencias de código que la cruzan van en un solo sentido, hacia la parte de más alto nivel.
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
 - **Frontera de aislamiento**. *Concepto.* Límite que separa a un programa del resto del sistema. Su seguridad depende del guardián que la vigila y de lo que se le puede pedir.
   - Referencia: <https://gvisor.dev/docs/architecture_guide/security/>
+- **Frontera de entrada** (input boundary). *Concepto.* Interfaz que declara el caso de uso para que el controlador lo invoque. Es el equivalente de un puerto de entrada de hexagonal.
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
+- **Frontera de salida** (output boundary, Use Case Output Port, puerto de salida del caso de uso). *Concepto.* Interfaz que declara el caso de uso para entregar su resultado. La implementa el presentador, en un círculo exterior, de modo que el flujo de control sale hacia fuera mientras la dependencia apunta hacia dentro.
+  - Referencia: <https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html>
+- **Frontera parcial** (fronteras parciales). *Técnica.* Frontera que se prepara sin pagar su coste completo. Martin describe tres formas. Saltarse el último paso (componentes separados que se compilan y despliegan juntos), una frontera en una dimensión (una interfaz Strategy) y una fachada.
+  - Usar cuando: Se intuye que una frontera hará falta, pero hoy no compensa la frontera completa con sus interfaces en los dos sentidos.
+  - No usar cuando: No hay ninguna señal de que la frontera vaya a hacer falta; preparar fronteras por si acaso es sobreingeniería.
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
+- **Fuente de datos** (fuentes de datos, data source, data sources). *Concepto.* Bloque data que solo lee información de algo que ya existe (un fichero, una imagen, una red creada por otro equipo) para usarla en la configuración. No crea ni cambia nada.
+  - Referencia: <https://developer.hashicorp.com/terraform/language/data-sources>
 - **Función de agregado** (GROUP BY, HAVING, agregados). *Concepto.* Función que resume varias filas en un valor (count, sum, avg, max). GROUP BY forma los grupos y HAVING filtra grupos después de agregar.
   - Referencia: <https://www.postgresql.org/docs/current/functions-aggregate.html>
 - **Función de aptitud** (fitness function). *Técnica.* Comprobación automática y repetible de una característica de la arquitectura (límites, rendimiento, dependencias) que se ejecuta, por ejemplo, en la CI.
   - Referencia: <https://www.thoughtworks.com/radar/techniques/architectural-fitness-function>
+- **Función de orden superior** (funciones de orden superior, higher-order function, higher-order functions). *Concepto.* Función que recibe otras funciones como argumento o devuelve una función. map, filter, reduce, sorted con key o Function.andThen son ejemplos.
+  - Usar cuando: Para separar el recorrido (genérico) de lo que se hace con cada elemento (específico) y para fabricar funciones configuradas.
+  - No usar cuando: Si la cadena de funciones anidadas se entiende peor que un bucle con nombres claros; entonces, un bucle o funciones con nombre.
+  - Referencia: <https://docs.python.org/3/library/functools.html>
+- **Función de primera clase** (funciones de primera clase, funciones como valores, first-class function). *Concepto.* Función que el lenguaje trata como un valor más: se guarda en una variable, se pasa como argumento y se devuelve como resultado. Java lo consigue con lambdas que implementan interfaces funcionales.
+  - Referencia: <https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html>
 - **Función de ventana** (OVER, funciones de ventana, window function). *Concepto.* Función que calcula un valor para cada fila a partir de un conjunto de filas relacionadas (su ventana) sin agruparlas, como totales acumulados o rankings.
   - Referencia: <https://www.postgresql.org/docs/current/tutorial-window.html>
 - **Función hash** (hash, resumen, SHA-256). *Concepto.* Función que convierte cualquier dato en un resumen de tamaño fijo. Las criptográficas, como SHA-256, hacen inviable encontrar dos entradas con el mismo resumen o recuperar la entrada a partir de él.
   - Referencia: <https://csrc.nist.gov/pubs/fips/180-4/upd1/final>
+- **Función pura** (funciones puras, pure function, purely functional). *Concepto.* Función que, con los mismos argumentos, devuelve siempre el mismo resultado y no tiene efectos secundarios. Solo depende de sus argumentos y no cambia nada visible desde fuera.
+  - Usar cuando: Para cálculos, reglas de negocio y validaciones; si necesita la fecha o un dato externo, se le pasa como argumento.
+  - No usar cuando: Para la entrada y salida en sí (leer ficheros, guardar, enviar); eso va en código con efectos, concentrado en el borde del programa.
+  - Referencia: <https://docs.python.org/3/howto/functional.html>
 
 ## G
 
@@ -481,18 +650,28 @@ Total: 587 términos.
   - Referencia: <https://en.wikipedia.org/wiki/Design_Patterns>
 - **garak**. *Técnica.* Escáner abierto de vulnerabilidades de LLM (NVIDIA, Apache 2.0) organizado en sondas y detectores.
   - Referencia: <https://github.com/NVIDIA/garak>
+- **Gateway** (gateways, interfaz de acceso a datos). *Técnica.* Interfaz que declara el caso de uso para leer o guardar datos (buscar un socio, guardar un préstamo). La implementa un adaptador de base de datos en un círculo exterior. Equivale a un puerto de salida de hexagonal.
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
+- **Generador** (generadores, generator, función generadora). *Técnica.* Función que produce sus valores de uno en uno con yield y se suspende entre ellos (def con yield en Python, function\* en JavaScript). Devuelve un iterador perezoso que se consume una sola vez.
+  - Referencia: <https://peps.python.org/pep-0255/>
 - **Generador aleatorio criptográfico** (CSPRNG, secrets). *Técnica.* Generador de números aleatorios cuyas salidas no se pueden predecir. En Python es el módulo secrets; el módulo random no sirve para seguridad.
   - Referencia: <https://docs.python.org/3/library/secrets.html>
 - **Genéricos** (generics, keyof). *Concepto.* Tipos y funciones parametrizados por otros tipos (function primero<T>(lista: T[])), con restricciones como K extends keyof T.
   - Referencia: <https://www.typescriptlang.org/docs/handbook/2/generics.html>
 - **Gestión de secretos** (gestor de secretos, vault, rotación de secretos). *Técnica.* Guardar, repartir, auditar y rotar las contraseñas, claves y tokens de las aplicaciones fuera del código, con acceso mínimo y caducidad.
   - Referencia: <https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html>
+- **Gestor de contexto** (gestores de contexto, context manager). *Concepto.* Objeto que controla lo que pasa al entrar y salir de un bloque with de Python. Los ficheros lo son, y por eso with open(...) los cierra aunque haya una excepción.
+  - Usar cuando: Para ficheros, conexiones, bloqueos y cualquier recurso que haya que liberar.
+  - No usar cuando: Para limpiezas que no son un recurso y aparecen una sola vez, donde un try/finally es más directo.
+  - Referencia: <https://docs.python.org/3/glossary.html>
 - **GitHub Actions** (workflow, flujo de trabajo). *Técnica.* Plataforma de CI/CD de GitHub: flujos de trabajo en YAML dentro de .github/workflows, con trabajos y pasos que se ejecutan ante eventos del repositorio.
   - Referencia: <https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax>
 - **GITHUB\_TOKEN** (permissions). *Técnica.* Credencial temporal que GitHub da a cada ejecución de un flujo de trabajo; sus permisos se limitan con la clave permissions.
   - Referencia: <https://docs.github.com/en/actions/tutorials/authenticate-with-github_token>
 - **GitOps**. *Técnica.* Gestión de sistemas en la que el estado deseado se declara y versiona en Git, y unos agentes lo traen y reconcilian continuamente con el estado real.
   - Referencia: <https://opengitops.dev/>
+- **Grado de abstracción** (abstracción A). *Métrica.* A = Na / Nc, el número de clases abstractas e interfaces dividido entre el total de clases del componente. Va de 0 (todo concreto) a 1 (todo abstracto).
+  - Referencia: <https://en.wikipedia.org/wiki/Software_package_metrics>
 - **Grafo** (nodo, arista, lista de adyacencia). *Concepto.* Conjunto de nodos unidos por aristas; se representa a menudo con una lista de adyacencia (cada nodo con sus vecinos).
   - Referencia: <https://en.wikipedia.org/wiki/Breadth-first_search>
 - **Grafo de código** (grafos de código). *Concepto.* Representación del proyecto como nodos (ficheros, clases, funciones, rutas, tablas) y aristas (llama a, importa, hereda de), construida analizando el código para responder preguntas de estructura sin abrir ficheros.
@@ -524,6 +703,8 @@ Total: 587 términos.
   - Referencia: <https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html>
 - **Hashing consistente** (consistent hashing, anillo, nodos virtuales). *Técnica.* Reparto de claves en un anillo de hash en el que, al añadir o quitar un nodo, solo se mueven las claves de su tramo. Con nodos virtuales el reparto queda equilibrado.
   - Referencia: <https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf>
+- **HCL** (HashiCorp Configuration Language). *Concepto.* Lenguaje de configuración de Terraform y OpenTofu, formado por bloques (resource, variable, output…) con argumentos y expresiones. Los ficheros llevan la extensión .tf.
+  - Referencia: <https://developer.hashicorp.com/terraform/language>
 - **HEAD** (HEAD separado, detached HEAD). *Concepto.* Referencia a lo que tienes desplegado. Normalmente apunta a una rama; si apunta directamente a un commit, se dice que HEAD está separado y los commits nuevos no pertenecen a ninguna rama.
   - Referencia: <https://git-scm.com/docs/gitglossary>
 - **Herramienta MCP**. *Concepto.* Función que expone un servidor MCP con nombre, descripción y esquema de entrada, y que el modelo decide cuándo llamar.
@@ -550,6 +731,12 @@ Total: 587 términos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9113>
 - **HTTP/3**. *Concepto.* HTTP sobre QUIC, un transporte sobre UDP con TLS 1.3 integrado. Evita que la pérdida de un paquete bloquee los demás flujos. Se define en el RFC 9114.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9114>
+- **Humble Object** (objeto humilde, objetos humildes). *Técnica.* Patrón de pruebas que separa un comportamiento difícil de probar (pintar una pantalla, hablar con la base de datos) en un objeto mínimo, sin lógica, y deja la lógica en otro objeto fácil de probar. Lo describe Gerard Meszaros; el nombre viene del «humble dialog» de Michael Feathers.
+  - Usar cuando: Una parte del código depende de algo lento o difícil de controlar en una prueba (interfaz, red, base de datos).
+  - No usar cuando: La parte difícil ya es trivial o la lógica es tan poca que separarla solo añade una clase; entonces basta una prueba de integración.
+  - Referencia: <https://martinfowler.com/bliki/HumbleObject.html>
+- **Hypothesis**. *Técnica.* Biblioteca de Python para pruebas basadas en propiedades. Con @given y estrategias (st.integers, st.lists) genera entradas, 100 por defecto, y si una falla busca un ejemplo mínimo que la reproduzca.
+  - Referencia: <https://hypothesis.readthedocs.io/en/latest/>
 
 ## I
 
@@ -576,20 +763,40 @@ Total: 587 términos.
   - Referencia: <https://www.mongodb.com/docs/manual/core/indexes/index-types/index-compound/>
 - **Índice de mantenibilidad** (maintainability index). *Métrica.* Métrica de 0 a 100 que combina volumen de Halstead, complejidad ciclomática, líneas de código y porcentaje de comentarios. radon la clasifica en A (20 a 100), B (10 a 19) y C (0 a 9). Es una señal gruesa.
   - Referencia: <https://radon.readthedocs.io/en/latest/commandline.html>
+- **Inestabilidad** (inestabilidad I, estabilidad). *Métrica.* I = Fan-out / (Fan-in + Fan-out), entre 0 y 1. Con I = 0 el componente es máximamente estable (muchos dependen de él y él de nadie); con I = 1, máximamente inestable.
+  - Referencia: <https://en.wikipedia.org/wiki/Software_package_metrics>
 - **Infracost**. *Técnica.* Herramienta (Apache 2.0) que estima el coste de la infraestructura como código antes de desplegarla.
   - Usar cuando: Quieres ver el coste de un cambio durante la revisión.
   - No usar cuando: Quieres medir lo que ya se ejecuta en un clúster; para eso está OpenCost.
   - Referencia: <https://github.com/infracost/infracost>
+- **Infraestructura como código** (infrastructure as code, IaC). *Técnica.* Práctica de describir servidores, redes, bases de datos y demás infraestructura en ficheros de código que se versionan, se revisan, se prueban y se aplican con herramientas automáticas, en lugar de configurarla a mano.
+  - Usar cuando: La infraestructura se va a recrear, cambiar a menudo o repetir en varios entornos, o la tiene que revisar y auditar más de una persona.
+  - No usar cuando: Es un experimento de usar y tirar que nadie va a repetir; ahí basta la consola o la línea de órdenes, y se pasa a código en cuanto el recurso tenga que durar.
+  - Referencia: <https://martinfowler.com/bliki/InfrastructureAsCode.html>
+- **Infraestructura inmutable** (servidor inmutable, servidores inmutables). *Técnica.* Patrón en el que los servidores no se modifican una vez creados; cada cambio construye una imagen nueva y sustituye las instancias antiguas. Evita la deriva y hace que volver atrás sea desplegar la versión anterior.
+  - Usar cuando: Servidores o contenedores sin estado que se pueden reemplazar, construidos desde una imagen versionada.
+  - No usar cuando: Sistemas con datos locales que no se pueden recrear, como una base de datos en una sola máquina; ahí se separan los datos a un volumen o servicio aparte y lo demás se trata como inmutable.
+  - Referencia: <https://martinfowler.com/bliki/ImmutableServer.html>
 - **Ingress**. *Concepto.* Objeto que define reglas de enrutado HTTP y HTTPS desde fuera del clúster hacia Services, por nombre de host y ruta. Necesita un controlador de Ingress instalado. La Gateway API es su evolución.
   - Referencia: <https://kubernetes.io/docs/concepts/services-networking/ingress/>
+- **Inmutabilidad** (inmutable, inmutables, immutability). *Concepto.* Propiedad de un dato que no puede cambiar después de crearse. Para «modificarlo» se crea otro valor con el cambio. En Java, TypeScript y Python hay que pedirla (record con List.copyOf, readonly, frozen=True, tuplas).
+  - Usar cuando: En objetos valor, mensajes, configuración y cualquier dato compartido entre funciones o hilos.
+  - No usar cuando: En bucles calientes que construyen colecciones grandes elemento a elemento; ahí se usa una colección mutable local y se devuelve al final (o una estructura persistente).
+  - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html>
+- **Inmutabilidad superficial** (superficial, shallow immutability, shallowly immutable). *Concepto.* Inmutabilidad que solo protege el primer nivel: los campos no se reasignan, pero los objetos a los que apuntan pueden cambiar. Les pasa a los records de Java, a las dataclasses congeladas, a las tuplas, a readonly, a as const y a Object.freeze.
+  - Referencia: <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze>
 - **Instantánea de microVM** (instantáneas de microVM). *Técnica.* Copia del estado y la memoria de una microVM que se puede restaurar en otro proceso. Duplica también semillas y secretos.
   - Referencia: <https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md>
 - **Integración continua** (CI, continuous integration). *Técnica.* Práctica de integrar los cambios en la rama principal al menos a diario, con una compilación y unas pruebas automáticas que avisan enseguida si algo se rompe.
   - Referencia: <https://martinfowler.com/articles/continuousIntegration.html>
+- **Interactor** (interactors, interactores). *Técnica.* Nombre que da Martin a la clase que implementa un caso de uso. Implementa la frontera de entrada y llama a la frontera de salida.
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
 - **Interbloqueo** (deadlock). *Concepto.* Dos o más hilos esperan cada uno un cerrojo que tiene otro, y ninguno avanza. Se evita tomando los cerrojos siempre en el mismo orden.
   - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.management/java/lang/management/ThreadMXBean.html>
 - **Interfaz** (interfaces). *Concepto.* Contrato que declara qué operaciones ofrece un tipo sin decir cómo se implementan. En Java es la palabra clave interface; en Python se expresa con clases abstractas (abc) o con protocolos (typing.Protocol).
   - Referencia: <https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html>
+- **Interfaz funcional** (interfaces funcionales, functional interface). *Concepto.* En Java, interfaz con un solo método abstracto (Function, Predicate, Supplier, Consumer, BiFunction). Una lambda o una referencia a método se convierte en una instancia suya, y se invoca con ese método (apply, test, get, accept).
+  - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/package-summary.html>
 - **Interfaz TAP**. *Concepto.* Tarjeta de red virtual del núcleo cuyo otro extremo es un programa. Firecracker conecta a ella la tarjeta del invitado.
   - Referencia: <https://github.com/firecracker-microvm/firecracker/blob/main/docs/network-setup.md>
 - **Intermediación de identidad** (identity brokering, proveedor de identidad externo). *Técnica.* Permitir que los usuarios inicien sesión en Keycloak con otro proveedor (Google, Microsoft Entra ID, otro Keycloak) mediante OIDC o SAML.
@@ -651,6 +858,8 @@ Total: 587 términos.
 
 - **Lag** (retraso del consumidor). *Métrica.* Diferencia entre el último offset de una partición y el offset confirmado por un grupo: cuántos eventos le quedan por procesar.
   - Referencia: <https://kafka.apache.org/41/design/design/>
+- **Lambda** (lambdas, función flecha, funciones flecha, arrow function). *Concepto.* Función anónima escrita como expresión: x -> x + 1 en Java, (x) => x + 1 en TypeScript, lambda x: x + 1 en Python. En Python solo admite una expresión; para algo más largo se usa def.
+  - Referencia: <https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html>
 - **Lease** (concesión, arrendamiento). *Concepto.* Derecho con caducidad que hay que renovar. Si el dueño deja de renovarlo, porque cayó o quedó aislado, caduca y otro puede tomarlo.
   - Referencia: <https://etcd.io/docs/v3.6/dev-guide/interacting_v3/>
 - **Lector tolerante** (tolerant reader). *Técnica.* Cliente que solo lee los campos que necesita e ignora los desconocidos, para no romperse cuando la API añade información.
@@ -665,6 +874,10 @@ Total: 587 términos.
   - Referencia: <https://martinfowler.com/bliki/UbiquitousLanguage.html>
 - **Ley de Conway** (Conway's law). *Concepto.* Las organizaciones diseñan sistemas que reproducen su estructura de comunicación; por eso los límites de los servicios y de los equipos deben alinearse.
   - Referencia: <https://martinfowler.com/bliki/ConwaysLaw.html>
+- **Ley de Deméter** (Law of Demeter). *Concepto.* Pauta de diseño de 1987 (proyecto Demeter, Universidad Northeastern) según la cual un método solo llama a métodos de su objeto, sus parámetros, los objetos que crea y sus atributos. Evita cadenas como a.b().c() que atan a quien llama a la estructura interna de otros objetos.
+  - Usar cuando: Con objetos que tienen reglas, para que un cambio en su estructura no obligue a tocar a quien los usa.
+  - No usar cuando: Al pie de la letra sobre estructuras de datos sin reglas; navegar sus campos está bien y los métodos que solo delegan sobran.
+  - Referencia: <https://en.wikipedia.org/wiki/Law_of_Demeter>
 - **Linealizabilidad** (linearizable, lectura linealizable). *Concepto.* Garantía de que el sistema se comporta como una sola copia, y cada lectura ve la última escritura confirmada. Es la consistencia más fuerte para un solo objeto.
   - Referencia: <https://jepsen.io/consistency>
 - **Lista dinámica** (array dinámico, ArrayList, list). *Concepto.* Secuencia en memoria contigua que crece reservando más capacidad de la necesaria. Acceso por índice O(1); insertar o borrar al principio, O(n).
@@ -680,6 +893,8 @@ Total: 587 términos.
 
 ## M
 
+- **map** (mapear). *Técnica.* Operación de orden superior que aplica una función a cada elemento y devuelve una colección (o un stream o un iterador) con los resultados, del mismo tamaño que la original.
+  - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html>
 - **Mapa de contextos** (context map). *Técnica.* Representación de los contextos delimitados de un sistema y de las relaciones entre ellos (socios, núcleo compartido, cliente-proveedor, conformista, capa anticorrupción…).
   - Referencia: <https://github.com/ddd-crew/context-mapping>
 - **Mapeador de audiencia** (oidc-audience-mapper, audience mapper). *Técnica.* Mapeador que añade un cliente al claim aud del token de acceso, para que la API que valida la audiencia lo acepte.
@@ -731,6 +946,10 @@ Total: 587 términos.
   - Referencia: <https://arxiv.org/abs/1706.03762>
 - **Modelo de madurez de Richardson** (nivel de madurez). *Concepto.* Escala de Leonard Richardson, popularizada por Fowler, para valorar una API HTTP. Nivel 0, un único punto de entrada; nivel 1, recursos; nivel 2, métodos y códigos de HTTP; nivel 3, enlaces de hipermedia.
   - Referencia: <https://martinfowler.com/articles/richardsonMaturityModel.html>
+- **Modelo de petición** (modelos de petición, request model). *Concepto.* Estructura de datos simple con la entrada de un caso de uso. No contiene entidades ni tipos de un framework (ni JSON, ni objetos de la petición HTTP).
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
+- **Modelo de respuesta** (modelos de respuesta, response model). *Concepto.* Estructura de datos simple con el resultado de un caso de uso. No contiene entidades ni formato de pantalla; la fecha va como fecha, no como texto.
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
 - **Modelo relacional**. *Concepto.* Modelo de datos propuesto por Edgar F. Codd en 1970 en el que los datos se organizan en relaciones (tablas) de tuplas (filas) con atributos (columnas), y se consultan con operaciones sobre conjuntos.
   - Referencia: <https://en.wikipedia.org/wiki/Relational_model>
 - **Modelo TCP/IP** (pila TCP/IP, capas de red). *Concepto.* Organización de las redes en capas, cada una apoyada en la de debajo. Enlace (Ethernet, wifi), internet (IP), transporte (TCP, UDP, QUIC) y aplicación (HTTP, DNS).
@@ -741,6 +960,10 @@ Total: 587 términos.
   - Referencia: <https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html>
 - **Modo núcleo**. *Concepto.* Modo del procesador con acceso a toda la memoria y los dispositivos. Un fallo en este modo puede hundir el sistema.
   - Referencia: <https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode>
+- **Módulo** (módulos, module, modules). *Concepto.* Carpeta de ficheros .tf con variables de entrada y salidas que se reutiliza con un bloque module. Toda configuración es un módulo (el raíz) que puede llamar a otros, locales, del registro o de un repositorio Git.
+  - Referencia: <https://developer.hashicorp.com/terraform/language/modules>
+- **Módulo raíz** (root module). *Concepto.* Directorio desde el que se ejecutan init, plan y apply. Tiene su propio estado y su backend, y suele limitarse a llamar a módulos con los valores de un entorno.
+  - Referencia: <https://developer.hashicorp.com/terraform/language/modules>
 - **Monitor de máquina virtual** (VMM). *Concepto.* Programa que monta una máquina virtual concreta: reserva su memoria, ofrece dispositivos virtuales y la arranca. QEMU y Firecracker lo son.
   - Referencia: <https://github.com/kata-containers/kata-containers/blob/main/docs/design/virtualization.md>
 - **Monolito distribuido** (distributed monolith). *Concepto.* Sistema partido en servicios que, por estar muy acoplados, hay que desplegar y cambiar juntos: tiene los costes de la distribución sin sus ventajas.
@@ -776,6 +999,8 @@ Total: 587 términos.
   - Referencia: <https://airc.nist.gov/airmf-resources/airmf/5-sec-core/>
 - **Nivel de aislamiento** (niveles de aislamiento, isolation level, READ COMMITTED, REPEATABLE READ, SERIALIZABLE). *Concepto.* Grado en que una transacción ve los cambios de otras concurrentes. El estándar SQL define cuatro; en PostgreSQL hay tres efectivos, y el predeterminado es READ COMMITTED.
   - Referencia: <https://www.postgresql.org/docs/current/transaction-iso.html>
+- **Nivel de una política** (alto nivel, bajo nivel). *Concepto.* Distancia de una política a las entradas y salidas del sistema. Cuanto más lejos de la entrada y la salida, más alto es su nivel. Las dependencias de código deben ir de las políticas de bajo nivel a las de alto nivel.
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
 - **Nonce** (IV, vector de inicialización). *Concepto.* Valor que se usa una sola vez con una misma clave. En AES-GCM, reutilizarlo revela la relación entre los mensajes y rompe la autenticación.
   - Referencia: <https://csrc.nist.gov/pubs/sp/800/38/d/final>
 - **Normalización** (forma normal, formas normales, 1FN, 2FN, 3FN). *Técnica.* Proceso de organizar las tablas para eliminar la redundancia y las anomalías de inserción, actualización y borrado, siguiendo las formas normales (1FN, 2FN, 3FN…).
@@ -786,6 +1011,10 @@ Total: 587 términos.
   - Referencia: <https://en.wikipedia.org/wiki/Big_O_notation>
 - **Notificación de eventos** (event notification). *Técnica.* Patrón en el que un sistema avisa de un cambio con un evento pequeño y no espera respuesta; quien necesita los detalles los consulta al emisor.
   - Referencia: <https://martinfowler.com/articles/201701-event-driven.html>
+- **Núcleo funcional, cáscara imperativa** (núcleo funcional, cáscara imperativa, functional core, imperative shell). *Técnica.* Diseño que pone las decisiones en funciones puras sobre datos inmutables (el núcleo) y deja la entrada y salida, el reloj y la base de datos en una capa fina sin lógica (la cáscara). Lo popularizó Gary Bernhardt en 2012.
+  - Usar cuando: En cualquier aplicación con lógica de negocio que merezca pruebas unitarias rápidas y sin dobles.
+  - No usar cuando: En scripts pequeños que solo mueven datos de un sitio a otro sin decisiones; separar capas no aporta.
+  - Referencia: <https://www.destroyallsoftware.com/screencasts/catalog/functional-core-imperative-shell>
 - **Núcleo monolítico** (núcleos monolíticos). *Concepto.* Diseño en el que todo el sistema operativo, incluidos controladores y ficheros, se ejecuta en modo núcleo. Linux lo es, aunque cargue módulos.
   - Referencia: <https://sel4.systems/About/FAQ.html>
 - **NULL**. *Concepto.* Marcador de valor desconocido o ausente. Cualquier comparación con NULL da desconocido (ni verdadero ni falso), así que se consulta con IS NULL e IS NOT NULL.
@@ -817,6 +1046,8 @@ Total: 587 términos.
   - Referencia: <https://kafka.apache.org/41/design/design/>
 - **oid** (object ID). *Concepto.* Claim con el identificador inmutable del usuario o la entidad de servicio en el tenant; es el mismo para todas las aplicaciones del tenant, a diferencia de sub, que cambia por aplicación.
   - Referencia: <https://learn.microsoft.com/en-us/entra/identity-platform/access-token-claims-reference>
+- **Open Policy Agent** (OPA, Rego). *Técnica.* Motor de políticas de código abierto (Apache 2.0) de la CNCF. Las políticas se escriben en el lenguaje Rego y se evalúan sobre cualquier documento JSON.
+  - Referencia: <https://www.openpolicyagent.org/docs/policy-language>
 - **open-codebase-index**. *Técnica.* Índice semántico de código con motor en Rust y Tree-sitter (licencia MIT) que combina vectores, BM25 y un grafo de llamadas consultable, para Claude Code, Codex y otros clientes MCP.
   - Referencia: <https://github.com/Helweg/open-codebase-index>
 - **OpenAPI** (especificación OpenAPI, Swagger). *Técnica.* Formato estándar, en YAML o JSON, para describir una API HTTP. Recoge rutas, parámetros, cuerpos, respuestas y esquemas, y se usa para documentar, validar y generar clientes y servidores.
@@ -831,6 +1062,14 @@ Total: 587 términos.
   - Referencia: <https://opentelemetry.io/docs/concepts/signals/>
 - **OpenTelemetry Collector** (Collector). *Técnica.* Servicio que recibe telemetría, la procesa (lotes, filtros, muestreo) y la exporta a uno o varios destinos mediante tuberías de receptores, procesadores y exportadores.
   - Referencia: <https://opentelemetry.io/docs/collector/configuration/>
+- **OpenTofu** (tofu). *Técnica.* Bifurcación (fork) de código abierto de Terraform nacida en 2023 tras el cambio de licencia, con licencia MPL 2.0. Es proyecto de la Linux Foundation y de la CNCF (sandbox desde abril de 2025). Usa el mismo lenguaje HCL y los mismos proveedores, y añade funciones propias como el cifrado del estado.
+  - Usar cuando: Quieres una herramienta de código abierto con gobierno neutral, o necesitas cifrar el estado sin depender de un servicio externo.
+  - No usar cuando: Dependes de funciones exclusivas de Terraform o de HCP Terraform; en ese caso sigue con Terraform.
+  - Referencia: <https://opentofu.org/docs/>
+- **Optional** (Maybe, Option). *Concepto.* Tipo que representa un valor que puede faltar. En Java, Optional<T> con map, flatMap, filter y orElse; en TypeScript y Python se usa la unión con undefined o None. La documentación de Java lo recomienda sobre todo como tipo de retorno.
+  - Usar cuando: Como tipo de retorno de una búsqueda que puede no encontrar nada.
+  - No usar cuando: En Java, como campo, parámetro o elemento de colección; ahí, un campo que puede ser null tratado dentro de la clase, una sobrecarga sin el parámetro o una colección vacía.
+  - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html>
 - **Ordenación estable** (stable sort, Timsort). *Concepto.* Ordenación que conserva el orden original de los elementos con la misma clave.
   - Referencia: <https://docs.python.org/3/howto/sorting.html>
 - **Origen** (origin, mismo origen). *Concepto.* La combinación de esquema, host y puerto de una URL. Dos URL son del mismo origen solo si coinciden en los tres.
@@ -848,6 +1087,18 @@ Total: 587 términos.
   - Usar cuando: Colecciones grandes o que cambian a menudo, y listados infinitos.
   - No usar cuando: El usuario necesita saltar directamente a la página 37.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc8288.html>
+- **Paquete por capas** (package by layer, por capas). *Técnica.* Organizar los paquetes por papel técnico (web, servicio, repositorio). Es sencillo para empezar, pero no dice de qué trata el sistema y permite saltarse capas.
+  - Usar cuando: La aplicación es pequeña y tiene pocas funcionalidades.
+  - No usar cuando: Crece el número de funcionalidades o de equipos; entonces conviene organizar por funcionalidad o por componente.
+  - Referencia: <https://simonbrown.je/modular-monolith/>
+- **Paquete por componente** (package by component, por componente). *Técnica.* Propuesta de Simon Brown que agrupa la lógica de negocio y la persistencia de un componente de grano grueso en un paquete, con una sola interfaz pública. El resto de clases no son públicas, así que el compilador impide saltarse la frontera.
+  - Usar cuando: Se quiere que el compilador haga cumplir las fronteras en Java sin módulos ni herramientas externas.
+  - No usar cuando: El componente crece tanto que un solo paquete con todo junto se vuelve difícil de leer; entonces se divide en subcomponentes o se usan módulos.
+  - Referencia: <https://simonbrown.je/modular-monolith/>
+- **Paquete por funcionalidad** (package by feature, por funcionalidad). *Técnica.* Organizar los paquetes por concepto de negocio (préstamos, socios), con todas las clases de esa funcionalidad juntas. Muestra el dominio y concentra los cambios.
+  - Usar cuando: Se quiere que la estructura grite el dominio y que un cambio de negocio toque un solo paquete.
+  - No usar cuando: Dentro de cada funcionalidad hay que separar reglas de negocio e infraestructura con fronteras comprobables; entonces se combina con círculos o puertos dentro de cada paquete.
+  - Referencia: <https://simonbrown.je/modular-monolith/>
 - **Parametrización** (parametrize, pytest.mark.parametrize). *Técnica.* Ejecutar la misma prueba con varios conjuntos de datos de entrada y resultado esperado, cada uno como un caso independiente.
   - Referencia: <https://docs.pytest.org/en/stable/how-to/parametrize.html>
 - **Partición de red** (partición, split brain). *Concepto.* La red se divide y unos nodos no pueden hablar con otros, aunque todos sigan funcionando. En etcd solo el lado con mayoría sigue aceptando escrituras.
@@ -862,6 +1113,10 @@ Total: 587 términos.
   - Referencia: <https://openjdk.org/jeps/440>
 - **Patrón outbox** (outbox, bandeja de salida transaccional, transactional outbox). *Técnica.* Guardar el mensaje que se va a publicar en una tabla de la base de datos, en la misma transacción que el cambio de negocio; un proceso aparte lo envía al broker.
   - Referencia: <https://microservices.io/patterns/data/transactional-outbox.html>
+- **PEP 257**. *Concepto.* Convenciones de los docstrings de Python (2001). Comillas dobles triples, una línea de resumen y, en las funciones, el comportamiento, los argumentos, el valor devuelto, los efectos secundarios y las excepciones.
+  - Referencia: <https://peps.python.org/pep-0257/>
+- **PEP 8**. *Concepto.* Guía de estilo del código Python, con la sangría, la longitud de línea (79), los espacios y las convenciones de nombres. Da más peso a la consistencia dentro de un proyecto que a la propia guía.
+  - Referencia: <https://peps.python.org/pep-0008/>
 - **Percentil** (percentiles, p50, p95, p99). *Métrica.* Valor por debajo del cual queda un porcentaje de las medidas. El p99 de la latencia es el tiempo que supera solo el 1 % de las peticiones. Describe mejor la experiencia que la media.
   - Referencia: <https://sre.google/sre-book/monitoring-distributed-systems/>
 - **Perfil** (perfiles, profiles, spring.profiles.active). *Concepto.* Conjunto de configuración que se activa según el entorno (dev, prod), con ficheros como application-prod.yml.
@@ -891,17 +1146,27 @@ Total: 587 términos.
   - Referencia: <https://openjdk.org/jeps/491>
 - **pipefail** (set -o pipefail). *Técnica.* Opción de bash por la que una tubería falla si falla cualquiera de sus comandos, no solo el último.
   - Referencia: <https://tiswww.case.edu/php/chet/bash/bashref.html#The-Set-Builtin>
+- **Pipeline** (pipelines, tubería). *Técnica.* Cadena de transformaciones aplicadas a una colección o a un valor, una detrás de otra: filter, luego map, luego reduce. En Java con Streams, en TypeScript con los métodos de los arrays y en Python con comprensiones y generadores.
+  - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html>
 - **Pirámide de pruebas** (test pyramid). *Concepto.* Modelo que recomienda muchas pruebas unitarias rápidas, menos de integración y muy pocas de extremo a extremo. La popularizó Mike Cohn en Succeeding with Agile (2009).
   - Referencia: <https://martinfowler.com/bliki/TestPyramid.html>
 - **PKCE** (Proof Key for Code Exchange, code\_verifier, code\_challenge). *Técnica.* Extensión (RFC 7636) del flujo de código en la que el cliente genera un secreto aleatorio por petición y envía su resumen al pedir el código; al canjearlo, demuestra que lo conoce. Impide que un código interceptado sirva a otro.
   - Usar cuando: Siempre en el flujo de código; el RFC 9700 lo exige a los clientes públicos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc7636>
+- **Plan de ejecución** (terraform plan, tofu plan, plan guardado). *Concepto.* Propuesta de cambios que calcula Terraform comparando la configuración con el estado refrescado. Indica qué se crea (+), cambia (~), reemplaza (-/+) o destruye (-). Se puede guardar con -out y aplicar exactamente ese plan después.
+  - Referencia: <https://developer.hashicorp.com/terraform/cli/commands/plan>
 - **Plataforma interna** (plataformas internas). *Concepto.* Colección integrada de capacidades, definida y presentada según las necesidades de los equipos que la usan.
   - Referencia: <https://tag-app-delivery.cncf.io/whitepapers/platforms/>
+- **Plegado** (plegados, fold, foldLeft, foldRight). *Concepto.* Recorrido que reduce una secuencia a un valor combinando elementos con un acumulador. Por la izquierda agrupa ((0: 1): 2): 3; por la derecha, 1: (2: (3: 0)). Con una operación asociativa, como la suma, dan lo mismo.
+  - Referencia: <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce>
 - **Pod** (pods). *Concepto.* Unidad mínima de despliegue en Kubernetes: uno o varios contenedores que comparten red (una IP) y almacenamiento, y que se planifican juntos en el mismo nodo.
   - Referencia: <https://kubernetes.io/docs/concepts/workloads/pods/>
 - **Polimorfismo**. *Concepto.* Capacidad de tratar objetos de tipos distintos a través de una misma interfaz, de modo que cada uno responda a la misma llamada con su propio comportamiento.
   - Referencia: <https://en.wikipedia.org/wiki/Polymorphism_(computer_science)>
+- **Política** (políticas, policy). *Concepto.* En el libro de Martin, cada regla o procedimiento que transforma entradas en salidas. Un programa es un conjunto de políticas, y la arquitectura las agrupa según cambien por los mismos motivos y al mismo ritmo.
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
+- **Política como código** (policy as code). *Técnica.* Reglas de la organización (qué está permitido) escritas como código y evaluadas automáticamente, por ejemplo sobre el plan de Terraform en JSON antes de aplicarlo.
+  - Referencia: <https://www.openpolicyagent.org/docs/policy-language>
 - **Política de expulsión** (eviction, maxmemory-policy, LRU, LFU). *Concepto.* Qué claves quita la caché cuando se llena. En Redis, noeviction (la de por defecto) rechaza las escrituras, y allkeys-lru o allkeys-lfu quitan las menos usadas.
   - Referencia: <https://redis.io/docs/latest/develop/reference/eviction/>
 - **Política del mismo origen** (same-origin policy). *Concepto.* Regla de seguridad del navegador por la que el código de una página no puede leer las respuestas de otro origen salvo que este lo permita.
@@ -912,18 +1177,32 @@ Total: 587 términos.
   - Referencia: <https://en.wikipedia.org/wiki/Liskov_substitution_principle>
 - **Preparar, actuar, comprobar** (Arrange, Act, Assert, AAA). *Técnica.* Estructura de una prueba en tres partes: preparar los datos, ejecutar la acción y comprobar el resultado.
   - Referencia: <https://docs.pytest.org/en/stable/how-to/fixtures.html>
+- **Presentador** (presentadores, presenter, presenters). *Técnica.* Adaptador que implementa la frontera de salida. Recibe el modelo de respuesta y lo convierte en un view model con todo listo para mostrar (textos, fechas formateadas, código de estado). Es la parte que se puede probar de la pareja presentador y vista.
+  - Referencia: <https://martinfowler.com/bliki/HumbleObject.html>
 - **Prima de los microservicios** (microservice premium). *Concepto.* Coste adicional de complejidad operativa y de desarrollo que exigen los microservicios y que solo compensa en sistemas suficientemente complejos.
   - Referencia: <https://martinfowler.com/bliki/MicroservicePremium.html>
 - **Principio abierto/cerrado** (OCP, abierto/cerrado). *Concepto.* Un módulo debe estar abierto a la extensión y cerrado a la modificación: se puede añadir comportamiento nuevo sin cambiar el código que ya funciona. Lo formuló Bertrand Meyer en 1988.
   - Usar cuando: Hay un punto de variación que crece con frecuencia (tipos de descuento, formatos de exportación).
   - No usar cuando: Se preparan extensiones para variaciones que no existen y quizá nunca existan.
   - Referencia: <https://blog.cleancoder.com/uncle-bob/2014/05/12/TheOpenClosedPrinciple.html>
+- **Principio de abstracciones estables** (SAP, Stable Abstractions Principle). *Concepto.* Un componente debe ser tan abstracto como estable. Los componentes estables, de los que dependen muchos, deben estar hechos sobre todo de interfaces y clases abstractas para poder extenderse sin cambiarlos.
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
+- **Principio de cierre común** (CCP, Common Closure Principle). *Concepto.* Agrupar en un componente las clases que cambian por los mismos motivos y al mismo tiempo, y separar las que cambian por motivos distintos. Es la responsabilidad única aplicada a componentes.
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
+- **Principio de dependencias acíclicas** (ADP, Acyclic Dependencies Principle). *Concepto.* El grafo de dependencias entre componentes no debe tener ciclos. Un ciclo se rompe con inversión de dependencias (una interfaz en el componente adecuado) o sacando lo común a un componente nuevo.
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
+- **Principio de dependencias estables** (SDP, Stable Dependencies Principle). *Concepto.* Depender en la dirección de la estabilidad. Un componente debe depender de componentes más estables que él, es decir, con menor inestabilidad I.
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
+- **Principio de equivalencia entre reutilización y publicación** (REP, Reuse/Release Equivalence Principle). *Concepto.* Lo que se reutiliza es lo que se publica. Un componente que otros reutilizan necesita versiones numeradas y notas de cambios, y sus clases deben tener un tema común que tenga sentido publicar junto.
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
 - **Principio de inversión de dependencias** (DIP, inversión de dependencias). *Concepto.* Los módulos de alto nivel no deben depender de los de bajo nivel; ambos deben depender de abstracciones. Y las abstracciones no deben depender de los detalles, sino los detalles de las abstracciones.
   - Referencia: <https://en.wikipedia.org/wiki/Dependency_inversion_principle>
 - **Principio de responsabilidad única** (SRP, responsabilidad única). *Concepto.* Un módulo debe tener una, y solo una, razón para cambiar. Robert C. Martin lo precisa así: las peticiones de cambio de un módulo deben venir de un único actor, es decir, de una persona o un grupo con una misma función de negocio.
   - Usar cuando: Una clase mezcla código que cambia por peticiones de áreas distintas (cálculo, presentación, persistencia).
   - No usar cuando: Se trocea una clase en muchas diminutas sin que haya motivos de cambio distintos.
   - Referencia: <https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html>
+- **Principio de reutilización común** (CRP, Common Reuse Principle). *Concepto.* No obligar a quien usa un componente a depender de clases que no necesita. Las clases que se usan juntas van juntas; las demás, a otro componente. Es la segregación de interfaces aplicada a componentes.
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
 - **Principio de segregación de interfaces** (ISP, segregación de interfaces). *Concepto.* Ningún cliente debe verse obligado a depender de métodos que no usa. Es preferible tener varias interfaces pequeñas y específicas a una grande y general.
   - Referencia: <https://en.wikipedia.org/wiki/Interface_segregation_principle>
 - **Principio de sustitución de Liskov** (LSP, sustitución de Liskov). *Concepto.* Los objetos de un subtipo deben poder usarse donde se espera el tipo base sin que el programa deje de ser correcto. Barbara Liskov lo presentó en 1987 y lo formalizó con Jeannette Wing en 1994.
@@ -934,6 +1213,10 @@ Total: 587 términos.
   - Referencia: <https://man7.org/linux/man-pages/man5/proc.5.html>
 - **Productor idempotente** (enable.idempotence). *Técnica.* Opción del productor de Kafka (activada por defecto) que asegura que los reintentos no escriben copias duplicadas de un mensaje en el registro.
   - Referencia: <https://kafka.apache.org/41/configuration/producer-configs/>
+- **Programación funcional** (estilo funcional, enfoque funcional, functional programming). *Concepto.* Forma de programar que construye el programa combinando funciones que reciben datos y devuelven datos nuevos, sin cambiar nada fuera de ellas. Puede ser un paradigma completo (Haskell, Clojure) o un estilo que se aplica donde compensa en un lenguaje multiparadigma (Java, TypeScript, Python).
+  - Usar cuando: En la lógica de negocio, los cálculos y las transformaciones de datos, que ganan en facilidad de prueba y de razonamiento.
+  - No usar cuando: Para forzar todo el programa a no tener efectos; la entrada y salida, la base de datos y la interfaz se dejan en una capa imperativa en el borde (núcleo funcional, cáscara imperativa).
+  - Referencia: <https://docs.python.org/3/howto/functional.html>
 - **Prompt MCP**. *Concepto.* Plantilla que expone un servidor MCP y que el usuario elige de forma explícita.
   - Referencia: <https://modelcontextprotocol.io/specification/2026-07-28/server/prompts>
 - **promptfoo**. *Técnica.* Herramienta abierta (MIT) para evaluar prompts y aplicaciones con LLM, con un modo de red teaming que genera ataques adaptados.
@@ -946,12 +1229,18 @@ Total: 587 términos.
   - Referencia: <https://protobuf.dev/programming-guides/proto3/>
 - **Protocolo** (typing.Protocol, Protocol). *Concepto.* Tipo de Python que define una interfaz estructural: cualquier clase con los métodos indicados lo cumple, sin necesidad de heredar de él. Lo comprueban los verificadores de tipos estáticos.
   - Referencia: <https://docs.python.org/3/library/typing.html#typing.Protocol>
+- **Proveedor** (proveedores, provider, providers). *Concepto.* Complemento de Terraform u OpenTofu que traduce los recursos de HCL a llamadas a la API de una plataforma (Docker, una nube, GitHub…). Se declara en required\_providers con su origen y su versión, y lo descarga init.
+  - Referencia: <https://developer.hashicorp.com/terraform/language/providers>
 - **Proxy**. *Técnica.* Patrón estructural que coloca un sustituto con la misma interfaz delante de un objeto para controlar el acceso a él (carga perezosa, permisos, llamadas remotas, caché).
   - Referencia: <https://refactoring.guru/design-patterns/proxy>
 - **Proxy de Spring** (SpringCGLIB). *Concepto.* Objeto que Spring pone delante de un bean para añadir comportamiento (transacciones, seguridad, caché) a las llamadas que recibe desde fuera.
   - Referencia: <https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html>
 - **Proyección** (proyecciones, modelo de lectura). *Concepto.* Vista de lectura construida a partir de los eventos o de los cambios, optimizada para unas consultas concretas.
   - Referencia: <https://martinfowler.com/bliki/CQRS.html>
+- **Prueba basada en propiedades** (pruebas basadas en propiedades, property-based testing). *Técnica.* Prueba que enuncia una propiedad que debe cumplirse para cualquier entrada válida (la suma de las partes es el total) y deja que una herramienta genere muchas entradas para intentar refutarla. Hypothesis (Python), fast-check (TypeScript) y jqwik (Java).
+  - Usar cuando: En funciones puras con propiedades claras: conversiones de ida y vuelta, invariantes, comparación con una implementación sencilla.
+  - No usar cuando: Si no hay una propiedad general que comprobar; entonces, pruebas con ejemplos concretos.
+  - Referencia: <https://hypothesis.readthedocs.io/en/latest/>
 - **Prueba de caracterización** (pruebas de caracterización, golden master). *Técnica.* Prueba que graba lo que hace hoy el código, sea correcto o no, y avisa si cambia. Protege una refactorización de código heredado; no dice si el comportamiento es el deseado.
   - Usar cuando: Antes de refactorizar código sin pruebas cuyo comportamiento exacto no está documentado.
   - No usar cuando: Como prueba definitiva; cuando se entienden las reglas, se sustituye por pruebas que las nombren.
@@ -976,6 +1265,10 @@ Total: 587 términos.
   - Referencia: <https://alistair.cockburn.us/hexagonal-architecture/>
 - **Puerto de salida** (puertos de salida, puerto secundario, driven port). *Concepto.* Puerto por el que la aplicación pide algo al exterior (guardar datos, notificar, consultar otro servicio). Lo define la aplicación y lo implementa un adaptador de salida.
   - Referencia: <https://alistair.cockburn.us/hexagonal-architecture/>
+- **Pulumi**. *Técnica.* Herramienta de infraestructura como código (Apache 2.0) en la que la infraestructura se escribe con lenguajes de programación generales (TypeScript, Python, Go, .NET, Java) o con YAML, y que también guarda un estado.
+  - Usar cuando: El equipo prefiere escribir la infraestructura con su lenguaje habitual, con funciones, clases y pruebas unitarias.
+  - No usar cuando: Quieres un lenguaje limitado que obligue a configuraciones simples y que lean igual personas sin perfil de desarrollo; ahí encaja mejor Terraform u OpenTofu.
+  - Referencia: <https://www.pulumi.com/docs/iac/concepts/>
 - **Push forzado con concesión** (force-with-lease, force-if-includes). *Técnica.* Push forzado que solo sustituye la rama remota si sigue donde la viste por última vez (--force-with-lease). Con --force-if-includes, además exige que tu rama incluya lo que trajiste con fetch.
   - Usar cuando: Tienes que publicar una rama reescrita con rebase.
   - Referencia: <https://git-scm.com/docs/git-push>
@@ -1017,6 +1310,11 @@ Total: 587 términos.
   - Referencia: <https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html>
 - **Reciprocal Rank Fusion** (RRF). *Técnica.* Método para combinar varias listas de resultados según la posición de cada elemento en ellas, que premia lo que sale arriba en todas. Se usa para fusionar la búsqueda vectorial y la de palabras.
   - Referencia: <https://github.com/elara-labs/code-context-engine>
+- **Recursión** (recursiva, recursivo, recursivas, recursion). *Técnica.* Técnica en la que una función se llama a sí misma con un problema más pequeño hasta llegar a un caso base. Cada llamada ocupa un marco en la pila hasta que termina.
+  - No usar cuando: Para recorrer secuencias largas en Java, TypeScript o Python, que no eliminan las llamadas de cola; ahí, un bucle, reduce o un stream.
+  - Referencia: <https://gvanrossum.github.io/neopythonic/tail-recursion-elimination.html>
+- **Recursión de cola** (llamada de cola, llamadas de cola, tail call, tail recursion). *Concepto.* Recursión en la que la llamada recursiva es lo último que hace la función, de modo que no queda trabajo pendiente. Un compilador puede convertirla en un bucle (Kotlin con tailrec, Scala); la JVM, CPython y V8 no lo hacen.
+  - Referencia: <https://kotlinlang.org/docs/functions.html>
 - **Recurso** (recursos). *Concepto.* Cualquier cosa con identidad propia que una API expone con una URI, como un producto, un pedido o la colección de pedidos de un cliente. Los métodos HTTP actúan sobre él.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9110.html#section-3.1>
 - **Recurso MCP**. *Concepto.* Dato identificado por una URI que expone un servidor MCP y que la aplicación decide incluir como contexto.
@@ -1025,6 +1323,12 @@ Total: 587 términos.
   - Referencia: <https://www.promptfoo.dev/docs/red-team/quickstart/>
 - **Redis** (Valkey). *Técnica.* Almacén de estructuras de datos en memoria (cadenas, listas, conjuntos, hashes, conjuntos ordenados…) con operaciones atómicas, muy usado como caché. Valkey es una bifurcación comunitaria.
   - Referencia: <https://redis.io/docs/latest/develop/data-types/>
+- **Reducción de contraejemplos** (shrinking, contraejemplo mínimo). *Técnica.* Fase de las pruebas basadas en propiedades que, tras encontrar una entrada que falla, busca otra más sencilla que también falle, para que el error se entienda.
+  - Referencia: <https://hypothesis.readthedocs.io/en/latest/>
+- **reduce** (reducción, reducir). *Técnica.* Operación de orden superior que combina todos los elementos en un único valor con una función de dos argumentos (acumulado y elemento) y, normalmente, un valor inicial. Es un plegado por la izquierda.
+  - Usar cuando: Para sumas, máximos o agrupaciones cuando no hay una función ya hecha; antes, mirar si sum, max, Collectors o groupingBy lo resuelven.
+  - No usar cuando: Para construir colecciones copiándolas en cada paso, que es cuadrático; ahí, map, filter o un bucle con una colección local.
+  - Referencia: <https://docs.python.org/3/library/functools.html>
 - **Refactorización** (refactorizar, refactorizaciones, refactoring). *Técnica.* Cambio en la estructura interna del software para hacerlo más fácil de entender y más barato de modificar sin cambiar su comportamiento observable. Se hace en pasos pequeños, cada uno con las pruebas en verde.
   - Usar cuando: Antes o después de un cambio en código que se va a seguir tocando, y siempre con pruebas que comprueben el comportamiento.
   - No usar cuando: A la vez que se corrige un fallo o se añade una función; son cambios distintos y van en pasos distintos.
@@ -1043,10 +1347,14 @@ Total: 587 términos.
   - Referencia: <https://docs.docker.com/learn/content/what-is-a-container/>
 - **Registro DNS** (registros DNS, registro A, registro CNAME). *Concepto.* Cada dato asociado a un nombre, con su tipo y su TTL. A (IPv4), AAAA (IPv6), CNAME (alias de otro nombre), MX (correo), TXT (texto), NS (servidores autoritativos).
   - Referencia: <https://www.rfc-editor.org/rfc/rfc1035.html#section-3.2.2>
+- **Regla de aplicación** (reglas de aplicación, reglas específicas de la aplicación). *Concepto.* Regla que solo tiene sentido porque el proceso está automatizado, por ejemplo qué datos pide la pantalla, en qué orden se comprueban y qué se devuelve. Vive en los casos de uso.
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
 - **Regla de dependencia** (dependency rule). *Concepto.* Las dependencias del código fuente solo pueden apuntar hacia dentro, hacia las políticas de más alto nivel; nada interior conoce lo exterior.
   - Referencia: <https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html>
 - **Regla de dependencias**. *Concepto.* Las dependencias del código solo apuntan hacia dentro, de la infraestructura a la aplicación y de la aplicación al dominio. Nada de dentro conoce a nada de fuera.
   - Referencia: <https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html>
+- **Regla de negocio crítica** (reglas de negocio críticas, regla de la empresa, reglas de la empresa). *Concepto.* Regla que hace ganar o ahorrar dinero al negocio y que existiría aunque no hubiera software, por ejemplo calcular la multa por devolver tarde un libro. Vive en las entidades.
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
 - **Regla del campamento** (camp site rule). *Técnica.* Dejar el código un poco mejor de como se encontró cada vez que se trabaja en él. Es la pauta detrás de la refactorización oportunista. Si todo el equipo lo hace, la base de código mejora a diario sin proyectos de limpieza aparte.
   - Referencia: <https://martinfowler.com/bliki/OpportunisticRefactoring.html>
 - **Regla ESR** (igualdad, orden, rango). *Técnica.* Guía de MongoDB para ordenar los campos de un índice compuesto: primero los de igualdad, luego los de ordenación y por último los de rango.
@@ -1075,10 +1383,18 @@ Total: 587 términos.
   - Referencia: <https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm>
 - **Restricción** (restricciones, CHECK, NOT NULL, UNIQUE). *Concepto.* Regla que la base de datos hace cumplir a los datos (NOT NULL, UNIQUE, CHECK, claves primarias y foráneas). Rechaza cualquier escritura que la incumpla, venga de donde venga.
   - Referencia: <https://www.postgresql.org/docs/current/ddl-constraints.html>
+- **Result** (Resultado, Either, errores como valores). *Técnica.* Tipo suma con dos casos: éxito con un valor (Ok) o fallo con un motivo (Fallo, Err). El error forma parte del tipo de retorno, y map y flatMap encadenan pasos que se detienen en el primer fallo.
+  - Usar cuando: Para errores esperados que quien llama debe tratar (validaciones, conversiones), sobre todo si hay que encadenar pasos.
+  - No usar cuando: Para fallos inesperados o que se tratan lejos (base de datos caída, error de programación); ahí, excepciones.
+  - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html>
 - **Retención** (retention, log.retention.hours). *Concepto.* Tiempo (o tamaño) durante el que Kafka conserva los eventos de un tema, se hayan consumido o no. Por defecto, 168 horas (7 días).
   - Referencia: <https://kafka.apache.org/41/configuration/broker-configs/>
 - **Revert** (git revert). *Técnica.* Crea un commit nuevo que deshace los cambios de otro. No reescribe la historia, así que es seguro en ramas compartidas.
   - Referencia: <https://git-scm.com/docs/git-revert>
+- **Revisión de código** (revisiones de código, code review). *Técnica.* Lectura de un cambio por otra persona antes de integrarlo. Busca errores y, sobre todo, mantiene la salud del código y reparte el conocimiento. Un cambio se aprueba si mejora claramente la salud del código, aunque no sea perfecto.
+  - Usar cuando: En cada cambio pequeño, después de que la integración continua haya comprobado el formato, las reglas y las pruebas.
+  - No usar cuando: Para discutir formato o estilo que puede comprobar una herramienta; automatízalo antes.
+  - Referencia: <https://google.github.io/eng-practices/review/reviewer/standard.html>
 - **RFC 9700** (BCP 240, Best Current Practice for OAuth 2.0 Security). *Concepto.* Buenas prácticas actuales de seguridad de OAuth 2.0 (enero de 2025): PKCE obligatorio para clientes públicos, no usar el flujo implícito y prohibir el de contraseña del propietario, entre otras.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9700>
 - **Rol de aplicación** (roles de aplicación, app roles, app role). *Concepto.* Rol definido en el registro de una aplicación o API, que se asigna a usuarios, grupos o entidades de servicio. Entra ID lo incluye en el claim roles del token.
@@ -1102,6 +1418,8 @@ Total: 587 términos.
   - Referencia: <https://microservices.io/patterns/data/saga.html>
 - **Sal** (salt). *Concepto.* Valor aleatorio distinto para cada contraseña que se mezcla antes de calcular el hash. Hace que dos contraseñas iguales den hashes distintos e inutiliza las tablas precalculadas.
   - Referencia: <https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html>
+- **Salida** (salidas, output, outputs). *Concepto.* Valor que una configuración o un módulo expone (bloque output), para mostrarlo tras apply o para que lo use otro módulo.
+  - Referencia: <https://developer.hashicorp.com/terraform/language/values/outputs>
 - **Salida de la VM** (VM exit). *Concepto.* Momento en el que el procesador deja de ejecutar al invitado y devuelve el control al hipervisor para que atienda algo.
   - Referencia: <https://docs.kernel.org/virt/kvm/api.html>
 - **Saludo en tres pasos** (three-way handshake, SYN, SYN-ACK, ACK). *Concepto.* Intercambio SYN, SYN-ACK y ACK con el que se abre una conexión TCP. Cuesta un viaje de ida y vuelta antes de poder enviar datos.
@@ -1115,10 +1433,14 @@ Total: 587 términos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc6749>
 - **Scope /.default** (.default). *Concepto.* Scope especial que pide todos los permisos ya configurados para un recurso. En el flujo de credenciales de cliente es obligatorio, por ejemplo, `https://graph.microsoft.com/.default`.
   - Referencia: <https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow>
+- **Screaming Architecture** (arquitectura que grita). *Concepto.* Idea de Martin (2011) de que la estructura de primer nivel de un proyecto debe decir de qué trata el sistema (préstamos, socios, catálogo) y no con qué framework está hecho.
+  - Referencia: <https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html>
 - **seccomp**. *Técnica.* Filtro del núcleo Linux que limita las llamadas al sistema de un proceso según su número y sus argumentos.
   - Referencia: <https://docs.kernel.org/userspace-api/seccomp_filter.html>
 - **Secret**. *Concepto.* Objeto para datos confidenciales (contraseñas, tokens). Sus valores van en base64, que es una codificación, no un cifrado; por defecto se guardan sin cifrar en etcd.
   - Referencia: <https://kubernetes.io/docs/concepts/configuration/secret/>
+- **Secuencia principal** (main sequence). *Concepto.* Recta que une los puntos (A = 1, I = 0) y (A = 0, I = 1) en el gráfico de abstracción frente a inestabilidad. Los componentes sobre ella son tan abstractos como estables.
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
 - **SELECT … FOR UPDATE** (FOR UPDATE). *Técnica.* Lectura que bloquea las filas leídas hasta el final de la transacción, de modo que otras que quieran modificarlas o bloquearlas esperan.
   - Referencia: <https://www.postgresql.org/docs/current/sql-select.html>
 - **Selectividad**. *Métrica.* Proporción de filas que cumple una condición. Una condición muy selectiva (pocas filas) suele aprovechar un índice; una poco selectiva suele resolverse más rápido recorriendo la tabla.
@@ -1127,6 +1449,8 @@ Total: 587 términos.
   - Referencia: <https://man7.org/linux/man-pages/man7/signal.7.html>
 - **Señales doradas** (golden signals, cuatro señales doradas). *Métrica.* Las cuatro métricas que el libro de SRE de Google recomienda vigilar en un servicio de cara al usuario: latencia, tráfico, errores y saturación.
   - Referencia: <https://sre.google/sre-book/monitoring-distributed-systems/>
+- **Sentinel**. *Técnica.* Lenguaje de políticas de HashiCorp que se usa en sus productos comerciales, como HCP Terraform. En este tema solo se menciona.
+  - Referencia: <https://developer.hashicorp.com/sentinel>
 - **Sentry**. *Concepto.* Componente de gVisor que implementa la interfaz del sistema para la aplicación y hace pocas llamadas al anfitrión.
   - Referencia: <https://gvisor.dev/docs/architecture_guide/security/>
 - **Serena**. *Técnica.* Conjunto de herramientas MCP que da a los agentes búsqueda y edición a nivel de símbolo apoyándose en servidores de lenguaje (más de 40 lenguajes). SolidLSP tiene licencia MIT y el resto, GPL-3.0 o posterior.
@@ -1137,6 +1461,8 @@ Total: 587 términos.
   - Referencia: <https://kubernetes.io/docs/concepts/services-networking/service/>
 - **Servicio de dominio** (domain service). *Técnica.* Operación del dominio que no pertenece de forma natural a ninguna entidad ni objeto valor, como calcular un precio que depende de varios agregados.
   - Referencia: <https://www.domainlanguage.com/ddd/reference/>
+- **Servidor copo de nieve** (snowflake server, copo de nieve, copos de nieve). *Concepto.* Servidor configurado a mano durante años, único e imposible de reproducir, porque nadie sabe exactamente qué tiene ni podría volver a montarlo igual. Es el problema que la infraestructura como código quiere evitar.
+  - Referencia: <https://martinfowler.com/bliki/SnowflakeServer.html>
 - **Servidor de autorización** (authorization server, proveedor de identidad, IdP). *Concepto.* Servidor que autentica al usuario, obtiene su consentimiento y emite los tokens. Keycloak y Microsoft Entra ID son ejemplos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc6749>
 - **Servidor de lenguaje** (servidores de lenguaje, language server). *Técnica.* Proceso que analiza el código de un lenguaje y responde a preguntas sobre sus símbolos (definiciones, referencias, implementaciones, errores). Es lo que usa un editor para «ir a la definición».
@@ -1196,6 +1522,8 @@ Total: 587 términos.
 - **Strategy** (estrategia). *Técnica.* Patrón de comportamiento que encapsula una familia de algoritmos intercambiables tras una interfaz común, para elegir uno en tiempo de ejecución.
   - Usar cuando: Hay varias formas de hacer lo mismo (calcular un precio, ordenar) que se eligen según el caso.
   - Referencia: <https://refactoring.guru/design-patterns/strategy>
+- **Stream** (Streams, Java Streams). *Técnica.* Secuencia de elementos de java.util.stream con operaciones intermedias perezosas (filter, map) y una operación terminal (toList, reduce, findFirst) que dispara el cálculo. Se consume una sola vez.
+  - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html>
 - **Stream gatherers** (Gatherers, gather). *Concepto.* Operaciones intermedias personalizadas para streams (JEP 485, Java 24), con gatherers predefinidos como windowFixed.
   - Referencia: <https://openjdk.org/jeps/485>
 - **Streamable HTTP**. *Concepto.* Transporte de MCP con un único punto de acceso HTTP que recibe cada mensaje como una petición POST y responde con JSON o con un flujo de eventos.
@@ -1221,6 +1549,9 @@ Total: 587 términos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9293.html>
 - **TDD** (desarrollo guiado por pruebas, Test-Driven Development, rojo, verde, refactorizar). *Técnica.* Técnica desarrollada por Kent Beck a finales de los noventa: escribir una prueba que falla, el código mínimo para que pase y refactorizar, en ciclos cortos.
   - Referencia: <https://martinfowler.com/bliki/TestDrivenDevelopment.html>
+- **Tell, don't ask** (Tell Don't Ask, tell don't ask). *Concepto.* Pauta que propone decir a un objeto que haga una operación en lugar de pedirle sus datos para decidir fuera. Fowler la asocia a Andy Hunt y Dave Thomas y la ve como un paso para juntar datos y comportamiento.
+  - No usar cuando: Como excusa para eliminar todos los métodos de consulta; un objeto puede dar información sin dejar de serlo.
+  - Referencia: <https://martinfowler.com/bliki/TellDontAsk.html>
 - **Tema** (topic, topics, temas de Kafka). *Concepto.* Flujo de eventos con nombre en Kafka (por ejemplo, pedidos), dividido en particiones.
   - Referencia: <https://kafka.apache.org/41/getting-started/introduction/>
 - **Temperatura** (temperature, seed). *Concepto.* Parámetro que controla la aleatoriedad al elegir el siguiente token: baja da respuestas más previsibles; alta, más variadas.
@@ -1230,14 +1561,34 @@ Total: 587 términos.
   - Referencia: <https://refactoring.guru/design-patterns/template-method>
 - **Tenant** (tenants, inquilino, tenant ID). *Concepto.* Instancia dedicada de Entra ID de una organización, con sus usuarios, grupos y aplicaciones. Se identifica con un GUID (tenant ID) que aparece en el claim tid.
   - Referencia: <https://learn.microsoft.com/en-us/entra/identity-platform/single-and-multi-tenant-apps>
+- **Terraform**. *Técnica.* Herramienta de HashiCorp (empresa de IBM desde 2025) para crear y cambiar infraestructura de forma declarativa con el lenguaje HCL y proveedores para cientos de plataformas. Desde la versión 1.6.0 (2023) se distribuye con la licencia Business Source License 1.1, que no es de código abierto.
+  - Usar cuando: Quieres el producto de HashiCorp con su ecosistema comercial (HCP Terraform) o tu organización ya lo usa y su licencia no le afecta.
+  - No usar cuando: Necesitas una licencia de código abierto o vas a ofrecer un producto que compita con los de HashiCorp; en ese caso usa OpenTofu, compatible con el mismo lenguaje.
+  - Referencia: <https://developer.hashicorp.com/terraform/language>
+- **terraform test** (tofu test, .tftest.hcl). *Técnica.* Marco de pruebas incluido en Terraform (desde la 1.6) y en OpenTofu. Las pruebas se escriben en ficheros .tftest.hcl con bloques run que hacen plan o apply y comprueban condiciones con assert; admiten proveedores simulados.
+  - Referencia: <https://developer.hashicorp.com/terraform/language/tests>
 - **Testcontainers**. *Técnica.* Bibliotecas (Java, Python, Go, .NET y otras) que arrancan contenedores Docker desechables desde las pruebas, para probar contra bases de datos o servicios reales.
   - Referencia: <https://testcontainers.com/>
+- **TFLint**. *Técnica.* Linter de código abierto (MPL 2.0) para Terraform que detecta errores y malas prácticas que validate no ve, como variables sin usar o falta de required\_version, y que admite reglas por plataforma con plugins.
+  - Referencia: <https://github.com/terraform-linters/tflint>
 - **Tiempo de espera** (timeout). *Técnica.* Límite de lo que se espera una respuesta antes de abandonar; sin él, un servicio lento bloquea a quienes lo llaman.
   - Referencia: <https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/>
 - **TIME\_WAIT**. *Concepto.* Estado en el que queda durante un tiempo el extremo que cierra primero una conexión TCP, para que los paquetes retrasados de esa conexión no se confundan con los de una nueva.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9293.html#section-3.6>
 - **Tipado estructural** (structural typing). *Concepto.* Dos tipos son compatibles si tienen la misma forma (las mismas propiedades), sin importar su nombre ni si se declararon relacionados.
   - Referencia: <https://www.typescriptlang.org/docs/handbook/type-compatibility.html>
+- **Tipo de datos algebraico** (tipos de datos algebraicos, tipos algebraicos, tipo algebraico, algebraic data type, ADT). *Concepto.* Tipo construido combinando otros con dos operaciones: el producto (un valor tiene a la vez varios campos, como un record) y la suma (un valor es uno de varios casos, como una interfaz sellada o una unión discriminada).
+  - Usar cuando: Para modelar datos con un conjunto cerrado de casos, cada uno con sus datos, y dejar que el compilador compruebe que se tratan todos.
+  - No usar cuando: Si los casos los añaden otros equipos o extensiones; entonces, una interfaz abierta con polimorfismo.
+  - Referencia: <https://openjdk.org/jeps/409>
+- **Tipo producto** (tipos producto, product type). *Concepto.* Tipo cuyos valores tienen a la vez varios componentes: un record, una dataclass, una tupla o un objeto de TypeScript. El número de valores posibles es el producto de los de sus componentes.
+  - Referencia: <https://openjdk.org/jeps/395>
+- **Tipo Result**. *Técnica.* Tipo de retorno con dos variantes, Ok con el valor y Err con el error, que obliga a quien llama a tratar los dos casos. Es el tipo estándar de Rust para errores esperados y recuperables. Python no lo trae, pero se puede escribir con dos dataclass y match.
+  - Usar cuando: Para errores esperados que forman parte del dominio, sobre todo si hay que acumular varios antes de responder.
+  - No usar cuando: Para errores inesperados que se tratan lejos, como una base de datos caída; ahí encaja una excepción.
+  - Referencia: <https://doc.rust-lang.org/std/result/>
+- **Tipo suma** (tipos suma, sum type, unión etiquetada). *Concepto.* Tipo cuyos valores son uno de varios casos cerrados: una interfaz sellada de Java, una unión discriminada de TypeScript o una unión de clases en Python. El número de valores posibles es la suma de los de cada caso.
+  - Referencia: <https://openjdk.org/jeps/409>
 - **Tipo unión** (union type, uniones). *Concepto.* Tipo que admite uno de varios tipos, como string | number.
   - Referencia: <https://www.typescriptlang.org/docs/handbook/2/everyday-types.html>
 - **Tipos utilitarios** (utility types, Partial, Pick, Omit, Record, Readonly). *Técnica.* Tipos incluidos en TypeScript que derivan uno nuevo de otro: Partial, Pick, Omit, Record, Readonly…
@@ -1260,6 +1611,8 @@ Total: 587 términos.
   - Referencia: <https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html>
 - **Transferencia de estado en el evento** (event-carried state transfer). *Técnica.* Patrón en el que el evento lleva los datos que cambiaron, para que los receptores mantengan su propia copia sin consultar al emisor.
   - Referencia: <https://martinfowler.com/articles/201701-event-driven.html>
+- **Transparencia referencial** (referencialmente transparente, referential transparency). *Concepto.* Propiedad de una expresión que se puede sustituir por su valor sin cambiar el comportamiento del programa. Las llamadas a funciones puras la cumplen; por eso se pueden extraer a variables, reordenar o cachear sin riesgo.
+  - Referencia: <https://www.cse.chalmers.se/~rjmh/Papers/whyfp.html>
 - **Transporte stdio** (stdio). *Concepto.* Transporte de MCP en el que el cliente arranca el servidor como subproceso y se comunican por la entrada y la salida estándar, con un mensaje por línea.
   - Usar cuando: El servidor es una herramienta local.
   - No usar cuando: Varios clientes deben compartir el servidor.
@@ -1270,16 +1623,18 @@ Total: 587 términos.
   - Referencia: <https://opentelemetry.io/docs/concepts/signals/traces/>
 - **Tree-sitter**. *Técnica.* Generador de analizadores sintácticos incrementales que convierte el código de muchos lenguajes en su árbol sintáctico. Lo usan las herramientas del tema para comprimir, trocear o construir grafos de código.
   - Referencia: <https://tree-sitter.github.io/tree-sitter/>
+- **Trivy**. *Técnica.* Escáner de seguridad de código abierto (Apache 2.0) de Aqua Security que busca vulnerabilidades, secretos y configuraciones inseguras; con trivy config analiza Terraform. Ha absorbido a tfsec.
+  - Referencia: <https://trivy.dev/>
 - **Troceado por árbol sintáctico** (troceado). *Técnica.* División del código en fragmentos que coinciden con unidades del lenguaje (funciones, clases, módulos) a partir de su árbol sintáctico, para que cada fragmento tenga sentido por sí mismo.
   - Referencia: <https://github.com/zilliztech/claude-context>
+- **try-with-resources**. *Técnica.* Forma del try de Java (desde Java SE 7) que declara recursos y los cierra al terminar, haya excepción o no. Admite cualquier objeto que implemente AutoCloseable.
+  - Referencia: <https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html>
 - **tsc** (compilador de TypeScript). *Técnica.* Compilador y comprobador de tipos de TypeScript. Desde TypeScript 7 es una versión nativa escrita en Go, unas diez veces más rápida.
   - Referencia: <https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/>
 - **tsconfig.json** (strict, noUncheckedIndexedAccess). *Técnica.* Fichero de configuración del compilador de TypeScript: módulos, rigor de la comprobación y ficheros incluidos.
   - Referencia: <https://www.typescriptlang.org/tsconfig/>
 - **TTL** (caducidad, EXPIRE). *Concepto.* Tiempo de vida de una clave; al cumplirse, la clave se elimina sola.
   - Referencia: <https://redis.io/docs/latest/commands/expire/>
-- **Tubería** (pipe, tuberías). *Técnica.* Une la salida estándar de un comando con la entrada del siguiente (cmd1 | cmd2). El código de la tubería es el del último comando, salvo con set -o pipefail.
-  - Referencia: <https://tiswww.case.edu/php/chet/bash/bashref.html#Pipelines>
 - **Tubería de agregación** ($lookup, aggregation pipeline). *Técnica.* Secuencia de etapas de MongoDB ($match, $group, $sort…) que transforma documentos; la etapa $lookup une documentos de otra colección, similar a un join.
   - Referencia: <https://www.mongodb.com/docs/manual/aggregation/>
 - **TypeScript**. *Concepto.* Lenguaje que añade tipos estáticos a JavaScript. Los tipos se comprueban al compilar y se borran: lo que se ejecuta es JavaScript.
@@ -1314,10 +1669,14 @@ Total: 587 términos.
   - Referencia: <https://openjdk.org/jeps/506>
 - **var**. *Concepto.* Inferencia de tipo para variables locales (JEP 286, Java 10): el compilador deduce el tipo a partir del valor inicial.
   - Referencia: <https://openjdk.org/jeps/286>
+- **Variable de entrada** (variables de entrada, input variable). *Concepto.* Parámetro de una configuración o de un módulo (bloque variable), con tipo, descripción, valor por defecto opcional y reglas de validación. Se da con -var, con ficheros .tfvars o con variables de entorno TF\_VAR\_nombre.
+  - Referencia: <https://developer.hashicorp.com/terraform/language/values/variables>
 - **Variables atómicas** (AtomicLong, LongAdder, atómicos). *Técnica.* Clases de java.util.concurrent.atomic que hacen operaciones como incrementar en un solo paso indivisible, sin cerrojos. LongAdder reparte el contador para escalar con mucha contención.
   - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html>
 - **Ventana de contexto** (context window, contexto). *Concepto.* Número máximo de tokens (instrucciones, conversación, documentos y respuesta) que el modelo puede tener en cuenta a la vez.
   - Referencia: <https://huggingface.co/Qwen/Qwen3-1.7B>
+- **View model** (view models, modelo de vista, modelos de vista). *Concepto.* Estructura de datos que prepara el presentador para la vista, con valores ya formateados como texto. La vista solo lo copia en la pantalla o en el JSON, sin decidir nada.
+  - Referencia: <https://martinfowler.com/bliki/HumbleObject.html>
 - **virtio**. *Concepto.* Estándar de dispositivos para máquinas virtuales. El invitado sabe que es una VM y se comunica mediante memoria compartida.
   - Referencia: <https://docs.kernel.org/driver-api/virtio/virtio.html>
 - **Visibilidad** (volatile). *Concepto.* Garantía de que lo que escribe un hilo lo ve otro. Sin una relación «ocurre antes» (volatile, synchronized, un cerrojo), un hilo puede no ver nunca el cambio.
@@ -1340,6 +1699,10 @@ Total: 587 términos.
   - Usar cuando: Complementos o funciones pequeñas con permisos finos.
   - No usar cuando: Binarios de Linux que no puedes recompilar: usa gVisor o una microVM.
   - Referencia: <https://webassembly.org/docs/security/>
+- **Workspace** (workspaces, espacio de trabajo). *Concepto.* Instancia con nombre del estado de una misma configuración y un mismo backend. Permite tener varias copias (default, pro…) sin duplicar el directorio, pero todas comparten código, backend y credenciales.
+  - Usar cuando: Copias temporales o de prueba de la misma infraestructura, por ejemplo una por rama.
+  - No usar cuando: Entornos que necesitan credenciales, permisos o diferencias propias, como desarrollo y producción; usa un directorio (un módulo raíz) por entorno que llame a los mismos módulos.
+  - Referencia: <https://developer.hashicorp.com/terraform/cli/workspaces>
 - **Write concern** (read concern, w majority). *Concepto.* Nivel de confirmación que se pide a una escritura en MongoDB (por ejemplo, w majority: confirmada por la mayoría de miembros). El read concern fija qué datos puede ver una lectura.
   - Referencia: <https://www.mongodb.com/docs/manual/reference/write-concern/>
 - **Write skew** (sesgo de escritura, anomalía de serialización). *Concepto.* Dos transacciones leen datos que se solapan, cada una decide según lo leído y escriben filas distintas, de modo que juntas incumplen una regla que cada una respetaba por separado.
@@ -1363,3 +1726,7 @@ Total: 587 términos.
 
 - **Zod** (z.infer, safeParse). *Técnica.* Biblioteca de validación en ejecución para TypeScript: un esquema valida datos externos y de él se deduce el tipo estático con z.infer.
   - Referencia: <https://zod.dev/basics>
+- **Zona de dolor** (Zone of Pain). *Concepto.* Región cercana a (A = 0, I = 0), con componentes concretos y estables. Muchos dependen de ellos y no se pueden extender sin cambiarlos. Solo duele si el componente es volátil; una biblioteca concreta que casi nunca cambia puede vivir ahí sin problema.
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
+- **Zona de inutilidad** (Zone of Uselessness). *Concepto.* Región cercana a (A = 1, I = 1), con componentes muy abstractos de los que nadie depende. Suelen ser interfaces o clases abstractas que se quedaron sin usar.
+  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>

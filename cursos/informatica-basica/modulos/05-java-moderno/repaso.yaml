@@ -217,6 +217,36 @@
     c: No hay setters y los accesores no llevan el prefijo get.
     d: Un record es una clase del lenguaje, no tiene relación con la base de datos.
   referencia: https://openjdk.org/jeps/395
+- id: R05-040
+  dominio: 2
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué imprime este código?
+  codigo:
+    lenguaje: java
+    fuente: |
+      var diez = new Importe(1000, "EUR");
+      System.out.println(diez.sumar(diez));
+      System.out.println(diez.equals(new Importe(1000, "EUR")));
+  opciones:
+  - id: a
+    texto: Importe[centimos=2000, moneda=EUR] y true
+  - id: b
+    texto: 2000 y true
+  - id: c
+    texto: Importe@1b6d3586 y false
+  - id: d
+    texto: Importe[centimos=2000, moneda=EUR] y false
+  correctas:
+  - a
+  explicacion: El toString generado muestra los componentes, y equals compara por valor. Es la salida de la ejecución con
+    JDK 25.
+  distractores:
+    b: toString muestra el record completo, no solo un número.
+    c: Sería el toString y el equals por identidad de una clase normal.
+    d: Los records se comparan por sus componentes.
+  referencia: https://openjdk.org/jeps/395
 - id: R05-009
   dominio: 2
   tarea: '2.1'

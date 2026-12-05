@@ -1,0 +1,456 @@
+- id: programacion-funcional
+  termino: Programación funcional
+  alias:
+  - estilo funcional
+  - enfoque funcional
+  - functional programming
+  categoria: concepto
+  definicion: Forma de programar que construye el programa combinando funciones que reciben datos y devuelven datos nuevos,
+    sin cambiar nada fuera de ellas. Puede ser un paradigma completo (Haskell, Clojure) o un estilo que se aplica donde compensa
+    en un lenguaje multiparadigma (Java, TypeScript, Python).
+  usar_cuando: En la lógica de negocio, los cálculos y las transformaciones de datos, que ganan en facilidad de prueba y de
+    razonamiento.
+  no_usar_cuando: Para forzar todo el programa a no tener efectos; la entrada y salida, la base de datos y la interfaz se
+    dejan en una capa imperativa en el borde (núcleo funcional, cáscara imperativa).
+  referencia: https://docs.python.org/3/howto/functional.html
+- id: funcion-pura
+  termino: Función pura
+  alias:
+  - funciones puras
+  - pure function
+  - purely functional
+  categoria: concepto
+  definicion: Función que, con los mismos argumentos, devuelve siempre el mismo resultado y no tiene efectos secundarios.
+    Solo depende de sus argumentos y no cambia nada visible desde fuera.
+  usar_cuando: Para cálculos, reglas de negocio y validaciones; si necesita la fecha o un dato externo, se le pasa como argumento.
+  no_usar_cuando: Para la entrada y salida en sí (leer ficheros, guardar, enviar); eso va en código con efectos, concentrado
+    en el borde del programa.
+  referencia: https://docs.python.org/3/howto/functional.html
+- id: efecto-secundario
+  termino: Efecto secundario
+  alias:
+  - efectos secundarios
+  - efectos
+  - side effect
+  - side effects
+  categoria: concepto
+  definicion: Cambio observable fuera de una función (modificar una variable global o un argumento, escribir en disco, en
+    la red o en la consola) o lectura de algo que puede cambiar sin que la función lo controle (el reloj, un número aleatorio,
+    una base de datos).
+  referencia: https://docs.python.org/3/howto/functional.html
+- id: transparencia-referencial
+  termino: Transparencia referencial
+  alias:
+  - referencialmente transparente
+  - referential transparency
+  categoria: concepto
+  definicion: Propiedad de una expresión que se puede sustituir por su valor sin cambiar el comportamiento del programa. Las
+    llamadas a funciones puras la cumplen; por eso se pueden extraer a variables, reordenar o cachear sin riesgo.
+  referencia: https://www.cse.chalmers.se/~rjmh/Papers/whyfp.html
+- id: funcion-de-primera-clase
+  termino: Función de primera clase
+  alias:
+  - funciones de primera clase
+  - funciones como valores
+  - first-class function
+  categoria: concepto
+  definicion: 'Función que el lenguaje trata como un valor más: se guarda en una variable, se pasa como argumento y se devuelve
+    como resultado. Java lo consigue con lambdas que implementan interfaces funcionales.'
+  referencia: https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html
+- id: interfaz-funcional
+  termino: Interfaz funcional
+  alias:
+  - interfaces funcionales
+  - functional interface
+  categoria: concepto
+  definicion: En Java, interfaz con un solo método abstracto (Function, Predicate, Supplier, Consumer, BiFunction). Una lambda
+    o una referencia a método se convierte en una instancia suya, y se invoca con ese método (apply, test, get, accept).
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/package-summary.html
+- id: lambda
+  termino: Lambda
+  alias:
+  - lambdas
+  - función flecha
+  - funciones flecha
+  - arrow function
+  categoria: concepto
+  definicion: 'Función anónima escrita como expresión: x -> x + 1 en Java, (x) => x + 1 en TypeScript, lambda x: x + 1 en
+    Python. En Python solo admite una expresión; para algo más largo se usa def.'
+  referencia: https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html
+- id: funcion-de-orden-superior
+  termino: Función de orden superior
+  alias:
+  - funciones de orden superior
+  - higher-order function
+  - higher-order functions
+  categoria: concepto
+  definicion: Función que recibe otras funciones como argumento o devuelve una función. map, filter, reduce, sorted con key
+    o Function.andThen son ejemplos.
+  usar_cuando: Para separar el recorrido (genérico) de lo que se hace con cada elemento (específico) y para fabricar funciones
+    configuradas.
+  no_usar_cuando: Si la cadena de funciones anidadas se entiende peor que un bucle con nombres claros; entonces, un bucle
+    o funciones con nombre.
+  referencia: https://docs.python.org/3/library/functools.html
+- id: inmutabilidad
+  termino: Inmutabilidad
+  alias:
+  - inmutable
+  - inmutables
+  - immutability
+  categoria: concepto
+  definicion: Propiedad de un dato que no puede cambiar después de crearse. Para «modificarlo» se crea otro valor con el cambio.
+    En Java, TypeScript y Python hay que pedirla (record con List.copyOf, readonly, frozen=True, tuplas).
+  usar_cuando: En objetos valor, mensajes, configuración y cualquier dato compartido entre funciones o hilos.
+  no_usar_cuando: En bucles calientes que construyen colecciones grandes elemento a elemento; ahí se usa una colección mutable
+    local y se devuelve al final (o una estructura persistente).
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html
+- id: inmutabilidad-superficial
+  termino: Inmutabilidad superficial
+  alias:
+  - superficial
+  - shallow immutability
+  - shallowly immutable
+  categoria: concepto
+  definicion: 'Inmutabilidad que solo protege el primer nivel: los campos no se reasignan, pero los objetos a los que apuntan
+    pueden cambiar. Les pasa a los records de Java, a las dataclasses congeladas, a las tuplas, a readonly, a as const y a
+    Object.freeze.'
+  referencia: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze
+- id: aliasing
+  termino: Aliasing
+  alias:
+  - alias compartido
+  - referencia compartida
+  categoria: concepto
+  definicion: Situación en la que dos variables apuntan al mismo objeto mutable, de modo que un cambio hecho a través de una
+    se ve en la otra. Es la fuente de muchos errores que la inmutabilidad evita.
+  referencia: https://docs.python.org/3/library/copy.html
+- id: copia-defensiva
+  termino: Copia defensiva
+  alias:
+  - copias defensivas
+  - defensive copy
+  categoria: tecnica
+  definicion: Copiar una colección mutable al recibirla (o al devolverla) para que quien la pasó no pueda cambiar el objeto
+    después. En un record de Java se hace en el constructor compacto con List.copyOf.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html
+- id: estructura-persistente
+  termino: Estructura de datos persistente
+  alias:
+  - estructuras persistentes
+  - estructura persistente
+  - estructuras de datos persistentes
+  - persistent data structure
+  categoria: concepto
+  definicion: Colección inmutable cuyas operaciones de «modificación» devuelven una versión nueva y conservan la anterior,
+    reutilizando la parte que no cambia (compartición estructural). Inserción y acceso en tiempo logarítmico en lugar de copiar
+    todo.
+  usar_cuando: Si se crean muchas versiones de una colección grande y hay que conservar las anteriores (deshacer, historial,
+    estado compartido).
+  no_usar_cuando: Para colecciones pequeñas o que se construyen una vez; ahí basta con List.of, tuplas o arrays con readonly.
+  referencia: https://pyrsistent.readthedocs.io/en/latest/intro.html
+- id: comparticion-estructural
+  termino: Compartición estructural
+  alias:
+  - structural sharing
+  categoria: tecnica
+  definicion: 'Técnica de las estructuras persistentes: la versión nueva apunta a las partes de la anterior que no han cambiado,
+    en lugar de copiarlas. Solo es segura porque esas partes son inmutables.'
+  referencia: https://pyrsistent.readthedocs.io/en/latest/intro.html
+- id: closure
+  termino: Closure
+  alias:
+  - closures
+  - clausura
+  - clausuras
+  - cierre léxico
+  categoria: concepto
+  definicion: Función que recuerda las variables del ámbito donde se creó y puede usarlas después, cuando ese ámbito ya ha
+    terminado. Permite fabricar funciones configuradas (con_descuento(20)) y guardar estado privado.
+  usar_cuando: Para crear funciones a partir de parámetros (fábricas de funciones) y para callbacks que necesitan datos del
+    contexto.
+  no_usar_cuando: Para estado mutable compartido difícil de seguir; si el estado crece, una clase o un objeto con nombre se
+    entiende mejor.
+  referencia: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures
+- id: efectivamente-final
+  termino: Efectivamente final
+  alias:
+  - efectivamente finales
+  - effectively final
+  categoria: concepto
+  definicion: En Java, variable local que no se reasigna después de inicializarse, aunque no lleve final. Una lambda solo
+    puede usar variables locales que sean final o efectivamente finales.
+  referencia: https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html
+- id: aplicacion-parcial
+  termino: Aplicación parcial
+  alias:
+  - aplicar parcialmente
+  - partial application
+  categoria: tecnica
+  definicion: Fijar algunos argumentos de una función y obtener otra función que espera el resto. En Python, functools.partial(precio_final,
+    iva=21).
+  usar_cuando: Para adaptar una función general a un caso concreto que se usa muchas veces o para pasarla a map o sorted.
+  no_usar_cuando: Si una función con nombre propio (def precio_con_iva_general) se lee mejor; entonces, esa función.
+  referencia: https://docs.python.org/3/library/functools.html
+- id: currying
+  termino: Currying
+  alias:
+  - currificar
+  - currificada
+  - currificación
+  categoria: tecnica
+  definicion: 'Transformar una función de varios argumentos en una cadena de funciones de un argumento: f(a, b) pasa a ser
+    f(a)(b). Facilita la aplicación parcial. Toma el nombre del lógico Haskell Curry.'
+  usar_cuando: En TypeScript, para fabricar funciones configuradas con flechas encadenadas.
+  no_usar_cuando: En Java, donde Function<A, Function<B, C>> se lee mal; una BiFunction o un método con dos parámetros es
+    más claro.
+  referencia: https://www.typescriptlang.org/docs/handbook/2/functions.html
+- id: composicion
+  termino: Composición de funciones
+  alias:
+  - composición
+  - componer
+  - function composition
+  categoria: tecnica
+  definicion: Crear una función nueva encadenando otras, de modo que la salida de una es la entrada de la siguiente. En Java,
+    f.andThen(g) aplica f y luego g, y f.compose(g) aplica g y luego f.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html
+- id: pipeline
+  termino: Pipeline
+  alias:
+  - pipelines
+  - tubería
+  categoria: tecnica
+  definicion: 'Cadena de transformaciones aplicadas a una colección o a un valor, una detrás de otra: filter, luego map, luego
+    reduce. En Java con Streams, en TypeScript con los métodos de los arrays y en Python con comprensiones y generadores.'
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html
+- id: map
+  termino: map
+  alias:
+  - mapear
+  categoria: tecnica
+  definicion: Operación de orden superior que aplica una función a cada elemento y devuelve una colección (o un stream o un
+    iterador) con los resultados, del mismo tamaño que la original.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html
+- id: filter
+  termino: filter
+  alias:
+  - filtrar
+  categoria: tecnica
+  definicion: Operación de orden superior que se queda con los elementos que cumplen un predicado (una función que devuelve
+    verdadero o falso).
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html
+- id: reduce
+  termino: reduce
+  alias:
+  - reducción
+  - reducir
+  categoria: tecnica
+  definicion: Operación de orden superior que combina todos los elementos en un único valor con una función de dos argumentos
+    (acumulado y elemento) y, normalmente, un valor inicial. Es un plegado por la izquierda.
+  usar_cuando: Para sumas, máximos o agrupaciones cuando no hay una función ya hecha; antes, mirar si sum, max, Collectors
+    o groupingBy lo resuelven.
+  no_usar_cuando: Para construir colecciones copiándolas en cada paso, que es cuadrático; ahí, map, filter o un bucle con
+    una colección local.
+  referencia: https://docs.python.org/3/library/functools.html
+- id: plegado
+  termino: Plegado
+  alias:
+  - plegados
+  - fold
+  - foldLeft
+  - foldRight
+  categoria: concepto
+  definicion: 'Recorrido que reduce una secuencia a un valor combinando elementos con un acumulador. Por la izquierda agrupa
+    ((0: 1): 2): 3; por la derecha, 1: (2: (3: 0)). Con una operación asociativa, como la suma, dan lo mismo.'
+  referencia: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce
+- id: tipo-algebraico
+  termino: Tipo de datos algebraico
+  alias:
+  - tipos de datos algebraicos
+  - tipos algebraicos
+  - tipo algebraico
+  - algebraic data type
+  - ADT
+  categoria: concepto
+  definicion: 'Tipo construido combinando otros con dos operaciones: el producto (un valor tiene a la vez varios campos, como
+    un record) y la suma (un valor es uno de varios casos, como una interfaz sellada o una unión discriminada).'
+  usar_cuando: Para modelar datos con un conjunto cerrado de casos, cada uno con sus datos, y dejar que el compilador compruebe
+    que se tratan todos.
+  no_usar_cuando: Si los casos los añaden otros equipos o extensiones; entonces, una interfaz abierta con polimorfismo.
+  referencia: https://openjdk.org/jeps/409
+- id: tipo-producto
+  termino: Tipo producto
+  alias:
+  - tipos producto
+  - product type
+  categoria: concepto
+  definicion: 'Tipo cuyos valores tienen a la vez varios componentes: un record, una dataclass, una tupla o un objeto de TypeScript.
+    El número de valores posibles es el producto de los de sus componentes.'
+  referencia: https://openjdk.org/jeps/395
+- id: tipo-suma
+  termino: Tipo suma
+  alias:
+  - tipos suma
+  - sum type
+  - unión etiquetada
+  categoria: concepto
+  definicion: 'Tipo cuyos valores son uno de varios casos cerrados: una interfaz sellada de Java, una unión discriminada de
+    TypeScript o una unión de clases en Python. El número de valores posibles es la suma de los de cada caso.'
+  referencia: https://openjdk.org/jeps/409
+- id: exhaustividad
+  termino: Comprobación de exhaustividad
+  alias:
+  - exhaustividad
+  - exhaustivo
+  - exhaustiveness checking
+  categoria: tecnica
+  definicion: Comprobación del compilador o del verificador de tipos de que un switch o un match trata todos los casos de
+    un tipo suma. Java la hace con tipos sellados, TypeScript con never y mypy con assert_never.
+  referencia: https://mypy.readthedocs.io/en/stable/literal_types.html#exhaustiveness-checking
+- id: optional
+  termino: Optional
+  alias:
+  - Maybe
+  - Option
+  categoria: concepto
+  definicion: Tipo que representa un valor que puede faltar. En Java, Optional<T> con map, flatMap, filter y orElse; en TypeScript
+    y Python se usa la unión con undefined o None. La documentación de Java lo recomienda sobre todo como tipo de retorno.
+  usar_cuando: Como tipo de retorno de una búsqueda que puede no encontrar nada.
+  no_usar_cuando: En Java, como campo, parámetro o elemento de colección; ahí, un campo que puede ser null tratado dentro
+    de la clase, una sobrecarga sin el parámetro o una colección vacía.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html
+- id: result
+  termino: Result
+  alias:
+  - Resultado
+  - Either
+  - errores como valores
+  categoria: tecnica
+  definicion: 'Tipo suma con dos casos: éxito con un valor (Ok) o fallo con un motivo (Fallo, Err). El error forma parte del
+    tipo de retorno, y map y flatMap encadenan pasos que se detienen en el primer fallo.'
+  usar_cuando: Para errores esperados que quien llama debe tratar (validaciones, conversiones), sobre todo si hay que encadenar
+    pasos.
+  no_usar_cuando: Para fallos inesperados o que se tratan lejos (base de datos caída, error de programación); ahí, excepciones.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html
+- id: flatmap
+  termino: flatMap
+  categoria: tecnica
+  definicion: 'Variante de map para funciones que ya devuelven un contenedor (Optional, Result, Stream): aplica la función
+    y aplana el resultado, en lugar de dejar un Optional dentro de otro.'
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html
+- id: recursion
+  termino: Recursión
+  alias:
+  - recursiva
+  - recursivo
+  - recursivas
+  - recursion
+  categoria: tecnica
+  definicion: Técnica en la que una función se llama a sí misma con un problema más pequeño hasta llegar a un caso base. Cada
+    llamada ocupa un marco en la pila hasta que termina.
+  no_usar_cuando: Para recorrer secuencias largas en Java, TypeScript o Python, que no eliminan las llamadas de cola; ahí,
+    un bucle, reduce o un stream.
+  referencia: https://gvanrossum.github.io/neopythonic/tail-recursion-elimination.html
+- id: recursion-de-cola
+  termino: Recursión de cola
+  alias:
+  - llamada de cola
+  - llamadas de cola
+  - tail call
+  - tail recursion
+  categoria: concepto
+  definicion: Recursión en la que la llamada recursiva es lo último que hace la función, de modo que no queda trabajo pendiente.
+    Un compilador puede convertirla en un bucle (Kotlin con tailrec, Scala); la JVM, CPython y V8 no lo hacen.
+  referencia: https://kotlinlang.org/docs/functions.html
+- id: desbordamiento-de-pila
+  termino: Desbordamiento de pila
+  alias:
+  - stack overflow
+  - StackOverflowError
+  - RecursionError
+  categoria: concepto
+  definicion: Error que se produce cuando la pila de llamadas supera su tamaño máximo, normalmente por una recursión demasiado
+    profunda. En Java es StackOverflowError, en Python RecursionError y en Node RangeError.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/StackOverflowError.html
+- id: evaluacion-perezosa
+  termino: Evaluación perezosa
+  alias:
+  - perezosa
+  - perezoso
+  - pereza
+  - lazy evaluation
+  categoria: concepto
+  definicion: Estrategia que calcula un valor solo cuando se necesita y solo hasta donde se necesita. Los streams de Java,
+    los generadores de Python y los iteradores de JavaScript son perezosos; permiten trabajar con secuencias infinitas.
+  usar_cuando: Con secuencias grandes o infinitas, o cuando se necesita solo el principio (findFirst, islice, take).
+  no_usar_cuando: Si hay que recorrer los datos varias veces; entonces, materializar una lista, porque un stream o un generador
+    se consume una sola vez.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html
+- id: stream
+  termino: Stream
+  alias:
+  - Streams
+  - Java Streams
+  categoria: tecnica
+  definicion: Secuencia de elementos de java.util.stream con operaciones intermedias perezosas (filter, map) y una operación
+    terminal (toList, reduce, findFirst) que dispara el cálculo. Se consume una sola vez.
+  referencia: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html
+- id: generador
+  termino: Generador
+  alias:
+  - generadores
+  - generator
+  - función generadora
+  categoria: tecnica
+  definicion: Función que produce sus valores de uno en uno con yield y se suspende entre ellos (def con yield en Python,
+    function* en JavaScript). Devuelve un iterador perezoso que se consume una sola vez.
+  referencia: https://peps.python.org/pep-0255/
+- id: nucleo-funcional
+  termino: Núcleo funcional, cáscara imperativa
+  alias:
+  - núcleo funcional
+  - cáscara imperativa
+  - functional core, imperative shell
+  categoria: tecnica
+  definicion: Diseño que pone las decisiones en funciones puras sobre datos inmutables (el núcleo) y deja la entrada y salida,
+    el reloj y la base de datos en una capa fina sin lógica (la cáscara). Lo popularizó Gary Bernhardt en 2012.
+  usar_cuando: En cualquier aplicación con lógica de negocio que merezca pruebas unitarias rápidas y sin dobles.
+  no_usar_cuando: En scripts pequeños que solo mueven datos de un sitio a otro sin decisiones; separar capas no aporta.
+  referencia: https://www.destroyallsoftware.com/screencasts/catalog/functional-core-imperative-shell
+- id: prueba-basada-en-propiedades
+  termino: Prueba basada en propiedades
+  alias:
+  - pruebas basadas en propiedades
+  - property-based testing
+  categoria: tecnica
+  definicion: Prueba que enuncia una propiedad que debe cumplirse para cualquier entrada válida (la suma de las partes es
+    el total) y deja que una herramienta genere muchas entradas para intentar refutarla. Hypothesis (Python), fast-check (TypeScript)
+    y jqwik (Java).
+  usar_cuando: 'En funciones puras con propiedades claras: conversiones de ida y vuelta, invariantes, comparación con una
+    implementación sencilla.'
+  no_usar_cuando: Si no hay una propiedad general que comprobar; entonces, pruebas con ejemplos concretos.
+  referencia: https://hypothesis.readthedocs.io/en/latest/
+- id: hypothesis
+  termino: Hypothesis
+  categoria: tecnica
+  definicion: Biblioteca de Python para pruebas basadas en propiedades. Con @given y estrategias (st.integers, st.lists) genera
+    entradas, 100 por defecto, y si una falla busca un ejemplo mínimo que la reproduzca.
+  referencia: https://hypothesis.readthedocs.io/en/latest/
+- id: reduccion-de-contraejemplos
+  termino: Reducción de contraejemplos
+  alias:
+  - shrinking
+  - contraejemplo mínimo
+  categoria: tecnica
+  definicion: Fase de las pruebas basadas en propiedades que, tras encontrar una entrada que falla, busca otra más sencilla
+    que también falle, para que el error se entienda.
+  referencia: https://hypothesis.readthedocs.io/en/latest/
+- id: memoizacion
+  termino: Memoización
+  alias:
+  - memoizar
+  - memoization
+  categoria: tecnica
+  definicion: Guardar el resultado de una función para cada combinación de argumentos y devolverlo sin recalcular la próxima
+    vez. Solo es correcta con funciones puras. En Python, functools.cache.
+  referencia: https://docs.python.org/3/library/functools.html
