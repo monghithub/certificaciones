@@ -69,7 +69,7 @@ La guía de estudio resume así la propuesta de Google: es una empresa centrada 
 
 **Ejemplo.** Una cadena de tiendas analiza en la nube las ventas de todo el país, pero ejecuta en el borde, dentro de cada cámara, el modelo que cuenta clientes, porque necesita respuesta inmediata aunque falle la conexión. **Trampa:** las TPU no son «GPU de Google»: son chips diseñados específicamente para el aprendizaje automático.
 
-> 🔎 **Investiga tú:** la página de [AI Hypercomputer](https://cloud.google.com/ai-hypercomputer) no se pudo consultar el 4 de diciembre de 2026 y la definición de arriba procede de la versión anterior de este curso. Comprueba en la web de Google Cloud cómo describe hoy AI Hypercomputer y qué tipos de TPU ofrece.
+> **Fuente vigente (consultada el 6 de diciembre de 2026).** La [documentación de AI Hypercomputer](https://docs.cloud.google.com/ai-hypercomputer/docs/overview) lo define como un sistema de supercomputación integrado y optimizado para las cargas de IA y aprendizaje automático, que reúne tres capas: infraestructura optimizada (aceleradores, es decir, GPU de NVIDIA y TPU de Google, además de red y almacenamiento), software abierto (versiones optimizadas de PyTorch, JAX y TensorFlow, y plataformas de orquestación) y opciones de consumo flexibles (por ejemplo, reservas o máquinas virtuales de corta duración). En abril de 2026 Google [anunció](https://cloud.google.com/blog/products/compute/ai-infrastructure-at-next26) la octava generación de TPU, con dos variantes: **TPU 8t**, para el entrenamiento, y **TPU 8i**, para la inferencia y el aprendizaje por refuerzo, que según el anuncio «estarán disponibles pronto» para los clientes de Google Cloud.
 
 #### Control de los datos
 
@@ -97,7 +97,7 @@ La **aplicación Gemini** es el asistente conversacional de Google. Los **Gems**
 
 **Ejemplo de negocio.** Un equipo de ventas crea un Gem «Revisor de propuestas» con las instrucciones de estilo de la empresa; cada comercial pega su borrador y recibe la revisión con el mismo criterio. **Trampa:** un Gem no se conecta por sí solo a los sistemas de la empresa; para buscar en ellos está Gemini Enterprise.
 
-> 🔎 **Investiga tú:** la guía del examen cita «Gemini Advanced», pero el 4 de diciembre de 2026 no se pudo confirmar en una fuente oficial de Google Cloud si ese nombre sigue vigente o lo han sustituido otros planes. Busca en la ayuda de Gemini qué planes existen hoy y qué incluyen.
+> **Nombre vigente (consultado el 6 de diciembre de 2026).** La guía del examen y la guía de estudio usan el nombre «Gemini Advanced», pero la [página de planes de Gemini](https://gemini.google/subscriptions/) ya no lo menciona: los planes de pago que ofrece hoy son Google AI Plus, Google AI Pro y Google AI Ultra, y la página no dice cuál corresponde al antiguo Gemini Advanced. Para el examen, reconoce el nombre como la versión de pago de la aplicación Gemini, con más funciones que la gratuita; para contratar, consulta los planes actuales.
 
 #### Gemini Enterprise
 
@@ -107,7 +107,7 @@ La guía del examen cita la **API de Gemini Notebook**, la **búsqueda multimoda
 
 **Ejemplo de negocio.** Un empleado pregunta «¿cuál es la política de teletrabajo para el equipo de Lisboa?» y recibe la respuesta de SharePoint y de Confluence, sin ver documentos para los que no tiene permiso. **Trampa:** confundirlo con Agent Search: Gemini Enterprise es para los empleados y los datos internos; Agent Search, para la web o la aplicación de cara al cliente.
 
-> 🔎 **Investiga tú:** el 4 de diciembre de 2026 no se pudo abrir la documentación de la API de Gemini Notebook. Busca en la documentación de Gemini Enterprise qué permite hacer esa API (por ejemplo, crear cuadernos o añadir fuentes desde otra aplicación).
+La [API de los cuadernos](https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-notebooks) (en versión preliminar, *Preview*, consultada el 6 de diciembre de 2026) permite gestionarlos desde otra aplicación: crearlos, consultarlos, listar los vistos recientemente, borrarlos y compartirlos con otros usuarios. **Ejemplo:** la intranet de una consultora crea un cuaderno por cada proyecto nuevo y lo comparte con su equipo sin que nadie tenga que hacerlo a mano.
 
 #### Gemini para Google Workspace
 

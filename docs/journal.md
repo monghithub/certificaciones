@@ -1066,3 +1066,14 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Qué se hizo:** la ampliación del tema de patrones (rama `temas/patrones-gof-completo` de la biblioteca, del 2026-11-22) no se había fusionado nunca. Se integra en la biblioteca (PR aparte, rama `temas/patrones-gof`) y se reimporta aquí: el módulo 02 pasa a tener los 23 patrones y 87 preguntas de repaso. La misma rama traía las gráficas de crecimiento (`curva:<id>`) de la lección de complejidad, así que se portan a la consola (`curso/curvas.py`, regla de imagen en `app/content.py`, estilos y validación).
 - **Decisiones:** se copia el módulo de gráficas de la biblioteca tal cual, para que las dos consolas dibujen lo mismo; las variables de color coinciden. Los ids del banco de repaso se conservan (46 antiguos, 41 nuevos).
 - **Comprobado:** validadores, cobertura, glosario, 1595 tests, Mermaid (32 diagramas) y markdownlint; en Chromium, los 23 patrones con su apartado, los 29 diagramas de clases dibujados y las 6 gráficas de la lección de complejidad, sin errores de JavaScript.
+
+### 2026-12-07 · Investigación: guías vigentes y recuadros «Investiga tú»
+
+- **Qué se pidió:** «¿puedes hacer alguna investigación de algo que merezca la pena?» y, tras ver el resultado, «si son cambios verificados y coherentes hazlos».
+- **Qué se investigó:** si las guías oficiales habían cambiado desde su transcripción y cuáles de los 21 recuadros «Investiga tú» se pueden resolver ya. Las cuatro guías siguen igual: AIF-C01 1.2 y CLF-C02 1.3 son las últimas de sus páginas de revisiones, los objetivos de AI-901 coinciden literalmente y el PDF de Generative AI Leader tiene los mismos pesos y objetivos. De los recuadros, 15 son ejercicios a propósito o cifras que cambian con cada versión y se dejan.
+- **Qué se hizo:** rama `google-genai-leader/investigacion-2026-12`. Se resuelven cinco recuadros y se acota uno (detalle en `CHANGELOG.md`). Model Armor entra en el módulo 04 con su fila, su trampa y su entrada en el glosario, y la pregunta D2-032 se sustituye.
+- **Decisiones:**
+  - De las TPU 8t y 8i se dice solo lo que dice el anuncio: que «estarán disponibles pronto».
+  - No se afirma qué plan sustituye a Gemini Advanced, porque la página de planes no lo dice.
+  - En la duración de `recognize_once_async` se da la cifra en la que coinciden la referencia del SDK y el inicio rápido, y se menciona la discrepancia de la guía práctica.
+- **Pendiente:** revisión del responsable, push y PR.
