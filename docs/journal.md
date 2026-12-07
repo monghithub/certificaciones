@@ -1066,3 +1066,9 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Qué se hizo:** la ampliación del tema de patrones (rama `temas/patrones-gof-completo` de la biblioteca, del 2026-11-22) no se había fusionado nunca. Se integra en la biblioteca (PR aparte, rama `temas/patrones-gof`) y se reimporta aquí: el módulo 02 pasa a tener los 23 patrones y 87 preguntas de repaso. La misma rama traía las gráficas de crecimiento (`curva:<id>`) de la lección de complejidad, así que se portan a la consola (`curso/curvas.py`, regla de imagen en `app/content.py`, estilos y validación).
 - **Decisiones:** se copia el módulo de gráficas de la biblioteca tal cual, para que las dos consolas dibujen lo mismo; las variables de color coinciden. Los ids del banco de repaso se conservan (46 antiguos, 41 nuevos).
 - **Comprobado:** validadores, cobertura, glosario, 1595 tests, Mermaid (32 diagramas) y markdownlint; en Chromium, los 23 patrones con su apartado, los 29 diagramas de clases dibujados y las 6 gráficas de la lección de complejidad, sin errores de JavaScript.
+
+### 2026-12-08 · El repo de trabajo de titan cambia de carpeta
+
+- **Qué se pidió:** «muévelo todo a aplicaciones/atlas/certificaciones incluyendo su inicializacion de claude.md y demas, su objetivo es mantener y verificar el curso. Cada vez que quiera levantar el agente será desde ese repo».
+- **Qué se hizo:** el clon de titan pasa de `~/Sistema` a `~/Sistema/aplicaciones/atlas/certificaciones`. La unidad `copias-curso.service` y la guía de despliegue apuntan a la ruta nueva.
+- **Decisión:** las rutas antiguas del journal y de los cambios archivados de OpenSpec no se tocan, porque cuentan lo que pasó en su momento.

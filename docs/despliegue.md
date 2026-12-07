@@ -152,7 +152,7 @@ En el servidor (`crontab -e`, como `deploy`):
 En titan (necesita el alias `atlas-deploy` de `~/.ssh/config` y una clave sin frase o un agente):
 
 ```bash
-cp ~/Sistema/ops/titan/copias-curso.{service,timer} ~/.config/systemd/user/
+cp ~/Sistema/aplicaciones/atlas/certificaciones/ops/titan/copias-curso.{service,timer} ~/.config/systemd/user/
 systemctl --user daemon-reload && systemctl --user enable --now copias-curso.timer
 journalctl --user -u copias-curso   # qué ha traído
 ```
