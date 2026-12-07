@@ -6,7 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ### Cambiado
 
-- **Copias en titan** (2026-12-08): `copias-curso.service` y `docs/despliegue.md` usan la ruta nueva del clon de trabajo, `~/Sistema/aplicaciones/atlas/certificaciones`.
+- **Copias en titan** (2026-12-08): `copias-curso.service` y `docs/despliegue.md` usan la ruta nueva del clon de trabajo, `~/Sistema/aplicaciones/atlas/certificaciones`, y las copias de producción se guardan en su carpeta `privado/copias/atlas`. `privado/` se ignora en git y en Docker.
 
 ### Añadido
 
