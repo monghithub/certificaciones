@@ -3,8 +3,8 @@
 # pase en el servidor puede eliminarlas.      ops/titan/traer-copias.sh [ANFITRION] [DIRECTORIO]
 set -euo pipefail
 umask 077
-ANFITRION=${1:-atlas-deploy} DESTINO=${2:-$HOME/copias/atlas}
 RAIZ=$(cd "$(dirname "$0")/../.." && pwd)
+ANFITRION=${1:-atlas-deploy} DESTINO=${2:-$RAIZ/privado/copias/atlas}  # privado/ no se versiona
 SSH=(-o BatchMode=yes -o ConnectTimeout=15)
 mkdir -p "$DESTINO"
 if ! lista=$(ssh -n "${SSH[@]}" "$ANFITRION" 'ls copias/curso'); then

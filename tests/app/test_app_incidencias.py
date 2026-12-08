@@ -97,7 +97,8 @@ def test_orden_de_terminal(app, monkeypatch, capsys):
     assert inc_mod.main(["listar", "--json"]) == 0
     [d] = json.loads(capsys.readouterr().out)
     assert d["texto"] == "Enlace roto" and d["usuario"] == "ana"
-    assert d["ficheros"] == ["cursos/aif-c01/modulos/03-modelos-fundacionales/README.md"] and d["biblioteca"] is None
+    assert d["ficheros"] == ["cursos/aif-c01/modulos/03-modelos-fundacionales/README.md"]
+    assert "biblioteca" not in d
     assert inc_mod.main(["tomar", "1"]) == 0 and "[En revisión]" in capsys.readouterr().out
     assert inc_mod.main(["resolver", "1", "--nota", "Arreglado"]) == 0
     assert inc_mod.main(["listar"]) == 0 and "No hay incidencias." in capsys.readouterr().out.splitlines()[-1]

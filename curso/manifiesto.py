@@ -20,6 +20,7 @@ class Manifiesto:
     idioma: str
     carpeta: Path
     proveedor: str | None = None
+    diagramas: str | None = None  # «editorial» o «emoji»; None: «emoji» si el curso tiene fuentes/, sin estilo si no
     fuentes_oficiales: tuple[str, ...] = ()  # hosts aceptados en `referencia` (vacío: cualquier https)
     dominios: dict[int, dict] = field(default_factory=dict)  # id -> {"nombre", "peso"}
     simulacro: str | None = None
@@ -86,7 +87,7 @@ def cargar_manifiesto(carpeta: Path, esquemas: Path | None = None) -> Manifiesto
     repaso = datos.get("repaso") or {}
     return Manifiesto(
         slug=datos["slug"], titulo=datos["titulo"], idioma=datos["idioma"], carpeta=carpeta,
-        proveedor=datos.get("proveedor"), fuentes_oficiales=tuple(datos.get("fuentes_oficiales") or ()),
+        proveedor=datos.get("proveedor"), diagramas=datos.get("diagramas"), fuentes_oficiales=tuple(datos.get("fuentes_oficiales") or ()),
         dominios={d["id"]: {"nombre": d["nombre"], "peso": d["peso"]} for d in datos["dominios"]},
         simulacro=datos.get("simulacro"), examen_preguntas=examen.get("preguntas"), examen_minutos=examen.get("minutos"),
         examen_tipos=tuple(examen.get("tipos") or ()), examen_distribucion=dict(examen.get("distribucion") or {}),

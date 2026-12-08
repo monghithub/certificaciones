@@ -19,7 +19,7 @@ el despliegue y el **estado de trabajo y cómo retomarlo**: léelo antes de empe
   ```bash
   python scripts/validar_preguntas.py && python scripts/comprobar_cobertura.py --preguntas \
     && python scripts/generar_glosario.py --comprobar && python -m pytest -q
-  node tests/e2e/validar-mermaid.mjs cursos/*/modulos/*/README.md
+  node tests/e2e/validar-mermaid.mjs cursos/*/modulos/*/README.md cursos/*/modulos/*/*/README.md
   npx --yes markdownlint-cli2@0.17.2
   ```
 

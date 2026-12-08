@@ -7,7 +7,6 @@ Con este repositorio y **una copia de la base de datos** se recupera la consola 
 | Qué | Dónde está | Si se pierde |
 |---|---|---|
 | Código, cursos y documentación | Este repositorio | Se clona de nuevo |
-| Fuente de «Informática Básica» | Repositorio privado `conocimiento` | El curso ya importado está aquí; solo hace falta para editarlo |
 | **Usuarios y avance** | Volumen de Docker, `/data/app.db` | **Solo se recupera de una copia** |
 | `.env` (claves y opciones) | Solo en la máquina | Se crea otro; las sesiones abiertas se cierran |
 | `libros.yaml` (material de terceros) | Solo en la instalación local | Se copia a mano; no se publica |
@@ -139,7 +138,7 @@ El token caduca al año o cuando lo revoques en tu cuenta de Claude: cámbialo e
 |---|---|---|
 | Servidor, `~/copias/curso` | Una al día; cron lo intenta cada hora y no repite si ya hay copia de hoy | La última de los 30 últimos días con copia y de los 12 últimos meses |
 | Servidor, `~/copias/curso/despliegues` | Antes de cada despliegue | Las 10 últimas |
-| titan, `~/copias/atlas` | Cuando titan está encendido, cada hora trae las copias diarias que le falten y las comprueba | Todas: titan nunca borra |
+| titan, `privado/copias/atlas` del clon de trabajo (no se versiona) | Cuando titan está encendido, cada hora trae las copias diarias que le falten y las comprueba | Todas: titan nunca borra |
 
 Si el servidor está apagado, no hay copia ese día; si titan está apagado, trae las que falten al encenderse. Titan **tira** de las copias: desde el servidor no se pueden borrar las suyas.
 
@@ -152,7 +151,7 @@ En el servidor (`crontab -e`, como `deploy`):
 En titan (necesita el alias `atlas-deploy` de `~/.ssh/config` y una clave sin frase o un agente):
 
 ```bash
-cp ~/Sistema/ops/titan/copias-curso.{service,timer} ~/.config/systemd/user/
+cp ~/Sistema/aplicaciones/atlas/certificaciones/ops/titan/copias-curso.{service,timer} ~/.config/systemd/user/
 systemctl --user daemon-reload && systemctl --user enable --now copias-curso.timer
 journalctl --user -u copias-curso   # qué ha traído
 ```
@@ -204,10 +203,10 @@ Si solo cambia el contenido de `cursos/`, basta con «Recargar contenido» en la
 
 ## Actualizar «Informática Básica»
 
-El curso se genera desde el repositorio `conocimiento`. Se edita allí y se importa:
+Se edita directamente en `cursos/informatica-basica/`, como los demás cursos (reglas en su `AGENTS.md`). Hasta el
+2026-12-08 se importaba de la biblioteca `conocimiento`, que está archivada. Tras cambiar un glosario:
 
 ```bash
-python scripts/importar_conocimiento.py /ruta/a/conocimiento/temas
 python scripts/generar_glosario.py
 ```
 

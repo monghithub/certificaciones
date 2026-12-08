@@ -1,0 +1,195 @@
+- id: componente
+  termino: Componente
+  alias:
+  - componentes
+  - component
+  categoria: concepto
+  definicion: Función de JavaScript que recibe props y devuelve la interfaz que se debe ver, escrita en JSX. Su nombre empieza
+    por mayúscula y debe ser pura durante el renderizado.
+  usar_cuando: Para cada trozo de interfaz con sentido propio que se repite o que conviene probar por separado.
+  no_usar_cuando: Para trocear por trocear; un componente de tres líneas que solo se usa una vez puede seguir dentro del padre.
+  referencia: https://react.dev/learn/your-first-component
+- id: jsx
+  termino: JSX
+  alias:
+  - TSX
+  categoria: concepto
+  definicion: Extensión de sintaxis que permite escribir marcado parecido a HTML dentro de JavaScript. El compilador lo convierte
+    en llamadas a funciones; TypeScript lo comprueba en los ficheros .tsx con la opción jsx.
+  referencia: https://react.dev/learn/writing-markup-with-jsx
+- id: props
+  termino: Props
+  alias:
+  - prop
+  categoria: concepto
+  definicion: Argumentos que un componente recibe de su padre, como un único objeto. Son de solo lectura; en TypeScript se
+    describen con un type o una interface.
+  referencia: https://react.dev/learn/passing-props-to-a-component
+- id: reconciliacion
+  termino: Reconciliación
+  alias:
+  - reconciliation
+  - reconcilia
+  categoria: concepto
+  definicion: Proceso con el que React compara el árbol que devuelve un nuevo renderizado con el anterior para decidir qué
+    cambiar en el DOM. Identifica cada componente por su tipo, su posición y su key, y conserva su estado mientras esos datos
+    no cambien.
+  referencia: https://react.dev/learn/preserving-and-resetting-state
+- id: key
+  termino: key
+  alias:
+  - keys
+  categoria: concepto
+  definicion: Atributo especial que identifica a cada elemento de una lista entre renderizados. Debe ser estable y único entre
+    hermanos; el índice del array deja de identificar al elemento si la lista se reordena.
+  usar_cuando: En cada elemento generado con map, con un id que venga de los datos.
+  no_usar_cuando: El índice como key solo es aceptable si la lista no se reordena, no se filtra y sus elementos no tienen
+    estado.
+  referencia: https://react.dev/learn/rendering-lists
+- id: hook
+  termino: Hook
+  alias:
+  - hooks
+  categoria: concepto
+  definicion: Función de React cuyo nombre empieza por use (useState, useEffect, useContext…) que da a un componente acceso
+    a estado y otras funciones de React. Solo se llama en el nivel superior de un componente o de otro hook, nunca dentro
+    de condiciones o bucles.
+  referencia: https://react.dev/reference/rules/rules-of-hooks
+- id: efecto
+  termino: Efecto
+  alias:
+  - efectos
+  - useEffect
+  categoria: concepto
+  definicion: Código que se ejecuta después de pintar para sincronizar el componente con un sistema externo (una conexión,
+    una suscripción, una petición). Se declara con useEffect, lleva una lista de dependencias y puede devolver una función
+    de limpieza.
+  usar_cuando: Para sincronizarse con algo fuera de React mientras el componente está en pantalla.
+  no_usar_cuando: Para calcular datos a partir de props o estado, o para reaccionar a un evento del usuario; eso va en el
+    renderizado o en el manejador.
+  referencia: https://react.dev/learn/synchronizing-with-effects
+- id: strict-mode
+  termino: StrictMode
+  alias:
+  - modo estricto
+  - Strict Mode
+  categoria: tecnica
+  definicion: Componente que activa comprobaciones solo en desarrollo. Renderiza dos veces cada componente y monta, desmonta
+    y vuelve a montar sus efectos para que afloren los renderizados impuros y las limpiezas que faltan. En producción no hace
+    nada.
+  referencia: https://react.dev/reference/react/StrictMode
+- id: estado-derivado
+  termino: Estado derivado
+  alias:
+  - valor derivado
+  - valores derivados
+  categoria: tecnica
+  definicion: Dato que se calcula durante el renderizado a partir de props o estado en lugar de guardarse en otro useState.
+    Evita que dos copias del mismo dato se desincronicen.
+  usar_cuando: Cuando un valor se puede calcular con lo que ya hay (un total, una lista filtrada, un nombre completo).
+  no_usar_cuando: Si el cálculo es caro de verdad, se calcula igual pero se memoriza con useMemo.
+  referencia: https://react.dev/learn/choosing-the-state-structure
+- id: condicion-de-carrera
+  termino: Condición de carrera
+  alias:
+  - condiciones de carrera
+  - race condition
+  categoria: concepto
+  definicion: Fallo que depende del orden en que terminan operaciones concurrentes. En una búsqueda, la respuesta de una consulta
+    antigua llega después de la de la nueva y sobrescribe el resultado.
+  referencia: https://react.dev/learn/you-might-not-need-an-effect
+- id: abort-controller
+  termino: AbortController
+  alias:
+  - AbortSignal
+  categoria: tecnica
+  definicion: API estándar del navegador para cancelar operaciones asíncronas. Su signal se pasa a fetch; al llamar a abort(),
+    la petición se cancela y la promesa se rechaza con un AbortError.
+  referencia: https://developer.mozilla.org/en-US/docs/Web/API/AbortController
+- id: tanstack-query
+  termino: TanStack Query
+  alias:
+  - React Query
+  - useQuery
+  categoria: tecnica
+  definicion: Biblioteca que gestiona el estado del servidor en el cliente. Guarda en caché las respuestas por queryKey, comparte
+    una sola petición entre componentes, reintenta, revalida y cancela con un AbortSignal.
+  usar_cuando: Cuando varias pantallas leen los mismos datos remotos o hace falta caché, reintentos o revalidación.
+  no_usar_cuando: Para una sola petición sin caché en una página pequeña, donde un efecto con cancelación basta.
+  referencia: https://tanstack.com/query/latest/docs/framework/react/overview
+- id: contexto
+  termino: Contexto
+  alias:
+  - context
+  - useContext
+  - createContext
+  categoria: concepto
+  definicion: Mecanismo para que un componente pase un valor a todo su subárbol sin ir de prop en prop. Cuando el valor del
+    proveedor cambia, se vuelven a renderizar todos los componentes que lo leen.
+  usar_cuando: Para datos que leen muchos componentes a distintas profundidades, como el tema, el idioma o el usuario actual.
+  no_usar_cuando: Para evitar pasar dos o tres props, o para estado que cambia muy a menudo y solo usan unos pocos.
+  referencia: https://react.dev/learn/passing-data-deeply-with-context
+- id: hook-propio
+  termino: Hook propio
+  alias:
+  - hooks propios
+  - custom hook
+  categoria: tecnica
+  definicion: Función que empieza por use y llama a otros hooks para reutilizar lógica con estado entre componentes. Cada
+    componente que la usa tiene su propio estado; se comparte la lógica, no los datos.
+  referencia: https://react.dev/learn/reusing-logic-with-custom-hooks
+- id: memo
+  termino: memo
+  alias:
+  - React.memo
+  - memoización
+  categoria: tecnica
+  definicion: Envoltorio que evita volver a renderizar un componente si sus props no han cambiado según Object.is. Junto con
+    useMemo y useCallback, mantiene estables los objetos y funciones que recibe.
+  usar_cuando: Cuando una medición muestra que un componente caro se renderiza a menudo con las mismas props.
+  no_usar_cuando: Por defecto en todos los componentes; si alguna prop es un objeto o una función nueva en cada render, no
+    evita nada.
+  referencia: https://react.dev/reference/react/memo
+- id: react-compiler
+  termino: React Compiler
+  alias:
+  - compilador de React
+  categoria: tecnica
+  definicion: Compilador que memoriza automáticamente componentes y valores en tiempo de compilación, sin escribir memo, useMemo
+    ni useCallback. La versión 1.0 es estable desde octubre de 2025.
+  referencia: https://react.dev/learn/react-compiler
+- id: testing-library
+  termino: Testing Library
+  alias:
+  - React Testing Library
+  - user-event
+  categoria: tecnica
+  definicion: Familia de bibliotecas para probar interfaces como las usa una persona, buscando elementos por su rol y su nombre
+    accesible en lugar de por clases o detalles internos. user-event simula la interacción completa del teclado y el ratón.
+  referencia: https://testing-library.com/docs/guiding-principles
+- id: nombre-accesible
+  termino: Nombre accesible
+  alias:
+  - nombres accesibles
+  - etiqueta accesible
+  - accessible name
+  categoria: concepto
+  definicion: Texto con el que las tecnologías de apoyo anuncian un elemento. Sale del contenido, de un label asociado o de
+    aria-label. Un botón con solo un icono no tiene nombre si no se le da.
+  referencia: https://developer.mozilla.org/en-US/docs/Glossary/Accessible_name
+- id: vite
+  termino: Vite
+  alias:
+  - vite build
+  categoria: tecnica
+  definicion: Herramienta de construcción para la web. En desarrollo sirve los módulos ES nativos con recarga en caliente;
+    en producción empaqueta y minimiza. Quita los tipos de TypeScript sin comprobarlos.
+  referencia: https://vite.dev/guide/
+- id: vitest
+  termino: Vitest
+  alias:
+  - vitest run
+  categoria: tecnica
+  definicion: Ejecutor de pruebas integrado con Vite que reutiliza su configuración y sus transformaciones. Con el entorno
+    jsdom simula el DOM en Node para probar componentes.
+  referencia: https://vitest.dev/guide/

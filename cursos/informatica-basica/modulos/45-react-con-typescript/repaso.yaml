@@ -1,0 +1,1231 @@
+- id: R45-001
+  dominio: 2
+  tarea: '1.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Un componente cambia su estado con setState. ¿Qué hace React a continuación?
+  opciones:
+  - id: a
+    texto: Vuelve a ejecutar solo la línea de JSX que usa ese estado
+  - id: b
+    texto: Vuelve a llamar a la función del componente, compara el resultado con el anterior y aplica al DOM solo las diferencias
+  - id: c
+    texto: Recarga la página para mostrar el estado nuevo
+  - id: d
+    texto: Sustituye todo el DOM del componente por uno nuevo, aunque no haya cambiado nada
+  correctas:
+  - b
+  explicacion: React renderiza de nuevo el componente (llama a la función entera), reconcilia el árbol resultante con el anterior
+    y confirma en el DOM solo lo que difiere.
+  distractores:
+    a: React no sigue qué líneas dependen de qué estado; vuelve a ejecutar la función completa del componente.
+    c: Una aplicación de React actualiza el DOM en el sitio; recargar perdería todo el estado.
+    d: Ese es el trabajo que la reconciliación evita. Si el resultado es igual, el DOM no se toca.
+  referencia: https://react.dev/learn/render-and-commit
+- id: R45-002
+  dominio: 2
+  tarea: '1.1'
+  tipo: ordering
+  dificultad: baja
+  enunciado: Ordena lo que ocurre desde que un manejador llama a setState hasta que se ve el cambio.
+  opciones:
+  - id: a
+    texto: React compara el nuevo árbol con el anterior
+  - id: b
+    texto: Se solicita el nuevo renderizado con setState
+  - id: c
+    texto: React aplica las diferencias al DOM
+  - id: d
+    texto: React vuelve a llamar a la función del componente
+  correctas:
+  - b
+  - d
+  - a
+  - c
+  explicacion: El disparador solicita el renderizado; React llama al componente, reconcilia el resultado con el árbol anterior
+    y confirma los cambios en el DOM. Después el navegador pinta.
+  referencia: https://react.dev/learn/render-and-commit
+- id: R45-003
+  dominio: 2
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué ocurre al compilar con tsc este código?
+  codigo:
+    lenguaje: tsx
+    fuente: |
+      function tarjeta({ titulo }: { titulo: string }) {
+        return <h2>{titulo}</h2>;
+      }
+      export const x = <tarjeta titulo="Libro" />;
+  opciones:
+  - id: a
+    texto: Compila y muestra un h2 con «Libro»
+  - id: b
+    texto: Compila, pero React avisa en la consola de que la prop titulo es desconocida
+  - id: c
+    texto: Falla porque falta la prop children
+  - id: d
+    texto: 'Falla con TS2339: tarjeta no existe en JSX.IntrinsicElements, porque en minúscula JSX la trata como una etiqueta
+      HTML'
+  correctas:
+  - d
+  explicacion: JSX interpreta un nombre en minúscula como un elemento del DOM, no como una variable. El laboratorio dio «Property
+    'tarjeta' does not exist on type 'JSX.IntrinsicElements'». Los componentes se nombran con mayúscula.
+  distractores:
+    a: La función nunca se llama; JSX busca una etiqueta HTML llamada tarjeta.
+    b: El error lo da tsc antes de ejecutar nada; no llega a la consola del navegador.
+    c: children no se declara en el tipo y no es obligatoria.
+  referencia: https://react.dev/learn/your-first-component
+- id: R45-004
+  dominio: 2
+  tarea: '1.3'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada uso de Tarjeta (titulo string, precio number, destacada opcional) con el error que dio tsc.
+  prompts:
+  - id: '1'
+    texto: <Tarjeta titulo="Libro" precio="12" />
+  - id: '2'
+    texto: <Tarjeta precio={12} />
+  - id: '3'
+    texto: <Tarjeta titulo="Libro" precio={12} destacda />
+  opciones:
+  - id: a
+    texto: 'TS2322: Type ''string'' is not assignable to type ''number'''
+  - id: b
+    texto: 'TS2741: Property ''titulo'' is missing'
+  - id: c
+    texto: 'TS2322: Property ''destacda'' does not exist… Did you mean ''destacada''?'
+  - id: d
+    texto: 'TS7006: Parameter implicitly has an ''any'' type'
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Una prop con otro tipo da TS2322; una obligatoria que falta, TS2741; una que el componente no declara, TS2322
+    con la sugerencia del nombre parecido.
+  distractores:
+    d: TS7006 aparece al declarar un parámetro sin tipo, no al usar un componente con props tipadas.
+  referencia: https://react.dev/learn/typescript
+- id: R45-005
+  dominio: 2
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En un proyecto en JavaScript sin TypeScript se escribe <Tarjeta titulo="Libro" precio={12} destacda />. ¿Qué
+    pasa?
+  opciones:
+  - id: a
+    texto: React lanza un error al renderizar por la prop desconocida
+  - id: b
+    texto: Funciona sin errores, pero la tarjeta no sale destacada, porque el componente recibe destacda y lee destacada
+  - id: c
+    texto: La tarjeta sale destacada, porque React corrige las erratas parecidas
+  - id: d
+    texto: El navegador ignora el componente entero
+  correctas:
+  - b
+  explicacion: Una prop que el componente no lee simplemente se pierde. destacada queda con su valor por defecto, false. Es
+    el tipo de fallo silencioso que TypeScript convierte en un error de compilación.
+  distractores:
+    a: Un componente propio puede recibir props que no usa; React no las valida.
+    c: La sugerencia «Did you mean» es de tsc; React no corrige nombres.
+    d: El componente se renderiza con normalidad; solo falta el efecto de la prop mal escrita.
+  referencia: https://react.dev/learn/passing-props-to-a-component
+- id: R45-006
+  dominio: 2
+  tarea: '1.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: La lista Comprar pan, Llamar al médico, Pagar la luz tiene un input no controlado por fila. Se escribe «sin gluten»
+    en la fila de Comprar pan y se invierte la lista. ¿Qué se vio en Chromium?
+  codigo:
+    lenguaje: tsx
+    fuente: |
+      {tareas.map((t, i) => (
+        <li key={i}>
+          <label>{t.texto} <input /></label>
+        </li>
+      ))}
+  opciones:
+  - id: a
+    texto: «sin gluten» sigue junto a Comprar pan, ahora la última
+  - id: b
+    texto: Los tres campos quedan vacíos porque React los recrea
+  - id: c
+    texto: «sin gluten» queda junto a Pagar la luz, la primera fila
+  - id: d
+    texto: React lanza un error por reordenar una lista con key por índice
+  correctas:
+  - c
+  explicacion: La key 0 sigue en la primera posición, así que React reutiliza ese li y su input con el texto, y solo cambia
+    la etiqueta a Pagar la luz. Con key={t.id}, la nota siguió en Comprar pan.
+  distractores:
+    a: Es lo que pasa con key={t.id}; con el índice, la identidad va con la posición.
+    b: React reutiliza los nodos con la misma key en lugar de recrearlos.
+    d: No hay error ni aviso; por eso este fallo es peligroso.
+  referencia: https://react.dev/learn/rendering-lists
+- id: R45-007
+  dominio: 2
+  tarea: '1.4'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué valores son adecuados como key de los elementos de una lista de pedidos que se puede ordenar y filtrar?
+    Marca todas las que correspondan.
+  opciones:
+  - id: a
+    texto: El id del pedido que viene de la base de datos
+  - id: b
+    texto: Un UUID generado al crear el pedido y guardado con él
+  - id: c
+    texto: El índice del pedido en el array
+  - id: d
+    texto: Math.random() calculado en el map
+  - id: e
+    texto: El importe del pedido
+  correctas:
+  - a
+  - b
+  explicacion: Una key debe identificar al elemento de forma estable y única entre hermanos. Un id de los datos, o un UUID
+    creado una vez y guardado, lo cumplen.
+  distractores:
+    c: Al ordenar o filtrar, cada índice pasa a otro pedido y el estado de las filas se mezcla.
+    d: Cambia en cada renderizado; React desmontaría y montaría todas las filas cada vez.
+    e: Dos pedidos pueden costar lo mismo, y la key debe ser única entre hermanos.
+  referencia: https://react.dev/learn/rendering-lists
+- id: R45-008
+  dominio: 2
+  tarea: '1.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un formulario <Perfil usuarioId={id} /> guarda en useState lo que se escribe. Al cambiar de usuario, el texto
+    del anterior sigue en el formulario. ¿Cuál es el arreglo más directo?
+  opciones:
+  - id: a
+    texto: Renderizar <Perfil key={id} usuarioId={id} /> para que React lo monte de nuevo al cambiar de usuario
+  - id: b
+    texto: Un efecto que copie las props en el estado cada vez que cambie usuarioId
+  - id: c
+    texto: Usar el índice del usuario como key
+  - id: d
+    texto: Llamar a la función Perfil directamente en lugar de usar JSX
+  correctas:
+  - a
+  explicacion: Mismo tipo en la misma posición conserva el estado. Una key distinta hace que React lo trate como otro componente,
+    lo desmonte y monte uno nuevo con el estado inicial.
+  distractores:
+    b: Funciona, pero hace un renderizado de más con datos viejos y añade un efecto que React desaconseja para esto.
+    c: El índice no tiene por qué cambiar al cambiar de usuario, así que no reinicia nada.
+    d: Llamarlo como función mezcla sus hooks con los del padre; no reinicia el estado y rompe las reglas de los hooks.
+  referencia: https://react.dev/learn/preserving-and-resetting-state
+- id: R45-009
+  dominio: 2
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: n empieza en 0. ¿Qué muestra el botón después de un clic?
+  codigo:
+    lenguaje: tsx
+    fuente: |
+      const [n, setN] = useState(0);
+      return (
+        <button onClick={() => { setN(n + 1); setN(n + 1); setN(n + 1); }}>
+          n {n}
+        </button>
+      );
+  opciones:
+  - id: a
+    texto: n 3
+  - id: b
+    texto: n 1
+  - id: c
+    texto: n 0, porque el estado no cambia hasta el siguiente clic
+  - id: d
+    texto: Un error por llamar tres veces a setN en el mismo manejador
+  correctas:
+  - b
+  explicacion: El manejador ve la instantánea del renderizado en el que se creó, con n igual a 0. Las tres llamadas piden
+    setN(1). En el laboratorio, este botón mostró n 1 y la versión con setM((x) => x + 1) mostró m 3.
+  distractores:
+    a: Sería el resultado con la forma funcional, que encadena las actualizaciones pendientes.
+    c: El estado sí cambia; React vuelve a renderizar tras el manejador con n igual a 1.
+    d: Se puede llamar a la función de actualización varias veces; React las agrupa en un solo renderizado.
+  referencia: https://react.dev/learn/queueing-a-series-of-state-updates
+- id: R45-010
+  dominio: 2
+  tarea: '2.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué ventaja tiene modelar una petición con la unión { tipo "inactivo" } | { tipo "cargando" } | { tipo "ok";
+    resultados } | { tipo "error"; mensaje } frente a tres variables cargando, error y datos?
+  opciones:
+  - id: a
+    texto: React vuelve a renderizar menos veces
+  - id: b
+    texto: Ocupa menos memoria en el navegador
+  - id: c
+    texto: Las combinaciones imposibles, como cargando con error a la vez, no se pueden representar, y TypeScript exige estrechar
+      antes de leer resultados
+  - id: d
+    texto: Evita tener que comprobar el estado en el JSX
+  correctas:
+  - c
+  explicacion: Con la unión, cada estado lleva solo los datos que tiene sentido que lleve. En el laboratorio, leer e.resultados
+    sin comprobar e.tipo dio TS2339.
+  distractores:
+    a: El número de renderizados depende de cuántas veces se actualiza el estado, no de su forma.
+    b: La diferencia de memoria es despreciable; la ventaja está en lo que el tipo permite expresar.
+    d: Al contrario, obliga a comprobar el tipo antes de leer los datos de cada estado.
+  referencia: https://react.dev/learn/choosing-the-state-structure
+- id: R45-011
+  dominio: 2
+  tarea: '2.2'
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada acción con el estado que devuelve el reductor de la lección.
+  prompts:
+  - id: '1'
+    texto: '{ tipo: "buscar" }'
+  - id: '2'
+    texto: '{ tipo: "recibir", resultados: ["a"] }'
+  - id: '3'
+    texto: '{ tipo: "fallar", mensaje: "HTTP 500" }'
+  opciones:
+  - id: a
+    texto: '{ tipo: "cargando" }'
+  - id: b
+    texto: '{ tipo: "ok", resultados: ["a"] }'
+  - id: c
+    texto: '{ tipo: "error", mensaje: "HTTP 500" }'
+  - id: d
+    texto: '{ tipo: "inactivo" }'
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Cada acción lleva los datos que necesita su estado de destino. El reductor es una función pura y se prueba
+    sin React; en el laboratorio, la prueba de transiciones pasó con Vitest.
+  distractores:
+    d: Es el estado inicial; ninguna acción del reductor vuelve a él.
+  referencia: https://react.dev/learn/extracting-state-logic-into-a-reducer
+- id: R45-012
+  dominio: 2
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El componente está montado con sala igual a general y pasa a recibir ventas. ¿Qué llamadas hace React, en orden?
+  codigo:
+    lenguaje: tsx
+    fuente: |
+      useEffect(() => {
+        const conexion = conectar(sala);
+        return () => conexion.cerrar();
+      }, [sala]);
+  opciones:
+  - id: a
+    texto: Cierra la conexión a general y después llama a conectar("ventas")
+  - id: b
+    texto: Nada, porque la lista de dependencias se lee solo al montar
+  - id: c
+    texto: conectar("ventas") y después cerrar la de general
+  - id: d
+    texto: Solo conectar("ventas"); la conexión a general se cierra al desmontar
+  correctas:
+  - a
+  explicacion: Cuando cambia una dependencia, React ejecuta la limpieza del efecto anterior, con los valores de entonces,
+    y después el efecto nuevo.
+  distractores:
+    b: La lista se compara tras cada renderizado; si sala cambia, el efecto se vuelve a sincronizar.
+    c: La limpieza va antes del efecto nuevo, no después.
+    d: Así quedarían dos conexiones abiertas a la vez; la limpieza existe justo para evitarlo.
+  referencia: https://react.dev/learn/lifecycle-of-reactive-effects
+- id: R45-013
+  dominio: 2
+  tarea: '2.4'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena lo que registró el componente Chat al cargarse en desarrollo dentro de StrictMode.
+  opciones:
+  - id: a
+    texto: 'Limpieza del efecto: desconectar'
+  - id: b
+    texto: Renderizar el componente dos veces
+  - id: c
+    texto: 'Efecto de nuevo: conectar'
+  - id: d
+    texto: 'Efecto: conectar'
+  correctas:
+  - b
+  - d
+  - a
+  - c
+  explicacion: En Chromium y en Vitest el registro fue render, render, conectar, desconectar, conectar. StrictMode simula
+    un desmontaje y un montaje para comprobar que la limpieza deshace el efecto.
+  referencia: https://react.dev/reference/react/StrictMode
+- id: R45-014
+  dominio: 2
+  tarea: '2.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En desarrollo, el efecto que abre una conexión se ejecuta dos veces al cargar la página. ¿Qué conviene hacer?
+  opciones:
+  - id: a
+    texto: Quitar StrictMode, porque provoca un fallo
+  - id: b
+    texto: Usar una variable global que impida conectar una segunda vez
+  - id: c
+    texto: Asegurarse de que la limpieza cierra la conexión; así el usuario no nota la diferencia
+  - id: d
+    texto: Quitar las dependencias del efecto
+  correctas:
+  - c
+  explicacion: StrictMode hace montar, desmontar y montar a propósito. Con una limpieza correcta, el resultado final es una
+    sola conexión. En producción, el registro mostró un solo conectar.
+  distractores:
+    a: StrictMode solo señala el problema; sin él, la falta de limpieza aparecería en producción al navegar.
+    b: Tapa el síntoma y deja la conexión sin cerrar cuando el componente se desmonta de verdad.
+    d: Con [] el efecto se sigue ejecutando dos veces en desarrollo, y además usaría valores viejos.
+  referencia: https://react.dev/learn/synchronizing-with-effects
+- id: R45-015
+  dominio: 2
+  tarea: '2.5'
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: ¿Cuáles de estos usos de useEffect sobran según la guía de React? Marca todas las que correspondan.
+  opciones:
+  - id: a
+    texto: Calcular el total del carrito con setTotal cada vez que cambian las líneas
+  - id: b
+    texto: Filtrar una lista según el texto buscado y guardarla en otro estado
+  - id: c
+    texto: Enviar el pedido al servidor cuando el usuario pulsa Comprar
+  - id: d
+    texto: Suscribirse a un WebSocket mientras el componente está en pantalla
+  - id: e
+    texto: Cambiar document.title según la pestaña activa
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: El total y la lista filtrada se calculan en el render; el envío responde a un evento del usuario y va en su
+    manejador. Los efectos son para sincronizarse con sistemas externos.
+  distractores:
+    d: Es justo el caso de un efecto, con la limpieza que cierra la suscripción.
+    e: document.title está fuera de React; sincronizarlo con el estado es un efecto legítimo.
+  referencia: https://react.dev/learn/you-might-not-need-an-effect
+- id: R45-016
+  dominio: 2
+  tarea: '2.5'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Se renderiza <TotalCopiado lineas={[{ precio 10 }]} /> y después se vuelve a renderizar con dos líneas de 10
+    y 5. ¿Qué muestra?
+  codigo:
+    lenguaje: tsx
+    fuente: |
+      function TotalCopiado({ lineas }: { lineas: Linea[] }) {
+        const [total] = useState(lineas.reduce((s, l) => s + l.precio, 0));
+        return <p>copiado {total}</p>;
+      }
+  opciones:
+  - id: a
+    texto: copiado 10
+  - id: b
+    texto: copiado 5
+  - id: c
+    texto: copiado 15
+  - id: d
+    texto: Un aviso de React por cambiar las props
+  correctas:
+  - a
+  explicacion: El argumento de useState solo se usa en el primer renderizado. En el laboratorio, la versión copiada mostró
+    10 y la derivada, que calcula el total en el render, 15.
+  distractores:
+    b: El reduce de la segunda llamada no se usa, y además sumaría 15.
+    c: Es lo que mostró TotalDerivado; el estado copiado no se actualiza con las props.
+    d: React no avisa; el desfase es silencioso, por eso no conviene copiar props en el estado.
+  referencia: https://react.dev/learn/choosing-the-state-structure
+- id: R45-017
+  dominio: 2
+  tarea: '3.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: El servidor responde 404 a fetch("/api/buscar?q=re"). ¿Qué pasa con la promesa?
+  opciones:
+  - id: a
+    texto: Se rechaza con un TypeError, y el catch lo recibe
+  - id: b
+    texto: Se resuelve con una respuesta cuyo ok es false; hay que comprobarlo a mano
+  - id: c
+    texto: Se queda pendiente hasta que se agota el tiempo
+  - id: d
+    texto: Se resuelve y r.json() devuelve null
+  correctas:
+  - b
+  explicacion: fetch solo rechaza si la petición no se completa (fallo de red, cancelación). Un 404 o un 500 son respuestas
+    HTTP válidas, con ok igual a false. Por eso el buscador lanza un error si !r.ok.
+  distractores:
+    a: El TypeError es para los fallos de red, como un servidor que no responde o un error de CORS.
+    c: La respuesta llega con normalidad; lo que cambia es el código de estado.
+    d: r.json() intenta leer el cuerpo; si el 404 no trae JSON, falla al analizarlo, no devuelve null.
+  referencia: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+- id: R45-018
+  dominio: 2
+  tarea: '3.1'
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada estado de la petición con lo que conviene mostrar.
+  prompts:
+  - id: '1'
+    texto: Petición en curso
+  - id: '2'
+    texto: Error de red o respuesta 500
+  - id: '3'
+    texto: Respuesta correcta con la lista vacía
+  opciones:
+  - id: a
+    texto: Un párrafo con role="status" que diga Cargando…
+  - id: b
+    texto: Un mensaje con role="alert", a ser posible con opción de reintentar
+  - id: c
+    texto: El texto «Sin resultados»
+  - id: d
+    texto: Un ul vacío
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Cada situación necesita algo visible, y los roles status y alert hacen que un lector de pantalla anuncie el
+    cambio. También permiten encontrarlos por rol en las pruebas.
+  distractores:
+    d: Una lista vacía no dice nada al usuario; no distingue «no hay resultados» de «aún no ha cargado».
+  referencia: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role
+- id: R45-019
+  dominio: 2
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En el buscador sin cancelación se escribe «re». El campo dice «re», pero la lista acaba mostrando r-1 y r-2.
+    ¿Por qué?
+  opciones:
+  - id: a
+    texto: Porque React agrupa las dos actualizaciones de q y solo ve la primera
+  - id: b
+    texto: Porque el servidor ha devuelto los resultados de r para la consulta re
+  - id: c
+    texto: Porque StrictMode ejecuta el efecto dos veces en desarrollo
+  - id: d
+    texto: Porque la respuesta de r tardó más que la de re y, al llegar la última, sobrescribió el estado
+  correctas:
+  - d
+  explicacion: Las dos peticiones están en vuelo a la vez y nada garantiza el orden de llegada. En Chromium, la de r tardó
+    800 ms y la de re 100 ms; la lista mostró re y, después, r.
+  distractores:
+    a: Cada pulsación cambia q y lanza su propio efecto; las dos peticiones salieron.
+    b: El servidor respondió bien a cada consulta; el fallo está en qué respuesta se pinta la última.
+    c: Con la consulta vacía el efecto no pide nada; y el fallo se repitió en el build de producción, donde StrictMode no
+      actúa.
+  referencia: https://react.dev/reference/react/useEffect
+- id: R45-020
+  dominio: 2
+  tarea: '3.2'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena lo que pasó en la red y en pantalla con el buscador sin cancelación al escribir «re».
+  opciones:
+  - id: a
+    texto: Llegan los resultados de re y se pintan
+  - id: b
+    texto: Sale la petición de r, que tardará 800 ms
+  - id: c
+    texto: Llegan los resultados de r y sustituyen a los de re
+  - id: d
+    texto: Sale la petición de re, que tardará 100 ms
+  correctas:
+  - b
+  - d
+  - a
+  - c
+  explicacion: Las peticiones salen en orden, pero las respuestas no llegan en orden. La última en llegar es la que queda
+    en pantalla.
+  referencia: https://react.dev/learn/you-might-not-need-an-effect
+- id: R45-021
+  dominio: 2
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: La limpieza del efecto llama a ctrl.abort() sobre una petición que aún no ha respondido. ¿Qué pasa con su promesa
+    de fetch?
+  opciones:
+  - id: a
+    texto: Se resuelve con un 499
+  - id: b
+    texto: Se rechaza con un DOMException llamado AbortError, que el catch debe ignorar para no mostrarlo como error
+  - id: c
+    texto: Se queda pendiente hasta que el servidor responda, y entonces se resuelve
+  - id: d
+    texto: Se resuelve con normalidad, pero el estado no se actualiza
+  correctas:
+  - b
+  explicacion: abort() corta la petición y rechaza la promesa con AbortError. En Chromium, la petición ?q=r apareció como
+    net::ERR_ABORTED. Si el catch no lo distingue, la cancelación se mostraría como un error.
+  distractores:
+    a: El navegador no inventa un código de estado; la petición no llega a tener respuesta.
+    c: La promesa se rechaza en cuanto se llama a abort(); no espera al servidor.
+    d: Es lo que pasa con la bandera ignorar, no con AbortController.
+  referencia: https://developer.mozilla.org/en-US/docs/Web/API/AbortController
+- id: R45-022
+  dominio: 2
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿En qué se diferencia la bandera let ignorar = false, puesta a true en la limpieza, de AbortController?
+  opciones:
+  - id: a
+    texto: La bandera no arregla la condición de carrera; solo evita el aviso de StrictMode
+  - id: b
+    texto: La bandera cancela la petición y AbortController solo descarta la respuesta
+  - id: c
+    texto: La petición vieja se completa igualmente y su respuesta se descarta; con AbortController se corta
+  - id: d
+    texto: La bandera solo funciona con TanStack Query
+  correctas:
+  - c
+  explicacion: En el laboratorio, la versión con bandera hizo las 2 peticiones y mostró la correcta, re-1. Sirve con cualquier
+    promesa; AbortController además libera la conexión.
+  distractores:
+    a: Sí la arregla; la respuesta vieja llega, pero no actualiza el estado.
+    b: Es al revés.
+    d: Es JavaScript normal en un efecto; es la forma que usa la documentación de React.
+  referencia: https://react.dev/learn/you-might-not-need-an-effect
+- id: R45-023
+  dominio: 2
+  tarea: '3.4'
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: ¿Qué hizo o hace por defecto TanStack Query 5 en el laboratorio y según su documentación? Marca todas las que
+    correspondan.
+  opciones:
+  - id: a
+    texto: Compartir una sola petición entre los componentes que usan la misma queryKey
+  - id: b
+    texto: Abortar la señal de la queryFn si el componente se desmonta mientras carga
+  - id: c
+    texto: Reintentar 3 veces en el cliente una consulta que falla
+  - id: d
+    texto: Validar que la respuesta tiene la forma del tipo de TypeScript
+  - id: e
+    texto: Guardar los datos en caché sin volver a pedirlos hasta recargar la página
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: La caché por clave deduplica las peticiones, la señal se aborta si la queryFn la usa y la consulta queda sin
+    observadores, y los reintentos por defecto son 3 en el cliente.
+  distractores:
+    d: Los tipos se borran al compilar; validar la forma sigue siendo cosa de la queryFn, por ejemplo con Zod.
+    e: Con staleTime 0 los datos se consideran desfasados al momento y se revalidan al montar, al volver a la ventana o al
+      reconectar.
+  referencia: https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults
+- id: R45-024
+  dominio: 2
+  tarea: '3.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Dentro del mismo QueryClientProvider se renderizan <Nombre id={1} />, <Nombre id={1} /> y <Nombre id={2} />,
+    con queryKey ["usuario", id]. ¿Cuántas peticiones llegaron al servidor?
+  opciones:
+  - id: a
+    texto: 2, una por cada clave distinta
+  - id: b
+    texto: 1, porque todas usan la clave usuario
+  - id: c
+    texto: 6, porque StrictMode duplica cada una
+  - id: d
+    texto: 3, una por componente
+  correctas:
+  - a
+  explicacion: La clave completa es ["usuario", 1] o ["usuario", 2]. Los dos componentes con id 1 comparten la misma entrada
+    de la caché y la misma petición.
+  distractores:
+    b: La clave incluye el id; usuario 1 y usuario 2 son entradas distintas.
+    c: La prueba no usaba StrictMode, y el recuento medido fue 2; StrictMode tampoco actúa en producción.
+    d: Es lo que pasaría con un efecto con fetch en cada componente.
+  referencia: https://tanstack.com/query/latest/docs/framework/react/guides/query-keys
+- id: R45-025
+  dominio: 2
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: CajaFiltro guarda en su propio useState el texto del filtro, y ListaProductos, su hermana, necesita ese texto
+    para filtrar. ¿Qué conviene hacer?
+  opciones:
+  - id: a
+    texto: Duplicar el estado en ListaProductos y sincronizarlo con un efecto
+  - id: b
+    texto: Elevar el estado del filtro al padre común y pasar el valor y la función de cambio por props
+  - id: c
+    texto: Guardar el filtro en una variable global del módulo
+  - id: d
+    texto: Que ListaProductos lea el valor del input del DOM con document.querySelector
+  correctas:
+  - b
+  explicacion: El antecesor común guarda el estado y se lo pasa a los dos. CajaFiltro pasa a ser un componente controlado
+    y hay una sola fuente de verdad.
+  distractores:
+    a: Dos copias del mismo dato se desincronizan, y el efecto añade un renderizado de más.
+    c: Cambiar una variable global no hace que React vuelva a renderizar.
+    d: Saltarse React para leer el DOM rompe el modelo declarativo y no provoca un nuevo renderizado.
+  referencia: https://react.dev/learn/sharing-state-between-components
+- id: R45-026
+  dominio: 2
+  tarea: '4.1'
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada situación con dónde conviene guardar el dato.
+  prompts:
+  - id: '1'
+    texto: Si un desplegable está abierto, y solo lo usa ese desplegable
+  - id: '2'
+    texto: El filtro que usan una caja de búsqueda y la lista hermana
+  - id: '3'
+    texto: El tema claro u oscuro, que leen botones en muchos niveles
+  - id: '4'
+    texto: La lista de pedidos del servidor, que muestran tres pantallas
+  opciones:
+  - id: a
+    texto: Estado local con useState
+  - id: b
+    texto: Estado elevado al padre común
+  - id: c
+    texto: Contexto con un proveedor
+  - id: d
+    texto: Caché de TanStack Query
+  - id: e
+    texto: localStorage leído en cada render
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: El estado vive lo más cerca posible de quien lo usa. Se eleva cuando lo comparten hermanos, va a un contexto
+    cuando lo leen muchos niveles y, si viene del servidor, a una caché pensada para ello.
+  distractores:
+    e: localStorage sirve para persistir entre visitas, pero leerlo en cada render no avisa a React de los cambios.
+  referencia: https://react.dev/learn/sharing-state-between-components
+- id: R45-027
+  dominio: 2
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un padre tiene un contador y un proveedor con value={{ tema, cambiar }}, creado en cada render. Boton, envuelto
+    en memo, lee el tema con useContext. Tras 10 clics en el contador, sin cambiar el tema, ¿cuántas veces se renderizó Boton?
+  opciones:
+  - id: a
+    texto: 1, porque memo evita los renderizados si sus props no cambian
+  - id: b
+    texto: 1, porque el tema no ha cambiado
+  - id: c
+    texto: 0, porque memo impide también el primer renderizado
+  - id: d
+    texto: 11, porque el valor del proveedor es un objeto nuevo en cada render y los consumidores se renderizan aunque tengan
+      memo
+  correctas:
+  - d
+  explicacion: React compara el value con Object.is. Un objeto nuevo cuenta como cambio y renderiza a todos los consumidores.
+    En el laboratorio fueron 11; con el objeto en useMemo(…, [tema]), 1.
+  distractores:
+    a: memo compara las props, pero un cambio del contexto que el componente lee lo renderiza igualmente.
+    b: El tema es el mismo, pero el objeto que lo contiene es otro, y eso es lo que se compara.
+    c: memo nunca evita el primer renderizado; solo compara con el anterior.
+  referencia: https://react.dev/reference/react/useContext
+- id: R45-028
+  dominio: 2
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Dos componentes de la misma página llaman a useBusqueda(q), cada uno con su consulta. ¿Qué comparten?
+  opciones:
+  - id: a
+    texto: Solo la lógica; cada componente tiene su propio estado y su propio efecto
+  - id: b
+    texto: 'El estado: los dos ven los mismos resultados'
+  - id: c
+    texto: 'La petición: el segundo reutiliza la respuesta del primero'
+  - id: d
+    texto: Nada; un hook propio solo se puede usar en un componente
+  correctas:
+  - a
+  explicacion: Un hook propio es una función que llama a otros hooks. Cada llamada, en cada componente, tiene su estado independiente.
+    Para compartir datos hace falta elevar el estado, un contexto o una caché.
+  distractores:
+    b: Para eso habría que elevar el estado o usar un contexto.
+    c: Deduplicar peticiones es lo que hace la caché de TanStack Query, no un hook propio.
+    d: Se puede usar en tantos componentes como se quiera; esa es su razón de ser.
+  referencia: https://react.dev/learn/reusing-logic-with-custom-hooks
+- id: R45-029
+  dominio: 2
+  tarea: '4.4'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Lista está envuelta en memo. ¿Qué props, escritas así en el padre, hacen que se renderice cada vez que el padre
+    lo hace? Marca todas las que correspondan.
+  opciones:
+  - id: a
+    texto: onElegir={(s) => elegir(s)}
+  - id: b
+    texto: items={ITEMS.filter((i) => i !== "")}
+  - id: c
+    texto: 'estilo={{ color: "red" }}'
+  - id: d
+    texto: items={ITEMS}, con ITEMS constante del módulo
+  - id: e
+    texto: onElegir={onElegir}, con onElegir en useCallback(…, [])
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: memo compara cada prop con Object.is. Una flecha, el resultado de filter o un objeto literal son nuevos en
+    cada render. En el laboratorio, la flecha y el filter dieron 11 renderizados en 10 clics.
+  distractores:
+    d: Una constante del módulo es el mismo array en cada render.
+    e: useCallback devuelve la misma función mientras no cambien sus dependencias; con ella y ITEMS, Lista se renderizó 1
+      vez.
+  referencia: https://react.dev/reference/react/memo
+- id: R45-030
+  dominio: 2
+  tarea: '4.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El padre renderiza <ListaMemo items={ITEMS} onElegir={(s) => elegir(s)} />, con ListaMemo = memo(Lista). Tras
+    10 clics en un contador del padre, ¿cuántas veces se renderizó Lista en el laboratorio?
+  opciones:
+  - id: a
+    texto: '1'
+  - id: b
+    texto: '10'
+  - id: c
+    texto: 11, igual que sin memo
+  - id: d
+    texto: 2, porque memo deja pasar uno de cada cinco
+  correctas:
+  - c
+  explicacion: La flecha del JSX es una función nueva en cada render, así que la comparación de memo falla siempre. Un render
+    inicial más 10 actualizaciones son 11. Con onElegir en useCallback, fue 1.
+  distractores:
+    a: Es el resultado con useCallback, o con React Compiler.
+    b: Falta el render inicial; además, memo no evitó ninguno.
+    d: memo no tiene un muestreo; compara las props en cada render del padre.
+  referencia: https://react.dev/reference/react/useCallback
+- id: R45-031
+  dominio: 2
+  tarea: '4.4'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena los pasos para arreglar una pantalla lenta con memorización a mano.
+  opciones:
+  - id: a
+    texto: Envolver el componente caro en memo
+  - id: b
+    texto: Medir con el Profiler qué componente tarda y cuántas veces se renderiza
+  - id: c
+    texto: Volver a medir para comprobar que ha mejorado
+  - id: d
+    texto: Estabilizar sus props objeto y función con useMemo y useCallback
+  correctas:
+  - b
+  - d
+  - a
+  - c
+  explicacion: Sin medir no se sabe qué memorizar. memo solo sirve si todas sus props son estables, así que se estabilizan
+    antes. Al final, se mide de nuevo.
+  referencia: https://react.dev/reference/react/memo
+- id: R45-032
+  dominio: 2
+  tarea: '4.5'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: El padre sin memo ni useCallback, con la flecha en el JSX, que daba 11 renderizados de Lista, se compila con
+    React Compiler 1.0. ¿Qué se midió y por qué?
+  opciones:
+  - id: a
+    texto: '1 renderizado: el compilador memorizó el elemento y la función al compilar, y React se saltó el hijo'
+  - id: b
+    texto: '11 renderizados: el compilador solo actúa en producción'
+  - id: c
+    texto: '0 renderizados: el compilador elimina los componentes que no cambian'
+  - id: d
+    texto: Un error de compilación, porque falta memo
+  correctas:
+  - a
+  explicacion: React Compiler añade la memorización automáticamente. La prueba corrió en Vitest, que aplica las mismas transformaciones
+    que Vite, y Lista se renderizó una sola vez.
+  distractores:
+    b: El compilador transforma el código en desarrollo, en pruebas y en producción.
+    c: El render inicial sigue existiendo; lo que se evitan son los posteriores.
+    d: El compilador no exige memo; precisamente lo hace innecesario.
+  referencia: https://react.dev/learn/react-compiler
+- id: R45-033
+  dominio: 2
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: En una prueba hay que pulsar el botón «Guardar» de un formulario. ¿Qué consulta recomienda Testing Library?
+  opciones:
+  - id: a
+    texto: screen.getByTestId("guardar")
+  - id: b
+    texto: 'screen.getByRole("button", { name: "Guardar" })'
+  - id: c
+    texto: container.querySelector(".btn-primary")
+  - id: d
+    texto: screen.getByText("Guardar")
+  correctas:
+  - b
+  explicacion: La consulta por rol y nombre encuentra el elemento como lo encuentra una persona o un lector de pantalla, y
+    es la primera en la lista de prioridades de Testing Library.
+  distractores:
+    a: data-testid es el último recurso; no comprueba nada de lo que ve el usuario.
+    c: Depende de una clase CSS que puede cambiar sin que cambie el comportamiento.
+    d: Funciona, pero no comprueba que sea un botón; también encontraría un párrafo con ese texto.
+  referencia: https://testing-library.com/docs/queries/about
+- id: R45-034
+  dominio: 2
+  tarea: '5.1'
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada variante de consulta con lo que hace si no encuentra el elemento.
+  prompts:
+  - id: '1'
+    texto: getByRole
+  - id: '2'
+    texto: queryByRole
+  - id: '3'
+    texto: findByRole
+  opciones:
+  - id: a
+    texto: Lanza un error al momento
+  - id: b
+    texto: Devuelve null
+  - id: c
+    texto: Espera hasta 1 s por defecto y después lanza un error
+  - id: d
+    texto: Devuelve un array vacío
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: getBy para lo que ya debe estar, queryBy para comprobar que algo no está y findBy, que devuelve una promesa,
+    para lo que aparece tras algo asíncrono.
+  distractores:
+    d: Es lo que hace queryAllBy; las variantes en singular devuelven un elemento o null.
+  referencia: https://testing-library.com/docs/queries/about
+- id: R45-035
+  dominio: 2
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una prueba del buscador termina con «An update to Buscador inside a test was not wrapped in act(...)». ¿Qué lo
+    provoca y cómo se quita?
+  opciones:
+  - id: a
+    texto: El componente no tiene key; se le añade una
+  - id: b
+    texto: Falta StrictMode en la prueba; se envuelve el componente en él
+  - id: c
+    texto: Se usó user-event en lugar de fireEvent; se cambia a fireEvent
+  - id: d
+    texto: Una respuesta asíncrona actualiza el estado cuando la prueba no la está esperando; se espera con findByRole o waitFor
+  correctas:
+  - d
+  explicacion: React avisa cuando el estado cambia fuera de act. En el laboratorio apareció al esperar con un setTimeout suelto;
+    las esperas de Testing Library ya van envueltas en act.
+  distractores:
+    a: La key identifica elementos de una lista; no influye en cuándo se actualiza el estado.
+    b: StrictMode no tiene que ver con act; añade comprobaciones de desarrollo.
+    c: user-event también envuelve sus acciones en act; el problema es lo que pasa después.
+  referencia: https://testing-library.com/docs/react-testing-library/intro
+- id: R45-036
+  dominio: 2
+  tarea: '5.2'
+  tipo: ordering
+  dificultad: baja
+  enunciado: Ordena los pasos de una prueba de un botón con user-event, como recomienda su documentación.
+  opciones:
+  - id: a
+    texto: render(<BotonBorrar etiqueta="Borrar tarea" onBorrar={onBorrar} />)
+  - id: b
+    texto: const user = userEvent.setup()
+  - id: c
+    texto: expect(onBorrar).toHaveBeenCalledTimes(1)
+  - id: d
+    texto: 'await user.click(screen.getByRole("button", { name: "Borrar tarea" }))'
+  correctas:
+  - b
+  - a
+  - d
+  - c
+  explicacion: La documentación de user-event recomienda crear la sesión antes de renderizar. Después se interactúa, con await
+    porque sus métodos devuelven promesas, y al final se comprueba.
+  referencia: https://testing-library.com/docs/user-event/intro
+- id: R45-037
+  dominio: 2
+  tarea: '5.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué indica este fallo de una prueba sobre un botón que solo contiene un icono svg con aria-hidden?
+  codigo:
+    lenguaje: text
+    fuente: |
+      Unable to find an accessible element with the role "button" and name "Borrar tarea"
+
+      Here are the accessible roles:
+
+        button:
+
+        Name "":
+        <button />
+  opciones:
+  - id: a
+    texto: Que el botón no se ha renderizado
+  - id: b
+    texto: 'Que el botón existe pero no tiene nombre accesible: un lector de pantalla solo anunciaría «botón»'
+  - id: c
+    texto: Que el nombre se debe buscar con mayúsculas exactas
+  - id: d
+    texto: Que jsdom no entiende los svg
+  correctas:
+  - b
+  explicacion: El mensaje lista un button con Name vacío. El icono está oculto con aria-hidden y no hay texto ni aria-label.
+    Con aria-label="Borrar tarea", la misma prueba pasó.
+  distractores:
+    a: El botón aparece en la lista de roles accesibles; sí se renderizó.
+    c: El problema no es de mayúsculas; el nombre está vacío.
+    d: jsdom representa el svg, pero aria-hidden lo excluye del árbol de accesibilidad, como en un navegador.
+  referencia: https://testing-library.com/docs/queries/byrole
+- id: R45-038
+  dominio: 2
+  tarea: '5.3'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué cambios dan un nombre accesible al botón de icono para que getByRole("button", { name "Borrar tarea" })
+    lo encuentre? Marca todas las que correspondan.
+  opciones:
+  - id: a
+    texto: Añadir aria-label="Borrar tarea" al button
+  - id: b
+    texto: Añadir aria-labelledby apuntando a un elemento con el texto Borrar tarea
+  - id: c
+    texto: Poner dentro del button un texto Borrar tarea, aunque se oculte visualmente con CSS
+  - id: d
+    texto: Añadir data-testid="borrar-tarea"
+  - id: e
+    texto: Añadir className="borrar-tarea"
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: El nombre accesible sale del contenido del elemento, de aria-labelledby o de aria-label. Un texto oculto solo
+    visualmente sigue en el árbol de accesibilidad.
+  distractores:
+    d: data-testid solo existe para las pruebas; no lo usa ninguna tecnología de apoyo.
+    e: Una clase CSS no forma parte del nombre accesible.
+  referencia: https://developer.mozilla.org/en-US/docs/Glossary/Accessible_name
+- id: R45-039
+  dominio: 2
+  tarea: '5.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Se añade const roto number = "no soy un número" a main.tsx y se ejecuta npx vite build. ¿Qué pasó en el laboratorio?
+  opciones:
+  - id: a
+    texto: vite build falló con TS2322
+  - id: b
+    texto: vite build convirtió la cadena en número
+  - id: c
+    texto: vite build avisó del error pero generó el build
+  - id: d
+    texto: vite build terminó con éxito; solo tsc --noEmit detectó el error
+  correctas:
+  - d
+  explicacion: Vite quita los tipos sin comprobarlos. El build salió con código 0 y 221,30 kB de JavaScript; tsc --noEmit
+    dio TS2322. Por eso el script de build encadena tsc antes de vite build.
+  distractores:
+    a: Vite no ejecuta el comprobador de tipos; el error solo lo da tsc.
+    b: Los tipos no cambian los valores; la variable sigue siendo una cadena en tiempo de ejecución.
+    c: No hubo ningún aviso; el build fue silencioso.
+  referencia: https://vite.dev/guide/features
+- id: R45-040
+  dominio: 2
+  tarea: '5.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿Cuál de estas comprobaciones conviene hacer con Playwright en un navegador real en lugar de con Vitest y jsdom?
+  opciones:
+  - id: a
+    texto: El flujo completo de búsqueda contra el build, con peticiones HTTP reales y su orden de llegada
+  - id: b
+    texto: Que un botón de icono tenga nombre accesible
+  - id: c
+    texto: Que el reductor pase de cargando a ok al recibir resultados
+  - id: d
+    texto: Que tsc detecte una prop con el tipo equivocado
+  correctas:
+  - a
+  explicacion: jsdom no hace peticiones reales ni pinta. La condición de carrera de la lección 3 se reprodujo en Chromium
+    contra el servidor de Vite y contra vite preview, con la petición cancelada visible como net::ERR_ABORTED.
+  distractores:
+    b: Una consulta por rol en Testing Library con jsdom lo detecta, como se vio en el laboratorio.
+    c: Es lógica pura; una prueba unitaria con Vitest es más rápida y suficiente.
+    d: Eso es cosa de tsc --noEmit, no de una prueba que ejecuta código.
+  referencia: https://playwright.dev/docs/locators
+- id: R45-041
+  dominio: 2
+  tarea: '1.2'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa el tipo de las props para que destacada sea opcional y la tarjeta acepte cualquier contenido entre sus
+    etiquetas.
+  codigo:
+    lenguaje: tsx
+    fuente: |
+      import type { ReactNode } from "react";
+
+      type TarjetaProps = {
+        titulo: string;
+        precio: number;
+        destacada[[1]]: boolean;
+        [[2]]?: ReactNode;
+      };
+  huecos:
+  - id: '1'
+    respuestas:
+    - '?'
+  - id: '2'
+    respuestas:
+    - children
+  explicacion: El signo ? hace opcional la propiedad. children es el nombre especial con el que llega el contenido anidado,
+    y ReactNode admite texto, elementos, null y listas.
+  referencia: https://react.dev/learn/passing-props-to-a-component
+- id: R45-042
+  dominio: 2
+  tarea: '2.1'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la función para añadir un producto al carrito sin mutar el array del estado y sin depender de la instantánea.
+  codigo:
+    lenguaje: tsx
+    fuente: |
+      const [carrito, setCarrito] = useState<Producto[]>([]);
+
+      function anadir(p: Producto) {
+        setCarrito(([[1]]) => [[[2]]prev, p]);
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - prev
+  - id: '2'
+    respuestas:
+    - '...'
+  explicacion: La forma funcional recibe el valor pendiente (prev) y la propagación crea un array nuevo. React compara el
+    estado con Object.is, así que un push sobre el mismo array no provocaría un nuevo renderizado.
+  referencia: https://react.dev/learn/updating-arrays-in-state
+- id: R45-043
+  dominio: 2
+  tarea: '3.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el efecto para que cada búsqueda cancele la anterior.
+  codigo:
+    lenguaje: tsx
+    fuente: |
+      useEffect(() => {
+        const ctrl = new [[1]]();
+        fetch(`/api/buscar?q=${q}`, { signal: ctrl.[[2]] })
+          .then((r) => r.json())
+          .then((d) => setRes(d.resultados))
+          .catch((e) => { if (e.name !== "AbortError") setError(String(e)); });
+        return () => ctrl.[[3]]();
+      }, [q]);
+  huecos:
+  - id: '1'
+    respuestas:
+    - AbortController
+  - id: '2'
+    respuestas:
+    - signal
+  - id: '3'
+    respuestas:
+    - abort
+  explicacion: El controlador crea una señal que se pasa a fetch. La limpieza, que React ejecuta antes del efecto siguiente,
+    llama a abort() y cancela la petición anterior.
+  referencia: https://developer.mozilla.org/en-US/docs/Web/API/AbortController
+- id: R45-044
+  dominio: 2
+  tarea: '4.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el hook que lee el contexto del tema y falla con un mensaje claro si no hay proveedor.
+  codigo:
+    lenguaje: tsx
+    fuente: |
+      const TemaContext = createContext<Tema | null>(null);
+
+      export function useTema(): Tema {
+        const ctx = [[1]](TemaContext);
+        if (ctx === [[2]]) throw new Error("falta TemaProvider");
+        return ctx;
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - useContext
+  - id: '2'
+    respuestas:
+    - 'null'
+  explicacion: Con null como valor por defecto, el tipo es Tema | null. La comprobación estrecha el tipo a Tema, y un componente
+    sin proveedor falla con un mensaje que dice qué falta.
+  referencia: https://react.dev/learn/passing-data-deeply-with-context
+- id: R45-045
+  dominio: 2
+  tarea: '5.4'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa el script de build de package.json para que no se construya nada si hay errores de tipos.
+  codigo:
+    lenguaje: json
+    fuente: |
+      {
+        "scripts": {
+          "build": "[[1]] --noEmit [[2]] vite build",
+          "test": "vitest run"
+        }
+      }
+  huecos:
+  - id: '1'
+    respuestas:
+    - tsc
+  - id: '2'
+    respuestas:
+    - '&&'
+  explicacion: tsc --noEmit comprueba los tipos sin generar ficheros, y && solo ejecuta vite build si el comando anterior
+    terminó con éxito.
+  referencia: https://vite.dev/guide/features
