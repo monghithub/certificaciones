@@ -1073,3 +1073,17 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
 - **Qué se hizo:** el clon de titan pasa de `~/Sistema` a `~/Sistema/aplicaciones/atlas/certificaciones`. La unidad `copias-curso.service` y la guía de despliegue apuntan a la ruta nueva.
 - **Decisión:** las rutas antiguas del journal y de los cambios archivados de OpenSpec no se tocan, porque cuentan lo que pasó en su momento.
 - **Segunda parte, el mismo día:** «las copias de seguridad me gustaria tenerlas en esta carpeta tambien [...] esto es el entorno de desarrollo y atlas es producción». Las copias, los libros de consulta y los scripts del servidor pasan a `privado/` dentro del clon, que se ignora en git y en Docker porque el repo es público. `traer-copias.sh` guarda por defecto en `privado/copias/atlas`, y la unidad de systemd lo indica también de forma explícita: así no cambia de carpeta si la rama sacada aún no tiene este cambio.
+
+### 2026-12-08 · La biblioteca `conocimiento` se integra en el curso
+
+- **Qué se pidió:** «corrige todo lo que tengas que corregir y migrar para tener un unico punto que entiendo que sera curso en el repo certificaciones y absorva todo lo que hacia el otro y archivalo, no quiero tener las cosas por dupicado». El responsable aclaró que había tres repositorios: este (cursos para personas), la biblioteca `conocimiento` (informática en formato curso, también para personas) y `documentos` (la base para el LLM). Se unen los dos primeros; `documentos` no se toca.
+- **Qué se hizo:**
+  - Última importación desde la biblioteca, con tres temas del lote 11 que llevaban sin fusionar desde el 22-11: React con TypeScript (45), Ingeniería de datos (46) y Machine learning (47). Los ids de las preguntas anteriores no cambian. `tema.yaml` conserva ahora `estado`, `fuentes` y `etiquetas`.
+  - Las comprobaciones que solo hacía la biblioteca pasan al validador del curso: estilo editorial de los diagramas (`curso/diagramas_editorial.py`, copiado de la biblioteca y adaptado a `módulo/lección`), requisitos sin ciclos, referencias dentro de las `fuentes` del tema, objetivos de la lección, autores y temas planificados.
+  - Reglas de escritura en `cursos/informatica-basica/AGENTS.md`, hoja de ruta en `PLAN.md` y temas planificados en `planificados.yaml`.
+  - Se retiran el importador y el «origen en la biblioteca» de las incidencias: todo se corrige aquí.
+  - El cambio de OpenSpec `ejecucion-codigo`, sin empezar, se trae con las rutas de este repositorio. Las tres funciones de la consola de la biblioteca que la de aquí no tiene (mapa de temas, examen del tema con aprobado y marca «en revisión») quedan propuestas en `informatica-basica-consola`, sin implementar.
+- **Decisiones:**
+  - El tema **Terraform** del lote 11 se descarta: repetía «Infraestructura como código» (lote 13), que es posterior y más completo. Sigue en la rama `temas/lote-11` del repositorio archivado.
+  - Los 12 temas sin revisión independiente se siguen publicando, marcados con 🔍 en `PLAN.md` y `estado: en-revision`, como hasta ahora.
+  - Las funciones de la consola se proponen y no se implementan: las reglas piden revisión humana de la propuesta antes de tocar la consola.

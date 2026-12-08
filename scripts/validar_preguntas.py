@@ -16,7 +16,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
 from curso.correccion import HUECO  # noqa: E402
-from curso import curvas, diagramas, diagramas_editorial, glosario, simulacro as composicion  # noqa: E402
+from curso import autores, curvas, diagramas, diagramas_editorial, glosario, simulacro as composicion  # noqa: E402
 from curso.manifiesto import Manifiesto, descubrir  # noqa: E402
 
 TOLERANCIA = 10
@@ -308,7 +308,7 @@ OBJETIVO_RE = re.compile(r"^\s*-\s+\*\*(\d+\.\d+)\*\*", re.M)
 
 
 def validar_temas(curso: Manifiesto) -> list[str]:
-    """Módulos con `tema.yaml` (Informática Básica): requisitos existentes y sin ciclos, `referencia` de cada pregunta de
+    """Módulos con `tema.yaml` (Informática Básica): requisitos existentes y sin ciclos, temas planificados coherentes, `referencia` de cada pregunta de
     repaso dentro de las `fuentes` del tema y `tarea` igual a un objetivo («- **N.M**») de la lección N del módulo."""
     errores, requisitos = [], {}
     modulos = {d.name: d for d in (curso.carpeta / "modulos").glob("*/") if (d / "tema.yaml").is_file()}
@@ -333,6 +333,16 @@ def validar_temas(curso: Manifiesto) -> list[str]:
             if objetivos and re.fullmatch(r"\d+\.\d+", tarea):
                 if tarea not in objetivos.get(int(tarea.split(".")[0]), set()):
                     errores.append(f"{rel}/repaso.yaml:{p.get('id')}: el objetivo {tarea} no está en su lección")
+    planificados = curso.carpeta / "planificados.yaml"
+    plan = (yaml.safe_load(planificados.read_text(encoding="utf8")) or []) if planificados.is_file() else []
+    slugs_plan = {t.get("slug") for t in plan}
+    escritos = {n.split("-", 1)[1] for n in modulos}
+    for t in plan:
+        if t.get("slug") in escritos:
+            errores.append(f"{curso.slug}/planificados.yaml: «{t['slug']}» ya es un módulo: quítalo de la lista")
+        for r in t.get("requisitos") or []:
+            if r not in modulos and r not in slugs_plan:
+                errores.append(f"{curso.slug}/planificados.yaml: el requisito «{r}» de «{t.get('slug')}» no existe")
     visitando, hechos = set(), set()
 
     def ciclo(n: str) -> bool:
@@ -378,6 +388,8 @@ def validar(raiz: Path, minimos: bool = True, cursos: list[str] | None = None, i
             errores += diagramas.validar(curso.carpeta, raiz / "schemas",
                                          estilo=curso.diagramas == "emoji" or (curso.carpeta / "fuentes").is_dir())
         errores += e + glosario.validar(curso.carpeta, raiz / "schemas") + curvas.validar(curso.carpeta)
+        if (curso.carpeta / "autores.yaml").is_file():
+            errores += [f"{curso.slug}/{x}" for x in autores.leer(curso.carpeta, raiz / "schemas")[1]]
         if curso.diagramas == "editorial":  # temario de la antigua biblioteca: lecciones con objetivos propios
             errores += validar_temas(curso)
         avisos += a

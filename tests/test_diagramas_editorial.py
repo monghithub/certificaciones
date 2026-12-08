@@ -97,3 +97,13 @@ def test_temas_requisitos_en_ciclo(curso):
     otro.mkdir()
     (otro / "tema.yaml").write_text("titulo: Otro\nrequisitos: [00-demo]\n", encoding="utf8")
     assert any("forman un ciclo" in x for x in _temas(curso, "[]\n", "[01-otro]"))
+
+
+def test_planificados(curso):
+    p = curso / "planificados.yaml"
+    p.write_text("- {slug: nuevo, requisitos: [00-demo, otro]}\n- {slug: otro, requisitos: []}\n", encoding="utf8")
+    assert _temas(curso, "[]\n") == []
+    p.write_text("- {slug: demo, requisitos: [99-nada]}\n", encoding="utf8")
+    e = _temas(curso, "[]\n")
+    assert any("«demo» ya es un módulo" in x for x in e)
+    assert any("el requisito «99-nada» de «demo» no existe" in x for x in e)

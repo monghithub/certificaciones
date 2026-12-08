@@ -171,7 +171,7 @@ cd $CONSULTAS_DIR && env -i HOME=… PATH=… LANG=… USER=… XDG_RUNTIME_DIR=
 Cada página tiene un botón 🚩 en la cabecera para comunicar un error. Abre un formulario (en un modal; sin JavaScript, en `/incidencias/nueva`) que guarda la página con su ancla, la pregunta si es la página de una pregunta, el texto que el usuario tenía seleccionado al pulsar 🚩, el tipo de error y lo que cuenta. Hasta 20 por usuario cada 24 horas.
 
 - **Mis incidencias** (`/incidencias`, en el menú): las del usuario, con su estado (Abierta, En revisión, Resuelta, Descartada) y la nota con que se cerraron.
-- **Administración → Incidencias** (`/admin/incidencias`): todas, filtradas por estado y curso. La ficha indica en qué fichero del repositorio está, probablemente, lo señalado y, si el módulo viene de la biblioteca de conocimiento, el tema de origen. Desde ahí se cambia el estado y se escribe la nota.
+- **Administración → Incidencias** (`/admin/incidencias`): todas, filtradas por estado y curso. La ficha indica en qué fichero del repositorio está, probablemente, lo señalado. Desde ahí se cambia el estado y se escribe la nota.
 - **Desde un terminal**, para que una sesión de Claude las recoja: `python -m app.incidencias listar|ver|tomar|resolver|descartar|reabrir` dentro del contenedor. El procedimiento completo está en el skill del repositorio `.claude/skills/incidencias/SKILL.md` (`/incidencias`).
 
 ## Mapa de servicios
