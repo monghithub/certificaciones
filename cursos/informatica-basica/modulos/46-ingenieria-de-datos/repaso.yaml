@@ -1,0 +1,1260 @@
+- id: R46-001
+  dominio: 4
+  tarea: '1.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cuál de estas consultas es típica de una carga de trabajo OLAP?
+  opciones:
+  - id: a
+    texto: Leer el pedido 4711 para enseñarlo en la pantalla del cliente
+  - id: b
+    texto: Sumar el importe vendido en marzo por ciudad
+  - id: c
+    texto: Cambiar el estado de un pedido a «enviado»
+  - id: d
+    texto: Insertar una línea en el carrito de un usuario
+  correctas:
+  - b
+  explicacion: OLAP recorre muchas filas y pocas columnas para agregar. Sumar las ventas de un mes por ciudad toca cientos
+    de miles de pedidos y solo tres columnas.
+  distractores:
+    a: Es una lectura por clave de una sola fila, el caso típico de OLTP.
+    c: Una actualización pequeña de una fila concreta es OLTP.
+    d: Una inserción pequeña y concurrente con otras es OLTP.
+  referencia: https://en.wikipedia.org/wiki/Online_analytical_processing
+- id: R46-002
+  dominio: 4
+  tarea: '1.1'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Negocio quiere lanzar sus informes de ventas directamente contra la base PostgreSQL de la aplicación. ¿Qué problemas
+    son reales? Marca todas las que correspondan.
+  opciones:
+  - id: a
+    texto: Las consultas que recorren millones de filas compiten con los pedidos que se están registrando
+  - id: b
+    texto: Si un cliente cambia de ciudad, la aplicación sobrescribe la fila y se pierde dónde vivía cuando compró
+  - id: c
+    texto: El modelo normalizado obliga a unir muchas tablas en cada informe
+  - id: d
+    texto: PostgreSQL no admite GROUP BY sobre tablas de más de un millón de filas
+  - id: e
+    texto: Los informes pueden modificar los pedidos por error al leerlos
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: La base de la aplicación está diseñada para operaciones pequeñas por clave y para el estado actual. Analizar
+    sobre ella compite por recursos, obliga a muchos JOIN y no guarda la historia de los cambios.
+  distractores:
+    d: PostgreSQL agrupa tablas de cualquier tamaño; el problema es el coste y la competencia con la aplicación, no un límite.
+    e: Una consulta SELECT no modifica datos. El riesgo es de rendimiento, no de escritura.
+  referencia: https://martinfowler.com/bliki/ReportingDatabase.html
+- id: R46-003
+  dominio: 4
+  tarea: '1.1'
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada característica con el tipo de carga de trabajo.
+  prompts:
+  - id: '1'
+    texto: Muchas escrituras pequeñas y concurrentes
+  - id: '2'
+    texto: Pocas columnas de muchas, sobre millones de filas
+  - id: '3'
+    texto: Modelo en estrella desnormalizado
+  - id: '4'
+    texto: Almacenamiento por filas, como PostgreSQL
+  opciones:
+  - id: a
+    texto: OLTP
+  - id: b
+    texto: OLAP
+  - id: c
+    texto: Mensajería con Kafka
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - b
+  - - '4'
+    - a
+  explicacion: OLTP sirve a la aplicación, con operaciones pequeñas por fila y almacenamiento por filas. OLAP sirve al análisis,
+    lee pocas columnas de muchas filas y usa modelos desnormalizados y almacenamiento por columnas.
+  distractores:
+    c: Kafka transporta eventos entre sistemas; no es una forma de consultar una base de datos, aunque pueda alimentar a las
+      dos.
+  referencia: https://en.wikipedia.org/wiki/Online_transaction_processing
+- id: R46-004
+  dominio: 4
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Tras tres meses en producción se descubre que la transformación calculaba mal el IVA. ¿En qué enfoque es más
+    fácil corregir los datos históricos?
+  opciones:
+  - id: a
+    texto: ELT, porque el bruto sigue en el almacén y basta con corregir el SQL y recalcular
+  - id: b
+    texto: 'Da igual: en los dos hay que volver a extraer de la fuente'
+  - id: c
+    texto: ETL, porque solo se cargaron datos ya limpios
+  - id: d
+    texto: ETL, porque la transformación se hace fuera del almacén
+  correctas:
+  - a
+  explicacion: En ELT el dato en bruto se carga y se conserva; la transformación es SQL que se puede corregir y volver a ejecutar
+    sobre ese mismo bruto.
+  distractores:
+    b: En ELT no hace falta volver a la fuente, que puede haber cambiado o borrado los datos antiguos.
+    c: Haber cargado solo lo limpio es justo el problema; lo limpio estaba mal y el original no está en el almacén.
+    d: Transformar fuera no ayuda a corregir; obliga a repetir la extracción si no se guardó el bruto en otro sitio.
+  referencia: https://docs.getdbt.com/terms/elt
+- id: R46-005
+  dominio: 4
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un sistema recibe datos de salud con nombres y DNI, y la política de la empresa prohíbe que esos datos personales
+    entren en el almacén analítico. ¿Qué enfoque encaja?
+  opciones:
+  - id: a
+    texto: 'ELT puro: cargar en bruto y anonimizar después con SQL'
+  - id: b
+    texto: Transformar (anonimizar) antes de cargar, como en ETL
+  - id: c
+    texto: Streaming, porque así los datos no se guardan
+  - id: d
+    texto: Cargar en un lago de datos en lugar de en un almacén
+  correctas:
+  - b
+  explicacion: Si un dato no puede entrar en el sistema analítico, hay que quitarlo antes de la carga. Es el caso clásico
+    en que ETL, o al menos una transformación previa, sigue teniendo sentido.
+  distractores:
+    a: Con ELT puro el dato personal ya estaría dentro del almacén, que es lo que prohíbe la política.
+    c: El streaming cambia la latencia, no lo que se guarda; los eventos se acaban almacenando igual.
+    d: El lago también es un sistema analítico; mover el problema de sitio no lo resuelve.
+  referencia: https://en.wikipedia.org/wiki/Extract,_transform,_load
+- id: R46-006
+  dominio: 4
+  tarea: '1.3'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada necesidad con el tipo de procesamiento que mejor encaja.
+  prompts:
+  - id: '1'
+    texto: Informe de ventas que dirección mira cada lunes
+  - id: '2'
+    texto: Bloquear una tarjeta si hace tres compras en dos países en un minuto
+  - id: '3'
+    texto: Cuadro de mando que se puede retrasar un cuarto de hora
+  opciones:
+  - id: a
+    texto: Lote diario o semanal
+  - id: b
+    texto: Streaming
+  - id: c
+    texto: Lotes frecuentes, cada pocos minutos
+  - id: d
+    texto: Copia manual de ficheros
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Lo que decide es el retraso que tolera quien usa el dato. Un informe semanal no gana nada con datos al segundo;
+    el fraude sí lo necesita; un retraso de minutos se cubre con lotes frecuentes, más sencillos y baratos que un streaming.
+  distractores:
+    d: Una copia manual no es repetible ni vigilable; ningún caso de los tres la justifica.
+  referencia: https://en.wikipedia.org/wiki/Online_analytical_processing
+- id: R46-007
+  dominio: 4
+  tarea: '1.4'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada descripción con el tipo de almacenamiento analítico.
+  prompts:
+  - id: '1'
+    texto: Base analítica con tablas y esquema definido al escribir
+  - id: '2'
+    texto: Ficheros en bruto de cualquier formato; el esquema se aplica al leer
+  - id: '3'
+    texto: Ficheros Parquet con una capa como Iceberg o Delta Lake que añade transacciones y versiones
+  opciones:
+  - id: a
+    texto: Almacén de datos
+  - id: b
+    texto: Lago de datos
+  - id: c
+    texto: Lakehouse
+  - id: d
+    texto: Base OLTP
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: El almacén impone el esquema al cargar; el lago guarda ficheros y el esquema se aplica al leer; el lakehouse
+    añade al lago un formato de tabla con transacciones para consultarlo como un almacén.
+  distractores:
+    d: Una base OLTP sirve a la aplicación, no al análisis; las tres descripciones son sistemas analíticos.
+  referencia: https://en.wikipedia.org/wiki/Data_lakehouse
+- id: R46-008
+  dominio: 4
+  tarea: '1.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿Qué crítica habitual a los lagos de datos recoge Martin Fowler en su artículo Data Lake?
+  opciones:
+  - id: a
+    texto: Que sea un vertedero de datos de calidad muy variable, un pantano de datos
+  - id: b
+    texto: Que el lago tenga que convertirse en un almacén para poder leerse
+  - id: c
+    texto: Que los ficheros se corrompan por no tener esquema
+  - id: d
+    texto: Que el almacenamiento de objetos no admita más de cierto número de ficheros
+  correctas:
+  - a
+  explicacion: Fowler cita la crítica de que el lago es un vertedero de datos de calidad desigual, un data swamp. La considera
+    válida pero irrelevante, porque el lago guarda bruto a propósito y quien lo analiza debe entender la calidad de cada dato.
+  distractores:
+    b: Un lago se puede leer sin convertirlo en almacén; el esquema se aplica al leer.
+    c: La falta de esquema no corrompe ficheros; dificulta interpretarlos.
+    d: El problema no es de capacidad; el almacenamiento de objetos escala a cantidades enormes de ficheros.
+  referencia: https://martinfowler.com/bliki/DataLake.html
+- id: R46-009
+  dominio: 4
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Los mismos 5 millones de ventas ocupan 232,9 MB en CSV y 49,3 MB en Parquet con ZSTD. ¿Cuál es la razón principal?
+  opciones:
+  - id: a
+    texto: Parquet descarta las filas repetidas al escribir
+  - id: b
+    texto: Al guardar juntos los valores de cada columna, que se parecen entre sí, el diccionario y la compresión funcionan
+      mucho mejor
+  - id: c
+    texto: Parquet guarda los números con menos decimales
+  - id: d
+    texto: El CSV del laboratorio estaba comprimido con un algoritmo peor
+  correctas:
+  - b
+  explicacion: Un formato columnar pone juntos los valores de una misma columna. Ocho tiendas repetidas o fechas consecutivas
+    se codifican con diccionario y se comprimen casi a nada, cosa que no pasa con filas que mezclan tipos.
+  distractores:
+    a: Parquet no elimina filas; guarda exactamente las mismas 5 millones.
+    c: El precio se guardó como decimal(10, 2), con los mismos dos decimales que en el CSV.
+    d: El CSV era texto sin comprimir; la diferencia viene de la organización por columnas y la codificación.
+  referencia: https://parquet.apache.org/docs/concepts/
+- id: R46-010
+  dominio: 4
+  tarea: '2.2'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena los elementos de un fichero Parquet del más grande al más pequeño en la jerarquía de contenido.
+  opciones:
+  - id: a
+    texto: Página
+  - id: b
+    texto: Grupo de filas
+  - id: c
+    texto: Fichero
+  - id: d
+    texto: Fragmento de columna (column chunk)
+  correctas:
+  - c
+  - b
+  - d
+  - a
+  explicacion: Un fichero contiene grupos de filas; cada grupo tiene un fragmento por columna; y cada fragmento se divide
+    en páginas, que es la unidad de codificación y compresión. El pie con los metadatos va al final del fichero.
+  referencia: https://parquet.apache.org/docs/file-format/
+- id: R46-011
+  dominio: 4
+  tarea: '2.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué un lector de Parquet empieza leyendo el pie del fichero?
+  opciones:
+  - id: a
+    texto: Porque el pie es la única parte que no está comprimida
+  - id: b
+    texto: Porque los datos están guardados al revés
+  - id: c
+    texto: Porque el pie contiene una copia comprimida de los datos
+  - id: d
+    texto: Porque contiene el esquema, la posición de cada fragmento y sus estadísticas, y con eso decide qué leer
+  correctas:
+  - d
+  explicacion: Los metadatos del pie dicen qué columnas hay, de qué tipo, dónde empieza cada fragmento y su mínimo y máximo.
+    Con ellos el lector salta lo que no necesita; contar las filas del fichero del laboratorio leyó solo 65,5 kB.
+  distractores:
+    a: La compresión no es el motivo; el pie importa por lo que describe.
+    b: Los datos van en orden; el pie va al final porque se escribe cuando ya se conoce dónde ha quedado cada fragmento.
+    c: El pie guarda metadatos, no los datos; si tuviera una copia, el fichero ocuparía el doble.
+  referencia: https://parquet.apache.org/docs/file-format/metadata/
+- id: R46-012
+  dominio: 4
+  tarea: '2.3'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada técnica con el resultado que produjo en el laboratorio.
+  prompts:
+  - id: '1'
+    texto: Poda de columnas
+  - id: '2'
+    texto: Filtrado por estadísticas mínimo y máximo
+  - id: '3'
+    texto: Particionado por mes
+  opciones:
+  - id: a
+    texto: El importe por tienda leyó 14,6 MB de un fichero de 49,3 MB
+  - id: b
+    texto: Las ventas de marzo leyeron 5 de 41 grupos de filas
+  - id: c
+    texto: Las ventas de marzo abrieron 1 de 12 ficheros
+  - id: d
+    texto: El CSV leyó 232,9 MB para cualquier consulta
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: La poda de columnas lee solo las columnas usadas; las estadísticas permiten saltar grupos cuyo rango no toca
+    el filtro; el particionado descarta directorios enteros por su nombre.
+  distractores:
+    d: Es justo lo contrario de las tres técnicas; un CSV no tiene columnas separadas, ni estadísticas, y aquí no estaba particionado.
+  referencia: https://duckdb.org/docs/current/data/parquet/overview
+- id: R46-013
+  dominio: 4
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Con los mismos datos, la consulta de marzo leyó 1,6 MB del Parquet ordenado por fecha y 18,4 MB del Parquet con
+    las filas barajadas. ¿Por qué?
+  opciones:
+  - id: a
+    texto: El fichero barajado no tiene estadísticas
+  - id: b
+    texto: Con las filas barajadas, cada grupo contiene fechas de todo el año y ningún grupo se puede descartar
+  - id: c
+    texto: DuckDB solo usa estadísticas si el fichero está particionado
+  - id: d
+    texto: El fichero barajado tiene menos grupos de filas
+  correctas:
+  - b
+  explicacion: Las estadísticas guardan el mínimo y el máximo de cada grupo. Si los datos están ordenados, cada grupo cubre
+    pocos días y los de fuera de marzo se saltan (se leyeron 5 de 41). Barajados, cada grupo va de enero a diciembre y se
+    leen los 41.
+  distractores:
+    a: El fichero barajado también tiene estadísticas; lo que pasa es que su rango cubre todo el año y no descartan nada.
+    c: El filtrado por estadísticas funciona en un fichero sin particionar, como muestra el caso ordenado.
+    d: Los dos tienen 41 grupos de 122 880 filas; cambia lo que contiene cada uno.
+  referencia: https://duckdb.org/docs/current/guides/performance/file_formats
+- id: R46-014
+  dominio: 4
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Casi todas las consultas filtran por cliente_id, que tiene 200 000 valores distintos. ¿Conviene particionar los
+    ficheros por cliente_id?
+  opciones:
+  - id: a
+    texto: Sí, así cada consulta abre un solo fichero
+  - id: b
+    texto: Sí, pero solo si se comprime con Snappy
+  - id: c
+    texto: 'No: saldrían 200 000 ficheros diminutos; es mejor ordenar por cliente_id y dejar que actúen las estadísticas'
+  - id: d
+    texto: No, porque Parquet no permite filtrar por columnas enteras
+  correctas:
+  - c
+  explicacion: Particionar por una columna con muchos valores produce muchísimos ficheros pequeños, caros de escribir y de
+    listar. DuckDB recomienda al menos 100 MB por partición. Ordenar por la columna consigue que las estadísticas descarten
+    grupos sin multiplicar ficheros.
+  distractores:
+    a: Abrir un fichero por consulta no compensa el coste de escribir y gestionar 200 000 ficheros.
+    b: El algoritmo de compresión no cambia el número de ficheros.
+    d: Parquet filtra por columnas enteras sin problema; el problema es el número de particiones.
+  referencia: https://duckdb.org/docs/current/data/partitioning/partitioned_writes
+- id: R46-015
+  dominio: 4
+  tarea: '2.4'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Al leer el CSV de ventas sin declarar el esquema, ¿qué pasó en el laboratorio? Marca todas las que correspondan.
+  opciones:
+  - id: a
+    texto: DuckDB infirió precio como DOUBLE y la suma de Barcelona salió con error de redondeo
+  - id: b
+    texto: Polars leyó la fecha como texto (String) al no activar try_parse_dates
+  - id: c
+    texto: cliente_id pasó a BIGINT, aunque en Parquet era int32
+  - id: d
+    texto: DuckDB se negó a leer el fichero por no tener esquema
+  - id: e
+    texto: Se perdieron las filas con precio decimal
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Un CSV no guarda tipos y cada lector los adivina. El dinero pasó a coma flotante (189467169.53000158 frente
+    a 189 467 169,53), la fecha quedó como texto en Polars y los enteros se ensancharon. Parquet lleva el esquema en el pie.
+  distractores:
+    d: DuckDB lee el CSV sin problema; el riesgo es precisamente que lo lee adivinando tipos sin avisar.
+    e: No se perdió ninguna fila; se perdió precisión al cambiar el tipo.
+  referencia: https://duckdb.org/docs/current/data/csv/auto_detection
+- id: R46-016
+  dominio: 4
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Con Polars se escribe pl.scan_parquet("ventas.parquet").filter(...).group_by("tienda").agg(...) y se llama a
+    explain(). ¿Qué indica la línea PROJECT 4/7 COLUMNS?
+  opciones:
+  - id: a
+    texto: Que el lector solo leerá del fichero las 4 columnas que usa la consulta
+  - id: b
+    texto: Que el resultado tendrá 4 columnas
+  - id: c
+    texto: Que 3 columnas tienen valores nulos y se descartan
+  - id: d
+    texto: Que el fichero tiene 4 grupos de filas de 7
+  correctas:
+  - a
+  explicacion: La API perezosa de Polars optimiza el plan antes de ejecutarlo; la poda de columnas lleva al lector solo fecha,
+    tienda, cantidad y precio, y el filtro aparece como SELECTION dentro del escaneo.
+  distractores:
+    b: El resultado tiene 2 columnas, tienda y la suma; las 4 son las que se leen.
+    c: La poda no tiene que ver con nulos; descarta columnas que la consulta no usa.
+    d: Los grupos de filas no se cuentan en esa línea; el fichero tiene 41.
+  referencia: https://docs.pola.rs/user-guide/lazy/optimizations/
+- id: R46-017
+  dominio: 4
+  tarea: '3.1'
+  tipo: matching
+  dificultad: baja
+  enunciado: En el modelo en estrella de ventas, empareja cada columna con la tabla a la que pertenece.
+  prompts:
+  - id: '1'
+    texto: importe de la venta
+  - id: '2'
+    texto: categoría del producto
+  - id: '3'
+    texto: ciudad del cliente
+  - id: '4'
+    texto: cantidad vendida
+  opciones:
+  - id: a
+    texto: fct_ventas
+  - id: b
+    texto: dim_productos
+  - id: c
+    texto: dim_clientes
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - a
+  explicacion: Las medidas numéricas de cada suceso (importe, cantidad) van en la tabla de hechos; los atributos descriptivos
+    por los que se filtra y agrupa (categoría, ciudad) van en las dimensiones.
+  referencia: https://en.wikipedia.org/wiki/Star_schema
+- id: R46-018
+  dominio: 4
+  tarea: '3.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una tabla de hechos tiene una fila por línea de pedido, y alguien añade la columna gasto_envio con el envío del
+    pedido completo. ¿Qué pasa al calcular sum(gasto_envio)?
+  opciones:
+  - id: a
+    texto: Da el total correcto, porque cada línea pertenece a un pedido
+  - id: b
+    texto: Da error, porque las medidas no pueden repetirse
+  - id: c
+    texto: Cuenta el envío de cada pedido tantas veces como líneas tenga
+  - id: d
+    texto: Da un valor menor que el real
+  correctas:
+  - c
+  explicacion: El envío existe al nivel del pedido y la tabla tiene grano de línea. Al repetirlo en cada línea, la suma lo
+    multiplica. Las medidas de otro grano van en otra tabla de hechos.
+  distractores:
+    a: Que cada línea pertenezca a un pedido es justo lo que hace que el envío se repita.
+    b: SQL no impide repetir valores; el error es silencioso, y por eso es peligroso.
+    d: Al repetirse, la suma sale mayor, no menor.
+  referencia: https://en.wikipedia.org/wiki/Fact_table
+- id: R46-019
+  dominio: 4
+  tarea: '3.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es lo primero que hay que decidir al diseñar una tabla de hechos?
+  opciones:
+  - id: a
+    texto: El formato de compresión
+  - id: b
+    texto: Qué índices tendrá
+  - id: c
+    texto: El número de dimensiones
+  - id: d
+    texto: 'El grano: qué representa exactamente una fila'
+  correctas:
+  - d
+  explicacion: El grano define qué es una fila (un pedido, una línea, un producto y día). De él dependen qué dimensiones encajan
+    y qué medidas tienen sentido.
+  distractores:
+    a: La compresión es una decisión de almacenamiento, ajena al modelo.
+    b: Los índices o la ordenación se deciden después, según las consultas; el contenido de la tabla va antes.
+    c: Las dimensiones salen del grano; sin saber qué es una fila no se puede saber qué la describe.
+  referencia: https://en.wikipedia.org/wiki/Fact_table
+- id: R46-020
+  dominio: 4
+  tarea: '3.2'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada medida con su tipo.
+  prompts:
+  - id: '1'
+    texto: Importe vendido
+  - id: '2'
+    texto: Existencias en el almacén al final del día
+  - id: '3'
+    texto: Porcentaje de margen
+  opciones:
+  - id: a
+    texto: Aditiva
+  - id: b
+    texto: Semiaditiva
+  - id: c
+    texto: No aditiva
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: El importe se suma por cualquier dimensión. Las existencias se suman entre almacenes, pero no a lo largo de
+    los días. Un porcentaje no se suma nunca; se recalcula desde medidas aditivas.
+  referencia: https://en.wikipedia.org/wiki/Fact_table
+- id: R46-021
+  dominio: 4
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cómo se calcula correctamente el precio medio por unidad de una categoría a partir de fct_ventas?
+  opciones:
+  - id: a
+    texto: avg(importe)
+  - id: b
+    texto: sum(importe) / sum(cantidad)
+  - id: c
+    texto: avg(precio)
+  - id: d
+    texto: sum(precio)
+  correctas:
+  - b
+  explicacion: El precio unitario es una medida no aditiva. Se recalcula desde dos medidas aditivas, el importe y la cantidad,
+    para que cada unidad pese lo mismo.
+  distractores:
+    a: Es el importe medio por pedido, no por unidad.
+    c: Pondera igual un pedido de una unidad que uno de cuatro, así que no es el precio medio por unidad.
+    d: Sumar precios unitarios no tiene significado.
+  referencia: https://en.wikipedia.org/wiki/Fact_table
+- id: R46-022
+  dominio: 4
+  tarea: '3.3'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada situación con el tipo de dimensión lenta adecuado.
+  prompts:
+  - id: '1'
+    texto: El nombre del cliente tenía una errata
+  - id: '2'
+    texto: El cliente se muda y las ventas deben contar en la ciudad donde vivía al comprar
+  - id: '3'
+    texto: Tras reorganizar las zonas comerciales, se quiere comparar la zona nueva con la anterior
+  opciones:
+  - id: a
+    texto: 'Tipo 1: sobrescribir'
+  - id: b
+    texto: 'Tipo 2: nueva fila con vigencia'
+  - id: c
+    texto: 'Tipo 3: columna con el valor anterior'
+  - id: d
+    texto: Borrar el cliente y darlo de alta de nuevo
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Una errata nunca fue verdad, así que se sobrescribe. Si la historia importa, se versiona con tipo 2. Para comparar
+    un único antes y después basta el tipo 3.
+  distractores:
+    d: Perdería la relación con sus ventas anteriores y la historia; no es ninguno de los tipos de dimensión lenta.
+  referencia: https://en.wikipedia.org/wiki/Slowly_changing_dimension
+- id: R46-023
+  dominio: 4
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En una dimensión de clientes de tipo 2, ¿por qué hace falta una clave subrogada además de cliente_id?
+  opciones:
+  - id: a
+    texto: Porque cliente_id puede ser nulo
+  - id: b
+    texto: Porque DuckDB no admite claves enteras en las dimensiones
+  - id: c
+    texto: Porque la clave subrogada ocupa menos espacio
+  - id: d
+    texto: Porque un mismo cliente_id aparece en varias filas, una por versión, y cada hecho debe apuntar a una versión concreta
+  correctas:
+  - d
+  explicacion: Al versionar, el cliente 42 tiene una fila para Valencia y otra para Bilbao. cliente_id ya no es único; la
+    clave subrogada identifica cada versión y es lo que guarda la tabla de hechos.
+  distractores:
+    a: La clave natural del origen no tiene por qué ser nula; el problema es que deja de ser única.
+    b: DuckDB admite claves enteras sin problema; la clave subrogada resuelve el versionado, no un límite del motor.
+    c: En el laboratorio es un hash de 32 caracteres, más grande que el entero; su motivo no es el espacio.
+  referencia: https://en.wikipedia.org/wiki/Slowly_changing_dimension
+- id: R46-024
+  dominio: 4
+  tarea: '3.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: El cliente 42 se mudó de Valencia a Bilbao el 6 de marzo a las 10:00, y la columna fecha de los pedidos es de
+    tipo DATE. ¿En qué ciudad cuentan sus pedidos del 6 de marzo con la unión por rango?
+  opciones:
+  - id: a
+    texto: En Valencia, porque la fecha se compara como medianoche, antes de las 10:00
+  - id: b
+    texto: En Bilbao, porque el cambio fue ese mismo día
+  - id: c
+    texto: En las dos ciudades, porque el día solapa con el cambio
+  - id: d
+    texto: 'En ninguna: quedan sin cliente'
+  correctas:
+  - a
+  explicacion: Un DATE se compara con un TIMESTAMP como las 00:00 de ese día, que es anterior al cambio. El grano del hecho
+    es el día; si importara la hora, haría falta una marca de tiempo. En el laboratorio, los 9 pedidos del día 6 contaron
+    en Valencia.
+  distractores:
+    b: La versión de Bilbao empieza a las 10:00, después de las 00:00 con que se compara la fecha.
+    c: Con el intervalo cerrado por la izquierda y abierto por la derecha, cada instante cae en una sola versión.
+    d: La versión de Valencia cubre ese instante, así que todos los pedidos encuentran cliente.
+  referencia: https://en.wikipedia.org/wiki/Slowly_changing_dimension
+- id: R46-025
+  dominio: 4
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: En un modelo de dbt se escribe from {{ ref('stg_pedidos') }} en lugar de from main.stg_pedidos. ¿Qué se gana,
+    además de no escribir el esquema?
+  opciones:
+  - id: a
+    texto: Que la consulta se ejecute más rápido
+  - id: b
+    texto: Que dbt conozca la dependencia y construya stg_pedidos antes que este modelo
+  - id: c
+    texto: Que dbt copie los datos de stg_pedidos al modelo
+  - id: d
+    texto: Que stg_pedidos se convierta en una tabla en lugar de una vista
+  correctas:
+  - b
+  explicacion: ref declara una dependencia. Con todas ellas dbt construye el DAG y ejecuta cada modelo después de los que
+    lee. Al compilar, ref se sustituye por el nombre completo de la relación.
+  distractores:
+    a: El SQL compilado es el mismo nombre de tabla; ref no cambia el plan de ejecución.
+    c: ref solo pone el nombre de la relación en el SQL; no copia datos.
+    d: La materialización se configura en el propio modelo, no en quien lo referencia.
+  referencia: https://docs.getdbt.com/reference/dbt-jinja-functions/ref
+- id: R46-026
+  dominio: 4
+  tarea: '4.1'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada caso con la materialización de dbt que mejor encaja.
+  prompts:
+  - id: '1'
+    texto: Capa de staging que renombra y tipa una tabla de origen
+  - id: '2'
+    texto: Tabla de dimensión pequeña que consultan los analistas
+  - id: '3'
+    texto: Tabla de hechos con cientos de millones de filas que crece cada día
+  opciones:
+  - id: a
+    texto: view
+  - id: b
+    texto: table
+  - id: c
+    texto: incremental
+  - id: d
+    texto: ephemeral seed
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Una vista no ocupa espacio y siempre está al día, ideal para capas intermedias ligeras. Una tabla pequeña se
+    recalcula entera sin problema. Una tabla enorme que crece se construye de forma incremental para no reprocesarlo todo.
+  distractores:
+    d: No existe una materialización con ese nombre; seed es la carga de CSV pequeños y ephemeral es otra materialización
+      que no crea objeto en la base.
+  referencia: https://docs.getdbt.com/docs/build/models
+- id: R46-027
+  dominio: 4
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cómo decide dbt que una prueba de datos ha fallado?
+  opciones:
+  - id: a
+    texto: Si la consulta de la prueba lanza una excepción
+  - id: b
+    texto: Si el modelo probado tiene menos filas que en la ejecución anterior
+  - id: c
+    texto: Si la consulta de la prueba tarda más de lo configurado
+  - id: d
+    texto: Si la consulta de la prueba devuelve alguna fila
+  correctas:
+  - d
+  explicacion: Cada prueba es un SELECT que busca las filas que incumplen la regla. unique, por ejemplo, agrupa por la columna
+    y devuelve los valores con count(*) > 1. Si hay resultados, falla; el mensaje fue «Got 1 result, configured to fail if
+    != 0».
+  distractores:
+    a: Un error de SQL es un ERROR de ejecución, no el fallo normal de una prueba, que se basa en las filas devueltas.
+    b: dbt no compara con ejecuciones anteriores en sus pruebas genéricas; eso es observabilidad de volumen (lección 5).
+    c: El tiempo no interviene en el resultado de una prueba de datos.
+  referencia: https://docs.getdbt.com/docs/build/data-tests
+- id: R46-028
+  dominio: 4
+  tarea: '4.2'
+  tipo: matching
+  dificultad: baja
+  enunciado: Se insertan cinco pedidos sucios. Empareja cada error con la prueba que lo detectó en el laboratorio.
+  prompts:
+  - id: '1'
+    texto: Un pedido_id repetido
+  - id: '2'
+    texto: Un pedido del cliente 9999, que no existe
+  - id: '3'
+    texto: Un estado 'PAGADO' en mayúsculas
+  - id: '4'
+    texto: Una cantidad de -2
+  opciones:
+  - id: a
+    texto: unique
+  - id: b
+    texto: relationships
+  - id: c
+    texto: accepted_values
+  - id: d
+    texto: Prueba singular cantidad_positiva
+  - id: e
+    texto: not_null
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: unique detecta claves repetidas; relationships, claves foráneas sin padre; accepted_values, valores fuera de
+    la lista (distingue mayúsculas); y la regla de negocio de la cantidad se escribió como prueba singular en SQL.
+  distractores:
+    e: not_null detectó el quinto pedido sucio, el que tenía el cliente nulo; ninguno de estos cuatro tiene un nulo.
+  referencia: https://docs.getdbt.com/docs/build/data-tests
+- id: R46-029
+  dominio: 4
+  tarea: '4.2'
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: Con los cinco pedidos sucios en raw, ¿qué ocurrió en el laboratorio? Marca todas las que correspondan.
+  opciones:
+  - id: a
+    texto: dbt build saltó fct_ventas y sus pruebas, y salió con código 1
+  - id: b
+    texto: Tras dbt build, fct_ventas conservó sus 100 000 filas buenas
+  - id: c
+    texto: dbt run salió con código 0 y dejó en fct_ventas 2 filas sin cliente y 1 con cantidad negativa
+  - id: d
+    texto: dbt run detectó el pedido duplicado y abortó
+  - id: e
+    texto: dbt build borró los pedidos sucios de raw
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: dbt build ejecuta las pruebas de cada modelo antes de lo que depende de él, así que el error se quedó en staging
+    y el mart no se tocó. dbt run no ejecuta pruebas y cargó los datos sucios sin avisar.
+  distractores:
+    d: dbt run no ejecuta pruebas; el duplicado entró y además sustituyó al pedido 5 original por la estrategia delete+insert.
+    e: dbt no modifica las fuentes; los datos sucios siguen en raw hasta que alguien los corrija.
+  referencia: https://docs.getdbt.com/reference/commands/build
+- id: R46-030
+  dominio: 4
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un modelo incremental reprocesa los dos últimos días en cada ejecución y usa incremental_strategy='append' sin
+    unique_key. ¿Qué pasa al relanzarlo?
+  opciones:
+  - id: a
+    texto: Falla por clave primaria duplicada
+  - id: b
+    texto: dbt detecta las filas repetidas y no las inserta
+  - id: c
+    texto: 'Duplica las filas de la ventana: en el laboratorio pasó de 100 000 a 130 000 y luego a 160 000'
+  - id: d
+    texto: Sustituye la tabla entera
+  correctas:
+  - c
+  explicacion: append inserta lo que devuelve la consulta sin mirar lo que ya hay. Como la ventana solapa con lo ya cargado,
+    cada relanzamiento añade de nuevo esas 30 000 filas.
+  distractores:
+    a: La tabla no tiene clave primaria declarada, así que la base acepta las filas repetidas en silencio.
+    b: append no compara con lo existente; para eso están delete+insert o merge con unique_key.
+    d: Sustituir la tabla es lo que hace una materialización table o un --full-refresh, no un incremental.
+  referencia: https://docs.getdbt.com/docs/build/incremental-strategy
+- id: R46-031
+  dominio: 4
+  tarea: '4.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: El cambio de ciudad del cliente 42, con fecha del 6 de marzo, se carga cuando fct_ventas ya llega al 10 de marzo,
+    con una ventana incremental de dos días. ¿Qué pasó con sus pedidos del 7 de marzo?
+  opciones:
+  - id: a
+    texto: Pasaron a Bilbao en la siguiente ejecución, como los demás pedidos posteriores al cambio
+  - id: b
+    texto: dbt lanzó un error por incoherencia entre la dimensión y los hechos
+  - id: c
+    texto: Desaparecieron de fct_ventas
+  - id: d
+    texto: Siguieron asignados a Valencia hasta que se reconstruyó la tabla con --full-refresh
+  correctas:
+  - d
+  explicacion: La ventana reprocesó del 8 de marzo en adelante; los 13 pedidos del 7 quedaron fuera y conservaron la clave
+    de la versión de Valencia. Solo la reconstrucción completa los unió con la versión vigente en su fecha.
+  distractores:
+    a: Solo se reprocesa lo que cae en la ventana; el 7 de marzo estaba fuera.
+    b: dbt no compara la dimensión con los hechos ya cargados; la incoherencia es silenciosa.
+    c: Las filas fuera de la ventana no se tocan, ni para bien ni para mal.
+  referencia: https://docs.getdbt.com/docs/build/incremental-models
+- id: R46-032
+  dominio: 4
+  tarea: '4.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un snapshot de dbt con strategy timestamp y updated_at actualizado_en, ¿cómo decide que una fila de clientes
+    ha cambiado?
+  opciones:
+  - id: a
+    texto: Si actualizado_en es más reciente que el de la versión vigente
+  - id: b
+    texto: Compara las columnas del origen con las de la versión guardada
+  - id: c
+    texto: Si la fila se ha modificado en la última hora
+  - id: d
+    texto: Si cambia la clave cliente_id
+  correctas:
+  - a
+  explicacion: La estrategia timestamp confía en la columna updated_at del origen. Si es más reciente, cierra la versión vigente
+    (dbt_valid_to) y abre otra cuyo dbt_valid_from es ese instante.
+  distractores:
+    b: Eso hace la estrategia check, que compara las columnas indicadas cuando el origen no tiene una marca de tiempo fiable.
+    c: No hay una ventana de tiempo fija; se compara con lo guardado en el snapshot.
+    d: cliente_id es la unique_key que identifica al cliente; si cambiara, sería otro cliente, no una versión nueva.
+  referencia: https://docs.getdbt.com/docs/build/snapshots
+- id: R46-033
+  dominio: 4
+  tarea: '5.1'
+  tipo: multiple_response
+  dificultad: baja
+  enunciado: ¿Qué aporta un orquestador frente a un cron que lanza un script cada noche? Marca todas las que correspondan.
+  opciones:
+  - id: a
+    texto: Ejecuta cada paso cuando han terminado los que necesita, según un DAG
+  - id: b
+    texto: Reintenta los pasos que fallan por errores transitorios
+  - id: c
+    texto: Guarda el historial de qué se ejecutó, para qué día y con qué resultado
+  - id: d
+    texto: Hace que las cargas sean idempotentes sin cambiar su código
+  - id: e
+    texto: Corrige los datos sucios antes de cargarlos
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: El orquestador gestiona dependencias, planificación, reintentos e historial. Que reintentar sea seguro, o que
+    los datos sean correctos, depende de cómo estén escritas las cargas y sus comprobaciones.
+  distractores:
+    d: El orquestador repite el paso tal cual; si la carga es un INSERT a secas, el reintento duplica. La idempotencia se
+      diseña en la carga.
+    e: Puede ejecutar comprobaciones y detener lo que sigue, pero no sabe arreglar un dato sucio.
+  referencia: https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html
+- id: R46-034
+  dominio: 4
+  tarea: '5.1'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada orquestador con su forma principal de modelar el trabajo.
+  prompts:
+  - id: '1'
+    texto: Apache Airflow
+  - id: '2'
+    texto: Dagster
+  - id: '3'
+    texto: Prefect
+  opciones:
+  - id: a
+    texto: Un DAG de tareas definido en Python
+  - id: b
+    texto: 'Un grafo de activos: las tablas o ficheros que se producen'
+  - id: c
+    texto: Funciones Python decoradas como flows y tasks
+  - id: d
+    texto: Un fichero crontab con dependencias declaradas
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Airflow piensa en tareas y su orden; Dagster, en los datos que se producen (activos), con particiones y comprobaciones
+    asociadas; Prefect, en decorar el código Python existente.
+  distractores:
+    d: crontab solo programa comandos a horas fijas; no declara dependencias entre ellos.
+  referencia: https://docs.dagster.io/guides/build/assets
+- id: R46-035
+  dominio: 4
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una carga inserta un día de 10 000 pedidos en dos lotes, sin transacción. Se cae tras el primer lote y el orquestador
+    la reintenta entera. ¿Qué quedó en el laboratorio?
+  opciones:
+  - id: a
+    texto: 10 000 filas, porque el reintento repite la carga completa
+  - id: b
+    texto: 5000 filas, porque el reintento se descarta
+  - id: c
+    texto: Un error de clave duplicada en el reintento
+  - id: d
+    texto: 15 000 filas con 10 000 pedidos distintos, sin ningún error
+  correctas:
+  - d
+  explicacion: El primer lote quedó escrito (5000 filas) y el reintento volvió a insertar los dos lotes (10 000 más). Como
+    la tabla no tiene restricción de unicidad, el duplicado es silencioso.
+  distractores:
+    a: Repetir la carga completa sobre lo que ya escribió el primer intento suma, no sustituye.
+    b: El reintento sí se ejecutó y terminó bien; por eso hay más filas, no menos.
+    c: Sin una clave primaria o única declarada, la base acepta las filas repetidas.
+  referencia: https://en.wikipedia.org/wiki/Idempotence
+- id: R46-036
+  dominio: 4
+  tarea: '5.2'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena los pasos de una carga idempotente de un día por borrado e inserción.
+  opciones:
+  - id: a
+    texto: INSERT de los pedidos del día desde el origen
+  - id: b
+    texto: BEGIN
+  - id: c
+    texto: COMMIT
+  - id: d
+    texto: DELETE de las filas del día en el destino
+  correctas:
+  - b
+  - d
+  - a
+  - c
+  explicacion: Dentro de una transacción se borra lo que hubiera del día, de un intento anterior o de una carga previa, y
+    se inserta de nuevo. Si falla antes del COMMIT, el ROLLBACK deja el día como estaba; si se repite, el resultado es el
+    mismo.
+  referencia: https://en.wikipedia.org/wiki/Idempotence
+- id: R46-037
+  dominio: 4
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: El origen anula (borra) un pedido ya cargado y se vuelve a ejecutar un MERGE con WHEN MATCHED THEN UPDATE y WHEN
+    NOT MATCHED THEN INSERT. ¿Qué pasa con ese pedido en el destino?
+  opciones:
+  - id: a
+    texto: Se borra, porque MERGE sincroniza las dos tablas
+  - id: b
+    texto: Sigue en el destino, porque MERGE solo actúa sobre las filas que vienen en el origen
+  - id: c
+    texto: Se actualiza con importe cero
+  - id: d
+    texto: El MERGE falla por falta de coincidencia
+  correctas:
+  - b
+  explicacion: Las cláusulas MATCHED y NOT MATCHED se refieren a filas del origen. Una fila que solo está en el destino no
+    se toca, salvo que se añada WHEN NOT MATCHED BY SOURCE … THEN DELETE, acotado al periodo que se carga. En el laboratorio
+    quedaron 10 000 filas en lugar de 9999.
+  distractores:
+    a: MERGE no borra por sí solo; hay que pedirlo con WHEN NOT MATCHED BY SOURCE.
+    c: Ninguna cláusula pone el importe a cero; la fila queda con su valor anterior.
+    d: Que una fila del destino no tenga pareja no es un error; simplemente no se procesa.
+  referencia: https://duckdb.org/docs/current/sql/statements/merge_into
+- id: R46-038
+  dominio: 4
+  tarea: '5.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un paso del pipeline carga «los pedidos de ayer» calculando la fecha con current_date - 1. ¿Qué problema aparece
+    al hacer un backfill de enero?
+  opciones:
+  - id: a
+    texto: El backfill se ejecutaría en orden inverso
+  - id: b
+    texto: Ninguno, porque el orquestador ajusta current_date
+  - id: c
+    texto: Cada partición de enero cargaría en realidad los pedidos del día anterior a hoy
+  - id: d
+    texto: Los pedidos de enero se cargarían dos veces
+  correctas:
+  - c
+  explicacion: Para que un backfill funcione, el paso tiene que recibir el día que procesa como parámetro (la clave de partición)
+    en lugar de deducirlo del reloj. Si no, todas las ejecuciones cargan el mismo día.
+  distractores:
+    a: El orden de ejecución no es el problema; el problema es qué día procesa cada ejecución.
+    b: El orquestador pasa la clave de partición, pero no cambia el valor de current_date en la base de datos.
+    d: Con current_date no se cargaría enero ni una vez; se cargaría ayer repetidamente.
+  referencia: https://docs.dagster.io/guides/build/partitions-and-backfills/backfilling-data
+- id: R46-039
+  dominio: 4
+  tarea: '5.4'
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada señal de observabilidad de datos con la comprobación que la vigila.
+  prompts:
+  - id: '1'
+    texto: Frescura
+  - id: '2'
+    texto: Volumen
+  - id: '3'
+    texto: Nulos
+  - id: '4'
+    texto: Esquema
+  opciones:
+  - id: a
+    texto: max(fecha) frente a la fecha esperada
+  - id: b
+    texto: Filas del día frente a la media de los anteriores
+  - id: c
+    texto: Recuento de cliente_id IS NULL
+  - id: d
+    texto: Contrato con columnas y tipos declarados
+  - id: e
+    texto: Tiempo de CPU de la consulta
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: Frescura es si ha llegado el dato reciente; volumen, si llegan las filas de siempre; nulos, si faltan valores;
+    esquema, si ha cambiado la forma de la tabla.
+  distractores:
+    e: Es una métrica de rendimiento del sistema, no de la calidad del dato.
+  referencia: https://docs.dagster.io/guides/test/asset-checks
+- id: R46-040
+  dominio: 4
+  tarea: '5.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En Dagster, la comprobación de nulos de ventas_dia es bloqueante y falla al cargar un día con un cliente nulo.
+    ¿Qué ocurrió en el laboratorio?
+  opciones:
+  - id: a
+    texto: ventas_dia se escribió con las filas sucias, y resumen_dia no se ejecutó
+  - id: b
+    texto: Dagster borró las filas con nulos y siguió
+  - id: c
+    texto: ventas_dia no se escribió y resumen_dia tampoco
+  - id: d
+    texto: Se ejecutó todo, y el fallo solo quedó registrado
+  correctas:
+  - a
+  explicacion: La comprobación se evalúa sobre el activo ya materializado, así que ventas_dia ya tenía las filas sucias. Al
+    ser bloqueante, impidió que se calculara lo que depende de él. Para que no se publique nada sin validar se usa write-audit-publish.
+  distractores:
+    b: Dagster no modifica los datos; solo registra el resultado de la comprobación.
+    c: El activo ya estaba escrito cuando se ejecutó la comprobación; lo bloqueante es lo de después.
+    d: Eso hizo la comprobación de volumen, que no era bloqueante.
+  referencia: https://docs.dagster.io/guides/test/asset-checks
+- id: R46-041
+  dominio: 4
+  tarea: '5.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un modelo de dbt tiene contract enforced con producto_id declarado como integer, y su SELECT produce BIGINT.
+    ¿Qué hace dbt-core 1.12.7?
+  opciones:
+  - id: a
+    texto: Convierte la columna a integer y avisa
+  - id: b
+    texto: Se niega a construir el modelo y muestra la diferencia de tipos
+  - id: c
+    texto: Ignora el tipo, porque los contratos solo comprueban nombres de columnas
+  - id: d
+    texto: Construye la tabla y deja que falle la prueba not_null
+  correctas:
+  - b
+  explicacion: Con el contrato aplicado, dbt compara las columnas y los tipos del SELECT con los declarados antes de crear
+    la tabla. En el laboratorio falló con «data type mismatch» entre BIGINT e INTEGER.
+  distractores:
+    a: El contrato no convierte tipos; exige que coincidan.
+    c: El contrato comprueba nombres, tipos y número de columnas.
+    d: La comprobación es previa a la construcción; la tabla no llega a crearse.
+  referencia: https://docs.getdbt.com/docs/collaborate/govern/model-contracts
+- id: R46-042
+  dominio: 4
+  tarea: '2.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la orden de DuckDB que escribe las ventas en Parquet comprimido con ZSTD y particionado por mes, y la
+    consulta que lee solo marzo.
+  codigo:
+    lenguaje: sql
+    fuente: |
+      COPY (SELECT *, month(fecha) AS mes FROM ventas)
+        TO 'ventas_part' (FORMAT [[1]], COMPRESSION zstd, [[2]] (mes));
+
+      SELECT count(*)
+      FROM read_parquet('ventas_part/*/*.parquet', hive_partitioning = true)
+      WHERE [[3]] = 3;
+  huecos:
+  - id: '1'
+    respuestas:
+    - parquet
+    mayusculas: false
+  - id: '2'
+    respuestas:
+    - PARTITION_BY
+    mayusculas: false
+  - id: '3'
+    respuestas:
+    - mes
+  explicacion: FORMAT parquet elige el formato, PARTITION_BY crea un directorio mes=N por valor y, al filtrar por la columna
+    de partición, DuckDB descarta los ficheros de los otros meses sin abrirlos.
+  referencia: https://duckdb.org/docs/current/data/partitioning/partitioned_writes
+- id: R46-043
+  dominio: 4
+  tarea: '3.4'
+  tipo: completar
+  dificultad: alta
+  enunciado: Completa la unión que asigna a cada pedido la versión del cliente vigente en su fecha, con un intervalo cerrado
+    por la izquierda y abierto por la derecha.
+  codigo:
+    lenguaje: sql
+    fuente: |
+      SELECT p.pedido_id, c.cliente_sk, p.importe
+      FROM stg_pedidos p
+      LEFT JOIN dim_clientes c
+        ON c.cliente_id = p.cliente_id
+       AND p.fecha [[1]] c.valido_desde
+       AND (p.fecha [[2]] c.valido_hasta OR c.valido_hasta IS [[3]]);
+  huecos:
+  - id: '1'
+    respuestas:
+    - '>='
+  - id: '2'
+    respuestas:
+    - <
+  - id: '3'
+    respuestas:
+    - 'NULL'
+    mayusculas: false
+  explicacion: El pedido cae en la versión cuyo inicio es anterior o igual a su fecha y cuyo fin es posterior, o que sigue
+    vigente (fin nulo). Con >= y < cada instante pertenece a una sola versión.
+  referencia: https://docs.getdbt.com/docs/build/snapshots
+- id: R46-044
+  dominio: 4
+  tarea: '4.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el modelo incremental para que solo procese los dos últimos días cuando la tabla ya existe, y que relanzarlo
+    no duplique pedidos.
+  codigo:
+    lenguaje: sql
+    fuente: |
+      {{ config(materialized='incremental',
+                [[1]]='pedido_id',
+                incremental_strategy='delete+insert') }}
+
+      select pedido_id, fecha, importe from {{ ref('stg_pedidos') }}
+      {% if [[2]]() %}
+      where fecha >= (select max(fecha) - interval 2 day from {{ [[3]] }})
+      {% endif %}
+  huecos:
+  - id: '1'
+    respuestas:
+    - unique_key
+  - id: '2'
+    respuestas:
+    - is_incremental
+  - id: '3'
+    respuestas:
+    - this
+  explicacion: unique_key indica qué filas sustituir; is_incremental() es cierto cuando la tabla ya existe y no se pide --full-refresh;
+    this es la propia tabla del modelo, de la que se saca la última fecha cargada.
+  referencia: https://docs.getdbt.com/docs/build/incremental-models
+- id: R46-045
+  dominio: 4
+  tarea: '5.3'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el activo de Dagster particionado por día, que reintenta hasta dos veces y lee la fecha que procesa
+    de la partición.
+  codigo:
+    lenguaje: python
+    fuente: |
+      DIAS = dg.DailyPartitionsDefinition(start_date="2025-03-01")
+
+      @dg.asset(partitions_def=DIAS,
+                retry_policy=dg.[[1]](max_retries=2, delay=1))
+      def ventas_dia(context: dg.AssetExecutionContext):
+          dia = context.[[2]]
+          cargar_dia(dia)
+  huecos:
+  - id: '1'
+    respuestas:
+    - RetryPolicy
+  - id: '2'
+    respuestas:
+    - partition_key
+  explicacion: RetryPolicy define cuántas veces se repite el paso y con qué espera; context.partition_key es el día que toca
+    procesar. En el laboratorio, el 2 de marzo falló el primer intento y el reintento cargó sus 10 000 filas.
+  referencia: https://docs.dagster.io/guides/build/partitions-and-backfills/partitioning-assets

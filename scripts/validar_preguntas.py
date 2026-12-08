@@ -16,7 +16,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
 from curso.correccion import HUECO  # noqa: E402
-from curso import curvas, diagramas, glosario, simulacro as composicion  # noqa: E402
+from curso import autores, curvas, diagramas, diagramas_editorial, glosario, simulacro as composicion  # noqa: E402
 from curso.manifiesto import Manifiesto, descubrir  # noqa: E402
 
 TOLERANCIA = 10
@@ -304,6 +304,70 @@ def _validar_curso(raiz: Path, curso: Manifiesto, validador, minimos: bool, info
     return errores, avisos, resumen
 
 
+OBJETIVO_RE = re.compile(r"^\s*-\s+\*\*(\d+\.\d+)\*\*", re.M)
+
+
+def validar_temas(curso: Manifiesto) -> list[str]:
+    """Módulos con `tema.yaml` (Informática Básica): requisitos existentes y sin ciclos, temas planificados coherentes, `referencia` de cada pregunta de
+    repaso dentro de las `fuentes` del tema y `tarea` igual a un objetivo («- **N.M**») de la lección N del módulo."""
+    errores, requisitos = [], {}
+    modulos = {d.name: d for d in (curso.carpeta / "modulos").glob("*/") if (d / "tema.yaml").is_file()}
+    for nombre, d in sorted(modulos.items()):
+        rel = f"{curso.slug}/modulos/{nombre}"
+        tema = yaml.safe_load((d / "tema.yaml").read_text(encoding="utf8")) or {}
+        requisitos[nombre] = list(tema.get("requisitos") or [])
+        for r in requisitos[nombre]:
+            if not (curso.carpeta / "modulos" / r).is_dir():
+                errores.append(f"{rel}/tema.yaml: el requisito «{r}» no es un módulo del curso")
+        fuentes = tuple(tema.get("fuentes") or ())
+        objetivos = {}
+        for leccion in d.glob("*/README.md"):
+            m = re.match(r"(\d+)-", leccion.parent.name)
+            if m:
+                objetivos[int(m.group(1))] = set(OBJETIVO_RE.findall(leccion.read_text(encoding="utf8")))
+        repaso = d / "repaso.yaml"
+        for p in (yaml.safe_load(repaso.read_text(encoding="utf8")) or []) if repaso.is_file() else []:
+            ref, tarea = p.get("referencia"), str(p.get("tarea", ""))
+            if fuentes and isinstance(ref, str) and not _host_en(ref, fuentes):
+                errores.append(f"{rel}/repaso.yaml:{p.get('id')}: la referencia {ref} no pertenece a las fuentes del tema")
+            if objetivos and re.fullmatch(r"\d+\.\d+", tarea):
+                if tarea not in objetivos.get(int(tarea.split(".")[0]), set()):
+                    errores.append(f"{rel}/repaso.yaml:{p.get('id')}: el objetivo {tarea} no está en su lección")
+    planificados = curso.carpeta / "planificados.yaml"
+    plan = (yaml.safe_load(planificados.read_text(encoding="utf8")) or []) if planificados.is_file() else []
+    slugs_plan = {t.get("slug") for t in plan}
+    escritos = {n.split("-", 1)[1] for n in modulos}
+    for t in plan:
+        if t.get("slug") in escritos:
+            errores.append(f"{curso.slug}/planificados.yaml: «{t['slug']}» ya es un módulo: quítalo de la lista")
+        for r in t.get("requisitos") or []:
+            if r not in modulos and r not in slugs_plan:
+                errores.append(f"{curso.slug}/planificados.yaml: el requisito «{r}» de «{t.get('slug')}» no existe")
+    visitando, hechos = set(), set()
+
+    def ciclo(n: str) -> bool:
+        if n in hechos:
+            return False
+        if n in visitando:
+            return True
+        visitando.add(n)
+        hay = any(ciclo(r) for r in requisitos.get(n, ()) if r in requisitos)
+        visitando.discard(n)
+        hechos.add(n)
+        return hay
+
+    for n in sorted(requisitos):
+        if ciclo(n):
+            errores.append(f"{curso.slug}/modulos/{n}/tema.yaml: los requisitos forman un ciclo")
+            break
+    return errores
+
+
+def _host_en(url: str, hosts: tuple[str, ...]) -> bool:
+    host = (urlparse(url).hostname or "").lower()
+    return any(host == h or host.endswith("." + h) for h in hosts)
+
+
 def validar(raiz: Path, minimos: bool = True, cursos: list[str] | None = None, info: list[str] | None = None):
     """Valida los cursos de raiz/cursos (o solo los indicados). Devuelve (errores, avisos, resumen). Si se pasa `info`,
     añade en ella las líneas informativas (composición de los intentos del simulacro rotatorio)."""
@@ -318,8 +382,16 @@ def validar(raiz: Path, minimos: bool = True, cursos: list[str] | None = None, i
         manifiestos = {k: v for k, v in manifiestos.items() if k in cursos}
     for curso in manifiestos.values():
         e, a, r = _validar_curso(raiz, curso, validador, minimos, info)
-        errores += e + glosario.validar(curso.carpeta, raiz / "schemas") + diagramas.validar(
-            curso.carpeta, raiz / "schemas", estilo=(curso.carpeta / "fuentes").is_dir()) + curvas.validar(curso.carpeta)
+        if curso.diagramas == "editorial":
+            errores += diagramas_editorial.validar(curso.carpeta, raiz / "schemas")
+        else:
+            errores += diagramas.validar(curso.carpeta, raiz / "schemas",
+                                         estilo=curso.diagramas == "emoji" or (curso.carpeta / "fuentes").is_dir())
+        errores += e + glosario.validar(curso.carpeta, raiz / "schemas") + curvas.validar(curso.carpeta)
+        if (curso.carpeta / "autores.yaml").is_file():
+            errores += [f"{curso.slug}/{x}" for x in autores.leer(curso.carpeta, raiz / "schemas")[1]]
+        if curso.diagramas == "editorial":  # temario de la antigua biblioteca: lecciones con objetivos propios
+            errores += validar_temas(curso)
         avisos += a
         resumen.update(r)
     return errores, avisos, resumen

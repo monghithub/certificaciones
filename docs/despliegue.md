@@ -7,7 +7,6 @@ Con este repositorio y **una copia de la base de datos** se recupera la consola 
 | Qué | Dónde está | Si se pierde |
 |---|---|---|
 | Código, cursos y documentación | Este repositorio | Se clona de nuevo |
-| Fuente de «Informática Básica» | Repositorio privado `conocimiento` | El curso ya importado está aquí; solo hace falta para editarlo |
 | **Usuarios y avance** | Volumen de Docker, `/data/app.db` | **Solo se recupera de una copia** |
 | `.env` (claves y opciones) | Solo en la máquina | Se crea otro; las sesiones abiertas se cierran |
 | `libros.yaml` (material de terceros) | Solo en la instalación local | Se copia a mano; no se publica |
@@ -204,10 +203,10 @@ Si solo cambia el contenido de `cursos/`, basta con «Recargar contenido» en la
 
 ## Actualizar «Informática Básica»
 
-El curso se genera desde el repositorio `conocimiento`. Se edita allí y se importa:
+Se edita directamente en `cursos/informatica-basica/`, como los demás cursos (reglas en su `AGENTS.md`). Hasta el
+2026-12-08 se importaba de la biblioteca `conocimiento`, que está archivada. Tras cambiar un glosario:
 
 ```bash
-python scripts/importar_conocimiento.py /ruta/a/conocimiento/temas
 python scripts/generar_glosario.py
 ```
 

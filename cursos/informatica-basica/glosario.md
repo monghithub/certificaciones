@@ -2,10 +2,12 @@
 
 Términos del curso en orden alfabético, con sus variantes en inglés y en español. **Fichero generado** con `python scripts/generar_glosario.py` a partir de `glosario.yaml`: no lo edites a mano; edita el YAML y vuelve a generarlo. Los servicios se ordenan sin los prefijos «Amazon» y «AWS» (Amazon S3 aparece en la S).
 
-Total: 751 términos.
+Total: 807 términos.
 
 ## A
 
+- **AbortController** (AbortSignal). *Técnica.* API estándar del navegador para cancelar operaciones asíncronas. Su signal se pasa a fetch; al llamar a abort(), la petición se cancela y la promesa se rechaza con un AbortError.
+  - Referencia: <https://developer.mozilla.org/en-US/docs/Web/API/AbortController>
 - **Abstract Factory** (fábrica abstracta, fábricas abstractas). *Técnica.* Patrón creacional que define una interfaz con un método de creación por cada producto de una familia; cada implementación crea todos los productos de una misma variante, de modo que el cliente no puede mezclar variantes.
   - Usar cuando: Dos o más objetos varían juntos y mezclarlos es un error, como la fiscalidad de un país o los componentes de un tema visual.
   - No usar cuando: Solo varía un producto (basta Factory Method) o las piezas no tienen que ir juntas.
@@ -47,6 +49,14 @@ Total: 751 términos.
   - Referencia: <https://martinfowler.com/bliki/DDD_Aggregate.html>
 - **Aliasing** (alias compartido, referencia compartida). *Concepto.* Situación en la que dos variables apuntan al mismo objeto mutable, de modo que un cambio hecho a través de una se ve en la otra. Es la fuente de muchos errores que la inmutabilidad evita.
   - Referencia: <https://docs.python.org/3/library/copy.html>
+- **Almacén de datos** (almacenes de datos, data warehouse, almacén). *Concepto.* Base de datos analítica con tablas y esquema definido al cargar, consultada con SQL. Ejemplos son Snowflake, BigQuery o, en pequeño, DuckDB.
+  - Usar cuando: Para datos tabulares que un equipo de analistas consulta con SQL.
+  - No usar cuando: Para guardar en bruto grandes volúmenes de formatos variados (logs, imágenes), que encajan mejor en un lago.
+  - Referencia: <https://en.wikipedia.org/wiki/Data_warehouse>
+- **Almacenamiento columnar** (formato columnar, por columnas, columnar). *Concepto.* Organización de una tabla en disco que guarda juntos los valores de cada columna en lugar de los de cada fila. Permite leer solo las columnas que usa la consulta y comprime mucho mejor.
+  - Usar cuando: Para consultas analíticas que leen pocas columnas de muchas filas.
+  - No usar cuando: Para leer o escribir filas sueltas completas por clave, el caso de OLTP.
+  - Referencia: <https://en.wikipedia.org/wiki/Column-oriented_DBMS>
 - **ALPN** (Application-Layer Protocol Negotiation). *Concepto.* Extensión de TLS con la que cliente y servidor acuerdan, durante el saludo, qué protocolo de aplicación usarán sobre la conexión (h2 o http/1.1).
   - Referencia: <https://www.rfc-editor.org/rfc/rfc7301>
 - **Alucinación** (hallucination, confabulación). *Concepto.* Respuesta del modelo que suena plausible pero es falsa o inventada, porque genera texto probable, no comprobado.
@@ -71,10 +81,18 @@ Total: 751 términos.
   - Usar cuando: Para adaptar una función general a un caso concreto que se usa muchas veces o para pasarla a map o sorted.
   - No usar cuando: Si una función con nombre propio (def precio\_con\_iva\_general) se lee mejor; entonces, esa función.
   - Referencia: <https://docs.python.org/3/library/functools.html>
+- **Aprendizaje supervisado** (supervisado, supervised learning). *Concepto.* Aprender una función que va de unas variables de entrada a una salida conocida a partir de ejemplos etiquetados. Si la salida es una categoría, es clasificación; si es un número, regresión. Su opuesto es el no supervisado, que busca estructura en datos sin etiqueta (k-means).
+  - Usar cuando: Hay ejemplos históricos con la respuesta correcta y se quiere predecir esa respuesta en casos nuevos.
+  - No usar cuando: La regla se puede escribir a mano y es estable, o no hay etiquetas fiables.
+  - Referencia: <https://developers.google.com/machine-learning/intro-to-ml/supervised>
 - **Árbol** (tree, árboles). *Concepto.* Objeto de Git que representa un directorio. Lista nombres, permisos y el hash del blob o del árbol de cada entrada.
   - Referencia: <https://git-scm.com/book/en/v2/Git-Internals-Git-Objects>
 - **Árbol de búsqueda equilibrado** (TreeMap, árbol rojo-negro). *Concepto.* Árbol que mantiene las claves ordenadas y su altura en O(log n), de modo que buscar, insertar y borrar cuestan O(log n) y permite consultas por orden y rango.
   - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeMap.html>
+- **Árbol de decisión** (árboles de decisión, DecisionTreeClassifier). *Técnica.* Modelo que parte los datos con preguntas sobre una variable y un umbral, una tras otra, hasta llegar a hojas con una predicción. Se interpreta bien y no necesita escalado, pero sin límite de profundidad memoriza los datos.
+  - Usar cuando: Se necesita un modelo explicable, o como pieza de random forest y gradient boosting.
+  - No usar cuando: Solo y sin limitar su profundidad, que sobreajusta.
+  - Referencia: <https://scikit-learn.org/stable/modules/tree.html>
 - **Árbol de sintaxis abstracta** (AST, árbol sintáctico, abstract syntax tree). *Concepto.* Representación en árbol de una frase de un lenguaje, en la que cada nodo es una construcción de la gramática (una comparación, un y lógico) y sus hijos, las partes que combina. Los compiladores e intérpretes trabajan sobre él en lugar de sobre el texto.
   - Referencia: <https://en.wikipedia.org/wiki/Abstract_syntax_tree>
 - **ArchUnit**. *Técnica.* Biblioteca de Java para escribir pruebas que comprueban reglas de arquitectura, como dependencias entre paquetes o capas.
@@ -118,6 +136,8 @@ Total: 751 términos.
 
 - **Backend** (backends, backend remoto, backends remotos). *Concepto.* Lugar donde Terraform guarda el estado. El local es un fichero en el directorio; los remotos (S3, PostgreSQL, HCP Terraform…) lo comparten entre el equipo y la CI, y la mayoría lo bloquea durante cada operación.
   - Referencia: <https://developer.hashicorp.com/terraform/language/backend>
+- **Backfill** (backfills, recarga histórica). *Técnica.* Ejecutar un pipeline para periodos pasados, por ejemplo al ponerlo en marcha o tras corregir una transformación. Con particiones por fecha e idempotencia, consiste en relanzar las particiones afectadas.
+  - Referencia: <https://docs.dagster.io/guides/build/partitions-and-backfills/backfilling-data>
 - **Backstage**. *Técnica.* Marco abierto (Apache 2.0) para construir portales de desarrollo, creado por Spotify y alojado en la CNCF en fase de incubación.
   - Usar cuando: Hay muchos servicios y equipo para mantener el portal.
   - No usar cuando: Hay pocos servicios; basta una página de enlaces y plantillas de repositorio.
@@ -273,6 +293,10 @@ Total: 751 términos.
   - Referencia: <https://martinfowler.com/bliki/CodeSmell.html>
 - **codebase-memory-mcp**. *Técnica.* Servidor MCP local (licencia MIT, un solo binario) que construye un grafo de código persistente con Tree-sitter y SQLite y lo expone con herramientas como get\_architecture, trace\_path o detect\_changes. No incluye ningún modelo.
   - Referencia: <https://github.com/DeusData/codebase-memory-mcp>
+- **Codificación one-hot** (one-hot, OneHotEncoder). *Técnica.* Convertir una columna categórica en una columna binaria por categoría. Con handle\_unknown="ignore", una categoría que no se vio al entrenar se codifica como todo ceros en lugar de lanzar un error.
+  - Usar cuando: Variables categóricas con pocas categorías y sin orden.
+  - No usar cuando: Con miles de categorías distintas, donde crea demasiadas columnas.
+  - Referencia: <https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html>
 - **Código comentado** (commented-out code). *Concepto.* Código desactivado con comentarios «por si hace falta». Nadie sabe si sigue siendo útil y nadie se atreve a borrarlo. El historial de Git ya lo guarda; ruff lo detecta con ERA001.
   - Referencia: <https://docs.astral.sh/ruff/rules/commented-out-code/>
 - **Código de estado** (códigos de estado, status code). *Concepto.* Número de tres cifras de la respuesta que indica el resultado. La primera cifra da la clase, 1xx informativo, 2xx éxito, 3xx redirección, 4xx error del cliente y 5xx error del servidor.
@@ -301,6 +325,9 @@ Total: 751 términos.
   - Referencia: <https://openjdk.org/jeps/431>
 - **COLLSCAN** (IXSCAN). *Concepto.* Etapa de un plan de MongoDB que recorre toda la colección; IXSCAN recorre un índice. explain() muestra el plan y cuántos documentos y claves se examinaron.
   - Referencia: <https://www.mongodb.com/docs/manual/reference/explain-results/>
+- **ColumnTransformer** (ColumnTransformers). *Técnica.* Transformador de scikit-learn que aplica un preprocesado distinto a cada grupo de columnas (por ejemplo, imputar y escalar las numéricas y codificar las categóricas) y concatena el resultado.
+  - Usar cuando: Con datos tabulares que mezclan columnas numéricas y categóricas.
+  - Referencia: <https://scikit-learn.org/stable/modules/compose.html>
 - **Command** (comando). *Técnica.* Patrón de comportamiento que convierte una petición en un objeto, de modo que se puede guardar, encolar, registrar o deshacer.
   - Usar cuando: Hace falta deshacer, encolar o registrar operaciones.
   - Referencia: <https://refactoring.guru/design-patterns/command>
@@ -314,8 +341,10 @@ Total: 751 términos.
   - Referencia: <https://docs.astral.sh/ruff/rules/complex-structure/>
 - **CompletableFuture**. *Técnica.* Resultado futuro que se puede componer (thenCombine, thenCompose), limitar en el tiempo (completeOnTimeout, orTimeout) y recuperar de errores (exceptionally) sin bloquear.
   - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html>
-- **Componente** (componentes). *Concepto.* Unidad de despliegue, la más pequeña que se puede publicar como parte de un sistema; en Java, un fichero JAR. Los principios de componentes de Martin deciden qué clases van juntas y cómo dependen los componentes entre sí.
-  - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
+- **Componente** (componentes, component). *Concepto.* Función de JavaScript que recibe props y devuelve la interfaz que se debe ver, escrita en JSX. Su nombre empieza por mayúscula y debe ser pura durante el renderizado.
+  - Usar cuando: Para cada trozo de interfaz con sentido propio que se repite o que conviene probar por separado.
+  - No usar cuando: Para trocear por trocear; un componente de tres líneas que solo se usa una vez puede seguir dentro del padre.
+  - Referencia: <https://react.dev/learn/your-first-component>
 - **Componente Main** (componente principal, Main). *Concepto.* El componente más sucio y de más bajo nivel. Crea las fábricas, las estrategias y los adaptadores, los conecta y entrega el control al núcleo. En Spring Boot equivale a la clase de la aplicación y a las clases de configuración.
   - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
 - **Composición de APIs** (API composition). *Técnica.* Resolver una consulta que necesita datos de varios servicios llamando a cada uno y combinando las respuestas.
@@ -341,8 +370,8 @@ Total: 751 términos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1>
 - **ConcurrentHashMap**. *Técnica.* Mapa seguro para varios hilos. Cada operación es atómica, pero una secuencia de ellas (get y después put) no; para eso están merge, compute y putIfAbsent.
   - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html>
-- **Condición de carrera** (condiciones de carrera, race condition). *Concepto.* Fallo en el que el resultado depende del orden en que se intercalan los hilos. contador++ no es atómico (leer, sumar, escribir), y dos hilos pueden pisarse los incrementos.
-  - Referencia: <https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html>
+- **Condición de carrera** (condiciones de carrera, race condition). *Concepto.* Fallo que depende del orden en que terminan operaciones concurrentes. En una búsqueda, la respuesta de una consulta antigua llega después de la de la nueva y sobrescribe el resultado.
+  - Referencia: <https://react.dev/learn/you-might-not-need-an-effect>
 - **ConfigMap**. *Concepto.* Objeto que guarda configuración no confidencial en pares clave-valor, para inyectarla en los pods como variables de entorno o ficheros.
   - Referencia: <https://kubernetes.io/docs/concepts/configuration/configmap/>
 - **Conftest**. *Técnica.* Herramienta de código abierto (Apache 2.0) que aplica políticas Rego de OPA a ficheros de configuración, como el plan de Terraform en JSON, y falla si alguna regla deny se cumple.
@@ -369,10 +398,17 @@ Total: 751 términos.
   - Referencia: <https://docs.docker.com/learn/content/what-is-a-container/>
 - **Content Security Policy** (CSP). *Concepto.* Cabecera HTTP que indica al navegador de qué orígenes puede cargar scripts y otros recursos, como defensa adicional contra XSS.
   - Referencia: <https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html>
+- **Contexto** (context, useContext, createContext). *Concepto.* Mecanismo para que un componente pase un valor a todo su subárbol sin ir de prop en prop. Cuando el valor del proveedor cambia, se vuelven a renderizar todos los componentes que lo leen.
+  - Usar cuando: Para datos que leen muchos componentes a distintas profundidades, como el tema, el idioma o el usuario actual.
+  - No usar cuando: Para evitar pasar dos o tres props, o para estado que cambia muy a menudo y solo usan unos pocos.
+  - Referencia: <https://react.dev/learn/passing-data-deeply-with-context>
 - **Contexto de construcción**. *Concepto.* Conjunto de ficheros que se envían al constructor al hacer docker build. El fichero .dockerignore excluye lo que no debe enviarse.
   - Referencia: <https://docs.docker.com/build/concepts/context/>
 - **Contexto delimitado** (bounded context). *Técnica.* Límite dentro del cual un modelo y su lenguaje son coherentes; la misma palabra puede significar cosas distintas en contextos distintos.
   - Referencia: <https://martinfowler.com/bliki/BoundedContext.html>
+- **Contrato de datos** (contratos de datos, data contract, contrato). *Concepto.* Acuerdo explícito entre quien produce un conjunto de datos y quien lo consume sobre sus columnas, tipos y restricciones. En dbt, un contrato aplicado impide construir el modelo si su forma no coincide.
+  - Usar cuando: En tablas que consumen otros equipos o sistemas y cuya forma no debe cambiar sin avisar.
+  - Referencia: <https://docs.getdbt.com/docs/collaborate/govern/model-contracts>
 - **Contrato de equals y hashCode** (hashCode, equals). *Concepto.* En Java, dos objetos iguales según equals deben tener el mismo hashCode; si no se respeta, las tablas hash no los encuentran.
   - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html>
 - **Contrato primero** (contract-first, diseño guiado por el contrato). *Técnica.* Escribir y acordar la especificación OpenAPI antes que el código, y generar o validar la implementación a partir de ella. Lo contrario es generar el contrato desde el código.
@@ -423,6 +459,10 @@ Total: 751 términos.
 
 ## D
 
+- **dbt** (data build tool, dbt-core). *Técnica.* Herramienta que transforma datos dentro del almacén con modelos SQL. Resuelve las dependencias declaradas con ref y source, construye vistas, tablas o incrementales en orden y ejecuta pruebas de datos.
+  - Usar cuando: Para la transformación de un enfoque ELT con SQL, versionada y probada como código.
+  - No usar cuando: Para extraer o cargar datos desde las fuentes, que no es su función.
+  - Referencia: <https://docs.getdbt.com/docs/build/models>
 - **Decorator** (decorador). *Técnica.* Patrón estructural que añade comportamiento a un objeto envolviéndolo en otro con la misma interfaz. Los decoradores se pueden apilar.
   - Usar cuando: Hay que combinar comportamientos opcionales (caché, registro, compresión) sin una subclase para cada combinación.
   - Referencia: <https://refactoring.guru/design-patterns/decorator>
@@ -436,6 +476,9 @@ Total: 751 términos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9745.html>
 - **Deriva de configuración** (drift, OutOfSync). *Concepto.* Diferencia entre el estado real de un sistema y el declarado, causada por cambios manuales o fallos.
   - Referencia: <https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/>
+- **Deriva de datos** (deriva, data drift, deriva del concepto, concept drift). *Concepto.* Cambio, con el tiempo, de la distribución de los datos que llegan a producción respecto a los de entrenamiento (deriva de datos) o de la relación entre las variables y el resultado (deriva del concepto). Degrada el modelo sin que nada falle.
+  - Usar cuando: Para decidir qué vigilar y cuándo reentrenar un modelo en producción.
+  - Referencia: <https://en.wikipedia.org/wiki/Concept_drift>
 - **Desarrollo basado en el tronco** (trunk-based development). *Técnica.* Modelo de ramas en el que todos integran en la rama principal con ramas de vida muy corta (horas o pocos días).
   - Referencia: <https://trunkbaseddevelopment.com/>
 - **Desbordamiento de pila** (stack overflow, StackOverflowError, RecursionError). *Concepto.* Error que se produce cuando la pila de llamadas supera su tamaño máximo, normalmente por una recursión demasiado profunda. En Java es StackOverflowError, en Python RecursionError y en Node RangeError.
@@ -456,6 +499,14 @@ Total: 751 términos.
   - Usar cuando: Para decidir qué limpiar primero, que es lo que se toca a menudo y por eso paga más intereses.
   - No usar cuando: Como excusa para todo; el código de una zona que casi nadie toca puede no merecer el pago.
   - Referencia: <https://martinfowler.com/bliki/TechnicalDebtQuadrant.html>
+- **Dilema sesgo-varianza** (sesgo-varianza, sesgo y varianza, bias-variance). *Concepto.* El error de un modelo se reparte entre el sesgo (supuestos demasiado simples: subajuste) y la varianza (sensibilidad excesiva a la muestra concreta: sobreajuste). Aumentar la complejidad baja el sesgo y sube la varianza.
+  - Referencia: <https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff>
+- **Dimensión** (dimensiones, tabla de dimensión, tablas de dimensiones). *Concepto.* Tabla con el contexto descriptivo de los hechos (cliente, producto, fecha), cuyos atributos se usan para filtrar y agrupar.
+  - Referencia: <https://en.wikipedia.org/wiki/Dimension_(data_warehouse)>
+- **Dimensión lenta** (dimensiones lentas, slowly changing dimension, SCD, SCD tipo 2). *Técnica.* Dimensión cuyos atributos cambian de vez en cuando. El tipo 1 sobrescribe, el tipo 2 cierra la versión vigente e inserta otra con fechas de vigencia y su propia clave subrogada, y el tipo 3 guarda el valor anterior en otra columna.
+  - Usar cuando: El tipo 2, cuando las ventas deben analizarse con los atributos que tenían en su momento.
+  - No usar cuando: Para atributos que cambian a cada momento, como un saldo, que son hechos y no atributos de una dimensión.
+  - Referencia: <https://en.wikipedia.org/wiki/Slowly_changing_dimension>
 - **Dirección IP** (direcciones IP, IPv4, IPv6). *Concepto.* Identificador de una interfaz de red. IPv4 usa 32 bits (192.168.1.10) e IPv6, 128 bits (2a04:4e42:600::347).
   - Referencia: <https://www.rfc-editor.org/rfc/rfc791.html>
 - **Distancia a la secuencia principal** (distancia D). *Métrica.* D = |A + I − 1|, entre 0 y 1. Con D = 0 el componente está sobre la secuencia principal; cuanto más se acerque a 1, más cerca está de una de las dos zonas de exclusión.
@@ -493,6 +544,10 @@ Total: 751 términos.
   - Referencia: <https://www.finops.org/framework/capabilities/>
 - **Efectivamente final** (efectivamente finales, effectively final). *Concepto.* En Java, variable local que no se reasigna después de inicializarse, aunque no lleve final. Una lambda solo puede usar variables locales que sean final o efectivamente finales.
   - Referencia: <https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html>
+- **Efecto** (useEffect). *Concepto.* Código que se ejecuta después de pintar para sincronizar el componente con un sistema externo (una conexión, una suscripción, una petición). Se declara con useEffect, lleva una lista de dependencias y puede devolver una función de limpieza.
+  - Usar cuando: Para sincronizarse con algo fuera de React mientras el componente está en pantalla.
+  - No usar cuando: Para calcular datos a partir de props o estado, o para reaccionar a un evento del usuario; eso va en el renderizado o en el manejador.
+  - Referencia: <https://react.dev/learn/synchronizing-with-effects>
 - **Efecto secundario** (efectos secundarios, efectos, side effect, side effects). *Concepto.* Cambio observable fuera de una función (modificar una variable global o un argumento, escribir en disco, en la red o en la consola) o lectura de algo que puede cambiar sin que la función lo controle (el reloj, un número aleatorio, una base de datos).
   - Referencia: <https://docs.python.org/3/howto/functional.html>
 - **Ejecutor** (ExecutorService, pool de hilos). *Técnica.* Servicio que ejecuta tareas en un grupo de hilos y devuelve un Future por cada una. Separa qué se hace de cómo se reparte entre hilos.
@@ -501,6 +556,10 @@ Total: 751 términos.
   - Referencia: <https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation>
 - **Eliminación de tipos** (type stripping, strip-types). *Técnica.* Forma en que Node.js ejecuta ficheros .ts: sustituye la sintaxis de tipos por espacios, sin comprobarlos. Solo admite sintaxis borrable (no enum, por ejemplo).
   - Referencia: <https://nodejs.org/api/typescript.html>
+- **ELT** (extract, load, transform). *Técnica.* Extraer datos de las fuentes, cargarlos en bruto en el sistema analítico y transformarlos allí, normalmente con SQL. Conserva el bruto para poder corregir y recalcular.
+  - Usar cuando: Con almacenes o motores columnares capaces de transformar grandes volúmenes con SQL.
+  - No usar cuando: Si el dato en bruto no puede entrar en el sistema analítico.
+  - Referencia: <https://docs.getdbt.com/terms/elt>
 - **Embeber o referenciar** (embedding, referencing). *Técnica.* Decisión de modelado en bases de documentos: incluir los datos relacionados dentro del documento (se leen juntos) o guardarlos aparte con una referencia (crecen o se usan por separado).
   - Referencia: <https://www.mongodb.com/docs/manual/data-modeling/embedding/>
 - **Enfoque declarativo** (declarativo, declarativa, declarativos). *Concepto.* Forma de describir la infraestructura indicando el estado final deseado («quiero tres servidores»), y dejando que la herramienta calcule qué pasos hacen falta para llegar a él desde el estado actual.
@@ -521,7 +580,11 @@ Total: 751 términos.
   - Referencia: <https://www.postgresql.org/docs/current/transaction-iso.html>
 - **Estado de Terraform** (fichero de estado, terraform.tfstate). *Concepto.* Registro (terraform.tfstate) que relaciona cada recurso de la configuración con el objeto real que representa, con sus atributos. Terraform lo necesita para saber qué gestiona y calcular el plan. Contiene los valores en claro, incluidos los secretos.
   - Referencia: <https://developer.hashicorp.com/terraform/language/state>
-- **Estado deseado** (bucle de control, reconciliación). *Concepto.* Modelo de Kubernetes en el que se declara cómo debe estar el sistema y unos controladores comparan continuamente el estado real con el deseado y actúan para acercarlos.
+- **Estado derivado** (valor derivado, valores derivados). *Técnica.* Dato que se calcula durante el renderizado a partir de props o estado en lugar de guardarse en otro useState. Evita que dos copias del mismo dato se desincronicen.
+  - Usar cuando: Cuando un valor se puede calcular con lo que ya hay (un total, una lista filtrada, un nombre completo).
+  - No usar cuando: Si el cálculo es caro de verdad, se calcula igual pero se memoriza con useMemo.
+  - Referencia: <https://react.dev/learn/choosing-the-state-structure>
+- **Estado deseado** (bucle de control). *Concepto.* Modelo de Kubernetes en el que se declara cómo debe estar el sistema y unos controladores comparan continuamente el estado real con el deseado y actúan para acercarlos.
   - Referencia: <https://kubernetes.io/docs/concepts/architecture/controller/>
 - **Estado extrínseco**. *Concepto.* En Flyweight, la parte del estado que cambia de un objeto a otro (por ejemplo, la posición). Se guarda fuera del objeto compartido y se le pasa cuando hace falta.
   - Referencia: <https://refactoring.guru/design-patterns/flyweight>
@@ -529,6 +592,10 @@ Total: 751 términos.
   - Referencia: <https://refactoring.guru/design-patterns/flyweight>
 - **Estampida** (cache stampede, thundering herd). *Concepto.* Muchas peticiones encuentran a la vez una clave caducada y van todas al origen, que se satura justo cuando la caché debía protegerlo.
   - Referencia: <https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/>
+- **Estandarización** (estandarizar, StandardScaler, escalado, escalar). *Técnica.* Restar la media y dividir por la desviación típica de cada variable, aprendidas en el entrenamiento, para que todas queden en una escala comparable.
+  - Usar cuando: Modelos sensibles a la escala, como la regresión logística regularizada, k-means o los basados en distancias.
+  - No usar cuando: Árboles y sus conjuntos, que solo comparan umbrales y no dependen de la escala.
+  - Referencia: <https://scikit-learn.org/stable/modules/preprocessing.html>
 - **Estilo de arquitectura** (architectural style). *Concepto.* Conjunto de reglas sobre cómo se reparten las responsabilidades de un sistema y en qué dirección pueden ir sus dependencias, con unas ventajas y unos costes conocidos.
   - Referencia: <https://martinfowler.com/architecture/>
 - **Estrategia de mapeo** (estrategias de mapeo, mapeo entre fronteras). *Técnica.* Decisión sobre cuántos modelos hay a cada lado de una frontera y quién convierte entre ellos. Tom Hombergs distingue sin mapeo, mapeo en los dos sentidos, mapeo completo y mapeo en un sentido.
@@ -550,6 +617,10 @@ Total: 751 términos.
   - Referencia: <https://kubernetes.io/docs/concepts/overview/components/>
 - **Etiqueta** (etiquetas, label, labels, selector). *Concepto.* Par clave-valor que se asigna a los objetos (app=web). Los selectores usan las etiquetas para elegir objetos, por ejemplo qué pods gestiona un Deployment o a qué pods envía tráfico un Service.
   - Referencia: <https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/>
+- **ETL** (extract, transform, load). *Técnica.* Extraer datos de las fuentes, transformarlos en un servidor intermedio y cargar en el sistema analítico solo el resultado limpio.
+  - Usar cuando: Cuando un dato no puede entrar en bruto en el sistema analítico, por ejemplo datos personales que hay que anonimizar antes.
+  - No usar cuando: Cuando el almacén puede guardar el bruto y conviene poder recalcular las transformaciones.
+  - Referencia: <https://en.wikipedia.org/wiki/Extract,_transform,_load>
 - **Evaluación perezosa** (perezosa, perezoso, pereza, lazy evaluation). *Concepto.* Estrategia que calcula un valor solo cuando se necesita y solo hasta donde se necesita. Los streams de Java, los generadores de Python y los iteradores de JavaScript son perezosos; permiten trabajar con secuencias infinitas.
   - Usar cuando: Con secuencias grandes o infinitas, o cuando se necesita solo el principio (findFirst, islice, take).
   - No usar cuando: Si hay que recorrer los datos varias veces; entonces, materializar una lista, porque un stream o un generador se consume una sola vez.
@@ -659,6 +730,8 @@ Total: 751 términos.
   - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
 - **Fuente de datos** (fuentes de datos, data source, data sources). *Concepto.* Bloque data que solo lee información de algo que ya existe (un fichero, una imagen, una red creada por otro equipo) para usarla en la configuración. No crea ni cambia nada.
   - Referencia: <https://developer.hashicorp.com/terraform/language/data-sources>
+- **Fuga de datos** (fugas de datos, fuga, fugas, data leakage, leakage, fuga del objetivo, target leakage). *Concepto.* Información que el modelo ve al entrenar o evaluar y que no tendrá al predecir de verdad: estadísticas calculadas con los datos de prueba, o variables que dependen del resultado. Infla la métrica y el modelo falla en producción.
+  - Referencia: <https://scikit-learn.org/stable/common_pitfalls.html>
 - **Función de agregado** (GROUP BY, HAVING, agregados). *Concepto.* Función que resume varias filas en un valor (count, sum, avg, max). GROUP BY forma los grupos y HAVING filtra grupos después de agregar.
   - Referencia: <https://www.postgresql.org/docs/current/functions-aggregate.html>
 - **Función de aptitud** (fitness function). *Técnica.* Comprobación automática y repetible de una característica de la arquitectura (límites, rendimiento, dependencias) que se ejecuta, por ejemplo, en la CI.
@@ -706,6 +779,10 @@ Total: 751 términos.
   - Referencia: <https://docs.github.com/en/actions/tutorials/authenticate-with-github_token>
 - **GitOps**. *Técnica.* Gestión de sistemas en la que el estado deseado se declara y versiona en Git, y unos agentes lo traen y reconcilian continuamente con el estado real.
   - Referencia: <https://opengitops.dev/>
+- **Gradient boosting** (boosting, HistGradientBoostingClassifier). *Técnica.* Conjunto de árboles pequeños entrenados en secuencia, cada uno para corregir los errores de los anteriores. Suele dar la mejor precisión en datos tabulares, pero necesita ajustar la tasa de aprendizaje y el número de iteraciones para no sobreajustar.
+  - Usar cuando: Datos tabulares con relaciones no lineales y suficientes filas, con parada temprana.
+  - No usar cuando: Con pocos datos ruidosos y los valores por defecto sin validar.
+  - Referencia: <https://scikit-learn.org/stable/modules/ensemble.html>
 - **Grado de abstracción** (abstracción A). *Métrica.* A = Na / Nc, el número de clases abstractas e interfaces dividido entre el total de clases del componente. Va de 0 (todo concreto) a 1 (todo abstracto).
   - Referencia: <https://en.wikipedia.org/wiki/Software_package_metrics>
 - **Grafo** (nodo, arista, lista de adyacencia). *Concepto.* Conjunto de nodos unidos por aristas; se representa a menudo con una lista de adyacencia (cada nodo con sus vecinos).
@@ -714,6 +791,8 @@ Total: 751 términos.
   - Usar cuando: Preguntas de estructura, arquitectura o impacto de un cambio.
   - No usar cuando: Hay que entender la lógica dentro de una función.
   - Referencia: <https://arxiv.org/abs/2603.27277>
+- **Grano** (grain). *Concepto.* Lo que representa una fila de una tabla de hechos, por ejemplo una venta o un producto y día. Se decide antes que nada; mezclar granos en una tabla hace que las sumas cuenten de más.
+  - Referencia: <https://en.wikipedia.org/wiki/Fact_table>
 - **gRPC**. *Técnica.* Marco de llamadas a procedimiento remoto sobre HTTP/2. El contrato se define con Protocol Buffers, y admite llamadas unarias y streaming en cualquiera de los dos sentidos.
   - Usar cuando: Comunicación entre servicios internos con contratos estrictos, mucho tráfico o streaming.
   - No usar cuando: La API la consumen navegadores o terceros sin herramientas de gRPC.
@@ -751,6 +830,8 @@ Total: 751 términos.
   - Usar cuando: Muchas tareas concurrentes que esperan E/S, como peticiones de un servidor.
   - No usar cuando: Tareas largas intensivas de CPU; no se deben reunir en pools.
   - Referencia: <https://docs.oracle.com/en/java/javase/25/core/virtual-threads.html>
+- **Hiperparámetro** (hiperparámetros, GridSearchCV). *Concepto.* Ajuste del modelo que no se aprende de los datos y se fija antes de entrenar: la profundidad de un árbol, la tasa de aprendizaje, la regularización C. Se eligen con búsqueda y validación cruzada, sin tocar el conjunto de prueba.
+  - Referencia: <https://scikit-learn.org/stable/modules/grid_search.html>
 - **Hipervisor** (hipervisores). *Concepto.* Capa que reparte el hardware entre varios sistemas operativos aislados. En el uso corriente, el término incluye a veces el VMM.
   - Referencia: <https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/architecture>
 - **Histograma** (histogram, buckets). *Métrica.* Métrica que cuenta observaciones (como duraciones) en intervalos o buckets, de la que se calculan percentiles. Los límites de los buckets deben ajustarse a la unidad y al rango de los valores.
@@ -759,6 +840,10 @@ Total: 751 términos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc2104.html>
 - **Holder** (initialization-on-demand holder, idioma del holder). *Técnica.* Forma de escribir un Singleton perezoso y seguro con hilos en Java guardando la instancia en una clase interna estática. La JVM inicializa esa clase una sola vez y solo cuando se usa por primera vez.
   - Referencia: <https://en.wikipedia.org/wiki/Initialization-on-demand_holder_idiom>
+- **Hook** (hooks). *Concepto.* Función de React cuyo nombre empieza por use (useState, useEffect, useContext…) que da a un componente acceso a estado y otras funciones de React. Solo se llama en el nivel superior de un componente o de otro hook, nunca dentro de condiciones o bucles.
+  - Referencia: <https://react.dev/reference/rules/rules-of-hooks>
+- **Hook propio** (hooks propios, custom hook). *Técnica.* Función que empieza por use y llama a otros hooks para reutilizar lógica con estado entre componentes. Cada componente que la usa tiene su propio estado; se comparte la lógica, no los datos.
+  - Referencia: <https://react.dev/learn/reusing-logic-with-custom-hooks>
 - **HorizontalPodAutoscaler** (HPA, autoescalado horizontal). *Concepto.* Objeto que ajusta automáticamente el número de réplicas de un Deployment según métricas como el uso de CPU.
   - Referencia: <https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/>
 - **HTTP** (Hypertext Transfer Protocol). *Concepto.* Protocolo de aplicación sin estado basado en peticiones y respuestas. Su semántica (métodos, códigos de estado, cabeceras) es común a todas las versiones y se define en el RFC 9110.
@@ -778,9 +863,9 @@ Total: 751 términos.
 
 - **ID token** (id\_token). *Concepto.* JWT de OpenID Connect que dice al cliente quién se ha autenticado, cuándo y ante qué proveedor. Es para el cliente, no para enviarlo a las API.
   - Referencia: <https://openid.net/specs/openid-connect-core-1_0.html>
-- **Idempotencia** (idempotente, idempotentes). *Concepto.* Propiedad de un método por la que repetir la misma petición varias veces tiene el mismo efecto en el servidor que hacerla una vez. Son idempotentes los métodos seguros, PUT y DELETE; POST no lo es.
-  - Usar cuando: Hay que decidir si un cliente puede reintentar automáticamente una petición que falló a medias.
-  - Referencia: <https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2>
+- **Idempotencia** (idempotente, idempotentes, idempotency). *Concepto.* Propiedad de una operación que deja el mismo resultado se ejecute una o varias veces. En una carga de datos, es lo que permite reintentarla sin duplicar ni perder filas.
+  - Usar cuando: En toda carga que un orquestador pueda reintentar o que haya que relanzar en un backfill.
+  - Referencia: <https://en.wikipedia.org/wiki/Idempotence>
 - **Identidad administrada** (identidades administradas, managed identity, managed identities). *Concepto.* Identidad que Azure gestiona para un recurso (una máquina virtual, una app de App Service), sin credenciales que el desarrollador tenga que guardar ni rotar. Puede ser asignada por el sistema o por el usuario.
   - Referencia: <https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview>
 - **Identificador de cliente** (client ID, application ID, appId). *Concepto.* GUID único global que identifica un registro de aplicación. Es el client\_id de OAuth.
@@ -878,6 +963,8 @@ Total: 751 términos.
   - Referencia: <https://www.postgresql.org/docs/current/tutorial-join.html>
 - **journald** (journalctl, diario de systemd). *Técnica.* Servicio que recoge los registros del sistema y de los servicios. journalctl los consulta por unidad, fecha o prioridad.
   - Referencia: <https://www.freedesktop.org/software/systemd/man/latest/journalctl.html>
+- **JSX** (TSX). *Concepto.* Extensión de sintaxis que permite escribir marcado parecido a HTML dentro de JavaScript. El compilador lo convierte en llamadas a funciones; TypeScript lo comprueba en los ficheros .tsx con la opción jsx.
+  - Referencia: <https://react.dev/learn/writing-markup-with-jsx>
 - **JWKS** (JSON Web Key Set, jwks\_uri). *Concepto.* Conjunto de claves públicas del servidor de autorización, publicado en una URL, con el que las API validan la firma de los tokens.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc7517>
 - **JWT** (JSON Web Token). *Concepto.* Token con una cabecera, una carga y una firma, codificadas en Base64URL. La carga se lee sin clave; la firma solo garantiza que nadie la ha modificado.
@@ -885,10 +972,18 @@ Total: 751 términos.
 
 ## K
 
+- **k-means** (KMeans). *Técnica.* Algoritmo de aprendizaje no supervisado que reparte los puntos en k grupos asignando cada uno al centroide más cercano y recalculando los centroides hasta que se estabilizan. Hay que elegir k y depende de la escala de las variables.
+  - Usar cuando: Segmentar datos numéricos sin etiquetas en grupos compactos de tamaño parecido.
+  - No usar cuando: Grupos con formas alargadas o tamaños muy distintos, o variables categóricas.
+  - Referencia: <https://scikit-learn.org/stable/modules/clustering.html>
 - **Kata Containers** (Kata). *Técnica.* Runtime compatible con OCI que ejecuta cada pod en una máquina virtual ligera, con el VMM que se configure.
   - Usar cuando: Pods no fiables que necesitan un Linux completo.
   - No usar cuando: Nodos sin virtualización: usa gVisor.
   - Referencia: <https://github.com/kata-containers/kata-containers/blob/main/docs/design/virtualization.md>
+- **key** (keys). *Concepto.* Atributo especial que identifica a cada elemento de una lista entre renderizados. Debe ser estable y único entre hermanos; el índice del array deja de identificar al elemento si la lista se reordena.
+  - Usar cuando: En cada elemento generado con map, con un id que venga de los datos.
+  - No usar cuando: El índice como key solo es aceptable si la lista no se reordena, no se filtra y sus elementos no tienen estado.
+  - Referencia: <https://react.dev/learn/rendering-lists>
 - **Keycloak**. *Técnica.* Servidor de gestión de identidades y accesos de código abierto que implementa OpenID Connect, OAuth 2.0 y SAML: inicio de sesión único, usuarios, roles, federación y proveedores externos.
   - Referencia: <https://www.keycloak.org/documentation>
 - **kubectl**. *Técnica.* Herramienta de línea de comandos para hablar con la API de Kubernetes: aplicar manifiestos, consultar el estado, ver registros o ejecutar comandos en los pods.
@@ -904,6 +999,10 @@ Total: 751 términos.
 
 - **Lag** (retraso del consumidor). *Métrica.* Diferencia entre el último offset de una partición y el offset confirmado por un grupo: cuántos eventos le quedan por procesar.
   - Referencia: <https://kafka.apache.org/41/design/design/>
+- **Lago de datos** (lagos de datos, data lake, lago). *Concepto.* Almacenamiento barato de ficheros donde se guarda todo en bruto, estructurado o no; el esquema se aplica al leer. Sin catálogo ni control de calidad se critica como «pantano de datos».
+  - Referencia: <https://martinfowler.com/bliki/DataLake.html>
+- **Lakehouse** (data lakehouse). *Concepto.* Ficheros abiertos en un lago (normalmente Parquet) con una capa de formato de tabla, como Apache Iceberg o Delta Lake, que añade transacciones, esquema y versiones para consultarlos con SQL como un almacén.
+  - Referencia: <https://en.wikipedia.org/wiki/Data_lakehouse>
 - **Lambda** (lambdas, función flecha, funciones flecha, arrow function). *Concepto.* Función anónima escrita como expresión: x -> x + 1 en Java, (x) => x + 1 en TypeScript, lambda x: x + 1 en Python. En Python solo admite una expresión; para algo más largo se usa def.
   - Referencia: <https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html>
 - **Lease** (concesión, arrendamiento). *Concepto.* Derecho con caducidad que hay que renovar. Si el dueño deja de renovarlo, porque cayó o quedó aislado, caduca y otro puede tomarlo.
@@ -924,6 +1023,9 @@ Total: 751 términos.
   - Usar cuando: Con objetos que tienen reglas, para que un cambio en su estructura no obligue a tocar a quien los usa.
   - No usar cuando: Al pie de la letra sobre estructuras de datos sin reglas; navegar sus campos está bien y los métodos que solo delegan sobran.
   - Referencia: <https://en.wikipedia.org/wiki/Law_of_Demeter>
+- **Línea base** (líneas base, baseline, DummyClassifier, DummyRegressor). *Técnica.* Modelo trivial que no mira las variables (predecir la clase mayoritaria o la media) y fija la cifra que cualquier modelo de verdad tiene que superar.
+  - Usar cuando: Siempre, antes de presentar la métrica de un modelo.
+  - Referencia: <https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html>
 - **Linealizabilidad** (linearizable, lectura linealizable). *Concepto.* Garantía de que el sistema se comporta como una sola copia, y cada lectura ve la última escritura confirmada. Es la consistencia más fuerte para un solo objeto.
   - Referencia: <https://jepsen.io/consistency>
 - **Lista dinámica** (array dinámico, ArrayList, list). *Concepto.* Secuencia en memoria contigua que crece reservando más capacidad de la necesaria. Acceso por índice O(1); insertar o borrar al principio, O(n).
@@ -961,6 +1063,10 @@ Total: 751 términos.
   - Usar cuando: Hay que volver a un estado anterior completo, por ejemplo porque la operación no tiene inversa.
   - No usar cuando: El estado es grande y cada operación sabe deshacerse; Command gasta menos memoria. Con objetos inmutables basta conservar la referencia.
   - Referencia: <https://refactoring.guru/design-patterns/memento>
+- **memo** (React.memo). *Técnica.* Envoltorio que evita volver a renderizar un componente si sus props no han cambiado según Object.is. Junto con useMemo y useCallback, mantiene estables los objetos y funciones que recibe.
+  - Usar cuando: Cuando una medición muestra que un componente caro se renderiza a menudo con las mismas props.
+  - No usar cuando: Por defecto en todos los componentes; si alguna prop es un objeto o una función nueva en cada render, no evita nada.
+  - Referencia: <https://react.dev/reference/react/memo>
 - **Memoización** (memoization, @cache). *Técnica.* Guardar el resultado de una función para cada argumento y reutilizarlo, evitando repetir cálculos en recursiones con subproblemas repetidos.
   - Referencia: <https://docs.python.org/3/library/functools.html#functools.cache>
 - **Método HTTP** (métodos HTTP, método, verbo HTTP). *Concepto.* La acción que pide la petición sobre el recurso, como GET, POST, PUT, DELETE o PATCH. Cada método tiene una semántica definida, y de ella depende si es seguro o idempotente.
@@ -1006,6 +1112,14 @@ Total: 751 términos.
   - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
 - **Modelo de respuesta** (modelos de respuesta, response model). *Concepto.* Estructura de datos simple con el resultado de un caso de uso. No contiene entidades ni formato de pantalla; la fecha va como fecha, no como texto.
   - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
+- **Modelo en estrella** (esquema en estrella, star schema, estrella). *Técnica.* Modelo analítico con una tabla de hechos en el centro, que guarda medidas y claves, y tablas de dimensiones alrededor con el contexto descriptivo. Desnormaliza a propósito para que las consultas sean sencillas.
+  - Usar cuando: Para tablas analíticas que se filtran y agrupan por atributos descriptivos.
+  - No usar cuando: En la base de datos de la aplicación, donde manda la normalización.
+  - Referencia: <https://en.wikipedia.org/wiki/Star_schema>
+- **Modelo incremental** (modelos incrementales, incremental). *Técnica.* Modelo de dbt que se construye entero la primera vez y después solo procesa lo nuevo, mezclándolo con lo existente según su estrategia (append, delete+insert o merge).
+  - Usar cuando: Para tablas grandes que crecen con el tiempo y son caras de recalcular enteras.
+  - No usar cuando: Para tablas pequeñas, donde una tabla completa evita ventanas y cambios tardíos que vigilar.
+  - Referencia: <https://docs.getdbt.com/docs/build/incremental-models>
 - **Modelo relacional**. *Concepto.* Modelo de datos propuesto por Edgar F. Codd en 1970 en el que los datos se organizan en relaciones (tablas) de tuplas (filas) con atributos (columnas), y se consultan con operaciones sobre conjuntos.
   - Referencia: <https://en.wikipedia.org/wiki/Relational_model>
 - **Modelo TCP/IP** (pila TCP/IP, capas de red). *Concepto.* Organización de las redes en capas, cada una apoyada en la de debajo. Enlace (Ethernet, wifi), internet (IP), transporte (TCP, UDP, QUIC) y aplicación (HTTP, DNS).
@@ -1057,6 +1171,8 @@ Total: 751 términos.
   - Referencia: <https://www.postgresql.org/docs/current/transaction-iso.html>
 - **Nivel de una política** (alto nivel, bajo nivel). *Concepto.* Distancia de una política a las entradas y salidas del sistema. Cuanto más lejos de la entrada y la salida, más alto es su nivel. Las dependencias de código deben ir de las políticas de bajo nivel a las de alto nivel.
   - Referencia: <https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166>
+- **Nombre accesible** (nombres accesibles, etiqueta accesible, accessible name). *Concepto.* Texto con el que las tecnologías de apoyo anuncian un elemento. Sale del contenido, de un label asociado o de aria-label. Un botón con solo un icono no tiene nombre si no se le da.
+  - Referencia: <https://developer.mozilla.org/en-US/docs/Glossary/Accessible_name>
 - **Nonce** (IV, vector de inicialización). *Concepto.* Valor que se usa una sola vez con una misma clave. En AES-GCM, reutilizarlo revela la relación entre los mensajes y rompe la autenticación.
   - Referencia: <https://csrc.nist.gov/pubs/sp/800/38/d/final>
 - **Normalización** (forma normal, formas normales, 1FN, 2FN, 3FN). *Técnica.* Proceso de organizar las tablas para eliminar la redundancia y las anomalías de inserción, actualización y borrado, siguiendo las formas normales (1FN, 2FN, 3FN…).
@@ -1102,6 +1218,14 @@ Total: 751 términos.
   - Referencia: <https://kafka.apache.org/41/design/design/>
 - **oid** (object ID). *Concepto.* Claim con el identificador inmutable del usuario o la entidad de servicio en el tenant; es el mismo para todas las aplicaciones del tenant, a diferencia de sub, que cambia por aplicación.
   - Referencia: <https://learn.microsoft.com/en-us/entra/identity-platform/access-token-claims-reference>
+- **OLAP** (online analytical processing). *Concepto.* Uso de una base de datos para analizar, con consultas que recorren millones de filas y pocas columnas para agregarlas. Suele apoyarse en almacenamiento por columnas y modelos desnormalizados.
+  - Usar cuando: Para informes, cuadros de mando y exploración de datos históricos.
+  - No usar cuando: Para servir a una aplicación que lee y escribe filas sueltas.
+  - Referencia: <https://en.wikipedia.org/wiki/Online_analytical_processing>
+- **OLTP** (online transaction processing). *Concepto.* Uso de una base de datos para servir a una aplicación, con muchas lecturas y escrituras pequeñas y concurrentes por clave, sobre un modelo normalizado y almacenamiento por filas.
+  - Usar cuando: Para la base de datos de la propia aplicación, que registra pedidos, usuarios o pagos.
+  - No usar cuando: Para agregados sobre millones de filas o análisis históricos, que compiten con la aplicación.
+  - Referencia: <https://en.wikipedia.org/wiki/Online_transaction_processing>
 - **Open Policy Agent** (OPA, Rego). *Técnica.* Motor de políticas de código abierto (Apache 2.0) de la CNCF. Las políticas se escriben en el lenguaje Rego y se evalúan sobre cualquier documento JSON.
   - Referencia: <https://www.openpolicyagent.org/docs/policy-language>
 - **open-codebase-index**. *Técnica.* Índice semántico de código con motor en Rust y Tree-sitter (licencia MIT) que combina vectores, BM25 y un grafo de llamadas consultable, para Claude Code, Codex y otros clientes MCP.
@@ -1157,8 +1281,20 @@ Total: 751 términos.
   - Referencia: <https://simonbrown.je/modular-monolith/>
 - **Parametrización** (parametrize, pytest.mark.parametrize). *Técnica.* Ejecutar la misma prueba con varios conjuntos de datos de entrada y resultado esperado, cada uno como un caso independiente.
   - Referencia: <https://docs.pytest.org/en/stable/how-to/parametrize.html>
+- **Parquet** (Apache Parquet). *Técnica.* Formato de fichero columnar abierto. Divide los datos en grupos de filas y, dentro, en un fragmento por columna partido en páginas; el pie guarda el esquema y el mínimo y el máximo de cada fragmento.
+  - Usar cuando: Para guardar datos que se van a analizar, sobre todo si son muchos.
+  - No usar cuando: Para intercambiar unas pocas filas con una persona o una hoja de cálculo, donde un CSV es más práctico.
+  - Referencia: <https://parquet.apache.org/docs/file-format/>
 - **Partición de red** (partición, split brain). *Concepto.* La red se divide y unos nodos no pueden hablar con otros, aunque todos sigan funcionando. En etcd solo el lado con mayoría sigue aceptando escrituras.
   - Referencia: <https://etcd.io/docs/v3.6/op-guide/failures/>
+- **Partición train/validation/test** (conjunto de prueba, conjunto de test, conjunto de entrenamiento, conjunto de validación, train\_test\_split). *Técnica.* Separar los datos en entrenamiento (para ajustar el modelo), validación (para elegir modelo e hiperparámetros) y prueba (para medir una sola vez al final). El conjunto de prueba simula datos que el modelo no ha visto nunca.
+  - Usar cuando: En todo proyecto supervisado, antes de mirar los datos con detalle.
+  - No usar cuando: Con series temporales no se baraja al azar; se parte por fecha.
+  - Referencia: <https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets>
+- **Particionado** (particionar, particiones, partitioning). *Técnica.* Dividir un conjunto de datos según el valor de una columna (por ejemplo, un directorio mes=3 por cada mes) para que las consultas y las cargas trabajen solo con las partes que necesitan.
+  - Usar cuando: Con una columna de pocos valores que casi todas las consultas o cargas filtran, como la fecha.
+  - No usar cuando: Con columnas de muchos valores, que producen miles de ficheros pequeños; DuckDB recomienda al menos 100 MB por partición.
+  - Referencia: <https://duckdb.org/docs/current/data/partitioning/hive_partitioning>
 - **Pasarela de API** (API gateway, BFF, backend for frontend). *Técnica.* Punto de entrada único que enruta las peticiones a los servicios y concentra funciones comunes como autenticación o límites; un BFF es una pasarela específica para un tipo de cliente.
   - Referencia: <https://microservices.io/patterns/apigateway.html>
 - **Paso de tokens** (token passthrough). *Concepto.* Antipatrón en el que un servidor acepta o reenvía tokens que no se emitieron para él. La especificación de MCP lo prohíbe.
@@ -1229,6 +1365,9 @@ Total: 751 términos.
   - Referencia: <https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy>
 - **Postcondición** (postcondiciones). *Concepto.* Condición que una operación garantiza al terminar. Un subtipo no puede ofrecer postcondiciones más débiles que su tipo base.
   - Referencia: <https://en.wikipedia.org/wiki/Liskov_substitution_principle>
+- **Precision, recall y F1** (precision, recall, F1). *Métrica.* Precision es la fracción de positivos predichos que lo son de verdad; recall (exhaustividad), la fracción de positivos reales que el modelo encuentra; F1, su media armónica. Con clases desbalanceadas informan mucho más que la accuracy.
+  - Usar cuando: Clasificación en la que la clase positiva es rara o los dos tipos de error cuestan distinto.
+  - Referencia: <https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall>
 - **Precondición** (precondiciones). *Concepto.* Condición que debe cumplirse antes de llamar a una operación. Según Liskov, un subtipo no puede exigir precondiciones más fuertes que su tipo base.
   - Referencia: <https://en.wikipedia.org/wiki/Liskov_substitution_principle>
 - **Preparar, actuar, comprobar** (Arrange, Act, Assert, AAA). *Técnica.* Estructura de una prueba en tres partes: preparar los datos, ejecutar la acción y comprobar el resultado.
@@ -1281,6 +1420,8 @@ Total: 751 términos.
   - Referencia: <https://prometheus.io/docs/prometheus/latest/querying/functions/>
 - **Propiedades tipadas** (@ConfigurationProperties, ConfigurationProperties). *Técnica.* Vincular un grupo de propiedades de configuración (tienda.\*) a una clase o record, con validación, en lugar de leerlas una a una con @Value.
   - Referencia: <https://docs.spring.io/spring-boot/reference/features/external-config.html>
+- **Props** (prop). *Concepto.* Argumentos que un componente recibe de su padre, como un único objeto. Son de solo lectura; en TypeScript se describen con un type o una interface.
+  - Referencia: <https://react.dev/learn/passing-props-to-a-component>
 - **Protocol Buffers** (protobuf, .proto). *Técnica.* Lenguaje de definición de esquemas y formato binario de serialización. Cada campo tiene un número que lo identifica en el mensaje, y por eso los números no se reutilizan.
   - Referencia: <https://protobuf.dev/programming-guides/proto3/>
 - **Protocolo** (typing.Protocol, Protocol). *Concepto.* Tipo de Python que define una interfaz estructural: cualquier clase con los métodos indicados lo cumple, sin necesidad de heredar de él. Lo comprueban los verificadores de tipos estáticos.
@@ -1360,6 +1501,11 @@ Total: 751 términos.
   - Referencia: <https://arxiv.org/abs/2005.11401>
 - **Raíz de composición** (composition root). *Técnica.* Único lugar del programa donde se crean los objetos y se conectan entre sí, como el main o una clase @Configuration de Spring. Decide cuántas instancias hay de cada cosa, sin que las clases lo sepan.
   - Referencia: <https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html>
+- **Random forest** (bosque aleatorio, RandomForestClassifier). *Técnica.* Conjunto de muchos árboles entrenados en paralelo, cada uno con una muestra con reemplazo de las filas y un subconjunto aleatorio de variables en cada corte. Promedia sus predicciones, lo que reduce la varianza.
+  - Usar cuando: Como primer modelo no lineal robusto sobre datos tabulares, con poco ajuste.
+  - Referencia: <https://scikit-learn.org/stable/modules/ensemble.html>
+- **React Compiler** (compilador de React). *Técnica.* Compilador que memoriza automáticamente componentes y valores en tiempo de compilación, sin escribir memo, useMemo ni useCallback. La versión 1.0 es estable desde octubre de 2025.
+  - Referencia: <https://react.dev/learn/react-compiler>
 - **Realm** (realms). *Concepto.* Espacio aislado de Keycloak con sus propios usuarios, clientes, roles y configuración. El realm master está reservado para administrar Keycloak.
   - Referencia: <https://www.keycloak.org/docs/latest/server_admin/index.html>
 - **Rebase** (rebasar). *Técnica.* Volver a aplicar una serie de commits sobre otra base. Crea commits nuevos, con otros hashes, y deja una historia lineal.
@@ -1370,6 +1516,8 @@ Total: 751 términos.
   - Referencia: <https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html>
 - **Reciprocal Rank Fusion** (RRF). *Técnica.* Método para combinar varias listas de resultados según la posición de cada elemento en ellas, que premia lo que sale arriba en todas. Se usa para fusionar la búsqueda vectorial y la de palabras.
   - Referencia: <https://github.com/elara-labs/code-context-engine>
+- **Reconciliación** (reconciliation, reconcilia). *Concepto.* Proceso con el que React compara el árbol que devuelve un nuevo renderizado con el anterior para decidir qué cambiar en el DOM. Identifica cada componente por su tipo, su posición y su key, y conserva su estado mientras esos datos no cambien.
+  - Referencia: <https://react.dev/learn/preserving-and-resetting-state>
 - **Recursión** (recursiva, recursivo, recursivas, recursion). *Técnica.* Técnica en la que una función se llama a sí misma con un problema más pequeño hasta llegar a un caso base. Cada llamada ocupa un marco en la pila hasta que termina.
   - No usar cuando: Para recorrer secuencias largas en Java, TypeScript o Python, que no eliminan las llamadas de cola; ahí, un bucle, reduce o un stream.
   - Referencia: <https://gvanrossum.github.io/neopythonic/tail-recursion-elimination.html>
@@ -1457,6 +1605,10 @@ Total: 751 términos.
   - Referencia: <https://google.github.io/eng-practices/review/reviewer/standard.html>
 - **RFC 9700** (BCP 240, Best Current Practice for OAuth 2.0 Security). *Concepto.* Buenas prácticas actuales de seguridad de OAuth 2.0 (enero de 2025): PKCE obligatorio para clientes públicos, no usar el flujo implícito y prohibir el de contraseña del propietario, entre otras.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9700>
+- **ROC-AUC** (AUC, curva ROC). *Métrica.* Área bajo la curva ROC: la probabilidad de que el modelo puntúe más alto a un positivo elegido al azar que a un negativo. Vale 0,5 al azar y 1 si ordena perfecto, y no depende del umbral.
+  - Usar cuando: Comparar modelos que dan probabilidades, antes de fijar el umbral.
+  - No usar cuando: Como única métrica con clases muy desbalanceadas; conviene añadir la precisión media (AP).
+  - Referencia: <https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc>
 - **Rol de aplicación** (roles de aplicación, app roles, app role). *Concepto.* Rol definido en el registro de una aplicación o API, que se asigna a usuarios, grupos o entidades de servicio. Entra ID lo incluye en el claim roles del token.
   - Referencia: <https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-app-roles-in-apps>
 - **Rol de cliente** (roles de cliente, resource\_access). *Concepto.* Rol definido dentro de un cliente concreto, normalmente la API que lo comprueba. En los tokens aparece en resource\_access.<cliente>.roles.
@@ -1517,6 +1669,10 @@ Total: 751 términos.
   - Usar cuando: Sabes qué símbolo buscas y necesitas precisión, por ejemplo para renombrar o cambiar una firma.
   - No usar cuando: No sabes cómo se llama lo que buscas.
   - Referencia: <https://github.com/oraios/serena>
+- **Serialización del modelo** (serializar, joblib, pickle, skops). *Técnica.* Guardar el modelo entrenado en un fichero para cargarlo en otro proceso. joblib y pickle pueden ejecutar código al cargar y exigen la misma versión de scikit-learn; skops.io solo carga los tipos que se declaran de confianza.
+  - Usar cuando: Para pasar el pipeline entrenado del entrenamiento al servicio que predice.
+  - No usar cuando: Con ficheros pickle de origen no fiable.
+  - Referencia: <https://scikit-learn.org/stable/model_persistence.html>
 - **Service** (Services). *Concepto.* Objeto que da un nombre DNS y una IP estables a un conjunto de pods seleccionados por etiquetas y reparte el tráfico entre los que están listos.
   - Referencia: <https://kubernetes.io/docs/concepts/services-networking/service/>
 - **Servicio de dominio** (domain service). *Técnica.* Operación del dominio que no pertenece de forma natural a ninguna entidad ni objeto valor, como calcular un precio que depende de varios agregados.
@@ -1555,6 +1711,8 @@ Total: 751 términos.
   - Referencia: <https://sre.google/sre-book/service-level-objectives/>
 - **SNI** (Server Name Indication). *Concepto.* Extensión de TLS con la que el cliente indica el nombre del servidor al que quiere llegar, para que una misma IP pueda servir varios sitios con certificados distintos.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc6066.html#section-3>
+- **Sobreajuste** (sobreajusta, sobreajustar, overfitting). *Concepto.* El modelo aprende el ruido de los datos de entrenamiento además del patrón. Se reconoce por una métrica muy buena en entrenamiento y mucho peor en validación.
+  - Referencia: <https://developers.google.com/machine-learning/crash-course/overfitting/overfitting>
 - **Solicitud de firma de certificado** (CSR). *Concepto.* Petición que se envía a una CA con la clave pública y los datos del certificado, firmada con la clave privada, que no sale del servidor.
   - Referencia: <https://docs.openssl.org/3.5/man1/openssl-req/>
 - **SOLID**. *Concepto.* Acrónimo de cinco principios de diseño orientado a objetos (responsabilidad única, abierto/cerrado, sustitución de Liskov, segregación de interfaces e inversión de dependencias). Robert C. Martin los reunió en 2000 y Michael Feathers acuñó el acrónimo hacia 2004.
@@ -1594,6 +1752,8 @@ Total: 751 términos.
   - Usar cuando: El servidor es remoto o lo comparten varios clientes.
   - No usar cuando: Basta con un proceso local para un solo cliente.
   - Referencia: <https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http>
+- **StrictMode** (modo estricto, Strict Mode). *Técnica.* Componente que activa comprobaciones solo en desarrollo. Renderiza dos veces cada componente y monta, desmonta y vuelve a montar sus efectos para que afloren los renderizados impuros y las limpiezas que faltan. En producción no hace nada.
+  - Referencia: <https://react.dev/reference/react/StrictMode>
 - **Subdominio** (dominio central, core domain, subdominio genérico, subdominio de soporte). *Concepto.* Parte del negocio. El central es lo que diferencia a la empresa y merece el mejor diseño; los de soporte y genéricos se resuelven de forma más sencilla o se compran.
   - Referencia: <https://www.domainlanguage.com/ddd/reference/>
 - **Superficie de ataque**. *Concepto.* Conjunto de puntos por los que un programa puede interactuar con aquello que lo contiene y, por tanto, intentar explotarlo.
@@ -1603,8 +1763,14 @@ Total: 751 términos.
 
 ## T
 
+- **Tabla de hechos** (tablas de hechos, fact table, hechos). *Concepto.* Tabla central de un modelo en estrella, con una fila por suceso medible (una venta), sus medidas numéricas y las claves de sus dimensiones.
+  - Referencia: <https://en.wikipedia.org/wiki/Fact_table>
 - **Tabla hash** (hash table, HashMap, dict, set). *Concepto.* Estructura que guarda elementos en posiciones calculadas a partir del hash de la clave; búsqueda, inserción y borrado en O(1) de media.
   - Referencia: <https://en.wikipedia.org/wiki/Hash_table>
+- **TanStack Query** (React Query, useQuery). *Técnica.* Biblioteca que gestiona el estado del servidor en el cliente. Guarda en caché las respuestas por queryKey, comparte una sola petición entre componentes, reintenta, revalida y cancela con un AbortSignal.
+  - Usar cuando: Cuando varias pantallas leen los mismos datos remotos o hace falta caché, reintentos o revalidación.
+  - No usar cuando: Para una sola petición sin caché en una página pequeña, donde un efecto con cancelación basta.
+  - Referencia: <https://tanstack.com/query/latest/docs/framework/react/overview>
 - **Tasa de aciertos** (hit ratio, acierto, fallo de caché). *Métrica.* Proporción de lecturas que encuentra el dato en la caché. Una caché con pocos aciertos añade una consulta extra sin ahorrar casi nada.
   - Referencia: <https://redis.io/docs/latest/develop/reference/eviction/>
 - **TCG**. *Técnica.* Tiny Code Generator: traductor de QEMU que emula otras CPU sin virtualización por hardware, con más coste que KVM.
@@ -1633,6 +1799,8 @@ Total: 751 términos.
   - Referencia: <https://developer.hashicorp.com/terraform/language/tests>
 - **Testcontainers**. *Técnica.* Bibliotecas (Java, Python, Go, .NET y otras) que arrancan contenedores Docker desechables desde las pruebas, para probar contra bases de datos o servicios reales.
   - Referencia: <https://testcontainers.com/>
+- **Testing Library** (React Testing Library, user-event). *Técnica.* Familia de bibliotecas para probar interfaces como las usa una persona, buscando elementos por su rol y su nombre accesible en lugar de por clases o detalles internos. user-event simula la interacción completa del teclado y el ratón.
+  - Referencia: <https://testing-library.com/docs/guiding-principles>
 - **TFLint**. *Técnica.* Linter de código abierto (MPL 2.0) para Terraform que detecta errores y malas prácticas que validate no ve, como variables sin usar o falta de required\_version, y que admite reglas por plataforma con plugins.
   - Referencia: <https://github.com/terraform-linters/tflint>
 - **Tiempo de espera** (timeout). *Técnica.* Límite de lo que se espera una respuesta antes de abandonar; sin él, un servicio lento bloquea a quienes lo llaman.
@@ -1729,6 +1897,10 @@ Total: 751 términos.
 
 ## V
 
+- **Validación cruzada** (cross-validation, k-fold, StratifiedKFold, cross\_val\_score). *Técnica.* Partir el entrenamiento en k pliegues y entrenar k veces, validando cada vez en un pliegue distinto. Da una media y una dispersión de la métrica en lugar de una sola cifra que depende de la partición.
+  - Usar cuando: Para comparar modelos y elegir hiperparámetros con datos limitados.
+  - No usar cuando: Con datos temporales barajados al azar; ahí se usa TimeSeriesSplit.
+  - Referencia: <https://scikit-learn.org/stable/modules/cross_validation.html>
 - **Valores con ámbito** (ScopedValue, scoped values). *Técnica.* Valores inmutables que se comparten con los métodos llamados y con las subtareas durante un ámbito acotado. Definitivos desde JDK 25 (JEP 506); sustituyen a ThreadLocal en muchos usos.
   - Referencia: <https://openjdk.org/jeps/506>
 - **var**. *Concepto.* Inferencia de tipo para variables locales (JEP 286, Java 10): el compilador deduce el tipo a partir del valor inicial.
@@ -1737,7 +1909,7 @@ Total: 751 términos.
   - Referencia: <https://developer.hashicorp.com/terraform/language/values/variables>
 - **Variables atómicas** (AtomicLong, LongAdder, atómicos). *Técnica.* Clases de java.util.concurrent.atomic que hacen operaciones como incrementar en un solo paso indivisible, sin cerrojos. LongAdder reparte el contador para escalar con mucha contención.
   - Referencia: <https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html>
-- **Ventana de contexto** (context window, contexto). *Concepto.* Número máximo de tokens (instrucciones, conversación, documentos y respuesta) que el modelo puede tener en cuenta a la vez.
+- **Ventana de contexto** (context window). *Concepto.* Número máximo de tokens (instrucciones, conversación, documentos y respuesta) que el modelo puede tener en cuenta a la vez.
   - Referencia: <https://huggingface.co/Qwen/Qwen3-1.7B>
 - **View model** (view models, modelo de vista, modelos de vista). *Concepto.* Estructura de datos que prepara el presentador para la vista, con valores ya formateados como texto. La vista solo lo copia en la pantalla o en el JSON, sin decidir nada.
   - Referencia: <https://martinfowler.com/bliki/HumbleObject.html>
@@ -1749,6 +1921,10 @@ Total: 751 términos.
   - Usar cuando: La jerarquía es estable y las operaciones sobre ella crecen, o no se puede sellar la jerarquía.
   - No usar cuando: Se añaden tipos a menudo, o en Java 21 la jerarquía se puede sellar y basta un switch de patrones.
   - Referencia: <https://refactoring.guru/design-patterns/visitor>
+- **Vite** (vite build). *Técnica.* Herramienta de construcción para la web. En desarrollo sirve los módulos ES nativos con recarga en caliente; en producción empaqueta y minimiza. Quita los tipos de TypeScript sin comprobarlos.
+  - Referencia: <https://vite.dev/guide/>
+- **Vitest** (vitest run). *Técnica.* Ejecutor de pruebas integrado con Vite que reutiliza su configuración y sus transformaciones. Con el entorno jsdom simula el DOM en Node para probar componentes.
+  - Referencia: <https://vitest.dev/guide/>
 - **Volumen** (volúmenes). *Concepto.* Almacenamiento gestionado por Docker que vive fuera del sistema de ficheros del contenedor y persiste aunque el contenedor se elimine.
   - Usar cuando: Datos que deben sobrevivir al contenedor (bases de datos, ficheros subidos).
   - Referencia: <https://docs.docker.com/engine/storage/volumes/>

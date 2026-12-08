@@ -1,4 +1,4 @@
-"""Gráficas de crecimiento: ![texto](curva:<id>) en las lecciones importadas de la biblioteca."""
+"""Gráficas de crecimiento: ![texto](curva:<id>) en las lecciones de Informática Básica."""
 from app.content import _md
 from curso import curvas
 

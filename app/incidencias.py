@@ -96,28 +96,12 @@ def ficheros(catalogo, inc: Incidencia) -> list[str]:
     return salida
 
 
-def biblioteca(catalogo, inc: Incidencia) -> str | None:
-    """Si el módulo se importó de la biblioteca de conocimiento, el tema de origen (`temas/<slug>`): allí se corrige."""
-    c = catalogo.get(inc.curso) if inc.curso else None
-    if not c:
-        return None
-    m = _RUTA_SECCION.match(inc.url)
-    if m:
-        modulo = m.group(1)
-    else:
-        modulo = (c.preguntas.get(inc.pregunta_id) or {}).get("modulo") if inc.pregunta_id else None
-    if modulo and (c.raiz / "modulos" / modulo / "tema.yaml").is_file():
-        return "temas/" + modulo.split("-", 1)[1] + (f"/lecciones/{m.group(2)}" if m else "")
-    return None
-
-
 def como_dict(inc: Incidencia, autor: str | None, catalogo=None) -> dict:
     d = {"id": inc.id, "estado": inc.estado, "tipo": inc.tipo, "curso": inc.curso, "url": inc.url, "titulo": inc.titulo,
          "pregunta": inc.pregunta_id, "texto": inc.texto, "cita": inc.cita, "nota": inc.nota, "usuario": autor,
          "creada": inc.creada.isoformat(timespec="seconds"), "actualizada": inc.actualizada.isoformat(timespec="seconds")}
     if catalogo is not None:
         d["ficheros"] = ficheros(catalogo, inc)
-        d["biblioteca"] = biblioteca(catalogo, inc)
     return d
 
 
@@ -140,8 +124,6 @@ def _texto(d: dict) -> str:
         lineas.append(f"  Pregunta: {d['pregunta']}")
     for f in d.get("ficheros") or []:
         lineas.append(f"  Fichero: {f}")
-    if d.get("biblioteca"):
-        lineas.append(f"  Origen en la biblioteca: {d['biblioteca']} (corregir allí y reimportar)")
     if d.get("cita"):
         lineas.append("  Cita: «" + d["cita"].replace("\n", " ") + "»")
     lineas.append("  Texto: " + d["texto"].replace("\n", "\n         "))

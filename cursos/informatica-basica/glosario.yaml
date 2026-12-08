@@ -6,6 +6,14 @@
   alias:
   - Arrange, Act, Assert
   - AAA
+- id: abort-controller
+  termino: AbortController
+  categoria: tecnica
+  definicion: API estándar del navegador para cancelar operaciones asíncronas. Su signal se pasa a fetch; al llamar a abort(),
+    la petición se cancela y la promesa se rechaza con un AbortError.
+  referencia: https://developer.mozilla.org/en-US/docs/Web/API/AbortController
+  alias:
+  - AbortSignal
 - id: abstraccion
   termino: Grado de abstracción
   categoria: metrica
@@ -196,6 +204,30 @@
   alias:
   - alias compartido
   - referencia compartida
+- id: almacen-de-datos
+  termino: Almacén de datos
+  categoria: concepto
+  definicion: Base de datos analítica con tablas y esquema definido al cargar, consultada con SQL. Ejemplos son Snowflake,
+    BigQuery o, en pequeño, DuckDB.
+  usar_cuando: Para datos tabulares que un equipo de analistas consulta con SQL.
+  no_usar_cuando: Para guardar en bruto grandes volúmenes de formatos variados (logs, imágenes), que encajan mejor en un lago.
+  referencia: https://en.wikipedia.org/wiki/Data_warehouse
+  alias:
+  - almacenes de datos
+  - data warehouse
+  - almacén
+- id: almacenamiento-columnar
+  termino: Almacenamiento columnar
+  categoria: concepto
+  definicion: Organización de una tabla en disco que guarda juntos los valores de cada columna en lugar de los de cada fila.
+    Permite leer solo las columnas que usa la consulta y comprime mucho mejor.
+  usar_cuando: Para consultas analíticas que leen pocas columnas de muchas filas.
+  no_usar_cuando: Para leer o escribir filas sueltas completas por clave, el caso de OLTP.
+  referencia: https://en.wikipedia.org/wiki/Column-oriented_DBMS
+  alias:
+  - formato columnar
+  - por columnas
+  - columnar
 - id: alpn
   termino: ALPN
   categoria: concepto
@@ -290,6 +322,29 @@
   - roles de aplicación
   - app roles
   - app role
+- id: aprendizaje-supervisado
+  termino: Aprendizaje supervisado
+  categoria: concepto
+  definicion: Aprender una función que va de unas variables de entrada a una salida conocida a partir de ejemplos etiquetados.
+    Si la salida es una categoría, es clasificación; si es un número, regresión. Su opuesto es el no supervisado, que busca
+    estructura en datos sin etiqueta (k-means).
+  usar_cuando: Hay ejemplos históricos con la respuesta correcta y se quiere predecir esa respuesta en casos nuevos.
+  no_usar_cuando: La regla se puede escribir a mano y es estable, o no hay etiquetas fiables.
+  referencia: https://developers.google.com/machine-learning/intro-to-ml/supervised
+  alias:
+  - supervisado
+  - supervised learning
+- id: arbol-de-decision
+  termino: Árbol de decisión
+  categoria: tecnica
+  definicion: Modelo que parte los datos con preguntas sobre una variable y un umbral, una tras otra, hasta llegar a hojas
+    con una predicción. Se interpreta bien y no necesita escalado, pero sin límite de profundidad memoriza los datos.
+  usar_cuando: Se necesita un modelo explicable, o como pieza de random forest y gradient boosting.
+  no_usar_cuando: Solo y sin limitar su profundidad, que sobreajusta.
+  referencia: https://scikit-learn.org/stable/modules/tree.html
+  alias:
+  - árboles de decisión
+  - DecisionTreeClassifier
 - id: arbol-de-sintaxis-abstracta
   termino: Árbol de sintaxis abstracta
   categoria: concepto
@@ -457,6 +512,15 @@
   - backends
   - backend remoto
   - backends remotos
+- id: backfill
+  termino: Backfill
+  categoria: tecnica
+  definicion: Ejecutar un pipeline para periodos pasados, por ejemplo al ponerlo en marcha o tras corregir una transformación.
+    Con particiones por fecha e idempotencia, consiste en relanzar las particiones afectadas.
+  referencia: https://docs.dagster.io/guides/build/partitions-and-backfills/backfilling-data
+  alias:
+  - backfills
+  - recarga histórica
 - id: backstage
   termino: Backstage
   categoria: tecnica
@@ -1054,6 +1118,17 @@
   definicion: Servidor MCP local (licencia MIT, un solo binario) que construye un grafo de código persistente con Tree-sitter
     y SQLite y lo expone con herramientas como get_architecture, trace_path o detect_changes. No incluye ningún modelo.
   referencia: https://github.com/DeusData/codebase-memory-mcp
+- id: codificacion-one-hot
+  termino: Codificación one-hot
+  categoria: tecnica
+  definicion: Convertir una columna categórica en una columna binaria por categoría. Con handle_unknown="ignore", una categoría
+    que no se vio al entrenar se codifica como todo ceros en lugar de lanzar un error.
+  usar_cuando: Variables categóricas con pocas categorías y sin orden.
+  no_usar_cuando: Con miles de categorías distintas, donde crea demasiadas columnas.
+  referencia: https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html
+  alias:
+  - one-hot
+  - OneHotEncoder
 - id: codigo-comentado
   termino: Código comentado
   categoria: concepto
@@ -1159,6 +1234,15 @@
   referencia: https://www.mongodb.com/docs/manual/reference/explain-results/
   alias:
   - IXSCAN
+- id: column-transformer
+  termino: ColumnTransformer
+  categoria: tecnica
+  definicion: Transformador de scikit-learn que aplica un preprocesado distinto a cada grupo de columnas (por ejemplo, imputar
+    y escalar las numéricas y codificar las categóricas) y concatena el resultado.
+  usar_cuando: Con datos tabulares que mezclan columnas numéricas y categóricas.
+  referencia: https://scikit-learn.org/stable/modules/compose.html
+  alias:
+  - ColumnTransformers
 - id: command
   termino: Command
   categoria: tecnica
@@ -1211,11 +1295,14 @@
 - id: componente
   termino: Componente
   categoria: concepto
-  definicion: Unidad de despliegue, la más pequeña que se puede publicar como parte de un sistema; en Java, un fichero JAR.
-    Los principios de componentes de Martin deciden qué clases van juntas y cómo dependen los componentes entre sí.
-  referencia: https://www.informit.com/store/clean-architecture-a-craftsman-s-guide-to-software-structure-9780134494166
+  definicion: Función de JavaScript que recibe props y devuelve la interfaz que se debe ver, escrita en JSX. Su nombre empieza
+    por mayúscula y debe ser pura durante el renderizado.
+  usar_cuando: Para cada trozo de interfaz con sentido propio que se repite o que conviene probar por separado.
+  no_usar_cuando: Para trocear por trocear; un componente de tres líneas que solo se usa una vez puede seguir dentro del padre.
+  referencia: https://react.dev/learn/your-first-component
   alias:
   - componentes
+  - component
 - id: componente-main
   termino: Componente Main
   categoria: concepto
@@ -1296,9 +1383,9 @@
 - id: condicion-de-carrera
   termino: Condición de carrera
   categoria: concepto
-  definicion: Fallo en el que el resultado depende del orden en que se intercalan los hilos. contador++ no es atómico (leer,
-    sumar, escribir), y dos hilos pueden pisarse los incrementos.
-  referencia: https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html
+  definicion: Fallo que depende del orden en que terminan operaciones concurrentes. En una búsqueda, la respuesta de una consulta
+    antigua llega después de la de la nueva y sobrescribe el resultado.
+  referencia: https://react.dev/learn/you-might-not-need-an-effect
   alias:
   - condiciones de carrera
   - race condition
@@ -1394,6 +1481,18 @@
   referencia: https://docs.docker.com/learn/content/what-is-a-container/
   alias:
   - contenedores
+- id: contexto
+  termino: Contexto
+  categoria: concepto
+  definicion: Mecanismo para que un componente pase un valor a todo su subárbol sin ir de prop en prop. Cuando el valor del
+    proveedor cambia, se vuelven a renderizar todos los componentes que lo leen.
+  usar_cuando: Para datos que leen muchos componentes a distintas profundidades, como el tema, el idioma o el usuario actual.
+  no_usar_cuando: Para evitar pasar dos o tres props, o para estado que cambia muy a menudo y solo usan unos pocos.
+  referencia: https://react.dev/learn/passing-data-deeply-with-context
+  alias:
+  - context
+  - useContext
+  - createContext
 - id: contexto-de-construccion
   termino: Contexto de construcción
   categoria: concepto
@@ -1418,6 +1517,17 @@
   alias:
   - contract-first
   - diseño guiado por el contrato
+- id: contrato-de-datos
+  termino: Contrato de datos
+  categoria: concepto
+  definicion: Acuerdo explícito entre quien produce un conjunto de datos y quien lo consume sobre sus columnas, tipos y restricciones.
+    En dbt, un contrato aplicado impide construir el modelo si su forma no coincide.
+  usar_cuando: En tablas que consumen otros equipos o sistemas y cuya forma no debe cambiar sin avisar.
+  referencia: https://docs.getdbt.com/docs/collaborate/govern/model-contracts
+  alias:
+  - contratos de datos
+  - data contract
+  - contrato
 - id: contrato-hashcode
   termino: Contrato de equals y hashCode
   categoria: concepto
@@ -1613,6 +1723,17 @@
   - currificar
   - currificada
   - currificación
+- id: dbt
+  termino: dbt
+  categoria: tecnica
+  definicion: Herramienta que transforma datos dentro del almacén con modelos SQL. Resuelve las dependencias declaradas con
+    ref y source, construye vistas, tablas o incrementales en orden y ejecuta pruebas de datos.
+  usar_cuando: Para la transformación de un enfoque ELT con SQL, versionada y probada como código.
+  no_usar_cuando: Para extraer o cargar datos desde las fuentes, que no es su función.
+  referencia: https://docs.getdbt.com/docs/build/models
+  alias:
+  - data build tool
+  - dbt-core
 - id: ddd
   termino: Domain-Driven Design
   categoria: tecnica
@@ -1701,6 +1822,19 @@
   alias:
   - drift
   - OutOfSync
+- id: deriva-de-datos
+  termino: Deriva de datos
+  categoria: concepto
+  definicion: Cambio, con el tiempo, de la distribución de los datos que llegan a producción respecto a los de entrenamiento
+    (deriva de datos) o de la relación entre las variables y el resultado (deriva del concepto). Degrada el modelo sin que
+    nada falle.
+  usar_cuando: Para decidir qué vigilar y cuándo reentrenar un modelo en producción.
+  referencia: https://en.wikipedia.org/wiki/Concept_drift
+  alias:
+  - deriva
+  - data drift
+  - deriva del concepto
+  - concept drift
 - id: desbordamiento-de-pila
   termino: Desbordamiento de pila
   categoria: concepto
@@ -1752,6 +1886,29 @@
   alias:
   - technical debt
   - deuda
+- id: dimension
+  termino: Dimensión
+  categoria: concepto
+  definicion: Tabla con el contexto descriptivo de los hechos (cliente, producto, fecha), cuyos atributos se usan para filtrar
+    y agrupar.
+  referencia: https://en.wikipedia.org/wiki/Dimension_(data_warehouse)
+  alias:
+  - dimensiones
+  - tabla de dimensión
+  - tablas de dimensiones
+- id: dimension-lenta
+  termino: Dimensión lenta
+  categoria: tecnica
+  definicion: Dimensión cuyos atributos cambian de vez en cuando. El tipo 1 sobrescribe, el tipo 2 cierra la versión vigente
+    e inserta otra con fechas de vigencia y su propia clave subrogada, y el tipo 3 guarda el valor anterior en otra columna.
+  usar_cuando: El tipo 2, cuando las ventas deben analizarse con los atributos que tenían en su momento.
+  no_usar_cuando: Para atributos que cambian a cada momento, como un saldo, que son hechos y no atributos de una dimensión.
+  referencia: https://en.wikipedia.org/wiki/Slowly_changing_dimension
+  alias:
+  - dimensiones lentas
+  - slowly changing dimension
+  - SCD
+  - SCD tipo 2
 - id: dip
   termino: Principio de inversión de dependencias
   categoria: concepto
@@ -1911,6 +2068,18 @@
   alias:
   - efectivamente finales
   - effectively final
+- id: efecto
+  termino: Efecto
+  categoria: concepto
+  definicion: Código que se ejecuta después de pintar para sincronizar el componente con un sistema externo (una conexión,
+    una suscripción, una petición). Se declara con useEffect, lleva una lista de dependencias y puede devolver una función
+    de limpieza.
+  usar_cuando: Para sincronizarse con algo fuera de React mientras el componente está en pantalla.
+  no_usar_cuando: Para calcular datos a partir de props o estado, o para reaccionar a un evento del usuario; eso va en el
+    renderizado o en el manejador.
+  referencia: https://react.dev/learn/synchronizing-with-effects
+  alias:
+  - useEffect
 - id: efecto-secundario
   termino: Efecto secundario
   categoria: concepto
@@ -1929,6 +2098,16 @@
   definicion: Función de MCP con la que un servidor pide datos al usuario a través del cliente, mediante un formulario o llevándolo
     a una URL.
   referencia: https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation
+- id: elt
+  termino: ELT
+  categoria: tecnica
+  definicion: Extraer datos de las fuentes, cargarlos en bruto en el sistema analítico y transformarlos allí, normalmente
+    con SQL. Conserva el bruto para poder corregir y recalcular.
+  usar_cuando: Con almacenes o motores columnares capaces de transformar grandes volúmenes con SQL.
+  no_usar_cuando: Si el dato en bruto no puede entrar en el sistema analítico.
+  referencia: https://docs.getdbt.com/terms/elt
+  alias:
+  - extract, load, transform
 - id: embeber-referenciar
   termino: Embeber o referenciar
   categoria: tecnica
@@ -1989,6 +2168,17 @@
   alias:
   - fichero de estado
   - terraform.tfstate
+- id: estado-derivado
+  termino: Estado derivado
+  categoria: tecnica
+  definicion: Dato que se calcula durante el renderizado a partir de props o estado en lugar de guardarse en otro useState.
+    Evita que dos copias del mismo dato se desincronicen.
+  usar_cuando: Cuando un valor se puede calcular con lo que ya hay (un total, una lista filtrada, un nombre completo).
+  no_usar_cuando: Si el cálculo es caro de verdad, se calcula igual pero se memoriza con useMemo.
+  referencia: https://react.dev/learn/choosing-the-state-structure
+  alias:
+  - valor derivado
+  - valores derivados
 - id: estado-deseado
   termino: Estado deseado
   categoria: concepto
@@ -1997,7 +2187,6 @@
   referencia: https://kubernetes.io/docs/concepts/architecture/controller/
   alias:
   - bucle de control
-  - reconciliación
 - id: estado-extrinseco
   termino: Estado extrínseco
   categoria: concepto
@@ -2019,6 +2208,19 @@
   alias:
   - cache stampede
   - thundering herd
+- id: estandarizacion
+  termino: Estandarización
+  categoria: tecnica
+  definicion: Restar la media y dividir por la desviación típica de cada variable, aprendidas en el entrenamiento, para que
+    todas queden en una escala comparable.
+  usar_cuando: Modelos sensibles a la escala, como la regresión logística regularizada, k-means o los basados en distancias.
+  no_usar_cuando: Árboles y sus conjuntos, que solo comparan umbrales y no dependen de la escala.
+  referencia: https://scikit-learn.org/stable/modules/preprocessing.html
+  alias:
+  - estandarizar
+  - StandardScaler
+  - escalado
+  - escalar
 - id: estilo-arquitectura
   termino: Estilo de arquitectura
   categoria: concepto
@@ -2096,6 +2298,17 @@
   - label
   - labels
   - selector
+- id: etl
+  termino: ETL
+  categoria: tecnica
+  definicion: Extraer datos de las fuentes, transformarlos en un servidor intermedio y cargar en el sistema analítico solo
+    el resultado limpio.
+  usar_cuando: Cuando un dato no puede entrar en bruto en el sistema analítico, por ejemplo datos personales que hay que anonimizar
+    antes.
+  no_usar_cuando: Cuando el almacén puede guardar el bruto y conviene poder recalcular las transformaciones.
+  referencia: https://en.wikipedia.org/wiki/Extract,_transform,_load
+  alias:
+  - extract, transform, load
 - id: evaluacion-perezosa
   termino: Evaluación perezosa
   categoria: concepto
@@ -2474,6 +2687,20 @@
   - fuentes de datos
   - data source
   - data sources
+- id: fuga-de-datos
+  termino: Fuga de datos
+  categoria: concepto
+  definicion: 'Información que el modelo ve al entrenar o evaluar y que no tendrá al predecir de verdad: estadísticas calculadas
+    con los datos de prueba, o variables que dependen del resultado. Infla la métrica y el modelo falla en producción.'
+  referencia: https://scikit-learn.org/stable/common_pitfalls.html
+  alias:
+  - fugas de datos
+  - fuga
+  - fugas
+  - data leakage
+  - leakage
+  - fuga del objetivo
+  - target leakage
 - id: funcion-aptitud
   termino: Función de aptitud
   categoria: tecnica
@@ -2643,6 +2870,18 @@
   alias:
   - GoF
   - banda de los cuatro
+- id: gradient-boosting
+  termino: Gradient boosting
+  categoria: tecnica
+  definicion: Conjunto de árboles pequeños entrenados en secuencia, cada uno para corregir los errores de los anteriores.
+    Suele dar la mejor precisión en datos tabulares, pero necesita ajustar la tasa de aprendizaje y el número de iteraciones
+    para no sobreajustar.
+  usar_cuando: Datos tabulares con relaciones no lineales y suficientes filas, con parada temprana.
+  no_usar_cuando: Con pocos datos ruidosos y los valores por defecto sin validar.
+  referencia: https://scikit-learn.org/stable/modules/ensemble.html
+  alias:
+  - boosting
+  - HistGradientBoostingClassifier
 - id: grafo
   termino: Grafo
   categoria: concepto
@@ -2663,6 +2902,14 @@
   referencia: https://arxiv.org/abs/2603.27277
   alias:
   - grafos de código
+- id: grano
+  termino: Grano
+  categoria: concepto
+  definicion: Lo que representa una fila de una tabla de hechos, por ejemplo una venta o un producto y día. Se decide antes
+    que nada; mezclar granos en una tabla hace que las sumas cuenten de más.
+  referencia: https://en.wikipedia.org/wiki/Fact_table
+  alias:
+  - grain
 - id: grpc
   termino: gRPC
   categoria: tecnica
@@ -2781,6 +3028,15 @@
   alias:
   - hilo virtual
   - virtual threads
+- id: hiperparametro
+  termino: Hiperparámetro
+  categoria: concepto
+  definicion: 'Ajuste del modelo que no se aprende de los datos y se fija antes de entrenar: la profundidad de un árbol, la
+    tasa de aprendizaje, la regularización C. Se eligen con búsqueda y validación cruzada, sin tocar el conjunto de prueba.'
+  referencia: https://scikit-learn.org/stable/modules/grid_search.html
+  alias:
+  - hiperparámetros
+  - GridSearchCV
 - id: hipervisor
   termino: Hipervisor
   categoria: concepto
@@ -2813,6 +3069,24 @@
   alias:
   - initialization-on-demand holder
   - idioma del holder
+- id: hook
+  termino: Hook
+  categoria: concepto
+  definicion: Función de React cuyo nombre empieza por use (useState, useEffect, useContext…) que da a un componente acceso
+    a estado y otras funciones de React. Solo se llama en el nivel superior de un componente o de otro hook, nunca dentro
+    de condiciones o bucles.
+  referencia: https://react.dev/reference/rules/rules-of-hooks
+  alias:
+  - hooks
+- id: hook-propio
+  termino: Hook propio
+  categoria: tecnica
+  definicion: Función que empieza por use y llama a otros hooks para reutilizar lógica con estado entre componentes. Cada
+    componente que la usa tiene su propio estado; se comparte la lógica, no los datos.
+  referencia: https://react.dev/learn/reusing-logic-with-custom-hooks
+  alias:
+  - hooks propios
+  - custom hook
 - id: hpa
   termino: HorizontalPodAutoscaler
   categoria: concepto
@@ -2871,13 +3145,14 @@
 - id: idempotencia
   termino: Idempotencia
   categoria: concepto
-  definicion: Propiedad de un método por la que repetir la misma petición varias veces tiene el mismo efecto en el servidor
-    que hacerla una vez. Son idempotentes los métodos seguros, PUT y DELETE; POST no lo es.
-  usar_cuando: Hay que decidir si un cliente puede reintentar automáticamente una petición que falló a medias.
-  referencia: https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2
+  definicion: Propiedad de una operación que deja el mismo resultado se ejecute una o varias veces. En una carga de datos,
+    es lo que permite reintentarla sin duplicar ni perder filas.
+  usar_cuando: En toda carga que un orquestador pueda reintentar o que haya que relanzar en un backfill.
+  referencia: https://en.wikipedia.org/wiki/Idempotence
   alias:
   - idempotente
   - idempotentes
+  - idempotency
 - id: identity-brokering
   termino: Intermediación de identidad
   categoria: tecnica
@@ -3223,6 +3498,14 @@
   alias:
   - journalctl
   - diario de systemd
+- id: jsx
+  termino: JSX
+  categoria: concepto
+  definicion: Extensión de sintaxis que permite escribir marcado parecido a HTML dentro de JavaScript. El compilador lo convierte
+    en llamadas a funciones; TypeScript lo comprueba en los ficheros .tsx con la opción jsx.
+  referencia: https://react.dev/learn/writing-markup-with-jsx
+  alias:
+  - TSX
 - id: jwks
   termino: JWKS
   categoria: concepto
@@ -3240,6 +3523,16 @@
   referencia: https://www.rfc-editor.org/rfc/rfc8725.html
   alias:
   - JSON Web Token
+- id: k-means
+  termino: k-means
+  categoria: tecnica
+  definicion: Algoritmo de aprendizaje no supervisado que reparte los puntos en k grupos asignando cada uno al centroide más
+    cercano y recalculando los centroides hasta que se estabilizan. Hay que elegir k y depende de la escala de las variables.
+  usar_cuando: Segmentar datos numéricos sin etiquetas en grupos compactos de tamaño parecido.
+  no_usar_cuando: Grupos con formas alargadas o tamaños muy distintos, o variables categóricas.
+  referencia: https://scikit-learn.org/stable/modules/clustering.html
+  alias:
+  - KMeans
 - id: kafka
   termino: Apache Kafka
   categoria: tecnica
@@ -3257,6 +3550,17 @@
   referencia: https://github.com/kata-containers/kata-containers/blob/main/docs/design/virtualization.md
   alias:
   - Kata
+- id: key
+  termino: key
+  categoria: concepto
+  definicion: Atributo especial que identifica a cada elemento de una lista entre renderizados. Debe ser estable y único entre
+    hermanos; el índice del array deja de identificar al elemento si la lista se reordena.
+  usar_cuando: En cada elemento generado con map, con un id que venga de los datos.
+  no_usar_cuando: El índice como key solo es aceptable si la lista no se reordena, no se filtra y sus elementos no tienen
+    estado.
+  referencia: https://react.dev/learn/rendering-lists
+  alias:
+  - keys
 - id: keycloak
   termino: Keycloak
   categoria: tecnica
@@ -3297,6 +3601,24 @@
   referencia: https://kafka.apache.org/41/design/design/
   alias:
   - retraso del consumidor
+- id: lago-de-datos
+  termino: Lago de datos
+  categoria: concepto
+  definicion: Almacenamiento barato de ficheros donde se guarda todo en bruto, estructurado o no; el esquema se aplica al
+    leer. Sin catálogo ni control de calidad se critica como «pantano de datos».
+  referencia: https://martinfowler.com/bliki/DataLake.html
+  alias:
+  - lagos de datos
+  - data lake
+  - lago
+- id: lakehouse
+  termino: Lakehouse
+  categoria: concepto
+  definicion: Ficheros abiertos en un lago (normalmente Parquet) con una capa de formato de tabla, como Apache Iceberg o Delta
+    Lake, que añade transacciones, esquema y versiones para consultarlos con SQL como un almacén.
+  referencia: https://en.wikipedia.org/wiki/Data_lakehouse
+  alias:
+  - data lakehouse
 - id: lambda
   termino: Lambda
   categoria: concepto
@@ -3384,6 +3706,18 @@
   referencia: https://en.wikipedia.org/wiki/Law_of_Demeter
   alias:
   - Law of Demeter
+- id: linea-base
+  termino: Línea base
+  categoria: tecnica
+  definicion: Modelo trivial que no mira las variables (predecir la clase mayoritaria o la media) y fija la cifra que cualquier
+    modelo de verdad tiene que superar.
+  usar_cuando: Siempre, antes de presentar la métrica de un modelo.
+  referencia: https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html
+  alias:
+  - líneas base
+  - baseline
+  - DummyClassifier
+  - DummyRegressor
 - id: linealizabilidad
   termino: Linealizabilidad
   categoria: concepto
@@ -3559,6 +3893,17 @@
   no_usar_cuando: El estado es grande y cada operación sabe deshacerse; Command gasta menos memoria. Con objetos inmutables
     basta conservar la referencia.
   referencia: https://refactoring.guru/design-patterns/memento
+- id: memo
+  termino: memo
+  categoria: tecnica
+  definicion: Envoltorio que evita volver a renderizar un componente si sus props no han cambiado según Object.is. Junto con
+    useMemo y useCallback, mantiene estables los objetos y funciones que recibe.
+  usar_cuando: Cuando una medición muestra que un componente caro se renderiza a menudo con las mismas props.
+  no_usar_cuando: Por defecto en todos los componentes; si alguna prop es un objeto o una función nueva en cada render, no
+    evita nada.
+  referencia: https://react.dev/reference/react/memo
+  alias:
+  - React.memo
 - id: memoizacion
   termino: Memoización
   categoria: tecnica
@@ -3699,6 +4044,29 @@
   alias:
   - modelos de respuesta
   - response model
+- id: modelo-en-estrella
+  termino: Modelo en estrella
+  categoria: tecnica
+  definicion: Modelo analítico con una tabla de hechos en el centro, que guarda medidas y claves, y tablas de dimensiones
+    alrededor con el contexto descriptivo. Desnormaliza a propósito para que las consultas sean sencillas.
+  usar_cuando: Para tablas analíticas que se filtran y agrupan por atributos descriptivos.
+  no_usar_cuando: En la base de datos de la aplicación, donde manda la normalización.
+  referencia: https://en.wikipedia.org/wiki/Star_schema
+  alias:
+  - esquema en estrella
+  - star schema
+  - estrella
+- id: modelo-incremental
+  termino: Modelo incremental
+  categoria: tecnica
+  definicion: Modelo de dbt que se construye entero la primera vez y después solo procesa lo nuevo, mezclándolo con lo existente
+    según su estrategia (append, delete+insert o merge).
+  usar_cuando: Para tablas grandes que crecen con el tiempo y son caras de recalcular enteras.
+  no_usar_cuando: Para tablas pequeñas, donde una tabla completa evita ventanas y cambios tardíos que vigilar.
+  referencia: https://docs.getdbt.com/docs/build/incremental-models
+  alias:
+  - modelos incrementales
+  - incremental
 - id: modelo-relacional
   termino: Modelo relacional
   categoria: concepto
@@ -3881,6 +4249,16 @@
   alias:
   - alto nivel
   - bajo nivel
+- id: nombre-accesible
+  termino: Nombre accesible
+  categoria: concepto
+  definicion: Texto con el que las tecnologías de apoyo anuncian un elemento. Sale del contenido, de un label asociado o de
+    aria-label. Un botón con solo un icono no tiene nombre si no se le da.
+  referencia: https://developer.mozilla.org/en-US/docs/Glossary/Accessible_name
+  alias:
+  - nombres accesibles
+  - etiqueta accesible
+  - accessible name
 - id: nonce
   termino: Nonce
   categoria: concepto
@@ -4052,6 +4430,26 @@
   referencia: https://openid.net/specs/openid-connect-core-1_0.html
   alias:
   - OIDC
+- id: olap
+  termino: OLAP
+  categoria: concepto
+  definicion: Uso de una base de datos para analizar, con consultas que recorren millones de filas y pocas columnas para agregarlas.
+    Suele apoyarse en almacenamiento por columnas y modelos desnormalizados.
+  usar_cuando: Para informes, cuadros de mando y exploración de datos históricos.
+  no_usar_cuando: Para servir a una aplicación que lee y escribe filas sueltas.
+  referencia: https://en.wikipedia.org/wiki/Online_analytical_processing
+  alias:
+  - online analytical processing
+- id: oltp
+  termino: OLTP
+  categoria: concepto
+  definicion: Uso de una base de datos para servir a una aplicación, con muchas lecturas y escrituras pequeñas y concurrentes
+    por clave, sobre un modelo normalizado y almacenamiento por filas.
+  usar_cuando: Para la base de datos de la propia aplicación, que registra pedidos, usuarios o pagos.
+  no_usar_cuando: Para agregados sobre millones de filas o análisis históricos, que compiten con la aplicación.
+  referencia: https://en.wikipedia.org/wiki/Online_transaction_processing
+  alias:
+  - online transaction processing
 - id: opa
   termino: Open Policy Agent
   categoria: tecnica
@@ -4218,6 +4616,30 @@
   alias:
   - parametrize
   - pytest.mark.parametrize
+- id: parquet
+  termino: Parquet
+  categoria: tecnica
+  definicion: Formato de fichero columnar abierto. Divide los datos en grupos de filas y, dentro, en un fragmento por columna
+    partido en páginas; el pie guarda el esquema y el mínimo y el máximo de cada fragmento.
+  usar_cuando: Para guardar datos que se van a analizar, sobre todo si son muchos.
+  no_usar_cuando: Para intercambiar unas pocas filas con una persona o una hoja de cálculo, donde un CSV es más práctico.
+  referencia: https://parquet.apache.org/docs/file-format/
+  alias:
+  - Apache Parquet
+- id: particion-de-datos
+  termino: Partición train/validation/test
+  categoria: tecnica
+  definicion: Separar los datos en entrenamiento (para ajustar el modelo), validación (para elegir modelo e hiperparámetros)
+    y prueba (para medir una sola vez al final). El conjunto de prueba simula datos que el modelo no ha visto nunca.
+  usar_cuando: En todo proyecto supervisado, antes de mirar los datos con detalle.
+  no_usar_cuando: Con series temporales no se baraja al azar; se parte por fecha.
+  referencia: https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets
+  alias:
+  - conjunto de prueba
+  - conjunto de test
+  - conjunto de entrenamiento
+  - conjunto de validación
+  - train_test_split
 - id: particion-de-red
   termino: Partición de red
   categoria: concepto
@@ -4227,6 +4649,19 @@
   alias:
   - partición
   - split brain
+- id: particionado
+  termino: Particionado
+  categoria: tecnica
+  definicion: Dividir un conjunto de datos según el valor de una columna (por ejemplo, un directorio mes=3 por cada mes) para
+    que las consultas y las cargas trabajen solo con las partes que necesitan.
+  usar_cuando: Con una columna de pocos valores que casi todas las consultas o cargas filtran, como la fecha.
+  no_usar_cuando: Con columnas de muchos valores, que producen miles de ficheros pequeños; DuckDB recomienda al menos 100
+    MB por partición.
+  referencia: https://duckdb.org/docs/current/data/partitioning/hive_partitioning
+  alias:
+  - particionar
+  - particiones
+  - partitioning
 - id: paso-de-tokens
   termino: Paso de tokens
   categoria: concepto
@@ -4500,6 +4935,17 @@
   referencia: https://en.wikipedia.org/wiki/Liskov_substitution_principle
   alias:
   - postcondiciones
+- id: precision-recall
+  termino: Precision, recall y F1
+  categoria: metrica
+  definicion: Precision es la fracción de positivos predichos que lo son de verdad; recall (exhaustividad), la fracción de
+    positivos reales que el modelo encuentra; F1, su media armónica. Con clases desbalanceadas informan mucho más que la accuracy.
+  usar_cuando: Clasificación en la que la clase positiva es rara o los dos tipos de error cuestan distinto.
+  referencia: https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall
+  alias:
+  - precision
+  - recall
+  - F1
 - id: precondicion
   termino: Precondición
   categoria: concepto
@@ -4607,6 +5053,14 @@
   alias:
   - rate
   - histogram_quantile
+- id: props
+  termino: Props
+  categoria: concepto
+  definicion: Argumentos que un componente recibe de su padre, como un único objeto. Son de solo lectura; en TypeScript se
+    describen con un type o una interface.
+  referencia: https://react.dev/learn/passing-props-to-a-component
+  alias:
+  - prop
 - id: protobuf
   termino: Protocol Buffers
   categoria: tecnica
@@ -4873,6 +5327,24 @@
   referencia: https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html
   alias:
   - composition root
+- id: random-forest
+  termino: Random forest
+  categoria: tecnica
+  definicion: Conjunto de muchos árboles entrenados en paralelo, cada uno con una muestra con reemplazo de las filas y un
+    subconjunto aleatorio de variables en cada corte. Promedia sus predicciones, lo que reduce la varianza.
+  usar_cuando: Como primer modelo no lineal robusto sobre datos tabulares, con poco ajuste.
+  referencia: https://scikit-learn.org/stable/modules/ensemble.html
+  alias:
+  - bosque aleatorio
+  - RandomForestClassifier
+- id: react-compiler
+  termino: React Compiler
+  categoria: tecnica
+  definicion: Compilador que memoriza automáticamente componentes y valores en tiempo de compilación, sin escribir memo, useMemo
+    ni useCallback. La versión 1.0 es estable desde octubre de 2025.
+  referencia: https://react.dev/learn/react-compiler
+  alias:
+  - compilador de React
 - id: realm
   termino: Realm
   categoria: concepto
@@ -4899,6 +5371,16 @@
   referencia: https://github.com/elara-labs/code-context-engine
   alias:
   - RRF
+- id: reconciliacion
+  termino: Reconciliación
+  categoria: concepto
+  definicion: Proceso con el que React compara el árbol que devuelve un nuevo renderizado con el anterior para decidir qué
+    cambiar en el DOM. Identifica cada componente por su tipo, su posición y su key, y conserva su estado mientras esos datos
+    no cambien.
+  referencia: https://react.dev/learn/preserving-and-resetting-state
+  alias:
+  - reconciliation
+  - reconcilia
 - id: record-pattern
   termino: Patrón de record
   categoria: concepto
@@ -5276,6 +5758,17 @@
   alias:
   - revisiones de código
   - code review
+- id: roc-auc
+  termino: ROC-AUC
+  categoria: metrica
+  definicion: 'Área bajo la curva ROC: la probabilidad de que el modelo puntúe más alto a un positivo elegido al azar que
+    a un negativo. Vale 0,5 al azar y 1 si ordena perfecto, y no depende del umbral.'
+  usar_cuando: Comparar modelos que dan probabilidades, antes de fijar el umbral.
+  no_usar_cuando: Como única métrica con clases muy desbalanceadas; conviene añadir la precisión media (AP).
+  referencia: https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc
+  alias:
+  - AUC
+  - curva ROC
 - id: rol-de-cliente
   termino: Rol de cliente
   categoria: concepto
@@ -5484,6 +5977,19 @@
   usar_cuando: Sabes qué símbolo buscas y necesitas precisión, por ejemplo para renombrar o cambiar una firma.
   no_usar_cuando: No sabes cómo se llama lo que buscas.
   referencia: https://github.com/oraios/serena
+- id: serializacion-modelo
+  termino: Serialización del modelo
+  categoria: tecnica
+  definicion: Guardar el modelo entrenado en un fichero para cargarlo en otro proceso. joblib y pickle pueden ejecutar código
+    al cargar y exigen la misma versión de scikit-learn; skops.io solo carga los tipos que se declaran de confianza.
+  usar_cuando: Para pasar el pipeline entrenado del entrenamiento al servicio que predice.
+  no_usar_cuando: Con ficheros pickle de origen no fiable.
+  referencia: https://scikit-learn.org/stable/model_persistence.html
+  alias:
+  - serializar
+  - joblib
+  - pickle
+  - skops
 - id: service
   termino: Service
   categoria: concepto
@@ -5562,6 +6068,16 @@
   alias:
   - servidores MCP de código
   - índice del código
+- id: sesgo-varianza
+  termino: Dilema sesgo-varianza
+  categoria: concepto
+  definicion: 'El error de un modelo se reparte entre el sesgo (supuestos demasiado simples: subajuste) y la varianza (sensibilidad
+    excesiva a la muestra concreta: sobreajuste). Aumentar la complejidad baja el sesgo y sube la varianza.'
+  referencia: https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff
+  alias:
+  - sesgo-varianza
+  - sesgo y varianza
+  - bias-variance
 - id: set-e
   termino: set -e
   categoria: tecnica
@@ -5627,6 +6143,16 @@
   referencia: https://www.rfc-editor.org/rfc/rfc6066.html#section-3
   alias:
   - Server Name Indication
+- id: sobreajuste
+  termino: Sobreajuste
+  categoria: concepto
+  definicion: El modelo aprende el ruido de los datos de entrenamiento además del patrón. Se reconoce por una métrica muy
+    buena en entrenamiento y mucho peor en validación.
+  referencia: https://developers.google.com/machine-learning/crash-course/overfitting/overfitting
+  alias:
+  - sobreajusta
+  - sobreajustar
+  - overfitting
 - id: solid
   termino: SOLID
   categoria: concepto
@@ -5760,6 +6286,16 @@
   usar_cuando: El servidor es remoto o lo comparten varios clientes.
   no_usar_cuando: Basta con un proceso local para un solo cliente.
   referencia: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http
+- id: strict-mode
+  termino: StrictMode
+  categoria: tecnica
+  definicion: Componente que activa comprobaciones solo en desarrollo. Renderiza dos veces cada componente y monta, desmonta
+    y vuelve a montar sus efectos para que afloren los renderizados impuros y las limpiezas que faltan. En producción no hace
+    nada.
+  referencia: https://react.dev/reference/react/StrictMode
+  alias:
+  - modo estricto
+  - Strict Mode
 - id: subdominio
   termino: Subdominio
   categoria: concepto
@@ -5794,6 +6330,16 @@
   alias:
   - systemctl
   - unidad de systemd
+- id: tabla-de-hechos
+  termino: Tabla de hechos
+  categoria: concepto
+  definicion: Tabla central de un modelo en estrella, con una fila por suceso medible (una venta), sus medidas numéricas y
+    las claves de sus dimensiones.
+  referencia: https://en.wikipedia.org/wiki/Fact_table
+  alias:
+  - tablas de hechos
+  - fact table
+  - hechos
 - id: tabla-hash
   termino: Tabla hash
   categoria: concepto
@@ -5805,6 +6351,17 @@
   - HashMap
   - dict
   - set
+- id: tanstack-query
+  termino: TanStack Query
+  categoria: tecnica
+  definicion: Biblioteca que gestiona el estado del servidor en el cliente. Guarda en caché las respuestas por queryKey, comparte
+    una sola petición entre componentes, reintenta, revalida y cancela con un AbortSignal.
+  usar_cuando: Cuando varias pantallas leen los mismos datos remotos o hace falta caché, reintentos o revalidación.
+  no_usar_cuando: Para una sola petición sin caché en una página pequeña, donde un efecto con cancelación basta.
+  referencia: https://tanstack.com/query/latest/docs/framework/react/overview
+  alias:
+  - React Query
+  - useQuery
 - id: tasa-de-aciertos
   termino: Tasa de aciertos
   categoria: metrica
@@ -5922,6 +6479,15 @@
   definicion: Bibliotecas (Java, Python, Go, .NET y otras) que arrancan contenedores Docker desechables desde las pruebas,
     para probar contra bases de datos o servicios reales.
   referencia: https://testcontainers.com/
+- id: testing-library
+  termino: Testing Library
+  categoria: tecnica
+  definicion: Familia de bibliotecas para probar interfaces como las usa una persona, buscando elementos por su rol y su nombre
+    accesible en lugar de por clases o detalles internos. user-event simula la interacción completa del teclado y el ratón.
+  referencia: https://testing-library.com/docs/guiding-principles
+  alias:
+  - React Testing Library
+  - user-event
 - id: text-blocks
   termino: Bloque de texto
   categoria: concepto
@@ -6267,6 +6833,19 @@
   definicion: 'Gestor de proyectos y dependencias de Python de Astral: crea entornos, instala versiones de Python, resuelve
     dependencias y genera un fichero de bloqueo (uv.lock).'
   referencia: https://docs.astral.sh/uv/concepts/projects/
+- id: validacion-cruzada
+  termino: Validación cruzada
+  categoria: tecnica
+  definicion: Partir el entrenamiento en k pliegues y entrenar k veces, validando cada vez en un pliegue distinto. Da una
+    media y una dispersión de la métrica en lugar de una sola cifra que depende de la partición.
+  usar_cuando: Para comparar modelos y elegir hiperparámetros con datos limitados.
+  no_usar_cuando: Con datos temporales barajados al azar; ahí se usa TimeSeriesSplit.
+  referencia: https://scikit-learn.org/stable/modules/cross_validation.html
+  alias:
+  - cross-validation
+  - k-fold
+  - StratifiedKFold
+  - cross_val_score
 - id: var
   termino: var
   categoria: concepto
@@ -6290,7 +6869,6 @@
   referencia: https://huggingface.co/Qwen/Qwen3-1.7B
   alias:
   - context window
-  - contexto
 - id: view-model
   termino: View model
   categoria: concepto
@@ -6326,6 +6904,22 @@
   alias:
   - visitante
   - visitantes
+- id: vite
+  termino: Vite
+  categoria: tecnica
+  definicion: Herramienta de construcción para la web. En desarrollo sirve los módulos ES nativos con recarga en caliente;
+    en producción empaqueta y minimiza. Quita los tipos de TypeScript sin comprobarlos.
+  referencia: https://vite.dev/guide/
+  alias:
+  - vite build
+- id: vitest
+  termino: Vitest
+  categoria: tecnica
+  definicion: Ejecutor de pruebas integrado con Vite que reutiliza su configuración y sus transformaciones. Con el entorno
+    jsdom simula el DOM en Node para probar componentes.
+  referencia: https://vitest.dev/guide/
+  alias:
+  - vitest run
 - id: vm-exit
   termino: Salida de la VM
   categoria: concepto
