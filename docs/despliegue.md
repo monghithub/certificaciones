@@ -139,7 +139,7 @@ El token caduca al año o cuando lo revoques en tu cuenta de Claude: cámbialo e
 |---|---|---|
 | Servidor, `~/copias/curso` | Una al día; cron lo intenta cada hora y no repite si ya hay copia de hoy | La última de los 30 últimos días con copia y de los 12 últimos meses |
 | Servidor, `~/copias/curso/despliegues` | Antes de cada despliegue | Las 10 últimas |
-| titan, `~/copias/atlas` | Cuando titan está encendido, cada hora trae las copias diarias que le falten y las comprueba | Todas: titan nunca borra |
+| titan, `privado/copias/atlas` del clon de trabajo (no se versiona) | Cuando titan está encendido, cada hora trae las copias diarias que le falten y las comprueba | Todas: titan nunca borra |
 
 Si el servidor está apagado, no hay copia ese día; si titan está apagado, trae las que falten al encenderse. Titan **tira** de las copias: desde el servidor no se pueden borrar las suyas.
 
@@ -152,7 +152,7 @@ En el servidor (`crontab -e`, como `deploy`):
 En titan (necesita el alias `atlas-deploy` de `~/.ssh/config` y una clave sin frase o un agente):
 
 ```bash
-cp ~/Sistema/ops/titan/copias-curso.{service,timer} ~/.config/systemd/user/
+cp ~/Sistema/aplicaciones/atlas/certificaciones/ops/titan/copias-curso.{service,timer} ~/.config/systemd/user/
 systemctl --user daemon-reload && systemctl --user enable --now copias-curso.timer
 journalctl --user -u copias-curso   # qué ha traído
 ```

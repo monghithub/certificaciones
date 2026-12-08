@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Sin publicar]
 
+### Cambiado
+
+- **Copias en titan** (2026-12-08): `copias-curso.service` y `docs/despliegue.md` usan la ruta nueva del clon de trabajo, `~/Sistema/aplicaciones/atlas/certificaciones`, y las copias de producción se guardan en su carpeta `privado/copias/atlas`. `privado/` se ignora en git y en Docker.
+
 ### Añadido
 
 - **Incidencias de los usuarios** (2026-12-05): botón 🚩 en la cabecera de cada página para comunicar un error (con la página, la pregunta y el texto seleccionado), «Mis incidencias» con el estado y la respuesta, revisión en la administración y la orden `python -m app.incidencias` para que una sesión de Claude las recoja y las cierre (skill `incidencias`). Migración 0009.
