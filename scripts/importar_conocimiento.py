@@ -172,8 +172,10 @@ def main() -> int:
         mod = destino / "modulos" / modulo_de[t["slug"]]
         mod.mkdir()
         requisitos = [modulo_de[r] for r in t.get("requisitos") or () if r in modulo_de]  # los planificados no existen aún
-        volcar(mod / "tema.yaml", {"titulo": t["titulo"], "area": dict(areas)[t["area"]], "nivel": t.get("nivel"),
-                                   "resumen": t.get("resumen"), "origen": t["slug"], "requisitos": requisitos})
+        datos = {"titulo": t["titulo"], "area": dict(areas)[t["area"]], "nivel": t.get("nivel"),
+                 "resumen": t.get("resumen"), "requisitos": requisitos}
+        datos |= {k: t[k] for k in ("estado", "etiquetas", "fuentes") if t.get(k)}
+        volcar(mod / "tema.yaml", datos)
         # Cada pregunta conserva el id que ya tenía (por su enunciado y su código): los intentos lo guardan. Las nuevas toman los
         # números siguientes al mayor usado, y los de preguntas retiradas no se reutilizan.
         previos_tema = ids_previos.get(t["slug"], {})
@@ -252,7 +254,7 @@ def main() -> int:
 
     cuentas = [sum(t["area"] == a for t in temas) for a, _ in areas]
     volcar(destino / "curso.yaml", {
-        "slug": destino.name, "titulo": "Informática Básica", "proveedor": "Biblioteca de conocimiento",
+        "slug": destino.name, "titulo": "Informática Básica", "proveedor": "Temario propio",
         "idioma": "es-ES",
         "dominios": [{"id": dominio_de[a], "nombre": nombre, "peso": w} for (a, nombre), w in zip(areas, pesos(cuentas))],
     })

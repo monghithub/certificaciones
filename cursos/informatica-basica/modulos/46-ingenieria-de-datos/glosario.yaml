@@ -1,0 +1,213 @@
+- id: oltp
+  termino: OLTP
+  alias:
+  - online transaction processing
+  categoria: concepto
+  definicion: Uso de una base de datos para servir a una aplicación, con muchas lecturas y escrituras pequeñas y concurrentes
+    por clave, sobre un modelo normalizado y almacenamiento por filas.
+  usar_cuando: Para la base de datos de la propia aplicación, que registra pedidos, usuarios o pagos.
+  no_usar_cuando: Para agregados sobre millones de filas o análisis históricos, que compiten con la aplicación.
+  referencia: https://en.wikipedia.org/wiki/Online_transaction_processing
+- id: olap
+  termino: OLAP
+  alias:
+  - online analytical processing
+  categoria: concepto
+  definicion: Uso de una base de datos para analizar, con consultas que recorren millones de filas y pocas columnas para agregarlas.
+    Suele apoyarse en almacenamiento por columnas y modelos desnormalizados.
+  usar_cuando: Para informes, cuadros de mando y exploración de datos históricos.
+  no_usar_cuando: Para servir a una aplicación que lee y escribe filas sueltas.
+  referencia: https://en.wikipedia.org/wiki/Online_analytical_processing
+- id: etl
+  termino: ETL
+  alias:
+  - extract, transform, load
+  categoria: tecnica
+  definicion: Extraer datos de las fuentes, transformarlos en un servidor intermedio y cargar en el sistema analítico solo
+    el resultado limpio.
+  usar_cuando: Cuando un dato no puede entrar en bruto en el sistema analítico, por ejemplo datos personales que hay que anonimizar
+    antes.
+  no_usar_cuando: Cuando el almacén puede guardar el bruto y conviene poder recalcular las transformaciones.
+  referencia: https://en.wikipedia.org/wiki/Extract,_transform,_load
+- id: elt
+  termino: ELT
+  alias:
+  - extract, load, transform
+  categoria: tecnica
+  definicion: Extraer datos de las fuentes, cargarlos en bruto en el sistema analítico y transformarlos allí, normalmente
+    con SQL. Conserva el bruto para poder corregir y recalcular.
+  usar_cuando: Con almacenes o motores columnares capaces de transformar grandes volúmenes con SQL.
+  no_usar_cuando: Si el dato en bruto no puede entrar en el sistema analítico.
+  referencia: https://docs.getdbt.com/terms/elt
+- id: almacen-de-datos
+  termino: Almacén de datos
+  alias:
+  - almacenes de datos
+  - data warehouse
+  - almacén
+  categoria: concepto
+  definicion: Base de datos analítica con tablas y esquema definido al cargar, consultada con SQL. Ejemplos son Snowflake,
+    BigQuery o, en pequeño, DuckDB.
+  usar_cuando: Para datos tabulares que un equipo de analistas consulta con SQL.
+  no_usar_cuando: Para guardar en bruto grandes volúmenes de formatos variados (logs, imágenes), que encajan mejor en un lago.
+  referencia: https://en.wikipedia.org/wiki/Data_warehouse
+- id: lago-de-datos
+  termino: Lago de datos
+  alias:
+  - lagos de datos
+  - data lake
+  - lago
+  categoria: concepto
+  definicion: Almacenamiento barato de ficheros donde se guarda todo en bruto, estructurado o no; el esquema se aplica al
+    leer. Sin catálogo ni control de calidad se critica como «pantano de datos».
+  referencia: https://martinfowler.com/bliki/DataLake.html
+- id: lakehouse
+  termino: Lakehouse
+  alias:
+  - data lakehouse
+  categoria: concepto
+  definicion: Ficheros abiertos en un lago (normalmente Parquet) con una capa de formato de tabla, como Apache Iceberg o Delta
+    Lake, que añade transacciones, esquema y versiones para consultarlos con SQL como un almacén.
+  referencia: https://en.wikipedia.org/wiki/Data_lakehouse
+- id: almacenamiento-columnar
+  termino: Almacenamiento columnar
+  alias:
+  - formato columnar
+  - por columnas
+  - columnar
+  categoria: concepto
+  definicion: Organización de una tabla en disco que guarda juntos los valores de cada columna en lugar de los de cada fila.
+    Permite leer solo las columnas que usa la consulta y comprime mucho mejor.
+  usar_cuando: Para consultas analíticas que leen pocas columnas de muchas filas.
+  no_usar_cuando: Para leer o escribir filas sueltas completas por clave, el caso de OLTP.
+  referencia: https://en.wikipedia.org/wiki/Column-oriented_DBMS
+- id: parquet
+  termino: Parquet
+  alias:
+  - Apache Parquet
+  categoria: tecnica
+  definicion: Formato de fichero columnar abierto. Divide los datos en grupos de filas y, dentro, en un fragmento por columna
+    partido en páginas; el pie guarda el esquema y el mínimo y el máximo de cada fragmento.
+  usar_cuando: Para guardar datos que se van a analizar, sobre todo si son muchos.
+  no_usar_cuando: Para intercambiar unas pocas filas con una persona o una hoja de cálculo, donde un CSV es más práctico.
+  referencia: https://parquet.apache.org/docs/file-format/
+- id: particionado
+  termino: Particionado
+  alias:
+  - particionar
+  - partición
+  - particiones
+  - partitioning
+  categoria: tecnica
+  definicion: Dividir un conjunto de datos según el valor de una columna (por ejemplo, un directorio mes=3 por cada mes) para
+    que las consultas y las cargas trabajen solo con las partes que necesitan.
+  usar_cuando: Con una columna de pocos valores que casi todas las consultas o cargas filtran, como la fecha.
+  no_usar_cuando: Con columnas de muchos valores, que producen miles de ficheros pequeños; DuckDB recomienda al menos 100
+    MB por partición.
+  referencia: https://duckdb.org/docs/current/data/partitioning/hive_partitioning
+- id: modelo-en-estrella
+  termino: Modelo en estrella
+  alias:
+  - esquema en estrella
+  - star schema
+  - estrella
+  categoria: tecnica
+  definicion: Modelo analítico con una tabla de hechos en el centro, que guarda medidas y claves, y tablas de dimensiones
+    alrededor con el contexto descriptivo. Desnormaliza a propósito para que las consultas sean sencillas.
+  usar_cuando: Para tablas analíticas que se filtran y agrupan por atributos descriptivos.
+  no_usar_cuando: En la base de datos de la aplicación, donde manda la normalización.
+  referencia: https://en.wikipedia.org/wiki/Star_schema
+- id: tabla-de-hechos
+  termino: Tabla de hechos
+  alias:
+  - tablas de hechos
+  - fact table
+  - hechos
+  categoria: concepto
+  definicion: Tabla central de un modelo en estrella, con una fila por suceso medible (una venta), sus medidas numéricas y
+    las claves de sus dimensiones.
+  referencia: https://en.wikipedia.org/wiki/Fact_table
+- id: dimension
+  termino: Dimensión
+  alias:
+  - dimensiones
+  - tabla de dimensión
+  - tablas de dimensiones
+  categoria: concepto
+  definicion: Tabla con el contexto descriptivo de los hechos (cliente, producto, fecha), cuyos atributos se usan para filtrar
+    y agrupar.
+  referencia: https://en.wikipedia.org/wiki/Dimension_(data_warehouse)
+- id: grano
+  termino: Grano
+  alias:
+  - grain
+  categoria: concepto
+  definicion: Lo que representa una fila de una tabla de hechos, por ejemplo una venta o un producto y día. Se decide antes
+    que nada; mezclar granos en una tabla hace que las sumas cuenten de más.
+  referencia: https://en.wikipedia.org/wiki/Fact_table
+- id: dimension-lenta
+  termino: Dimensión lenta
+  alias:
+  - dimensiones lentas
+  - slowly changing dimension
+  - SCD
+  - SCD tipo 2
+  categoria: tecnica
+  definicion: Dimensión cuyos atributos cambian de vez en cuando. El tipo 1 sobrescribe, el tipo 2 cierra la versión vigente
+    e inserta otra con fechas de vigencia y su propia clave subrogada, y el tipo 3 guarda el valor anterior en otra columna.
+  usar_cuando: El tipo 2, cuando las ventas deben analizarse con los atributos que tenían en su momento.
+  no_usar_cuando: Para atributos que cambian a cada momento, como un saldo, que son hechos y no atributos de una dimensión.
+  referencia: https://en.wikipedia.org/wiki/Slowly_changing_dimension
+- id: dbt
+  termino: dbt
+  alias:
+  - data build tool
+  - dbt-core
+  categoria: tecnica
+  definicion: Herramienta que transforma datos dentro del almacén con modelos SQL. Resuelve las dependencias declaradas con
+    ref y source, construye vistas, tablas o incrementales en orden y ejecuta pruebas de datos.
+  usar_cuando: Para la transformación de un enfoque ELT con SQL, versionada y probada como código.
+  no_usar_cuando: Para extraer o cargar datos desde las fuentes, que no es su función.
+  referencia: https://docs.getdbt.com/docs/build/models
+- id: modelo-incremental
+  termino: Modelo incremental
+  alias:
+  - modelos incrementales
+  - incremental
+  categoria: tecnica
+  definicion: Modelo de dbt que se construye entero la primera vez y después solo procesa lo nuevo, mezclándolo con lo existente
+    según su estrategia (append, delete+insert o merge).
+  usar_cuando: Para tablas grandes que crecen con el tiempo y son caras de recalcular enteras.
+  no_usar_cuando: Para tablas pequeñas, donde una tabla completa evita ventanas y cambios tardíos que vigilar.
+  referencia: https://docs.getdbt.com/docs/build/incremental-models
+- id: idempotencia
+  termino: Idempotencia
+  alias:
+  - idempotente
+  - idempotentes
+  - idempotency
+  categoria: concepto
+  definicion: Propiedad de una operación que deja el mismo resultado se ejecute una o varias veces. En una carga de datos,
+    es lo que permite reintentarla sin duplicar ni perder filas.
+  usar_cuando: En toda carga que un orquestador pueda reintentar o que haya que relanzar en un backfill.
+  referencia: https://en.wikipedia.org/wiki/Idempotence
+- id: backfill
+  termino: Backfill
+  alias:
+  - backfills
+  - recarga histórica
+  categoria: tecnica
+  definicion: Ejecutar un pipeline para periodos pasados, por ejemplo al ponerlo en marcha o tras corregir una transformación.
+    Con particiones por fecha e idempotencia, consiste en relanzar las particiones afectadas.
+  referencia: https://docs.dagster.io/guides/build/partitions-and-backfills/backfilling-data
+- id: contrato-de-datos
+  termino: Contrato de datos
+  alias:
+  - contratos de datos
+  - data contract
+  - contrato
+  categoria: concepto
+  definicion: Acuerdo explícito entre quien produce un conjunto de datos y quien lo consume sobre sus columnas, tipos y restricciones.
+    En dbt, un contrato aplicado impide construir el modelo si su forma no coincide.
+  usar_cuando: En tablas que consumen otros equipos o sistemas y cuya forma no debe cambiar sin avisar.
+  referencia: https://docs.getdbt.com/docs/collaborate/govern/model-contracts

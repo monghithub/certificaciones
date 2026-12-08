@@ -1,0 +1,1326 @@
+- id: R48-001
+  dominio: 9
+  tarea: '1.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Una compañía eléctrica quiere estimar el importe en euros de la próxima factura de cada cliente a partir de sus
+    consumos anteriores. ¿Qué tipo de problema es?
+  opciones:
+  - id: a
+    texto: Clasificación binaria
+  - id: b
+    texto: Regresión
+  - id: c
+    texto: Clustering
+  - id: d
+    texto: Clasificación multiclase
+  correctas:
+  - b
+  explicacion: Hay ejemplos con la respuesta conocida (las facturas pasadas), así que es supervisado, y la respuesta es un
+    número continuo, así que es regresión.
+  distractores:
+    a: La clasificación binaria predice una de dos categorías, como «pagará» o «no pagará», no una cantidad.
+    c: El clustering es no supervisado y agrupa filas parecidas; aquí hay una respuesta concreta que predecir.
+    d: Sería multiclase si hubiera que elegir entre varios tramos fijos de factura, no un importe exacto.
+  referencia: https://developers.google.com/machine-learning/intro-to-ml/supervised
+- id: R48-002
+  dominio: 9
+  tarea: '1.1'
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada pregunta con el tipo de problema que plantea.
+  prompts:
+  - id: '1'
+    texto: ¿Este tumor es maligno o benigno?
+  - id: '2'
+    texto: ¿Cuánto avanzará la diabetes de este paciente en un año?
+  - id: '3'
+    texto: ¿Qué grupos de clientes parecidos hay, sin etiquetas previas?
+  - id: '4'
+    texto: ¿Qué dígito del 0 al 9 aparece en esta imagen?
+  opciones:
+  - id: a
+    texto: Clasificación binaria
+  - id: b
+    texto: Regresión
+  - id: c
+    texto: Clustering (no supervisado)
+  - id: d
+    texto: Clasificación multiclase
+  - id: e
+    texto: Aprendizaje por refuerzo
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: Dos categorías es clasificación binaria; un número es regresión; diez categorías es multiclase; y buscar grupos
+    sin respuesta conocida es clustering.
+  distractores:
+    e: El aprendizaje por refuerzo aprende acciones a partir de recompensas en un entorno; ninguna de estas preguntas lo plantea.
+  referencia: https://en.wikipedia.org/wiki/Supervised_learning
+- id: R48-003
+  dominio: 9
+  tarea: '1.1'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Cuáles de estos problemas son de aprendizaje supervisado? Marca todas las que correspondan.
+  opciones:
+  - id: a
+    texto: Predecir si un cliente se dará de baja, con el historial de bajas de los últimos dos años
+  - id: b
+    texto: Estimar el precio de una vivienda a partir de ventas pasadas con su precio
+  - id: c
+    texto: Agrupar artículos de una tienda por patrones de compra, sin categorías previas
+  - id: d
+    texto: Clasificar correos como spam con miles de correos ya marcados por los usuarios
+  - id: e
+    texto: Reducir 30 columnas numéricas a 2 para dibujarlas, sin usar ninguna etiqueta
+  correctas:
+  - a
+  - b
+  - d
+  explicacion: Los tres supervisados tienen ejemplos con su respuesta (baja, precio, spam). Los otros dos no usan ninguna
+    respuesta y buscan estructura en los datos.
+  distractores:
+    c: Sin categorías previas es clustering, que es no supervisado.
+    e: Reducir dimensiones sin etiquetas es otra técnica no supervisada.
+  referencia: https://en.wikipedia.org/wiki/Unsupervised_learning
+- id: R48-004
+  dominio: 9
+  tarea: '1.2'
+  tipo: ordering
+  dificultad: baja
+  enunciado: Ordena estos pasos de un proyecto de machine learning.
+  opciones:
+  - id: a
+    texto: Medir una sola vez con el conjunto de prueba
+  - id: b
+    texto: Definir qué decisión mejora el modelo y cómo se medirá
+  - id: c
+    texto: Separar el conjunto de prueba
+  - id: d
+    texto: Calcular la métrica de una línea base
+  - id: e
+    texto: Comparar modelos con validación cruzada sobre el entrenamiento
+  correctas:
+  - b
+  - c
+  - d
+  - e
+  - a
+  explicacion: Primero la pregunta, que decide la métrica. El conjunto de prueba se aparta pronto para que nada lo contamine.
+    La línea base fija la cifra que batir, los modelos se comparan sin tocar la prueba y la prueba se usa al final.
+  referencia: https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets
+- id: R48-005
+  dominio: 9
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué clase devuelve predict para la tercera fila?
+  codigo:
+    lenguaje: python
+    fuente: |
+      >>> modelo.classes_
+      array([0, 1])
+      >>> modelo.predict_proba(X_te[:3]).round(3)
+      array([[0.031, 0.969],
+             [1.   , 0.   ],
+             [0.441, 0.559]])
+  opciones:
+  - id: a
+    texto: 0, porque 0,441 está más cerca de 0,5
+  - id: b
+    texto: 1, porque su probabilidad (0,559) supera 0,5
+  - id: c
+    texto: 'Ninguna: con una probabilidad tan baja devuelve un valor nulo'
+  - id: d
+    texto: 0,559, la probabilidad de la clase positiva
+  correctas:
+  - b
+  explicacion: En clasificación binaria, predict elige la clase más probable, que equivale a cortar la probabilidad de la
+    clase 1 en 0,5. El 0,559 no da mucha confianza, pero la predicción es 1.
+  distractores:
+    a: La cercanía a 0,5 no decide; gana la clase con más probabilidad.
+    c: predict devuelve una clase en cada fila; la incertidumbre se ve en predict_proba, no como un nulo.
+    d: Ese número lo da predict_proba; predict devuelve la etiqueta de la clase.
+  referencia: https://scikit-learn.org/stable/glossary.html
+- id: R48-006
+  dominio: 9
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En el laboratorio, la regresión logística acierta el 98,6 % de los tumores de prueba de breast_cancer, y DummyClassifier
+    con la clase mayoritaria acierta el 62,9 %. ¿Qué aporta ese 62,9 %?
+  opciones:
+  - id: a
+    texto: Indica que el conjunto de prueba está mal partido
+  - id: b
+    texto: Es el error del modelo logístico
+  - id: c
+    texto: 'Es la cifra que cualquier modelo útil tiene que superar: lo que se acierta sin mirar los datos'
+  - id: d
+    texto: 'Nada: DummyClassifier solo sirve para pruebas unitarias del código'
+  correctas:
+  - c
+  explicacion: El 62,9 % es la proporción de benignos en la prueba. Un modelo que acertara el 63 % no habría aprendido nada;
+    la mejora real es la distancia entre las dos cifras.
+  distractores:
+    a: Refleja que el 62,7 % de los 569 tumores son benignos; con stratify=y, la prueba tiene casi la misma proporción.
+    b: El error de la logística es 1 − 0,986 = 1,4 %. La línea base es otro modelo.
+    d: Es justo la referencia que da sentido a la accuracy de cualquier modelo.
+  referencia: https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html
+- id: R48-007
+  dominio: 9
+  tarea: '1.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En diabetes, la regresión lineal da MAE 41,55 y RMSE 53,37, y la línea base que predice la media da MAE 65,53.
+    ¿Qué significa el MAE de 41,55?
+  opciones:
+  - id: a
+    texto: Que el modelo acierta el 41,55 % de los pacientes
+  - id: b
+    texto: Que explica el 41,55 % de la varianza
+  - id: c
+    texto: Que el error más grande es de 41,55 puntos
+  - id: d
+    texto: Que se equivoca de media en unos 41,55 puntos de la escala de progresión
+  correctas:
+  - d
+  explicacion: El MAE es la media de los errores absolutos y se lee en las unidades del objetivo. Frente a los 65,53 de la
+    línea base, el modelo reduce el error medio en unos 24 puntos.
+  distractores:
+    a: En regresión no hay aciertos y fallos; el MAE es una distancia, no un porcentaje.
+    b: La varianza explicada es el R², que en el laboratorio fue 0,485.
+    c: Es una media; habrá errores mayores. El RMSE (53,37) es mayor que el MAE precisamente porque pesa más los errores grandes.
+  referencia: https://scikit-learn.org/stable/modules/model_evaluation.html
+- id: R48-008
+  dominio: 9
+  tarea: '1.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Sin StandardScaler, la misma regresión logística sobre breast_cancer lanzó ConvergenceWarning con n_iter_ = 100
+    y bajó del 98,6 % al 95,1 %. ¿Cuál es la explicación?
+  opciones:
+  - id: a
+    texto: Las columnas tienen escalas muy distintas y el optimizador agota sus 100 iteraciones por defecto sin converger
+  - id: b
+    texto: La regresión logística necesita que cada variable valga entre 0 y 1 para funcionar
+  - id: c
+    texto: El conjunto de prueba se escaló y el de entrenamiento no
+  - id: d
+    texto: Sin escalar, la regresión logística pasa a ser una regresión lineal
+  correctas:
+  - a
+  explicacion: max_iter vale 100 por defecto. Con áreas en cientos y otras medidas en centésimas, el optimizador lbfgs avanza
+    mal y se detiene a medias. Escalar dentro del pipeline, o subir max_iter, lo resuelve.
+  distractores:
+    b: No hay tal requisito; el problema es la convergencia y la regularización, que dependen de la escala.
+    c: En ese experimento ninguno de los dos se escaló.
+    d: El modelo sigue siendo logístico; solo queda peor ajustado.
+  referencia: https://scikit-learn.org/stable/modules/linear_model.html
+- id: R48-009
+  dominio: 9
+  tarea: '1.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: ¿En cuál de estos casos es mejor no usar machine learning?
+  opciones:
+  - id: a
+    texto: Detectar fraudes en pagos con un millón de pagos etiquetados y patrones que cambian cada mes
+  - id: b
+    texto: Calcular el IVA de una factura a partir del tipo de producto
+  - id: c
+    texto: Estimar la demanda de cada producto con tres años de ventas diarias
+  - id: d
+    texto: Ordenar las incidencias por probabilidad de escalarse, con miles de incidencias históricas
+  correctas:
+  - b
+  explicacion: El IVA es una regla conocida y estable. Código normal la aplica sin errores y se puede probar; un modelo solo
+    añadiría la posibilidad de equivocarse.
+  distractores:
+    a: Muchos ejemplos etiquetados y un patrón difuso que cambia es el caso típico del aprendizaje supervisado.
+    c: Es una regresión clásica con datos históricos abundantes.
+    d: Hay ejemplos con su resultado y se quiere una probabilidad para priorizar; encaja con un clasificador.
+  referencia: https://developers.google.com/machine-learning/intro-to-ml/supervised
+- id: R48-010
+  dominio: 9
+  tarea: '2.1'
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada conjunto de datos con su uso.
+  prompts:
+  - id: '1'
+    texto: Entrenamiento
+  - id: '2'
+    texto: Validación
+  - id: '3'
+    texto: Prueba
+  opciones:
+  - id: a
+    texto: Ajustar los parámetros del modelo con fit
+  - id: b
+    texto: Elegir entre modelos, preprocesados e hiperparámetros
+  - id: c
+    texto: Estimar una vez, al final, el rendimiento con datos no vistos
+  - id: d
+    texto: Rellenar los valores nulos de los otros conjuntos
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: El entrenamiento ajusta, la validación decide y la prueba mide al final. Si la prueba se usa para decidir,
+    deja de medir datos no vistos.
+  distractores:
+    d: Los valores con los que se imputa se aprenden del entrenamiento; ningún conjunto existe para eso.
+  referencia: https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets
+- id: R48-011
+  dominio: 9
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Un modelo predice las ventas de la semana siguiente con datos de 2022 a 2025. ¿Cómo conviene partir entrenamiento
+    y prueba?
+  opciones:
+  - id: a
+    texto: Probar con las semanas más antiguas, que son las más estables
+  - id: b
+    texto: Al azar, con stratify sobre las ventas
+  - id: c
+    texto: Al azar, con random_state fijo
+  - id: d
+    texto: Entrenar con las semanas más antiguas y probar con las más recientes, sin barajar
+  correctas:
+  - d
+  explicacion: En producción el modelo predice el futuro a partir del pasado. Barajar mete semanas posteriores en el entrenamiento
+    y deja que el modelo vea el futuro, una forma de fuga.
+  distractores:
+    a: Es al revés de lo que pasará en producción; el modelo entrenaría con datos posteriores a los que predice.
+    b: stratify sirve para clases en clasificación y no evita mezclar el futuro con el pasado.
+    c: Fijar la semilla hace la partición repetible, pero sigue mezclando fechas.
+  referencia: https://scikit-learn.org/stable/modules/cross_validation.html
+- id: R48-012
+  dominio: 9
+  tarea: '2.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué hace modelo.predict(X_te) con el SimpleImputer y el StandardScaler de dentro del pipeline?
+  opciones:
+  - id: a
+    texto: Aplica la mediana, la media y la desviación típica aprendidas en fit con el entrenamiento
+  - id: b
+    texto: Vuelve a calcular la mediana, la media y la desviación típica con X_te y las aplica
+  - id: c
+    texto: Los salta, porque solo se usan al entrenar
+  - id: d
+    texto: Combina las estadísticas del entrenamiento y de X_te
+  correctas:
+  - a
+  explicacion: fit aprende las estadísticas solo con las filas que recibe; predict solo transforma con ellas. Así un dato
+    nuevo se trata igual que se trataron los de entrenamiento y no se cuela información de la prueba.
+  distractores:
+    b: Eso sería ajustar con la prueba, que es justo la fuga que el pipeline evita.
+    c: Si se saltaran, el modelo recibiría datos con otra escala y con nulos, y fallaría o predeciría mal.
+    d: Mezclar estadísticas también metería información de la prueba en el preprocesado.
+  referencia: https://scikit-learn.org/stable/common_pitfalls.html
+- id: R48-013
+  dominio: 9
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con 200 filas, 10 000 columnas de ruido y una etiqueta aleatoria, elegir las 20 mejores columnas con todas las
+    filas y después validar dio un 86,5 % de accuracy. Con la selección dentro del pipeline, un 53 %. ¿Por qué?
+  opciones:
+  - id: a
+    texto: Porque la selección de variables mejora el modelo y dentro del pipeline no se aplica
+  - id: b
+    texto: Porque la selección miró las etiquetas de los pliegues de validación y eligió columnas que coinciden con ellas
+      por azar
+  - id: c
+    texto: Porque 5 pliegues son pocos
+  - id: d
+    texto: Porque la regresión logística no admite 10 000 columnas
+  correctas:
+  - b
+  explicacion: Entre 10 000 columnas aleatorias hay algunas que coinciden con la etiqueta en esas 200 filas. Elegirlas con
+    todas las filas pasa información de la validación al modelo. Dentro del pipeline, cada pliegue elige con su parte de entrenamiento
+    y el resultado vuelve al azar.
+  distractores:
+    a: Dentro del pipeline la selección también se aplica, pero en cada pliegue y solo con su entrenamiento.
+    c: Con más pliegues la fuga seguiría ahí; el problema es qué filas mira la selección.
+    d: El modelo con selección dentro del pipeline recibe 20 columnas y la variante con fuga, también.
+  referencia: https://scikit-learn.org/stable/common_pitfalls.html
+- id: R48-014
+  dominio: 9
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En breast_cancer, escalar antes de partir solo cambió la accuracy en 1 de 20 particiones (diferencia media −0,0003).
+    ¿Qué conclusión es correcta?
+  opciones:
+  - id: a
+    texto: Escalar antes de partir no es una fuga de datos
+  - id: b
+    texto: Es mejor escalar antes de partir, porque da el mismo resultado con menos código
+  - id: c
+    texto: Es una fuga, pequeña con StandardScaler y 569 filas, que con otras transformaciones o menos datos sí infla la métrica
+  - id: d
+    texto: El laboratorio está mal y debería haber salido una gran diferencia
+  correctas:
+  - c
+  explicacion: La media y la desviación típica apenas cambian al añadir un 25 % de filas, así que el efecto es mínimo aquí.
+    Pero el mecanismo es el mismo que con la selección de variables, que dio un 86,5 % sobre ruido. El pipeline evita tener
+    que decidir caso por caso.
+  distractores:
+    a: La prueba influye en el preprocesado; que el efecto sea pequeño no cambia que sea una fuga.
+    b: Un Pipeline no es más código y protege también de las fugas que sí importan.
+    d: Con StandardScaler y suficientes filas, una diferencia pequeña es el resultado esperado.
+  referencia: https://scikit-learn.org/stable/common_pitfalls.html
+- id: R48-015
+  dominio: 9
+  tarea: '2.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Con llamada_retencion, el modelo de bajas pasa de un ROC-AUC de 0,686 a 0,959 en la prueba. Esa columna se registra
+    cuando el equipo de retención llama a quien ya ha pedido la baja. ¿Qué hay que hacer?
+  opciones:
+  - id: a
+    texto: Mantenerla, porque el ROC-AUC se ha medido en el conjunto de prueba
+  - id: b
+    texto: Mantenerla dentro de un Pipeline, que evita la fuga
+  - id: c
+    texto: Mantenerla y escalarla con StandardScaler
+  - id: d
+    texto: 'Quitarla: en el momento de predecir aún no se conoce y en producción el modelo no servirá'
+  correctas:
+  - d
+  explicacion: Es una fuga del objetivo. La columna depende del resultado y se rellena después. La prueba la tiene rellena
+    igual que el entrenamiento, así que la métrica no lo detecta; solo lo detecta preguntar cuándo se conoce cada columna.
+  distractores:
+    a: La prueba tiene la misma fuga que el entrenamiento; medir ahí no la descubre.
+    b: El pipeline evita que el preprocesado aprenda de la prueba, pero no sabe que una columna llega tarde.
+    c: Escalar no cambia la información que contiene la columna.
+  referencia: https://en.wikipedia.org/wiki/Leakage_(machine_learning)
+- id: R48-016
+  dominio: 9
+  tarea: '2.4'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: El pipeline usa SimpleImputer(strategy="median") y OneHotEncoder(handle_unknown="ignore"). Llega un cliente con
+    cuota nula y el plan «empresa», que no existía en el entrenamiento. ¿Qué ocurre? Marca todas las que correspondan.
+  opciones:
+  - id: a
+    texto: La cuota se rellena con la mediana aprendida en el entrenamiento
+  - id: b
+    texto: Las columnas one-hot de plan valen 0 para ese cliente
+  - id: c
+    texto: El modelo devuelve una probabilidad sin lanzar error
+  - id: d
+    texto: El pipeline añade una columna nueva para «empresa»
+  - id: e
+    texto: predict lanza ValueError por la categoría desconocida
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: El imputador usa la mediana guardada en fit (40,04 en el laboratorio) y el codificador pone a 0 las columnas
+    de plan. El modelo predijo 0,4649 sin quejarse, lo que esconde que llega un plan nuevo.
+  distractores:
+    d: Las columnas se fijan en fit; predict no las cambia.
+    e: Eso pasaría con handle_unknown="error", el valor por defecto.
+  referencia: https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html
+- id: R48-017
+  dominio: 9
+  tarea: '2.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un conjunto tiene varias visitas por paciente y se parte al azar por filas. La métrica de prueba sale muy alta.
+    ¿Cuál es el problema más probable?
+  opciones:
+  - id: a
+    texto: Que faltó stratify
+  - id: b
+    texto: Visitas del mismo paciente quedan en entrenamiento y prueba, y el modelo reconoce al paciente
+  - id: c
+    texto: Que el conjunto de prueba es demasiado pequeño
+  - id: d
+    texto: Que el modelo está subajustado
+  correctas:
+  - b
+  explicacion: Las filas de un mismo paciente se parecen mucho. Si caen en los dos lados, la prueba no mide pacientes nuevos.
+    Se parte por grupo, con GroupShuffleSplit o GroupKFold.
+  distractores:
+    a: stratify equilibra las clases, pero no impide que un paciente esté en los dos lados.
+    c: Un conjunto pequeño da una cifra más variable, no sistemáticamente más alta.
+    d: Un modelo subajustado da una métrica baja, no muy alta.
+  referencia: https://scikit-learn.org/stable/modules/cross_validation.html
+- id: R48-018
+  dominio: 9
+  tarea: '2.2'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena los pasos para preparar los datos sin fugas.
+  opciones:
+  - id: a
+    texto: Llamar a fit del pipeline con el conjunto de entrenamiento
+  - id: b
+    texto: Apartar el conjunto de prueba con train_test_split
+  - id: c
+    texto: Definir el ColumnTransformer y el Pipeline con el estimador
+  - id: d
+    texto: Evaluar con predict sobre el conjunto de prueba
+  correctas:
+  - b
+  - c
+  - a
+  - d
+  explicacion: Se parte primero para que nada aprenda de la prueba. Después se define el pipeline completo, se ajusta solo
+    con el entrenamiento y se evalúa al final.
+  referencia: https://scikit-learn.org/stable/common_pitfalls.html
+- id: R48-019
+  dominio: 9
+  tarea: '3.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué hace la regresión logística con la suma ponderada de las variables?
+  opciones:
+  - id: a
+    texto: La redondea al entero más cercano para obtener la clase
+  - id: b
+    texto: La devuelve tal cual como predicción numérica
+  - id: c
+    texto: La compara con la media del objetivo
+  - id: d
+    texto: La pasa por la función sigmoide para convertirla en una probabilidad entre 0 y 1
+  correctas:
+  - d
+  explicacion: La logística calcula z = b + w·x y aplica 1 / (1 + e^(−z)). Por eso clasifica, aunque se llame regresión, y
+    por eso da probabilidades además de clases.
+  distractores:
+    a: No redondea la suma; la clase sale de comparar la probabilidad con un umbral.
+    b: Eso es la regresión lineal, que predice un número sin acotar.
+    c: Comparar con la media es lo que hace una línea base de regresión, no la logística.
+  referencia: https://developers.google.com/machine-learning/crash-course/logistic-regression
+- id: R48-020
+  dominio: 9
+  tarea: '3.1'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: 'La logística del conjunto de clientes, con variables estandarizadas, aprendió estos coeficientes: incidencias
+    +0,581, antiguedad_meses −0,558, plan_basico +0,636, region_sur +0,129. ¿Qué es cierto? Marca todas las que correspondan.'
+  opciones:
+  - id: a
+    texto: Más incidencias aumentan la probabilidad de baja
+  - id: b
+    texto: Más antigüedad reduce la probabilidad de baja
+  - id: c
+    texto: El plan básico aumenta la probabilidad de baja frente a los otros planes
+  - id: d
+    texto: La región sur influye de verdad en la baja, porque su coeficiente no es cero
+  - id: e
+    texto: Cada incidencia más suma 0,581 a la probabilidad de baja
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: Los signos coinciden con la fórmula que generó los datos. Los coeficientes actúan sobre el logaritmo de las
+    probabilidades y sobre variables estandarizadas, no sobre la probabilidad en unidades originales.
+  distractores:
+    d: La región no estaba en la fórmula. Un coeficiente pequeño distinto de cero es ruido aprendido de la muestra.
+    e: El coeficiente suma al log-odds por cada desviación típica de incidencias, no a la probabilidad por cada incidencia.
+  referencia: https://scikit-learn.org/stable/modules/linear_model.html
+- id: R48-021
+  dominio: 9
+  tarea: '3.2'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada modelo con su forma de combinar árboles o de predecir.
+  prompts:
+  - id: '1'
+    texto: Árbol de decisión
+  - id: '2'
+    texto: Random forest
+  - id: '3'
+    texto: Gradient boosting
+  opciones:
+  - id: a
+    texto: Preguntas sucesivas sobre una variable y un umbral hasta una hoja
+  - id: b
+    texto: Muchos árboles independientes con muestras y variables al azar, promediados
+  - id: c
+    texto: Árboles pequeños en secuencia, cada uno corrige el error de los anteriores
+  - id: d
+    texto: Distancia a los k vecinos más cercanos
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Random forest reduce la varianza promediando árboles distintos entrenados en paralelo. Gradient boosting reduce
+    el error añadiendo árboles que corrigen lo que falta.
+  distractores:
+    d: Eso describe k vecinos más cercanos (k-NN), que no usa árboles.
+  referencia: https://scikit-learn.org/stable/modules/ensemble.html
+- id: R48-022
+  dominio: 9
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un árbol sin límite de profundidad sobre los clientes llega a 603 hojas, 100 % de accuracy en entrenamiento y
+    83,1 % en prueba, donde predecir siempre «no baja» da 89,7 %. ¿Qué ocurre?
+  opciones:
+  - id: a
+    texto: Una fuga de datos en el conjunto de prueba
+  - id: b
+    texto: 'Subajuste: el árbol es demasiado simple'
+  - id: c
+    texto: 'Sobreajuste: el árbol ha memorizado el entrenamiento, ruido incluido'
+  - id: d
+    texto: El árbol necesita escalar las variables
+  correctas:
+  - c
+  explicacion: Una gran distancia entre entrenamiento y prueba es la señal del sobreajuste. Con hojas puras, cada fila de
+    entrenamiento tiene su regla, y esas reglas no se generalizan.
+  distractores:
+    a: Una fuga suele inflar la métrica de prueba, no hundirla.
+    b: Un modelo subajustado tiene una métrica baja también en entrenamiento, y aquí es del 100 %.
+    d: Los árboles comparan umbrales y no dependen de la escala.
+  referencia: https://developers.google.com/machine-learning/crash-course/overfitting/overfitting
+- id: R48-023
+  dominio: 9
+  tarea: '3.3'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En la curva de validación de la profundidad del árbol, max_depth=1 da 0,579 en entrenamiento y 0,579 en validación,
+    y max_depth=4 da 0,744 y 0,691. ¿Qué describe max_depth=1?
+  opciones:
+  - id: a
+    texto: Sobreajuste, porque entrenamiento y validación coinciden
+  - id: b
+    texto: El punto óptimo, porque no hay distancia entre las dos cifras
+  - id: c
+    texto: Una fuga de datos
+  - id: d
+    texto: 'Subajuste: sesgo alto, el modelo es demasiado simple para el patrón'
+  correctas:
+  - d
+  explicacion: Con un solo corte, el modelo no capta el patrón y saca la misma cifra baja en los dos conjuntos. No le falta
+    generalizar, le falta capacidad.
+  distractores:
+    a: El sobreajuste se reconoce por entrenamiento alto y validación baja, no por cifras iguales.
+    b: Sin distancia, pero con las dos cifras bajas; con profundidad 4 la validación es mejor (0,691).
+    c: No hay ninguna información indebida; las dos cifras son bajas.
+  referencia: https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff
+- id: R48-024
+  dominio: 9
+  tarea: '3.3'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena estas profundidades del árbol de la mayor a la menor ROC-AUC de validación que obtuvieron en el laboratorio.
+  opciones:
+  - id: a
+    texto: max_depth=1
+  - id: b
+    texto: max_depth=4
+  - id: c
+    texto: Sin límite
+  - id: d
+    texto: max_depth=8
+  correctas:
+  - b
+  - d
+  - a
+  - c
+  explicacion: 'La validación sube hasta 4 (0,691) y luego cae: 8 da 0,625, 1 da 0,579 y sin límite, 0,551. El árbol sin límite
+    queda incluso por debajo del de un solo corte, porque aprende sobre todo ruido.'
+  referencia: https://scikit-learn.org/stable/modules/learning_curve.html
+- id: R48-025
+  dominio: 9
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: HistGradientBoostingClassifier por defecto dio 0,989 en entrenamiento y 0,665 en validación sobre 3750 filas.
+    Con early_stopping=True se detuvo en 20 iteraciones y subió a 0,69. ¿Por qué no paró antes con los valores por defecto?
+  opciones:
+  - id: a
+    texto: Porque early_stopping no existe en HistGradientBoostingClassifier
+  - id: b
+    texto: Porque early_stopping="auto" solo activa la parada temprana a partir de 10 000 filas
+  - id: c
+    texto: Porque max_iter vale 20 por defecto
+  - id: d
+    texto: Porque la parada temprana solo funciona con regresión
+  correctas:
+  - b
+  explicacion: Con menos de 10 000 filas y sin conjunto de validación propio, el valor por defecto entrena las 100 iteraciones
+    de max_iter. Con pocos datos y ruido, eso sobreajusta.
+  distractores:
+    a: El parámetro existe y vale "auto" por defecto.
+    c: max_iter vale 100 por defecto; las 20 iteraciones fueron las que eligió la parada temprana.
+    d: La parada temprana funciona igual en el clasificador y en el regresor.
+  referencia: https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingClassifier.html
+- id: R48-026
+  dominio: 9
+  tarea: '3.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En el conjunto de clientes, la regresión logística (0,732) ganó al random forest (0,707) y al gradient boosting
+    (0,665). ¿Cuál es la explicación más razonable?
+  opciones:
+  - id: a
+    texto: Los modelos de árboles son peores en datos tabulares
+  - id: b
+    texto: Los árboles necesitaban variables escaladas
+  - id: c
+    texto: Los datos se generaron con una fórmula logística sin interacciones, y ese es justo el patrón que capta la logística
+  - id: d
+    texto: La validación cruzada favorece a los modelos lineales
+  correctas:
+  - c
+  explicacion: Ningún modelo gana en todos los problemas. Cuando la relación real es lineal en log-odds, los árboles solo
+    pueden aproximarla a escalones y gastan capacidad en ruido. En breast_cancer, los cuatro quedaron casi empatados.
+  distractores:
+    a: En muchos problemas tabulares los conjuntos de árboles son los mejores; aquí la estructura de los datos favorece a
+      la logística.
+    b: Los árboles no dependen de la escala de las variables.
+    d: La validación cruzada mide igual a todos los modelos; no favorece a ninguno.
+  referencia: https://scikit-learn.org/stable/modules/ensemble.html
+- id: R48-027
+  dominio: 9
+  tarea: '3.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: k-means sobre iris estandarizado da silueta 0,582 con k=2 y 0,460 con k=3, aunque hay 3 especies. ¿Qué conclusión
+    es correcta?
+  opciones:
+  - id: a
+    texto: Con k=2 la inercia es menor, por eso es mejor
+  - id: b
+    texto: k-means ha fallado y hay que usar más iteraciones
+  - id: c
+    texto: La silueta mide el acuerdo con las especies reales
+  - id: d
+    texto: La silueta mide lo compactos y separados que están los grupos; una especie se separa limpiamente y las otras dos
+      se solapan
+  correctas:
+  - d
+  explicacion: La silueta no conoce las especies; mide la geometría. En iris, setosa forma un grupo aparte y versicolor y
+    virginica se mezclan, así que 2 grupos son geométricamente más claros. Qué k usar depende también de para qué sirvan los
+    grupos.
+  distractores:
+    a: La inercia es mayor con k=2 (222,4 frente a 139,8) y baja al aumentar k.
+    b: El algoritmo convergió; el resultado refleja cómo están los datos.
+    c: El acuerdo con etiquetas se mide con otras medidas, como el índice Rand ajustado (ARI); la silueta no usa etiquetas.
+  referencia: https://scikit-learn.org/stable/modules/clustering.html
+- id: R48-028
+  dominio: 9
+  tarea: '3.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Con k=3 en iris, el acuerdo con las especies (ARI) fue 0,73 sin estandarizar y 0,62 estandarizando. ¿Por qué
+    empeoró al escalar?
+  opciones:
+  - id: a
+    texto: Porque la longitud del pétalo, la variable con más dispersión, es de las que mejor separan las especies, y al estandarizar
+      pierde peso
+  - id: b
+    texto: Porque al estandarizar se cambian las etiquetas de las especies
+  - id: c
+    texto: 'Por azar: con otra semilla saldría al revés'
+  - id: d
+    texto: Porque k-means no admite datos estandarizados
+  correctas:
+  - a
+  explicacion: k-means usa distancias, así que la escala decide cuánto pesa cada variable. Escalar iguala los pesos; aquí
+    eso da más peso relativo a las medidas del sépalo, que separan peor (ARI 0,601 solo con el sépalo y 0,886 solo con el
+    pétalo).
+  distractores:
+    b: El escalado cambia las variables, no las especies, que ni siquiera se usan para agrupar.
+    c: Con cinco semillas distintas salió 0,73 frente a 0,61–0,62; la diferencia viene de la escala.
+    d: k-means admite cualquier dato numérico; escalar suele recomendarse, pero no es obligatorio.
+  referencia: https://scikit-learn.org/stable/modules/clustering.html
+- id: R48-029
+  dominio: 9
+  tarea: '4.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: En un conjunto con un 10 % de bajas, un modelo anuncia un 89 % de accuracy. ¿Qué conviene hacer antes de celebrarlo?
+  opciones:
+  - id: a
+    texto: Subir el número de iteraciones del modelo
+  - id: b
+    texto: Compararlo con un DummyClassifier que predice la clase mayoritaria, que ya acierta en torno al 90 %
+  - id: c
+    texto: Repetir la medida con el conjunto de entrenamiento
+  - id: d
+    texto: Redondear la cifra al 90 %
+  correctas:
+  - b
+  explicacion: Decir «no baja» a todos acierta el 90 %. En el laboratorio, la línea base tuvo 0,897 y la regresión logística
+    0,894; el modelo no mejoraba la accuracy de no hacer nada.
+  distractores:
+    a: Puede cambiar el modelo, pero no dice si el 89 % es bueno o malo.
+    c: En el entrenamiento la cifra suele salir más alta y no responde a la pregunta.
+    d: Redondear no aporta información y esconde que puede estar por debajo de la línea base.
+  referencia: https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html
+- id: R48-030
+  dominio: 9
+  tarea: '4.2'
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada métrica con la pregunta que responde en el modelo de bajas.
+  prompts:
+  - id: '1'
+    texto: Precision
+  - id: '2'
+    texto: Recall
+  - id: '3'
+    texto: Accuracy
+  - id: '4'
+    texto: ROC-AUC
+  opciones:
+  - id: a
+    texto: De los clientes que marco como baja, ¿cuántos se van de verdad?
+  - id: b
+    texto: De los clientes que se van, ¿a cuántos encuentro?
+  - id: c
+    texto: ¿Qué fracción de todos los clientes clasifico bien?
+  - id: d
+    texto: ¿Con qué probabilidad puntúo más alto a una baja que a un cliente que se queda?
+  - id: e
+    texto: ¿Cuántos euros me equivoco de media?
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  - - '4'
+    - d
+  explicacion: Precision mira las predicciones positivas; recall, los positivos reales; accuracy, todo; ROC-AUC, el orden
+    de las puntuaciones sin fijar umbral.
+  distractores:
+    e: Eso es el MAE, una métrica de regresión.
+  referencia: https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall
+- id: R48-031
+  dominio: 9
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Al bajar el umbral de la regresión logística de 0,5 a 0,2, ¿qué pasó en el laboratorio?
+  opciones:
+  - id: a
+    texto: Subieron a la vez la precision y el recall
+  - id: b
+    texto: Cambió el ROC-AUC, de 0,686 a 0,73
+  - id: c
+    texto: Bajó el recall y subió la accuracy
+  - id: d
+    texto: El recall pasó de 0,031 a 0,349 y la accuracy bajó de 0,894 a 0,854
+  correctas:
+  - d
+  explicacion: Con un umbral más bajo se marcan más clientes (de 11 a 144). Se encuentran más bajas (de 4 a 45) a cambio de
+    más falsos positivos, y la accuracy baja. Para avisar a clientes en riesgo, el modelo es mucho más útil.
+  distractores:
+    a: La precision no subió de forma sostenida (0,364 con 0,5 y 0,313 con 0,2); en general bajar el umbral la reduce.
+    b: El ROC-AUC no depende del umbral; sigue en 0,686.
+    c: Es al revés; bajar el umbral sube el recall.
+  referencia: https://developers.google.com/machine-learning/crash-course/classification/thresholding
+- id: R48-032
+  dominio: 9
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En la prueba, el DummyClassifier tiene ROC-AUC 0,500 y precisión media (AP) 0,103. ¿Por qué la AP de la línea
+    base no es 0,5?
+  opciones:
+  - id: a
+    texto: Porque la línea base de la precisión media es la proporción de positivos, aquí el 10,3 % de bajas
+  - id: b
+    texto: Por un error de redondeo de scikit-learn
+  - id: c
+    texto: Porque DummyClassifier no da probabilidades
+  - id: d
+    texto: Porque la AP solo se define para clases equilibradas
+  correctas:
+  - a
+  explicacion: Un modelo que no ordena nada tiene una precision igual a la proporción de positivos en cualquier umbral. Por
+    eso la AP es más exigente con clases raras. La logística dio 0,255, más del doble de la línea base.
+  distractores:
+    b: El valor es exacto; refleja la proporción de bajas.
+    c: Da probabilidades; con most_frequent da la misma a todos, y por eso el ROC-AUC es 0,5.
+    d: La AP se usa precisamente con clases desbalanceadas.
+  referencia: https://scikit-learn.org/stable/modules/model_evaluation.html
+- id: R48-033
+  dominio: 9
+  tarea: '4.3'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: La validación cruzada de la logística dio [0,714, 0,756, 0,760, 0,708, 0,722], media 0,732 y desviación 0,022.
+    ¿Qué conclusiones son razonables? Marca todas las que correspondan.
+  opciones:
+  - id: a
+    texto: Un modelo que saque 0,735 no es claramente mejor
+  - id: b
+    texto: La cifra de una sola partición podría haber estado entre 0,71 y 0,76
+  - id: c
+    texto: El conjunto de prueba dará 0,732
+  - id: d
+    texto: La desviación ayuda a saber si una diferencia entre modelos es real
+  - id: e
+    texto: El pliegue que dio 0,760 es el modelo que hay que guardar
+  correctas:
+  - a
+  - b
+  - d
+  explicacion: La dispersión de los pliegues da una idea de cuánto varía la métrica con los datos. Diferencias menores que
+    ella pueden no ser reales.
+  distractores:
+    c: La prueba es otra muestra; en el laboratorio dio 0,686.
+    e: Los pliegues sirven para estimar; el modelo final se entrena con todo el entrenamiento.
+  referencia: https://scikit-learn.org/stable/modules/cross_validation.html
+- id: R48-034
+  dominio: 9
+  tarea: '4.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Con los datos ordenados por la etiqueta y KFold(5) sin barajar, el ROC-AUC dio nan en los cinco pliegues y la
+    accuracy, entre 0,992 y 0,997 en cuatro de ellos. ¿Qué pasó?
+  opciones:
+  - id: a
+    texto: El modelo es casi perfecto, y el ROC-AUC falla por un fallo de scikit-learn
+  - id: b
+    texto: Hacen falta más pliegues
+  - id: c
+    texto: Los cuatro primeros pliegues de validación solo tenían clientes sin baja, y el quinto entrenamiento no tenía ninguna
+      baja
+  - id: d
+    texto: La accuracy es la métrica correcta y el ROC-AUC no se puede usar en validación cruzada
+  correctas:
+  - c
+  explicacion: Sin barajar, cada pliegue es un bloque consecutivo. Con una sola clase en validación, el ROC-AUC no está definido;
+    con una sola clase en entrenamiento, la logística no se puede ajustar. StratifiedKFold con shuffle=True lo evita.
+  distractores:
+    a: La accuracy alta viene de que esos pliegues solo tienen negativos; no es un buen modelo.
+    b: Con más pliegues sin barajar seguiría habiendo pliegues de una sola clase.
+    d: El ROC-AUC funciona con validación cruzada cuando cada pliegue tiene las dos clases.
+  referencia: https://scikit-learn.org/stable/modules/cross_validation.html
+- id: R48-035
+  dominio: 9
+  tarea: '4.4'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un GridSearchCV de 72 combinaciones de random forest sobre datos de ruido puro dio best_score_ = 0,627 y, en
+    la prueba, 0,527. ¿Qué enseña?
+  opciones:
+  - id: a
+    texto: Que el random forest no sirve para clasificación
+  - id: b
+    texto: Que había que probar más combinaciones
+  - id: c
+    texto: Que había una fuga de datos en la rejilla
+  - id: d
+    texto: 'Que el máximo entre muchas cifras con ruido es optimista: best_score_ no estima el rendimiento'
+  correctas:
+  - d
+  explicacion: Cada combinación tiene una cifra con ruido, y quedarse con la mejor elige también la que tuvo más suerte. La
+    estimación honesta sale de la prueba o de una validación cruzada anidada.
+  distractores:
+    a: Sobre ruido, ningún modelo puede pasar del azar; el random forest no tiene nada que ver.
+    b: Más combinaciones darían un máximo aún más optimista.
+    c: No había ninguna fuga; es un sesgo de selección al quedarse con el máximo.
+  referencia: https://scikit-learn.org/stable/modules/grid_search.html
+- id: R48-036
+  dominio: 9
+  tarea: '4.4'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena los pasos para elegir hiperparámetros y dar una cifra honesta.
+  opciones:
+  - id: a
+    texto: Medir una vez con el conjunto de prueba
+  - id: b
+    texto: Apartar el conjunto de prueba
+  - id: c
+    texto: Reentrenar la mejor combinación con todo el entrenamiento (refit)
+  - id: d
+    texto: Probar cada combinación con validación cruzada sobre el entrenamiento
+  correctas:
+  - b
+  - d
+  - c
+  - a
+  explicacion: La prueba se aparta antes de todo, la búsqueda solo ve el entrenamiento, GridSearchCV reentrena la mejor combinación
+    con refit=True y la prueba da la cifra final.
+  referencia: https://scikit-learn.org/stable/modules/grid_search.html
+- id: R48-037
+  dominio: 9
+  tarea: '4.2'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un banco bloquea pagos sospechosos de fraude. Cada bloqueo de un pago legítimo genera una queja y una llamada
+    al centro de atención. ¿Qué métrica conviene vigilar sobre todo, además de no perder demasiados fraudes?
+  opciones:
+  - id: a
+    texto: Accuracy
+  - id: b
+    texto: 'Precision: de los pagos bloqueados, cuántos eran fraude de verdad'
+  - id: c
+    texto: Inercia
+  - id: d
+    texto: MAE
+  correctas:
+  - b
+  explicacion: El coste que preocupa es el falso positivo, un pago legítimo bloqueado. La precision mide justo eso. El recall
+    seguiría importando para no dejar pasar fraudes.
+  distractores:
+    a: Con un fraude muy raro, la accuracy es alta aunque el modelo no detecte ninguno.
+    c: La inercia es de k-means, no de clasificación.
+    d: El MAE es de regresión; aquí se clasifica.
+  referencia: https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall
+- id: R48-038
+  dominio: 9
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué conviene serializar con joblib.dump para usarlo en el servicio de predicción?
+  opciones:
+  - id: a
+    texto: Solo los coeficientes, en un CSV
+  - id: b
+    texto: Solo la LogisticRegression, que es la que predice
+  - id: c
+    texto: El Pipeline completo, con el preprocesado y el estimador
+  - id: d
+    texto: El DataFrame de entrenamiento, para reentrenar al arrancar
+  correctas:
+  - c
+  explicacion: El pipeline guarda lo que aprendieron el imputador, el escalador y el codificador. Si solo se guarda el estimador,
+    el servicio tiene que repetir el preprocesado a mano y es fácil que no sea idéntico.
+  distractores:
+    a: Faltarían la mediana, la media, la desviación típica y las categorías aprendidas.
+    b: La logística espera columnas ya imputadas, escaladas y codificadas; sin el preprocesado no sabe tratar un cliente tal
+      como llega.
+    d: Reentrenar en cada arranque es lento y puede dar otro modelo si cambia algo.
+  referencia: https://scikit-learn.org/stable/model_persistence.html
+- id: R48-039
+  dominio: 9
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un compañero comparte un modelo.joblib descargado de un foro. ¿Cuál es el riesgo principal de cargarlo con joblib.load?
+  codigo:
+    lenguaje: python
+    fuente: |
+      class Trampa:
+          def __reduce__(self):
+              return (print, ("codigo ejecutado al cargar el modelo",))
+  opciones:
+  - id: a
+    texto: Que el modelo prediga peor que el nuestro
+  - id: b
+    texto: Que ocupe demasiado en disco
+  - id: c
+    texto: Que joblib lo rechace por venir de otro equipo
+  - id: d
+    texto: Que ejecute código arbitrario al cargarse, como hizo este __reduce__ en el laboratorio
+  correctas:
+  - d
+  explicacion: Un pickle contiene instrucciones para reconstruir objetos y puede llamar a cualquier función. En el laboratorio,
+    joblib.load imprimió el mensaje; en su lugar podría ir cualquier orden del sistema.
+  distractores:
+    a: Es posible, pero el problema grave es lo que ocurre al cargarlo, antes de predecir nada.
+    b: El tamaño no es un riesgo de seguridad; el modelo del laboratorio ocupaba 3994 bytes.
+    c: joblib no comprueba el origen; carga lo que le den, y ese es el problema.
+  referencia: https://docs.python.org/3/library/pickle.html
+- id: R48-040
+  dominio: 9
+  tarea: '5.1'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un modelo guardado con scikit-learn 1.6.1 se carga con 1.9.1 y aparece InconsistentVersionWarning, pero predice.
+    ¿Qué conviene hacer?
+  opciones:
+  - id: a
+    texto: Cargarlo con la versión con la que se entrenó, o reentrenarlo con la nueva
+  - id: b
+    texto: Convertir el fichero a .pkl para que desaparezca el aviso
+  - id: c
+    texto: Ignorarlo si las versiones solo difieren en el número menor
+  - id: d
+    texto: Silenciar el aviso, porque el modelo funciona
+  correctas:
+  - a
+  explicacion: El aviso dice que el estado interno puede haber cambiado entre versiones y que los resultados pueden no ser
+    válidos. Lo seguro es la misma versión, fijada en el entorno y guardada en los metadatos del modelo.
+  distractores:
+    b: joblib y pickle tienen el mismo problema; la extensión no cambia nada.
+    c: De 1.6 a 1.9 hay tres versiones menores, y el aviso salió igual.
+    d: Que prediga no significa que prediga bien; scikit-learn no garantiza la compatibilidad.
+  referencia: https://scikit-learn.org/stable/model_persistence.html
+- id: R48-041
+  dominio: 9
+  tarea: '5.2'
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué prácticas del servicio de predicción del laboratorio son correctas? Marca todas las que correspondan.
+  opciones:
+  - id: a
+    texto: Cargar el modelo una vez al arrancar, fuera de la función del endpoint
+  - id: b
+    texto: Validar la entrada con Pydantic y responder 422 si una región no existe
+  - id: c
+    texto: Pasar al pipeline un DataFrame con los mismos nombres de columna que en el entrenamiento
+  - id: d
+    texto: Volver a ajustar el StandardScaler con cada petición
+  - id: e
+    texto: Cargar el modelo dentro de la función del endpoint, en cada petición
+  correctas:
+  - a
+  - b
+  - c
+  explicacion: El modelo se carga una vez porque cargarlo cuesta más que predecir. La validación rechaza lo que el modelo
+    no sabe tratar. Y el ColumnTransformer selecciona las columnas por su nombre, así que el DataFrame tiene que traer los
+    mismos nombres.
+  distractores:
+    d: Ajustar con una sola fila daría otra media y otra desviación; el servicio solo aplica lo aprendido en fit.
+    e: Leer el fichero en cada petición multiplica la latencia sin ninguna ventaja.
+  referencia: https://scikit-learn.org/stable/modules/compose.html
+- id: R48-042
+  dominio: 9
+  tarea: '5.2'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: El servicio rechaza la región «centro» con 422, pero acepta el plan «empresa», que no existía al entrenar, y
+    devuelve una probabilidad de 0,1645. ¿Qué riesgo tiene esto último?
+  opciones:
+  - id: a
+    texto: Ninguno, porque OneHotEncoder con handle_unknown="ignore" está pensado para eso
+  - id: b
+    texto: Que el servicio se caerá con la siguiente petición
+  - id: c
+    texto: 'Que esconde un cambio en los datos: si nadie cuenta cuántos planes desconocidos llegan, la deriva pasa inadvertida'
+  - id: d
+    texto: Que el modelo aprenderá el plan nuevo de forma incorrecta
+  correctas:
+  - c
+  explicacion: Con ignore, el plan nuevo se codifica como todo ceros y el modelo predice como si no tuviera plan. Es razonable
+    para no fallar, pero hay que medir el porcentaje de categorías desconocidas; en la deriva simulada llegó al 32,9 %.
+  distractores:
+    a: Evita el error, pero no avisa de nada; el riesgo es que el cambio pase inadvertido.
+    b: Cada petición se trata por separado y la categoría desconocida no rompe nada.
+    d: El modelo no aprende en producción; predict no cambia los parámetros.
+  referencia: https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html
+- id: R48-043
+  dominio: 9
+  tarea: '5.3'
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada situación con el tipo de cambio que describe.
+  prompts:
+  - id: '1'
+    texto: Una nueva versión de la app genera más incidencias por cliente
+  - id: '2'
+    texto: Un competidor baja precios y los clientes se van con menos incidencias que antes
+  - id: '3'
+    texto: El modelo pasa de marcar al 11,5 % de los clientes a marcar al 37,8 %
+  opciones:
+  - id: a
+    texto: 'Deriva de datos: cambia la distribución de las entradas'
+  - id: b
+    texto: 'Deriva del concepto: cambia la relación entre entradas y resultado'
+  - id: c
+    texto: 'Deriva de la predicción: cambia la distribución de la salida'
+  - id: d
+    texto: Fuga del objetivo
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: La deriva de datos y la de la predicción se ven sin etiquetas. La del concepto solo se confirma con los resultados
+    reales, porque las entradas pueden no cambiar nada.
+  distractores:
+    d: La fuga del objetivo es un problema del entrenamiento (una variable que depende del resultado), no un cambio en producción.
+  referencia: https://en.wikipedia.org/wiki/Concept_drift
+- id: R48-044
+  dominio: 9
+  tarea: '5.3'
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En la deriva simulada, la prueba de Kolmogorov-Smirnov de incidencias da estadístico 0,462 y p = 9·10⁻¹⁸², y
+    la de cuota, que no se tocó, estadístico 0,042 y p = 0,088. ¿Qué conclusión es correcta?
+  opciones:
+  - id: a
+    texto: Incidencias ha cambiado mucho; en cuota, la diferencia es pequeña y compatible con dos muestras de la misma distribución
+  - id: b
+    texto: Las dos variables han cambiado, porque los dos p-valores son menores que 0,1
+  - id: c
+    texto: La prueba no sirve para variables enteras como incidencias
+  - id: d
+    texto: Hay que reentrenar ya, porque KS ha detectado deriva
+  correctas:
+  - a
+  explicacion: El estadístico mide la distancia entre las dos distribuciones. 0,462 es enorme y 0,042 es pequeño. Con muchas
+    filas los p-valores salen pequeños con facilidad, así que se mira sobre todo el tamaño del cambio.
+  distractores:
+    b: La cuota no se tocó; su p-valor bajo es la variación normal entre la muestra de entrenamiento y la de prueba.
+    c: Se puede aplicar a variables discretas, aunque los p-valores sean aproximados; aquí detectó el cambio con claridad.
+    d: La deriva en las entradas es una alerta; reentrenar depende de si cae la métrica real.
+  referencia: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ks_2samp.html
+- id: R48-045
+  dominio: 9
+  tarea: '5.4'
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un random forest dio ROC-AUC 0,666629 dos veces con random_state=0, y 0,669613 y 0,673029 con random_state=None.
+    Una versión nueva del modelo, sin semilla, mejora en 0,005. ¿Qué se puede concluir?
+  opciones:
+  - id: a
+    texto: Que la versión nueva es mejor
+  - id: b
+    texto: 'Nada todavía: sin semilla, dos entrenamientos iguales ya difieren en 0,006'
+  - id: c
+    texto: Que con n_jobs=4 los resultados no son reproducibles
+  - id: d
+    texto: Que random_state=None da mejores modelos
+  correctas:
+  - b
+  explicacion: La variación por azar es del mismo tamaño que la mejora. Con semillas fijas y validación cruzada, la comparación
+    se hace en igualdad de condiciones.
+  distractores:
+    a: La mejora cabe dentro de la variación entre dos entrenamientos idénticos sin semilla.
+    c: Con random_state=0 y n_jobs=4, las dos ejecuciones dieron exactamente lo mismo.
+    d: Sin semilla, cada vez sale una cifra distinta; que dos salieran algo más altas es azar.
+  referencia: https://scikit-learn.org/stable/common_pitfalls.html#controlling-randomness
+- id: R48-046
+  dominio: 9
+  tarea: '5.3'
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena las señales de un modelo en producción de la que se obtiene antes a la que se obtiene más tarde.
+  opciones:
+  - id: a
+    texto: Recall y precision calculados con los resultados reales
+  - id: b
+    texto: 'Validación de la entrada: peticiones rechazadas con 422'
+  - id: c
+    texto: Distribución de las predicciones en la última semana
+  correctas:
+  - b
+  - c
+  - a
+  explicacion: La validación actúa en cada petición; la distribución de las predicciones se puede calcular en cuanto se acumulan
+    unas cuantas; la métrica real necesita esperar a saber si el cliente se fue.
+  referencia: https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring
+- id: R48-047
+  dominio: 9
+  tarea: '1.3'
+  tipo: completar
+  dificultad: baja
+  enunciado: Completa el código para entrenar el modelo y obtener la probabilidad de cada clase en el conjunto de prueba.
+  codigo:
+    lenguaje: python
+    fuente: |
+      modelo = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
+      modelo.[[1]](X_tr, y_tr)
+      probabilidades = modelo.[[2]](X_te)
+  huecos:
+  - id: '1'
+    respuestas:
+    - fit
+  - id: '2'
+    respuestas:
+    - predict_proba
+  explicacion: fit aprende los parámetros con los datos de entrenamiento y sus etiquetas. predict_proba devuelve una columna
+    por clase con su probabilidad; predict devolvería solo la clase.
+  referencia: https://scikit-learn.org/stable/glossary.html
+- id: R48-048
+  dominio: 9
+  tarea: '2.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el preprocesado para imputar con la mediana y escalar las columnas numéricas, y codificar las categóricas
+    sin fallar ante categorías nuevas.
+  codigo:
+    lenguaje: python
+    fuente: |
+      pre = [[1]]([
+          ("num", make_pipeline(SimpleImputer(strategy="[[2]]"), StandardScaler()), num),
+          ("cat", OneHotEncoder(handle_unknown="[[3]]"), cat),
+      ])
+      modelo = Pipeline([("pre", pre), ("modelo", LogisticRegression(max_iter=1000))])
+  huecos:
+  - id: '1'
+    respuestas:
+    - ColumnTransformer
+  - id: '2'
+    respuestas:
+    - median
+  - id: '3'
+    respuestas:
+    - ignore
+  explicacion: ColumnTransformer aplica a cada lista de columnas su transformación. median es la estrategia de SimpleImputer
+    para la mediana, e ignore hace que una categoría desconocida se codifique con ceros en lugar de lanzar un error.
+  referencia: https://scikit-learn.org/stable/modules/compose.html
+- id: R48-049
+  dominio: 9
+  tarea: '4.2'
+  tipo: completar
+  dificultad: media
+  enunciado: Con el umbral 0,2, la matriz de confusión de la prueba es TP = 45, FP = 99, FN = 84, TN = 1022. Completa las
+    métricas con tres decimales.
+  codigo:
+    lenguaje: text
+    fuente: |
+      precision = 45 / (45 + 99)  = [[1]]
+      recall    = 45 / (45 + 84)  = [[2]]
+  huecos:
+  - id: '1'
+    respuestas:
+    - '0.313'
+    - 0,313
+  - id: '2'
+    respuestas:
+    - '0.349'
+    - 0,349
+  explicacion: Precision = TP / (TP + FP) = 45 / 144 = 0,3125, que se redondea a 0,313. Recall = TP / (TP + FN) = 45 / 129
+    = 0,349. Uno de cada tres clientes marcados se va de verdad, y se encuentra algo más de un tercio de las bajas.
+  referencia: https://en.wikipedia.org/wiki/Precision_and_recall
+- id: R48-050
+  dominio: 9
+  tarea: '5.1'
+  tipo: completar
+  dificultad: media
+  enunciado: skops.io encuentra un tipo no fiable en el fichero. Completa el código para listar los tipos no fiables y cargar
+    el modelo aceptándolos de forma explícita.
+  codigo:
+    lenguaje: python
+    fuente: |
+      import skops.io as sio
+
+      tipos = sio.[[1]](file="modelo.skops")   # ['numpy.dtype']
+      modelo = sio.load("modelo.skops", [[2]]=tipos)
+  huecos:
+  - id: '1'
+    respuestas:
+    - get_untrusted_types
+  - id: '2'
+    respuestas:
+    - trusted
+  explicacion: get_untrusted_types lista los tipos que skops no da por fiables, y load solo los carga si se pasan en trusted.
+    Sin trusted, load lanzó UntrustedTypesFoundException. Antes de aceptarlos hay que revisar que son tipos esperados.
+  referencia: https://skops.readthedocs.io/en/stable/persistence.html
