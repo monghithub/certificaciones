@@ -2,7 +2,7 @@
 
 Términos del curso en orden alfabético, con sus variantes en inglés y en español. **Fichero generado** con `python scripts/generar_glosario.py` a partir de `glosario.yaml`: no lo edites a mano; edita el YAML y vuelve a generarlo. Los servicios se ordenan sin los prefijos «Amazon» y «AWS» (Amazon S3 aparece en la S).
 
-Total: 77 términos.
+Total: 78 términos.
 
 ## A
 
@@ -23,7 +23,7 @@ Total: 77 términos.
 - **AI Hypercomputer**. *Servicio.* Arquitectura de Google Cloud que combina hardware optimizado para IA, software abierto y modelos de consumo flexibles.
   - Usar cuando: Entrenar o servir modelos grandes con rendimiento y coste ajustados.
   - No usar cuando: Solo usas modelos gestionados por API; no necesitas gestionar infraestructura.
-  - Referencia: <https://cloud.google.com/ai-hypercomputer>
+  - Referencia: <https://docs.cloud.google.com/ai-hypercomputer/docs/overview>
 - **Ajuste fino** (fine-tuning). *Técnica.* Entrenamiento adicional de un modelo para mejorar en una tarea o dominio.
   - Usar cuando: Tarea o estilo especializados.
   - No usar cuando: Los datos cambian a menudo; ahí conviene RAG.
@@ -205,6 +205,10 @@ Total: 77 términos.
   - Usar cuando: Crear y estandarizar plantillas de prompts.
   - No usar cuando: Hay que resolver directamente la tarea; ahí conviene un prompt normal.
   - Referencia: <https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf>
+- **Model Armor**. *Servicio.* Servicio de Google Cloud que revisa las instrucciones y las respuestas de una aplicación de IA. Bloquea la inyección de instrucciones y los jailbreaks, oculta datos sensibles, detecta URL maliciosas y filtra contenido dañino.
+  - Usar cuando: Hay que proteger una aplicación de IA frente a entradas malintencionadas o fugas de datos en las respuestas.
+  - No usar cuando: Hay que controlar quién accede a los recursos; ahí conviene IAM. Para ver la postura de seguridad global, Security Command Center.
+  - Referencia: <https://docs.cloud.google.com/security-command-center/docs/model-armor-overview>
 - **Model Garden**. *Servicio.* Catálogo de Agent Platform para elegir modelos de Google, de terceros o abiertos.
   - Usar cuando: Quieres usar un modelo ya hecho.
   - No usar cuando: Debes entrenar un modelo con tus datos sin expertos; ahí conviene AutoML.

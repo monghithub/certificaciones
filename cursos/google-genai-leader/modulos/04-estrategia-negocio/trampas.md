@@ -11,6 +11,7 @@
 | 4.2.1 | «IA segura e IA responsable son lo mismo» | La primera protege de ataques; la segunda evita daños |
 | 4.2.2 | Pensar que SAIF es un producto que se instala | Es un marco de prácticas con seis elementos |
 | 4.2.3 | «Security Command Center da permisos» | Los da IAM; Security Command Center muestra la postura de seguridad |
+| 4.2.3 | Confiar en IAM para frenar la inyección de instrucciones | IAM controla quién accede, no qué se escribe; las instrucciones y respuestas las revisa Model Armor |
 | 4.3.1 | Tratar la IA responsable como una revisión final | Se aplica en todo el ciclo |
 | 4.3.2 | «Seudonimizar es anonimizar» | La seudonimización con *token* se puede revertir con la clave; la anonimización, no |
 | 4.3.3 | Dar por bueno un modelo por su acierto medio | Hay que medir por grupo |

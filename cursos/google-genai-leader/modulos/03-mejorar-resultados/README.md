@@ -213,7 +213,9 @@ Valores de la [documentación de parámetros](https://docs.cloud.google.com/vert
 
 **Criterio.** Para respuestas exactas y repetibles (clasificar, extraer datos), temperatura baja. Para ideas o textos creativos, más alta.
 
-> 🔎 **Investiga tú:** la misma página de [filtros de seguridad](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/configure-safety-filters) da dos umbrales por defecto distintos (bloquear desde gravedad media en un apartado y desactivado para los modelos más recientes en otro), consultada el 4 de diciembre de 2026. Comprueba qué valor por defecto tiene el modelo que vayas a usar.
+**Filtros de seguridad: valor por defecto (consultado el 6 de diciembre de 2026).** La página de [filtros de seguridad](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/configure-safety-filters) indica que en `gemini-3.5-flash` y los modelos posteriores el umbral por defecto es `OFF`, es decir, sin bloqueo automático de las respuestas. En otro apartado, la lista de umbrales de la API REST marca como valor por defecto `BLOCK_MEDIUM_AND_ABOVE` (bloquear desde gravedad media), sin decir a qué modelos se aplica.
+
+> 🔎 **Investiga tú:** si usas un modelo anterior a `gemini-3.5-flash`, busca en su documentación qué umbral aplica por defecto, porque la página de filtros no lo aclara.
 
 **Trampa típica.** Subir la temperatura no hace al modelo más inteligente ni más exacto, sino más variado.
 
