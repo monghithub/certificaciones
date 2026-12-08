@@ -102,7 +102,7 @@ G2:
 GS:
   titulo: Iteraciones y tasa de aprendizaje
   texto: learning_rate reduce lo que aporta cada árbol y max_iter fija cuántos se suman. Demasiadas iteraciones sobreajustan; la parada temprana corta cuando la validación deja de mejorar.
-  seccion: 48-machine-learning/03-modelos-clasicos#sobreajuste-y-sesgo-varianza
+  seccion: 47-machine-learning/03-modelos-clasicos#sobreajuste-y-sesgo-varianza
 ```
 
 En scikit-learn 1.9.1 hay dos implementaciones de gradient boosting, y la documentación destaca `HistGradientBoostingClassifier` para conjuntos grandes: agrupa los valores en intervalos (*bins*), es rápido con muchas filas y acepta valores nulos sin imputar.

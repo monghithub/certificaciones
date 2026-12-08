@@ -53,11 +53,11 @@ SUP:
 CLA:
   titulo: Clasificación
   texto: El modelo devuelve una clase y, casi siempre, una probabilidad por clase. En el laboratorio, maligno o benigno en breast_cancer y baja o no baja en el conjunto de clientes.
-  seccion: 48-machine-learning/01-aprender-de-datos#el-primer-modelo
+  seccion: 47-machine-learning/01-aprender-de-datos#el-primer-modelo
 REG:
   titulo: Regresión
   texto: El modelo devuelve un número. En el laboratorio, la progresión de la diabetes al cabo de un año, entre 25 y 346.
-  seccion: 48-machine-learning/01-aprender-de-datos#un-modelo-de-regresión
+  seccion: 47-machine-learning/01-aprender-de-datos#un-modelo-de-regresión
 NOS:
   titulo: No supervisado
   texto: No hay respuesta correcta con la que comparar, así que evaluar es más difícil y depende del uso que se le dé al resultado.
@@ -104,21 +104,21 @@ DAT:
   texto: Reunirlos, entender cada columna y comprobar qué información estará disponible en el momento de predecir.
 PAR:
   concepto: particion-de-datos
-  seccion: 48-machine-learning/02-preparar-datos-sin-fugas#entrenamiento-validación-y-prueba
+  seccion: 47-machine-learning/02-preparar-datos-sin-fugas#entrenamiento-validación-y-prueba
 BAS:
   concepto: linea-base
 MOD:
   titulo: Modelos
   texto: Preprocesado y estimador dentro de un mismo Pipeline, comparados con validación cruzada.
-  seccion: 48-machine-learning/03-modelos-clasicos#modelos-lineales
+  seccion: 47-machine-learning/03-modelos-clasicos#modelos-lineales
 EVA:
   titulo: Evaluar
   texto: Con las métricas que importan al negocio, y el conjunto de prueba solo al final.
-  seccion: 48-machine-learning/04-evaluar-bien#la-línea-base-tonta
+  seccion: 47-machine-learning/04-evaluar-bien#la-línea-base-tonta
 PRO:
   titulo: Producción
   texto: Serializar el pipeline, servirlo, vigilar la deriva y reentrenar cuando haga falta.
-  seccion: 48-machine-learning/05-del-notebook-a-produccion#deriva-de-datos
+  seccion: 47-machine-learning/05-del-notebook-a-produccion#deriva-de-datos
 ```
 
 La flecha de vuelta importa: un modelo en producción envejece porque el mundo cambia. El Machine Learning Crash Course de Google lo resume así: en un sistema de ML en producción, el modelo es solo una parte pequeña del conjunto.

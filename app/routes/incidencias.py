@@ -64,7 +64,7 @@ def revisar_una(iid: int, request: Request, db: Session = Depends(get_db)):
     autor = db.get(Usuario, inc.usuario_id) if inc.usuario_id else None
     catalogo = request.app.state.catalogo
     return render(request, "admin_incidencia.html", inc=inc, autor=autor, tipos=TIPOS_INCIDENCIA, estados=ESTADOS_INCIDENCIA,
-                  ficheros=inc_mod.ficheros(catalogo, inc), biblioteca=inc_mod.biblioteca(catalogo, inc))
+                  ficheros=inc_mod.ficheros(catalogo, inc))
 
 
 @admin.post("/{iid}")

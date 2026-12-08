@@ -147,7 +147,7 @@ RES:
 TE:
   concepto: particion-de-datos
   texto: Se usa una vez, con el modelo ya elegido. En el laboratorio dio 0,686, por debajo de la media de validación.
-  seccion: 48-machine-learning/02-preparar-datos-sin-fugas#entrenamiento-validación-y-prueba
+  seccion: 47-machine-learning/02-preparar-datos-sin-fugas#entrenamiento-validación-y-prueba
 ```
 
 ```python

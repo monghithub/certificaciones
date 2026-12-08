@@ -212,7 +212,7 @@ DEC:
 REE:
   titulo: Reentrenar
   texto: Con el mismo código y datos más recientes, y comparando con el modelo actual antes de sustituirlo.
-  seccion: 48-machine-learning/05-del-notebook-a-produccion#reproducibilidad
+  seccion: 47-machine-learning/05-del-notebook-a-produccion#reproducibilidad
 ```
 
 | Qué vigilar | Cómo | Cuándo se sabe |

@@ -2,7 +2,7 @@
 
 Términos del curso en orden alfabético, con sus variantes en inglés y en español. **Fichero generado** con `python scripts/generar_glosario.py` a partir de `glosario.yaml`: no lo edites a mano; edita el YAML y vuelve a generarlo. Los servicios se ordenan sin los prefijos «Amazon» y «AWS» (Amazon S3 aparece en la S).
 
-Total: 810 términos.
+Total: 807 términos.
 
 ## A
 
@@ -708,10 +708,6 @@ Total: 810 términos.
   - Referencia: <https://refactoring.guru/design-patterns/flyweight>
 - **FOCUS**. *Concepto.* Especificación abierta que normaliza los datos de coste y uso de distintos proveedores de nube, IA y software como servicio.
   - Referencia: <https://focus.finops.org/>
-- **for\_each** (count). *Técnica.* Meta-argumentos que crean varias instancias de un recurso o módulo. count las numera (recurso[0], recurso[1]) y for\_each las identifica con la clave de un mapa o conjunto (recurso["web"]).
-  - Usar cuando: for\_each cuando las instancias tienen identidad propia; count para un número de copias idénticas o para activar y desactivar un recurso (0 o 1).
-  - No usar cuando: count con una lista que puede cambiar de orden, porque quitar un elemento del medio sustituye todos los que van detrás.
-  - Referencia: <https://developer.hashicorp.com/terraform/language/meta-arguments/for_each>
 - **Formateador** (formateadores, formatter). *Técnica.* Herramienta que reescribe el código con un estilo fijo (espacios, saltos de línea, comillas) sin cambiar su comportamiento. ruff format y Black son formateadores de Python.
   - Usar cuando: En todo proyecto con más de una persona, comprobado en la integración continua.
   - No usar cuando: Mezclado con otros cambios la primera vez que se aplica; va en un commit solo de formato.
@@ -882,8 +878,6 @@ Total: 810 términos.
   - Referencia: <https://import-linter.readthedocs.io/en/stable/>
 - **Importación diferida** (lazy import). *Concepto.* Importación que no carga el módulo hasta su primer uso (lazy import, PEP 810, Python 3.15); acelera el arranque.
   - Referencia: <https://peps.python.org/pep-0810/>
-- **Importar** (import, importación). *Técnica.* Incorporar al estado un objeto que ya existe, para que Terraform pase a gestionarlo sin recrearlo. Desde la 1.5 se declara con un bloque import, y terraform plan -generate-config-out puede escribir un borrador del resource.
-  - Referencia: <https://developer.hashicorp.com/terraform/language/import>
 - **Índice** (índices, CREATE INDEX). *Concepto.* Estructura adicional (normalmente un árbol B) que permite encontrar filas sin recorrer toda la tabla. Acelera las lecturas que lo aprovechan y ralentiza las escrituras, que deben mantenerlo.
   - Referencia: <https://www.postgresql.org/docs/current/indexes-types.html>
 - **Índice compuesto** (compound index, prefijo de índice). *Técnica.* Índice sobre varios campos en un orden; sirve para consultas que usan sus campos iniciales (su prefijo).
@@ -1907,8 +1901,6 @@ Total: 810 términos.
   - Usar cuando: Para comparar modelos y elegir hiperparámetros con datos limitados.
   - No usar cuando: Con datos temporales barajados al azar; ahí se usa TimeSeriesSplit.
   - Referencia: <https://scikit-learn.org/stable/modules/cross_validation.html>
-- **Valor sensible** (sensitive, valores sensibles). *Concepto.* Valor marcado como sensitive en una variable, un output o un atributo del proveedor. Terraform lo oculta en el plan y en la salida, pero lo guarda en claro en el estado.
-  - Referencia: <https://developer.hashicorp.com/terraform/language/state/sensitive-data>
 - **Valores con ámbito** (ScopedValue, scoped values). *Técnica.* Valores inmutables que se comparten con los métodos llamados y con las subtareas durante un ámbito acotado. Definitivos desde JDK 25 (JEP 506); sustituyen a ThreadLocal en muchos usos.
   - Referencia: <https://openjdk.org/jeps/506>
 - **var**. *Concepto.* Inferencia de tipo para variables locales (JEP 286, Java 10): el compilador deduce el tipo a partir del valor inicial.

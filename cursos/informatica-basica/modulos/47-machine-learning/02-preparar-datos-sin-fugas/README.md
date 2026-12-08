@@ -117,7 +117,7 @@ CAT:
 EST:
   titulo: El estimador
   texto: Recibe 10 columnas numéricas, 3 numéricas escaladas y 7 binarias, y aprende un coeficiente por columna.
-  seccion: 48-machine-learning/03-modelos-clasicos#modelos-lineales
+  seccion: 47-machine-learning/03-modelos-clasicos#modelos-lineales
 SAL:
   titulo: Salida
   texto: predict_proba devuelve la probabilidad de baja de cada cliente.
