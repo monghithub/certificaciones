@@ -13,6 +13,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ### Añadido
 
+- **Curso nuevo: Contraseñas seguras con Bitwarden** (2026-12-27): curso práctico para usuarios sin conocimientos técnicos, con temario propio. Tres bloques, 6 módulos, 16 lecciones, 40 preguntas de repaso, 18 casos y glosario de 17 términos. Sirve para los servidores de Bitwarden y para uno propio con Vaultwarden.
 - **Informática Básica: tres temas** (2026-12-08): React con TypeScript, Ingeniería de datos y Machine learning, del lote 11 de la biblioteca, pendientes de revisión independiente. El curso pasa a 48 temas, 246 lecciones y 2 100 preguntas de repaso.
 - **Incidencias de los usuarios** (2026-12-05): botón 🚩 en la cabecera de cada página para comunicar un error (con la página, la pregunta y el texto seleccionado), «Mis incidencias» con el estado y la respuesta, revisión en la administración y la orden `python -m app.incidencias` para que una sesión de Claude las recoja y las cierre (skill `incidencias`). Migración 0009.
 - **Informática Básica: los 23 patrones de la GoF** (2026-12-05): el módulo 2 (ahora «Patrones de diseño») se reimporta de la biblioteca con los 12 patrones que faltaban (Abstract Factory, Prototype, Bridge, Composite, Flyweight, Chain of Responsibility, State, Mediator, Memento, Iterator, Visitor e Interpreter), ordenados de más a menos usados en cada familia; el banco de repaso pasa de 46 a 87 preguntas sin cambiar los ids existentes. La lección de complejidad muestra la gráfica de cada clase.
