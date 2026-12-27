@@ -15,6 +15,7 @@ Cada curso es autocontenido en `cursos/<curso>/`, con su manifiesto, sus fuentes
 | Temario propio | [Informática Básica](cursos/informatica-basica/) | 48 temas (246 lecciones y 2 100 preguntas de repaso), 12 de ellos pendientes de revisión independiente. Antes en la biblioteca `conocimiento`, archivada; hoja de ruta en [PLAN.md](cursos/informatica-basica/PLAN.md) | [cursos/informatica-basica/](cursos/informatica-basica/) |
 | Temario propio | [Programación orientada a objetos](cursos/orientacion-a-objetos/) | Cuatro niveles (Iniciación, Básico, Medio y Experto), 24 módulos, 99 lecciones, 24 prácticas en Java y Python y 388 preguntas; revisión independiente hecha | [cursos/orientacion-a-objetos/](cursos/orientacion-a-objetos/) |
 | Temario propio | [Programación con objetos para niños](cursos/objetos-para-ninos/) | Versión infantil (unos 10 años) de la iniciación y el nivel básico: dos niveles (Empezamos y Básico), 10 módulos, 41 lecciones, 10 prácticas en Java y Python y 174 preguntas; sin probar con niños | [cursos/objetos-para-ninos/](cursos/objetos-para-ninos/) |
+| Temario propio | [Contraseñas seguras con Bitwarden](cursos/contrasenas-seguras/) | Curso práctico para cualquier usuario: tres bloques (Empezar, Uso diario, y Seguridad y mantenimiento), 6 módulos, 16 lecciones y 58 preguntas; pendiente de revisión independiente | [cursos/contrasenas-seguras/](cursos/contrasenas-seguras/) |
 
 ## Estructura
 

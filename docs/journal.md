@@ -1098,3 +1098,14 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
   - El tema **Terraform** del lote 11 se descarta: repetía «Infraestructura como código» (lote 13), que es posterior y más completo. Sigue en la rama `temas/lote-11` del repositorio archivado.
   - Los 12 temas sin revisión independiente se siguen publicando, marcados con 🔍 en `PLAN.md` y `estado: en-revision`, como hasta ahora.
   - Las funciones de la consola se proponen y no se implementan: las reglas piden revisión humana de la propuesta antes de tocar la consola.
+
+### 2026-12-27 · Curso «Contraseñas seguras con Bitwarden»
+
+- **Qué se pidió:** convertir una guía de uso de la extensión de Bitwarden en un curso más de la consola, «con apartados como si fuera un curso mas».
+- **Qué se hizo:** curso `contrasenas-seguras`, con temario propio en `fuentes/`, 6 módulos, 16 lecciones, 40 preguntas de repaso, 18 casos y glosario. No cambia la consola ni los demás cursos. Propuesta en `openspec/changes/curso-contrasenas-seguras`.
+- **Decisiones:**
+  - Registro cercano y sin tecnicismos: el lector es cualquier persona que usa webs con contraseña.
+  - Los datos se contrastaron el 2026-12-27 con la ayuda oficial de Bitwarden, y los nombres de los botones, con la traducción al español de la extensión.
+  - No se escriben direcciones de servidores reales, correos ni contraseñas, porque el repositorio es público.
+  - Las longitudes y los tiempos recomendados por el curso se presentan como recomendación propia.
+- **Pendiente:** revisión del responsable e independiente, push y PR.
