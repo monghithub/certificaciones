@@ -1,0 +1,262 @@
+- id: R33-001
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Para qué sirve la variación aleatoria (jitter) en los reintentos?
+  opciones:
+    - id: a
+      texto: Para repetir la petición con otros argumentos
+    - id: b
+      texto: Para que los clientes no reintenten todos a la vez
+    - id: c
+      texto: Para que cada cliente espere en total menos tiempo
+    - id: d
+      texto: Para que el servidor no pueda identificar los reintentos
+  correctas:
+    - b
+  explicacion: Si 300 ejecuciones fallan juntas y esperan lo mismo, vuelven juntas. El azar las reparte.
+  distractores:
+    a: Cambia el momento, no el contenido.
+    c: Puede esperar menos o más; no es su finalidad.
+    d: Identificarlos es útil, no un problema.
+  referencia: https://sre.google/sre-book/addressing-cascading-failures/
+- id: R33-002
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.1
+  tipo: completar
+  dificultad: media
+  enunciado: Completa las esperas máximas de los cinco primeros reintentos con base de 0,5 s, factor 2 y tope de 4 s.
+  codigo:
+    lenguaje: text
+    fuente: 0,5 s, 1 s, [[1]] s, [[2]] s, [[3]] s
+  huecos:
+    - id: '1'
+      respuestas:
+        - '2'
+    - id: '2'
+      respuestas:
+        - '4'
+    - id: '3'
+      respuestas:
+        - '4'
+  explicacion: Se dobla en cada intento hasta el tope. La variación elige después un valor entre 0 y ese máximo.
+  referencia: https://sre.google/sre-book/addressing-cascading-failures/
+- id: R33-003
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Tres capas reintentan cada una tres veces una llamada que falla. ¿Cuántos intentos puede recibir el servicio
+    del fondo?
+  opciones:
+    - id: a
+      texto: 12, contando también el intento inicial de cada capa
+    - id: b
+      texto: 9, porque son tres capas con tres reintentos cada una
+    - id: c
+      texto: 64, porque los intentos de cada capa se multiplican
+    - id: d
+      texto: 27, porque tres por tres por tres son veintisiete
+  correctas:
+    - c
+  explicacion: Son 4 × 4 × 4 = 64. Por eso se reintenta en una sola capa.
+  distractores:
+    a: Cuenta el intento inicial, pero suma en lugar de multiplicar.
+    b: Los reintentos de una capa repiten todo lo que hay debajo.
+    d: 'Olvida el intento inicial: son 4 por capa, no 3.'
+  referencia: https://sre.google/sre-book/addressing-cascading-failures/
+- id: R33-004
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una herramienta responde «no existe el pedido 1001; el formato es A-NNNN». ¿Qué se hace?
+  opciones:
+    - id: a
+      texto: Devolver el error al modelo para que corrija el código
+    - id: b
+      texto: Terminar la ejecución con un error
+    - id: c
+      texto: Repetir la llamada con espera exponencial
+    - id: d
+      texto: Abrir el interruptor de la herramienta
+  correctas:
+    - a
+  explicacion: Los errores de datos los corrige el modelo; los transitorios, el código con reintentos.
+  distractores:
+    b: El modelo puede corregirse con ese mensaje.
+    c: Con el mismo argumento dará el mismo error.
+    d: 'El servicio funciona: ha respondido bien a un dato incorrecto.'
+  referencia: https://sre.google/sre-book/addressing-cascading-failures/
+- id: R33-005
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué hace un interruptor abierto?
+  opciones:
+    - id: a
+      texto: Deja pasar las llamadas y duplica la espera entre ellas
+    - id: b
+      texto: Guarda las llamadas y las envía cuando se recupera el servicio
+    - id: c
+      texto: Reinicia el servicio que falla y vuelve a probar
+    - id: d
+      texto: Rechaza las llamadas al instante, sin llegar al servicio
+  correctas:
+    - d
+  explicacion: Evita esperas inútiles y da un respiro al servicio. Tras una pausa pasa a semiabierto y prueba.
+  distractores:
+    a: Eso es la espera exponencial de los reintentos.
+    b: Eso es una cola, otra pieza.
+    c: No actúa sobre el servicio.
+  referencia: https://github.com/resilience4j/resilience4j
+- id: R33-006
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.2
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena los estados por los que pasa un interruptor en una caída de la que el servicio se recupera.
+  opciones:
+    - id: a
+      texto: 'Abierto: se rechaza sin llamar'
+    - id: b
+      texto: Cerrado de nuevo, tras una prueba correcta
+    - id: c
+      texto: 'Cerrado: las llamadas pasan y se cuentan los fallos'
+    - id: d
+      texto: 'Semiabierto: se deja pasar una prueba'
+  correctas:
+    - c
+    - a
+    - d
+    - b
+  explicacion: Si la prueba del estado semiabierto falla, vuelve a abrirse y espera otra pausa.
+  referencia: https://github.com/resilience4j/resilience4j
+- id: R33-007
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué conviene un interruptor por cada dependencia?
+  opciones:
+    - id: a
+      texto: Las dependencias externas exigen su propio interruptor en el contrato
+    - id: b
+      texto: Un interruptor solo puede contar hasta un número fijo de fallos
+    - id: c
+      texto: Uno común necesita más memoria que varios separados
+    - id: d
+      texto: Con uno común, el fallo de una corta el acceso a todas
+  correctas:
+    - d
+  explicacion: Si cae la pasarela de abonos, Nara debe poder seguir consultando pedidos.
+  distractores:
+    a: Es una decisión de diseño de quien llama.
+    b: El umbral se configura; no es ese el motivo.
+    c: Ocurre más bien lo contrario y no es relevante.
+  referencia: https://github.com/resilience4j/resilience4j
+- id: R33-008
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué hay que usar de vez en cuando la alternativa de reserva?
+  opciones:
+    - id: a
+      texto: Porque el interruptor necesita ese tráfico para poder cerrarse
+    - id: b
+      texto: Porque así el modelo principal descansa y mejora sus respuestas
+    - id: c
+      texto: Porque lo que no se ejecuta suele fallar cuando hace falta
+    - id: d
+      texto: Porque los proveedores cierran las cuentas que no tienen tráfico diario
+  correctas:
+    - c
+  explicacion: 'El libro de SRE de Google lo advierte sobre el modo degradado: se usa poco y se conoce mal.'
+  distractores:
+    a: Se cierra con una prueba al servicio principal.
+    b: Un modelo no se cansa ni mejora por recibir menos tráfico.
+    d: No es un motivo general ni está en la lección.
+  referencia: https://sre.google/sre-book/addressing-cascading-failures/
+- id: R33-009
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué guarda un punto de control?
+  opciones:
+    - id: a
+      texto: Los pasos completados y su resultado, en un almacén duradero
+    - id: b
+      texto: Las métricas de latencia y de coste de la última ejecución
+    - id: c
+      texto: Una copia del contenedor donde se ejecuta el agente
+    - id: d
+      texto: Las instrucciones del agente, para compararlas más tarde
+  correctas:
+    - a
+  explicacion: 'Al reanudar, los pasos anotados no se repiten: se usa su resultado.'
+  distractores:
+    b: 'Son telemetría: no permiten reanudar.'
+    c: Es más pesado y no dice qué efectos ocurrieron fuera.
+    d: Eso es el control de versiones.
+  referencia: https://docs.temporal.io/workflow-execution
+- id: R33-010
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué se guardan también las respuestas del modelo?
+  opciones:
+    - id: a
+      texto: El proveedor las borra al cabo de unos minutos
+    - id: b
+      texto: Al preguntarle de nuevo podría decidir otra cosa
+    - id: c
+      texto: El modelo aprende de ellas en la siguiente ejecución
+    - id: d
+      texto: Sin ellas no se puede calcular el coste
+  correctas:
+    - b
+  explicacion: Otra decisión dejaría sin sentido los pasos ya hechos. Además, se evita pagar la llamada otra vez.
+  distractores:
+    a: Depende del proveedor y no es la razón para reanudar.
+    c: El modelo no aprende entre ejecuciones por guardarlas.
+    d: El coste se calcula con los tokens, no con el texto.
+  referencia: https://docs.temporal.io/activities
+- id: R33-011
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un proceso cae después de abonar y antes de guardar el punto de control. ¿Qué evita el segundo abono al reanudar?
+  opciones:
+    - id: a
+      texto: Que el punto de control se guarde con más frecuencia
+    - id: b
+      texto: Que las instrucciones digan al modelo que no repita abonos
+    - id: c
+      texto: Que el reintento espere más tiempo antes de repetir
+    - id: d
+      texto: Que la pasarela reconozca la misma clave de idempotencia
+  correctas:
+    - d
+  explicacion: El punto de control evita repetir casi todo; la idempotencia hace inofensiva la repetición que queda.
+  distractores:
+    a: El hueco entre el efecto y la anotación sigue existiendo.
+    b: El modelo no sabe que el abono se hizo.
+    c: La pasarela vería una orden nueva, solo que más tarde.
+  referencia: https://docs.temporal.io/activity-definition

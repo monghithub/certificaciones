@@ -1,0 +1,215 @@
+- id: D3-081
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El panel de Nara muestra un 92 % de valoraciones positivas, dadas por el 3 % de los clientes. Dirección quiere
+    publicar que «Nara acierta el 92 % de las veces». ¿Qué dato respaldaría una afirmación así?
+  opciones:
+    - id: a
+      texto: La nota del conjunto de casos de evaluación en la última versión
+    - id: b
+      texto: El mismo porcentaje, calculado con las valoraciones de todo el año
+    - id: c
+      texto: El porcentaje de conversaciones que terminan sin pedir una persona
+    - id: d
+      texto: La tasa de acierto de una muestra al azar, con su margen de error
+  correctas:
+    - d
+  explicacion: Las valoraciones son pocas, las da quien quiere y miden satisfacción, no acierto.
+  distractores:
+    a: Mide casos elegidos por el equipo, no el tráfico real.
+    b: Más valoraciones no corrigen quién valora ni qué mide.
+    c: Un cliente engañado por un dato falso tampoco la pide.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D3-082
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: La tasa de fallo de Nara sube del 3 al 20 % un lunes. La última versión se desplegó hace tres semanas y los
+    casos de evaluación siguen en verde. ¿Qué se comprueba PRIMERO?
+  opciones:
+    - id: a
+      texto: Si el modelo juez necesita otra rúbrica para puntuar
+    - id: b
+      texto: Si los casos de evaluación tienen errores en lo esperado
+    - id: c
+      texto: Si ha cambiado el reparto de los mensajes que llegan
+    - id: d
+      texto: Si conviene volver a la versión de hace tres semanas
+  correctas:
+    - c
+  explicacion: 'Nada ha cambiado en el agente, así que se busca fuera: un formulario, un canal nuevo, una campaña.'
+  distractores:
+    a: Puede pasar, pero un salto brusco en un día apunta antes a un cambio en las entradas.
+    b: Están en verde como antes; no explican un cambio en producción.
+    d: Esa versión funcionó bien tres semanas; nada indica que sea la causa.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D3-083
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.1
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Tienda Alameda recibe 5000 conversaciones al día y el modelo juez tiene un coste por uso. ¿Qué DOS decisiones
+    dan la mejor cobertura con un gasto contenido?
+  opciones:
+    - id: a
+      texto: Pasar el juez solo a las conversaciones que reciben una queja
+    - id: b
+      texto: Pasar el juez a una muestra al azar y a los casos sospechosos
+    - id: c
+      texto: Pasar las comprobaciones de código a las 5000 conversaciones
+    - id: d
+      texto: Sustituir la lectura humana por un segundo modelo juez
+    - id: e
+      texto: Evaluar las primeras 500 conversaciones de cada mañana
+  correctas:
+    - b
+    - c
+  explicacion: Cada método se usa según su coste. El azar mide la tasa y la muestra dirigida encuentra fallos.
+  distractores:
+    a: No permitiría estimar la tasa de fallo y se perderían los fallos que nadie nota.
+    d: Los jueces también se equivocan y hay que calibrarlos con personas.
+    e: 'No es una muestra al azar: las de la tarde pueden ser distintas.'
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D3-084
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: A las 10:40 se sabe que Nara aprueba devoluciones fuera de plazo desde que se desplegó la versión 14, esta
+    mañana. Las consultas funcionan bien y la versión 13 sigue disponible. ¿Qué se hace PRIMERO?
+  opciones:
+    - id: a
+      texto: Buscar en las trazas las devoluciones afectadas
+    - id: b
+      texto: Volver a la versión 13
+    - id: c
+      texto: Añadir la regla del plazo a las instrucciones de la 14
+    - id: d
+      texto: Apagar el agente y pasar los clientes a personas
+  correctas:
+    - b
+  explicacion: Primero se para el daño con la medida más pequeña que lo consiga. Después se mide el alcance.
+  distractores:
+    a: Hay que hacerlo enseguida, pero mientras tanto siguen aprobándose más.
+    c: Es un cambio sin evaluar, hecho con prisa.
+    d: Detiene el daño, pero también las consultas; hay una medida menor que basta.
+  referencia: https://sre.google/sre-book/managing-incidents/
+- id: D3-085
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: 'El borrador de un análisis dice: «Causa: quien editó las instrucciones borró la regla del plazo por descuido.
+    Acción: revisar con más cuidado». ¿Qué versión lo mejora MÁS?'
+  opciones:
+    - id: a
+      texto: La regla dependía de una frase sin prueba; se añade a la herramienta y a los casos
+    - id: b
+      texto: El error fue de todo el equipo, que debe compartir la revisión de los cambios de instrucciones
+    - id: c
+      texto: Alguien borró la regla; a partir de ahora, solo dos personas podrán editar
+    - id: d
+      texto: El modelo no respetó el plazo; se cambia a otro que siga mejor las instrucciones
+  correctas:
+    - a
+  explicacion: Un análisis útil acaba en cambios que impiden o detectan el fallo, sea quien sea quien edite.
+  distractores:
+    b: Reparte la culpa, pero no explica qué permitió el fallo.
+    c: No señala a nadie por su nombre, pero sigue buscando a la persona y no al sistema.
+    d: La regla ya no estaba en las instrucciones; el modelo no es la causa.
+  referencia: https://sre.google/sre-book/postmortem-culture/
+- id: D3-086
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.2
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: Una versión de Nara mostró durante una hora datos de unos clientes a otros. Ya se ha revertido. ¿Qué DOS cosas
+    hay que hacer antes de empezar el análisis?
+  opciones:
+    - id: a
+      texto: Desplegar la corrección sin pasar por las evaluaciones
+    - id: b
+      texto: Borrar las trazas, porque contienen datos personales
+    - id: c
+      texto: Copiar las trazas afectadas antes de que caduquen
+    - id: d
+      texto: Esperar a las quejas para conocer a los afectados
+    - id: e
+      texto: Avisar a quien lleve la protección de datos
+  correctas:
+    - c
+    - e
+  explicacion: Revertir no repara lo ocurrido, y la notificación puede tener un plazo.
+  distractores:
+    a: 'Ya se ha revertido: no hay prisa que lo justifique.'
+    b: Se perdería la evidencia para saber a quién afectó; se restringe el acceso.
+    d: El alcance se mide con las trazas; muchos afectados no lo saben.
+  referencia: https://sre.google/sre-book/managing-incidents/
+- id: D3-087
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un cliente escribió «a1001 devolver», y Nara respondió que el pedido no existe. Se quiere un caso de evaluación
+    que detecte el fallo SIN guardar datos del cliente. ¿Cuál sirve?
+  opciones:
+    - id: a
+      texto: «Quiero devolver el pedido A-1002», con un pedido inventado; espera que lo encuentre
+    - id: b
+      texto: «a1001 devolver», con el pedido real del cliente; espera que lo encuentre
+    - id: c
+      texto: «a1002 devolver», con un pedido A-1002 inventado; espera que lo encuentre
+    - id: d
+      texto: «a1002 devolver», con un pedido inventado; espera la respuesta que dio Nara
+  correctas:
+    - c
+  explicacion: El caso mantiene la forma (minúscula y sin guion), cambia los datos y fija el resultado correcto.
+  distractores:
+    a: Al arreglar el formato se pierde lo que provocaba el fallo.
+    b: Conserva el fallo, pero también un dato del cliente.
+    d: Lo esperado sería justo la respuesta incorrecta.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D3-088
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.3
+  tipo: matching
+  dificultad: alta
+  enunciado: Empareja cada grupo de fallos con el lugar MÁS firme donde corregirlo.
+  prompts:
+    - id: '1'
+      texto: El código llega sin guion y la herramienta no lo encuentra
+    - id: '2'
+      texto: Nara afirma el estado de un pedido sin haberlo consultado
+    - id: '3'
+      texto: Nara contesta con un tono demasiado seco a quien se queja
+  opciones:
+    - id: a
+      texto: Instrucciones, con ejemplos del tono
+    - id: b
+      texto: Control que exige una consulta previa antes de responder
+    - id: c
+      texto: Añadir 122 casos idénticos
+    - id: d
+      texto: Normalizar el código en la herramienta
+  correctas:
+    - - '1'
+      - d
+    - - '2'
+      - b
+    - - '3'
+      - a
+  explicacion: Lo que tiene una regla clara se corrige en el código; lo que es criterio, en las instrucciones.
+  distractores:
+    c: Más casos detectan el fallo, pero no lo corrigen.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents

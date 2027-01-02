@@ -1,0 +1,35 @@
+1. Por defecto, sin contenido
+invoke_agent Nara [INTERNAL] +0 ms, dura 3720 ms
+    gen_ai.usage.input_tokens = 1792
+    gen_ai.usage.output_tokens = 50
+  chat simulado-reglas [CLIENT] +0 ms, dura 900 ms
+      gen_ai.usage.input_tokens = 326
+      gen_ai.usage.output_tokens = 9
+  execute_tool consultar_pedido [INTERNAL] +900 ms, dura 40 ms
+      error.type = _OTHER
+  chat simulado-reglas [CLIENT] +940 ms, dura 900 ms
+      gen_ai.usage.input_tokens = 392
+      gen_ai.usage.output_tokens = 9
+  execute_tool consultar_pedido [INTERNAL] +1840 ms, dura 40 ms
+  chat simulado-reglas [CLIENT] +1880 ms, dura 900 ms
+      gen_ai.usage.input_tokens = 484
+      gen_ai.usage.output_tokens = 27
+  execute_tool crear_devolucion [INTERNAL] +2780 ms, dura 40 ms
+  chat simulado-reglas [CLIENT] +2820 ms, dura 900 ms
+      gen_ai.usage.input_tokens = 590
+      gen_ai.usage.output_tokens = 5
+   suma de los spans chat: 1792; suma de todos los spans: 3584 (cuenta doble)
+2. Con el contenido activado y los datos personales ocultos
+execute_tool consultar_pedido [INTERNAL] +900 ms, dura 40 ms
+    gen_ai.tool.call.arguments = {'codigo': '1001'}
+    gen_ai.tool.call.result = {'value': {'error': 'no existe el pedido «1001»; el formato es A-NNNN'}}
+execute_tool consultar_pedido [INTERNAL] +1840 ms, dura 40 ms
+    gen_ai.tool.call.arguments = {'codigo': 'A-1001'}
+    gen_ai.tool.call.result = {'value': {'resultado': {'codigo': 'A-1001', 'cliente': 'cli-f21b7d58', 'articulo': 'Lámpara de mesa', 'importe': 45.0, 'estado': 'entregado', 'dias_desde_entrega': 5}}}
+execute_tool crear_devolucion [INTERNAL] +2780 ms, dura 40 ms
+    gen_ai.tool.call.arguments = {'codigo': 'A-1001', 'motivo': 'Llegó rota. Escríbeme a [correo] o al [teléfono]'}
+    gen_ai.tool.call.result = {'value': {'resultado': {'id': 'DEV-001', 'pedido': 'A-1001', 'importe': 45.0, 'motivo': 'Llegó rota. Escríbeme a [correo] o al [teléfono]'}}}
+3. Muestreo
+   trazas: 2000; con error o de más de 10 s: 59
+   head 5 %: guarda 99, de ellas 4 con error o lentas
+   tail: errores, lentas y 5 %: guarda 154, de ellas 59 con error o lentas

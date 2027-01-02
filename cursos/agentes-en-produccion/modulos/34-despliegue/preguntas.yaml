@@ -1,0 +1,215 @@
+- id: D3-061
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Nara empieza a dar respuestas distintas un martes. En el repositorio no hay cambios desde hace una semana.
+    Se descubre que las instrucciones se editan en un panel y se aplican al guardar. ¿Qué medida evita que se REPITA sin
+    impedir que atención al cliente proponga cambios?
+  opciones:
+    - id: a
+      texto: Que el panel guarde una copia de las instrucciones cada noche
+    - id: b
+      texto: Que el panel envíe un aviso al equipo cada vez que alguien guarda un cambio en las instrucciones
+    - id: c
+      texto: Que solo dos personas tengan permiso para editar en el panel
+    - id: d
+      texto: Que guardar cree una versión que pase la evaluación antes de desplegarse
+  correctas:
+    - d
+  explicacion: Las instrucciones son parte de la versión y siguen el mismo camino que el código.
+  distractores:
+    a: Ayuda a volver atrás, pero no evita el cambio sin evaluar.
+    b: Se sabría antes, pero el cambio ya estaría en producción.
+    c: Reduce quién puede hacerlo, no que se haga sin evaluar.
+  referencia: https://sre.google/workbook/canarying-releases/
+- id: D3-062
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Tras cambiar a la vez el modelo y las instrucciones, la versión 13 de Nara falla más. Alguien propone volver
+    a las instrucciones de la 12 y mantener el modelo nuevo. Hay clientes afectados. ¿Qué se hace PRIMERO?
+  opciones:
+    - id: a
+      texto: Volver al modelo de la 12 y mantener las instrucciones nuevas
+    - id: b
+      texto: Volver a la versión 12 completa
+    - id: c
+      texto: Aceptar la propuesta, porque las instrucciones de la 12 ya estaban evaluadas
+    - id: d
+      texto: Evaluar por separado cada cambio para saber cuál es la causa
+  correctas:
+    - b
+  explicacion: La 12 es la última combinación conocida. La causa se busca después, cambiando una pieza cada vez.
+  distractores:
+    a: Es otra combinación sin evaluar.
+    c: Se evaluaron con el modelo anterior; con el nuevo, nadie lo ha hecho.
+    d: Es lo siguiente, cuando los clientes ya no estén afectados.
+  referencia: https://sre.google/workbook/configuration-design/
+- id: D3-063
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.2
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: Se prueba en sombra una versión de Nara que tramita devoluciones. ¿Qué DOS decisiones son correctas?
+  opciones:
+    - id: a
+      texto: Sustituir las herramientas que escriben por otras que solo anotan
+    - id: b
+      texto: Enviar al cliente la mejor de las dos respuestas
+    - id: c
+      texto: Dar por probados los errores de la pasarela de abonos
+    - id: d
+      texto: Comparar herramientas, argumentos y acción final de las dos versiones
+    - id: e
+      texto: Contar como fallo cada respuesta con un texto distinto
+  correctas:
+    - a
+    - d
+  explicacion: La sombra enseña en qué cambia el comportamiento; tras la primera escritura simulada es solo orientativa.
+  distractores:
+    b: 'Ya no sería una sombra: el cliente quedaría expuesto.'
+    c: La escritura simulada no los reproduce.
+    e: Dos respuestas correctas pueden redactarse de forma diferente.
+  referencia: https://sre.google/workbook/canarying-releases/
+- id: D3-064
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El canario de Nara recibe el 5 % del tráfico y falla el 20 % de las veces; la estable falla el 4 %. El panel
+    general apenas se ha movido y nadie ha reaccionado en seis horas. ¿Qué faltaba?
+  opciones:
+    - id: a
+      texto: Esperar a tener el doble de conversaciones en el canario
+    - id: b
+      texto: Bajar el umbral de la alerta del panel general
+    - id: c
+      texto: Separar las métricas por versión
+    - id: d
+      texto: Ampliar el canario al 50 % para que se note en el panel
+  correctas:
+    - c
+  explicacion: 'En el total, ese canario suma menos de un punto: 0,05 × 16 = 0,8.'
+  distractores:
+    a: La diferencia ya es grande; el problema es que no se ve.
+    b: Saltaría con las variaciones normales del conjunto.
+    d: Expondría a diez veces más clientes para ver lo mismo.
+  referencia: https://sre.google/workbook/canarying-releases/
+- id: D3-065
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Tienda Alameda atiende 60 conversaciones al día. Quiere saber si una versión que fallaría el 6 % es peor que
+    la actual, que falla el 4 %. Propone un canario del 10 % durante dos días. ¿Qué le recomiendas?
+  opciones:
+    - id: a
+      texto: Buscar esa diferencia con evaluaciones y leer las primeras conversaciones
+    - id: b
+      texto: Desplegar al 100 % y comparar con los datos de la semana anterior
+    - id: c
+      texto: Hacer el canario propuesto y decidir con sus datos
+    - id: d
+      texto: Subir el canario al 50 % durante esos mismos dos días para reunir más datos
+  correctas:
+    - a
+  explicacion: Un canario pequeño detecta fallos graves. Las diferencias leves necesitan muchos más casos.
+  distractores:
+    b: Expone a todos, y comparar antes y después es arriesgado.
+    c: 'Serían unas 12 conversaciones: no distinguen un 4 % de un 6 %.'
+    d: Serían unas 60 conversaciones, todavía muy pocas.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D3-066
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.3
+  tipo: multiple_response
+  dificultad: media
+  enunciado: En el canario, una versión de Nara aprueba UNA devolución de 310 € sin la aprobación humana obligatoria. Las
+    demás métricas son mejores que las de la versión estable. ¿Qué DOS cosas corresponde hacer?
+  opciones:
+    - id: a
+      texto: Congelar el porcentaje y leer conversaciones durante un día
+    - id: b
+      texto: Revisar las devoluciones que creó la versión retirada
+    - id: c
+      texto: Ampliar, porque en conjunto la versión resuelve más casos
+    - id: d
+      texto: Volver a la versión estable sin esperar más datos
+    - id: e
+      texto: Esperar a tener 100 conversaciones para aplicar el criterio estadístico
+  correctas:
+    - b
+    - d
+  explicacion: La reversión detiene el daño; después hay que corregir las devoluciones creadas por esa versión.
+  distractores:
+    a: Congelar sirve para dudas; aquí el fallo es claro y seguiría expuesto.
+    c: Una mejora media no compensa una acción no permitida.
+    e: 'Las líneas rojas no se promedian: basta un caso.'
+  referencia: https://sre.google/workbook/configuration-design/
+- id: D3-067
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.3
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada señal de una versión en canario con la respuesta que corresponde.
+  prompts:
+    - id: '1'
+      texto: Los casos no resueltos superan el margen con un 99 % de confianza
+    - id: '2'
+      texto: El p95 empeora un poco y la calidad es igual
+    - id: '3'
+      texto: Las métricas son iguales o mejores y no hay dudas
+  opciones:
+    - id: a
+      texto: Ampliar al siguiente escalón
+    - id: b
+      texto: Congelar y decidir con una fecha límite
+    - id: c
+      texto: Revertir de forma automática
+    - id: d
+      texto: Corregir en producción sin evaluar
+  correctas:
+    - - '1'
+      - c
+    - - '2'
+      - b
+    - - '3'
+      - a
+  explicacion: El criterio fijado antes de desplegar decide qué es automático y qué necesita a una persona.
+  distractores:
+    d: Añade un segundo cambio desconocido al primero.
+  referencia: https://sre.google/workbook/canarying-releases/
+- id: D3-068
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: La versión 9 de Nara guarda los puntos de control con un formato nuevo. Hay que revertir a la 8, que no sabe
+    leerlo, y quedan 40 ejecuciones a medias. ¿Qué lo habría evitado?
+  opciones:
+    - id: a
+      texto: Hacer el canario de la versión 9 con un porcentaje de tráfico menor
+    - id: b
+      texto: Anotar la huella de la versión en cada traza
+    - id: c
+      texto: Desplegar antes una versión que leyera los dos formatos
+    - id: d
+      texto: Guardar los puntos de control con más frecuencia
+  correctas:
+    - c
+  explicacion: Primero se aprende a leer el formato nuevo y solo después se escribe. Así la vuelta atrás sigue siendo posible.
+  distractores:
+    a: Habría menos ejecuciones a medias, pero con el mismo problema.
+    b: Ayuda a encontrarlas, no a leer su estado.
+    d: Estarían igual de ilegibles para la 8.
+  referencia: https://www.anthropic.com/engineering/multi-agent-research-system
