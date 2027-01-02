@@ -1,0 +1,11 @@
+1. Se equivoca de código, lee el error y se corrige
+  paso 1: consultar_pedido({'codigo': '1001'}) -> {'error': 'no existe el pedido «1001»; el formato es A-NNNN'}
+  paso 2: consultar_pedido({'codigo': 'A-1001'}) -> {'resultado': {'codigo': 'A-1001', 'cliente': 'ana', 'articulo': 'Lámpara de mesa', 'importe': 45.0, 'estado': 'entregado', 'dias_desde_entrega': 5}}
+  ('respuesta', 'Tu lámpara se entregó hace 5 días.')
+2. Repite la misma llamada sin avanzar
+  paso 1: consultar_pedido({'codigo': 'A-9999'}) -> {'error': 'no existe el pedido «A-9999»; el formato es A-NNNN'}
+  paso 2: consultar_pedido({'codigo': 'A-9999'}) -> {'error': 'no existe el pedido «A-9999»; el formato es A-NNNN'}
+  ('repeticion', '')
+3. Agota el presupuesto de tokens
+  paso 1: consultar_pedido({'codigo': 'A-9999'}) -> {'error': 'no existe el pedido «A-9999»; el formato es A-NNNN'}
+  ('max_tokens', '')
