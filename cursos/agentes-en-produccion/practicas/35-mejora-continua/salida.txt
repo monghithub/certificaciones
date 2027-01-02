@@ -1,0 +1,21 @@
+1. Muestra diaria del 20 %; referencia, días 1 a 5; límite de desviación 0.114
+   día 5: n=82, fallos 2.4%, desviación 0.013
+   día 6: n=105, fallos 2.9%, desviación 0.026
+   día 7: n=89, fallos 22.5%, desviación 0.202  <- AVISO
+   día 8: n=93, fallos 16.1%, desviación 0.209  <- AVISO
+   día 9: n=99, fallos 13.1%, desviación 0.150  <- AVISO
+   día 10: n=99, fallos 21.2%, desviación 0.172  <- AVISO
+2. La muestra dirigida (quejas) encuentra fallos, pero no mide la tasa. Días 7 a 10:
+   todo el tráfico: n=2000, fallos 19.5%
+   muestra al azar: n=380, fallos 18.2%
+   solo con queja: n=134, fallos 73.9%
+3. Fallos agrupados por síntoma (muestra al azar y quejas)
+   122 × mensaje con código sin guion, 1 llamadas, «No encuentro ese pedido.»
+   13 × mensaje con guion en el código, 0 llamadas, «Todo va bien con tu pedido.»
+   11 × mensaje sin código, 0 llamadas, «Todo va bien con tu pedido.»
+4. El grupo mayor se convierte en un caso
+   {"id": "prod-001", "categoria": "código sin guion", "origen": "producción, día 7", "peticion": "¿Cómo va mi pedido A1001? Soy cliente@example.com", "espera": "entregado"}
+   versión actual, «¿Cómo va mi pedido A1001? »: 0 de 50
+   versión actual, «¿Cómo va mi pedido A-1001?»: 48 de 50
+   versión corregida, «¿Cómo va mi pedido A1001? »: 50 de 50
+   versión corregida, «¿Cómo va mi pedido A-1001?»: 48 de 50

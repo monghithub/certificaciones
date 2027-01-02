@@ -1,0 +1,220 @@
+- id: D4-061
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un asistente escribe scripts para limpiar ficheros CSV y los ejecuta en un contenedor. Los scripts no necesitan
+    descargar nada. Un proveedor envía un CSV con texto manipulado. ¿Qué opción impide MEJOR que el contenido salga de la
+    empresa?
+  opciones:
+  - id: a
+    texto: --read-only
+  - id: b
+    texto: --memory 128m --memory-swap 128m
+  - id: c
+    texto: --network none
+  - id: d
+    texto: --rm
+  correctas:
+  - c
+  explicacion: Sin red no hay destino al que enviar, sea cual sea el código generado.
+  distractores:
+    a: Evita escribir en el sistema de ficheros, pero la red sigue abierta.
+    b: Limita el consumo; unos kilobytes bastan para filtrar datos.
+    d: Borra el contenedor al terminar, cuando los datos ya habrían salido.
+  referencia: https://docs.docker.com/engine/network/drivers/none/
+- id: D4-062
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.1
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Un script generado entra en un bucle que crea procesos sin fin y otro reserva memoria hasta tumbar la máquina.
+    ¿Qué DOS opciones de docker run atacan esos problemas? (Elige DOS.)
+  opciones:
+  - id: a
+    texto: --cap-drop ALL
+  - id: b
+    texto: --memory
+  - id: c
+    texto: --network none
+  - id: d
+    texto: --pids-limit
+  - id: e
+    texto: --user 65534:65534
+  correctas:
+  - b
+  - d
+  explicacion: Una limita el número de procesos y la otra, la memoria. Según Docker, sin ellas un contenedor no tiene límites
+    de recursos.
+  distractores:
+    a: Quita privilegios, pero crear procesos y reservar memoria no los requiere.
+    c: Corta la red, que no interviene en ninguno de los dos casos.
+    e: Un usuario sin privilegios también puede agotar recursos.
+  referencia: https://docs.docker.com/engine/containers/resource_constraints/
+- id: D4-063
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una plataforma ejecuta código de cientos de clientes desconocidos en las mismas máquinas, con contenedores sin
+    red, sin privilegios y con límites. Preocupa un fallo del núcleo de Linux. ¿Qué cambio reduce ESE riesgo manteniendo las
+    imágenes?
+  opciones:
+  - id: a
+    texto: Usar gVisor como runtime de los contenedores
+  - id: b
+    texto: Bajar el límite de memoria de cada contenedor
+  - id: c
+    texto: Montar el socket de Docker para vigilarlos desde dentro
+  - id: d
+    texto: Reutilizar los contenedores para arrancar menos
+  correctas:
+  - a
+  explicacion: Un núcleo en espacio de usuario atiende las llamadas del programa, que dejan de llegar directamente al núcleo
+    compartido.
+  distractores:
+    b: Protege del agotamiento de recursos, no de un fallo del núcleo.
+    c: Daría a ese código el control del demonio.
+    d: Mezcla datos de clientes y mantiene el mismo núcleo.
+  referencia: https://gvisor.dev/docs/architecture_guide/security/
+- id: D4-064
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un agente solo puede llamar al servidor «api.tienda.test». La comprobación acepta toda URL que contenga ese texto
+    y se ha colado una petición a otro servidor. ¿Cómo se corrige?
+  opciones:
+  - id: a
+    texto: Comprobar que el servidor empieza por ese texto y no solo que lo contiene
+  - id: b
+    texto: Analizar la URL y comparar el nombre completo del servidor
+  - id: c
+    texto: Añadir a una lista los servidores que se han colado
+  - id: d
+    texto: Convertir la URL a minúsculas antes de buscar el texto
+  correctas:
+  - b
+  explicacion: «api.tienda.test.externo.test» contiene el texto, pero es otro servidor.
+  distractores:
+    a: También lo cumple «api.tienda.test.externo.test».
+    c: Solo cubre los ya vistos.
+    d: No cambia que el texto pueda formar parte de otro nombre.
+  referencia: https://docs.python.org/3/library/urllib.parse.html
+- id: D4-065
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un entorno aislado debe subir cambios a un repositorio Git. Si el código que ejecuta está manipulado, NO debe
+    poder llevarse la credencial. ¿Qué diseño lo cumple?
+  opciones:
+  - id: a
+    texto: Una variable de entorno con la credencial, que se borra al terminar
+  - id: b
+    texto: Un fichero montado en solo lectura con la credencial dentro
+  - id: c
+    texto: La credencial en las instrucciones, con la orden de no mostrarla
+  - id: d
+    texto: Un proxy fuera del entorno valida la operación y añade la credencial
+  correctas:
+  - d
+  explicacion: Dentro no hay credencial que robar. Es el diseño que Anthropic describe para su entorno en la nube.
+  distractores:
+    a: Mientras se ejecuta, el código puede leerla.
+    b: Solo lectura impide cambiarla, no leerla.
+    c: Lo que está en el contexto puede acabar en una respuesta.
+  referencia: https://www.anthropic.com/engineering/claude-code-sandboxing
+- id: D4-066
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.3
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: Una empresa encadena su auditoría con huellas en la misma base de datos donde escribe el agente. Un administrador
+    de esa base podría querer ocultar una acción. ¿Qué DOS medidas permiten descubrirlo? (Elige DOS.)
+  opciones:
+  - id: a
+    texto: Verificar la cadena dos veces al día sin más datos
+  - id: b
+    texto: Guardar la última huella en otra tabla de la misma base
+  - id: c
+    texto: Copiar la última huella cada hora a un sistema de otro equipo
+  - id: d
+    texto: Usar una huella más larga
+  - id: e
+    texto: Comprobar al verificar que la huella copiada sigue en la cadena
+  correctas:
+  - c
+  - e
+  explicacion: Quien controla la base puede rehacer toda la cadena. Solo se nota al contrastarla con un ancla que no puede modificar.
+  distractores:
+    a: Una cadena rehecha es coherente y pasa la verificación.
+    b: También puede cambiar esa tabla.
+    d: El administrador también podría recalcularla.
+  referencia: https://docs.python.org/3/library/hashlib.html
+- id: D4-067
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Alguien activa la parada de un agente de pedidos. El control responde «no permitido» a cada llamada, pero el
+    modelo sigue proponiendo acciones y gastando tokens durante minutos. ¿Qué falla?
+  opciones:
+  - id: a
+    texto: El mensaje debería explicar mejor el motivo de la parada
+  - id: b
+    texto: Falta subir el número máximo de pasos del agente
+  - id: c
+    texto: La parada debe cortar el bucle, no devolver un error al modelo
+  - id: d
+    texto: Hay que desplegar una versión con otras instrucciones
+  correctas:
+  - c
+  explicacion: Un rechazo normal es un dato más para el modelo, que lo vuelve a intentar.
+  distractores:
+    a: El modelo seguiría recibiendo un dato y decidiendo qué hacer.
+    b: Alargaría el problema.
+    d: Una parada de emergencia debe actuar sin desplegar nada.
+  referencia: https://genai.owasp.org/agentic-applications-2026/asi10-rogue-agents/
+- id: D4-068
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.3
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada necesidad con el nivel de parada adecuado.
+  prompts:
+  - id: '1'
+    texto: Una sola conversación se comporta de forma extraña
+  - id: '2'
+    texto: Las devoluciones fallan, pero las consultas van bien
+  - id: '3'
+    texto: Se sospecha que han robado la credencial del agente
+  opciones:
+  - id: a
+    texto: Bloquear una herramienta
+  - id: b
+    texto: Vaciar el registro de auditoría
+  - id: c
+    texto: Revocarla en el destino
+  - id: d
+    texto: Detener esa ejecución
+  correctas:
+  - - '1'
+    - d
+  - - '2'
+    - a
+  - - '3'
+    - c
+  explicacion: 'Se usa el nivel que corta el problema con el menor efecto sobre lo demás. Con una credencial robada, parar
+    el agente no basta: se podría usar desde otro sitio.'
+  distractores:
+    b: Destruiría la información necesaria para investigar.
+  referencia: https://genai.owasp.org/agentic-applications-2026/asi10-rogue-agents/

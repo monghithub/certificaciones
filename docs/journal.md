@@ -1109,3 +1109,16 @@ Resumen de la sesión del 2026-11-21 y 2026-11-22 (Claude Code lanzado desde otr
   - No se escriben direcciones de servidores reales, correos ni contraseñas, porque el repositorio es público.
   - Las longitudes y los tiempos recomendados por el curso se presentan como recomendación propia.
 - **Pendiente:** revisión del responsable e independiente, push y PR.
+
+### 2027-01-02 · Curso «Agentes de IA en producción»
+
+- **Qué se pidió:** propuestas de cursos de interés para el mercado tecnológico. De las presentadas, el responsable eligió esta y encargó implementarla completa sin más consultas: extensión larga, modelo simulado y Ollama local, subagentes para redactar y revisar, y fusión con publicación. Por eso no hubo revisión humana de la propuesta ni del contenido antes de publicar.
+- **Qué se hizo:** curso `agentes-en-produccion`, con temario propio en `fuentes/`, 5 bloques, 20 módulos, 81 lecciones, 20 prácticas, 220 preguntas de repaso, 162 casos y un glosario de 90 términos. No cambia la consola ni los demás cursos. Propuesta en `openspec/changes/archive/2027-01-02-curso-agentes-en-produccion`; issue #95.
+- **Decisiones:**
+  - Pesan más Evaluación y Operación, que no cubre ningún otro curso. Los fundamentos se enlazan con Informática Básica (módulos 32, 35, 36, 37 y 40).
+  - Las prácticas usan solo la biblioteca estándar de Python y un laboratorio común. El modelo simulado hace comprobable la salida; las seis variantes con Ollama muestran los fallos de un modelo real, sin retocarlos.
+  - Los precios son ficticios, para que no caduquen.
+  - La tienda del laboratorio no comprueba permisos a propósito: esos controles se construyen en el bloque de Control, y el código lo avisa.
+- **Revisión:** la hicieron cinco agentes de IA que no habían escrito el contenido, uno por bloque. Resolvieron las 382 preguntas y contrastaron las fuentes. Entre lo corregido: una demostración del módulo 22 que dependía de dónde se insertaba un caso, varios controles que se podían esquivar en los módulos 43, 44 y 51, y una aprobación que no incluía el importe. Solo los bloques 1 y 2 se resolvieron sin ver antes las soluciones.
+- **Límites conocidos:** las convenciones de OpenTelemetry para IA generativa siguen en desarrollo y serán lo primero en caducar; el flujo de GitHub Actions del módulo 25 no se ha ejecutado; varias preguntas citan una fuente general porque la respuesta es una conclusión del curso.
+- **Pendiente:** revisión humana del contenido.

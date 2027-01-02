@@ -1,0 +1,266 @@
+- id: R34-001
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.1
+  tipo: multiple_response
+  dificultad: baja
+  enunciado: ¿Qué DOS cambios crean una versión nueva del agente?
+  opciones:
+    - id: a
+      texto: Actualizar las existencias de un producto en el catálogo
+    - id: b
+      texto: Atender a un cliente que escribe por primera vez
+    - id: c
+      texto: Retocar una frase de las instrucciones
+    - id: d
+      texto: Cambiar la descripción de un parámetro de una herramienta
+    - id: e
+      texto: Ampliar los días que se conservan las trazas
+  correctas:
+    - c
+    - d
+  explicacion: La versión reúne instrucciones, modelo, herramientas y configuración.
+  distractores:
+    a: Son datos que el agente consulta, no parte de su definición.
+    b: El tráfico no cambia la versión.
+    e: Es configuración de la observabilidad, no del comportamiento.
+  referencia: https://sre.google/workbook/canarying-releases/
+- id: R34-002
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué aporta una huella frente a un número de versión puesto a mano?
+  opciones:
+    - id: a
+      texto: Indica cuál de dos versiones es la más reciente
+    - id: b
+      texto: Ocupa menos espacio en cada traza que un número
+    - id: c
+      texto: Demuestra que lo desplegado es lo que se evaluó
+    - id: d
+      texto: Impide que se modifiquen las instrucciones en producción
+  correctas:
+    - c
+  explicacion: 'Se calcula a partir del contenido: si cambia una coma, cambia la huella.'
+  distractores:
+    a: Una huella no tiene orden; para eso sirve el número.
+    b: Ocupa más que «v12».
+    d: Lo detecta, pero no lo impide.
+  referencia: https://docs.ollama.com/api/tags
+- id: R34-003
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué no conviene usar en producción un alias de modelo que avanza solo?
+  opciones:
+    - id: a
+      texto: Las trazas no pueden registrar el nombre de un alias
+    - id: b
+      texto: Un alias no admite llamadas a herramientas
+    - id: c
+      texto: Los alias tienen un precio por token mayor que los identificadores
+    - id: d
+      texto: El agente cambiaría sin evaluación ni despliegue
+  correctas:
+    - d
+  explicacion: Se fija el identificador y el cambio de modelo se trata como una versión nueva.
+  distractores:
+    a: Pueden registrarlo; el problema es a qué apunta.
+    b: Admite lo mismo que el modelo al que apunta.
+    c: No es una diferencia documentada entre ellos.
+  referencia: https://docs.anthropic.com/en/docs/about-claude/models/model-ids-and-versions
+- id: R34-004
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.2
+  tipo: ordering
+  dificultad: baja
+  enunciado: Ordena el camino de una versión nueva hasta atender todo el tráfico.
+  opciones:
+    - id: a
+      texto: Ampliación por escalones hasta el 100 %
+    - id: b
+      texto: Canario con una parte pequeña del tráfico
+    - id: c
+      texto: 'Sombra: procesa copias sin responder'
+    - id: d
+      texto: Evaluación con la puerta de calidad
+  correctas:
+    - d
+    - c
+    - b
+    - a
+  explicacion: El riesgo para el cliente crece poco a poco y cada paso puede detener el siguiente.
+  referencia: https://sre.google/workbook/canarying-releases/
+- id: R34-005
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué condición es imprescindible para probar un agente en sombra?
+  opciones:
+    - id: a
+      texto: Que sus herramientas de escritura estén simuladas
+    - id: b
+      texto: Que sus respuestas coincidan palabra por palabra con las estables
+    - id: c
+      texto: Que el cliente acepte recibir dos respuestas
+    - id: d
+      texto: Que use el mismo modelo que la versión estable
+  correctas:
+    - a
+  explicacion: Si escriben, cada petición produce el efecto dos veces.
+  distractores:
+    b: Casi nunca coinciden; se comparan trayectorias y acciones.
+    c: El cliente solo recibe la de la versión estable.
+    d: Probar otro modelo es uno de los usos de la sombra.
+  referencia: https://sre.google/workbook/canarying-releases/
+- id: R34-006
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Con qué se compara un canario?
+  opciones:
+    - id: a
+      texto: Con la media de las últimas versiones desplegadas
+    - id: b
+      texto: Con la versión estable en ese mismo periodo
+    - id: c
+      texto: Con la versión estable durante la semana anterior
+    - id: d
+      texto: Con la nota que obtuvo en las evaluaciones
+  correctas:
+    - b
+  explicacion: El control recibe el mismo tipo de tráfico a la vez, así que la diferencia se debe a la versión.
+  distractores:
+    a: Mezcla periodos y comportamientos.
+    c: El tiempo cambia muchas cosas a la vez; es una comparación arriesgada.
+    d: Son casos distintos de los del tráfico.
+  referencia: https://sre.google/workbook/canarying-releases/
+- id: R34-007
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué se reparte el canario por conversación y no por mensaje?
+  opciones:
+    - id: a
+      texto: Para que un cliente no cambie de versión a mitad de la charla
+    - id: b
+      texto: Para que el porcentaje de tráfico sea exacto en cada escalón
+    - id: c
+      texto: Para que la versión estable no vea los mensajes del canario
+    - id: d
+      texto: Para que el canario reciba las conversaciones más sencillas
+  correctas:
+    - a
+  explicacion: Además, permite decir qué versión resolvió cada caso.
+  distractores:
+    b: Por conversación es igual de aproximado.
+    c: La separación importa, pero no es el motivo del reparto por conversación.
+    d: Elegir las sencillas falsearía la comparación.
+  referencia: https://sre.google/workbook/canarying-releases/
+- id: R34-008
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cuándo se define el criterio de reversión?
+  opciones:
+    - id: a
+      texto: Al ver los primeros datos del canario
+    - id: b
+      texto: Antes de desplegar
+    - id: c
+      texto: Cuando se produce el primer incidente
+    - id: d
+      texto: Al llegar al 100 % del tráfico
+  correctas:
+    - b
+  explicacion: Así no se negocia con los clientes expuestos.
+  distractores:
+    a: Se elegiría el criterio a la vista del resultado.
+    c: Obliga a discutir mientras el daño sigue.
+    d: El canario ya no tendría con qué decidir.
+  referencia: https://sre.google/workbook/configuration-design/
+- id: R34-009
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué no consigue una reversión?
+  opciones:
+    - id: a
+      texto: Limitar el número de clientes afectados por el fallo
+    - id: b
+      texto: Recuperar el modelo que usaba la versión anterior
+    - id: c
+      texto: Deshacer las devoluciones que creó la versión retirada
+    - id: d
+      texto: Volver a las instrucciones anteriores en unos segundos
+  correctas:
+    - c
+  explicacion: Hay que localizar esas acciones por versión y corregirlas aparte.
+  distractores:
+    a: Es justo su objetivo.
+    b: Se revierte la versión entera, modelo incluido.
+    d: Lo consigue si la versión anterior sigue desplegada.
+  referencia: https://sre.google/workbook/configuration-design/
+- id: R34-010
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué el criterio exige más confianza cuando se comprueba muchas veces?
+  opciones:
+    - id: a
+      texto: Cada comprobación consume parte del tráfico del canario
+    - id: b
+      texto: Con más comprobaciones hay menos datos en total
+    - id: c
+      texto: Con más comprobaciones el margen de error se duplica
+    - id: d
+      texto: Cada comprobación da otra ocasión a una falsa alarma
+  correctas:
+    - d
+  explicacion: Con un 5 % de error por comprobación, varias comprobaciones revierten muchas versiones buenas.
+  distractores:
+    a: Mirar las métricas no consume tráfico.
+    b: Los datos se acumulan.
+    c: No hay tal regla.
+  referencia: https://sre.google/workbook/canarying-releases/
+- id: R34-011
+  dominio: 3
+  tarea: '3.4'
+  objetivo: 3.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué se hace al desplegar con las conversaciones que ya están abiertas?
+  opciones:
+    - id: a
+      texto: Pasan a la versión nueva en el siguiente mensaje
+    - id: b
+      texto: Se repiten desde el principio con la versión nueva
+    - id: c
+      texto: Se cierran y el cliente empieza otra conversación
+    - id: d
+      texto: Terminan en la versión con la que empezaron
+  correctas:
+    - d
+  explicacion: Las dos versiones conviven hasta que acaban. Si se cruza una línea roja, se paran y pasan a una persona.
+  distractores:
+    a: Su estado puede no encajar con la versión nueva.
+    b: Repetiría las escrituras ya hechas.
+    c: Pierde el trabajo hecho sin necesidad.
+  referencia: https://docs.temporal.io/worker-versioning

@@ -1,0 +1,280 @@
+- id: R31-001
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es un span?
+  opciones:
+    - id: a
+      texto: Una unidad de trabajo con nombre, inicio, fin, atributos y un padre
+    - id: b
+      texto: El conjunto de peticiones que un mismo cliente hace a lo largo de un día
+    - id: c
+      texto: Un contador que suma las peticiones de cada minuto
+    - id: d
+      texto: Un mensaje de texto con fecha y nivel de gravedad
+  correctas:
+    - a
+  explicacion: Los spans se anidan y forman la traza. En un agente hay spans del agente, de cada llamada al modelo y de
+    cada herramienta.
+  distractores:
+    b: Eso se consigue filtrando por un atributo, como el de la conversación.
+    c: 'Eso es una métrica: agrega muchas ejecuciones.'
+    d: 'Eso es una línea de log: no tiene duración ni padre.'
+  referencia: https://opentelemetry.io/docs/concepts/signals/traces/
+- id: R31-002
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué una traza es más necesaria en un agente que en un servicio clásico?
+  opciones:
+    - id: a
+      texto: Porque los agentes no pueden escribir líneas de log
+    - id: b
+      texto: Porque el modelo decide los pasos y el camino no se ve en el código
+    - id: c
+      texto: Porque un agente se ejecuta repartido entre muchos servidores
+    - id: d
+      texto: Porque las métricas no funcionan con modelos de lenguaje
+  correctas:
+    - b
+  explicacion: Dos ejecuciones con la misma petición pueden seguir caminos distintos. La traza guarda cuál siguió cada una.
+  distractores:
+    a: Pueden escribirlas; lo que les falta es la estructura de árbol.
+    c: 'No es necesario: Nara puede correr en un solo proceso.'
+    d: Funcionan y hacen falta para las tendencias.
+  referencia: https://www.anthropic.com/engineering/multi-agent-research-system
+- id: R31-003
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.1
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada pregunta con el sitio donde se responde.
+  prompts:
+    - id: '1'
+      texto: ¿Por qué costó tanto esta ejecución?
+    - id: '2'
+      texto: ¿Cuántas ejecuciones fallan hoy?
+    - id: '3'
+      texto: ¿Era correcta la respuesta?
+  opciones:
+    - id: a
+      texto: Tokens de entrada de cada span de modelo
+    - id: b
+      texto: Una métrica
+    - id: c
+      texto: Un evaluador
+    - id: d
+      texto: El nombre del span del agente
+  correctas:
+    - - '1'
+      - a
+    - - '2'
+      - b
+    - - '3'
+      - c
+  explicacion: La traza explica casos concretos; la métrica, tendencias; el evaluador da el veredicto sobre la calidad.
+  distractores:
+    d: Identifica al agente, pero no responde a ninguna de las tres preguntas.
+  referencia: https://opentelemetry.io/docs/concepts/signals/traces/
+- id: R31-004
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una devolución espera dos horas la aprobación de una persona. ¿Cómo conviene trazarla?
+  opciones:
+    - id: a
+      texto: Sin traza, porque interviene una persona
+    - id: b
+      texto: Con dos trazas sin ninguna relación entre ellas
+    - id: c
+      texto: Con un solo span que sigue abierto durante las dos horas
+    - id: d
+      texto: Con dos trazas unidas por un enlace entre spans
+  correctas:
+    - d
+  explicacion: Los enlaces entre spans asocian operaciones relacionadas que no son padre e hijo.
+  distractores:
+    a: Los pasos del agente antes y después siguen siendo útiles.
+    b: Se perdería el recorrido completo de la devolución.
+    c: La duración mezclaría trabajo y espera, y el span no se exporta hasta cerrarse.
+  referencia: https://opentelemetry.io/docs/concepts/signals/traces/
+- id: R31-005
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cuál es el estado de las convenciones de OpenTelemetry para IA generativa, consultado el 2027-01-02?
+  opciones:
+    - id: a
+      texto: 'Deprecated: las sustituye un formato de Anthropic'
+    - id: b
+      texto: 'Stable: los nombres ya no cambian'
+    - id: c
+      texto: 'Development: pueden cambiar de forma incompatible'
+    - id: d
+      texto: 'Release candidate: solo faltan correcciones menores de redacción'
+  correctas:
+    - c
+  explicacion: La única versión publicada en esa fecha es la v0.1.0. Conviene concentrar los nombres en un módulo y anotar
+    la versión que se sigue.
+  distractores:
+    a: 'No están retiradas: se han mudado a un repositorio propio.'
+    b: Solo son estables algunos atributos generales que reutilizan, como error.type.
+    d: El documento declara Development y la rama principal acumula cambios incompatibles.
+  referencia: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md
+- id: R31-006
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.2
+  tipo: completar
+  dificultad: media
+  enunciado: Completa los nombres de los spans de Nara según la convención.
+  codigo:
+    lenguaje: text
+    fuente: |-
+      agente:       [[1]] Nara
+      modelo:       [[2]] qwen3:1.7b
+      herramienta:  [[3]] consultar_pedido
+  huecos:
+    - id: '1'
+      respuestas:
+        - invoke_agent
+    - id: '2'
+      respuestas:
+        - chat
+    - id: '3'
+      respuestas:
+        - execute_tool
+  explicacion: 'El nombre se forma con la operación (gen_ai.operation.name) y un dato de pocos valores: el agente, el modelo
+    o la herramienta.'
+  referencia: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/registry/spans/gen_ai.invoke_agent.internal.md
+- id: R31-007
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué tipo de span (span kind) corresponde a la llamada de Nara a un modelo de un proveedor externo?
+  opciones:
+    - id: a
+      texto: INTERNAL
+    - id: b
+      texto: CLIENT
+    - id: c
+      texto: PRODUCER
+    - id: d
+      texto: SERVER
+  correctas:
+    - b
+  explicacion: La llamada sale del proceso hacia un servicio. Los spans invoke_agent y execute_tool son INTERNAL.
+  distractores:
+    a: Es el de los spans del agente en el propio proceso y de las herramientas.
+    c: Es el de quien deja un mensaje en una cola.
+    d: Es el del lado que recibe la petición, no el que la hace.
+  referencia: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/registry/spans/gen_ai.client.inference.md
+- id: R31-008
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un span de modelo tiene input_tokens = 1000 y cache_read.input_tokens = 800, según la convención. ¿Cuántos
+    tokens de entrada hubo?
+  opciones:
+    - id: a
+      texto: 800, porque el resto son de salida
+    - id: b
+      texto: 1800, porque los dos atributos se suman
+    - id: c
+      texto: 1000, de los que 800 se leyeron de la caché
+    - id: d
+      texto: 200, porque los de la caché no se procesan
+  correctas:
+    - c
+  explicacion: gen_ai.usage.input_tokens incluye los tokens en caché. Si tu proveedor los cuenta por separado, hay que convertirlos.
+  distractores:
+    a: Los de salida van en gen_ai.usage.output_tokens.
+    b: La convención incluye los tokens de la caché dentro del total.
+    d: 200 son los no leídos de la caché, no el total.
+  referencia: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/registry/spans/gen_ai.client.inference.md
+- id: R31-009
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Según las convenciones, ¿qué debe hacer por defecto una instrumentación con los mensajes de la conversación?
+  opciones:
+    - id: a
+      texto: No grabarlos, y ofrecer una opción para activarlo
+    - id: b
+      texto: Grabarlos en los eventos y no en los spans
+    - id: c
+      texto: Grabarlos solo cuando la ejecución falla
+    - id: d
+      texto: Grabarlos con los nombres propios tapados
+  correctas:
+    - a
+  explicacion: La variable OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT vale NO_CONTENT por defecto.
+  distractores:
+    b: Es uno de los modos que se pueden activar, no el inicial.
+    c: No es el comportamiento por defecto que describe la convención.
+    d: Taparlos es una medida útil si se activa la captura, pero no es lo que se pide por defecto.
+  referencia: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md
+- id: R31-010
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué no basta un hash simple del identificador del cliente como protección?
+  opciones:
+    - id: a
+      texto: El hash cambia en cada ejecución y no permite agrupar
+    - id: b
+      texto: El hash ocupa más que el dato original
+    - id: c
+      texto: OpenTelemetry no admite atributos con letras y números
+    - id: d
+      texto: Con pocos valores posibles, se calculan todos y se comparan
+  correctas:
+    - d
+  explicacion: OpenTelemetry avisa de que es reversible en la práctica si los valores son pocos y predecibles. Una clave
+    secreta (HMAC) lo dificulta.
+  distractores:
+    a: Un hash da el mismo resultado para la misma entrada.
+    b: Aunque ocupara más, no es un problema de privacidad.
+    c: Un atributo de texto admite ese contenido.
+  referencia: https://opentelemetry.io/docs/security/handling-sensitive-data/
+- id: R31-011
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué ventaja tiene decidir el muestreo al terminar la traza (tail)?
+  opciones:
+    - id: a
+      texto: Se pueden guardar todas las que tienen errores
+    - id: b
+      texto: No necesita que los spans lleguen al mismo Collector
+    - id: c
+      texto: Gasta menos memoria que decidir al empezar
+    - id: d
+      texto: Protege los datos personales de los mensajes
+  correctas:
+    - a
+  explicacion: Al empezar no se sabe cómo acabará la ejecución; al terminar, sí.
+  distractores:
+    b: Sí lo necesita, para ver la traza entera.
+    c: 'Gasta más: retiene los spans hasta decidir.'
+    d: 'Muestrear no protege: lo guardado sigue teniendo los datos.'
+  referencia: https://opentelemetry.io/docs/concepts/sampling/

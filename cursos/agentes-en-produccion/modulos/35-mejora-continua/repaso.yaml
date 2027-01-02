@@ -1,0 +1,262 @@
+- id: R35-001
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué aporta la evaluación en línea que no dan los casos de evaluación?
+  opciones:
+    - id: a
+      texto: Impide que una versión con fallos llegue a producción
+    - id: b
+      texto: Evita que el cliente sufra el fallo que se detecta
+    - id: c
+      texto: Descubre fallos con mensajes que nadie había previsto
+    - id: d
+      texto: Trae escrita la respuesta correcta de cada conversación
+  correctas:
+    - c
+  explicacion: Mide el comportamiento con las entradas que de verdad llegan.
+  distractores:
+    a: Eso lo hace la puerta de calidad, antes de desplegar.
+    b: Cuando se detecta, el cliente ya lo ha sufrido.
+    d: En producción casi nunca se conoce.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R35-002
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué muestra sirve para estimar la tasa de fallo de todo el tráfico?
+  opciones:
+    - id: a
+      texto: Una muestra elegida al azar
+    - id: b
+      texto: Las que el modelo juez puntuó peor
+    - id: c
+      texto: Las conversaciones con queja
+    - id: d
+      texto: Las conversaciones más largas
+  correctas:
+    - a
+  explicacion: Las muestras dirigidas sirven para encontrar fallos, no para calcular porcentajes.
+  distractores:
+    b: 'Se han elegido por fallar: no representan al resto.'
+    c: 'Concentran los fallos: en la práctica dan un 73,9 % frente al 19,5 % real.'
+    d: Suelen ser las más difíciles y sesgan el resultado.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R35-003
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.1
+  tipo: completar
+  dificultad: media
+  enunciado: 'Referencia: 50 % pedidos, 50 % devoluciones. Hoy: 30 % pedidos, 50 % devoluciones, 20 % facturas. Completa
+    la distancia entre los dos repartos (la mitad de la suma de las diferencias).'
+  codigo:
+    lenguaje: text
+    fuente: (20 + 0 + [[1]]) / 2 = [[2]] %
+  huecos:
+    - id: '1'
+      respuestas:
+        - '20'
+    - id: '2'
+      respuestas:
+        - '20'
+  explicacion: Las facturas pasan de 0 a 20 %. La distancia es del 20 %, o 0,20 en una escala de 0 a 1.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R35-004
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El aviso de desviación de entradas salta, pero la tasa de fallo no cambia. ¿Qué se hace?
+  opciones:
+    - id: a
+      texto: Revertir la última versión del agente
+    - id: b
+      texto: Leer conversaciones del grupo que ha crecido
+    - id: c
+      texto: Declarar un incidente y apagar el agente
+    - id: d
+      texto: Subir el límite del aviso para que no salte
+  correctas:
+    - b
+  explicacion: Una desviación indica que algo es distinto, no que sea peor.
+  distractores:
+    a: No hay señal de que el agente falle ni de que la causa sea la versión.
+    c: No hay daño a los clientes.
+    d: 'Se perdería una señal correcta: el tráfico ha cambiado.'
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R35-005
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.2
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena la respuesta a un incidente causado por un agente.
+  opciones:
+    - id: a
+      texto: Parar el daño
+    - id: b
+      texto: Escribir el análisis sin culpables
+    - id: c
+      texto: Declararlo y nombrar a quien manda
+    - id: d
+      texto: Reparar lo hecho y avisar a los afectados
+    - id: e
+      texto: Conservar las trazas y medir el alcance
+  correctas:
+    - c
+    - a
+    - e
+    - d
+    - b
+  explicacion: Primero se detiene el daño; la causa se investiga con calma y con la evidencia guardada.
+  referencia: https://sre.google/sre-book/managing-incidents/
+- id: R35-006
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué significa «sin culpables» en un análisis?
+  opciones:
+    - id: a
+      texto: Que el documento no se comparte fuera del equipo
+    - id: b
+      texto: Que la causa se atribuye al modelo y no al equipo
+    - id: c
+      texto: Que las acciones no tienen una persona responsable
+    - id: d
+      texto: Que explica qué permitió el fallo, sin señalar a personas
+  correctas:
+    - d
+  explicacion: Si se busca a quién castigar, la gente deja de contar lo que ocurrió.
+  distractores:
+    a: Compartirlo es parte de su utilidad.
+    b: Culpar al modelo tampoco explica por qué el error llegó al cliente.
+    c: Cada acción lleva un responsable.
+  referencia: https://sre.google/sre-book/postmortem-culture/
+- id: R35-007
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cuál de estas acciones de un análisis es la mejor redactada?
+  opciones:
+    - id: a
+      texto: El equipo prestará más atención al revisar los cambios de instrucciones
+    - id: b
+      texto: Vigilar mejor las devoluciones en las próximas semanas
+    - id: c
+      texto: 'La herramienta rechaza devoluciones de más de 30 días; responsable: Lucía'
+    - id: d
+      texto: Mejorar las instrucciones para que el agente tenga en cuenta el plazo de devolución
+  correctas:
+    - c
+  explicacion: Una buena acción es concreta, comprobable, previene el fallo y tiene una persona responsable.
+  distractores:
+    a: Depende de la memoria de las personas y no se puede medir.
+    b: No define señal, límite ni responsable.
+    d: No dice qué cambia ni cómo se comprueba.
+  referencia: https://sre.google/workbook/postmortem-culture/
+- id: R35-008
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En la gestión de incidentes que describe Google, ¿quién modifica el sistema?
+  opciones:
+    - id: a
+      texto: Quien escribió la última versión desplegada
+    - id: b
+      texto: Solo el grupo de operaciones
+    - id: c
+      texto: La persona encargada de la comunicación
+    - id: d
+      texto: La primera persona que encuentra la causa
+  correctas:
+    - b
+  explicacion: Así quien está al mando sabe en todo momento qué se ha cambiado.
+  distractores:
+    a: Puede ayudar, pero no es un papel del incidente.
+    c: Informa, pero no toca el sistema.
+    d: Los cambios por libre son uno de los problemas que se quieren evitar.
+  referencia: https://sre.google/sre-book/managing-incidents/
+- id: R35-009
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué debe ocurrir al ejecutar el caso nuevo con la versión que tenía el fallo?
+  opciones:
+    - id: a
+      texto: Que dé un error de ejecución
+    - id: b
+      texto: Que tarde más que los demás casos
+    - id: c
+      texto: Que pase, para confirmar que el caso está bien escrito
+    - id: d
+      texto: Que falle
+  correctas:
+    - d
+  explicacion: Después de la corrección debe pasar. Esa diferencia demuestra que el caso sirve.
+  distractores:
+    a: Un error del programa no demuestra que se reproduzca el fallo.
+    b: La duración no tiene relación.
+    c: Si pasa, no reproduce el problema.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R35-010
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué hay que conservar al quitar los datos personales de un caso?
+  opciones:
+    - id: a
+      texto: La forma del mensaje que provoca el fallo
+    - id: b
+      texto: El correo del cliente, para poder avisarle
+    - id: c
+      texto: La respuesta que dio el agente, como resultado esperado
+    - id: d
+      texto: El número de pedido real, para poder consultarlo
+  correctas:
+    - a
+  explicacion: Si el fallo se debe a un código sin guion, el código inventado tampoco debe llevarlo.
+  distractores:
+    b: El caso se guarda durante años; el aviso se gestiona en el incidente.
+    c: Es la que estaba mal.
+    d: Se usa uno inventado con la misma forma.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R35-011
+  dominio: 3
+  tarea: '3.5'
+  objetivo: 3.5.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Hay 122 conversaciones con el mismo fallo. ¿Cuántas se añaden al conjunto?
+  opciones:
+    - id: a
+      texto: La mitad, y la otra mitad al conjunto reservado
+    - id: b
+      texto: Las 122, para dar al problema el peso que tiene en producción
+    - id: c
+      texto: Dos o tres variantes, más un caso contrario
+    - id: d
+      texto: Ninguna, porque el fallo ya está corregido
+  correctas:
+    - c
+  explicacion: El caso contrario evita soluciones que arreglan uno y rompen otro.
+  distractores:
+    a: Siguen siendo decenas de copias del mismo problema.
+    b: Dominarían la nota y ocultarían los demás problemas.
+    d: Sin un caso, nada avisará si vuelve.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents

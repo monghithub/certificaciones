@@ -1,0 +1,273 @@
+- id: R14-001
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.1
+  tipo: multiple_response
+  dificultad: baja
+  enunciado: ¿Qué tres elementos ocupan sitio en la ventana de contexto?
+  opciones:
+  - id: a
+    texto: Los registros internos de la aplicación
+  - id: b
+    texto: El historial de la conversación
+  - id: c
+    texto: Las definiciones de las herramientas
+  - id: d
+    texto: La respuesta que se va a generar
+  - id: e
+    texto: El código fuente de las herramientas
+  correctas:
+  - b
+  - c
+  - d
+  explicacion: Lo comparten todo lo que entra y lo que se genera. Por eso se reserva sitio para la respuesta.
+  distractores:
+    a: Se guardan aparte y no se envían al modelo.
+    e: Se queda en la aplicación; al modelo solo llega el contrato.
+  referencia: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- id: R14-002
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué observó el estudio «Lost in the Middle» sobre los contextos largos?
+  opciones:
+  - id: a
+    texto: Se aprovecha peor lo que está en medio
+  - id: b
+    texto: La posición de los datos no influye en el resultado
+  - id: c
+    texto: Se aprovecha peor lo que está al principio
+  - id: d
+    texto: Los contextos largos mejoran las respuestas
+  correctas:
+  - a
+  explicacion: Es un trabajo de 2023; la magnitud en un modelo actual hay que medirla. Sugiere no enterrar lo importante.
+  distractores:
+    b: 'Su conclusión es la contraria: la posición influye.'
+    c: El principio era una de las posiciones con mejor rendimiento.
+    d: El rendimiento podía empeorar de forma apreciable.
+  referencia: https://arxiv.org/abs/2307.03172
+- id: R14-003
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué partida del presupuesto de contexto crece durante la conversación?
+  opciones:
+  - id: a
+    texto: El margen
+  - id: b
+    texto: Las herramientas
+  - id: c
+    texto: El historial
+  - id: d
+    texto: Las instrucciones
+  correctas:
+  - c
+  explicacion: El historial y los datos consultados son las partidas variables y compiten por el espacio que dejan las fijas.
+  distractores:
+    a: Es una reserva fija para el error de cálculo.
+    b: Sus definiciones se conocen de antemano.
+    d: Son las mismas en todas las vueltas.
+  referencia: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- id: R14-004
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un dato ocupa mucho y solo hace falta en algunas conversaciones. ¿Cómo conviene darlo?
+  opciones:
+  - id: a
+    texto: Por adelantado, al principio de las instrucciones
+  - id: b
+    texto: Por adelantado, al final de cada mensaje del cliente
+  - id: c
+    texto: Repartido entre las descripciones de las herramientas
+  - id: d
+    texto: Bajo demanda, con una herramienta que lo filtre
+  correctas:
+  - d
+  explicacion: Anthropic llama «just in time» a cargar los datos cuando se necesitan. A cambio, explorar es más lento.
+  distractores:
+    a: Se pagaría en todas las conversaciones, también en las que no se usa.
+    b: Se repetiría en cada turno y crecería con la conversación.
+    c: Las descripciones explican cómo usarlas; no son un almacén.
+  referencia: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- id: R14-005
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.2
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada técnica con lo que suele perder.
+  prompts:
+  - id: '1'
+    texto: Recorte
+  - id: '2'
+    texto: Resumen
+  - id: '3'
+    texto: Notas con campos fijos
+  opciones:
+  - id: a
+    texto: El principio de la conversación
+  - id: b
+    texto: Detalles que parecían menores
+  - id: c
+    texto: Lo que nadie previó anotar
+  - id: d
+    texto: Las instrucciones del agente
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Se elige por el dato que se pierde, no por los tokens que se ahorran.
+  distractores:
+    d: Son una partida aparte y no se reducen con el historial.
+  referencia: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- id: R14-006
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cuándo es adecuado vaciar los resultados antiguos de las herramientas?
+  opciones:
+  - id: a
+    texto: Cuando la conversación acaba de empezar
+  - id: b
+    texto: Cuando se pueden volver a consultar si hacen falta
+  - id: c
+    texto: Cuando el modelo todavía no los ha leído
+  - id: d
+    texto: Cuando contienen la única copia de un dato
+  correctas:
+  - b
+  explicacion: 'Anthropic la considera una de las formas más seguras y ligeras de compactar: la conversación queda intacta.'
+  distractores:
+    a: Al principio apenas hay nada que liberar.
+    c: Se eliminaría información que aún no se ha usado.
+    d: En ese caso se perdería; antes hay que guardarlo.
+  referencia: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- id: R14-007
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El agente ya ha creado la devolución DEV-001. ¿Dónde debe constar para no repetirla?
+  opciones:
+  - id: a
+    texto: En el estado de la aplicación
+  - id: b
+    texto: En el último mensaje del cliente
+  - id: c
+    texto: En el resumen que escribe el modelo
+  - id: d
+    texto: En la descripción de la herramienta
+  correctas:
+  - a
+  explicacion: Las acciones realizadas no se confían a un texto que puede perder detalles. El código las lee en cada vuelta.
+  distractores:
+    b: El cliente no tiene por qué mencionarlo.
+    c: El resumen puede omitirlo, y entonces la crearía otra vez.
+    d: La descripción es común a todas las conversaciones.
+  referencia: https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents
+- id: R14-008
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.2
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena los pasos para reducir un historial que se acerca a su límite, de lo que menos pierde a lo que más.
+  opciones:
+  - id: a
+    texto: Pasar los datos importantes a notas
+  - id: b
+    texto: Vaciar resultados de herramientas ya usados
+  - id: c
+    texto: Recortar los turnos antiguos
+  correctas:
+  - b
+  - a
+  - c
+  explicacion: Vaciar conserva la conversación; recortar solo es seguro cuando lo útil ya está recogido en otro sitio.
+  referencia: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- id: R14-009
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cuál de estos datos merece guardarse en la memoria entre sesiones?
+  opciones:
+  - id: a
+    texto: «Mi tarjeta acaba en 1111 y caduca en mayo»
+  - id: b
+    texto: «Hoy hace un día estupendo»
+  - id: c
+    texto: «Tu pedido está en camino»
+  - id: d
+    texto: «Solo puedo recibir paquetes por la tarde»
+  correctas:
+  - d
+  explicacion: Es una preferencia estable, útil en el futuro y que no está en otro sistema.
+  distractores:
+    a: Los datos de pago no se guardan en la memoria del agente.
+    b: No cambiará ninguna respuesta futura.
+    c: El estado cambia y ya está en la tienda; se consulta.
+  referencia: https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/
+- id: R14-010
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué es más grave una instrucción maliciosa en la memoria que en un mensaje?
+  opciones:
+  - id: a
+    texto: El modelo no puede leer la memoria
+  - id: b
+    texto: Se ejecuta sin pasar por el modelo
+  - id: c
+    texto: Actúa también en las sesiones siguientes
+  - id: d
+    texto: Ocupa más tokens que en un mensaje
+  correctas:
+  - c
+  explicacion: La memoria persiste. Por eso no se guarda sin revisión nada que venga de un texto de origen no fiable.
+  distractores:
+    a: 'La lee: se incluye en el contexto de cada sesión.'
+    b: Llega al modelo como cualquier otro texto del contexto.
+    d: El tamaño es el mismo; lo que cambia es cuánto dura.
+  referencia: https://arxiv.org/abs/2407.12784
+- id: R14-011
+  dominio: 1
+  tarea: '1.4'
+  objetivo: 1.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Ana dice que ahora prefiere las mañanas, pero la memoria conserva «tardes». ¿Qué debe hacer la memoria?
+  opciones:
+  - id: a
+    texto: Conservar la primera, por ser la más antigua
+  - id: b
+    texto: Sustituir el valor de ese dato por el nuevo
+  - id: c
+    texto: Borrar el resto de recuerdos de la clienta
+  - id: d
+    texto: Guardar las dos frases y que el modelo elija
+  correctas:
+  - b
+  explicacion: Con una clave por dato, como «horario», escribir el nuevo valor reemplaza al anterior. Dos datos que se contradicen dejan la respuesta al azar del modelo.
+  distractores:
+    a: 'La antigüedad no la hace más cierta: ha cambiado.'
+    c: Se perderían datos que siguen siendo válidos.
+    d: Quedarían dos preferencias contradictorias.
+  referencia: https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/

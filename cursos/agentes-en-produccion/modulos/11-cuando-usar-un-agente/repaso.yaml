@@ -1,0 +1,292 @@
+- id: R11-001
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué distingue a un agente de un flujo de trabajo?
+  opciones:
+  - id: a
+    texto: Utiliza un modelo de mayor tamaño
+  - id: b
+    texto: Responde con una sola llamada al modelo
+  - id: c
+    texto: El modelo decide el siguiente paso
+  - id: d
+    texto: Dispone de herramientas y el flujo no
+  correctas:
+  - c
+  explicacion: 'En un flujo, el camino está escrito en el código; en un agente, lo dirige el modelo. Pista: pregunta siempre
+    quién decide qué se hace a continuación.'
+  distractores:
+    a: El tamaño del modelo no cambia quién decide; los dos pueden usar el mismo.
+    b: Eso describe una llamada única, no un agente.
+    d: Un flujo también puede usar herramientas, llamadas desde el código.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R11-002
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.1
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada forma de usar un modelo con quién decide los pasos.
+  prompts:
+  - id: '1'
+    texto: Llamada única
+  - id: '2'
+    texto: Flujo de trabajo
+  - id: '3'
+    texto: Agente
+  opciones:
+  - id: a
+    texto: El modelo, en cada vuelta
+  - id: b
+    texto: No hay pasos que decidir
+  - id: c
+    texto: El cliente, al escribir su consulta
+  - id: d
+    texto: El código, de antemano
+  correctas:
+  - - '1'
+    - b
+  - - '2'
+    - d
+  - - '3'
+    - a
+  explicacion: La diferencia no está en el modelo ni en las herramientas, sino en quién elige el paso siguiente.
+  distractores:
+    c: El cliente hace la petición, pero no dirige los pasos del sistema.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R11-003
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un programa consulta siempre el pedido, lee la política y pide al modelo que redacte. ¿Qué es?
+  opciones:
+  - id: a
+    texto: Un sistema con varios agentes
+  - id: b
+    texto: Una llamada única con contexto
+  - id: c
+    texto: Un agente con tres herramientas
+  - id: d
+    texto: Un flujo de trabajo
+  correctas:
+  - d
+  explicacion: El orden es fijo y lo pone el código. Que el modelo participe en un paso no lo convierte en agente.
+  distractores:
+    a: 'No hay ningún agente: el camino es fijo.'
+    b: Hay varios pasos encadenados por el código, no uno solo.
+    c: El modelo no elige ningún paso, así que no es un agente.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R11-004
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: En una llamada única, ¿de qué información dispone el modelo para responder sobre un pedido?
+  opciones:
+  - id: a
+    texto: De la que el código haya incluido al hacer la llamada
+  - id: b
+    texto: De la que guardó en llamadas anteriores
+  - id: c
+    texto: De la que consulte con sus herramientas
+  - id: d
+    texto: De la que haya en la base de datos de la tienda
+  correctas:
+  - a
+  explicacion: El modelo solo ve el contexto que se le envía. Si falta el pedido, no puede ir a buscarlo.
+  distractores:
+    b: El modelo no conserva nada entre llamadas por sí mismo.
+    c: 'Eso requiere más vueltas: sería un flujo o un agente.'
+    d: El modelo no tiene acceso a la base de datos; alguien debe leerla.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R11-005
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Cada decisión de un agente acierta el 97 % de las veces, con fallos independientes. ¿Qué acierto tendrá una tarea
+    de 10 decisiones seguidas?
+  opciones:
+  - id: a
+    texto: Alrededor del 87 %
+  - id: b
+    texto: Alrededor del 74 %
+  - id: c
+    texto: Alrededor del 30 %
+  - id: d
+    texto: Alrededor del 97 %
+  correctas:
+  - b
+  explicacion: 0,97 elevado a 10 es 0,737. Los errores se acumulan al encadenar decisiones, así que acortar el camino mejora
+    el acierto.
+  distractores:
+    a: Sale de restar un punto por cada decisión; las probabilidades se multiplican.
+    c: Ese es el orden de la probabilidad de fallar, no de acertar.
+    d: Es el acierto de una sola decisión, no el de las diez.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R11-006
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué el consumo de tokens de entrada de un agente crece más deprisa que su número de pasos?
+  opciones:
+  - id: a
+    texto: Las instrucciones se alargan en cada vuelta
+  - id: b
+    texto: Cada vuelta usa un modelo de mayor tamaño
+  - id: c
+    texto: Cada vuelta reenvía todo lo ocurrido hasta entonces
+  - id: d
+    texto: Las herramientas cobran por cada argumento
+  correctas:
+  - c
+  explicacion: El modelo no recuerda la llamada anterior, así que se le envía todo otra vez. Por eso cuatro llamadas cuestan
+    más que cuatro veces la primera.
+  distractores:
+    a: Las instrucciones no cambian; lo que crece es lo ocurrido después.
+    b: El modelo no cambia solo al avanzar la conversación.
+    d: El consumo de tokens viene del texto que se envía y se genera.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R11-007
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.2
+  tipo: multiple_response
+  dificultad: baja
+  enunciado: ¿Qué costes suele añadir un agente frente a una solución más sencilla? Elige tres.
+  opciones:
+  - id: a
+    texto: Más tokens por consulta
+  - id: b
+    texto: Menos necesidad de evaluar el sistema
+  - id: c
+    texto: Menos capacidad para casos imprevistos
+  - id: d
+    texto: Más tiempo de espera
+  - id: e
+    texto: Más posibilidades de encadenar errores
+  correctas:
+  - a
+  - d
+  - e
+  explicacion: Un agente cambia coste, latencia y riesgo por capacidad. Solo compensa si esa capacidad hace falta.
+  distractores:
+    b: Un camino variable exige evaluar más, no menos.
+    c: 'Es al revés: esa capacidad es lo que se gana.'
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R11-008
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cuándo se fija el umbral de un criterio de éxito?
+  opciones:
+  - id: a
+    texto: Después de ver los primeros resultados
+  - id: b
+    texto: Antes de hacer la primera medición con casos reales
+  - id: c
+    texto: Cuando los clientes empiezan a quejarse
+  - id: d
+    texto: Cuando el agente lleva un mes en producción
+  correctas:
+  - b
+  explicacion: Fijarlo antes obliga a concretar qué significa acertar. Si hay que cambiarlo después, se deja constancia del
+    motivo.
+  distractores:
+    a: Entonces se tiende a aceptar lo que ya hay, y el criterio no decide nada.
+    c: Las quejas son una señal útil, pero no un umbral previo.
+    d: 'Es tarde: la decisión de publicarlo ya se ha tomado sin criterio.'
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R11-009
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.3
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada petición con la zona del alcance de Nara.
+  prompts:
+  - id: '1'
+    texto: Estado de un pedido propio
+  - id: '2'
+    texto: Devolución de 310 €
+  - id: '3'
+    texto: Datos del pedido de otra persona
+  opciones:
+  - id: a
+    texto: Responde sin consultar nada
+  - id: b
+    texto: Prepara y traspasa
+  - id: c
+    texto: Rechaza
+  - id: d
+    texto: Resuelve sola
+  correctas:
+  - - '1'
+    - d
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: Con tres zonas se decide qué pasa en la frontera, que es donde aparecen los problemas. OWASP recomienda que una persona apruebe las acciones de gran impacto y que cada acceso se haga con los permisos del usuario.
+  distractores:
+    a: No es una zona del alcance, sino una forma de fallar.
+  referencia: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
+- id: R11-010
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cuál de estos criterios se puede comprobar?
+  opciones:
+  - id: a
+    texto: El 95 % de las respuestas llega en menos de 6 s
+  - id: b
+    texto: El agente entiende bien lo que pide cada cliente
+  - id: c
+    texto: Las respuestas resultan agradables y naturales
+  - id: d
+    texto: La atención mejora respecto al sistema anterior
+  correctas:
+  - a
+  explicacion: Un criterio comprobable dice qué se mide, sobre qué casos, con qué umbral y cómo se comprueba.
+  distractores:
+    b: Falta sobre qué casos y cómo se decide que ha entendido.
+    c: No dice qué se mide ni con qué umbral.
+    d: No indica la medida, los casos ni cuánta mejora hace falta.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R11-011
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Nara no debe cambiar direcciones de entrega. ¿Cuál es el límite más firme?
+  opciones:
+  - id: a
+    texto: Pedirle que confirme antes de hacerlo
+  - id: b
+    texto: Bajar la temperatura del modelo
+  - id: c
+    texto: Prohibírselo en las instrucciones
+  - id: d
+    texto: No darle una herramienta que lo haga
+  correctas:
+  - d
+  explicacion: Lo que no existe no se puede usar mal. OWASP recomienda reducir al mínimo las extensiones y sus funciones.
+  distractores:
+    a: Sigue pudiendo hacerlo, y la tarea está fuera de su alcance.
+    b: Reduce la variación de las respuestas, no las capacidades.
+    c: Es una petición al modelo, que puede incumplirla.
+  referencia: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/

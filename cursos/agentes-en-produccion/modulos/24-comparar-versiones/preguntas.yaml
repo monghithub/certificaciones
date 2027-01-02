@@ -1,0 +1,223 @@
+- id: D2-061
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un agente tramita devoluciones sin que nadie revise el resultado. Dirección pide una cifra que refleje si es
+    fiable para cuatro clientes que hacen la misma petición. El informe actual dice «pass@4 = 99 %». ¿Qué debe cambiar?
+  opciones:
+    - id: a
+      texto: Mantener pass@4 y añadir el número de casos evaluados
+    - id: b
+      texto: Informar solo de la tasa de los casos más fáciles
+    - id: c
+      texto: Informar de pass^4, porque las cuatro peticiones deben salir bien
+    - id: d
+      texto: Informar de pass@8, que da todavía más margen al agente
+  correctas:
+    - c
+  explicacion: pass@4 dice que al menos una de las cuatro sale bien. Aquí hacen falta las cuatro, y esa
+    probabilidad puede ser mucho menor.
+  distractores:
+    a: El denominador ayuda, pero la métrica responde a otra pregunta.
+    b: Selecciona lo favorable y no describe al agente.
+    d: Crece al aumentar k y se aleja aún más de la pregunta.
+  referencia: https://arxiv.org/abs/2406.12045
+- id: D2-062
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Dos agentes tienen una tasa del 50 % por intento. El primero acierta la mitad de los casos en cada intento
+    y falla la otra mitad. El segundo acierta cada caso la mitad de las veces. Solo hay presupuesto para arreglar uno en
+    una semana. ¿Qué indica pass^4?
+  opciones:
+    - id: a
+      texto: El primero tiene un 50 % y un problema localizado en ciertos casos; el segundo, un 6 %
+    - id: b
+      texto: Los dos tienen un 50 %, porque pass^k coincide con la tasa media por intento
+    - id: c
+      texto: Los dos tienen un 6 %, porque pass^4 se obtiene elevando a cuatro la tasa global
+    - id: d
+      texto: El primero tiene un 6 % y el segundo un 50 %, porque el segundo falla de forma repartida
+  correctas:
+    - a
+  explicacion: Se calcula por caso y se promedia. En el primero, la mitad de los casos aporta 1 y la otra mitad, 0. En el
+    segundo, cada uno aporta 0,5⁴.
+  distractores:
+    b: Coinciden solo con k = 1.
+    c: Ese atajo solo vale si todos los casos tienen la misma dificultad.
+    d: 'Está al revés: el segundo casi nunca acierta cuatro veces seguidas.'
+  referencia: https://arxiv.org/abs/2406.12045
+- id: D2-063
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: 'Un informe dice: «El agente acierta el 100 %», con 20 casos independientes y un intento por caso. Hay que
+    presentar el dato con su incertidumbre, sin ejecutar nada más. ¿Qué es correcto?'
+  opciones:
+    - id: a
+      texto: «100 %, con un margen de error de ±0 puntos»
+    - id: b
+      texto: «95 %, que es la tasa después de aplicar la confianza»
+    - id: c
+      texto: «100 %, con un 95 % de confianza en cada respuesta»
+    - id: d
+      texto: «20 de 20; intervalo de Wilson del 95 %, de 84 % a 100 %»
+  correctas:
+    - d
+  explicacion: Con veinte casos, una tasa verdadera del 85 % es compatible con no ver ningún fallo. Wilson lo refleja.
+  distractores:
+    a: Es lo que da la fórmula clásica, que falla con tasas extremas.
+    b: El nivel de confianza no se resta ni sustituye a la tasa.
+    c: Confunde el nivel de confianza con la probabilidad de acertar.
+  referencia: https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
+- id: D2-064
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo evalúa 60 casos con 8 intentos y publica un intervalo de Wilson con n = 480. Cada mes, la tasa nueva
+    se sale del intervalo anterior sin que nadie cambie el agente, y los casos se renuevan cada mes. ¿Cuál es la corrección
+    adecuada?
+  opciones:
+    - id: a
+      texto: Calcular el intervalo con las medias de los 60 casos
+    - id: b
+      texto: Cambiar Wilson por la fórmula clásica con n = 480
+    - id: c
+      texto: Usar un nivel de confianza del 80 % en lugar del 95 %
+    - id: d
+      texto: Subir a 16 intentos por caso para que n sea 960
+  correctas:
+    - a
+  explicacion: La variación entre casos domina y solo hay 60. En la simulación de la práctica, el método incorrecto acierta
+    un 66 % de las veces en lugar del 95 %.
+  distractores:
+    b: Mantiene el error de contar intentos como casos.
+    c: Lo hace más estrecho todavía y no corrige la dependencia.
+    d: Estrecha aún más un intervalo que ya era demasiado estrecho.
+  referencia: https://arxiv.org/abs/2411.00640
+- id: D2-065
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.3
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: Con los mismos 50 casos, la versión B gana en 10 y la A en 2; en el resto coinciden. Los intervalos separados
+    de A y B se solapan y un compañero concluye que no hay diferencia. ¿Qué DOS respuestas son correctas?
+  opciones:
+    - id: a
+      texto: El solapamiento demuestra que las dos versiones tienen la misma tasa
+    - id: b
+      texto: Hay que incluir en la prueba los 38 casos en los que las dos coinciden
+    - id: c
+      texto: McNemar exacta da un valor p de 0,039, por debajo del límite de 0,05
+    - id: d
+      texto: El valor p de 0,039 es la probabilidad de que las versiones sean iguales
+    - id: e
+      texto: Hay que analizar los casos discrepantes, porque los casos son los mismos
+  correctas:
+    - c
+    - e
+  explicacion: La comparación pareada aprovecha que cada caso lo han hecho las dos. Con 12 discrepancias y un reparto de
+    10 a 2, 2 × 79 / 4096 = 0,039.
+  distractores:
+    a: Dos intervalos solapados no demuestran igualdad, y menos con datos pareados.
+    b: Esos casos no dicen cuál es mejor; la prueba no los usa.
+    d: Es la probabilidad de un reparto así de extremo si fueran iguales.
+  referencia: https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/mcnemar.htm
+- id: D2-066
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo prueba 20 variantes de las instrucciones contra la actual, cada una con una prueba al 5 %. Una sale
+    ganadora con p = 0,04 y quiere desplegarla. ¿Qué procede, con el MENOR riesgo de engañarse?
+  opciones:
+    - id: a
+      texto: Desplegarla, porque 0,04 queda por debajo del límite que se había fijado
+    - id: b
+      texto: Confirmarla con casos reservados que no se hayan usado en la selección
+    - id: c
+      texto: Probar otras 20 variantes y quedarse con la que tenga el valor p menor
+    - id: d
+      texto: Repetir la misma prueba sobre los mismos casos hasta que baje de 0,01
+  correctas:
+    - b
+  explicacion: Aunque las 20 variantes fueran iguales que la actual, con comparaciones independientes alguna daría p < 0,05
+    un 64 % de las veces (1 − 0,95²⁰). Una muestra nueva separa la mejora real de la afortunada.
+  distractores:
+    a: Ese límite vale para una sola comparación; con 20 es fácil que alguna lo cruce por azar.
+    c: Aumenta las oportunidades del azar.
+    d: Son los mismos casos que la hicieron ganar y se para cuando conviene.
+  referencia: https://www.itl.nist.gov/div898/handbook/prc/section1/prc13.htm
+- id: D2-067
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.3
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: 'Una versión más barata parece igual de buena: con 20 casos, p = 0,39. El equipo quiere sustituir la actual
+    y necesita afirmar que no empeora. ¿Qué DOS pasos son necesarios?'
+  opciones:
+    - id: a
+      texto: Repetir los mismos 20 casos muchas veces para reducir el valor p
+    - id: b
+      texto: Comparar las dos tasas medias y elegir la más alta de las dos
+    - id: c
+      texto: Evaluar más casos, en número fijado antes, y ver si el intervalo de la diferencia respeta el margen
+    - id: d
+      texto: Fijar de antemano cuánto empeoramiento se tolera
+    - id: e
+      texto: Dar por demostrada la igualdad, porque p es mucho mayor que 0,05
+  correctas:
+    - c
+    - d
+  explicacion: No detectar una diferencia no demuestra igualdad. Para afirmar «no es peor» hay que acotar la diferencia
+    con un margen y un número de casos decididos antes de medir; ampliar hasta que salga bien da ventaja al azar.
+  distractores:
+    a: Afina esos 20, pero no representa a los demás.
+    b: Ignora la incertidumbre, que con 20 casos es enorme.
+    e: 'Un p alto con 20 casos dice poco: apenas hay potencia.'
+  referencia: https://arxiv.org/abs/2411.00640
+- id: D2-068
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.3
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada situación con el análisis adecuado.
+  prompts:
+    - id: '1'
+      texto: Mismos casos, un intento de sí o no por versión
+    - id: '2'
+      texto: Mismos casos, ocho intentos por versión
+    - id: '3'
+      texto: Cada versión atendió a clientes distintos
+  opciones:
+    - id: a
+      texto: Comparar si se solapan los intervalos
+    - id: b
+      texto: Comparación de dos muestras independientes
+    - id: c
+      texto: McNemar exacta
+    - id: d
+      texto: Remuestreo de las diferencias por caso
+  correctas:
+    - - '1'
+      - c
+    - - '2'
+      - d
+    - - '3'
+      - b
+  explicacion: 'El diseño decide el método: hay que saber si los casos son los mismos y cuántos resultados aporta cada uno.'
+  distractores:
+    a: No aprovecha los datos pareados y puede ocultar diferencias reales.
+  referencia: https://arxiv.org/abs/2411.00640

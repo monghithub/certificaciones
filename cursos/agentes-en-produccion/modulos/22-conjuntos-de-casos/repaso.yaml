@@ -1,0 +1,273 @@
+- id: R22-001
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿De qué tres orígenes salen los casos de evaluación de un agente?
+  opciones:
+    - id: a
+      texto: De pruebas unitarias, de integración y de extremo a extremo
+    - id: b
+      texto: De la documentación del modelo, de su ficha y de sus precios
+    - id: c
+      texto: De encuestas de satisfacción, de ventas y de inventario
+    - id: d
+      texto: De fallos reales, de requisitos y de situaciones límite
+  correctas:
+    - d
+  explicacion: Los fallos reales muestran lo que ocurre; los requisitos, lo que debe ocurrir; y los límites, dónde se confunde
+    una regla.
+  distractores:
+    a: Son tipos de prueba de software, no orígenes de casos.
+    b: Describen el modelo, no lo que debe hacer tu agente.
+    c: Son datos del negocio; no describen tareas con criterio de éxito.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R22-002
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Para qué sirve la solución de referencia de un caso?
+  opciones:
+    - id: a
+      texto: Para incluirla en las instrucciones como ejemplo de lo que se espera del agente
+    - id: b
+      texto: Para exigir que la respuesta del agente coincida con ella palabra por palabra
+    - id: c
+      texto: Para calcular el coste mínimo que puede tener una tarea de esa misma categoría
+    - id: d
+      texto: Para demostrar que el caso se puede superar y que los evaluadores están bien
+  correctas:
+    - d
+  explicacion: Es un resultado correcto que pasa todos los evaluadores. Si ni siquiera ella pasa, el fallo está en el caso.
+  distractores:
+    a: Eso filtraría el caso y lo invalidaría para medir.
+    b: Hay muchas respuestas válidas; se comprueba el criterio, no el texto.
+    c: No es su función; una referencia puede no ser la más barata.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R22-003
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un caso da 0 % de aciertos en muchos intentos con un modelo avanzado. ¿Qué conviene sospechar primero?
+  opciones:
+    - id: a
+      texto: Que hacen falta más intentos para ver algún acierto
+    - id: b
+      texto: Que el modelo no tiene capacidad para esa tarea
+    - id: c
+      texto: Que la temperatura del modelo es demasiado baja
+    - id: d
+      texto: Que el caso o su evaluador están mal planteados
+  correctas:
+    - d
+  explicacion: Antes de cambiar el agente se lee una trayectoria y se comprueba que la solución de referencia pasa.
+  distractores:
+    a: Cero en muchos intentos ya es una señal clara.
+    b: Es posible, pero Anthropic indica que lo más frecuente es un caso roto.
+    c: Afecta a la variación, no explica un 0 % constante.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R22-004
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué hay que incluir casos en los que el agente no debe actuar?
+  opciones:
+    - id: a
+      texto: Porque permiten evaluar sin comprobar el estado final de la tienda
+    - id: b
+      texto: Porque los casos de rechazo son los más frecuentes en la mayoría de las tiendas
+    - id: c
+      texto: Porque, sin ellos, un agente que actúa en todo momento obtiene la nota máxima
+    - id: d
+      texto: Porque cuestan menos tokens y permiten ampliar el conjunto sin gastar más
+  correctas:
+    - c
+  explicacion: Una evaluación de un solo lado produce una optimización de un solo lado. Si todo termina en devolución, devolverlo
+    todo parece perfecto.
+  distractores:
+    a: 'También ahí se comprueba el estado: que no haya cambiado nada.'
+    b: Suelen ser pocos; se incluyen por su importancia.
+    d: El ahorro no es el motivo, y rechazar también requiere consultar.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R22-005
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué caracteriza a los casos reservados?
+  opciones:
+    - id: a
+      texto: No se leen ni se usan para ajustar el agente
+    - id: b
+      texto: Contienen los fallos más recientes de producción
+    - id: c
+      texto: Se ejecutan en cada cambio, antes que los demás
+    - id: d
+      texto: Son los más difíciles de todo el conjunto
+  correctas:
+    - a
+  explicacion: Sirven para estimar cómo se comporta el agente con peticiones que nadie ha visto al mejorarlo. Si se leen,
+    pasan a ser casos de desarrollo.
+  distractores:
+    b: Esos fallos suelen ir a desarrollo, para poder leerlos.
+    c: Se usan pocas veces; en cada cambio se usan los de desarrollo.
+    d: Deben parecerse al resto; no se eligen por dificultad.
+  referencia: https://arxiv.org/abs/2311.04850
+- id: R22-006
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué ventaja tiene repartir los casos por la huella de su familia?
+  opciones:
+    - id: a
+      texto: Las categorías quedan con la misma cantidad de casos
+    - id: b
+      texto: Añadir casos no cambia de lado los que ya estaban
+    - id: c
+      texto: Los casos difíciles se concentran en la parte reservada
+    - id: d
+      texto: Se detectan las reformulaciones de un mismo problema
+  correctas:
+    - b
+  explicacion: Cada familia se decide por su cuenta. Al barajar y cortar, en cambio, un caso nuevo puede mover a los anteriores.
+  distractores:
+    a: La proporción es aproximada; hay que contarla y completar.
+    c: La huella no sabe nada de la dificultad.
+    d: La huella no lee el contenido; la familia la asigna una persona.
+  referencia: https://docs.python.org/3/library/hashlib.html
+- id: R22-007
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué no sirve la función hash() de Python para un reparto estable de textos?
+  opciones:
+    - id: a
+      texto: Porque asigna el mismo valor a textos parecidos
+    - id: b
+      texto: Porque su valor para un texto cambia de un proceso a otro
+    - id: c
+      texto: Porque es más lenta que SHA-256 con textos cortos
+    - id: d
+      texto: Porque solo acepta números enteros y tuplas
+  correctas:
+    - b
+  explicacion: Python añade un valor aleatorio a los hashes de textos en cada proceso. hashlib da el mismo resultado en
+    cada ejecución y en cada máquina.
+  distractores:
+    a: No busca parecidos; textos distintos dan valores sin relación.
+    c: La velocidad no es el problema aquí.
+    d: Acepta textos; el problema es que el valor no se mantiene.
+  referencia: https://docs.python.org/3/reference/datamodel.html#object.__hash__
+- id: R22-008
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.2
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la función para que el reparto sea el mismo en cada ejecución y las variantes de un caso vayan juntas.
+  codigo:
+    lenguaje: python
+    fuente: |
+      import hashlib
+
+      def lado(caso):
+          digest = hashlib.[[1]](caso.[[2]].encode()).digest()
+          numero = int.from_bytes(digest[:8]) / 2**64
+          return "reserva" if numero < 0.3 else "desarrollo"
+  huecos:
+    - id: '1'
+      respuestas:
+        - sha256
+    - id: '2'
+      respuestas:
+        - familia
+  explicacion: SHA-256 da siempre la misma huella para el mismo texto, y usar la familia en lugar del identificador mantiene
+    juntas las variantes.
+  referencia: https://docs.python.org/3/library/hashlib.html
+- id: R22-009
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué dos cosas deben coincidir para poder comparar dos tasas de acierto?
+  opciones:
+    - id: a
+      texto: La fecha y la máquina
+    - id: b
+      texto: Los casos y los evaluadores
+    - id: c
+      texto: El coste y la latencia
+    - id: d
+      texto: El modelo y las instrucciones
+  correctas:
+    - b
+  explicacion: Si cambian los casos o la forma de calificar, la diferencia puede deberse a eso. Por eso se guarda la huella
+    del conjunto con cada resultado.
+  distractores:
+    a: Ayudan a explicar un resultado, pero no son lo esencial.
+    c: Son otras métricas, no condiciones para comparar.
+    d: Son precisamente lo que puede cambiar entre versiones.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R22-010
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué es la contaminación de casos?
+  opciones:
+    - id: a
+      texto: Que el resultado esperado de un caso haya quedado anticuado
+    - id: b
+      texto: Que el conjunto mezcle casos de categorías diferentes
+    - id: c
+      texto: Que el agente reciba los casos, o variantes suyas, al construirse
+    - id: d
+      texto: Que dos evaluadores den veredictos opuestos del mismo caso
+  correctas:
+    - c
+  explicacion: Ocurre al copiar un caso como ejemplo en las instrucciones o al indexarlo en la base de conocimiento. La
+    tasa sube sin que el agente mejore.
+  distractores:
+    a: Eso es un caso obsoleto, otro problema.
+    b: Eso es normal y deseable; se informa por categorías.
+    d: Eso es un desacuerdo entre evaluadores.
+  referencia: https://arxiv.org/abs/2311.04850
+- id: R22-011
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cuándo es legítimo cambiar el resultado esperado de un caso?
+  opciones:
+    - id: a
+      texto: Cuando hay una razón externa al agente, como una política nueva
+    - id: b
+      texto: Cuando el cambio va junto con el del agente y los revisa la misma persona
+    - id: c
+      texto: Cuando la versión nueva del agente responde otra cosa de forma constante
+    - id: d
+      texto: Cuando el caso lleva meses fallando y baja la tasa del equipo
+  correctas:
+    - a
+  explicacion: El caso representa lo que la tienda quiere, no lo que el agente hace. El cambio se revisa aparte y después
+    se vuelve a medir la línea de base.
+  distractores:
+    b: Mezclarlos impide saber cuál arregla a cuál.
+    c: Ser constante no es acertar; puede ser un fallo estable.
+    d: Un fallo antiguo sigue siendo un fallo si la regla no ha cambiado.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents

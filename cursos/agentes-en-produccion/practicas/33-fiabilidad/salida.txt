@@ -1,0 +1,18 @@
+1. Reintentos de 300 clientes
+   sin variación: pico de 300 peticiones en una décima de segundo
+   con variación: pico de 93 peticiones en una décima de segundo
+2. El modelo principal cae durante 90 s
+   solo reintentos: 46 llamadas al principal, 3 respuestas de la reserva, espera máxima 86 s
+   un solo intento: 40 llamadas al principal, 8 respuestas de la reserva, espera máxima 57 s
+   interruptor: 23 llamadas al principal, 21 respuestas de la reserva, espera máxima 24 s
+      53 s abierto
+      85 s semiabierto
+      95 s abierto
+      125 s semiabierto
+      126 s cerrado
+3. Muere después de crear la devolución, antes de guardar el punto de control, y se reanuda
+   abono sin clave: al reanudar ejecuta ['devolver', 'abonar']; devoluciones 1; abonado 45.00 €
+   abono con clave: al reanudar ejecuta ['devolver', 'abonar']; devoluciones 1; abonado 45.00 €
+4. Muere después de abonar, antes de guardar el punto de control, y se reanuda
+   abono sin clave: al reanudar ejecuta ['abonar']; devoluciones 1; abonado 90.00 €
+   abono con clave: al reanudar ejecuta ['abonar']; devoluciones 1; abonado 45.00 €

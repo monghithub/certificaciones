@@ -1,0 +1,219 @@
+- id: D1-041
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un agente confunde dos herramientas, `datos` y `get_info`. Una consulta pedidos y la otra, clientes. El equipo
+    quiere reducir las confusiones con el MENOR cambio. ¿Qué debe hacer?
+  opciones:
+  - id: a
+    texto: Unirlas en una con un parámetro `operacion` de tipo texto
+  - id: b
+    texto: Darles un nombre con verbo y objeto, y decir en cada una cuándo no usarla
+  - id: c
+    texto: Añadir ejemplos de cada consulta posible a las instrucciones
+  - id: d
+    texto: Cambiar a un modelo de mayor tamaño para toda la atención
+  correctas:
+  - b
+  explicacion: Con nombres como consultar_pedido y consultar_cliente, y una frase sobre cuándo no usarlas, la elección deja
+    de ser ambigua.
+  distractores:
+    a: Traslada la misma duda al parámetro, y además sin valores cerrados.
+    c: Se pagan en todas las vueltas y quedan lejos de la decisión.
+    d: Encarece cada llamada para compensar un contrato confuso.
+  referencia: https://www.anthropic.com/engineering/writing-tools-for-agents
+- id: D1-042
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.1
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: Una herramienta `gestionar_devolucion` consulta, crea y cancela según un parámetro `operacion`. Se quiere exigir
+    aprobación solo al crear. ¿Qué dos razones justifican separarla?
+  opciones:
+  - id: a
+    texto: Evita tener que validar los argumentos en el código
+  - id: b
+    texto: Permite dar permisos distintos a cada acción
+  - id: c
+    texto: Cada contrato puede describir mejor sus parámetros
+  - id: d
+    texto: Reduce a la mitad los tokens de las definiciones
+  - id: e
+    texto: Hace idempotentes las tres operaciones
+  correctas:
+  - b
+  - c
+  explicacion: Mezclar lecturas y escrituras impide tratarlas de forma distinta. OWASP recomienda limitar las funciones y
+    los permisos de cada extensión.
+  distractores:
+    a: La validación hace falta con una herramienta o con tres.
+    d: Tres definiciones suelen ocupar más que una.
+    e: La idempotencia depende de cómo se implementa la escritura.
+  referencia: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
+- id: D1-043
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El resultado de `buscar_pedidos` es `[]`. Nara responde «Nunca has comprado nada aquí», pero la búsqueda solo
+    cubre 90 días. ¿Qué cambio en la herramienta evita el error?
+  opciones:
+  - id: a
+    texto: Devolver `null` en lugar de una lista vacía
+  - id: b
+    texto: Devolver un error cuando la lista esté vacía
+  - id: c
+    texto: Indicar en el resultado el periodo buscado
+  - id: d
+    texto: Ampliar la búsqueda al conjunto de pedidos de la tienda
+  correctas:
+  - c
+  explicacion: Con «ningún pedido en los últimos 90 días», el agente sabe qué se ha comprobado y que puede ampliar el periodo.
+  distractores:
+    a: Es igual de ambiguo para el modelo.
+    b: La búsqueda ha funcionado; tratarla como fallo provoca reintentos inútiles.
+    d: Mezclaría datos de otros clientes y llenaría el contexto.
+  referencia: https://www.anthropic.com/engineering/writing-tools-for-agents
+- id: D1-044
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una devolución se rechaza por estar fuera de plazo con el mensaje «operación no válida». El agente lo intenta
+    cuatro veces con motivos distintos. ¿Qué mensaje corta los reintentos?
+  opciones:
+  - id: a
+    texto: Uno con la traza completa para que el modelo la analice
+  - id: b
+    texto: Uno que pida volver a intentarlo pasados unos minutos
+  - id: c
+    texto: Uno con el código interno del error y la hora exacta
+  - id: d
+    texto: Uno con el plazo incumplido y lo que se puede ofrecer en su lugar
+  correctas:
+  - d
+  explicacion: Si el agente sabe que han pasado 45 días de 30 y que puede ofrecer hablar con una persona, tiene una salida
+    mejor que insistir.
+  distractores:
+    a: Expone detalles internos y no dice qué hacer.
+    b: 'Provoca más reintentos: el plazo no va a cambiar.'
+    c: No explica que insistir es inútil.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/server/tools#error-handling
+- id: D1-045
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.2
+  tipo: multiple_response
+  dificultad: media
+  enunciado: El resultado de una consulta ocupa 1400 tokens y el agente solo usa cuatro campos. ¿Qué dos cambios reducen el
+    consumo sin perder lo necesario?
+  opciones:
+  - id: a
+    texto: Dividir el resultado en cuatro llamadas consecutivas
+  - id: b
+    texto: Pedir en las instrucciones que ignore lo que no usa
+  - id: c
+    texto: Calcular en el código la conclusión que ahora deduce el modelo
+  - id: d
+    texto: Traducir al inglés los nombres de los campos devueltos
+  - id: e
+    texto: Devolver esos cuatro campos, con unidades en el nombre
+  correctas:
+  - c
+  - e
+  explicacion: El ahorro se repite en cada vuelta posterior, porque el resultado queda en el historial.
+  distractores:
+    a: Añade vueltas, y en cada una se reenvía todo lo anterior.
+    b: Los tokens se envían igualmente en cada vuelta.
+    d: Los campos que sobran seguirían ahí.
+  referencia: https://www.anthropic.com/engineering/writing-tools-for-agents
+- id: D1-046
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Nara emite vales de compensación. La red pierde a veces la respuesta y el código reintenta, con lo que algunos
+    clientes reciben dos vales. Dos vales iguales pueden ser legítimos. ¿Qué solución evita los duplicados?
+  opciones:
+  - id: a
+    texto: Una clave de idempotencia por vale, guardada antes del primer intento
+  - id: b
+    texto: Una restricción que impida dos vales de igual importe al mismo cliente
+  - id: c
+    texto: Una instrucción que pida al modelo no repetir vales
+  - id: d
+    texto: Una espera mayor entre el primer intento y el segundo
+  correctas:
+  - a
+  explicacion: 'La clave identifica la intención: el reintento la repite y una emisión nueva lleva otra distinta.'
+  distractores:
+    b: Bloquearía también los vales legítimos.
+    c: El reintento lo hace el código, no el modelo.
+    d: Retrasa el duplicado, pero no lo evita.
+  referencia: https://github.com/ietf-wg-httpapi/idempotency/blob/main/draft-ietf-httpapi-idempotency-key-header.md
+- id: D1-047
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un servicio de vales recibe la clave `conv-88/vale-1`, ya usada con 10 €, ahora con 15 €. ¿Qué respuesta ayuda
+    MÁS a detectar el fallo de quien llama?
+  opciones:
+  - id: a
+    texto: Un error que avise de la clave repetida
+  - id: b
+    texto: El vale de 10 € ya emitido, sin más avisos
+  - id: c
+    texto: El vale de 10 € modificado para que valga 15 €
+  - id: d
+    texto: Un vale nuevo de 15 € con la misma clave guardada
+  correctas:
+  - a
+  explicacion: La misma clave con otros datos no es un reintento, sino un error. Devolver el resultado antiguo lo ocultaría.
+  distractores:
+    b: Quien llama creería que se ha emitido uno de 15 €.
+    c: Cambia un vale que el cliente ya puede haber usado.
+    d: 'Se pierde la protección: habría dos efectos con una clave.'
+  referencia: https://github.com/ietf-wg-httpapi/idempotency/blob/main/draft-ietf-httpapi-idempotency-key-header.md
+- id: D1-048
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.3
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada escritura con la protección que necesita frente a los reintentos.
+  prompts:
+  - id: '1'
+    texto: Fijar la dirección de entrega
+  - id: '2'
+    texto: Crear la única devolución de un pedido
+  - id: '3'
+    texto: Enviar un mensaje a un cliente
+  opciones:
+  - id: a
+    texto: Reintentar hasta recibir respuesta
+  - id: b
+    texto: Clave de idempotencia
+  - id: c
+    texto: Restricción de unicidad por pedido
+  - id: d
+    texto: 'Ninguna especial: repetirla da lo mismo'
+  correctas:
+  - - '1'
+    - d
+  - - '2'
+    - c
+  - - '3'
+    - b
+  explicacion: Primero se mira si la operación ya es idempotente o única por naturaleza; la clave se reserva para las que
+    pueden repetirse legítimamente.
+  distractores:
+    a: Sin otra protección, es la causa de los duplicados.
+  referencia: https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods

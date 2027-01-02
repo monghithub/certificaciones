@@ -1,0 +1,219 @@
+- id: D3-041
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: El proveedor del modelo se satura cinco minutos. El SDK reintenta 2 veces, el bucle de Nara repite la llamada
+    3 veces más y la cola relanza la ejecución otras 2. El proveedor tarda una hora en recuperarse y culpa al tráfico de
+    Tienda Alameda. ¿Qué cambio ataca la causa?
+  opciones:
+    - id: a
+      texto: Dejar los reintentos en una sola capa y limitarlos para todo el proceso
+    - id: b
+      texto: Añadir variación aleatoria a los reintentos de las tres capas
+    - id: c
+      texto: Doblar el tiempo límite de cada llamada para que al proveedor le dé tiempo a responder
+    - id: d
+      texto: Repartir las ejecuciones entre más servidores propios
+  correctas:
+    - a
+  explicacion: Los intentos de cada capa se multiplican. Un presupuesto de reintentos evita que una caída multiplique el
+    tráfico.
+  distractores:
+    b: Reparte el tráfico, pero no reduce su número.
+    c: Mantiene las 3 × 4 × 3 = 36 llamadas posibles y ocupa recursos más tiempo.
+    d: El proveedor recibe las mismas llamadas desde más sitios.
+  referencia: https://sre.google/sre-book/addressing-cascading-failures/
+- id: D3-042
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.1
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Una llamada a crear_devolucion agota su tiempo límite. La herramienta admite una clave de idempotencia. ¿Qué
+    DOS cosas hace bien el agente?
+  opciones:
+    - id: a
+      texto: Comprobar que queda plazo en la ejecución antes de repetir
+    - id: b
+      texto: Repetir la llamada con una clave nueva
+    - id: c
+      texto: Repetir la llamada con la misma clave que la primera vez
+    - id: d
+      texto: Pedir al modelo que escriba una clave para el reintento
+    - id: e
+      texto: Dar por hecho que la devolución no se creó
+  correctas:
+    - a
+    - c
+  explicacion: Con la misma clave, si la primera llamada llegó a hacerse, el servicio devuelve ese resultado.
+  distractores:
+    b: El servicio la vería como otra devolución.
+    d: El modelo puede escribir otra distinta cada vez.
+    e: El tiempo agotado no dice si la operación se hizo.
+  referencia: https://docs.temporal.io/activity-definition
+- id: D3-043
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El proveedor del modelo principal lleva diez minutos sin responder. Cada consulta espera 40 segundos de reintentos
+    antes de recibir la respuesta del modelo de reserva, que funciona bien. ¿Qué cambio reduce MÁS la espera?
+  opciones:
+    - id: a
+      texto: Una espera más corta entre reintentos, sin cambiar su número
+    - id: b
+      texto: Un interruptor que pase directamente a la reserva mientras dure la caída
+    - id: c
+      texto: Más reintentos, para aumentar la probabilidad de que alguno acierte
+    - id: d
+      texto: Un límite más bajo de ejecuciones simultáneas, para no cargar tanto al proveedor
+  correctas:
+    - b
+  explicacion: Los reintentos sirven para fallos breves. En una caída larga, lo rápido es no llamar.
+  distractores:
+    a: Ahorra unos segundos, pero cada intento sigue agotando su tiempo límite.
+    c: 'Alarga la espera: el servicio está caído, no tiene un fallo suelto.'
+    d: Protege la capacidad, pero cada consulta aceptada espera lo mismo.
+  referencia: https://github.com/resilience4j/resilience4j
+- id: D3-044
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Cae el sistema de pedidos y Nara no puede comprobar la fecha de entrega de una devolución. Negocio pide que
+    el servicio reducido sea útil SIN crear devoluciones indebidas. ¿Qué nivel de servicio encaja?
+  opciones:
+    - id: a
+      texto: Aprobar las devoluciones pequeñas y revisarlas más tarde, una a una
+    - id: b
+      texto: Responder con un error genérico hasta que vuelva el sistema
+    - id: c
+      texto: Preguntar al cliente la fecha de entrega y aceptarla
+    - id: d
+      texto: Tomar nota de la solicitud y avisar cuando se pueda comprobar
+  correctas:
+    - d
+  explicacion: El servicio reducido puede perder funciones, pero no comprobaciones.
+  distractores:
+    a: Relaja la comprobación y puede aprobar devoluciones fuera de plazo.
+    b: No crea devoluciones indebidas, pero tampoco es útil.
+    c: Un dato que aporta el interesado no sustituye a la comprobación.
+  referencia: https://sre.google/sre-book/addressing-cascading-failures/
+- id: D3-045
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.2
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: El modelo de reserva de Nara falló el mismo día que el principal, aunque llevaba un año configurado. ¿Qué DOS
+    causas son las MÁS probables según la lección?
+  opciones:
+    - id: a
+      texto: No se había usado ni ensayado desde que se configuró
+    - id: b
+      texto: Las instrucciones avisan al cliente del servicio reducido
+    - id: c
+      texto: Comparte cuenta y límite de peticiones con el principal
+    - id: d
+      texto: Su ventana de contexto es mayor que la del principal
+    - id: e
+      texto: Su interruptor era distinto del que usa el principal
+  correctas:
+    - a
+    - c
+  explicacion: Una reserva que comparte todo con el principal cae con él, y lo que no se ejercita suele fallar.
+  distractores:
+    b: Avisar es correcto y no afecta a la disponibilidad.
+    d: Una ventana mayor no provoca fallos.
+    e: 'Es lo recomendable: uno por dependencia.'
+  referencia: https://sre.google/sre-book/addressing-cascading-failures/
+- id: D3-046
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un flujo guarda un punto de control tras cada paso y crea la clave de idempotencia con un identificador aleatorio
+    justo antes de llamar a la pasarela, sin guardarla. Tras una caída, un cliente cobró dos veces. ¿Cuál es la corrección
+    MÁS directa?
+  opciones:
+    - id: a
+      texto: Usar un identificador aleatorio más largo para evitar choques
+    - id: b
+      texto: Guardar el punto de control antes de llamar a la pasarela
+    - id: c
+      texto: Formar la clave con el identificador del flujo y el nombre del paso
+    - id: d
+      texto: Dejar que el modelo decida si el abono ya se hizo
+  correctas:
+    - c
+  explicacion: La clave debe ser la misma en todos los intentos. También valdría crear la aleatoria una vez y guardarla
+    antes de llamar.
+  distractores:
+    a: 'El problema no son las colisiones: la clave cambia al repetir.'
+    b: Si cae entre medias, constaría un abono que no se hizo.
+    d: 'No tiene esa información: nadie la anotó.'
+  referencia: https://docs.temporal.io/activity-definition
+- id: D3-047
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Nara pausa una devolución a la espera de una aprobación que tarda hasta tres días. En ese tiempo se despliega
+    una versión que elimina una herramienta. Al reanudar, la ejecución falla. ¿Qué lo habría evitado?
+  opciones:
+    - id: a
+      texto: Guardar puntos de control con más frecuencia durante la espera
+    - id: b
+      texto: Anotar la versión en el punto de control y reanudar con ella
+    - id: c
+      texto: Reintentar la reanudación con espera exponencial y variación
+    - id: d
+      texto: Ampliar el tiempo límite de la ejecución a cuatro días
+  correctas:
+    - b
+  explicacion: La alternativa es convertir el estado a la versión nueva y probar esa conversión.
+  distractores:
+    a: El estado estaba bien guardado; no encaja con la versión nueva.
+    c: 'El error es permanente: la herramienta ya no existe.'
+    d: La ejecución no falla por tiempo, sino por la herramienta.
+  referencia: https://docs.temporal.io/worker-versioning
+- id: D3-048
+  dominio: 3
+  tarea: '3.3'
+  objetivo: 3.3.3
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada caso con la opción MÁS sencilla que lo resuelve.
+  prompts:
+    - id: '1'
+      texto: Responde sobre políticas en cinco segundos y no escribe nada
+    - id: '2'
+      texto: Tres pasos con una escritura, y ya hay una base de datos
+    - id: '3'
+      texto: Miles de flujos con esperas de días y temporizadores
+  opciones:
+    - id: a
+      texto: Más reintentos en cada llamada
+    - id: b
+      texto: Una tabla de pasos y clave de idempotencia
+    - id: c
+      texto: Una plataforma de ejecución duradera
+    - id: d
+      texto: Empezar de nuevo
+  correctas:
+    - - '1'
+      - d
+    - - '2'
+      - b
+    - - '3'
+      - c
+  explicacion: El mecanismo crece con la duración, el número de flujos y los efectos.
+  distractores:
+    a: No conservan nada cuando cae el proceso entero.
+  referencia: https://docs.temporal.io/workflow-execution

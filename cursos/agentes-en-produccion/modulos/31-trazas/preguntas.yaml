@@ -1,0 +1,230 @@
+- id: D3-001
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Nara responde bien, pero el coste medio por consulta ha subido un 30 % sin que cambie el número de consultas
+    ni salte ninguna alarma de error. El equipo quiere saber la causa con los datos que ya tiene. ¿Qué mira PRIMERO?
+  opciones:
+    - id: a
+      texto: El texto de las respuestas finales, para ver si se han vuelto más largas que antes
+    - id: b
+      texto: Los spans de herramienta con error y las vueltas que añadieron
+    - id: c
+      texto: El consumo de CPU y de memoria del contenedor donde se ejecuta el agente
+    - id: d
+      texto: La tasa de respuestas HTTP 500 del servicio durante la última semana
+  correctas:
+    - b
+  explicacion: Un error que el agente corrige solo no llega a las alarmas, pero añade vueltas y cada vuelta reenvía el historial
+    entero.
+  distractores:
+    a: Solo mide la última salida; el gasto suele estar en la entrada de las vueltas anteriores.
+    c: El coste del modelo depende de los tokens, no de la CPU del contenedor.
+    d: 'No ha saltado ninguna alarma de error: las respuestas llegan bien.'
+  referencia: https://www.anthropic.com/engineering/multi-agent-research-system
+- id: D3-002
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.1
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Un cliente reclama que Nara le tramitó una devolución que no pidió. La traza solo tiene el span de la petición
+    HTTP y las llamadas al proveedor del modelo. ¿Qué DOS spans hay que añadir para poder explicar un caso así?
+  opciones:
+    - id: a
+      texto: Uno por cada línea de las instrucciones del agente
+    - id: b
+      texto: El de la ejecución del agente, como padre de todo lo demás
+    - id: c
+      texto: El de la consulta DNS al proveedor del modelo
+    - id: d
+      texto: Uno por cada token que genera el modelo
+    - id: e
+      texto: Uno por cada herramienta ejecutada, con su nombre y si falló
+  correctas:
+    - b
+    - e
+  explicacion: El span del agente reúne las vueltas y los de herramienta dicen qué se hizo y en qué orden.
+  distractores:
+    a: Las instrucciones son un dato, no una unidad de trabajo.
+    c: Es un detalle de red que no explica la decisión.
+    d: Multiplicaría el volumen sin decir qué acción se tomó.
+  referencia: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/registry/spans/gen_ai.execute_tool.md
+- id: D3-003
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un panel suma gen_ai.usage.input_tokens de todos los spans de cada traza y da justo el doble que la factura
+    del proveedor. Ninguna llamada se repite. ¿Qué corrección es la adecuada?
+  opciones:
+    - id: a
+      texto: Sumar solo los spans de llamada al modelo
+    - id: b
+      texto: Dejar de anotar los tokens en los spans de las llamadas al modelo
+    - id: c
+      texto: Dividir el resultado del panel entre dos
+    - id: d
+      texto: Restar los tokens leídos de la caché
+  correctas:
+    - a
+  explicacion: El span del agente lleva la suma de sus llamadas. La convención avisa de que no se sumen todos los spans
+    sin filtrar por operación.
+  distractores:
+    b: Son la fuente del dato; lo que sobra es sumarlos junto con los del agente.
+    c: 'Acierta por casualidad: con agentes que llaman a otros agentes la proporción cambia.'
+    d: Están incluidos en el total, pero no explican un doble exacto.
+  referencia: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md
+- id: D3-004
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El equipo quiere instrumentar a Nara con las convenciones de OpenTelemetry y que un cambio de nombres de la
+    convención le cueste lo MENOS posible. ¿Qué decisión encaja?
+  opciones:
+    - id: a
+      texto: Crear nombres propios que empiecen por gen_ai. para no depender del repositorio
+    - id: b
+      texto: Escribir los nombres en cada herramienta, para que cada equipo los adapte
+    - id: c
+      texto: Concentrar los nombres gen_ai.* en un módulo y anotar la versión que siguen
+    - id: d
+      texto: Esperar a instrumentar hasta que la convención se declare estable
+  correctas:
+    - c
+  explicacion: El estado es Development, así que los cambios son esperables. Con un solo punto de traducción, se cambian
+    en un sitio.
+  distractores:
+    a: La convención puede usar mañana ese nombre con otro significado.
+    b: Un cambio obligaría a tocar todas las herramientas.
+    d: Dejaría al agente sin trazas por tiempo indefinido.
+  referencia: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md
+- id: D3-005
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.2
+  tipo: matching
+  dificultad: media
+  enunciado: Nara corre en un proceso de Tienda Alameda. Empareja cada dato con el sitio donde conviene anotarlo.
+  prompts:
+    - id: '1'
+      texto: Modelo pedido al proveedor
+    - id: '2'
+      texto: Importe de la devolución
+    - id: '3'
+      texto: Versión del agente que corre en el proceso
+    - id: '4'
+      texto: Herramienta que falló
+  opciones:
+    - id: a
+      texto: gen_ai.request.model
+    - id: b
+      texto: Un atributo propio, como alameda.importe
+    - id: c
+      texto: service.version
+    - id: d
+      texto: gen_ai.agent.version en el span interno
+    - id: e
+      texto: gen_ai.tool.name y error.type
+    - id: f
+      texto: gen_ai.negocio.importe
+  correctas:
+    - - '1'
+      - a
+    - - '2'
+      - b
+    - - '3'
+      - c
+    - - '4'
+      - e
+  explicacion: Lo técnico usa los nombres de la convención y lo del negocio, un espacio de nombres propio.
+  distractores:
+    d: La convención lo quitó del span interno del agente; está en el de agentes remotos.
+    f: Inventa un nombre dentro del espacio reservado a la convención.
+  referencia: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/registry/spans/gen_ai.invoke_agent.internal.md
+- id: D3-006
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En producción, el equipo de operación debe ver las trazas de Nara, pero solo dos personas pueden leer las conversaciones,
+    que además se borran a los 15 días. ¿Qué forma de captura lo cumple?
+  opciones:
+    - id: a
+      texto: No grabar contenido ni referencias en ningún sitio
+    - id: b
+      texto: Grabar el contenido en el span solo del 5 % de las trazas
+    - id: c
+      texto: Grabar el contenido en el span y tapar correos y teléfonos
+    - id: d
+      texto: Guardar el contenido en otro almacén y dejar en el span una referencia
+  correctas:
+    - d
+  explicacion: Con almacenes separados, cada uno tiene su control de acceso y su plazo de borrado.
+  distractores:
+    a: Protege los datos, pero las dos personas autorizadas no podrían leer nada.
+    b: Reduce la cantidad, pero no separa los permisos.
+    c: Quien ve la traza vería el resto de la conversación, y se borraría a la vez que la traza.
+  referencia: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md
+- id: D3-007
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.3
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: Nara atiende 300 consultas por segundo y cada ejecución dura unos 50 segundos. Se configura un muestreo al
+    terminar que guarda los errores y el 5 % del resto, y faltan spans en muchas trazas con error. ¿Qué DOS comprobaciones
+    son las adecuadas?
+  opciones:
+    - id: a
+      texto: Que la espera antes de decidir supere la duración de las ejecuciones
+    - id: b
+      texto: Que la captura de contenido esté activada
+    - id: c
+      texto: Que el muestreo se decida con el identificador de la traza
+    - id: d
+      texto: Que todos los spans de una traza lleguen al mismo Collector
+    - id: e
+      texto: Que el porcentaje del resto suba del 5 % al 50 %
+  correctas:
+    - a
+    - d
+  explicacion: El procesador tail del Collector espera por defecto 30 segundos y necesita reunir la traza en una sola instancia.
+  distractores:
+    b: El contenido no decide si la traza está entera.
+    c: 'Eso es decidir al empezar: se perderían errores.'
+    e: Cambia cuántas trazas normales se guardan, no si están completas.
+  referencia: https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/tailsamplingprocessor/README.md
+- id: D3-008
+  dominio: 3
+  tarea: '3.1'
+  objetivo: 3.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Tras investigar un fallo, la captura de contenido lleva seis meses activada y el almacén de trazas contiene
+    miles de conversaciones. El equipo quiere poder volver a usarla en el futuro SIN repetir el problema. ¿Qué medida es
+    la MÁS eficaz?
+  opciones:
+    - id: a
+      texto: Activarla con fecha de fin en la configuración y borrado automático
+    - id: b
+      texto: Añadir a la documentación del equipo un aviso para acordarse de apagarla
+    - id: c
+      texto: Prohibir la captura y quitar la opción del código
+    - id: d
+      texto: Pasar el almacén de trazas a un servidor con más espacio
+  correctas:
+    - a
+  explicacion: La caducidad en la propia configuración no depende de la memoria de nadie, y el borrado limita lo que se
+    acumula.
+  distractores:
+    b: Depende de que alguien se acuerde, que es lo que ya falló.
+    c: Evita el problema, pero renuncia a una herramienta que quieren conservar.
+    d: El problema es la acumulación de datos personales, no el espacio.
+  referencia: https://opentelemetry.io/docs/security/handling-sensitive-data/

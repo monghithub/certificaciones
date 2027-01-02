@@ -1,0 +1,276 @@
+- id: R13-001
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué ve el modelo de una herramienta?
+  opciones:
+  - id: a
+    texto: Solo su nombre, hasta que la usa por primera vez
+  - id: b
+    texto: Los resultados de las últimas veces que se usó
+  - id: c
+    texto: Su código fuente y los comentarios de la función
+  - id: d
+    texto: Su nombre, su descripción y el esquema de sus parámetros
+  correctas:
+  - d
+  explicacion: Ese contrato es todo lo que tiene para decidir si la usa y con qué argumentos.
+  distractores:
+    a: También recibe la descripción y los parámetros desde el principio.
+    b: Solo ve los resultados que haya en la conversación actual.
+    c: El código se queda en la aplicación; el modelo no lo recibe.
+  referencia: https://www.anthropic.com/engineering/writing-tools-for-agents
+- id: R13-002
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué recurso del esquema impide que el modelo invente una política que no existe?
+  opciones:
+  - id: a
+    texto: Una lista cerrada de valores con `enum`
+  - id: b
+    texto: Una descripción más larga del parámetro
+  - id: c
+    texto: Un nombre de parámetro más corto
+  - id: d
+    texto: Un tipo `string` en lugar de `object`
+  correctas:
+  - a
+  explicacion: Con enum solo valen los valores enumerados, y la validación rechaza los demás.
+  distractores:
+    b: Ayuda a elegir, pero no limita los valores.
+    c: El nombre no restringe lo que se puede enviar.
+    d: Cualquier texto cumpliría el tipo.
+  referencia: https://json-schema.org/understanding-json-schema/reference/object
+- id: R13-003
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿De dónde debe salir el identificador del cliente conectado?
+  opciones:
+  - id: a
+    texto: Del nombre con el que firma el mensaje
+  - id: b
+    texto: De un parámetro que rellena el modelo
+  - id: c
+    texto: De la sesión, que comprueba el código
+  - id: d
+    texto: De la memoria de conversaciones anteriores
+  correctas:
+  - c
+  explicacion: No se pide al modelo lo que el código ya sabe, y menos si decide el acceso a datos.
+  distractores:
+    a: Cualquiera puede escribir otro nombre.
+    b: Bastaría con convencer al modelo para pedir datos de otra persona.
+    d: Puede estar anticuada y no demuestra quién está conectado.
+  referencia: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
+- id: R13-004
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Dos herramientas se llaman siempre seguidas y solo leen datos. ¿Qué conviene?
+  opciones:
+  - id: a
+    texto: Repetir el orden en cada respuesta
+  - id: b
+    texto: Unirlas en una
+  - id: c
+    texto: Darles nombres más parecidos
+  - id: d
+    texto: Añadir una tercera que las describa
+  correctas:
+  - b
+  explicacion: Una herramienta por tarea con sentido ahorra vueltas. Al ser lecturas, unirlas no mezcla permisos.
+  distractores:
+    a: Gasta tokens y sigue dependiendo del modelo.
+    c: Las haría más fáciles de confundir.
+    d: Ocupa más contexto y no reduce las llamadas.
+  referencia: https://www.anthropic.com/engineering/writing-tools-for-agents
+- id: R13-005
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cuál de estos errores ayuda más al agente?
+  opciones:
+  - id: a
+    texto: «No existe «1001»; el formato es A-NNNN»
+  - id: b
+    texto: «Se ha producido un error inesperado en el sistema»
+  - id: c
+    texto: '«ERR_40417: consulte el manual del operador»'
+  - id: d
+    texto: '«KeyError: 1001 en pedidos.py, línea 42, en consultar»'
+  correctas:
+  - a
+  explicacion: Dice qué ha fallado, por qué y qué hacer. Las tres partes permiten corregirse en la vuelta siguiente.
+  distractores:
+    b: No distingue un argumento mal escrito de una avería.
+    c: No dice qué falla ni qué probar, y el agente no tiene ese manual.
+    d: Es un detalle interno que no orienta y no debería salir.
+  referencia: https://www.anthropic.com/engineering/writing-tools-for-agents
+- id: R13-006
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.2
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada situación con lo que debe hacer la herramienta o el código.
+  prompts:
+  - id: '1'
+    texto: Código de pedido mal escrito
+  - id: '2'
+    texto: Corte pasajero de la base de datos
+  - id: '3'
+    texto: Defecto en la función
+  opciones:
+  - id: a
+    texto: Responder que todo ha ido bien
+  - id: b
+    texto: Devolver un error con el formato
+  - id: c
+    texto: Detener y avisar al equipo
+  - id: d
+    texto: Reintentar sin gastar una vuelta
+  correctas:
+  - - '1'
+    - b
+  - - '2'
+    - d
+  - - '3'
+    - c
+  explicacion: Se devuelve al modelo lo que el modelo puede corregir; lo demás se resuelve fuera.
+  distractores:
+    a: Un éxito falso lleva al agente a afirmar algo que no ha ocurrido.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/server/tools#error-handling
+- id: R13-007
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una búsqueda encuentra 240 pedidos y solo devuelve 10. ¿Qué debe añadir?
+  opciones:
+  - id: a
+    texto: Un aviso de error en la búsqueda
+  - id: b
+    texto: El total encontrado y cómo filtrar
+  - id: c
+    texto: Nada, para ahorrar contexto
+  - id: d
+    texto: Los 230 restantes, resumidos
+  correctas:
+  - b
+  explicacion: Un recorte se anuncia. Así el agente sabe que hay más y cómo llegar a ello.
+  distractores:
+    a: 'No ha fallado: el resultado es correcto, aunque parcial.'
+    c: El agente creería que ha visto todos los pedidos.
+    d: Vuelve a llenar el contexto con datos que quizá no hagan falta.
+  referencia: https://www.anthropic.com/engineering/writing-tools-for-agents
+- id: R13-008
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué significa que una operación sea idempotente?
+  opciones:
+  - id: a
+    texto: Devuelve el resultado más rápido
+  - id: b
+    texto: Se puede deshacer después
+  - id: c
+    texto: Solo se puede ejecutar una vez
+  - id: d
+    texto: Repetirla no añade efectos nuevos
+  correctas:
+  - d
+  explicacion: Por eso se puede reintentar tras un corte sin miedo a duplicar. La RFC 9110 usa esta idea para los métodos
+    de HTTP.
+  distractores:
+    a: La velocidad no tiene relación con la idempotencia.
+    b: Eso es ser reversible, otra propiedad.
+    c: Se puede ejecutar varias; el efecto es el mismo que con una.
+  referencia: https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods
+- id: R13-009
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.3
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena lo que hace una escritura con clave de idempotencia cuando la clave es nueva.
+  opciones:
+  - id: a
+    texto: Buscar la clave entre las ya guardadas
+  - id: b
+    texto: Guardar el efecto y la clave en una transacción
+  - id: c
+    texto: Devolver el identificador creado
+  - id: d
+    texto: Comprobar las reglas del negocio
+  correctas:
+  - a
+  - d
+  - b
+  - c
+  explicacion: Si la clave ya estuviera guardada con los mismos datos, se devolvería el resultado anterior sin pasar por lo
+    demás.
+  referencia: https://github.com/ietf-wg-httpapi/idempotency/blob/main/draft-ietf-httpapi-idempotency-key-header.md
+- id: R13-010
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Quién debe generar la clave de idempotencia?
+  opciones:
+  - id: a
+    texto: El cliente, al redactar su mensaje
+  - id: b
+    texto: La base de datos, al guardar el registro
+  - id: c
+    texto: La aplicación que hace la llamada
+  - id: d
+    texto: El modelo, en cada petición que escribe
+  correctas:
+  - c
+  explicacion: Se genera y se guarda antes del primer intento, y se repite igual en los siguientes.
+  distractores:
+    a: El cliente no sabe nada de los reintentos internos.
+    b: Se crearía después del efecto, y el reintento no la conocería.
+    d: Podría cambiarla en el reintento, y dejaría de proteger.
+  referencia: https://github.com/ietf-wg-httpapi/idempotency/blob/main/draft-ietf-httpapi-idempotency-key-header.md
+- id: R13-011
+  dominio: 1
+  tarea: '1.3'
+  objetivo: 1.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una escritura agota el tiempo de espera. ¿Qué se sabe del efecto?
+  opciones:
+  - id: a
+    texto: Que ha ocurrido, porque la petición se envió
+  - id: b
+    texto: Que ha ocurrido a medias y hay que borrarlo
+  - id: c
+    texto: Que puede haber ocurrido o no
+  - id: d
+    texto: Que no ha ocurrido, porque no hubo respuesta
+  correctas:
+  - c
+  explicacion: 'MCP lo advierte: si se pierde la respuesta, la herramienta puede haberse ejecutado y repetirla puede repetir
+    el efecto.'
+  distractores:
+    a: La petición pudo no llegar o fallar antes de aplicarse.
+    b: No hay información para afirmarlo, y borrar a ciegas añade otro riesgo.
+    d: El servidor pudo aplicarlo antes de que se cortara la conexión.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/server/tools

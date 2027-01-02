@@ -1,0 +1,216 @@
+- id: D3-021
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Tienda Alameda compara dos modelos. A cuesta 0,03 € por ejecución y resuelve el 96 %. B cuesta 0,01 € y resuelve
+    el 90 %. Cada caso sin resolver lo atiende una persona y cuesta 2 €. Los precios son inventados. ¿Cuál conviene si se
+    busca el MENOR coste por tarea resuelta?
+  opciones:
+    - id: a
+      texto: 'Da igual: el ahorro de B compensa justo sus fallos de más'
+    - id: b
+      texto: 'A: unos 0,115 € por tarea resuelta, frente a unos 0,233 € de B'
+    - id: c
+      texto: 'B: unos 0,011 € por tarea resuelta, frente a unos 0,031 € de A'
+    - id: d
+      texto: 'B: su ejecución cuesta la tercera parte y la diferencia de acierto es pequeña'
+  correctas:
+    - b
+  explicacion: 'A: (0,03 + 0,04 × 2) / 0,96 = 0,115 €. B: (0,01 + 0,10 × 2) / 0,90 = 0,233 €.'
+  distractores:
+    a: Los dos costes por tarea resuelta se igualarían si cada fallo costara unos 0,29 €, no 2 €.
+    c: 'Solo cuenta el modelo: olvida los 2 € de cada fallo.'
+    d: Seis puntos más de fallos a 2 € son 0,12 € por ejecución, más que el ahorro de 0,02 €.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D3-022
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: La factura del proveedor de modelos ha bajado un 60 % tras cambiar de modelo, pero atención al cliente recibe
+    más casos. Dirección pregunta si el cambio ha sido rentable. ¿Qué cálculo responde a la pregunta?
+  opciones:
+    - id: a
+      texto: Número de ejecuciones que terminan sin error en el servicio
+    - id: b
+      texto: Tokens de salida por ejecución antes y después del cambio de modelo
+    - id: c
+      texto: Gasto total, con los casos atendidos a mano, por tarea resuelta
+    - id: d
+      texto: Gasto en modelos por ejecución antes y después del cambio
+  correctas:
+    - c
+  explicacion: El ahorro y el coste nuevo están en presupuestos distintos. Solo el coste por tarea resuelta los junta.
+  distractores:
+    a: Una ejecución puede terminar sin error y no resolver nada.
+    b: Explica el consumo, pero no el coste de los fallos.
+    d: Ya se sabe que ha bajado; no incluye los casos nuevos.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D3-023
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Las instrucciones de Nara empiezan con «Hoy es» y la fecha y la hora exactas. La caché de prefijo está activada
+    y la factura ha SUBIDO respecto a no usarla. ¿Qué cambio corrige la causa?
+  opciones:
+    - id: a
+      texto: Acortar las instrucciones para que ocupen la mitad
+    - id: b
+      texto: Ampliar la vida de la caché de cinco minutos a una hora
+    - id: c
+      texto: Cambiar a un modelo con un precio de entrada menor
+    - id: d
+      texto: Mover la fecha y la hora al final de la petición
+  correctas:
+    - d
+  explicacion: Un solo token distinto al principio invalida lo que sigue, y guardar en la caché cuesta más que procesar
+    sin ella.
+  distractores:
+    a: Reduce lo que se paga, pero la caché seguiría sin acertar.
+    b: La entrada no se reutiliza porque el comienzo cambia, no porque caduque.
+    c: Baja la factura, pero se seguiría pagando la escritura sin aciertos.
+  referencia: https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching
+- id: D3-024
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.2
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: Se quiere enrutar las consultas de Nara entre un modelo pequeño y uno grande. ¿Qué DOS condiciones hacen que
+    el enrutado compense?
+  opciones:
+    - id: a
+      texto: Un modelo pequeño que usa el mismo tokenizador que el grande
+    - id: b
+      texto: Un ahorro por tarea mayor que el coste de los fallos que añade
+    - id: c
+      texto: Una caché de prefijo compartida entre los dos modelos
+    - id: d
+      texto: Un clasificador que distingue bien las consultas fáciles de las difíciles
+    - id: e
+      texto: Un tráfico en el que la mayoría de las consultas son difíciles
+  correctas:
+    - b
+    - d
+  explicacion: El punto de equilibrio se calcula dividiendo el ahorro entre los fallos de más.
+  distractores:
+    a: 'No influye en si compensa: el coste se calcula con los tokens de cada uno.'
+    c: Cada modelo procesa la entrada por su cuenta; no es una condición para enrutar.
+    e: Casi todo iría al modelo grande y apenas habría ahorro.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: D3-025
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.2
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada situación con la medida que la resuelve con MENOS riesgo para la calidad.
+  prompts:
+    - id: '1'
+      texto: Las mismas herramientas e instrucciones se envían miles de veces al día
+    - id: '2'
+      texto: Una herramienta devuelve 2000 tokens y solo se usan tres campos
+    - id: '3'
+      texto: El 80 % de las consultas son sencillas y se reconocen por su tema
+  opciones:
+    - id: a
+      texto: Resumir el historial en cada vuelta
+    - id: b
+      texto: Caché de prefijo
+    - id: c
+      texto: Enrutar a un modelo pequeño
+    - id: d
+      texto: Acortar el resultado de la herramienta
+  correctas:
+    - - '1'
+      - b
+    - - '2'
+      - d
+    - - '3'
+      - c
+  explicacion: 'Cada medida ataca un origen distinto del gasto: lo repetido, lo que sobra y lo sencillo.'
+  distractores:
+    a: Invalida la caché una y otra vez y puede perder datos.
+  referencia: https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching
+- id: D3-026
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: La media de la latencia de Nara es de 6 segundos y cumple el objetivo, pero cada día llegan quejas de esperas
+    de casi un minuto. ¿Qué cambio en la medición muestra el problema?
+  opciones:
+    - id: a
+      texto: Vigilar el p95 y el p99, separados por tipo de tarea
+    - id: b
+      texto: Vigilar el p50, que es menos sensible a los valores extremos
+    - id: c
+      texto: Calcular la media cada minuto en lugar de cada hora
+    - id: d
+      texto: Excluir de la media las ejecuciones que duran más de 30 segundos
+  correctas:
+    - a
+  explicacion: La media no muestra una cola larga. Los percentiles altos, sí.
+  distractores:
+    b: Por eso mismo no mostraría la cola.
+    c: 'Sigue siendo una media: diluye las pocas ejecuciones muy lentas.'
+    d: Oculta justo los casos de las quejas.
+  referencia: https://sre.google/sre-book/service-level-objectives/
+- id: D3-027
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En una devolución, la traza muestra cuatro llamadas al modelo de 900 ms y tres herramientas de 40 ms, todo
+    en serie. El equipo tiene una semana y quiere la MAYOR reducción de la espera. ¿Qué hace?
+  opciones:
+    - id: a
+      texto: Que una herramienta devuelva pedido y política, y así quitar una vuelta
+    - id: b
+      texto: Mostrar un aviso de espera mientras se ejecuta la primera herramienta
+    - id: c
+      texto: Poner una caché delante de la base de datos de pedidos, para bajar a 5 ms cada herramienta
+    - id: d
+      texto: Ejecutar a la vez las cuatro llamadas al modelo
+  correctas:
+    - a
+  explicacion: Quitar una vuelta ahorra unos 900 ms. Las herramientas apenas pesan en el camino crítico.
+  distractores:
+    b: Mejora lo que percibe el usuario, pero no reduce la espera.
+    c: Ahorra como mucho 105 de 3720 ms.
+    d: Cada una necesita el resultado de la anterior.
+  referencia: https://www.anthropic.com/engineering/multi-agent-research-system
+- id: D3-028
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.3
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Un equipo redacta el objetivo de latencia de Nara. ¿Qué DOS formulaciones se pueden comprobar?
+  opciones:
+    - id: a
+      texto: El p95 mejora respecto a la versión anterior
+    - id: b
+      texto: Nara responde deprisa a la mayoría de los clientes
+    - id: c
+      texto: El 95 % de las consultas de estado termina en menos de 8 s, medido por semanas
+    - id: d
+      texto: La latencia media es razonable en condiciones normales
+    - id: e
+      texto: La mediana de las devoluciones correctas del mes es inferior a 15 s
+  correctas:
+    - c
+    - e
+  explicacion: Un objetivo comprobable dice percentil, límite, población y periodo.
+  distractores:
+    a: No fija límite, población ni periodo.
+    b: No dice cuánto es deprisa ni cuántos son la mayoría.
+    d: «Razonable» y «normales» no están definidos.
+  referencia: https://sre.google/sre-book/service-level-objectives/

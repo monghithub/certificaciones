@@ -1,0 +1,261 @@
+- id: R44-001
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué límite de memoria tiene un contenedor de Docker si no se indica ninguno?
+  opciones:
+  - id: a
+    texto: 128 MB
+  - id: b
+    texto: La mitad de la memoria del anfitrión
+  - id: c
+    texto: 6 MB
+  - id: d
+    texto: Ninguno propio
+  correctas:
+  - d
+  explicacion: Según la documentación, puede usar tanto como le permita el núcleo del anfitrión. Por eso hay que fijarlo.
+  distractores:
+    a: Es el valor que elige la práctica.
+    b: Docker no aplica ese reparto por defecto.
+    c: Es el valor mínimo que admite la opción, no el predeterminado.
+  referencia: https://docs.docker.com/engine/containers/resource_constraints/
+- id: R44-002
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.1
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada opción con lo que evita.
+  prompts:
+  - id: '1'
+    texto: --network none
+  - id: '2'
+    texto: --read-only
+  - id: '3'
+    texto: --pids-limit
+  - id: '4'
+    texto: --cap-drop ALL
+  opciones:
+  - id: a
+    texto: Recibir un resultado falso
+  - id: b
+    texto: Usar operaciones privilegiadas del núcleo
+  - id: c
+    texto: Crear procesos sin fin
+  - id: d
+    texto: Modificar el sistema de ficheros raíz
+  - id: e
+    texto: Enviar datos fuera
+  correctas:
+  - - '1'
+    - e
+  - - '2'
+    - d
+  - - '3'
+    - c
+  - - '4'
+    - b
+  explicacion: Cada opción quita una cosa distinta, y por eso se combinan.
+  distractores:
+    a: 'Ninguna opción lo evita: la salida del código se valida aparte.'
+  referencia: https://docs.docker.com/reference/cli/docker/container/run/
+- id: R44-003
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué comparte un contenedor normal con el anfitrión?
+  opciones:
+  - id: a
+    texto: La red, también con --network none
+  - id: b
+    texto: El núcleo
+  - id: c
+    texto: La lista de procesos
+  - id: d
+    texto: La contraseña de root
+  correctas:
+  - b
+  explicacion: Un fallo explotable en el núcleo puede permitir salir del contenedor.
+  distractores:
+    a: Con esa opción solo queda la interfaz local.
+    c: Un contenedor tiene su propia vista de los procesos.
+    d: No se comparte ni hace falta.
+  referencia: https://docs.docker.com/engine/security/
+- id: R44-004
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un contenedor termina con el código 137. ¿Qué significa?
+  opciones:
+  - id: a
+    texto: Que un SIGKILL terminó el proceso
+  - id: b
+    texto: Que el código acabó sin errores
+  - id: c
+    texto: Que faltaba la imagen
+  - id: d
+    texto: Que la red estaba desactivada
+  correctas:
+  - a
+  explicacion: '137 es 128 + 9. Puede ser por memoria o por tiempo: hay que mirar más datos.'
+  distractores:
+    b: Ese código es el 0.
+    c: En ese caso el contenedor no llega a arrancar.
+    d: La falta de red da un error dentro del programa.
+  referencia: https://docs.docker.com/reference/cli/docker/container/ls/
+- id: R44-005
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué estrategia controla mejor los destinos de red de un agente?
+  opciones:
+  - id: a
+    texto: Prohibir los destinos de ataques conocidos
+  - id: b
+    texto: Permitir todo y revisar los registros
+  - id: c
+    texto: Permitir una lista y cerrar el resto
+  - id: d
+    texto: Pedir al modelo que elija destinos seguros
+  correctas:
+  - c
+  explicacion: Una lista de prohibidos no puede incluir servidores que aún no conoces.
+  distractores:
+    a: Deja abiertos todos los demás.
+    b: El dato ya habría salido.
+    d: La decisión dependería de quien puede estar manipulado.
+  referencia: https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+- id: R44-006
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué no se pone una clave en las instrucciones del sistema?
+  opciones:
+  - id: a
+    texto: Porque las instrucciones tienen un límite de diez líneas
+  - id: b
+    texto: Porque el modelo no sabe leer cadenas aleatorias
+  - id: c
+    texto: Porque las claves encarecen cada llamada
+  - id: d
+    texto: Porque lo que entra en el contexto puede salir en una respuesta
+  correctas:
+  - d
+  explicacion: Las claves las usa el código, fuera del modelo.
+  distractores:
+    a: No existe ese límite.
+    b: Puede leerlas y repetirlas.
+    c: El coste sería mínimo; el problema es la fuga.
+  referencia: https://www.anthropic.com/engineering/claude-code-sandboxing
+- id: R44-007
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.2
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Según la documentación de Docker, ¿qué DOS inconvenientes tienen las variables de entorno para guardar secretos?
+    (Elige DOS.)
+  opciones:
+  - id: a
+    texto: Suelen estar al alcance de todos los procesos
+  - id: b
+    texto: Pueden acabar impresas en los registros
+  - id: c
+    texto: Se borran cada vez que se usan
+  - id: d
+    texto: Obligan a usar una red interna
+  - id: e
+    texto: No admiten letras mayúsculas
+  correctas:
+  - a
+  - b
+  explicacion: Por eso Compose ofrece secretos montados como ficheros, con acceso por servicio.
+  distractores:
+    c: Permanecen mientras vive el proceso.
+    d: No guardan relación con la red.
+    e: Las admiten.
+  referencia: https://docs.docker.com/compose/how-tos/use-secrets/
+- id: R44-008
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué hace una cadena de huellas cuando alguien edita una entrada antigua?
+  opciones:
+  - id: a
+    texto: Impide que se guarde
+  - id: b
+    texto: Permite detectarlo al verificar
+  - id: c
+    texto: Restaura el valor original
+  - id: d
+    texto: Bloquea al usuario
+  correctas:
+  - b
+  explicacion: La huella recalculada ya no coincide. Detecta el cambio, pero no lo impide.
+  distractores:
+    a: No controla la escritura; eso lo hacen los permisos.
+    c: No conserva copias de lo anterior.
+    d: No gestiona usuarios.
+  referencia: https://docs.python.org/3/library/hashlib.html
+- id: R44-009
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Alguien altera un registro encadenado sin recalcular ninguna huella. ¿Qué cambio NO se ve si se verifica la cadena
+    sin ancla?
+  opciones:
+  - id: a
+    texto: Editar una entrada intermedia
+  - id: b
+    texto: Borrar una entrada intermedia
+  - id: c
+    texto: Cortar las últimas entradas
+  - id: d
+    texto: Cambiar el número de orden de una entrada
+  correctas:
+  - c
+  explicacion: Lo que queda sigue siendo una cadena coherente. Solo el ancla revela que falta el final.
+  distractores:
+    a: Su huella deja de coincidir.
+    b: La siguiente apunta a una huella que ya no está.
+    d: El número forma parte de lo que cubre la huella.
+  referencia: https://docs.python.org/3/library/hashlib.html
+- id: R44-010
+  dominio: 4
+  tarea: '4.4'
+  objetivo: 4.4.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué hace la parada de emergencia con lo que ya se ha ejecutado?
+  opciones:
+  - id: a
+    texto: 'Nada: no deshace'
+  - id: b
+    texto: Lo revierte en orden inverso
+  - id: c
+    texto: Lo borra del registro
+  - id: d
+    texto: Lo repite para comprobarlo
+  correctas:
+  - a
+  explicacion: Evita acciones nuevas. Lo hecho se localiza en la auditoría y se compensa aparte.
+  distractores:
+    b: Revertir es otro proceso, que no todas las acciones admiten.
+    c: Borrarlo impediría investigar.
+    d: Repetirlo podría duplicar efectos.
+  referencia: https://genai.owasp.org/agentic-applications-2026/asi10-rogue-agents/

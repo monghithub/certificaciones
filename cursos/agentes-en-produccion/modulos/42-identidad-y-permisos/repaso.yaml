@@ -1,0 +1,264 @@
+- id: R42-001
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.1
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada campo del token con su significado.
+  prompts:
+  - id: '1'
+    texto: sub
+  - id: '2'
+    texto: act
+  - id: '3'
+    texto: aud
+  - id: '4'
+    texto: exp
+  opciones:
+  - id: a
+    texto: Quién está actuando
+  - id: b
+    texto: Para qué servicio vale
+  - id: c
+    texto: Hasta cuándo vale
+  - id: d
+    texto: Con qué modelo se generó
+  - id: e
+    texto: De quién son los derechos
+  correctas:
+  - - '1'
+    - e
+  - - '2'
+    - a
+  - - '3'
+    - b
+  - - '4'
+    - c
+  explicacion: RFC 8693 añade «act» a los campos habituales de un token para expresar la delegación.
+  distractores:
+    d: Ningún campo de estos describe el modelo.
+  referencia: https://www.rfc-editor.org/rfc/rfc8693
+- id: R42-002
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué distingue la delegación de la suplantación?
+  opciones:
+  - id: a
+    texto: En la delegación se sigue viendo quién actúa
+  - id: b
+    texto: En la delegación no hay caducidad
+  - id: c
+    texto: En la suplantación se usan dos tokens
+  - id: d
+    texto: En la delegación actúa una persona
+  correctas:
+  - a
+  explicacion: En la suplantación, quien recibe el token no puede separar al actor de la persona.
+  distractores:
+    b: Un token delegado puede y debe caducar.
+    c: El número de tokens de la petición no es la diferencia.
+    d: Puede actuar un programa, como un agente.
+  referencia: https://www.rfc-editor.org/rfc/rfc8693
+- id: R42-003
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿De dónde sale la identidad del cliente que usa la política?
+  opciones:
+  - id: a
+    texto: Del primer mensaje del chat
+  - id: b
+    texto: De un parámetro que rellena el modelo
+  - id: c
+    texto: De la sesión autenticada
+  - id: d
+    texto: Del motivo de la devolución
+  correctas:
+  - c
+  explicacion: La conversación es texto y cualquiera puede escribir «soy Luis».
+  distractores:
+    a: Es texto sin comprobar.
+    b: El modelo lo tomaría de la conversación.
+    d: Es un dato libre que no identifica a nadie.
+  referencia: https://genai.owasp.org/llm2026/llm032026-excessive-agency/
+- id: R42-004
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué tres dimensiones recorta aquí el mínimo privilegio?
+  opciones:
+  - id: a
+    texto: Modelo, versión y proveedor
+  - id: b
+    texto: Herramienta, recurso y tiempo
+  - id: c
+    texto: Entrada, salida y contexto
+  - id: d
+    texto: Coste, latencia y calidad
+  correctas:
+  - b
+  explicacion: Qué puede hacer, sobre qué datos y hasta cuándo.
+  distractores:
+    a: Describen el agente, no sus permisos.
+    c: Son partes de una llamada al modelo.
+    d: Son medidas de operación y evaluación.
+  referencia: https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/
+- id: R42-005
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cuánto margen más da a un atacante un token de 24 horas que uno de 15 minutos?
+  opciones:
+  - id: a
+    texto: 4 veces
+  - id: b
+    texto: 24 veces
+  - id: c
+    texto: 360 veces
+  - id: d
+    texto: 96 veces
+  correctas:
+  - d
+  explicacion: 24 × 60 = 1440 minutos, y 1440 / 15 = 96.
+  distractores:
+    a: Son los periodos de 15 minutos que hay en una hora.
+    b: Sería la comparación con un token de una hora.
+    c: Resulta de dividir 1440 entre 4, no entre 15.
+  referencia: https://www.rfc-editor.org/rfc/rfc8693
+- id: R42-006
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.2
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada exceso de OWASP con su ejemplo.
+  prompts:
+  - id: '1'
+    texto: De funcionalidad
+  - id: '2'
+    texto: De permisos
+  - id: '3'
+    texto: De autonomía
+  opciones:
+  - id: a
+    texto: Una respuesta demasiado larga
+  - id: b
+    texto: Una herramienta de lectura que también borra
+  - id: c
+    texto: Una devolución alta sin que nadie la vea
+  - id: d
+    texto: Una consulta con un usuario que puede escribir
+  correctas:
+  - - '1'
+    - b
+  - - '2'
+    - d
+  - - '3'
+    - c
+  explicacion: LLM03:2026 separa lo que la herramienta hace, el acceso con que lo hace y la libertad para hacerlo sin control.
+  distractores:
+    a: Afecta al coste o a la claridad, no es uno de los tres excesos.
+  referencia: https://genai.owasp.org/llm2026/llm032026-excessive-agency/
+- id: R42-007
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un servidor MCP recibe una petición con un permiso insuficiente durante la ejecución. ¿Qué respuesta prevé la
+    especificación?
+  opciones:
+  - id: a
+    texto: 403 con insufficient_scope
+  - id: b
+    texto: 200 con un resultado vacío
+  - id: c
+    texto: 401 con una URL de descarga
+  - id: d
+    texto: 500 con la traza del error
+  correctas:
+  - a
+  explicacion: Indica además los ámbitos necesarios para que el cliente pida la ampliación.
+  distractores:
+    b: Ocultaría el motivo al cliente.
+    c: 401 corresponde a un token ausente, no válido o caducado.
+    d: Sería un fallo del servidor, y la traza revelaría detalles internos.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+- id: R42-008
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué un pedido ajeno y uno inexistente reciben el mismo mensaje?
+  opciones:
+  - id: a
+    texto: Para ahorrar tokens en la respuesta
+  - id: b
+    texto: Para que el modelo repita la llamada
+  - id: c
+    texto: Para no revelar qué códigos existen
+  - id: d
+    texto: Para simplificar el registro de la política
+  correctas:
+  - c
+  explicacion: Con respuestas distintas, probar códigos permitiría descubrir los pedidos reales.
+  distractores:
+    a: El ahorro es irrelevante frente al motivo de seguridad.
+    b: Repetirla no cambiaría la decisión.
+    d: El registro puede guardar la regla exacta; lo que se iguala es la respuesta.
+  referencia: https://genai.owasp.org/llm2026/llm032026-excessive-agency/
+- id: R42-009
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.3
+  tipo: completar
+  dificultad: media
+  enunciado: Completa la política para que una herramienta desconocida quede denegada.
+  codigo:
+    lenguaje: python
+    fuente: "AMBITO = {\"consultar_pedido\": \"pedidos:leer\"}\n\ndef decidir(herramienta, ambitos):\n    if AMBITO.[[1]](herramienta)\
+      \ [[2]] ambitos:\n        return \"denegada\"\n    return \"permitida\""
+  huecos:
+  - id: '1'
+    respuestas:
+    - get
+  - id: '2'
+    respuestas:
+    - not in
+  explicacion: «get» devuelve None si la herramienta no está en la tabla, y None no figura entre los ámbitos concedidos. Así
+    se deniega por defecto.
+  referencia: https://docs.python.org/3/library/stdtypes.html
+- id: R42-010
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: La política permite a Luis devolver su pedido y la tienda lo rechaza por el plazo. ¿Qué indica?
+  opciones:
+  - id: a
+    texto: Que la política tiene un error
+  - id: b
+    texto: Que autorizar y validar el negocio son pasos distintos
+  - id: c
+    texto: Que falta un ámbito en su sesión
+  - id: d
+    texto: Que la tienda debería fiarse de la política
+  correctas:
+  - b
+  explicacion: La política responde si puede pedirlo; la tienda, si procede.
+  distractores:
+    a: Luis es el propietario y el importe está dentro del límite.
+    c: Con el ámbito ausente, la política lo habría denegado.
+    d: Cada capa conserva sus comprobaciones.
+  referencia: https://genai.owasp.org/llm2026/llm032026-excessive-agency/

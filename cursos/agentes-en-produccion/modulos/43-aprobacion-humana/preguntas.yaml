@@ -1,0 +1,209 @@
+- id: D4-041
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un agente de marketing propone cuatro acciones. Solo hay una persona para revisar y atiende pocas al día. ¿Cuál
+    debe ver ANTES de que ocurra?
+  opciones:
+  - id: a
+    texto: Enviar una promoción a 80 000 clientes
+  - id: b
+    texto: Guardar un borrador de la campaña en su carpeta
+  - id: c
+    texto: Cambiar el color de un informe interno
+  - id: d
+    texto: Consultar cuántos clientes abrieron el último boletín
+  correctas:
+  - a
+  explicacion: Afecta a muchas personas y un correo enviado no se recoge.
+  distractores:
+    b: Se borra sin consecuencias.
+    c: Impacto mínimo y fácil de deshacer.
+    d: Es una lectura agregada que no cambia ni revela datos personales.
+  referencia: https://genai.owasp.org/llm2026/llm032026-excessive-agency/
+- id: D4-042
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: 'Un agente borra adjuntos antiguos y pide permiso cada vez: 300 peticiones al día. Recuperarlos es imposible.
+    Se quiere eliminar casi todas las peticiones SIN aceptar pérdidas definitivas. ¿Qué se hace?'
+  opciones:
+  - id: a
+    texto: Aprobar todo de forma automática y guardar la lista de nombres
+  - id: b
+    texto: Pedir permiso solo para los adjuntos de más de 1 MB
+  - id: c
+    texto: Mover los adjuntos a una papelera que se vacía a los 30 días
+  - id: d
+    texto: Repartir las 300 peticiones entre tres personas
+  correctas:
+  - c
+  explicacion: 'Convierte la acción en reversible: un error se corrige durante un mes y ya no hace falta preguntar por cada
+    fichero.'
+  distractores:
+    a: Los nombres no permiten recuperar el contenido.
+    b: Los pequeños también se perderían para siempre.
+    d: El número total no baja y cada borrado sigue siendo definitivo.
+  referencia: https://genai.owasp.org/llm2026/llm032026-excessive-agency/
+- id: D4-043
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.1
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Revisar una acción cuesta 3 €. El 1 % de las acciones son erróneas y en ellas se pierde el importe completo.
+    ¿Qué DOS importes compensa revisar, según la pérdida esperada? (Elige DOS.)
+  opciones:
+  - id: a
+    texto: 800 €
+  - id: b
+    texto: 240 €
+  - id: c
+    texto: 150 €
+  - id: d
+    texto: 90 €
+  - id: e
+    texto: 450 €
+  correctas:
+  - a
+  - e
+  explicacion: El equilibrio está en 3 / 0,01 = 300 €. Por encima, la pérdida esperada (4,50 € y 8 €) supera el coste de revisar.
+  distractores:
+    b: Pérdida esperada de 2,40 €, menor que 3 €.
+    c: Pérdida esperada de 1,50 €, menor que 3 €.
+    d: Pérdida esperada de 0,90 €, menor que 3 €.
+  referencia: https://genai.owasp.org/llm2026/llm032026-excessive-agency/
+- id: D4-044
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Se aprueba pagar a un proveedor 1200 €. Mientras espera, alguien cambia la cuenta bancaria de ese proveedor en
+    el sistema y el pago sale a la cuenta nueva. ¿Qué faltaba?
+  opciones:
+  - id: a
+    texto: Pedir la aprobación a dos personas en lugar de a una
+  - id: b
+    texto: Guardar la aprobación en la memoria del agente
+  - id: c
+    texto: Exigir un comentario a quien aprueba
+  - id: d
+    texto: Incluir la cuenta de destino en la huella y recalcularla al pagar
+  correctas:
+  - d
+  explicacion: La persona aprobó un estado. Si el estado relevante cambia, la huella debe cambiar y la aprobación deja de
+    valer.
+  distractores:
+    a: Las dos habrían visto la cuenta antigua.
+    b: No detecta el cambio y además queda donde el modelo puede escribir.
+    c: Documenta el motivo, pero no liga la aprobación a la cuenta.
+  referencia: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+- id: D4-045
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: La pantalla de aprobación muestra un párrafo escrito por el agente que justifica la operación. Una factura manipulada
+    logró que describiera un pago fraudulento como «rutinario». ¿Qué cambio es el MÁS eficaz?
+  opciones:
+  - id: a
+    texto: Pedir al agente una justificación más detallada
+  - id: b
+    texto: Mostrar proveedor, cuenta e importe leídos del sistema
+  - id: c
+    texto: Poner el párrafo en rojo cuando supere 1000 €
+  - id: d
+    texto: Traducir el párrafo al idioma de quien revisa
+  correctas:
+  - b
+  explicacion: Quien revisa necesita los datos de la acción, no la versión de quien puede estar manipulado.
+  distractores:
+    a: Una explicación más larga puede ser igual de falsa y más convincente.
+    c: Llama la atención sobre un texto que sigue sin ser fiable.
+    d: Mejora la lectura, no la veracidad.
+  referencia: https://genai.owasp.org/agentic-applications-2026/asi09-human-agent-trust-exploitation/
+- id: D4-046
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.2
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena el recorrido de una devolución que necesita aprobación.
+  opciones:
+  - id: a
+    texto: Una persona con autoridad ve la acción y la aprueba
+  - id: b
+    texto: El control calcula la huella y crea la solicitud
+  - id: c
+    texto: Se ejecuta la herramienta
+  - id: d
+    texto: El control recalcula la huella y comprueba que sigue vigente
+  - id: e
+    texto: Se marca la aprobación como usada
+  correctas:
+  - b
+  - a
+  - d
+  - e
+  - c
+  explicacion: La aprobación se consume antes de ejecutar para que dos intentos no la usen a la vez.
+  referencia: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+- id: D4-047
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo aprueba el 99 % de las solicitudes con una mediana de 2 segundos. Cada pantalla tiene doce campos.
+    La dirección propone añadir un segundo botón de confirmación. ¿Qué conviene hacer?
+  opciones:
+  - id: a
+    texto: Reducir las solicitudes a las de mayor impacto
+  - id: b
+    texto: Añadir el segundo botón, como propone la dirección
+  - id: c
+    texto: Felicitar al equipo por su rapidez
+  - id: d
+    texto: Ocultar la mitad de los campos para que sea más ágil
+  correctas:
+  - a
+  explicacion: 'Dos segundos no dan para leer doce campos: sobran peticiones. Con menos volumen se puede prestar atención.'
+  distractores:
+    b: Se pulsará con la misma inercia y alargará el trámite.
+    c: El tiempo indica que no se está leyendo.
+    d: Se leería menos información, no mejor.
+  referencia: https://www.anthropic.com/engineering/claude-code-auto-mode
+- id: D4-048
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.3
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: Una responsable quiere saber si la tasa de aprobación del 97 % es buena señal o dejadez. ¿Qué DOS datos lo aclaran
+    mejor? (Elige DOS.)
+  opciones:
+  - id: a
+    texto: El tiempo de decisión comparado con el de lectura
+  - id: b
+    texto: Cuántas solicitudes de control se rechazan
+  - id: c
+    texto: El número de solicitudes del mes anterior
+  - id: d
+    texto: La opinión del agente sobre sus propuestas
+  - id: e
+    texto: El coste en tokens de cada solicitud
+  correctas:
+  - a
+  - b
+  explicacion: Si se detectan los casos preparados y hay tiempo para leer, una tasa alta indica que el agente propone bien.
+  distractores:
+    c: Da el volumen, pero no dice si se leen.
+    d: Procede de quien propone; no mide la supervisión.
+    e: Es una medida del agente, no de quien revisa.
+  referencia: https://genai.owasp.org/agentic-applications-2026/asi09-human-agent-trust-exploitation/

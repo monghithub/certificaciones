@@ -1,0 +1,270 @@
+- id: R32-001
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Por qué la entrada suele ser la mayor parte del coste de un agente?
+  opciones:
+    - id: a
+      texto: Cada vuelta reenvía el prefijo y todo el historial
+    - id: b
+      texto: Las herramientas cobran por cada token que leen
+    - id: c
+      texto: El token de entrada es más caro que el de salida
+    - id: d
+      texto: El proveedor cobra la entrada una vez por conversación
+  correctas:
+    - a
+  explicacion: En el ejemplo de la lección, la entrada es el 86 % del gasto aunque el token de salida cuesta cinco veces
+    más.
+  distractores:
+    b: Las herramientas no cobran por tokens; su resultado se añade a la entrada.
+    c: 'Suele ser al revés: el de salida cuesta más.'
+    d: Se cobra en cada llamada, y por eso pesa tanto.
+  referencia: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md
+- id: R32-002
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.1
+  tipo: completar
+  dificultad: media
+  enunciado: Con precios inventados de 4 € por millón de tokens de entrada y 20 € por millón de salida, completa el coste
+    de una ejecución con 10 000 tokens de entrada y 500 de salida.
+  codigo:
+    lenguaje: text
+    fuente: |-
+      entrada: 10 000 × 4 / 1 000 000 = [[1]] €
+      salida:     500 × 20 / 1 000 000 = [[2]] €
+      total: [[3]] €
+  huecos:
+    - id: '1'
+      respuestas:
+        - 0,04
+        - '0.04'
+    - id: '2'
+      respuestas:
+        - 0,01
+        - '0.01'
+    - id: '3'
+      respuestas:
+        - 0,05
+        - '0.05'
+  explicacion: El coste suma entrada y salida de todas las vueltas.
+  referencia: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md
+- id: R32-003
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué se divide para obtener el coste por tarea resuelta?
+  opciones:
+    - id: a
+      texto: El gasto de las ejecuciones correctas, entre las tareas recibidas
+    - id: b
+      texto: El gasto en modelos, entre las ejecuciones que terminaron sin lanzar un error
+    - id: c
+      texto: El gasto en modelos, entre las ejecuciones iniciadas en el periodo
+    - id: d
+      texto: El gasto en modelos y en atender fallos, entre las tareas bien resueltas
+  correctas:
+    - d
+  explicacion: Las ejecuciones fallidas cuestan modelo y, además, alguien tiene que hacer el trabajo.
+  distractores:
+    a: Deja fuera lo gastado en las fallidas.
+    b: Terminar sin error no equivale a resolver la tarea.
+    c: 'Eso es el coste por ejecución: no distingue las que fallan.'
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R32-004
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué conviene guardar los tokens y no solo el coste en euros?
+  opciones:
+    - id: a
+      texto: Los euros no se pueden guardar como atributo de un span
+    - id: b
+      texto: Los tokens son los mismos en los modelos de distintos proveedores
+    - id: c
+      texto: Permite recalcular el coste cuando cambian las tarifas
+    - id: d
+      texto: Las convenciones de OpenTelemetry prohíben los importes
+  correctas:
+    - c
+  explicacion: Con los tokens separados por tipo y una tabla de precios con fecha, el coste se recalcula.
+  distractores:
+    a: Se pueden guardar en un atributo propio.
+    b: Cada modelo tiene su tokenizador y cuenta de forma distinta.
+    d: No los definen, pero admiten atributos propios.
+  referencia: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md
+- id: R32-005
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué necesita la caché de prefijo para reutilizar trabajo?
+  opciones:
+    - id: a
+      texto: Que la temperatura del modelo sea cero
+    - id: b
+      texto: Que dos peticiones empiecen exactamente igual
+    - id: c
+      texto: Que dos peticiones contengan el mismo texto en algún punto
+    - id: d
+      texto: Que dos peticiones tengan un significado parecido
+  correctas:
+    - b
+  explicacion: Por eso lo fijo va delante (herramientas e instrucciones) y lo variable, al final.
+  distractores:
+    a: La caché reutiliza el proceso de la entrada, no la salida.
+    c: La coincidencia se busca desde el principio, no en medio.
+    d: Eso sería una caché semántica, otra técnica.
+  referencia: https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching
+- id: R32-006
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.2
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena el contenido de la petición, de principio a fin, para aprovechar la caché de prefijo.
+  opciones:
+    - id: a
+      texto: Historial de la conversación
+    - id: b
+      texto: Hora y datos del momento
+    - id: c
+      texto: Instrucciones del agente
+    - id: d
+      texto: Definiciones de las herramientas
+  correctas:
+    - d
+    - c
+    - a
+    - b
+  explicacion: De lo más estable a lo más variable. Un cambio invalida la caché desde ese punto en adelante.
+  referencia: https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching
+- id: R32-007
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En Ollama, ¿cómo se comprueba que la caché de prefijo está funcionando?
+  opciones:
+    - id: a
+      texto: Mirando que eval_count sea menor que antes
+    - id: b
+      texto: Mirando prompt_eval_cached_count en la respuesta
+    - id: c
+      texto: Mirando que load_duration sea cero en la respuesta
+    - id: d
+      texto: Comprobando que dos respuestas son idénticas
+  correctas:
+    - b
+  explicacion: Ese campo dice cuántos tokens de la entrada se leyeron de la caché.
+  distractores:
+    a: eval_count cuenta los tokens de salida.
+    c: Mide la carga del modelo en memoria, no la caché del prefijo.
+    d: La caché no cambia la salida ni la hace repetible.
+  referencia: https://docs.ollama.com/api/usage
+- id: R32-008
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué peligro tiene una cascada de modelos en un agente que escribe datos?
+  opciones:
+    - id: a
+      texto: Las cascadas exigen que los dos modelos sean del mismo proveedor
+    - id: b
+      texto: El coste de la cascada no se puede medir con los tokens de cada llamada
+    - id: c
+      texto: El modelo caro no puede leer las respuestas que ha generado el modelo barato
+    - id: d
+      texto: El barato puede haber actuado antes de que se pruebe con el caro
+  correctas:
+    - d
+  explicacion: Si ya se ha creado la devolución, no se puede repetir el intento sin más. En ese caso, es mejor enrutar antes
+    de actuar.
+  distractores:
+    a: No hay tal requisito.
+    b: Se mide sumando las llamadas a los dos modelos.
+    c: Puede recibirlas como parte del contexto.
+  referencia: https://arxiv.org/abs/2305.05176
+- id: R32-009
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué significa que el p95 de la latencia sea de 8 segundos?
+  opciones:
+    - id: a
+      texto: Que el 95 % de las peticiones tarda 8 segundos o menos
+    - id: b
+      texto: Que la media del 5 % más lento es de 8 segundos
+    - id: c
+      texto: Que las peticiones tardan 8 segundos con un error del 5 %
+    - id: d
+      texto: Que 95 peticiones de cada 100 tardan 8 segundos justos
+  correctas:
+    - a
+  explicacion: Un percentil alto describe la cola; el p50 describe lo habitual.
+  distractores:
+    b: El percentil es un valor límite, no una media de la cola.
+    c: No es un margen de error.
+    d: Tardan eso o menos.
+  referencia: https://sre.google/sre-book/service-level-objectives/
+- id: R32-010
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cómo se obtiene el p95 de una semana?
+  opciones:
+    - id: a
+      texto: Haciendo la media de los siete p95 diarios
+    - id: b
+      texto: Sumando el p95 de cada paso de la ejecución
+    - id: c
+      texto: Calculándolo sobre los datos de toda la semana
+    - id: d
+      texto: Tomando el mayor de los siete p95 diarios
+  correctas:
+    - c
+  explicacion: Los percentiles se recalculan sobre los datos originales o sobre histogramas.
+  distractores:
+    a: 'Los percentiles no se promedian: cada día tiene distinto volumen y reparto.'
+    b: Rara vez van mal todos los pasos a la vez.
+    d: Da el peor día, no el percentil de la semana.
+  referencia: https://sre.google/sre-book/service-level-objectives/
+- id: R32-011
+  dominio: 3
+  tarea: '3.2'
+  objetivo: 3.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Dos lecturas independientes tardan 600 y 200 ms. ¿Cuánto espera el modelo si se lanzan a la vez?
+  opciones:
+    - id: a
+      texto: 600 ms, lo que tarda la más lenta
+    - id: b
+      texto: 400 ms, la media de las dos
+    - id: c
+      texto: 800 ms, la suma de las dos
+    - id: d
+      texto: 200 ms, lo que tarda la más rápida
+  correctas:
+    - a
+  explicacion: La de 600 ms está en el camino crítico; acelerar la otra no cambia la espera.
+  distractores:
+    b: Hay que esperar a que terminen ambas.
+    c: Es lo que tardarían en serie.
+    d: El modelo necesita los dos resultados.
+  referencia: https://www.anthropic.com/engineering/multi-agent-research-system

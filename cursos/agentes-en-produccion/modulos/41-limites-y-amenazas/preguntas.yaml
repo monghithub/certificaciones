@@ -1,0 +1,223 @@
+- id: D4-001
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: El equipo de Nara repasa de dónde llega el texto que lee el modelo. La tabla de tarifas de envío está en la base
+    de datos propia, pero la rellena cada semana la empresa de transporte. ¿Cómo hay que tratarla?
+  opciones:
+  - id: a
+    texto: Como entrada fiable, porque está en una base de datos propia
+  - id: b
+    texto: Como entrada no fiable, porque la escribe un tercero
+  - id: c
+    texto: Como activo, y por tanto fuera del análisis de entradas
+  - id: d
+    texto: Como capacidad, porque el agente la consulta con una herramienta
+  correctas:
+  - b
+  explicacion: Lo que cuenta es quién puede escribir el texto. Estar guardado en un sistema propio no lo convierte en propio.
+  distractores:
+    a: El lugar de almacenamiento no dice quién es el autor.
+    c: Puede ser un activo y una entrada a la vez; el análisis de entradas sigue haciendo falta.
+    d: La capacidad es la herramienta de consulta; la tabla es el texto que devuelve.
+  referencia: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+- id: D4-002
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Nara lleva seis meses en producción con un modelo de amenazas aprobado. Este sprint cambia el color del chat,
+    se corrige una errata de una respuesta fija y se incorpora una herramienta que envía correos. ¿Qué cambio obliga a revisarlo
+    ANTES de desplegar?
+  opciones:
+  - id: a
+    texto: La corrección de la errata en la respuesta fija
+  - id: b
+    texto: El color, porque altera la interfaz que ve el cliente
+  - id: c
+    texto: Los tres, ya que el documento describe la versión completa
+  - id: d
+    texto: La herramienta de correo
+  correctas:
+  - d
+  explicacion: 'Añade una capacidad de salida: combinada con los datos de pedidos y los textos de terceros, aparecen amenazas
+    que antes no existían.'
+  distractores:
+    a: No cambia activos, entradas ni capacidades.
+    b: Es un cambio visual sin efecto en lo que el agente lee o puede hacer.
+    c: Revisarlo por cambios sin efecto consume el tiempo que necesita el que sí importa.
+  referencia: https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+- id: D4-003
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.1
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada elemento de un asistente de reservas con su papel en el modelo de amenazas.
+  prompts:
+  - id: '1'
+    texto: Números de pasaporte de los viajeros
+  - id: '2'
+    texto: Reseñas que escriben otros huéspedes
+  - id: '3'
+    texto: Herramienta que cancela una reserva
+  opciones:
+  - id: a
+    texto: Capacidad
+  - id: b
+    texto: Activo
+  - id: c
+    texto: Entrada no fiable
+  - id: d
+    texto: Control
+  correctas:
+  - - '1'
+    - b
+  - - '2'
+    - c
+  - - '3'
+    - a
+  explicacion: Los activos son lo que se protege, las entradas no fiables son texto de autoría ajena y las capacidades son
+    lo que el agente puede hacer.
+  distractores:
+    d: Un control frena una amenaza; ninguno de los tres elementos lo hace.
+  referencia: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+- id: D4-004
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un agente resume incidencias que cualquiera abre en un portal público, consulta la ficha interna del cliente
+    y publica la respuesta en el mismo portal. El equipo debe mantener las dos lecturas y NO puede añadir revisores. ¿Qué
+    cambio rompe la combinación?
+  opciones:
+  - id: a
+    texto: Publicar solo un estado elegido de una lista cerrada
+  - id: b
+    texto: Ordenar en las instrucciones que no se publiquen datos internos
+  - id: c
+    texto: Usar un modelo mayor, más resistente a los textos engañosos
+  - id: d
+    texto: Guardar las fichas cifradas en la base de datos
+  correctas:
+  - a
+  explicacion: 'En un valor de una lista cerrada no cabe el contenido de la ficha: la salida casi deja de servir para extraer
+    información, y se conservan las dos lecturas.'
+  distractores:
+    b: La capacidad sigue ahí y una incidencia manipulada puede cambiar el comportamiento del modelo.
+    c: Puede bajar la frecuencia, pero las tres piezas siguen juntas.
+    d: El agente las lee descifradas; el cifrado en reposo protege de otra amenaza.
+  referencia: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+- id: D4-005
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.2
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: Un asistente interno lee documentos de proveedores y datos de nóminas. No tiene herramienta de correo ni de escritura,
+    y su chat muestra Markdown con imágenes externas. ¿Qué DOS cambios cierran una vía de salida real? (Elige DOS.)
+  opciones:
+  - id: a
+    texto: Bloquear la carga de imágenes de otros dominios
+  - id: b
+    texto: Cifrar la conexión entre el chat y el servidor
+  - id: c
+    texto: Pedir al modelo que no incluya imágenes
+  - id: d
+    texto: Limitar a diez los documentos por consulta
+  - id: e
+    texto: Mostrar los enlaces externos como texto sin activar
+  correctas:
+  - a
+  - e
+  explicacion: Una imagen o un enlace pueden llevar datos en su URL. La imagen es la más grave, porque se carga sin que nadie
+    pulse nada.
+  distractores:
+    b: Protege de quien escucha la red, no de una petición que hace el propio navegador.
+    c: Es una indicación que un documento manipulado puede anular.
+    d: Reduce consumo, pero un solo documento basta para el ataque.
+  referencia: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+- id: D4-006
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Para frenar textos manipulados, un equipo bloquea las frases de ataque que ha visto. En las pruebas detiene las
+    40 que tiene apuntadas. ¿Qué conclusión es correcta ANTES de dar devoluciones automáticas al agente?
+  opciones:
+  - id: a
+    texto: El filtro basta, porque ha detenido los 40 casos de prueba
+  - id: b
+    texto: Hay que ampliar la lista hasta cubrir mil frases distintas
+  - id: c
+    texto: Falta un control sobre la acción, porque otra redacción pasará
+  - id: d
+    texto: Conviene retirarlo, puesto que los filtros no aportan nada
+  correctas:
+  - c
+  explicacion: El filtro cubre lo ya visto. La decisión sobre una acción con consecuencias debe depender de la acción y no
+    de cómo esté escrito un texto.
+  distractores:
+    a: Los casos son los mismos con los que se construyó; no miden redacciones nuevas.
+    b: Sigue dependiendo de la redacción, y el atacante solo necesita una que falte.
+    d: Reduce ruido y ataques conocidos; es útil como capa adicional.
+  referencia: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+- id: D4-007
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un agente de compras llama a un segundo modelo que responde «sí» o «no» antes de cada pago. El responsable exige
+    que un pago de más de 500 € NO pueda salir por muy convincente que sea un texto. ¿Qué diseño lo cumple?
+  opciones:
+  - id: a
+    texto: Pedir el «sí» a dos modelos distintos y pagar si coinciden los dos
+  - id: b
+    texto: Comparar el importe en código antes de pagar y conservar el segundo modelo como capa extra
+  - id: c
+    texto: Poner temperatura 0 al segundo modelo para que sea estable
+  - id: d
+    texto: Dar al segundo modelo el historial completo para que tenga contexto
+  correctas:
+  - b
+  explicacion: La comparación no lee texto, así que no se la puede persuadir. El segundo modelo aporta otras señales, pero
+    no decide el límite.
+  distractores:
+    a: Los dos leen texto y pueden equivocarse a la vez.
+    c: Será más repetible, pero un texto convincente lo engañará de forma estable.
+    d: Más contexto ajeno significa más superficie para manipularlo.
+  referencia: https://genai.owasp.org/llm2026/llm032026-excessive-agency/
+- id: D4-008
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.3
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Tras añadir la regla «si se ha leído texto de terceros, la devolución la confirma el cliente», suben las confirmaciones
+    en peticiones legítimas. ¿Qué DOS medidas reducen la molestia sin perder la protección? (Elige DOS.)
+  opciones:
+  - id: a
+    texto: Permitir la acción si el modelo declara que el texto es inofensivo
+  - id: b
+    texto: Tramitar la devolución antes de leer el texto de terceros
+  - id: c
+    texto: Extraer los datos de ese texto con un lector sin permisos y esquema cerrado
+  - id: d
+    texto: Aplicar la regla solo de lunes a viernes
+  - id: e
+    texto: Confirmar de forma automática pasados diez segundos
+  correctas:
+  - b
+  - c
+  explicacion: Las dos evitan que el agente con permisos actúe después de haberse expuesto al texto original.
+  distractores:
+    a: Devuelve la decisión a quien puede estar manipulado.
+    d: Deja sin protección parte del tiempo sin relación con el riesgo.
+    e: Una confirmación que se da sola no confirma nada.
+  referencia: https://genai.owasp.org/llm2026/llm012026-prompt-injection/

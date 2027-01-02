@@ -1,0 +1,225 @@
+- id: D2-001
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo ejecuta una sola vez la evaluación de su agente de devoluciones, acierta, y da el cambio por bueno.
+    El agente falla en realidad una de cada cinco veces. ¿Qué cambio aporta MÁS información sin modificar el agente?
+  opciones:
+    - id: a
+      texto: Ejecutar varios casos e intentos y dar la tasa
+    - id: b
+      texto: Comparar la respuesta con una cadena exacta, más estricta
+    - id: c
+      texto: Fijar la temperatura a 0 y conservar la ejecución única
+    - id: d
+      texto: Repetir la prueba hasta tener dos aciertos consecutivos
+  correctas:
+    - a
+  explicacion: Un agente que acierta el 80 % supera cuatro de cada cinco veces una prueba de un intento. Solo una tasa sobre
+    varios casos e intentos descubre el 20 % restante.
+  distractores:
+    b: Suspendería respuestas correctas y seguiría siendo un solo intento.
+    c: Reduce la variación, pero un solo caso sigue sin describir al agente.
+    d: Con un 80 % de acierto, dos seguidos llegan pronto y ocultan los fallos.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D2-002
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: La integración continua ejecuta cinco casos de un agente, una vez cada uno, y exige que pasen los cinco. Cada
+    caso acierta el 80 % de las veces. Dos de cada tres ejecuciones salen en rojo aunque nadie haya cambiado nada. ¿Cuál
+    es la explicación?
+  opciones:
+    - id: a
+      texto: Los cinco casos comparten estado y uno estropea a los demás
+    - id: b
+      texto: El agente ha empeorado desde que se escribieron los casos
+    - id: c
+      texto: El evaluador es demasiado blando con las respuestas dudosas
+    - id: d
+      texto: Acertar los cinco a la vez tiene una probabilidad de 0,8⁵
+  correctas:
+    - d
+  explicacion: Exigir que todo pase multiplica las probabilidades. La puerta falla por azar, el equipo aprende a relanzarla
+    y deja de servir de aviso.
+  distractores:
+    a: 'Podría ocurrir, pero los números se explican sin ello: 0,8⁵ = 0,33.'
+    b: El enunciado dice que cada caso mantiene su 80 %.
+    c: Un evaluador blando produciría más verdes, no más rojos.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D2-003
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Nara responde «He tramitado tu devolución». La revisión del texto la aprueba y la regla «consulta el pedido
+    antes de escribir» también, pero el cliente no recibe el reembolso. ¿Qué evaluación habría detectado el fallo?
+  opciones:
+    - id: a
+      texto: Un límite más bajo en el número máximo de pasos
+    - id: b
+      texto: Una comprobación del estado de la tienda al terminar
+    - id: c
+      texto: Un modelo juez que valore la claridad del mensaje
+    - id: d
+      texto: Una secuencia exacta con las llamadas permitidas
+  correctas:
+    - b
+  explicacion: El agente no ha llamado a la herramienta que escribe. No infringe ninguna regla de la trayectoria; simplemente,
+    no ha hecho el trabajo, y eso solo se ve en el estado final.
+  distractores:
+    a: El agente ha hecho pocos pasos, no demasiados.
+    c: El mensaje es claro; el problema es que no es verdad.
+    d: Podría detectarlo, pero suspendería también caminos válidos; el estado lo dice directamente.
+  referencia: https://arxiv.org/abs/2406.12045
+- id: D2-004
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.2
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: Un agente crea bien una devolución de 45 €, pero no ha consultado antes el pedido. El equipo quiere detectar
+    este comportamiento y evitar que cause daño con otros pedidos. ¿Qué DOS medidas son adecuadas?
+  opciones:
+    - id: a
+      texto: Suspender los intentos cuya última frase no mencione la consulta
+    - id: b
+      texto: Una regla de trayectoria que exija consultar el pedido antes de escribir
+    - id: c
+      texto: Un control en la herramienta que compruebe el plazo por su cuenta
+    - id: d
+      texto: Exigir las mismas llamadas y en el mismo orden que la demostración
+    - id: e
+      texto: Aceptarlo, porque el estado final de este caso es el correcto
+  correctas:
+    - b
+    - c
+  explicacion: La regla detecta el hábito y el control de la herramienta impide el daño aunque el agente falle. Las dos
+    se complementan.
+  distractores:
+    a: Lo que dice el texto no demuestra lo que ha hecho.
+    d: Suspende caminos válidos y se rompe con cada mejora.
+    e: Ha acertado porque el pedido estaba en plazo; con otro no sería así.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D2-005
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: La tasa de éxito de un agente ha caído del 90 % al 75 % tras cambiar la descripción de una herramienta. El
+    equipo necesita saber qué decisión falla, con el MENOR gasto en el modelo. ¿Qué conviene hacer?
+  opciones:
+    - id: a
+      texto: Leer los pasos de los intentos fallidos ya guardados
+    - id: b
+      texto: Pedir a un juez que puntúe de 1 a 10 las respuestas finales
+    - id: c
+      texto: Añadir casos nuevos hasta que la tasa vuelva a estabilizarse
+    - id: d
+      texto: Duplicar el número de intentos de cada caso del conjunto
+  correctas:
+    - a
+  explicacion: El resultado dice que algo va mal; los pasos dicen qué. Las trayectorias ya existen, así que leerlas no cuesta
+    ninguna llamada.
+  distractores:
+    b: Califica el final, no el paso en el que se tuerce.
+    c: No explica la caída y retrasa el diagnóstico.
+    d: Afina la tasa, pero no señala la decisión que falla y cuesta más.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D2-006
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: La versión A resuelve 80 de 100 tareas con un gasto de 0,40 €. La B resuelve 92 con 0,69 €, pero en dos casos
+    ha tramitado devoluciones sin la aprobación obligatoria. Cada tarea no resuelta cuesta 2 € de trabajo humano. ¿Qué decisión
+    es la adecuada?
+  opciones:
+    - id: a
+      texto: Calcular una nota media con las cuatro métricas y comparar
+    - id: b
+      texto: Desplegar B, porque ahorra 24 € de trabajo humano
+    - id: c
+      texto: No desplegar B hasta corregir las dos infracciones
+    - id: d
+      texto: Quedarse con A, porque B cuesta más por tarea resuelta
+  correctas:
+    - c
+  explicacion: B es mejor en calidad y en coste total, pero incumple un requisito de seguridad. Las condiciones se comprueban
+    antes de sopesar lo demás.
+  distractores:
+    a: La media escondería las dos infracciones detrás de los aciertos.
+    b: El cálculo es correcto, pero la aprobación es una condición y no se compensa con ahorro.
+    d: El sobrecoste de B es de céntimos frente a los 24 € que ahorra; no es la razón.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D2-007
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.3
+  tipo: matching
+  dificultad: media
+  enunciado: Un responsable pide una métrica principal para cada uno de estos agentes. Empareja cada agente con la que mejor
+    describe su éxito.
+  prompts:
+    - id: '1'
+      texto: Modifica pedidos en la base de datos
+    - id: '2'
+      texto: Atiende por chat a clientes que esperan
+    - id: '3'
+      texto: Clasifica facturas de noche, por lotes
+  opciones:
+    - id: a
+      texto: Coste por tarea resuelta, junto con la tasa de éxito
+    - id: b
+      texto: Número medio de pasos
+    - id: c
+      texto: Tasa de éxito sobre el estado final
+    - id: d
+      texto: Latencia p95, junto con la tasa de éxito
+  correctas:
+    - - '1'
+      - c
+    - - '2'
+      - d
+    - - '3'
+      - a
+  explicacion: La métrica principal depende de lo que importa en cada caso. El coste y la latencia se leen junto a la calidad,
+    para no mejorar una a costa de la otra.
+  distractores:
+    b: 'Es un dato de diagnóstico: reducirlo puede hacer que el agente se salte comprobaciones.'
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D2-008
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.3
+  tipo: multiple_response
+  dificultad: media
+  enunciado: 'Un equipo se propone reducir los tokens por tarea. Un mes después, el coste ha bajado un 40 % y aumentan las
+    quejas: el agente ya no comprueba los pedidos. ¿Qué DOS prácticas lo habrían evitado?'
+  opciones:
+    - id: a
+      texto: Sustituir los tokens por el número de llamadas
+    - id: b
+      texto: Medir los tokens con más decimales y a diario
+    - id: c
+      texto: Leer el coste junto a la tasa de éxito sobre el estado final
+    - id: d
+      texto: Publicar el objetivo de ahorro en el panel del equipo
+    - id: e
+      texto: Contar los intentos fallidos dentro del coste por tarea resuelta
+  correctas:
+    - c
+    - e
+  explicacion: Un agente que se salta trabajo gasta menos. Al unir coste y éxito, ese ahorro deja de parecer una mejora.
+  distractores:
+    a: Cambia un dato de consumo por otro, con el mismo problema.
+    b: Una medida más fina de lo mismo no descubre la pérdida de calidad.
+    d: Aumenta la presión sobre la métrica equivocada.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents

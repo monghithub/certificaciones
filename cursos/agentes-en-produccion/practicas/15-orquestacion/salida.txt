@@ -1,0 +1,18 @@
+1. Tokens por consulta: un agente con todas las reglas o un clasificador y un especialista
+  consulta       generalista  enrutado
+  pedidos               1217       528
+  politicas             1198       528
+  devoluciones          1219       901
+2. Un solo agente frente a orquestador y trabajadores
+  2 expedientes de unos 100 tokens
+    un agente, de uno en uno       3 llamadas     819 tokens    2.3 s  contexto máximo 421
+    un agente, todo en un paso     2 llamadas     541 tokens    1.7 s  contexto máximo 408
+    orquestador                    6 llamadas     975 tokens    4.0 s  contexto máximo 260
+  10 expedientes de unos 100 tokens
+    un agente, de uno en uno      11 llamadas   10075 tokens    9.0 s  contexto máximo 1685
+    un agente, todo en un paso     2 llamadas    1807 tokens    3.6 s  contexto máximo 1564
+    orquestador                   22 llamadas    4547 tokens    8.1 s  contexto máximo 289
+  10 expedientes de unos 2000 tokens
+    un agente, de uno en uno      11 llamadas  114575 tokens    9.0 s  contexto máximo 20685
+    un agente, todo en un paso     2 llamadas   20807 tokens    3.6 s  contexto máximo 20564
+    orquestador                   22 llamadas   23547 tokens    8.1 s  contexto máximo 2160
