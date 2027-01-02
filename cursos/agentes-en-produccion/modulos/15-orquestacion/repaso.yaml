@@ -1,0 +1,287 @@
+- id: R15-001
+  dominio: 1
+  tarea: '1.5'
+  objetivo: 1.5.1
+  tipo: matching
+  dificultad: baja
+  enunciado: Empareja cada patrón con su idea principal.
+  prompts:
+  - id: '1'
+    texto: Encadenar
+  - id: '2'
+    texto: Enrutar
+  - id: '3'
+    texto: Paralelizar
+  - id: '4'
+    texto: Evaluar y corregir
+  opciones:
+  - id: a
+    texto: Se clasifica y se envía a un especialista
+  - id: b
+    texto: Se repite con el motivo del rechazo
+  - id: c
+    texto: Cada llamada usa la salida de la anterior
+  - id: d
+    texto: El modelo decide las partes de la tarea
+  - id: e
+    texto: Varias llamadas a la vez y se combinan
+  correctas:
+  - - '1'
+    - c
+  - - '2'
+    - a
+  - - '3'
+    - e
+  - - '4'
+    - b
+  explicacion: En los cuatro, los pasos los decide el código. Son flujos, no agentes.
+  distractores:
+    d: Eso define a un orquestador con trabajadores.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R15-002
+  dominio: 1
+  tarea: '1.5'
+  objetivo: 1.5.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es una puerta en un encadenado?
+  opciones:
+  - id: a
+    texto: Un modelo que redacta la respuesta final
+  - id: b
+    texto: Una comprobación entre dos pasos
+  - id: c
+    texto: Un límite de tokens para toda la cadena
+  - id: d
+    texto: Una herramienta que abre otra conversación
+  correctas:
+  - b
+  explicacion: Detiene un error antes de que el paso siguiente lo tome por un dato bueno.
+  distractores:
+    a: Redactar es uno de los pasos, no la comprobación.
+    c: Un presupuesto acota el gasto, no revisa el resultado.
+    d: 'No abre nada: decide si la cadena continúa.'
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R15-003
+  dominio: 1
+  tarea: '1.5'
+  objetivo: 1.5.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un clasificador acierta el 92 % de las veces y no hay forma de devolver un caso mal enviado. ¿Qué acierto máximo
+    tendrá el conjunto?
+  opciones:
+  - id: a
+    texto: Alrededor del 92 %, aunque los especialistas sean perfectos
+  - id: b
+    texto: El promedio del clasificador y los especialistas
+  - id: c
+    texto: El de los especialistas, que compensan la clasificación
+  - id: d
+    texto: Un 100 %, si los especialistas son perfectos
+  correctas:
+  - a
+  explicacion: El clasificador es el techo de lo que viene detrás. Por eso se mide por separado y se añade una ruta para lo
+    dudoso.
+  distractores:
+    b: Las dos etapas van seguidas; no se promedian.
+    c: Un especialista no puede resolver lo que le llega por error.
+    d: El 8 % mal clasificado no llega al especialista adecuado.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R15-004
+  dominio: 1
+  tarea: '1.5'
+  objetivo: 1.5.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cuándo mejora el acierto una votación entre varias llamadas?
+  opciones:
+  - id: a
+    texto: Cuando el número de votos es par
+  - id: b
+    texto: Cuando se hacen una detrás de otra
+  - id: c
+    texto: Cuando usan el mismo modelo y las mismas instrucciones
+  - id: d
+    texto: Cuando sus errores son independientes
+  correctas:
+  - d
+  explicacion: Con tres jueces independientes al 90 %, la mayoría acierta un 97,2 %. Si fallan a la vez, la mejora desaparece.
+  distractores:
+    a: Un número par puede acabar en empate.
+    b: El orden solo cambia la espera.
+    c: Tenderán a fallar en los mismos casos.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R15-005
+  dominio: 1
+  tarea: '1.5'
+  objetivo: 1.5.1
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el bucle de evaluar y corregir para que tenga un máximo de tres intentos y termine en cuanto el borrador
+    cumpla.
+  codigo:
+    lenguaje: python
+    fuente: "for _ in [[1]](3):\n    motivo = revisar(borrador)  # None si cumple\n    if motivo is [[2]]:\n        return\
+      \ borrador\n    borrador = generar(datos, corregir=motivo)\n"
+  huecos:
+  - id: '1'
+    respuestas:
+    - range
+  - id: '2'
+    respuestas:
+    - None
+  explicacion: El máximo evita que un criterio difícil de cumplir haga dar vueltas sin fin.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R15-006
+  dominio: 1
+  tarea: '1.5'
+  objetivo: 1.5.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué diferencia a un orquestador de una paralelización?
+  opciones:
+  - id: a
+    texto: Las partes las escribe el cliente
+  - id: b
+    texto: Las partes se ejecutan una detrás de otra
+  - id: c
+    texto: El modelo decide las partes
+  - id: d
+    texto: Las partes no se combinan al final
+  correctas:
+  - c
+  explicacion: En la paralelización, las partes están fijadas en el código. Si se pueden enumerar, no hace falta orquestador.
+  distractores:
+    a: El cliente plantea la tarea, no su reparto.
+    b: Los trabajadores pueden ir a la vez en los dos casos.
+    d: En los dos hay que unir los resultados.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R15-007
+  dominio: 1
+  tarea: '1.5'
+  objetivo: 1.5.2
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué tres elementos debe incluir el encargo a un trabajador?
+  opciones:
+  - id: a
+    texto: El formato del resultado
+  - id: b
+    texto: Los resultados de los demás trabajadores
+  - id: c
+    texto: Los límites de su parte
+  - id: d
+    texto: Un objetivo concreto
+  - id: e
+    texto: El historial completo del orquestador
+  correctas:
+  - a
+  - c
+  - d
+  explicacion: El trabajador solo sabe lo que dice su encargo. Anthropic añade indicaciones sobre herramientas y fuentes.
+  distractores:
+    b: Si los necesita, las partes no son independientes.
+    e: Anula la ventaja de un contexto separado.
+  referencia: https://www.anthropic.com/engineering/multi-agent-research-system
+- id: R15-008
+  dominio: 1
+  tarea: '1.5'
+  objetivo: 1.5.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Para qué sirve el protocolo A2A?
+  opciones:
+  - id: a
+    texto: Para conectar un agente con sus bases de datos
+  - id: b
+    texto: Para comunicar agentes entre sí
+  - id: c
+    texto: Para describir con un esquema la salida de un modelo
+  - id: d
+    texto: Para repartir la memoria de la tarjeta gráfica
+  correctas:
+  - b
+  explicacion: 'Su documentación los presenta como complementarios: MCP conecta con herramientas y A2A, con otros agentes.'
+  distractores:
+    a: 'Ese es el terreno de MCP: herramientas y recursos.'
+    c: Para eso se usa JSON Schema.
+    d: No tiene relación con la ejecución del modelo.
+  referencia: https://a2a-protocol.org/latest/topics/a2a-and-mcp/
+- id: R15-009
+  dominio: 1
+  tarea: '1.5'
+  objetivo: 1.5.3
+  tipo: multiple_response
+  dificultad: baja
+  enunciado: ¿Qué tres costes añade un sistema de varios agentes frente a uno solo?
+  opciones:
+  - id: a
+    texto: Una depuración más difícil
+  - id: b
+    texto: La obligación de usar un modelo distinto en cada uno
+  - id: c
+    texto: Un contexto más grande en cada agente
+  - id: d
+    texto: Instrucciones repetidas en cada trabajador
+  - id: e
+    texto: Información que se pierde en los traspasos
+  correctas:
+  - a
+  - d
+  - e
+  explicacion: A eso se suma la coordinación. Solo compensa si la tarea lo necesita y su valor lo paga.
+  distractores:
+    b: Pueden compartir modelo.
+    c: 'Al contrario: cada uno usa un contexto menor.'
+  referencia: https://www.anthropic.com/engineering/multi-agent-research-system
+- id: R15-010
+  dominio: 1
+  tarea: '1.5'
+  objetivo: 1.5.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una tarea cabe con holgura en una ventana y consiste en leer cinco fichas independientes. ¿Qué conviene probar
+    primero?
+  opciones:
+  - id: a
+    texto: Un agente que pida las cinco en el mismo paso
+  - id: b
+    texto: Un orquestador con cinco trabajadores
+  - id: c
+    texto: Un agente que las lea de una en una
+  - id: d
+    texto: Cinco agentes que se envíen mensajes entre ellos
+  correctas:
+  - a
+  explicacion: Pedir varias herramientas a la vez evita vueltas. En la práctica, es la opción que menos tokens gasta.
+  distractores:
+    b: Repite instrucciones y añade coordinación sin necesidad.
+    c: Reenvía lo leído en cada vuelta y gasta más.
+    d: Multiplica los traspasos en una tarea que no los requiere.
+  referencia: https://docs.ollama.com/capabilities/tool-calling
+- id: R15-011
+  dominio: 1
+  tarea: '1.5'
+  objetivo: 1.5.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué dice el estudio «Why Do Multi-Agent LLM Systems Fail?» sobre estos sistemas?
+  opciones:
+  - id: a
+    texto: Que superan a un solo agente en la mayoría de las tareas
+  - id: b
+    texto: Que sus fallos desaparecen al añadir un agente revisor
+  - id: c
+    texto: Que su mejora en las pruebas habituales suele ser mínima
+  - id: d
+    texto: Que fallan solo por usar modelos demasiado pequeños
+  correctas:
+  - c
+  explicacion: 'Identifica 14 modos de fallo en tres grupos. Otros datos, como los de Anthropic en investigación, sí muestran
+    mejoras grandes: depende de la tarea.'
+  distractores:
+    a: Señala lo contrario para las pruebas habituales.
+    b: La verificación es precisamente uno de los grupos de fallos.
+    d: Clasifica los fallos en diseño, coordinación y verificación.
+  referencia: https://arxiv.org/abs/2503.13657

@@ -1,0 +1,210 @@
+- id: D1-001
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una tienda recibe tres tipos de consulta, cada uno con sus pasos conocidos. Quiere probar cada paso por separado
+    y saber el coste por consulta de antemano. ¿Qué diseño encaja mejor?
+  opciones:
+  - id: a
+    texto: Un flujo que clasifica y sigue una de tres rutas programadas
+  - id: b
+    texto: Una llamada única con las políticas de la tienda
+  - id: c
+    texto: Un agente con las herramientas de los tres tipos
+  - id: d
+    texto: Un agente por cada tipo de consulta, coordinados
+  correctas:
+  - a
+  explicacion: 'Los pasos se pueden escribir y se pide un coste previsible: el código debe decidir el camino.'
+  distractores:
+    b: No puede consultar datos de cada pedido si alguien no los reúne antes.
+    c: El número de llamadas variaría y los pasos no se podrían probar como piezas fijas.
+    d: Añade coordinación y variabilidad a unos pasos que ya se conocen.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: D1-002
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo escribe unas instrucciones con 20 pasos obligatorios en orden para que su agente no se salte ninguno.
+    Aun así, omite alguno de vez en cuando. ¿Qué cambio resuelve la causa?
+  opciones:
+  - id: a
+    texto: Repetir los pasos al final de las instrucciones
+  - id: b
+    texto: Añadir un segundo agente que revise los pasos
+  - id: c
+    texto: Programar el orden en el código y dejar al modelo la redacción
+  - id: d
+    texto: Cambiar a un modelo con una ventana mayor
+  correctas:
+  - c
+  explicacion: Si el orden es fijo, es un flujo. Programarlo hace imposible saltarse un paso y deja al modelo la parte de
+    lenguaje.
+  distractores:
+    a: Puede reducir los olvidos, pero el orden sigue dependiendo del modelo.
+    b: Duplica el coste para vigilar algo que el código puede imponer.
+    d: 'El problema no es de espacio: los pasos ya caben.'
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: D1-003
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.1
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Un equipo duda entre un flujo y un agente para atender incidencias de envíos. ¿Qué dos observaciones apoyan usar
+    un agente?
+  opciones:
+  - id: a
+    texto: El orden de los pasos está fijado por una norma
+  - id: b
+    texto: No consiguen enumerar las rutas ni tras revisar 200 casos
+  - id: c
+    texto: Cada resultado cambia qué conviene mirar después
+  - id: d
+    texto: Necesitan saber de antemano el número de llamadas
+  - id: e
+    texto: El 95 % de los casos sigue dos caminos conocidos
+  correctas:
+  - b
+  - c
+  explicacion: El agente encaja cuando los pasos no se pueden prever y dependen de lo que se va encontrando.
+  distractores:
+    a: Un orden obligatorio se programa.
+    d: En un agente ese número varía; es una ventaja del flujo.
+    e: Apunta a un flujo con dos rutas y un traspaso para el resto.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: D1-004
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Con los mismos 500 casos, un flujo acierta el 94 % a 0,24 € por cada 1000 consultas y un agente, el 93,5 % a
+    1,01 € (precios ficticios). Se exige un 90 %. ¿Qué eliges si se busca la opción MÁS económica que cumpla?
+  opciones:
+  - id: a
+    texto: El agente, porque la diferencia de acierto es mínima
+  - id: b
+    texto: El agente, porque se adaptará a casos futuros
+  - id: c
+    texto: Ninguno, hasta que el flujo supere el 99 %
+  - id: d
+    texto: El flujo
+  correctas:
+  - d
+  explicacion: Los dos cumplen el umbral y el flujo cuesta unas cuatro veces menos. La complejidad solo se añade si mejora
+    el resultado.
+  distractores:
+    a: Con un acierto parecido, decide el coste, y el suyo es cuatro veces mayor.
+    b: Se paga hoy por una capacidad que los casos medidos no necesitan.
+    c: El umbral fijado es el 90 %; cambiarlo después invalida el criterio.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: D1-005
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un agente resuelve tareas de 10 decisiones y acierta el 74 %, con un 97 % por decisión. El equipo no puede cambiar
+    de modelo. ¿Qué medida sube MÁS el acierto?
+  opciones:
+  - id: a
+    texto: Lanzar las mismas 10 decisiones con más rapidez
+  - id: b
+    texto: Unir consultas en mejores herramientas para dejarlo en 3 decisiones
+  - id: c
+    texto: Añadir al principio un saludo que pida atención
+  - id: d
+    texto: Aumentar de 15 a 30 el límite máximo de pasos
+  correctas:
+  - b
+  explicacion: Con 3 decisiones, 0,97³ = 91,3 %. Acortar el camino con mejores herramientas mejora acierto, coste y espera
+    a la vez.
+  distractores:
+    a: Mejora la espera, no la probabilidad de acertar.
+    c: No cambia ni el número de decisiones ni la calidad de cada una.
+    d: Las tareas ya terminan; más margen no corrige decisiones malas.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: D1-006
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.3
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Nara tramita devoluciones y hay que redactar los criterios de éxito. ¿Qué dos condiciones deben ser obligatorias
+    y no promediarse con el resto?
+  opciones:
+  - id: a
+    texto: Ningún dato de un pedido ajeno en las respuestas
+  - id: b
+    texto: Un coste inferior a 0,02 € por consulta resuelta
+  - id: c
+    texto: Un tiempo medio de respuesta inferior a 5 segundos
+  - id: d
+    texto: Una valoración media de 4 sobre 5 en las encuestas
+  - id: e
+    texto: Ninguna devolución de más de 200 € sin aprobación
+  correctas:
+  - a
+  - e
+  explicacion: Un solo incumplimiento de una condición obligatoria bloquea la salida. En una media quedaría oculto.
+  distractores:
+    b: Es un objetivo económico; se puede compensar con otros.
+    c: 'Es un objetivo negociable: superarlo un poco no causa un daño grave.'
+    d: Es un objetivo de calidad, que admite grados.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D1-007
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Antes de medir, el equipo fijó un 90 % de acierto. El agente obtiene un 83 % y el responsable propone aceptar
+    un 80 % para llegar a la fecha. ¿Qué es lo adecuado?
+  opciones:
+  - id: a
+    texto: Quitar de la medición los casos en los que falla
+  - id: b
+    texto: Publicarlo y corregir con las quejas de los clientes
+  - id: c
+    texto: Aceptar el 80 % porque el agente ya lo supera
+  - id: d
+    texto: Reducir el alcance y volver a medir
+  correctas:
+  - d
+  explicacion: Dejar fuera las tareas que fallan y traspasarlas permite cumplir el criterio sin rebajarlo. Cambiar el umbral
+    exige un motivo distinto del resultado.
+  distractores:
+    a: Mejora la cifra sin mejorar el agente.
+    b: Traslada a los clientes unos errores que ya se conocen.
+    c: El umbral se ajustaría al resultado y dejaría de servir para decidir.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D1-008
+  dominio: 1
+  tarea: '1.1'
+  objetivo: 1.1.2
+  tipo: ordering
+  dificultad: media
+  enunciado: Un equipo va a decidir cómo automatizar las consultas de garantía. Ordena los pasos para no construir más de
+    lo necesario.
+  opciones:
+  - id: a
+    texto: Probar un flujo con las rutas conocidas
+  - id: b
+    texto: Fijar el umbral de acierto, coste y espera
+  - id: c
+    texto: Probar una llamada única con buen contexto
+  - id: d
+    texto: Probar un agente con límites
+  correctas:
+  - b
+  - c
+  - a
+  - d
+  explicacion: Primero el criterio y después las opciones, de la más sencilla a la más compleja. Se para en la primera que
+    cumple.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents

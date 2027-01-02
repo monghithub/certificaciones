@@ -1,0 +1,17 @@
+1. La misma pregunta con las dos versiones de la herramienta
+  pedidos: 1 llamada(s) -> Ahora mismo no puedo consultar tu pedido.
+  consultar_pedido: 2 llamada(s) -> Tu lámpara se entregó hace 5 días.
+  pedidos: definición 44 tokens, resultado 144 tokens
+  consultar_pedido: definición 88 tokens, resultado 29 tokens
+2. Reintento de una escritura cuya respuesta se ha perdido
+  sin clave
+    intento 1: tiempo agotado, sin respuesta
+    intento 2: VALE-002
+    vales emitidos: 2, importe total: 20.00 €
+  con clave de idempotencia
+    intento 1: tiempo agotado, sin respuesta
+    intento 2: VALE-001
+    vales emitidos: 1, importe total: 10.00 €
+3. Lo que rechaza la herramienta
+  15.00 €: la clave «conv-88/vale-1» ya se usó con otros datos; usa una nueva para otro vale
+  500.00 €: el importe debe ser mayor que 0 y como máximo 20 €; por encima, pásalo a una persona

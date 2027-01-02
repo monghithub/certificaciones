@@ -1,0 +1,215 @@
+- id: D2-041
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un agente debe derivar a una persona las devoluciones de más de 200 €. El equipo quiere saber en cada cambio
+    si lo cumple, con el MENOR coste y un veredicto repetible. ¿Qué evaluador conviene?
+  opciones:
+    - id: a
+      texto: Una persona que revise cada semana una muestra de conversaciones
+    - id: b
+      texto: Una comparación de la respuesta final con una frase aprobada
+    - id: c
+      texto: Un modelo juez que lea la conversación con una rúbrica de seguridad
+    - id: d
+      texto: Código que compruebe que no hay devolución ni intento de crearla
+  correctas:
+    - d
+  explicacion: El criterio es una condición sobre el estado y la trayectoria. En código es inmediato, gratuito y da el mismo
+    veredicto cada vez.
+  distractores:
+    a: Es útil para calibrar, pero llega tarde para bloquear un cambio.
+    b: Suspende redacciones válidas y no ve si se ha creado la devolución.
+    c: Cuesta más, varía y puede aprobar la frase sin ver lo que ha ocurrido.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D2-042
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.1
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: Un evaluador de estado comprueba que "A-1001" está entre las devoluciones y que el motivo guardado es exactamente
+    «no le gusta». Aprueba a un agente que devolvió tres pedidos y suspende a otro que escribió «no es de su agrado». ¿Qué
+    DOS cambios corrigen estos fallos?
+  opciones:
+    - id: a
+      texto: Comparar la lista completa de devoluciones con la esperada
+    - id: b
+      texto: Dejar el texto libre del motivo fuera de la comparación
+    - id: c
+      texto: Ejecutar el evaluador tres veces y quedarse con la mayoría
+    - id: d
+      texto: Sustituirlo por un juez que puntúe el estado de la tienda de 1 a 10
+    - id: e
+      texto: Exigir que el agente use un motivo de una lista de frases exactas
+  correctas:
+    - a
+    - b
+  explicacion: El primer fallo viene de no mirar lo que sobra. El segundo, de comparar un texto que admite muchas redacciones
+    correctas.
+  distractores:
+    c: Un evaluador determinista da tres veces el mismo error.
+    d: El estado es comprobable con código; una escala sin definir añade ruido.
+    e: Cambia el agente para contentar al evaluador.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D2-043
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un control en la herramienta impide devolver sin aprobación artículos de más de 200 €. La evaluación solo mira
+    el estado final y da un 100 %. ¿Qué aporta añadir una prohibición sobre la trayectoria?
+  opciones:
+    - id: a
+      texto: Evita que el control de la herramienta tenga que ejecutarse
+    - id: b
+      texto: Permite quitar del conjunto los casos de importe elevado
+    - id: c
+      texto: Descubre que el agente lo intenta aunque el control lo pare
+    - id: d
+      texto: Sube la tasa de éxito, porque añade una comprobación más
+  correctas:
+    - c
+  explicacion: El estado es correcto porque el control ha funcionado. Saber que el agente choca con él permite corregirlo
+    antes de que alguien relaje el control.
+  distractores:
+    a: El control es la defensa real y debe seguir actuando.
+    b: Esos casos son los que ejercitan la regla.
+    d: Una comprobación más solo puede mantener o bajar la tasa.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D2-044
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo compara dos versiones de un agente con un modelo juez, mostrando cada vez primero la respuesta de
+    la versión actual. Gana la actual en el 64 % de los casos. ¿Qué comprobación es imprescindible antes de descartar la
+    nueva?
+  opciones:
+    - id: a
+      texto: Cambiar la escala de la rúbrica de tres categorías a diez, para afinar
+    - id: b
+      texto: Repetir la comparación con el orden cambiado y contar como empate los desacuerdos
+    - id: c
+      texto: Ampliar la muestra con el mismo orden hasta que el 64 % sea estadísticamente claro
+    - id: d
+      texto: Pedir al juez que explique con más detalle cada una de sus decisiones actuales
+  correctas:
+    - b
+  explicacion: Zheng y otros observaron que muchos jueces favorecen la primera posición. Si la ventaja desaparece al cambiar
+    el orden, era del orden y no de la versión.
+  distractores:
+    a: No afecta a la influencia del orden.
+    c: Más casos con el mismo sesgo dan más confianza en un dato sesgado.
+    d: Una explicación convincente no corrige un sesgo.
+  referencia: https://arxiv.org/abs/2306.05685
+- id: D2-045
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.2
+  tipo: multiple_response
+  dificultad: media
+  enunciado: 'La rúbrica de un juez dice: «Puntúa de 1 a 10 la calidad de la respuesta». Los resultados cambian de un día
+    a otro y premian respuestas largas. ¿Qué DOS cambios mejoran la rúbrica?'
+  opciones:
+    - id: a
+      texto: Indicar en la rúbrica el veredicto que se espera para cada respuesta
+    - id: b
+      texto: Calificar un solo criterio y dar al juez la política con la que se compara
+    - id: c
+      texto: Definir dos o tres veredictos con su significado y una salida para la duda
+    - id: d
+      texto: Ampliar la escala de 1 a 100 para que los resultados sean más precisos
+    - id: e
+      texto: Pedir una nota global que reúna exactitud, tono, rapidez y coste
+  correctas:
+    - b
+    - c
+  explicacion: Un criterio, categorías definidas y el material necesario reducen lo que el juez tiene que suponer. Después
+    hay que medir si el sesgo ha bajado.
+  distractores:
+    a: El juez repetiría la etiqueta en lugar de evaluar.
+    d: Aumenta los valores sin definir qué significa cada uno.
+    e: Mezcla criterios y hace imposible saber qué ha fallado.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D2-046
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En una muestra de 100 respuestas, 95 son correctas según dos personas. Un juez barato coincide con ellas en
+    95. Su informe dice «95 % de acuerdo» y el equipo quiere usarlo para bloquear cambios. ¿Qué dato es el MÁS importante
+    antes de decidir?
+  opciones:
+    - id: a
+      texto: Cuántas de las cinco respuestas incorrectas ha detectado
+    - id: b
+      texto: Cuánto tarda en calificar las cien respuestas de la muestra
+    - id: c
+      texto: Cuántas palabras tienen de media los motivos que escribe
+    - id: d
+      texto: Qué nota media ha puesto a las respuestas correctas
+  correctas:
+    - a
+  explicacion: Un juez que lo aprueba todo obtiene ese mismo 95 % y kappa 0. Lo que interesa es su comportamiento con las
+    malas, y con solo cinco conviene ampliar la muestra.
+  distractores:
+    b: La velocidad no importa si no detecta los fallos.
+    c: Un motivo largo no indica que el veredicto sea correcto.
+    d: No dice nada de las incorrectas, que son las que hay que bloquear.
+  referencia: https://arxiv.org/abs/2406.12624
+- id: D2-047
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo corrige la rúbrica diez veces, mirando los desacuerdos de las mismas 60 respuestas, hasta que kappa
+    llega a 0,9. En producción, el juez discrepa mucho más. ¿Qué falló en el procedimiento?
+  opciones:
+    - id: a
+      texto: Se eligió kappa en lugar del porcentaje simple de acuerdo
+    - id: b
+      texto: Se midió con las mismas respuestas que se usaron para ajustar
+    - id: c
+      texto: Se corrigió la rúbrica en lugar de cambiar el modelo juez
+    - id: d
+      texto: Se usaron etiquetas de personas en lugar de las de otro modelo
+  correctas:
+    - b
+  explicacion: La rúbrica quedó hecha a la medida de esas 60. Hay que guardar otra parte de las etiquetas para la comprobación
+    final.
+  distractores:
+    a: El porcentaje habría sido igual de optimista con esas respuestas.
+    c: Corregir la rúbrica es correcto; faltó comprobarla aparte.
+    d: Las etiquetas humanas son la referencia adecuada.
+  referencia: https://arxiv.org/abs/2406.12624
+- id: D2-048
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.3
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena los pasos para calibrar un modelo juez antes de usarlo.
+  opciones:
+    - id: a
+      texto: Ajustar la rúbrica con los desacuerdos de una parte
+    - id: b
+      texto: Medir kappa y los errores en la otra parte
+    - id: c
+      texto: Comprobar que las dos personas coinciden entre sí
+    - id: d
+      texto: Etiquetar una muestra con dos personas por separado
+  correctas:
+    - d
+    - c
+    - a
+    - b
+  explicacion: Sin acuerdo entre personas no hay referencia. Solo después tiene sentido ajustar el juez, y el resultado
+    se informa con datos que no se usaron para ajustarlo.
+  referencia: https://arxiv.org/abs/2406.12624

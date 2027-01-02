@@ -1,0 +1,269 @@
+- id: R12-001
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.1
+  tipo: ordering
+  dificultad: baja
+  enunciado: Ordena lo que ocurre en una vuelta del bucle en la que el modelo pide una herramienta.
+  opciones:
+  - id: a
+    texto: La aplicación valida y ejecuta la petición
+  - id: b
+    texto: Se añade el resultado a los mensajes
+  - id: c
+    texto: Se envían los mensajes y los esquemas al modelo
+  - id: d
+    texto: El modelo devuelve una petición de herramienta
+  correctas:
+  - c
+  - d
+  - a
+  - b
+  explicacion: Después se vuelve a llamar al modelo con la lista ampliada. El modelo pide; la aplicación ejecuta.
+  referencia: https://docs.ollama.com/capabilities/tool-calling
+- id: R12-002
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Quién ejecuta una herramienta que ha pedido el modelo?
+  opciones:
+  - id: a
+    texto: La aplicación, tras validarla
+  - id: b
+    texto: El servidor que aloja el modelo
+  - id: c
+    texto: El cliente, desde el navegador
+  - id: d
+    texto: El propio modelo
+  correctas:
+  - a
+  explicacion: 'Por eso el control está en tu código: puede validar, limitar o rechazar cada petición.'
+  distractores:
+    b: En el laboratorio, Ollama devuelve la petición y no llama a tus funciones.
+    c: El cliente conversa; no ejecuta las funciones de la tienda.
+    d: El modelo solo genera una petición con el nombre y los argumentos.
+  referencia: https://docs.ollama.com/capabilities/tool-calling
+- id: R12-003
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.1
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el bucle para guardar el resultado de una herramienta con los nombres de la API de chat de Ollama.
+  codigo:
+    lenguaje: python
+    fuente: "mensajes.append({\"role\": \"[[1]]\", \"[[2]]\": llamada.nombre,\n                 \"content\": json.dumps(salida)})\n"
+  huecos:
+  - id: '1'
+    respuestas:
+    - tool
+  - id: '2'
+    respuestas:
+    - tool_name
+  explicacion: El papel tool identifica el resultado de una herramienta y tool_name dice de cuál. El contenido se envía como
+    texto.
+  referencia: https://docs.ollama.com/capabilities/tool-calling
+- id: R12-004
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cómo sabe el bucle que la respuesta es la final?
+  opciones:
+  - id: a
+    texto: Llega antes que las respuestas anteriores
+  - id: b
+    texto: No contiene peticiones de herramientas
+  - id: c
+    texto: Es más corta que la respuesta anterior
+  - id: d
+    texto: Contiene la palabra «finalmente»
+  correctas:
+  - b
+  explicacion: Se mira el campo estructurado de llamadas, no el texto.
+  distractores:
+    a: El tiempo de respuesta no dice nada sobre la tarea.
+    c: La longitud no indica si quedan pasos pendientes.
+    d: 'Interpretar el texto es frágil: la redacción cambia.'
+  referencia: https://docs.ollama.com/capabilities/tool-calling
+- id: R12-005
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué límite detecta antes que un agente repite la misma consulta con los mismos argumentos?
+  opciones:
+  - id: a
+    texto: El de longitud de la respuesta
+  - id: b
+    texto: El de tiempo total
+  - id: c
+    texto: El de tokens por ejecución
+  - id: d
+    texto: El de llamadas repetidas
+  correctas:
+  - d
+  explicacion: Cuenta cada combinación de herramienta y argumentos, y da un motivo de parada concreto.
+  distractores:
+    a: Acota el texto generado, no las llamadas.
+    b: Depende de lo que tarden las herramientas; no mira qué se pide.
+    c: Saltará cuando el historial crezca, bastante más tarde.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R12-006
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué un «no hagas más de cinco consultas» en las instrucciones no basta como límite?
+  opciones:
+  - id: a
+    texto: Las instrucciones se borran tras la primera vuelta
+  - id: b
+    texto: Solo se aplica a las herramientas de escritura
+  - id: c
+    texto: Es una petición que el modelo puede incumplir
+  - id: d
+    texto: El modelo no puede leer los números
+  correctas:
+  - c
+  explicacion: Una instrucción orienta; un contador en el código obliga. Se pueden usar los dos.
+  distractores:
+    a: Se reenvían en cada vuelta junto con el historial.
+    b: Una instrucción no distingue eso por sí misma.
+    d: Los lee; lo que no hay es un control que lo obligue.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R12-007
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué debe devolver el bucle además del texto?
+  opciones:
+  - id: a
+    texto: El motivo por el que se ha detenido
+  - id: b
+    texto: El nombre del cliente atendido
+  - id: c
+    texto: El código fuente de las herramientas
+  - id: d
+    texto: La temperatura que se ha usado
+  correctas:
+  - a
+  explicacion: Sin el motivo, una parada por límite parece una respuesta vacía y nadie reacciona.
+  distractores:
+    b: La aplicación ya lo conoce por la sesión.
+    c: No aporta nada a quien recibe el resultado.
+    d: Es configuración; no dice cómo terminó la ejecución.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: R12-008
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Según JSON Schema, ¿qué ocurre si una propiedad está en `properties` pero no en `required`?
+  opciones:
+  - id: a
+    texto: Es obligatoria
+  - id: b
+    texto: Es opcional y puede faltar
+  - id: c
+    texto: Se rellena con null
+  - id: d
+    texto: Se rechaza el esquema
+  correctas:
+  - b
+  explicacion: Un esquema que solo enumera properties acepta un objeto vacío. Hay que añadir required.
+  distractores:
+    a: Solo lo son las que aparecen en la lista required.
+    c: El esquema valida; no añade valores.
+    d: 'El esquema es correcto: describe una propiedad que puede faltar.'
+  referencia: https://json-schema.org/understanding-json-schema/reference/object
+- id: R12-009
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.3
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada capa de validación con el problema que detecta.
+  prompts:
+  - id: '1'
+    texto: Sintaxis
+  - id: '2'
+    texto: Forma
+  - id: '3'
+    texto: Significado
+  opciones:
+  - id: a
+    texto: El código no aparece en el mensaje del cliente
+  - id: b
+    texto: La respuesta tarda demasiado en llegar
+  - id: c
+    texto: El modelo añade «Claro:» antes del objeto
+  - id: d
+    texto: El valor no está en la lista permitida
+  correctas:
+  - - '1'
+    - c
+  - - '2'
+    - d
+  - - '3'
+    - a
+  explicacion: Van de lo general a lo específico. El esquema cubre la forma, pero no puede saber si el dato es cierto.
+  distractores:
+    b: Es un problema de latencia; lo detecta un tiempo límite.
+  referencia: https://docs.ollama.com/capabilities/structured-outputs
+- id: R12-010
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué campo de la petición de chat de Ollama recibe el esquema JSON?
+  opciones:
+  - id: a
+    texto: '`messages`'
+  - id: b
+    texto: '`options`'
+  - id: c
+    texto: '`format`'
+  - id: d
+    texto: '`tools`'
+  correctas:
+  - c
+  explicacion: La documentación aconseja, además, incluir el esquema en las instrucciones y validar la respuesta.
+  distractores:
+    a: Es la conversación. Conviene incluir ahí el esquema como texto, pero no es el campo que lo aplica.
+    b: Contiene parámetros de generación, como la temperatura.
+    d: Ahí van las definiciones de las herramientas.
+  referencia: https://docs.ollama.com/capabilities/structured-outputs
+- id: R12-011
+  dominio: 1
+  tarea: '1.2'
+  objetivo: 1.2.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Un dato puede faltar en el mensaje del cliente. ¿Cómo se refleja en el esquema?
+  opciones:
+  - id: a
+    texto: Poniendo un código de pedido de ejemplo por defecto
+  - id: b
+    texto: Pidiendo al modelo que lo deduzca del contexto
+  - id: c
+    texto: Quitando el campo de la validación
+  - id: d
+    texto: Permitiendo `null` en ese campo
+  correctas:
+  - d
+  explicacion: El modelo necesita una forma de decir que no lo sabe. Aun así hay que validar, porque puede inventarlo.
+  distractores:
+    a: Un valor de relleno se confundiría con un dato real.
+    b: Es una invitación a inventarlo.
+    c: Entonces tampoco se comprueban los valores que sí llegan.
+  referencia: https://json-schema.org/understanding-json-schema/reference/object

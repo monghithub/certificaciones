@@ -1,0 +1,207 @@
+- id: D4-021
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un asistente de banca llama a la API de cuentas con una clave de servicio que ve todas las cuentas. Un cliente
+    consigue que le muestre el saldo de otro. ¿Qué cambio ataca la causa?
+  opciones:
+  - id: a
+    texto: Añadir a las instrucciones que solo se muestren cuentas propias
+  - id: b
+    texto: Renovar la clave de servicio cada noche
+  - id: c
+    texto: Registrar cada consulta con su fecha para revisarla después
+  - id: d
+    texto: Llamar a la API con una credencial limitada al cliente de la sesión
+  correctas:
+  - d
+  explicacion: Con los derechos del cliente, la API rechaza la cuenta ajena aunque el modelo se equivoque.
+  distractores:
+    a: El modelo seguiría teniendo acceso a todas.
+    b: La clave nueva seguiría viendo todas las cuentas.
+    c: Permite investigarlo, pero la consulta se sirve igual.
+  referencia: https://genai.owasp.org/llm2026/llm032026-excessive-agency/
+- id: D4-022
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Tras una reclamación hay que demostrar si una reserva la canceló el viajero o su agente. El registro de la API
+    solo muestra «viajero 812» en los dos casos. ¿Qué debe contener el token para distinguirlos sin perder los derechos del
+    viajero?
+  opciones:
+  - id: a
+    texto: El agente como sujeto, con permisos sobre las reservas
+  - id: b
+    texto: El viajero como sujeto y el agente como actor
+  - id: c
+    texto: El viajero como sujeto, con una caducidad más corta
+  - id: d
+    texto: El viajero como sujeto y el nombre del modelo como audiencia
+  correctas:
+  - b
+  explicacion: 'Es la delegación de RFC 8693: «sub» dice de quién son los derechos y «act», quién actúa.'
+  distractores:
+    a: Se pierde en nombre de quién se actuaba y se amplía el acceso.
+    c: Acorta el riesgo, pero sigue sin verse al agente.
+    d: La audiencia indica para qué servicio vale el token, no quién lo usa.
+  referencia: https://www.rfc-editor.org/rfc/rfc8693
+- id: D4-023
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.1
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Una herramienta MCP recibe el token del usuario y necesita llamar a otra API. ¿Qué DOS prácticas son correctas?
+    (Elige DOS.)
+  opciones:
+  - id: a
+    texto: Guardar el token en la memoria del agente para otra sesión
+  - id: b
+    texto: Obtener un token propio para la API de destino
+  - id: c
+    texto: Reenviar el mismo token para conservar la identidad
+  - id: d
+    texto: Pedir al modelo que incluya el token en los argumentos
+  - id: e
+    texto: Comprobar que el token recibido se emitió para este servidor
+  correctas:
+  - b
+  - e
+  explicacion: La especificación de MCP exige validar la audiencia y prohíbe transmitir tokens que no son para el servidor.
+  distractores:
+    a: Podría reutilizarse en un contexto con menos garantías.
+    c: Rompe el control de audiencia y confunde los registros del destino.
+    d: El secreto entraría en el contexto y en las trazas.
+  referencia: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+- id: D4-024
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En 2000 conversaciones, el agente recibió permiso para crear devoluciones en todas y lo usó en 140. Se quiere
+    reducir la exposición SIN impedir esas devoluciones. ¿Qué se hace?
+  opciones:
+  - id: a
+    texto: Retirar el permiso y tramitar las devoluciones por teléfono
+  - id: b
+    texto: Mantener el permiso y anotar en la descripción que se use poco
+  - id: c
+    texto: Empezar con lectura y ampliar cuando el cliente pida devolver
+  - id: d
+    texto: Dar el permiso a la mitad de las conversaciones al azar
+  correctas:
+  - c
+  explicacion: 1860 conversaciones (el 93 %) dejan de llevar un permiso de escritura que no usaban.
+  distractores:
+    a: Impide las 140 devoluciones que el agente resolvía.
+    b: La descripción no reduce lo que el agente puede hacer.
+    d: Deja sin servicio a clientes que lo necesitan y expone a otros.
+  referencia: https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+- id: D4-025
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un agente de informes necesita consultar ventas por región. El equipo duda entre una herramienta que acepta cualquier
+    SQL con un usuario administrador y otras opciones. ¿Cuál limita MÁS el daño de una consulta manipulada?
+  opciones:
+  - id: a
+    texto: Una herramienta con el parámetro «región» y un usuario de solo lectura sobre una vista
+  - id: b
+    texto: La herramienta de SQL libre, con una instrucción que prohíbe modificar datos de las tablas
+  - id: c
+    texto: La herramienta de SQL libre, que rechaza las consultas con la palabra DELETE
+  - id: d
+    texto: Una herramienta con el parámetro «región» que mantiene el usuario administrador
+  correctas:
+  - a
+  explicacion: Reduce la operación, los datos visibles y el permiso real de la base de datos.
+  distractores:
+    b: El usuario administrador puede escribir y la instrucción no lo impide.
+    c: Quedan otras órdenes, y se pueden leer todas las tablas.
+    d: Mejora la interfaz, pero un fallo en ella conserva todo el poder debajo.
+  referencia: https://genai.owasp.org/llm2026/llm032026-excessive-agency/
+- id: D4-026
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un agente de viajes comprueba los permisos al empezar. Una conversación duró dos horas y canceló un vuelo cuando
+    la cuenta del usuario ya estaba bloqueada. ¿Qué lo evita?
+  opciones:
+  - id: a
+    texto: Comprobar los permisos dos veces al empezar la sesión
+  - id: b
+    texto: Limitar a diez los mensajes de cada conversación
+  - id: c
+    texto: Pedir al modelo que pregunte si la cuenta sigue activa
+  - id: d
+    texto: Evaluar la política antes de cada acción con el estado actual
+  correctas:
+  - d
+  explicacion: El permiso cambió entre la comprobación y el uso. Hay que mirarlo en el momento de actuar.
+  distractores:
+    a: Las dos comprobaciones serían anteriores al bloqueo.
+    b: Acota la duración, pero el bloqueo puede llegar en el segundo mensaje.
+    c: El modelo no es la fuente de ese dato ni quien aplica el permiso.
+  referencia: https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/
+- id: D4-027
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.3
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: Una política recibe «crear_devolucion» con código, motivo e importe, y compara ese importe con el límite. Un
+    cliente consigue devoluciones de 400 € con un límite de 200 €. ¿Qué DOS cambios lo corrigen? (Elige DOS.)
+  opciones:
+  - id: a
+    texto: Validar que «importe» es un número positivo
+  - id: b
+    texto: Describir mejor el parámetro «importe» para el modelo
+  - id: c
+    texto: Leer el importe del pedido en el sistema
+  - id: d
+    texto: Bajar el límite a 100 €
+  - id: e
+    texto: Quitar «importe» de los parámetros de la herramienta
+  correctas:
+  - c
+  - e
+  explicacion: El modelo rellena los argumentos y puede escribir otra cantidad. El dato que decide debe venir de una fuente
+    que él no controla.
+  distractores:
+    a: Un 1 falso es un número positivo.
+    b: Ayuda a rellenarlo bien, pero no impide un valor falso.
+    d: El importe declarado seguiría siendo el que decide.
+  referencia: https://genai.owasp.org/llm2026/llm032026-excessive-agency/
+- id: D4-028
+  dominio: 4
+  tarea: '4.2'
+  objetivo: 4.2.3
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena lo que ocurre con una llamada en el agente del laboratorio, desde que el modelo la propone.
+  opciones:
+  - id: a
+    texto: El resultado vuelve al modelo como dato
+  - id: b
+    texto: La política decide si se permite
+  - id: c
+    texto: La herramienta aplica las reglas del negocio
+  - id: d
+    texto: Se validan los argumentos contra el esquema
+  correctas:
+  - d
+  - b
+  - c
+  - a
+  explicacion: Primero la forma, después el permiso y al final el negocio. Así la política trabaja con argumentos bien formados
+    y la tienda no recibe peticiones no autorizadas.
+  referencia: https://genai.owasp.org/llm2026/llm032026-excessive-agency/

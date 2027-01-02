@@ -1,0 +1,286 @@
+- id: R23-001
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es un evaluador determinista?
+  opciones:
+    - id: a
+      texto: Código que, con los mismos datos, da el mismo veredicto
+    - id: b
+      texto: Una persona experta que aplica una lista de criterios
+    - id: c
+      texto: Un agente que repite la tarea para comparar resultados
+    - id: d
+      texto: Un modelo de lenguaje con la temperatura fijada a cero
+  correctas:
+    - a
+  explicacion: Puede comprobar el estado final, una regla de la trayectoria o un formato. Es rápido, barato y fácil de depurar.
+  distractores:
+    b: Es una evaluación humana; dos personas pueden discrepar.
+    c: Repetir la tarea mide la variación, no la califica.
+    d: 'Sigue siendo un modelo: su veredicto puede cambiar y no explica una regla.'
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R23-002
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué orden recomienda Anthropic al elegir evaluadores?
+  opciones:
+    - id: a
+      texto: Personas donde se pueda, código donde haga falta y modelos con mesura
+    - id: b
+      texto: Modelos para el estado, código para el texto y personas para el coste
+    - id: c
+      texto: Modelos donde se pueda, personas donde haga falta y código con mesura
+    - id: d
+      texto: Código donde se pueda, modelos donde haga falta y personas con mesura
+  correctas:
+    - d
+  explicacion: Lo comprobable con una condición no necesita un juez. El modelo se reserva para el texto libre, y las personas,
+    para calibrar y validar.
+  distractores:
+    a: Las personas son lentas y caras para ser la primera opción.
+    b: El estado se comprueba con código; el coste se mide.
+    c: Un juez es más caro y menos fiable que una condición en código.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R23-003
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué conviene que un evaluador devuelva el motivo del fallo?
+  opciones:
+    - id: a
+      texto: Porque evita tener que probar el propio evaluador
+    - id: b
+      texto: Porque permite agrupar los fallos sin abrir cada trayectoria
+    - id: c
+      texto: Porque el agente lo lee y se corrige en el siguiente intento
+    - id: d
+      texto: Porque convierte el veredicto en una puntuación parcial
+  correctas:
+    - b
+  explicacion: Con quince fallos a la vez, «se esperaba [] y hay [A-1004]» señala la causa. Un False obliga a investigarlos
+    uno a uno.
+  distractores:
+    a: El evaluador también es código y necesita sus pruebas.
+    c: El agente no debe ver el veredicto de la evaluación.
+    d: Un motivo es una explicación, no una puntuación.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R23-004
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué dos pruebas mínimas necesita un evaluador?
+  opciones:
+    - id: a
+      texto: Dos ejecuciones del mismo intento, para ver que coinciden
+    - id: b
+      texto: Un intento corto y otro largo, los dos con el resultado correcto
+    - id: c
+      texto: Un intento bueno que debe pasar y uno malo que debe fallar
+    - id: d
+      texto: Un intento de desarrollo y otro del conjunto reservado
+  correctas:
+    - c
+  explicacion: Un evaluador que lo aprueba todo da un 100 %, y eso no llama la atención. El intento malo a propósito lo
+    descubre.
+  distractores:
+    a: Un evaluador roto también puede coincidir consigo mismo.
+    b: Comprueba la longitud, pero no que detecte un fallo.
+    d: El lado del reparto no dice si el evaluador funciona.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R23-005
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es el sesgo de posición de un modelo juez?
+  opciones:
+    - id: a
+      texto: Que el juez favorezca las respuestas escritas por su mismo modelo
+    - id: b
+      texto: Que el veredicto cambie según qué respuesta se muestre primero
+    - id: c
+      texto: Que el juez apruebe respuestas que una persona rechazaría
+    - id: d
+      texto: Que el juez prefiera las respuestas más largas aunque repitan ideas
+  correctas:
+    - b
+  explicacion: Aparece al comparar dos respuestas. Se combate preguntando en los dos órdenes y tratando el desacuerdo como
+    empate.
+  distractores:
+    a: Eso es el sesgo de afinidad.
+    c: Eso es la benevolencia.
+    d: Eso es el sesgo de longitud.
+  referencia: https://arxiv.org/abs/2306.05685
+- id: R23-006
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Para qué se incluye «no_se_sabe» entre los veredictos de una rúbrica?
+  opciones:
+    - id: a
+      texto: Para que la tasa de aprobados suba al descartar los casos dudosos
+    - id: b
+      texto: Para que el juez gaste menos tokens en las respuestas complicadas
+    - id: c
+      texto: Para que el juez no invente un veredicto cuando le faltan datos
+    - id: d
+      texto: Para que la salida cumpla el esquema JSON que se le ha pedido
+  correctas:
+    - c
+  explicacion: Anthropic aconseja dar una salida a la duda. Esos casos van a una persona y, si son muchos, hay que revisar
+    la rúbrica o el material.
+  distractores:
+    a: Descartarlos para subir la tasa falsearía el resultado.
+    b: El ahorro no es el objetivo.
+    d: Cualquiera de los valores del esquema lo cumpliría.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R23-007
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué asegura una salida estructurada en un modelo juez?
+  opciones:
+    - id: a
+      texto: Que la respuesta tiene la forma pedida
+    - id: b
+      texto: Que el veredicto coincide con el de una persona
+    - id: c
+      texto: Que el motivo explica de verdad el veredicto
+    - id: d
+      texto: Que la longitud de la respuesta no influye
+  correctas:
+    - a
+  explicacion: El esquema fija los campos y los valores admitidos. En la práctica, un juez devuelve seis JSON válidos y
+    se equivoca en dos veredictos.
+  distractores:
+    b: Eso solo se sabe al comparar con etiquetas humanas.
+    c: El motivo puede ser falso o contradictorio y cumplir el esquema.
+    d: El esquema no elimina el sesgo de longitud.
+  referencia: https://docs.ollama.com/capabilities/structured-outputs
+- id: R23-008
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.2
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada sesgo con la medida que lo reduce.
+  prompts:
+    - id: '1'
+      texto: Posición
+    - id: '2'
+      texto: Longitud
+    - id: '3'
+      texto: Errores de cálculo
+  opciones:
+    - id: a
+      texto: Subir la temperatura
+    - id: b
+      texto: Dar una respuesta de referencia
+    - id: c
+      texto: Separar el error en respuestas cortas y largas
+    - id: d
+      texto: Preguntar en los dos órdenes
+  correctas:
+    - - '1'
+      - d
+    - - '2'
+      - c
+    - - '3'
+      - b
+  explicacion: Zheng y otros proponen cambiar el orden y usar una referencia. El sesgo de longitud hay que medirlo, porque
+    pedir que «no cuente» no basta.
+  distractores:
+    a: Añade variación a los veredictos y no corrige ninguno de los tres problemas.
+  referencia: https://arxiv.org/abs/2306.05685
+- id: R23-009
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué valor toma la kappa de Cohen si dos evaluadores coinciden lo mismo que por azar?
+  opciones:
+    - id: a
+      texto: '-1'
+    - id: b
+      texto: 0,5
+    - id: c
+      texto: '0'
+    - id: d
+      texto: '1'
+  correctas:
+    - c
+  explicacion: Kappa descuenta el acuerdo esperado por azar. Por eso un juez que lo aprueba todo obtiene 0, aunque su porcentaje
+    de acuerdo sea alto.
+  distractores:
+    a: Un valor negativo indica que coinciden menos que por azar.
+    b: No tiene un significado especial en esta medida.
+    d: Es el valor cuando coinciden en todos los casos.
+  referencia: https://arxiv.org/abs/2406.12624
+- id: R23-010
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.3
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el cálculo de la kappa de Cohen con 85 coincidencias en 100 respuestas. La persona aprueba 45 y el
+    juez, 50.
+  codigo:
+    lenguaje: python
+    fuente: |
+      observado = 85 / 100
+      esperado = 0.45 * 0.50 + 0.55 * [[1]]
+      kappa = (observado - esperado) / (1 - [[2]])   # 0.70
+  huecos:
+    - id: '1'
+      respuestas:
+        - '0.50'
+        - '0.5'
+        - '.5'
+        - '.50'
+    - id: '2'
+      respuestas:
+        - esperado
+  explicacion: El juez suspende el otro 50 %, así que por azar coincidirían en «incorrecta» 0,55 × 0,50. El esperado es
+    0,50 y kappa, 0,35 / 0,50 = 0,70.
+  referencia: https://arxiv.org/abs/2406.12624
+- id: R23-011
+  dominio: 2
+  tarea: '2.3'
+  objetivo: 2.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué se mide antes el acuerdo entre dos personas?
+  opciones:
+    - id: a
+      texto: Porque kappa solo se puede calcular entre personas
+    - id: b
+      texto: Porque permite prescindir de la rúbrica del juez
+    - id: c
+      texto: Porque duplica las etiquetas y reduce el error
+    - id: d
+      texto: Porque indica hasta dónde se puede exigir al juez
+  correctas:
+    - d
+  explicacion: Si dos expertos no coinciden, la rúbrica es ambigua y no hay una respuesta correcta a la que el juez pueda
+    acercarse.
+  distractores:
+    a: Se calcula entre dos evaluadores de cualquier tipo.
+    b: 'Es al revés: las dos personas y el juez usan la misma rúbrica.'
+    c: Son dos opiniones de las mismas respuestas, no más respuestas.
+  referencia: https://arxiv.org/abs/2306.05685

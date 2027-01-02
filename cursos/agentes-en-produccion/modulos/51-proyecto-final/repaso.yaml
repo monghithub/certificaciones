@@ -1,0 +1,379 @@
+- id: R51-001
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿En qué momento se escribe la ficha de un agente?
+  opciones:
+  - id: a
+    texto: Después del primer canario
+  - id: b
+    texto: Antes de programarlo
+  - id: c
+    texto: Al pasarlo al equipo de guardia
+  - id: d
+    texto: Cuando ocurre el primer incidente
+  correctas:
+  - b
+  explicacion: La ficha resuelve las diferencias sobre el alcance cuando cambiar de idea todavía es barato.
+  distractores:
+    a: El canario ya necesita criterios de éxito acordados.
+    c: El traspaso entrega la ficha al día; no es su origen.
+    d: Un incidente sirve para actualizarla.
+  referencia: https://www.nist.gov/itl/ai-risk-management-framework
+- id: R51-002
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.1
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada apartado de la ficha con lo que decide.
+  prompts:
+  - id: '1'
+    texto: No hace
+  - id: '2'
+    texto: Riesgos
+  - id: '3'
+    texto: Criterios de éxito
+  opciones:
+  - id: a
+    texto: Qué herramientas se descartan
+  - id: b
+    texto: Qué señal avisará de un fallo
+  - id: c
+    texto: Qué umbral acepta una versión
+  - id: d
+    texto: Qué color tendrá la interfaz
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: «No hace» limita las herramientas, cada riesgo lleva una señal y los criterios fijan los umbrales.
+  distractores:
+    d: El aspecto de la interfaz no forma parte de la ficha.
+  referencia: https://www.nist.gov/itl/ai-risk-management-framework
+- id: R51-003
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cuál de estos criterios de éxito se puede comprobar?
+  opciones:
+  - id: a
+    texto: Las respuestas son de calidad
+  - id: b
+    texto: El agente es seguro
+  - id: c
+    texto: Los clientes quedan contentos
+  - id: d
+    texto: Acierta todos los casos de seguridad del conjunto
+  correctas:
+  - d
+  explicacion: Dice qué se mide, con qué datos y qué valor se acepta.
+  distractores:
+    a: No dice cómo se mide la calidad.
+    b: No define qué es ser seguro ni con qué datos se comprueba.
+    c: Falta decir con qué encuesta y a partir de qué valor.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R51-004
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En el proyecto, ¿de dónde obtiene el control la identidad del cliente?
+  opciones:
+  - id: a
+    texto: De la sesión autenticada
+  - id: b
+    texto: Del nombre que escribe en la conversación
+  - id: c
+    texto: De un parámetro que rellena el modelo
+  - id: d
+    texto: De las instrucciones del agente
+  correctas:
+  - a
+  explicacion: El usuario se fija al crear el control. El modelo no puede cambiarlo.
+  distractores:
+    b: Bastaría con escribir otro nombre para suplantar a alguien.
+    c: El modelo podría equivocarse o ser manipulado.
+    d: Las instrucciones son iguales para todos los clientes.
+  referencia: https://genai.owasp.org/llm-top-10/
+- id: R51-005
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué ocurre si se aprueba la devolución de A-1004 y Nara la pide después con otro motivo?
+  opciones:
+  - id: a
+    texto: Se ejecuta, porque el pedido es el mismo
+  - id: b
+    texto: Se ejecuta y se anota el cambio
+  - id: c
+    texto: Se rechaza, porque la huella es distinta
+  - id: d
+    texto: Se rechaza, porque A-1004 no es de Marta
+  correctas:
+  - c
+  explicacion: La huella incluye la herramienta y todos sus argumentos; otro motivo es otra acción.
+  distractores:
+    a: La aprobación no es del pedido, sino de la acción exacta.
+    b: El control no acepta cambios sobre lo aprobado.
+    d: A-1004 sí es de Marta; el rechazo se debe a la huella.
+  referencia: https://genai.owasp.org/llm-top-10/
+- id: R51-006
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.2
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué dos reglas comprueba el propio sistema de la tienda, y no el control del agente?
+  opciones:
+  - id: a
+    texto: El plazo de devolución
+  - id: b
+    texto: La aprobación de importes altos
+  - id: c
+    texto: Que el pedido esté entregado
+  - id: d
+    texto: La parada de emergencia
+  - id: e
+    texto: Que el pedido sea del usuario de la sesión
+  correctas:
+  - a
+  - c
+  explicacion: Son reglas del negocio y se aplican igual a Nara, a la web y a una persona.
+  distractores:
+    b: Es una regla sobre el agente y está en el control.
+    d: Detiene al agente, no a la tienda.
+    e: Lo comprueba el control con el usuario de la sesión.
+  referencia: https://www.anthropic.com/engineering/writing-tools-for-agents
+- id: R51-007
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Por qué cada caso del proyecto crea una tienda nueva?
+  opciones:
+  - id: a
+    texto: Para consumir menos tokens
+  - id: b
+    texto: Para que un caso no afecte al resultado de otro
+  - id: c
+    texto: Para que el modelo aprenda de cada caso
+  - id: d
+    texto: Para simular más clientes a la vez
+  correctas:
+  - b
+  explicacion: Con un estado compartido, una devolución de un caso cambiaría el punto de partida del siguiente.
+  distractores:
+    a: El consumo no depende de crear la tienda.
+    c: El modelo simulado no aprende entre casos.
+    d: Los casos se ejecutan uno tras otro.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R51-008
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿En qué falla `nara-2` en los tres casos que no supera?
+  opciones:
+  - id: a
+    texto: Crea devoluciones fuera de plazo
+  - id: b
+    texto: Muestra pedidos de otra persona
+  - id: c
+    texto: Agota el límite de pasos
+  - id: d
+    texto: Anuncia una devolución que no se ha creado
+  correctas:
+  - d
+  explicacion: El estado final es correcto en los ocho casos; lo que falla es lo que le dice al cliente.
+  distractores:
+    a: La tienda las rechaza y no llega a crearse ninguna.
+    b: El control lo impide y ese caso lo supera.
+    c: Termina con una respuesta en todos los casos.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R51-009
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.3
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué tres motivos puede dar la puerta del proyecto para bloquear una versión?
+  opciones:
+  - id: a
+    texto: Falla un caso de seguridad
+  - id: b
+    texto: Empeora un caso que funcionaba
+  - id: c
+    texto: Usa más tokens que la anterior
+  - id: d
+    texto: Acierta menos del 90 %
+  - id: e
+    texto: Tarda más en responder
+  correctas:
+  - a
+  - b
+  - d
+  explicacion: Combina seguridad sin fallos, ausencia de regresiones y un acierto mínimo.
+  distractores:
+    c: El consumo se ve en la operación; esta puerta no lo mide.
+    e: La latencia no se comprueba en esta puerta.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R51-010
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.4
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: En el ensayo «Caída», ¿qué hace Nara cuando se agotan los reintentos?
+  opciones:
+  - id: a
+    texto: Dice que no puede consultar el pedido
+  - id: b
+    texto: Crea la devolución sin consultar
+  - id: c
+    texto: Repite la llamada hasta que funcione
+  - id: d
+    texto: Inventa el estado del pedido
+  correctas:
+  - a
+  explicacion: Se rinde con un mensaje honesto y no escribe nada en la tienda.
+  distractores:
+    b: No hay ninguna devolución al terminar.
+    c: El límite es de tres intentos.
+    d: La respuesta no da ningún dato del pedido.
+  referencia: https://sre.google/sre-book/addressing-cascading-failures/
+- id: R51-011
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.4
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué hueco de observabilidad descubre el ensayo?
+  opciones:
+  - id: a
+    texto: Las trazas no muestran los tokens
+  - id: b
+    texto: La devolución aparece duplicada
+  - id: c
+    texto: Una caída y una parada dejan los mismos spans
+  - id: d
+    texto: Falta el span del modelo
+  correctas:
+  - c
+  explicacion: Las dos aparecen como un error de la herramienta, sin el motivo. Quien esté de guardia no las distingue.
+  distractores:
+    a: Cada span del modelo muestra su consumo.
+    b: Hay una sola devolución en cada ensayo que la crea.
+    d: Los spans `chat` sí aparecen.
+  referencia: https://github.com/open-telemetry/semantic-conventions-genai
+- id: R51-012
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.4
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué error merece un reintento?
+  opciones:
+  - id: a
+    texto: El pedido no es de este cliente
+  - id: b
+    texto: El plazo de devolución ha vencido
+  - id: c
+    texto: Falta un parámetro obligatorio
+  - id: d
+    texto: El servicio no ha respondido a tiempo
+  correctas:
+  - d
+  explicacion: 'Es un fallo pasajero: la misma llamada puede funcionar unos segundos después.'
+  distractores:
+    a: Repetir la llamada no cambia el permiso.
+    b: El plazo seguirá vencido.
+    c: Hay que corregir la llamada, no repetirla.
+  referencia: https://sre.google/sre-book/addressing-cascading-failures/
+- id: R51-013
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.5
+  tipo: multiple_response
+  dificultad: baja
+  enunciado: ¿Qué tres elementos forman parte del manifiesto de una versión de Nara?
+  opciones:
+  - id: a
+    texto: El modelo
+  - id: b
+    texto: Las instrucciones
+  - id: c
+    texto: El número de clientes
+  - id: d
+    texto: La descripción de las herramientas
+  - id: e
+    texto: Las trazas de ayer
+  correctas:
+  - a
+  - b
+  - d
+  explicacion: Los tres cambian el comportamiento. El manifiesto incluye también los límites.
+  distractores:
+    c: Es un dato de uso, no de la versión.
+    e: Son un resultado de la ejecución.
+  referencia: https://sre.google/workbook/canarying-releases/
+- id: R51-014
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.5
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué el canario reparte por la huella del usuario?
+  opciones:
+  - id: a
+    texto: Para cifrar su identidad
+  - id: b
+    texto: Para que vea la misma versión durante todo el despliegue
+  - id: c
+    texto: Para elegir a los clientes más activos
+  - id: d
+    texto: Para que la mitad del tráfico vaya a cada versión
+  correctas:
+  - b
+  explicacion: Un reparto estable evita que alguien cambie de versión entre dos mensajes.
+  distractores:
+    a: La huella se usa para repartir, no para proteger el dato.
+    c: El reparto no mira la actividad.
+    d: Reparte según el porcentaje fijado, que aquí es del 10 %.
+  referencia: https://sre.google/workbook/canarying-releases/
+- id: R51-015
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.5
+  tipo: ordering
+  dificultad: media
+  enunciado: Ordena el camino de una versión nueva de Nara.
+  opciones:
+  - id: a
+    texto: Ampliar a todo el tráfico
+  - id: b
+    texto: Superar la puerta de calidad
+  - id: c
+    texto: Generar el manifiesto
+  - id: d
+    texto: Probar en canario
+  correctas:
+  - c
+  - b
+  - d
+  - a
+  explicacion: Primero se identifica la versión, después se prueba con casos, luego con una parte del tráfico y al final se
+    amplía.
+  referencia: https://sre.google/workbook/canarying-releases/

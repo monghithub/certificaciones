@@ -1,0 +1,240 @@
+- id: R43-001
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué dos criterios clasifican una acción en este módulo?
+  opciones:
+  - id: a
+    texto: Latencia y coste
+  - id: b
+    texto: Impacto y reversibilidad
+  - id: c
+    texto: Herramienta y modelo
+  - id: d
+    texto: Fecha y autor
+  correctas:
+  - b
+  explicacion: Cuánto daño hace si sale mal y si se puede deshacer.
+  distractores:
+    a: Son medidas de operación.
+    c: Dos acciones de la misma herramienta pueden tener riesgos distintos.
+    d: Sirven para auditar, no para clasificar el riesgo.
+  referencia: https://genai.owasp.org/llm2026/llm032026-excessive-agency/
+- id: R43-002
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué exportar mil fichas de clientes se trata como irreversible?
+  opciones:
+  - id: a
+    texto: Porque la exportación borra las fichas originales
+  - id: b
+    texto: Porque mil fichas superan el contexto del modelo
+  - id: c
+    texto: Porque las lecturas necesitan más permisos que las escrituras
+  - id: d
+    texto: Porque un dato que ha salido no se puede recoger
+  correctas:
+  - d
+  explicacion: Aunque la operación sea de lectura, la fuga no se deshace.
+  distractores:
+    a: Exportar no borra nada.
+    b: El tamaño del contexto no tiene que ver con deshacer la acción.
+    c: El permiso requerido depende del caso y no decide la reversibilidad.
+  referencia: https://genai.owasp.org/llm2026/llm032026-excessive-agency/
+- id: R43-003
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué va primero, la política de autorización o la aprobación humana?
+  opciones:
+  - id: a
+    texto: La aprobación
+  - id: b
+    texto: Las dos a la vez
+  - id: c
+    texto: La política
+  - id: d
+    texto: La que tarde menos
+  correctas:
+  - c
+  explicacion: No tiene sentido preguntar por algo que no está permitido, y una aprobación no amplía los permisos.
+  distractores:
+    a: Una persona distraída podría saltarse un permiso.
+    b: Generaría peticiones inútiles para acciones no permitidas.
+    d: El orden depende de lo que decide cada una, no de su velocidad.
+  referencia: https://genai.owasp.org/llm2026/llm032026-excessive-agency/
+- id: R43-004
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.2
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué DOS propiedades debe tener una aprobación de una acción concreta? (Elige DOS.)
+  opciones:
+  - id: a
+    texto: Caduca
+  - id: b
+    texto: Sirve una sola vez
+  - id: c
+    texto: La redacta el modelo
+  - id: d
+    texto: Vale para acciones parecidas
+  - id: e
+    texto: La concede quien la solicita
+  correctas:
+  - a
+  - b
+  explicacion: Así no se ejecuta fuera de tiempo ni se repite con el mismo permiso.
+  distractores:
+    c: La pantalla se construye con datos del sistema.
+    d: Está ligada a la huella de una acción exacta.
+    e: Debe darla otra persona con autoridad.
+  referencia: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+- id: R43-005
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Para qué sirve la huella en una aprobación?
+  opciones:
+  - id: a
+    texto: Para ligarla a una acción exacta
+  - id: b
+    texto: Para cifrar los datos del cliente
+  - id: c
+    texto: Para identificar a quien aprueba
+  - id: d
+    texto: Para acortar el mensaje al modelo
+  correctas:
+  - a
+  explicacion: Si cambia un argumento o el estado mostrado, la huella recalculada no coincide.
+  distractores:
+    b: 'Una huella no cifra: no se puede recuperar el contenido a partir de ella.'
+    c: La persona se guarda aparte, con su sesión.
+    d: No es su función, aunque ocupe poco.
+  referencia: https://docs.python.org/3/library/hashlib.html
+- id: R43-006
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.2
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el cálculo para que la misma acción dé siempre la misma huella, aunque cambie el orden de sus claves.
+  codigo:
+    lenguaje: python
+    fuente: 'texto = json.dumps(accion, [[1]]=True, ensure_ascii=False)
+
+      huella = hashlib.sha256(texto.[[2]]()).hexdigest()'
+  huecos:
+  - id: '1'
+    respuestas:
+    - sort_keys
+  - id: '2'
+    respuestas:
+    - encode
+  explicacion: «sort_keys» fija el orden de las claves y «encode» convierte el texto en bytes, que es lo que admite SHA-256.
+  referencia: https://docs.python.org/3/library/json.html
+- id: R43-007
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cuándo se marca como usada la aprobación?
+  opciones:
+  - id: a
+    texto: Al terminar la jornada
+  - id: b
+    texto: Antes de ejecutar la herramienta
+  - id: c
+    texto: Cuando el cliente cierra el chat
+  - id: d
+    texto: Después de comprobar el resultado
+  correctas:
+  - b
+  explicacion: Evita que dos intentos simultáneos la aprovechen. Si la ejecución falla, se pide otra.
+  distractores:
+    a: Durante el día se podría reutilizar.
+    c: El cierre no guarda relación con la ejecución.
+    d: Entre la ejecución y la marca cabría un segundo intento.
+  referencia: https://genai.owasp.org/llm2026/llm032026-excessive-agency/
+- id: R43-008
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es la fatiga de aprobaciones?
+  opciones:
+  - id: a
+    texto: Rechazar peticiones por falta de información suficiente
+  - id: b
+    texto: Agotar el presupuesto de tokens antes de terminar
+  - id: c
+    texto: Perder aprobaciones porque caducan sin que nadie responda
+  - id: d
+    texto: Aprobar por inercia tras recibir demasiadas peticiones
+  correctas:
+  - d
+  explicacion: Anthropic cuenta que los usuarios de su agente aceptan el 93 % de las peticiones de permiso.
+  distractores:
+    a: Es una revisión que funciona, aunque pida más datos.
+    b: Es un límite del bucle del agente.
+    c: Indica falta de personal o plazos cortos, no inercia.
+  referencia: https://www.anthropic.com/engineering/claude-code-auto-mode
+- id: R43-009
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué es una solicitud de control?
+  opciones:
+  - id: a
+    texto: Una petición urgente que salta la cola
+  - id: b
+    texto: Una petición que ya se aprobó ayer
+  - id: c
+    texto: Una petición preparada que debe rechazarse
+  - id: d
+    texto: Una petición que envía el cliente
+  correctas:
+  - c
+  explicacion: Se mezcla con las reales para medir la atención y no se ejecuta aunque se apruebe.
+  distractores:
+    a: Eso sería una prioridad.
+    b: Sería una repetición.
+    d: El cliente origina peticiones reales.
+  referencia: https://genai.owasp.org/agentic-applications-2026/asi09-human-agent-trust-exploitation/
+- id: R43-010
+  dominio: 4
+  tarea: '4.3'
+  objetivo: 4.3.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Se envían 2 solicitudes de control y se detectan las 2. ¿Qué se puede afirmar?
+  opciones:
+  - id: a
+    texto: Que la muestra es demasiado pequeña para concluir
+  - id: b
+    texto: Que la supervisión detecta el 100 % de los errores
+  - id: c
+    texto: Que ya no hace falta seguir midiendo
+  - id: d
+    texto: Que la mitad de los errores se escapa
+  correctas:
+  - a
+  explicacion: 'Con 2 aciertos de 2, la tasa de fallo real aún podría ser muy alta (límite superior del 95 %: 78 %).'
+  distractores:
+    b: Es la proporción observada, no la tasa real.
+    c: Con tan pocos datos hace falta medir más.
+    d: Los datos no apuntan a ese valor.
+  referencia: https://genai.owasp.org/agentic-applications-2026/asi09-human-agent-trust-exploitation/

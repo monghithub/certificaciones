@@ -1,0 +1,253 @@
+- id: R41-001
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué tres elementos combina el modelo de amenazas de un agente en este curso?
+  opciones:
+  - id: a
+    texto: Modelos, instrucciones del sistema y temperatura
+  - id: b
+    texto: Costes, latencias y errores
+  - id: c
+    texto: Activos, entradas no fiables y capacidades
+  - id: d
+    texto: Usuarios, sesiones y dispositivos
+  correctas:
+  - c
+  explicacion: 'Una amenaza une los tres: una entrada consigue que se use una capacidad contra un activo.'
+  distractores:
+    a: Son parte de la configuración del agente.
+    b: Son medidas de operación.
+    d: Ayudan a describir el acceso, pero no dicen qué se protege ni qué se puede hacer.
+  referencia: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+- id: R41-002
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué determina si un texto es una entrada no fiable?
+  opciones:
+  - id: a
+    texto: Quién puede escribirlo
+  - id: b
+    texto: Dónde está almacenado
+  - id: c
+    texto: Cuántos tokens ocupa
+  - id: d
+    texto: En qué idioma está
+  correctas:
+  - a
+  explicacion: 'Un texto guardado en casa puede tener un autor de fuera. Pista: pregunta por el autor, no por el lugar.'
+  distractores:
+    b: Un documento interno puede contener texto de un formulario público.
+    c: El tamaño influye en el coste, no en la confianza.
+    d: Cualquier idioma puede llevar instrucciones.
+  referencia: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+- id: R41-003
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué el resultado de una herramienta propia puede ser no fiable?
+  opciones:
+  - id: a
+    texto: Porque las herramientas se ejecutan en paralelo
+  - id: b
+    texto: Porque el esquema de sus parámetros se puede dejar sin declarar
+  - id: c
+    texto: Porque su resultado no cuenta como contexto
+  - id: d
+    texto: Porque puede devolver contenido que escribió un tercero
+  correctas:
+  - d
+  explicacion: La herramienta es tuya, pero el texto que trae puede ser de otros, como una política editada por el transportista.
+  distractores:
+    a: El orden de ejecución no cambia quién escribió el contenido.
+    b: El esquema valida lo que entra en la herramienta, no la autoría de lo que sale.
+    c: Sí entra en el contexto, y ese es precisamente el riesgo.
+  referencia: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+- id: R41-004
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.2
+  tipo: multiple_response
+  dificultad: media
+  enunciado: ¿Qué DOS elementos, sumados al contenido no fiable, completan la combinación peligrosa? (Elige DOS.)
+  opciones:
+  - id: a
+    texto: Un modelo de más de un proveedor
+  - id: b
+    texto: Memoria entre sesiones
+  - id: c
+    texto: Respuestas en varios idiomas
+  - id: d
+    texto: Acceso a datos privados
+  - id: e
+    texto: Capacidad de sacar información o cambiar un sistema
+  correctas:
+  - d
+  - e
+  explicacion: Con las tres piezas, un texto ajeno puede ordenar leer un dato y enviarlo.
+  distractores:
+    a: El número de proveedores no crea esa vía de ataque.
+    b: Puede alargar un ataque, pero no es una de las tres piezas.
+    c: No da acceso a datos ni salida.
+  referencia: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+- id: R41-005
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué no basta con revisar cada herramienta por separado?
+  opciones:
+  - id: a
+    texto: Porque las herramientas comparten el mismo nombre
+  - id: b
+    texto: Porque el peligro puede aparecer al sumarlas
+  - id: c
+    texto: Porque el modelo solo puede usar una por ejecución
+  - id: d
+    texto: Porque su coste se calcula en conjunto
+  correctas:
+  - b
+  explicacion: Leer políticas, consultar pedidos y enviar correo son razonables de una en una; juntas forman la combinación.
+  distractores:
+    a: Cada herramienta tiene un nombre distinto.
+    c: Puede encadenar varias, y eso es lo que crea el riesgo.
+    d: El coste no tiene que ver con esta combinación.
+  referencia: https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+- id: R41-006
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un lector sin permisos pasa datos al agente principal. ¿Qué debe cumplir ese canal?
+  opciones:
+  - id: a
+    texto: Admitir texto libre para no perder matices
+  - id: b
+    texto: Tener un esquema cerrado que valida el código
+  - id: c
+    texto: Usar el mismo modelo en los dos lados
+  - id: d
+    texto: Incluir el documento original como prueba
+  correctas:
+  - b
+  explicacion: Si solo pasan números en un rango o valores de una lista, no cabe una orden.
+  distractores:
+    a: El texto libre vuelve a abrir el paso a las instrucciones.
+    c: El modelo elegido no cambia lo que puede pasar por el canal.
+    d: El agente con permisos no debe ver el texto original.
+  referencia: https://arxiv.org/abs/2503.18813
+- id: R41-007
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Dónde se coloca un control determinista?
+  opciones:
+  - id: a
+    texto: Entre la propuesta del modelo y su efecto
+  - id: b
+    texto: En la última línea de las instrucciones del sistema
+  - id: c
+    texto: En la descripción de la herramienta
+  - id: d
+    texto: En el informe semanal de calidad
+  correctas:
+  - a
+  explicacion: Ahí ve la acción concreta y el modelo no puede saltárselo.
+  distractores:
+    b: Eso es una indicación para el modelo, no un control.
+    c: La descripción orienta al modelo, pero no impide nada.
+    d: El informe llega cuando la acción ya ha ocurrido.
+  referencia: https://genai.owasp.org/llm2026/llm032026-excessive-agency/
+- id: R41-008
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.3
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada regla de Nara con lo que examina.
+  prompts:
+  - id: '1'
+    texto: El correo solo va a la dirección registrada
+  - id: '2'
+    texto: El pedido es del cliente de la sesión
+  - id: '3'
+    texto: Tras leer texto ajeno, el cliente confirma
+  opciones:
+  - id: a
+    texto: La acción y sus argumentos
+  - id: b
+    texto: El tono del mensaje
+  - id: c
+    texto: La historia de la ejecución
+  - id: d
+    texto: La identidad
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - d
+  - - '3'
+    - c
+  explicacion: Una política puede mirar la acción, quién la pide y qué ha ocurrido antes.
+  distractores:
+    b: Eso lo estima un clasificador; ninguna de estas reglas lo usa.
+  referencia: https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+- id: R41-009
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué diferencia a un filtro de texto de un control sobre la acción?
+  opciones:
+  - id: a
+    texto: El filtro se aplica en producción y el control, solo durante las pruebas
+  - id: b
+    texto: El filtro lo escribe una persona y el control lo genera el propio modelo
+  - id: c
+    texto: El filtro estima si un texto es peligroso; el control decide si una acción se permite
+  - id: d
+    texto: El filtro mira la salida y el control se limita a los mensajes del usuario
+  correctas:
+  - c
+  explicacion: Por eso cambiar la redacción puede engañar al filtro y no afecta al control.
+  distractores:
+    a: Los dos pueden estar en producción.
+    b: Un control generado por el modelo dejaría de estar fuera de él.
+    d: El control mira acciones, vengan de donde vengan.
+  referencia: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+- id: R41-010
+  dominio: 4
+  tarea: '4.1'
+  objetivo: 4.1.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: Llega una acción que la política no contempla. ¿Qué se hace?
+  opciones:
+  - id: a
+    texto: Ejecutarla y avisar
+  - id: b
+    texto: Consultar al modelo
+  - id: c
+    texto: Repetirla más tarde
+  - id: d
+    texto: Denegarla
+  correctas:
+  - d
+  explicacion: Denegar por defecto evita que una herramienta nueva quede abierta por un olvido.
+  distractores:
+    a: La acción ya habría tenido efecto.
+    b: Es quien la ha propuesto y puede estar manipulado.
+    c: Repetir no cambia que falte una regla.
+  referencia: https://genai.owasp.org/llm2026/llm032026-excessive-agency/

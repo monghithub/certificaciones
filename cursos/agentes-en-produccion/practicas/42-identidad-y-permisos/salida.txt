@@ -1,0 +1,21 @@
+1. Ana consulta su pedido, el de Luis y uno que no existe
+  ana vía agente:nara | consultar_pedido A-1001 | PERMITE | permitida
+  ana vía agente:nara | consultar_pedido A-1003 | DENIEGA | propietario
+  ana vía agente:nara | consultar_pedido A-9999 | DENIEGA | propietario
+2. Sesión de solo lectura que intenta devolver
+  ana vía agente:nara | crear_devolucion A-1001 | DENIEGA | ámbito
+3. Marta devuelve un pedido de 310 €
+  marta vía agente:nara | consultar_pedido A-1004 | PERMITE | permitida
+  marta vía agente:nara | crear_devolucion A-1004 | DENIEGA | importe
+4. El permiso caduca a mitad de la ejecución (15 minutos; cada paso tarda 10)
+  ana vía agente:nara | consultar_pedido A-1001 | PERMITE | permitida
+  ana vía agente:nara | consultar_pedido A-1002 | PERMITE | permitida
+  ana vía agente:nara | crear_devolucion A-1001 | DENIEGA | caducidad
+5. Todas las combinaciones de cliente, acción y pedido
+  36 casos, 7 permitidos, 0 sobre pedidos ajenos
+  consultar_pedido: ['ana A-1001', 'ana A-1002', 'luis A-1003', 'marta A-1004']
+  crear_devolucion: ['ana A-1001', 'ana A-1002', 'luis A-1003']
+  borrar_pedido: []
+6. Autorizada no significa válida: las reglas de la tienda siguen decidiendo
+  política: permitida
+  tienda: {'error': 'el pedido A-1003 se entregó hace 45 días; el plazo es de 30'}

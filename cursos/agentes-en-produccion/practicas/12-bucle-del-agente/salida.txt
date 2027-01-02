@@ -9,3 +9,13 @@
 3. Agota el presupuesto de tokens
   paso 1: consultar_pedido({'codigo': 'A-9999'}) -> {'error': 'no existe el pedido «A-9999»; el formato es A-NNNN'}
   ('max_tokens', '')
+4. Salida estructurada: se valida y se corrige
+  intento 1: Claro: {"intencion": "devolucion"} -> no es JSON; responde solo con el objeto, sin texto alrededor
+  intento 2: {"intencion": "devolucion", "codigo": "A-1234"} -> el código A-1234 no aparece en el mensaje del cliente; si no lo da, usa null
+  intento 3: {"intencion": "devolucion", "codigo": null} -> válida
+  {'intencion': 'devolucion', 'codigo': None}
+5. Salida estructurada: no se corrige y se agotan los intentos
+  intento 1: {"intencion": "reembolso", "codigo": null} -> intencion debe ser una de: estado, devolucion, otra
+  intento 2: {"intencion": "reembolso", "codigo": null} -> intencion debe ser una de: estado, devolucion, otra
+  intento 3: {"intencion": "reembolso", "codigo": null} -> intencion debe ser una de: estado, devolucion, otra
+  None

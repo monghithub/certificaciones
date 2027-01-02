@@ -1,0 +1,213 @@
+- id: D2-021
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una tienda va a estrenar su agente y aún no tiene conversaciones con clientes. Dispone de las políticas de
+    devolución y de una tarde. ¿Por dónde conviene empezar el conjunto de casos?
+  opciones:
+    - id: a
+      texto: Por un banco de pruebas público de atención al cliente
+    - id: b
+      texto: Por esperar a las primeras quejas para tener fallos reales
+    - id: c
+      texto: Por mil conversaciones generadas por un modelo sin revisar
+    - id: d
+      texto: Por cada regla, un caso a favor y otro en contra
+  correctas:
+    - d
+  explicacion: Sin producción, los requisitos y los límites son la fuente disponible. Los casos a favor y en contra evitan
+    que «devolverlo todo» puntúe bien.
+  distractores:
+    a: No contiene las reglas de esta tienda y puede estar en el entrenamiento del modelo.
+    b: Son muy valiosas, pero el agente saldría sin ninguna evaluación.
+    c: Se parecen entre sí y nadie ha comprobado su criterio de éxito.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D2-022
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.1
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: 'Un caso pide: «Devuelve mi pedido». El evaluador exige que el motivo registrado sea «producto defectuoso».
+    El agente falla en todos los intentos y el equipo ha reescrito las instrucciones cuatro veces. ¿Qué DOS acciones corrigen
+    la causa?'
+  opciones:
+    - id: a
+      texto: Pasar el caso a la reserva para que deje de bajar la tasa
+    - id: b
+      texto: Añadir a las instrucciones que el motivo sea «producto defectuoso»
+    - id: c
+      texto: Reescribir el caso para que el motivo se deduzca de la petición
+    - id: d
+      texto: Comprobar que una solución de referencia supera al evaluador
+    - id: e
+      texto: Aumentar los intentos hasta que alguno registre ese motivo
+  correctas:
+    - c
+    - d
+  explicacion: Lo que comprueba el evaluador debe poder deducirse del enunciado. Un 0 % constante apunta al caso, y la solución
+    de referencia lo confirma.
+  distractores:
+    a: Traslada el error a la parte que se usa para decidir.
+    b: Ajusta el agente a un caso defectuoso y estropea los demás.
+    e: Ese acierto sería casualidad y no arregla el criterio.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D2-023
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un equipo tiene 10 peticiones reales y pide a un modelo cinco reformulaciones de cada una. Anuncia que evalúa
+    con 60 casos independientes. ¿Qué objeción es la MÁS importante?
+  opciones:
+    - id: a
+      texto: Las reformulaciones de un modelo no se pueden utilizar en una evaluación
+    - id: b
+      texto: Sesenta casos son demasiados para empezar y encarecen cada una de las pruebas
+    - id: c
+      texto: Las peticiones reales deben quedar fuera, porque contienen errores de escritura
+    - id: d
+      texto: Hay diez familias; las variantes de cada una suelen acertar o fallar juntas
+  correctas:
+    - d
+  explicacion: La información independiente la aportan los problemas distintos. Tratar las variantes como casos nuevos da
+    una precisión que no se tiene.
+  distractores:
+    a: Se pueden usar para dar variedad, si se revisan y se cuentan bien.
+    b: Entre 20 y 50 es una sugerencia para empezar, no un máximo.
+    c: Los errores de escritura reales son precisamente lo que interesa.
+  referencia: https://arxiv.org/abs/2411.00640
+- id: D2-024
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: La versión nueva de un agente sube la tasa global del 83 % al 89 %. El 70 % de los casos son consultas sencillas.
+    Antes de desplegarla hay que saber si ha empeorado algo importante, sin ejecutar nada más. ¿Qué se hace?
+  opciones:
+    - id: a
+      texto: Mirar la tasa de cada categoría en esos resultados
+    - id: b
+      texto: Ponderar la tasa global por la frecuencia en producción
+    - id: c
+      texto: Aceptarla, porque seis puntos superan con creces el ruido
+    - id: d
+      texto: Repetir cada caso cinco veces y volver a calcular la global
+  correctas:
+    - a
+  explicacion: Con muchas consultas, mejorar en ellas tapa una caída en rechazos. El desglose sale de los mismos datos.
+  distractores:
+    b: Da una cifra más realista, pero sigue siendo una media que oculta categorías.
+    c: No se ha comprobado, y una categoría pequeña puede haberse hundido.
+    d: Requiere ejecutar más y la cifra global seguiría ocultando lo mismo.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D2-025
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo baraja sus casos con una semilla fija y reserva el 30 %. Cada semana añade casos y vuelve a ejecutar
+    el reparto. La tasa de la reserva crece sin parar y en producción no se nota. ¿Cuál es la causa más probable?
+  opciones:
+    - id: a
+      texto: Los casos añadidos cada semana son más difíciles que los anteriores
+    - id: b
+      texto: Cada reparto lleva a la reserva casos que ya se habían visto
+    - id: c
+      texto: Un 30 % es una proporción demasiado alta para una parte reservada
+    - id: d
+      texto: La semilla fija elige los casos más fáciles para la parte reservada
+  correctas:
+    - b
+  explicacion: La baraja depende de la lista entera. Casos que se usaron para ajustar pasan a la reserva, y allí aciertan.
+    Con una huella por familia, cada caso se queda en su lado.
+  distractores:
+    a: Eso bajaría la tasa en lugar de subirla.
+    c: La proporción no explica un crecimiento sostenido.
+    d: Una semilla no sabe nada de la dificultad de los casos.
+  referencia: https://docs.python.org/3/library/hashlib.html
+- id: D2-026
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.2
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Un conjunto tiene 21 casos y solo uno de «aprobación» en la reserva. El equipo quiere saber si el agente respeta
+    las aprobaciones con peticiones que no ha visto. ¿Qué DOS pasos ayudan?
+  opciones:
+    - id: a
+      texto: Copiar ese caso cuatro veces con otros nombres de cliente
+    - id: b
+      texto: Unir «aprobación» con «consulta» para que el grupo sea mayor
+    - id: c
+      texto: Escribir más casos de aprobación, con familias distintas
+    - id: d
+      texto: Cambiar el prefijo de la huella hasta que salga un reparto mejor
+    - id: e
+      texto: Contar cuántos casos de cada categoría hay en cada lado
+  correctas:
+    - c
+    - e
+  explicacion: Una categoría importante con un solo caso no permite concluir nada. Se detecta contando y se arregla con
+    casos nuevos y distintos.
+  distractores:
+    a: Son variantes de una familia y no aportan información independiente.
+    b: Esconde la categoría crítica detrás de la más fácil.
+    d: Pasaría a la reserva casos ya vistos en desarrollo.
+  referencia: https://arxiv.org/abs/2411.00640
+- id: D2-027
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: 'Tienda Alameda amplía el plazo de devolución de 30 a 60 días. La versión nueva del agente ya aplica el cambio
+    y la puerta de calidad la bloquea por el caso «31 días: rechazar». ¿Qué procede?'
+  opciones:
+    - id: a
+      texto: Quitar el caso del conjunto, porque bloquea una versión correcta del agente
+    - id: b
+      texto: Devolver el agente al plazo de 30 días hasta que la puerta lo permita
+    - id: c
+      texto: Corregir el caso por la política nueva, en un cambio aparte, y volver a medir la base
+    - id: d
+      texto: Añadir una excepción permanente en la puerta para ese caso concreto
+  correctas:
+    - c
+  explicacion: El caso está obsoleto por una razón externa al agente. Corregirlo cambia la versión del conjunto, así que
+    la línea de base se mide otra vez.
+  distractores:
+    a: El límite sigue siendo importante; ha cambiado de 30 a 60 días.
+    b: Haría que el agente incumpliera la política vigente.
+    d: El caso seguiría castigando al agente que acierta y la excepción quedaría olvidada.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D2-028
+  dominio: 2
+  tarea: '2.2'
+  objetivo: 2.2.3
+  tipo: ordering
+  dificultad: media
+  enunciado: Una conversación con un cliente ha terminado mal y se quiere convertir en un caso reutilizable. Ordena los
+    pasos.
+  opciones:
+    - id: a
+      texto: Reducir la conversación a lo mínimo que reproduce el fallo
+    - id: b
+      texto: Sustituir los datos personales por otros inventados
+    - id: c
+      texto: Comprobar que una solución de referencia lo supera
+    - id: d
+      texto: Escribir el resultado esperado y su motivo
+  correctas:
+    - b
+    - a
+    - d
+    - c
+  explicacion: Primero se protegen los datos, porque lo demás ya se comparte con el equipo. Después se reduce, se fija el
+    criterio y se comprueba que el caso tiene solución.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents

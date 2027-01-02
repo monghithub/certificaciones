@@ -1,0 +1,207 @@
+- id: D1-081
+  dominio: 1
+  tarea: '1.5'
+  objetivo: 1.5.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Nara extrae los datos de una reclamación, calcula la compensación y redacta la respuesta en tres llamadas al
+    modelo. A veces el importe es incorrecto. ¿Qué cambio es el MÁS fiable?
+  opciones:
+  - id: a
+    texto: Añadir una cuarta llamada que revise la redacción del texto
+  - id: b
+    texto: Pedir la compensación tres veces y quedarse con la más repetida
+  - id: c
+    texto: Calcular la compensación con código entre las dos llamadas
+  - id: d
+    texto: Unir las tres llamadas en una sola, con más instrucciones
+  correctas:
+  - c
+  explicacion: 'Una regla con números se programa: es exacta y gratuita. Además, sirve de puerta antes de redactar.'
+  distractores:
+    a: Revisa el estilo; el importe ya llega mal.
+    b: Triplica el coste de una operación que el código hace con exactitud.
+    d: El cálculo seguiría en manos del modelo, y sin poder comprobarlo.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: D1-082
+  dominio: 1
+  tarea: '1.5'
+  objetivo: 1.5.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un enrutador envía cada mensaje a «pedidos» o «devoluciones». Un 9 % de los mensajes no es de ninguno de los
+    dos tipos y recibe respuestas absurdas. ¿Qué se debe añadir PRIMERO?
+  opciones:
+  - id: a
+    texto: Un modelo mayor en las dos rutas existentes
+  - id: b
+    texto: Una ruta para lo que no encaja en ninguna de las dos
+  - id: c
+    texto: Un especialista en pedidos con más herramientas
+  - id: d
+    texto: Una votación entre los dos especialistas
+  correctas:
+  - b
+  explicacion: El clasificador está obligado a elegir mal. Con una ruta para lo dudoso, esos casos van a una persona o a un
+    generalista.
+  distractores:
+    a: Respondería mejor a una pregunta que no le corresponde.
+    c: Seguiría recibiendo mensajes que no son de pedidos.
+    d: Ninguno de los dos tiene la respuesta.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: D1-083
+  dominio: 1
+  tarea: '1.5'
+  objetivo: 1.5.1
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Un equipo aplica «evaluar y corregir» a los correos de Nara. El evaluador rechaza casi todo con «podría ser mejor»
+    y cada correo cuesta seis llamadas. ¿Qué dos cambios lo arreglan?
+  opciones:
+  - id: a
+    texto: Definir criterios concretos, como citar el pedido
+  - id: b
+    texto: Usar el mismo criterio con un segundo evaluador
+  - id: c
+    texto: Fijar un máximo de intentos y una salida al agotarlos
+  - id: d
+    texto: Ocultar al generador el motivo del rechazo
+  - id: e
+    texto: Enviar el primer borrador sin revisar y corregir después
+  correctas:
+  - a
+  - c
+  explicacion: El patrón necesita un criterio claro y un límite. Lo que se pueda comprobar con código, mejor con código.
+  distractores:
+    b: Dos evaluadores vagos rechazarían todavía más.
+    d: Sin el motivo no puede corregir.
+    e: El cliente recibiría el error.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents
+- id: D1-084
+  dominio: 1
+  tarea: '1.5'
+  objetivo: 1.5.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un orquestador lanza cinco trabajadores con el encargo «investiga el proveedor». Tres analizan los mismos expedientes
+    y dos proveedores quedan sin revisar. ¿Qué se corrige PRIMERO?
+  opciones:
+  - id: a
+    texto: Los encargos, con objetivo y límites propios
+  - id: b
+    texto: El número de trabajadores, hasta llegar a diez
+  - id: c
+    texto: El modelo de los trabajadores, por uno mayor
+  - id: d
+    texto: El plazo de cada trabajador, para que revisen más
+  correctas:
+  - a
+  explicacion: 'Anthropic describe este mismo fallo: sin límites claros, los agentes duplican trabajo y dejan huecos.'
+  distractores:
+    b: Con encargos vagos habría más repetición.
+    c: Un modelo mejor tampoco puede adivinar qué hacen los demás.
+    d: Revisarían con más calma los mismos expedientes.
+  referencia: https://www.anthropic.com/engineering/multi-agent-research-system
+- id: D1-085
+  dominio: 1
+  tarea: '1.5'
+  objetivo: 1.5.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Uno de cuatro trabajadores agota su presupuesto y devuelve lo que tiene sin avisar. El informe afirma que su
+    proveedor «no tiene incidencias». ¿Qué cambio en el diseño lo evita?
+  opciones:
+  - id: a
+    texto: Un presupuesto doble para los cuatro trabajadores en cada tarea
+  - id: b
+    texto: Una copia del historial de cada trabajador para el orquestador
+  - id: c
+    texto: Una redacción final hecha por un modelo de mayor tamaño
+  - id: d
+    texto: Un campo de estado que distinga completo, parcial y fallido
+  correctas:
+  - d
+  explicacion: Si el resultado declara que es parcial, el código puede repetir el encargo o decir en el informe qué falta.
+  distractores:
+    a: Reduce la frecuencia, pero un resultado incompleto seguiría pareciendo completo.
+    b: Llena su contexto y le obliga a deducir lo que el trabajador sabe.
+    c: Redactaría mejor una conclusión que sigue siendo falsa.
+  referencia: https://www.anthropic.com/engineering/multi-agent-research-system
+- id: D1-086
+  dominio: 1
+  tarea: '1.5'
+  objetivo: 1.5.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un agente único lee 10 expedientes de uno en uno y gasta 10 075 tokens. Un prototipo con orquestador gasta 4547.
+    Los expedientes caben juntos en la ventana. ¿Qué falta para decidir?
+  opciones:
+  - id: a
+    texto: 'Nada: el orquestador gasta menos de la mitad'
+  - id: b
+    texto: Medir el agente único leyéndolos todos en un paso
+  - id: c
+    texto: Medir el orquestador con el doble de trabajadores
+  - id: d
+    texto: Medir los dos con un modelo de mayor tamaño
+  correctas:
+  - b
+  explicacion: Se compara con la mejor versión de la alternativa sencilla. En la práctica del módulo, esa versión gasta 1807
+    tokens.
+  distractores:
+    a: La comparación es con una versión mal hecha del agente único.
+    c: Afina una opción sin saber si hace falta.
+    d: Cambia el modelo, pero mantiene la misma comparación injusta.
+  referencia: https://www.anthropic.com/engineering/multi-agent-research-system
+- id: D1-087
+  dominio: 1
+  tarea: '1.5'
+  objetivo: 1.5.3
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Un equipo quiere pasar de un agente único a un orquestador con trabajadores para un informe semanal. ¿Qué dos
+    situaciones justificarían valorarlo?
+  opciones:
+  - id: a
+    texto: Las partes son independientes y cambian con cada tarea
+  - id: b
+    texto: Cada paso usa el resultado del anterior
+  - id: c
+    texto: La información no cabe en una sola ventana
+  - id: d
+    texto: Los agentes necesitan compartir el mismo contexto
+  - id: e
+    texto: El agente actual elige mal entre sus herramientas
+  correctas:
+  - a
+  - c
+  explicacion: Hace falta, además, que el valor de la tarea pague el coste medido.
+  distractores:
+    b: 'Es una secuencia: un agente o un encadenado.'
+    d: Anthropic la cita como una situación en la que no encajan bien.
+    e: Se arregla en el contrato de las herramientas.
+  referencia: https://www.anthropic.com/engineering/multi-agent-research-system
+- id: D1-088
+  dominio: 1
+  tarea: '1.5'
+  objetivo: 1.5.3
+  tipo: ordering
+  dificultad: media
+  enunciado: Un agente que revisa reclamaciones falla y alguien propone dividirlo en cuatro. Ordena las medidas, de la más
+    sencilla a la más compleja.
+  opciones:
+  - id: a
+    texto: Paralelizar desde el código las partes conocidas
+  - id: b
+    texto: Enrutar cada tipo de reclamación a un especialista
+  - id: c
+    texto: Devolver en las herramientas solo los campos necesarios
+  - id: d
+    texto: Añadir un orquestador que decida las partes
+  correctas:
+  - c
+  - b
+  - a
+  - d
+  explicacion: Cada escalón añade piezas que mantener. Se pasa al siguiente solo si el anterior, medido, no basta.
+  referencia: https://www.anthropic.com/engineering/building-effective-agents

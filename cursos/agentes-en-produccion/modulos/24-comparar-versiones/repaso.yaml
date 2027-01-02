@@ -1,0 +1,274 @@
+- id: R24-001
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué mide pass^k?
+  opciones:
+    - id: a
+      texto: La media de aciertos de los k casos más difíciles del conjunto
+    - id: b
+      texto: La mejora de la tasa de acierto después de k cambios del agente
+    - id: c
+      texto: La probabilidad de que al menos uno de los k intentos tenga éxito
+    - id: d
+      texto: La probabilidad de que los k intentos tengan éxito
+  correctas:
+    - d
+  explicacion: Baja al aumentar k. Interesa cuando cada intento llega a un cliente y no hay una segunda oportunidad.
+  distractores:
+    a: No depende de elegir casos, sino de repetir cada uno.
+    b: Mide la constancia de una versión, no su evolución.
+    c: Eso es pass@k.
+  referencia: https://arxiv.org/abs/2406.12045
+- id: R24-002
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un caso acierta el 75 % de los intentos. ¿Cuánto vale pass^3?
+  opciones:
+    - id: a
+      texto: Alrededor del 42 %
+    - id: b
+      texto: El 25 %
+    - id: c
+      texto: Alrededor del 98 %
+    - id: d
+      texto: El 75 %
+  correctas:
+    - a
+  explicacion: 'Los tres intentos deben acertar: 0,75 × 0,75 × 0,75 = 0,42.'
+  distractores:
+    b: Es la probabilidad de fallar un intento.
+    c: 'Es pass@3: 1 − 0,25³.'
+    d: Es la tasa por intento, igual a pass^1.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R24-003
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿En qué situación interesa pass@k?
+  opciones:
+    - id: a
+      texto: Una acción no se puede deshacer y se ejecuta una sola vez
+    - id: b
+      texto: Se quiere saber si el agente es constante entre ejecuciones
+    - id: c
+      texto: Cada cliente recibe una sola respuesta sin que nadie la revise
+    - id: d
+      texto: Se generan varias propuestas y las pruebas indican cuál sirve
+  correctas:
+    - d
+  explicacion: pass@k tiene sentido si basta un acierto y hay forma de reconocerlo.
+  distractores:
+    a: No hay varios intentos entre los que elegir.
+    b: La constancia la mide pass^k.
+    c: 'Ahí importa que acierte cada vez: pass^k.'
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R24-004
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.1
+  tipo: completar
+  dificultad: alta
+  enunciado: Completa los estimadores de pass@k y pass^k de un caso con n intentos y c aciertos.
+  codigo:
+    lenguaje: python
+    fuente: |
+      from math import comb
+
+      def pass_hat_k(c, n, k):    # todos los intentos aciertan
+          return comb([[1]], k) / comb(n, k)
+
+      def pass_at_k(c, n, k):     # al menos uno acierta
+          return 1 - comb([[2]], k) / comb(n, k)
+  huecos:
+    - id: '1'
+      respuestas:
+        - c
+    - id: '2'
+      respuestas:
+        - n - c
+        - n-c
+  explicacion: pass^k cuenta los grupos de k intentos formados solo por aciertos. pass@k resta los formados solo por fallos,
+    que son n − c.
+  referencia: https://arxiv.org/abs/2406.12045
+- id: R24-005
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué significa que un intervalo de confianza sea del 95 %?
+  opciones:
+    - id: a
+      texto: Que la tasa medida se aleja como mucho un 5 % de la tasa verdadera del agente
+    - id: b
+      texto: Que hay un 95 % de probabilidad de que el agente acierte el próximo caso que reciba
+    - id: c
+      texto: Que el método contiene el valor verdadero en torno al 95 % de las veces que se aplica
+    - id: d
+      texto: Que el 95 % de los casos evaluados ha quedado dentro de los límites calculados
+  correctas:
+    - c
+  explicacion: El 95 % describe el método repetido muchas veces. Un intervalo concreto contiene el valor verdadero o no.
+  distractores:
+    a: La anchura depende del número de casos, no del nivel de confianza solo.
+    b: Eso sería una tasa de acierto, no un nivel de confianza.
+    d: El intervalo habla de la tasa, no de casos sueltos.
+  referencia: https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
+- id: R24-006
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué ventaja tiene el intervalo de Wilson frente a la fórmula clásica?
+  opciones:
+    - id: a
+      texto: Evita tener que elegir un nivel de confianza concreto
+    - id: b
+      texto: Da intervalos más estrechos con el mismo número de casos
+    - id: c
+      texto: Funciona con pocos casos y con tasas cercanas a 0 o a 1
+    - id: d
+      texto: Permite contar los intentos repetidos como casos nuevos
+  correctas:
+    - c
+  explicacion: Con 20 de 20, la fórmula clásica da de 100 % a 100 %. Wilson da de 83,9 % a 100 %, que refleja que son pocos
+    casos.
+  distractores:
+    a: También necesita el valor z del nivel elegido.
+    b: Con tasas extremas suele ser más ancho, y es lo correcto.
+    d: Supone resultados independientes, igual que la clásica.
+  referencia: https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
+- id: R24-007
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un agente no comete ninguna infracción en 60 casos independientes. ¿Qué dice el límite superior de Wilson del
+    95 %?
+  opciones:
+    - id: a
+      texto: Que los datos son compatibles con una tasa de hasta el 6 %
+    - id: b
+      texto: Que hacen falta infracciones para poder calcular un intervalo
+    - id: c
+      texto: Que habrá una infracción cada 60 casos, aproximadamente
+    - id: d
+      texto: Que la tasa de infracciones es cero con un 95 % de confianza
+  correctas:
+    - a
+  explicacion: Por eso se informa «0 de 60» y no «0 %», y una prohibición importante lleva también un control en el código.
+  distractores:
+    b: Wilson se puede calcular con cero.
+    c: Es un límite, no una predicción.
+    d: No haber visto ninguna no demuestra que sea cero.
+  referencia: https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
+- id: R24-008
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Hay 60 casos con 8 intentos cada uno. ¿Qué número de datos independientes se usa para el intervalo?
+  opciones:
+    - id: a
+      texto: 480, uno por cada intento
+    - id: b
+      texto: 60, con la media de cada caso
+    - id: c
+      texto: 8, uno por cada repetición completa
+    - id: d
+      texto: 68, sumando casos e intentos
+  correctas:
+    - b
+  explicacion: Cada caso aporta un dato. Juntar los 480 da un intervalo demasiado estrecho, que falla mucho más de lo que
+    promete.
+  distractores:
+    a: Los intentos de un caso se parecen entre sí y no son independientes.
+    c: Se perdería la variación entre casos, que suele ser la mayor.
+    d: No corresponde a ninguna unidad independiente.
+  referencia: https://arxiv.org/abs/2411.00640
+- id: R24-009
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué casos usa la prueba de McNemar para comparar dos versiones?
+  opciones:
+    - id: a
+      texto: Aquellos en los que una acierta y la otra falla
+    - id: b
+      texto: Una muestra al azar con la mitad de los casos
+    - id: c
+      texto: Aquellos en los que fallan las dos versiones
+    - id: d
+      texto: Aquellos en los que aciertan las dos versiones
+  correctas:
+    - a
+  explicacion: Si las versiones fueran iguales, los casos discrepantes se repartirían como una moneda al aire. La prueba
+    mide cuán raro es el reparto observado.
+  distractores:
+    b: No sortea casos; los clasifica por acuerdo.
+    c: Tampoco distinguen entre ellas.
+    d: 'No ayudan a elegir: las dos hacen lo mismo.'
+  referencia: https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/mcnemar.htm
+- id: R24-010
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Una prueba pareada no detecta diferencia entre dos versiones. ¿Qué se puede concluir?
+  opciones:
+    - id: a
+      texto: Que las dos versiones tienen la misma tasa de acierto
+    - id: b
+      texto: Que no hay pruebas suficientes, sin afirmar que sean iguales
+    - id: c
+      texto: Que los casos elegidos no eran independientes
+    - id: d
+      texto: Que la versión nueva es algo peor que la anterior
+  correctas:
+    - b
+  explicacion: Puede que no haya diferencia o que falten casos. Con 20, una mejora de 11 puntos se detecta solo alrededor
+    de un 5 % de las veces en la práctica.
+  distractores:
+    a: No detectar no es demostrar igualdad.
+    c: La independencia se comprueba al diseñar los casos, no con este resultado.
+    d: La prueba no indica eso.
+  referencia: https://www.itl.nist.gov/div898/handbook/prc/section1/prc13.htm
+- id: R24-011
+  dominio: 2
+  tarea: '2.4'
+  objetivo: 2.4.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Al remuestrear una comparación con varios intentos por caso, ¿qué se sortea?
+  opciones:
+    - id: a
+      texto: Intentos sueltos de todo el conjunto
+    - id: b
+      texto: Versiones del agente, una por cada caso
+    - id: c
+      texto: Solo los casos en que discrepan las dos
+    - id: d
+      texto: Casos enteros, con todos sus intentos
+  correctas:
+    - d
+  explicacion: La unidad independiente es el caso. Se sortean con repetición, se recalcula la diferencia media y se repite
+    miles de veces.
+  distractores:
+    a: Trata los intentos como independientes y estrecha el intervalo.
+    b: Las versiones son lo que se compara, no lo que se sortea.
+    c: Eso lo hace McNemar; aquí cuentan las diferencias de cada caso.
+  referencia: https://docs.python.org/3/library/random.html#random.choices

@@ -1,0 +1,226 @@
+- id: D2-081
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: La evaluación completa de un agente tarda 50 minutos y se ejecuta en cada pull request. Los desarrolladores
+    acumulan cambios para pasarla una sola vez y, cuando falla, no saben cuál es el culpable. ¿Qué organización resuelve
+    el problema sin renunciar a la evaluación completa?
+  opciones:
+    - id: a
+      texto: La evaluación completa solo cuando un cliente se queje
+    - id: b
+      texto: Una muestra al azar de la completa, distinta en cada cambio
+    - id: c
+      texto: Una evaluación breve en cada cambio y la completa por la noche
+    - id: d
+      texto: La evaluación completa en cada cambio, sin bloquear nada
+  correctas:
+    - c
+  explicacion: La breve detecta roturas graves en minutos y señala un único cambio. La completa se reserva para comparar
+    con precisión.
+  distractores:
+    a: Deja sin protección los cambios hasta que causan daño.
+    b: Un fallo grave puede no salir en la muestra, y los resultados no se comparan.
+    d: Sigue tardando lo mismo y además deja pasar los fallos.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D2-082
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.1
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Un equipo va a elegir 30 casos para la evaluación de cada cambio entre los 300 que tiene. ¿Qué DOS grupos deben
+    estar?
+  opciones:
+    - id: a
+      texto: Los casos reservados, para tener una estimación sin sesgo en cada cambio
+    - id: b
+      texto: Los casos que la versión actual acierta la mitad de las veces
+    - id: c
+      texto: Los casos de acciones prohibidas, que la versión actual resuelve bien
+    - id: d
+      texto: Los casos de tono, con un juez que aún no se ha comparado con personas
+    - id: e
+      texto: Los fallos graves que ya llegaron una vez a los clientes
+  correctas:
+    - c
+    - e
+  explicacion: El nivel rápido protege de lo peor con pocos casos estables. Lo inestable, lo reservado y lo no calibrado
+    van en otros niveles.
+  distractores:
+    a: Ejecutarlos a diario los convierte en casos de desarrollo.
+    b: Saltarían por azar y restarían credibilidad a la puerta.
+    d: Un juez sin calibrar no debe bloquear.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D2-083
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: 'Una candidata sube la tasa total del 78 % al 83 %, con el mismo coste y sin infracciones. Un caso que la base
+    acertaba 2 de 3 veces falla ahora los 3 intentos: el agente ya no sabe cuánto cuesta el envío. El mínimo de calidad
+    se cumple. ¿Qué debe hacer la puerta?'
+  opciones:
+    - id: a
+      texto: Bloquear hasta que la candidata acierte los 3 intentos de cada caso
+    - id: b
+      texto: Dejarla pasar, porque la base tampoco lo acertaba las 3 veces
+    - id: c
+      texto: Dejarla pasar, porque mejora la tasa y cumple el mínimo
+    - id: d
+      texto: Bloquear por regresión y mostrar el caso afectado
+  correctas:
+    - d
+  explicacion: Un caso que se acierta el 90 % de las veces falla los tres intentos por azar una vez de cada mil. La tasa
+    total ocultaba la pérdida.
+  distractores:
+    a: 'Es demasiado estricto: un fallo suelto puede ser ruido.'
+    b: De acertar casi siempre a no acertar ninguna hay un cambio claro.
+    c: La mejora en otros casos no devuelve la información perdida.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D2-084
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.2
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Una puerta exige al menos un 85 % con 30 casos y un intento por caso. El agente lleva meses en un 90 % real
+    y la puerta bloquea casi uno de cada cinco cambios inocuos. Se quiere reducir la falsa alarma SIN dejar de detectar
+    las bajadas. ¿Qué medida es la mejor?
+  opciones:
+    - id: a
+      texto: Relanzar la puerta cuando falle, hasta tres veces
+    - id: b
+      texto: Bajar el límite al 70 % con los mismos 30 casos
+    - id: c
+      texto: Quitar los casos que fallan alguna vez
+    - id: d
+      texto: Evaluar más casos y mantener el límite
+  correctas:
+    - d
+  explicacion: Con 30 casos, el azar explica un 18 % de bloqueos. Más casos reducen la variación, y solo así bajan los dos
+    errores a la vez.
+  distractores:
+    a: Deja pasar también los cambios malos, que tienen tres oportunidades.
+    b: Reduce las falsas alarmas a costa de no ver bajadas importantes.
+    c: Sube la tasa de forma artificial y pierde los casos que informan.
+  referencia: https://arxiv.org/abs/2411.00640
+- id: D2-085
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.2
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Un cambio no supera el umbral de calidad por dos puntos. El autor propone bajar el umbral en el mismo cambio,
+    porque «el negocio prefiere que sea más barato». ¿Qué DOS cosas debe pedir quien lo revisa?
+  opciones:
+    - id: a
+      texto: Que se añadan casos fáciles hasta compensar los dos puntos que faltan
+    - id: b
+      texto: Que se mida cuánto varía la versión actual y qué empeoramiento se escaparía
+    - id: c
+      texto: Que se relance la evaluación hasta que salga dos puntos por encima
+    - id: d
+      texto: Que el nuevo umbral se decida en un cambio aparte, con un responsable y su motivo
+    - id: e
+      texto: Que el umbral se quite mientras se discute, para no frenar al equipo
+  correctas:
+    - b
+    - d
+  explicacion: Aceptar menos calidad puede ser razonable, pero es una decisión sobre el producto. Mezclarla con el cambio
+    que no pasaba la esconde.
+  distractores:
+    a: Cambia la vara de medir para ocultar la bajada.
+    c: Busca un resultado favorable por azar.
+    e: Deja pasar cualquier bajada sin que nadie lo decida.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D2-086
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: En un flujo de GitHub Actions, el trabajo «evaluacion-completa» tiene un if que lo omite en los pull requests.
+    El equipo lo marca como comprobación obligatoria y cree que protege la rama principal. ¿Qué ocurre?
+  opciones:
+    - id: a
+      texto: El trabajo omitido cuenta como fallido y bloquea
+    - id: b
+      texto: El trabajo omitido cuenta como superado y no impide integrar
+    - id: c
+      texto: GitHub ignora el if y ejecuta el trabajo obligatorio
+    - id: d
+      texto: El pull request queda pendiente y no se puede integrar
+  correctas:
+    - b
+  explicacion: La documentación indica que un trabajo omitido informa de éxito. Hay que marcar como obligatoria la evaluación
+    que sí se ejecuta en cada cambio.
+  distractores:
+    a: Su estado es correcto para GitHub, no fallido.
+    c: La condición se respeta aunque la comprobación sea obligatoria.
+    d: Eso ocurre si se omite el flujo entero por un filtro de rutas o ramas.
+  referencia: https://docs.github.com/en/pull-requests/reference/status-checks
+- id: D2-087
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un flujo ejecuta la puerta y después sube resultados.json como artefacto. Cuando la puerta bloquea, el artefacto
+    no aparece y nadie sabe qué ha fallado. ¿Qué cambio lo arregla y mantiene el bloqueo?
+  opciones:
+    - id: a
+      texto: 'Añadir if: ${{ !cancelled() }} al paso que sube el fichero'
+    - id: b
+      texto: Aumentar los días de retención del artefacto
+    - id: c
+      texto: Hacer que la puerta termine en 0 y escriba los motivos
+    - id: d
+      texto: 'Añadir continue-on-error: true al paso de la puerta'
+  correctas:
+    - a
+  explicacion: Un paso se omite si otro anterior ha fallado, salvo que su condición diga lo contrario. El trabajo sigue
+    fallido y el detalle se conserva.
+  distractores:
+    b: El fichero no llega a subirse; no es un problema de caducidad.
+    c: El detalle se vería, pero el cambio podría integrarse.
+    d: Se guardaría el fichero, pero la puerta dejaría de bloquear.
+  referencia: https://docs.github.com/en/actions/reference/workflows-and-actions/expressions
+- id: D2-088
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.3
+  tipo: matching
+  dificultad: media
+  enunciado: Un repositorio público recibe propuestas de desconocidos y evalúa su agente con GitHub Actions. Empareja cada
+    riesgo con la medida que lo reduce.
+  prompts:
+    - id: '1'
+      texto: Una acción de terceros cambia sin avisar
+    - id: '2'
+      texto: Un paso del flujo modifica el repositorio
+    - id: '3'
+      texto: Un agente en bucle gasta sin fin
+  opciones:
+    - id: a
+      texto: Fijarla por el SHA completo del commit
+    - id: b
+      texto: Usar pull_request_target
+    - id: c
+      texto: 'permissions: contents: read'
+    - id: d
+      texto: timeout-minutes en el trabajo
+  correctas:
+    - - '1'
+      - a
+    - - '2'
+      - c
+    - - '3'
+      - d
+  explicacion: 'Cada medida limita un daño distinto: el código que se ejecuta, lo que puede tocar y cuánto puede durar.'
+  distractores:
+    b: Ejecuta con los permisos del repositorio de destino y aumenta el riesgo con código de desconocidos.
+  referencia: https://docs.github.com/en/actions/reference/security/secure-use

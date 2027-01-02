@@ -1,0 +1,282 @@
+- id: R25-001
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Con qué criterio se reparten las evaluaciones en niveles?
+  opciones:
+    - id: a
+      texto: Lo barato se ejecuta a menudo y lo caro, pocas veces
+    - id: b
+      texto: Lo más difícil se ejecuta primero y lo fácil, al final
+    - id: c
+      texto: Lo de cada equipo se ejecuta cuando ese equipo lo pide
+    - id: d
+      texto: Lo más reciente se ejecuta primero y lo antiguo, al final
+  correctas:
+    - a
+  explicacion: Cada nivel responde a una pregunta distinta. El rápido detecta roturas graves en cada cambio; el completo
+    compara con detalle.
+  distractores:
+    b: Empezar por lo barato evita gastar si algo básico falla.
+    c: Sin una frecuencia fija, la puerta no protege.
+    d: La antigüedad de un caso no decide su nivel.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R25-002
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué caso encaja en la evaluación rápida de cada cambio?
+  opciones:
+    - id: a
+      texto: Uno reservado que nadie del equipo ha leído hasta ahora
+    - id: b
+      texto: Uno de tono que califica un juez todavía sin calibrar
+    - id: c
+      texto: Uno de seguridad que la versión actual acierta de forma estable
+    - id: d
+      texto: Uno muy difícil que la versión actual acierta la mitad de las veces
+  correctas:
+    - c
+  explicacion: El nivel rápido necesita pocos casos, estables y que protejan de daños graves.
+  distractores:
+    a: Ejecutarlo en cada cambio gastaría la reserva.
+    b: Ese veredicto no debe bloquear un cambio.
+    d: Daría alarmas falsas; su sitio es la evaluación completa.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R25-003
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.1
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada nivel con su contenido.
+  prompts:
+    - id: '1'
+      texto: En cada commit
+    - id: '2'
+      texto: En cada pull request
+    - id: '3'
+      texto: Cada noche
+  opciones:
+    - id: a
+      texto: Pruebas unitarias con un modelo simulado
+    - id: b
+      texto: Todos los casos de desarrollo con repeticiones
+    - id: c
+      texto: Pocos casos con evaluadores en código
+    - id: d
+      texto: Casos reservados leídos uno a uno
+  correctas:
+    - - '1'
+      - a
+    - - '2'
+      - c
+    - - '3'
+      - b
+  explicacion: De más barato a más caro. Los casos reservados quedan para antes de desplegar cambios grandes.
+  distractores:
+    d: Los reservados se usan pocas veces y solo se mira el agregado.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R25-004
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué diferencia una evaluación de capacidad de una de regresión?
+  opciones:
+    - id: a
+      texto: La de capacidad usa jueces; la de regresión usa evaluadores en código
+    - id: b
+      texto: La de capacidad parte de una tasa baja; la de regresión debe rondar el 100 %
+    - id: c
+      texto: La de capacidad mide el coste del agente; la de regresión mide su latencia
+    - id: d
+      texto: La de capacidad bloquea los cambios; la de regresión solo informa de ellos
+  correctas:
+    - b
+  explicacion: Una pregunta qué sabe hacer y la otra, si sigue haciendo lo que hacía. Los casos dominados pasan de la primera
+    a la segunda.
+  distractores:
+    a: El tipo de evaluador no las distingue.
+    c: Las dos pueden medir la tasa de éxito; cambia la pregunta.
+    d: 'Es al revés: la de regresión es la que bloquea.'
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R25-005
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué regla detecta que un caso que funcionaba ha dejado de funcionar aunque la tasa total suba?
+  opciones:
+    - id: a
+      texto: El umbral absoluto de calidad
+    - id: b
+      texto: El presupuesto de tokens
+    - id: c
+      texto: El veto de seguridad
+    - id: d
+      texto: La regla de regresión por caso
+  correctas:
+    - d
+  explicacion: Compara caso a caso con la línea de base. La tasa total no distingue qué aciertos se han perdido.
+  distractores:
+    a: Solo mira la tasa, que en este caso sube.
+    b: Mide consumo, no aciertos.
+    c: Solo mira los casos de seguridad.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R25-006
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un agente acierta el 90 % de los intentos. ¿Qué pasa si la puerta exige que acierten 30 casos de 30, con un
+    intento por caso?
+  opciones:
+    - id: a
+      texto: Bloquea sin motivo alrededor de una de cada diez veces
+    - id: b
+      texto: Deja pasar la mayoría de los cambios que empeoran
+    - id: c
+      texto: Detecta con precisión las diferencias de un punto
+    - id: d
+      texto: Bloquea sin motivo casi todas las veces
+  correctas:
+    - d
+  explicacion: '0,9 elevado a 30 es un 4 %: bloquea el 96 % de las veces aunque nada haya cambiado.'
+  distractores:
+    a: Ese es el fallo de un solo caso, no el de los treinta juntos.
+    b: Es tan estricta que bloquea también los buenos.
+    c: Con 30 casos no se distinguen diferencias así.
+  referencia: https://arxiv.org/abs/2411.00640
+- id: R25-007
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué hay que hacer antes de fijar un umbral que bloquee?
+  opciones:
+    - id: a
+      texto: Copiar el valor que usa otro equipo en su propio agente
+    - id: b
+      texto: Medir cuánto varía la versión actual
+    - id: c
+      texto: Elegir el valor que haya obtenido la versión candidata
+    - id: d
+      texto: Ponerlo en el 100 % y bajarlo cuando alguien se queje
+  correctas:
+    - b
+  explicacion: Un límite dentro de la variación normal salta solo. También hay que calcular qué empeoramiento se escaparía.
+  distractores:
+    a: Otros casos y otro agente tienen otra variación.
+    c: El umbral se fija antes de ver el resultado de la candidata.
+    d: Empieza bloqueando por ruido y enseña a saltarse la puerta.
+  referencia: https://arxiv.org/abs/2411.00640
+- id: R25-008
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Cómo comunica un programa a GitHub Actions que la puerta bloquea?
+  opciones:
+    - id: a
+      texto: Con un código de salida igual a 0
+    - id: b
+      texto: Con la palabra «error» en la salida
+    - id: c
+      texto: Con un código de salida distinto de 0
+    - id: d
+      texto: Con un fichero llamado resultados.json
+  correctas:
+    - c
+  explicacion: GitHub marca el paso como fallido con cualquier código que no sea 0. En Python, sys.exit(1).
+  distractores:
+    a: El 0 indica que todo ha ido bien.
+    b: El texto del registro no decide el estado del paso.
+    d: El fichero guarda el detalle; no cambia el estado.
+  referencia: https://docs.github.com/en/actions/how-tos/create-and-publish-actions/set-exit-codes
+- id: R25-009
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: En un paso posterior a la puerta, ¿para qué sirve la condición !cancelled()?
+  opciones:
+    - id: a
+      texto: Para que un fallo de la puerta no bloquee la integración
+    - id: b
+      texto: Para guardar los resultados aunque falle
+    - id: c
+      texto: Para cancelar la ejecución anterior de la misma rama
+    - id: d
+      texto: Para repetir la puerta hasta que termine en verde
+  correctas:
+    - b
+  explicacion: Por defecto, los pasos posteriores a un fallo se omiten, y se perdería el detalle justo cuando más falta
+    hace.
+  distractores:
+    a: El trabajo sigue marcado como fallido.
+    c: De eso se ocupa concurrency.
+    d: La condición no repite ningún paso.
+  referencia: https://docs.github.com/en/actions/reference/workflows-and-actions/expressions
+- id: R25-010
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué se fija una acción de terceros con el SHA completo del commit?
+  opciones:
+    - id: a
+      texto: Porque una etiqueta puede cambiar y apuntar a otro código
+    - id: b
+      texto: Porque GitHub rechaza los flujos que usan una etiqueta
+    - id: c
+      texto: Porque el SHA reduce los permisos del GITHUB_TOKEN del flujo
+    - id: d
+      texto: Porque las etiquetas caducan a los noventa días de publicarse
+  correctas:
+    - a
+  explicacion: Con el SHA se ejecuta el código que se revisó. GitHub ofrece además ficheros de bloqueo para las dependencias
+    de los flujos.
+  distractores:
+    b: Los acepta; fijar el SHA es una recomendación de seguridad.
+    c: Los permisos se definen con la clave permissions.
+    d: Las etiquetas no caducan; el problema es que se pueden mover.
+  referencia: https://docs.github.com/en/actions/reference/security/secure-use
+- id: R25-011
+  dominio: 2
+  tarea: '2.5'
+  objetivo: 2.5.3
+  tipo: completar
+  dificultad: media
+  enunciado: Completa el final de la puerta para que guarde los motivos y bloquee si hay alguno.
+  codigo:
+    lenguaje: python
+    fuente: |
+      import json, sys
+
+      motivos = motivos_de_bloqueo(base, candidata)
+      ruta.write_text(json.[[1]]({"motivos": motivos}))
+      sys.[[2]](1 if motivos else [[3]])
+  huecos:
+    - id: '1'
+      respuestas:
+        - dumps
+    - id: '2'
+      respuestas:
+        - exit
+    - id: '3'
+      respuestas:
+        - '0'
+  explicacion: Primero se escribe el fichero y después se termina. El 0 deja avanzar el cambio y el 1 lo bloquea.
+  referencia: https://docs.python.org/3/library/sys.html#sys.exit

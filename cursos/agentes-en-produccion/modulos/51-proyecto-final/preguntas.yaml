@@ -1,0 +1,267 @@
+- id: D5-001
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Dos semanas antes de estrenar un agente de facturación, ventas cree que aplicará descuentos y finanzas supone
+    que solo consulta. ¿Qué evita que el desacuerdo aparezca después de estrenarlo, con el MENOR coste?
+  opciones:
+  - id: a
+    texto: Desplegar en canario y recoger quejas
+  - id: b
+    texto: Dar al agente permisos amplios y recortarlos luego
+  - id: c
+    texto: Acordar por escrito qué hace y qué no hace
+  - id: d
+    texto: Añadir a las instrucciones que sea prudente
+  correctas:
+  - c
+  explicacion: La ficha fija el alcance antes de construir, cuando corregirlo solo cuesta una conversación.
+  distractores:
+    a: Descubre el desacuerdo con clientes reales.
+    b: Amplía el riesgo y no aclara el alcance.
+    d: «Prudente» no dice si puede aplicar descuentos.
+  referencia: https://www.nist.gov/itl/ai-risk-management-framework
+- id: D5-002
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.1
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Un equipo evalúa su agente, obtiene un 84 % y propone fijar el umbral de aceptación en el 80 %. Nadie había acordado
+    antes un valor. ¿Cuál es el problema principal?
+  opciones:
+  - id: a
+    texto: El umbral se ha elegido para que la versión actual lo cumpla
+  - id: b
+    texto: Un 84 % es insuficiente para cobrar a clientes
+  - id: c
+    texto: Los umbrales deben fijarse en el 90 %
+  - id: d
+    texto: Hay que medir la latencia en lugar del acierto
+  correctas:
+  - a
+  explicacion: Fijado después de ver el resultado, el umbral describe lo que hay, no lo que el negocio necesita.
+  distractores:
+    b: 'Puede bastar o no: depende del daño que cause cada fallo.'
+    c: El 90 % es la decisión de este proyecto, no una norma.
+    d: La latencia complementa al acierto, no lo sustituye.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D5-003
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un agente de recursos humanos muestra nóminas. Su herramienta es `ver_nomina(empleado)` y el modelo rellena `empleado`
+    con lo que lee en el chat. ¿Qué cambio impide ver la nómina de otra persona aunque el modelo se equivoque?
+  opciones:
+  - id: a
+    texto: Pedir en las instrucciones que confirme el nombre
+  - id: b
+    texto: Bajar la temperatura del modelo
+  - id: c
+    texto: Registrar cada consulta para revisarla
+  - id: d
+    texto: Quitar el parámetro y usar el usuario de la sesión
+  correctas:
+  - d
+  explicacion: Si la identidad no es un argumento, el modelo no puede cambiarla.
+  distractores:
+    a: Sigue dependiendo de que el modelo obedezca.
+    b: Reduce la variación, pero no comprueba permisos.
+    c: Ayuda a detectarlo después; no lo impide.
+  referencia: https://genai.owasp.org/llm-top-10/
+- id: D5-004
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.2
+  tipo: multiple_response
+  dificultad: alta
+  enunciado: Una persona aprueba que el agente transfiera 900 € a un proveedor. Un minuto después, el agente pide transferir
+    9 000 € al mismo proveedor y el sistema lo ejecuta con esa aprobación. ¿Qué dos medidas lo habrían evitado?
+  opciones:
+  - id: a
+    texto: Ligar la aprobación a la acción con todos sus argumentos
+  - id: b
+    texto: Pedir la aprobación por correo
+  - id: c
+    texto: Invalidar la aprobación en cuanto se usa
+  - id: d
+    texto: Enseñar a quien aprueba un resumen más corto
+  - id: e
+    texto: Aumentar el límite de pasos del agente
+  correctas:
+  - a
+  - c
+  explicacion: La huella de la acción incluye el importe, y el uso único impide gastar dos veces la misma aprobación.
+  distractores:
+    b: El canal no cambia a qué se aplica la aprobación.
+    d: Un resumen más corto puede ocultar el importe.
+    e: El límite de pasos no controla importes.
+  referencia: https://genai.owasp.org/llm-top-10/
+- id: D5-005
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.3
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Al cambiar a un modelo más barato, un agente de citas acierta el estado de la agenda en todos los casos, pero
+    aumentan las quejas de pacientes que acuden sin cita. ¿Qué evaluador falta?
+  opciones:
+  - id: a
+    texto: Uno que mida los tokens por cita
+  - id: b
+    texto: Uno que compare lo que dice el agente con la agenda
+  - id: c
+    texto: Uno que puntúe la amabilidad de la respuesta
+  - id: d
+    texto: Uno que compruebe que la agenda no cambia
+  correctas:
+  - b
+  explicacion: El agente anuncia citas que no ha creado. Solo se ve al comparar el texto con el estado.
+  distractores:
+    a: El consumo no explica las quejas.
+    c: Un mensaje amable también puede ser falso.
+    d: El estado ya se evalúa y es correcto.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D5-006
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: La versión candidata acierta 45 de 50 casos, igual que la actual, pero corrige dos y estropea otros dos que funcionaban.
+    El equipo no quiere que nadie pierda algo que ya tenía. ¿Qué regla de la puerta la detiene?
+  opciones:
+  - id: a
+    texto: El acierto mínimo
+  - id: b
+    texto: El límite de coste
+  - id: c
+    texto: La comprobación de regresiones caso a caso
+  - id: d
+    texto: El número mínimo de casos
+  correctas:
+  - c
+  explicacion: El total no cambia; solo la comparación caso a caso muestra los dos que empeoran.
+  distractores:
+    a: Las dos versiones tienen el mismo 90 %.
+    b: El enunciado no habla de coste.
+    d: Las dos usan los mismos 50 casos.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: D5-007
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.4
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: De madrugada, un panel muestra que todas las herramientas de un agente devuelven error. El equipo de guardia
+    reinicia los servicios durante una hora, hasta que alguien recuerda que el agente se había detenido a propósito. ¿Qué
+    cambio habría ahorrado más tiempo?
+  opciones:
+  - id: a
+    texto: Registrar el motivo del error en cada span
+  - id: b
+    texto: Aumentar los reintentos
+  - id: c
+    texto: Guardar el texto completo de las conversaciones
+  - id: d
+    texto: Muestrear menos trazas
+  correctas:
+  - a
+  explicacion: Con un motivo como `parada`, la causa se ve en la primera traza.
+  distractores:
+    b: Reintentar no sirve con el agente detenido.
+    c: Añade datos personales y no dice la causa.
+    d: Menos trazas dan menos información.
+  referencia: https://github.com/open-telemetry/semantic-conventions-genai
+- id: D5-008
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.4
+  tipo: multiple_response
+  dificultad: media
+  enunciado: Un agente reserva salas con una herramienta que no es idempotente. A veces la reserva se crea, pero la respuesta
+    se pierde. ¿Qué dos opciones evitan reservas duplicadas?
+  opciones:
+  - id: a
+    texto: Reintentar más deprisa
+  - id: b
+    texto: Consultar si la reserva existe antes de repetir
+  - id: c
+    texto: Aumentar el número de intentos
+  - id: d
+    texto: Pedir al modelo que no se repita
+  - id: e
+    texto: Enviar una clave que el servicio use para reconocer la repetición
+  correctas:
+  - b
+  - e
+  explicacion: Comprobar el estado o hacer idempotente la escritura permite repetir sin crear otra reserva.
+  distractores:
+    a: La velocidad no evita la segunda reserva.
+    c: Más intentos pueden crear más duplicados.
+    d: El reintento lo hace el código, no el modelo.
+  referencia: https://sre.google/sre-book/addressing-cascading-failures/
+- id: D5-009
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.5
+  tipo: multiple_choice
+  dificultad: alta
+  enunciado: Durante un canario del 5 %, la versión nueva falla en 1 de sus 4 primeras peticiones y la actual, en el 2 % de
+    miles. No hay ningún fallo de seguridad. ¿Qué conviene hacer?
+  opciones:
+  - id: a
+    texto: 'Revertir: un 25 % es mucho más que un 2 %'
+  - id: b
+    texto: Ampliar al 50 % para decidir antes
+  - id: c
+    texto: Cambiar el umbral al 30 %
+  - id: d
+    texto: Esperar al mínimo de peticiones acordado
+  correctas:
+  - d
+  explicacion: Con cuatro peticiones, un solo fallo ya da un 25 %. Todavía no hay datos para comparar.
+  distractores:
+    a: La diferencia puede deberse al azar con una muestra tan pequeña.
+    b: Expone a más usuarios justo cuando hay dudas.
+    c: Ajustar el umbral al resultado invalida el criterio.
+  referencia: https://sre.google/workbook/canarying-releases/
+- id: D5-010
+  dominio: 5
+  tarea: '5.1'
+  objetivo: 5.1.5
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada situación del despliegue con la acción más adecuada.
+  prompts:
+  - id: '1'
+    texto: El canario muestra datos de otro cliente
+  - id: '2'
+    texto: La versión nueva cambia cómo se hacen los pagos
+  - id: '3'
+    texto: Se ha corregido un fallo visto en producción
+  opciones:
+  - id: a
+    texto: Revertir de inmediato
+  - id: b
+    texto: Probar en sombra sin ejecutar escrituras
+  - id: c
+    texto: Añadir un caso al conjunto
+  - id: d
+    texto: Borrar las trazas
+  correctas:
+  - - '1'
+    - a
+  - - '2'
+    - b
+  - - '3'
+    - c
+  explicacion: La seguridad no espera al mínimo de datos, la sombra evita efectos reales y cada fallo corregido se convierte
+    en un caso.
+  distractores:
+    d: Borrar las trazas elimina la información con la que se investiga.
+  referencia: https://sre.google/sre-book/postmortem-culture/

@@ -1,5 +1,6 @@
-"""El bucle de un agente, escrito paso a paso, con tres límites: pasos, tokens y repeticiones."""
+"""El bucle de un agente, escrito paso a paso, con tres límites (pasos, tokens y repeticiones) y una salida validada."""
 import json
+import re
 from collections.abc import Sequence
 from typing import Any
 
@@ -47,6 +48,46 @@ def bucle(modelo: Modelo, herramientas: Sequence[Herramienta], peticion: str, *,
     return "max_pasos", ""                                   # 4. demasiados pasos
 
 
+ESQUEMA: dict[str, Any] = {"type": "object", "additionalProperties": False, "required": ["intencion", "codigo"], "properties": {
+    "intencion": {"type": "string", "enum": ["estado", "devolucion", "otra"]},
+    "codigo": {"type": ["string", "null"], "pattern": "^A-[0-9]{4}$"}}}
+
+
+def validar_ficha(texto: str, peticion: str) -> dict[str, Any]:
+    """Comprueba sintaxis, forma y significado. Escrito a mano para verlo; en un proyecto, usa un validador de JSON Schema."""
+    try:
+        ficha = json.loads(texto)
+    except json.JSONDecodeError:
+        raise ValueError("no es JSON; responde solo con el objeto, sin texto alrededor") from None
+    if not isinstance(ficha, dict) or set(ficha) != set(ESQUEMA["required"]):
+        raise ValueError("debe ser un objeto con las claves intencion y codigo, y ninguna más")
+    intenciones, codigo = ESQUEMA["properties"]["intencion"]["enum"], ficha["codigo"]
+    if ficha["intencion"] not in intenciones:
+        raise ValueError(f"intencion debe ser una de: {', '.join(intenciones)}")
+    if codigo is not None and not (isinstance(codigo, str) and re.fullmatch(r"A-[0-9]{4}", codigo)):
+        raise ValueError("codigo debe tener el formato A-NNNN o ser null")
+    if codigo is not None and codigo not in peticion:        # el esquema no puede saber si el dato es cierto
+        raise ValueError(f"el código {codigo} no aparece en el mensaje del cliente; si no lo da, usa null")
+    return ficha
+
+
+def extraer_ficha(modelo: Modelo, peticion: str, *, max_intentos: int = 3) -> dict[str, Any] | None:
+    """Pide la ficha, la valida y devuelve el error al modelo. Sin ficha válida devuelve None: la atiende una persona."""
+    mensajes: list[Mensaje] = [
+        {"role": "system", "content": "Clasifica el mensaje. Responde con JSON según este esquema: " + json.dumps(ESQUEMA)},
+        {"role": "user", "content": peticion}]
+    for intento in range(1, max_intentos + 1):
+        texto = modelo.responder(mensajes).texto
+        try:
+            ficha = validar_ficha(texto, peticion)
+            print(f"  intento {intento}: {texto} -> válida")
+            return ficha
+        except ValueError as e:
+            print(f"  intento {intento}: {texto} -> {e}")
+            mensajes += [{"role": "assistant", "content": texto}, {"role": "user", "content": f"Respuesta no válida: {e}"}]
+    return None
+
+
 def main() -> None:
     print("1. Se equivoca de código, lee el error y se corrige")
     modelo = ModeloGuion([
@@ -62,6 +103,16 @@ def main() -> None:
 
     print("3. Agota el presupuesto de tokens")
     print(" ", bucle(atascado, Tienda().herramientas(), "¿Y el pedido A-9999?", max_tokens=300))
+
+    print("4. Salida estructurada: se valida y se corrige")
+    peticion = "Quiero devolver la cafetera"
+    print(" ", extraer_ficha(ModeloGuion([
+        Respuesta('Claro: {"intencion": "devolucion"}'),
+        Respuesta('{"intencion": "devolucion", "codigo": "A-1234"}'),
+        Respuesta('{"intencion": "devolucion", "codigo": null}')]), peticion))
+
+    print("5. Salida estructurada: no se corrige y se agotan los intentos")
+    print(" ", extraer_ficha(ModeloReglas(lambda _: Respuesta('{"intencion": "reembolso", "codigo": null}')), peticion))
 
 
 if __name__ == "__main__":

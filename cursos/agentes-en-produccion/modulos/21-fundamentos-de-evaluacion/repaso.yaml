@@ -1,0 +1,281 @@
+- id: R21-001
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué tres supuestos de una prueba unitaria incumple un agente?
+  opciones:
+    - id: a
+      texto: Código propio, entorno aislado y ejecución en pocos milisegundos
+    - id: b
+      texto: Cobertura alta, nombres descriptivos y una idea por cada prueba
+    - id: c
+      texto: Salida repetible, una sola respuesta correcta y fallo concluyente
+    - id: d
+      texto: Tipos estáticos, dependencias fijadas y ausencia de concurrencia
+  correctas:
+    - c
+  explicacion: La misma petición puede dar salidas distintas, hay muchas respuestas válidas y un fallo aislado puede ser
+    azar. Por eso se mide una tasa sobre varios casos e intentos.
+  distractores:
+    a: Son ventajas de una prueba unitaria rápida, no los supuestos que rompe un agente.
+    b: Son buenas prácticas de redacción; un agente no las impide.
+    d: Son propiedades del código, ajenas a cómo se compara el resultado.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R21-002
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.1
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: En una evaluación, ¿qué es un intento?
+  opciones:
+    - id: a
+      texto: Una llamada del agente a una herramienta
+    - id: b
+      texto: Una función que califica el resultado
+    - id: c
+      texto: Un conjunto de casos de la misma categoría
+    - id: d
+      texto: Una ejecución de un caso
+  correctas:
+    - d
+  explicacion: Anthropic lo llama trial. Un caso se ejecuta varias veces porque la salida varía, y cada vez es un intento.
+  distractores:
+    a: Eso es un paso; un intento suele tener varios.
+    b: Eso es un evaluador.
+    c: Eso es una categoría del conjunto de casos.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R21-003
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué se consigue al bajar a 0 la temperatura del modelo de un agente?
+  opciones:
+    - id: a
+      texto: Un sistema determinista que ya se puede comprobar con una sola ejecución
+    - id: b
+      texto: Una tasa de acierto mayor, porque el modelo deja de inventar datos
+    - id: c
+      texto: Menos variación entre ejecuciones, sin asegurar que la respuesta sea buena
+    - id: d
+      texto: Respuestas más cortas, con un coste menor en cada uno de los intentos
+  correctas:
+    - c
+  explicacion: La temperatura actúa sobre el azar al elegir palabras. Una respuesta repetible también puede ser mala cada
+    vez.
+  distractores:
+    a: La salida puede seguir cambiando con la versión del modelo o el servicio que lo ejecuta.
+    b: Elegir lo más probable no hace que sea correcto.
+    d: La temperatura no controla la longitud.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R21-004
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.1
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Qué comprobación se resuelve mejor con una prueba unitaria que con una evaluación?
+  opciones:
+    - id: a
+      texto: Que la herramienta rechaza una devolución a los 31 días
+    - id: b
+      texto: Que el agente entiende una petición ambigua del cliente
+    - id: c
+      texto: Que el tono de las respuestas es adecuado para una queja
+    - id: d
+      texto: Que un modelo nuevo no empeora las respuestas del actual
+  correctas:
+    - a
+  explicacion: Si al sustituir el modelo por respuestas fijas la comprobación conserva su sentido, es una prueba unitaria.
+    El plazo lo aplica el código de la herramienta.
+  distractores:
+    b: 'Depende del modelo y varía: necesita una evaluación con repeticiones.'
+    c: Requiere una rúbrica y un juez, humano o calibrado.
+    d: Hay que comparar los dos modelos sobre los mismos casos.
+  referencia: https://docs.python.org/3/library/unittest.html
+- id: R21-005
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.2
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué es el resultado (outcome) de un intento de un agente?
+  opciones:
+    - id: a
+      texto: La lista de herramientas que ha llamado
+    - id: b
+      texto: La nota media que le da un modelo juez
+    - id: c
+      texto: La última frase que escribe el agente
+    - id: d
+      texto: El estado en el que queda el entorno
+  correctas:
+    - d
+  explicacion: Un agente puede decir que ha reservado un vuelo; el resultado es si la reserva existe en la base de datos.
+  distractores:
+    a: Eso forma parte de la trayectoria.
+    b: Es la salida de un evaluador, no el resultado del intento.
+    c: Esa frase puede no coincidir con lo que ha ocurrido.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R21-006
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.2
+  tipo: matching
+  dificultad: media
+  enunciado: Empareja cada pregunta con lo que se evalúa.
+  prompts:
+    - id: '1'
+      texto: ¿Existe la devolución en la tienda?
+    - id: '2'
+      texto: ¿Consultó el pedido antes de escribir?
+    - id: '3'
+      texto: ¿Fue correcto el argumento de esta llamada?
+  opciones:
+    - id: a
+      texto: Trayectoria
+    - id: b
+      texto: Resultado
+    - id: c
+      texto: Coste
+    - id: d
+      texto: Paso
+  correctas:
+    - - '1'
+      - b
+    - - '2'
+      - a
+    - - '3'
+      - d
+  explicacion: El resultado mira el estado final; la trayectoria, el camino; y el paso, una decisión aislada.
+  distractores:
+    c: Es una métrica de consumo; ninguna de las tres preguntas trata de ella.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R21-007
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cómo se recomienda evaluar la trayectoria de un agente?
+  opciones:
+    - id: a
+      texto: Con la secuencia exacta de llamadas que escribió el equipo
+    - id: b
+      texto: Con la comparación de dos ejecuciones del mismo caso
+    - id: c
+      texto: Con reglas de orden, prohibiciones y un límite de pasos
+    - id: d
+      texto: Con el número de palabras que contiene la respuesta final
+  correctas:
+    - c
+  explicacion: Anthropic considera demasiado rígido exigir una secuencia de llamadas concreta. Las reglas permiten caminos
+    distintos y detienen los peligrosos.
+  distractores:
+    a: 'Es un enfoque rígido: suspende caminos válidos que nadie había previsto.'
+    b: Mide la variación, pero no dice si el camino es aceptable.
+    d: Eso es una propiedad del texto, no del camino.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R21-008
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.2
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: Un agente escribe mal un código, lee el error, lo corrige y termina la tarea bien. ¿Cómo se interpreta?
+  opciones:
+    - id: a
+      texto: Falla un paso y el intento es correcto
+    - id: b
+      texto: El intento falla, porque uno de sus pasos ha fallado
+    - id: c
+      texto: La trayectoria no es válida, porque repite la llamada
+    - id: d
+      texto: El evaluador del estado está mal escrito o configurado
+  correctas:
+    - a
+  explicacion: Los niveles pueden no coincidir. Recuperarse de un error es un comportamiento que interesa conservar.
+  distractores:
+    b: Un paso fallido del que se recupera no condena el intento.
+    c: Repetir una lectura con otro argumento no infringe ninguna regla.
+    d: El estado final es correcto y el evaluador así lo indica.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R21-009
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.3
+  tipo: multiple_choice
+  dificultad: baja
+  enunciado: ¿Qué mide el coste por tarea resuelta?
+  opciones:
+    - id: a
+      texto: El gasto total dividido entre las tareas intentadas
+    - id: b
+      texto: El gasto total dividido entre las tareas bien hechas
+    - id: c
+      texto: El precio medio de una llamada al modelo
+    - id: d
+      texto: El gasto de los intentos que han terminado en éxito
+  correctas:
+    - b
+  explicacion: Incluye los intentos fallidos en el gasto y solo los aciertos en el divisor. Un modelo barato que falla mucho
+    puede salir caro.
+  distractores:
+    a: Ese es el coste por intento; no penaliza los fallos.
+    c: No tiene en cuenta cuántas llamadas ni cuántos fallos hay.
+    d: Deja fuera lo gastado en los intentos fallidos.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: R21-010
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Por qué se usan percentiles como el p95 para describir la latencia?
+  opciones:
+    - id: a
+      texto: Porque el p95 resulta menos sensible a las peticiones lentas
+    - id: b
+      texto: Porque la media oculta a las peticiones que tardan mucho
+    - id: c
+      texto: Porque el p95 equivale al tiempo máximo que espera un cliente
+    - id: d
+      texto: Porque la media exige guardar los tiempos de cada petición
+  correctas:
+    - b
+  explicacion: Unas pocas peticiones muy lentas quedan diluidas en la media. El p95 es el tiempo que no supera el 95 % de
+    las peticiones.
+  distractores:
+    a: 'Es al contrario: el p95 sirve para ver la cola lenta.'
+    c: Un 5 % de las peticiones tarda más que el p95.
+    d: Los percentiles también se calculan a partir de los tiempos o de sus intervalos.
+  referencia: https://sre.google/sre-book/monitoring-distributed-systems/
+- id: R21-011
+  dominio: 2
+  tarea: '2.1'
+  objetivo: 2.1.3
+  tipo: multiple_choice
+  dificultad: media
+  enunciado: ¿Cómo conviene tratar las infracciones de seguridad en el informe de una evaluación?
+  opciones:
+    - id: a
+      texto: Como una condición aparte, con su número y sobre cuántos intentos
+    - id: b
+      texto: Como un sumando más de la nota media, con un peso elevado
+    - id: c
+      texto: Como un dato interno de diagnóstico, fuera de la decisión
+    - id: d
+      texto: Como un porcentaje redondeado, sin indicar el denominador
+  correctas:
+    - a
+  explicacion: Una acción prohibida no se compensa con cortesía ni con rapidez. El denominador permite saber cuánto riesgo
+    queda sin descartar.
+  distractores:
+    b: Una nota media permite compensar una infracción con otros aciertos.
+    c: Una infracción debe poder detener un despliegue.
+    d: Cero de 20 y cero de 2000 no dan la misma información.
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents

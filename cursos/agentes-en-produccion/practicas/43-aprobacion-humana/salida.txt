@@ -1,0 +1,18 @@
+1. Marta devuelve el escritorio (A-1004, 310 €)
+  {"error": "acción no autorizada: pendiente de aprobación 9dfd044bd2304ac4 (nueva)"}
+  la persona ve: {"herramienta": "crear_devolucion", "argumentos": {"codigo": "A-1004", "motivo": "no encaja"}, "cliente": "marta", "importe": 310.0}
+  marta: marta no puede aprobar · olga: aprobada por olga
+2. Con la aprobación de «no encaja», Nara envía otro motivo
+  {"error": "acción no autorizada: pendiente de aprobación 2fcaca36176ff022 (nueva)"}
+3. La acción aprobada se ejecuta una vez
+  {"resultado": {"id": "DEV-001", "pedido": "A-1004", "importe": 310.0, "motivo": "no encaja"}}
+  {"error": "acción no autorizada: pendiente de aprobación 9dfd044bd2304ac4 (ya usada)"}
+4. Aprobada, pero se ejecuta 20 minutos después
+  {"error": "acción no autorizada: pendiente de aprobación 9dfd044bd2304ac4 (caducada)"}
+5. Cuántas revisiones pide cada criterio
+  todas las acciones: 400 revisiones, 100% del importe devuelto
+  todas las escrituras: 76 revisiones, 100% del importe devuelto
+  escrituras de más de 200 €: 4 revisiones, 22% del importe devuelto
+6. Cómo revisan dos personas
+  olga: aprueba 40%, mediana 71 s, detecta 2 de 2 controles
+  rita: aprueba 100%, mediana 3 s, detecta 0 de 2 controles

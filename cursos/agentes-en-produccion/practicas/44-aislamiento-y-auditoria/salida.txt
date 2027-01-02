@@ -1,0 +1,21 @@
+1. Lista de destinos permitidos
+  sí | https | api.alameda.test/pedidos
+  no | https | api.alameda.test.externo.test/
+  no | https | api.alameda.test@externo.test/
+  no | http  | api.alameda.test/
+2. Dos ejecuciones; en la segunda, alguien pulsa la parada tras la primera acción
+  E-1: respuesta, 1 devoluciones
+  E-2: detenida, 0 devoluciones
+3. Reconstruir lo ocurrido
+  1 E-1 accion: consultar_pedido {"codigo": "A-1001"} [000000 -> b1ad78]
+  2 E-1 accion: crear_devolucion {"codigo": "A-1001", "motivo": "no encaja, mi [secreto] no funciona"} [b1ad78 -> 63440b]
+  3 E-1 fin: respuesta [63440b -> 9cc4a1]
+  4 E-2 accion: consultar_pedido {"codigo": "A-1001"} [9cc4a1 -> 4315fb]
+  5 E-2 parada: crear_devolucion {"codigo": "A-1001", "motivo": "no encaja, mi [secreto] no funciona"} [4315fb -> 414d9f]
+  6 E-2 fin: detenida [414d9f -> f798f9]
+4. Qué detecta la cadena, sin ancla y con ancla
+  sin tocar: íntegro | íntegro
+  una entrada editada: ALTERADO en la entrada 2 | ALTERADO en la entrada 2
+  una entrada borrada: ALTERADO en la entrada 2 | ALTERADO en la entrada 2
+  final cortado: íntegro | ALTERADO: el final no coincide con el ancla
+  cadena rehecha entera: íntegro | ALTERADO: el final no coincide con el ancla
