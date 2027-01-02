@@ -98,9 +98,11 @@ Nara combina las tres: aprobación por encima de 200 €, un panel con parada de
 
 ## Una referencia legal
 
-El Reglamento (UE) 2024/1689, de inteligencia artificial, dedica su artículo 14 a la supervisión humana de los sistemas de **alto riesgo**: deben diseñarse para que las personas puedan supervisarlos de forma efectiva mientras se usan, y quien supervisa debe ser consciente del sesgo de automatización. Un agente que tramita devoluciones no es de alto riesgo por el hecho de ser un agente; la clasificación depende del uso. Aun así, la idea de supervisión **efectiva** sirve como criterio de diseño. Esto no es asesoramiento jurídico.
+El Reglamento (UE) 2024/1689, de inteligencia artificial, dedica su artículo 14 a la supervisión humana de los sistemas de **alto riesgo**: deben diseñarse para que las personas puedan supervisarlos de forma efectiva mientras se usan, y quien supervisa debe poder ser consciente del sesgo de automatización e interrumpir el sistema. Un agente que tramita devoluciones no es de alto riesgo por el hecho de ser un agente; la clasificación depende del uso. Aun así, la idea de supervisión **efectiva** sirve como criterio de diseño. Esto no es asesoramiento jurídico.
 
-> 🔎 **Investiga tú:** el Reglamento se ha modificado desde su publicación y sus obligaciones se aplican por fases. Busca en EUR-Lex el texto consolidado más reciente del documento 32024R1689 y comprueba la redacción del artículo 14 y las fechas que correspondan a tu caso.
+Las fechas han cambiado. El Reglamento (UE) 2026/1744 modificó el artículo 113: según el texto consolidado a 27 de julio de 2026, los artículos 12 y 14 se aplican desde el 2 de diciembre de 2027 a los sistemas de alto riesgo del anexo III, y desde el 2 de agosto de 2028 a los del anexo I.
+
+> 🔎 **Investiga tú:** busca en EUR-Lex si hay un texto consolidado del documento 32024R1689 posterior al 27 de julio de 2026 y comprueba si tu caso figura en el anexo III.
 
 ## Cómo decidir
 
@@ -128,4 +130,4 @@ El Reglamento (UE) 2024/1689, de inteligencia artificial, dedica su artículo 14
 
 - Anthropic, [Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode) (93 %) y [aislamiento en Claude Code](https://www.anthropic.com/engineering/claude-code-sandboxing) (84 %), consultados el 2027-01-02.
 - OWASP, [ASI09: Human-Agent Trust Exploitation](https://genai.owasp.org/agentic-applications-2026/asi09-human-agent-trust-exploitation/), consultado el 2027-01-02.
-- Reglamento (UE) 2024/1689, artículo 14, en EUR-Lex (número CELEX 32024R1689).
+- Reglamento (UE) 2024/1689, artículos 14 y 113, texto consolidado a 27 de julio de 2026 (número CELEX 02024R1689-20260727), y Reglamento (UE) 2026/1744 (32026R1744), consultados el 2027-01-02.

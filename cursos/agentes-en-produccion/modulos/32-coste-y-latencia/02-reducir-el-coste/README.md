@@ -109,7 +109,7 @@ Anthropic pone el enrutado a modelos más pequeños para las preguntas fáciles 
 
 En un agente, la cascada tiene un peligro: si el modelo barato ya ha creado la devolución, no se puede «probar otra vez» con el caro.
 
-**El resultado de la práctica no es el que se espera.** Enrutar cuesta 0,0122 € por ejecución, menos de la mitad que el modelo grande. Pero el clasificador se equivoca a veces y el pequeño falla algo más, así que se resuelve un punto menos de tareas. Con 3 € por fallo, el coste total por tarea resuelta **sube** de 0,167 a 0,186 €. Enrutar compensaría si cada fallo costara menos de 1,40 €. Ese punto de equilibrio es la cuenta que hay que hacer, con tus números, antes de decidir.
+**El resultado de la práctica no es el que se espera.** Enrutar cuesta 0,0122 € por ejecución, menos de la mitad que el modelo grande. Pero el clasificador se equivoca a veces y el pequeño falla algo más, así que se resuelve un punto menos de tareas. Con 3 € por fallo, el coste total por tarea resuelta **sube** de 0,167 a 0,186 €. Con enrutado, el gasto total (modelo y fallos) solo bajaría si cada fallo costara menos de 1,40 €. Ese punto de equilibrio es la cuenta que hay que hacer, con tus números, antes de decidir.
 
 ## Error típico: medir la caché en el laboratorio
 

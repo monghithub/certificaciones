@@ -5,20 +5,20 @@
   tipo: multiple_choice
   dificultad: media
   enunciado: Un agente tramita devoluciones sin que nadie revise el resultado. Dirección pide una cifra que refleje si es
-    fiable para un cliente que hace cuatro gestiones al año. El informe actual dice «pass@4 = 99 %». ¿Qué debe cambiar?
+    fiable para cuatro clientes que hacen la misma petición. El informe actual dice «pass@4 = 99 %». ¿Qué debe cambiar?
   opciones:
     - id: a
       texto: Mantener pass@4 y añadir el número de casos evaluados
     - id: b
       texto: Informar solo de la tasa de los casos más fáciles
     - id: c
-      texto: Informar de pass^4, porque las cuatro gestiones deben salir bien
+      texto: Informar de pass^4, porque las cuatro peticiones deben salir bien
     - id: d
-      texto: Informar de pass@8, que da todavía más margen al cliente
+      texto: Informar de pass@8, que da todavía más margen al agente
   correctas:
     - c
-  explicacion: pass@4 dice que al menos una de las cuatro sale bien. El cliente necesita las cuatro, y esa probabilidad
-    puede ser mucho menor.
+  explicacion: pass@4 dice que al menos una de las cuatro sale bien. Aquí hacen falta las cuatro, y esa
+    probabilidad puede ser mucho menor.
   distractores:
     a: El denominador ayuda, pero la métrica responde a otra pregunta.
     b: Selecciona lo favorable y no describe al agente.
@@ -151,9 +151,10 @@
       texto: Repetir la misma prueba sobre los mismos casos hasta que baje de 0,01
   correctas:
     - b
-  explicacion: Si ninguna variante mejorase, 1 − 0,95²⁰ = 64 %. Una muestra nueva separa la mejora real de la afortunada.
+  explicacion: Aunque las 20 variantes fueran iguales que la actual, con comparaciones independientes alguna daría p < 0,05
+    un 64 % de las veces (1 − 0,95²⁰). Una muestra nueva separa la mejora real de la afortunada.
   distractores:
-    a: Con 20 intentos, que alguna gane por azar tiene una probabilidad del 64 %.
+    a: Ese límite vale para una sola comparación; con 20 es fácil que alguna lo cruce por azar.
     c: Aumenta las oportunidades del azar.
     d: Son los mismos casos que la hicieron ganar y se para cuando conviene.
   referencia: https://www.itl.nist.gov/div898/handbook/prc/section1/prc13.htm
@@ -171,7 +172,7 @@
     - id: b
       texto: Comparar las dos tasas medias y elegir la más alta de las dos
     - id: c
-      texto: Ampliar los casos hasta que el intervalo de la diferencia quede por encima de ese límite
+      texto: Evaluar más casos, en número fijado antes, y ver si el intervalo de la diferencia respeta el margen
     - id: d
       texto: Fijar de antemano cuánto empeoramiento se tolera
     - id: e
@@ -180,7 +181,7 @@
     - c
     - d
   explicacion: No detectar una diferencia no demuestra igualdad. Para afirmar «no es peor» hay que acotar la diferencia
-    con un margen decidido antes de medir.
+    con un margen y un número de casos decididos antes de medir; ampliar hasta que salga bien da ventaja al azar.
   distractores:
     a: Afina esos 20, pero no representa a los demás.
     b: Ignora la incertidumbre, que con 20 casos es enorme.

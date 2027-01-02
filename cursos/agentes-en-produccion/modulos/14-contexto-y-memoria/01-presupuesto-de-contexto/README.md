@@ -8,7 +8,7 @@
 
 La **ventana de contexto** (*context window*) es la cantidad máxima de tokens que un modelo puede tener en cuenta en una llamada. Ahí entra todo: instrucciones, definiciones de herramientas, conversación, datos consultados y la respuesta que va a generar. Lo que no está en la ventana no existe para el modelo.
 
-Su tamaño depende del modelo y también de cómo se sirve. Ollama, por ejemplo, elige un valor por defecto según la memoria de la tarjeta gráfica: unos 4000 tokens (4k) con menos de 24 GiB, según su documentación. Un modelo que admite mucho más puede estar trabajando con una ventana pequeña sin que nadie lo haya decidido. Compruébalo en tu instalación (`ollama ps` muestra el contexto asignado).
+Su tamaño depende del modelo y también de cómo se sirve. Ollama, por ejemplo, elige un valor por defecto según la memoria de la tarjeta gráfica: unos 4000 tokens (4k) con menos de 24 GiB, según su documentación, que aconseja al menos 64 000 para agentes. Un modelo que admite mucho más puede estar trabajando con una ventana pequeña sin que nadie lo haya decidido. Compruébalo en tu instalación (`ollama ps` muestra el contexto asignado).
 
 ## Caber no es suficiente
 
@@ -99,7 +99,7 @@ El orden también se diseña. Un orden que funciona bien en la práctica:
 2. **En medio, el material de consulta:** historial reducido y datos.
 3. **Al final, lo inmediato:** la última petición y, si hace falta, un recordatorio de la regla crítica.
 
-No pongas al principio algo que cambia en cada llamada, como la hora exacta: invalida lo que viene detrás.
+No pongas al principio algo que cambia en cada llamada, como la hora exacta: la caché deja de servir para todo lo que viene detrás.
 
 ## Traer los datos o ir a buscarlos
 

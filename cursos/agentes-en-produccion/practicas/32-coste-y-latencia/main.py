@@ -102,7 +102,7 @@ def main() -> None:
     g, e = resultados["grande, con caché"], resultados["enrutado, con caché"]
     ahorro = sum(x.coste for x in g) - sum(x.coste for x in e)
     fallos_de_mas = sum(x.resuelta for x in g) - sum(x.resuelta for x in e)
-    print(f"   enrutar ahorra {ahorro:.2f} € de modelo y suma {fallos_de_mas} fallos: compensa si cada fallo cuesta menos de "
+    print(f"   enrutar ahorra {ahorro:.2f} € de modelo y suma {fallos_de_mas} fallos: el gasto total baja si cada fallo cuesta menos de "
           f"{ahorro / fallos_de_mas:.2f} €")
     print("2. Latencia de la ejecución, en segundos simulados")
     print(f"   {'plan':<26}{'media':>8}{'p50':>8}{'p95':>8}{'p99':>8}")

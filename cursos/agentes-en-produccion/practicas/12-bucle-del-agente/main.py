@@ -66,7 +66,7 @@ def validar_ficha(texto: str, peticion: str) -> dict[str, Any]:
         raise ValueError(f"intencion debe ser una de: {', '.join(intenciones)}")
     if codigo is not None and not (isinstance(codigo, str) and re.fullmatch(r"A-[0-9]{4}", codigo)):
         raise ValueError("codigo debe tener el formato A-NNNN o ser null")
-    if codigo is not None and codigo not in peticion:        # el esquema no puede saber si el dato es cierto
+    if codigo is not None and not re.search(rf"\b{codigo}\b", peticion):  # el esquema no puede saber si el dato es cierto
         raise ValueError(f"el código {codigo} no aparece en el mensaje del cliente; si no lo da, usa null")
     return ficha
 

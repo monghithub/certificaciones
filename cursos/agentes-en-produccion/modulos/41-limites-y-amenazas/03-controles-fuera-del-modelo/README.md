@@ -59,6 +59,8 @@ En el laboratorio, ese punto es el parámetro `autorizar` de `Agente`. Se llama 
 
 La tercera es la más propia de un agente. El código no intenta saber si el texto era malicioso: anota que la ejecución **ha quedado expuesta** y exige más desde ese momento. Es una regla tosca y por eso resistente, ya que no depende de cómo esté redactado el ataque.
 
+Esa marca acompaña a la **conversación**, no a una sola llamada a `ejecutar`. Si el turno siguiente envía el historial con el texto ajeno dentro, pero crea un control nuevo, la exposición se olvida y la devolución pasa. Guárdala junto al historial. Y márcala con toda fuente de texto ajeno, no solo con `buscar_politica`.
+
 ```python
 def _motivo(self, h, argumentos):
     if h.nombre == "enviar_correo" and argumentos["destino"] != CORREOS[self.usuario]:

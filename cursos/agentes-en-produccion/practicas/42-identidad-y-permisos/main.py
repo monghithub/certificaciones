@@ -38,8 +38,8 @@ class Politica:
             return "caducidad", "la sesión ha caducado; el cliente debe identificarse de nuevo"
         if AMBITO.get(herramienta) not in c.ambitos:
             return "ámbito", f"«{herramienta}» no está permitida en esta sesión"
-        if "codigo" in argumentos:
-            pedido = self.tienda.pedidos.get(argumentos["codigo"])
+        if herramienta != "buscar_politica":  # todo lo demás actúa sobre un pedido: si no se sabe cuál, se deniega
+            pedido = self.tienda.pedidos.get(argumentos.get("codigo", ""))
             if pedido is None or pedido["cliente"] != c.sujeto:
                 return "propietario", NO_ES_TUYO  # el mismo texto en los dos casos: no revela si el pedido existe
             if herramienta == "crear_devolucion" and pedido["importe"] > c.importe_maximo:

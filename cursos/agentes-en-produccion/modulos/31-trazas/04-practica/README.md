@@ -62,9 +62,9 @@ class Trazador:
 
     def __init__(self, reloj: Callable[[], int], conversacion: str, contenido: bool = False) -> None:
         self._reloj, self._marca, self._contenido = reloj, reloj(), contenido
-        self._comunes = {"gen_ai.agent.name": "Nara", "gen_ai.conversation.id": conversacion}
+        self._conversacion, self._agente = {"gen_ai.conversation.id": conversacion}, {"gen_ai.agent.name": "Nara"}
         self.raiz = Span("invoke_agent Nara", "INTERNAL", self._marca, self._marca, {
-            "gen_ai.operation.name": "invoke_agent", "gen_ai.agent.invocation.root": True, **self._comunes,
+            "gen_ai.operation.name": "invoke_agent", "gen_ai.agent.invocation.root": True, **self._agente, **self._conversacion,
             "gen_ai.usage.input_tokens": 0, "gen_ai.usage.output_tokens": 0})
 
     def al_ocurrir(self, suceso: str, d: dict[str, Any]) -> None:
@@ -75,7 +75,8 @@ class Trazador:
                 self.raiz.atributos[k] += at[k]
             nombre, tipo = f"chat {d['modelo']}", "CLIENT"
         else:
-            at = {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": d["nombre"], "gen_ai.tool.type": "function"}
+            at = {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": d["nombre"], "gen_ai.tool.type": "function",
+                  **self._agente}  # la convención no incluye el nombre del agente en los spans chat
             if "error" in d["salida"]:
                 at["error.type"] = "_OTHER"  # la herramienta devuelve un texto, no un código de error
             if self._contenido:              # los argumentos y el resultado solo se graban si alguien lo activa
@@ -83,7 +84,7 @@ class Trazador:
                 at["gen_ai.tool.call.result"] = {"value": ocultar(d["salida"])}
             nombre, tipo = f"execute_tool {d['nombre']}", "INTERNAL"
         ahora = self._reloj()
-        self.raiz.hijos.append(Span(nombre, tipo, self._marca, ahora, at | self._comunes))
+        self.raiz.hijos.append(Span(nombre, tipo, self._marca, ahora, at | self._conversacion))
         self._marca = self.raiz.fin = ahora
 
 
@@ -242,5 +243,5 @@ La respuesta es correcta, pero la traza muestra algo que la respuesta no dice: e
 ### Preguntas de reflexión
 
 - **¿Por qué el cliente se cambia por un seudónimo y no por `[cliente]`?** Para poder agrupar las trazas de una misma persona sin saber quién es.
-- **Si se pierde el secreto de `CLAVE`, ¿qué ocurre?** Quien lo tenga puede calcular el seudónimo de cualquier cliente conocido y encontrar sus trazas. Hay que renovarlo, y desde ese momento los seudónimos nuevos no coinciden con los antiguos.
+- **Si se filtra el secreto de `CLAVE`, ¿qué ocurre?** Quien lo tenga puede calcular el seudónimo de cualquier cliente conocido y encontrar sus trazas. Hay que renovarlo, y desde ese momento los seudónimos nuevos no coinciden con los antiguos.
 - **¿Se puede calcular la tasa de error con las trazas guardadas al terminar?** No directamente: se han guardado todos los errores y solo una parte de lo normal. Usa una métrica o solo las trazas del sorteo.

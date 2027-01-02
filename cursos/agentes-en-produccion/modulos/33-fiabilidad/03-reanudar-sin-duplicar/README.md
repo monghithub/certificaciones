@@ -83,7 +83,7 @@ La **clave de idempotencia** identifica la operación. El servicio que la recibe
 
 | Clave | ¿Sirve? |
 |---|---|
-| `dev-A-1001/abonar`: flujo más paso | Sí. Es la de la práctica |
+| `dev-A-1001/abonar`: flujo más paso | Sí. Es la de la práctica: la tienda admite una devolución por pedido, así que hay un flujo por pedido |
 | Un identificador aleatorio creado en cada intento | No: cada repetición parece nueva |
 | Un identificador aleatorio creado una vez y guardado **antes** de llamar | Sí |
 | La fecha y la hora | No: cambia |

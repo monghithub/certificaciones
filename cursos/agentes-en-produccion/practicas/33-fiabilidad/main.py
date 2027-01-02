@@ -41,7 +41,10 @@ def con_reintentos(f: Callable[[], None], reloj: Reloj, azar: random.Random, int
 
 
 class Interruptor:
-    """Cerrado: deja pasar. Abierto: rechaza sin llamar. Semiabierto: deja pasar una prueba tras la pausa."""
+    """Cerrado: deja pasar. Abierto: rechaza sin llamar. Semiabierto: deja pasar una prueba tras la pausa.
+
+    Simplificación: un error que no sea transitorio no cambia el estado, aunque indique que el servicio ya responde.
+    """
 
     def __init__(self, reloj: Reloj, fallos_max: int = 3, pausa: float = 30.0) -> None:
         self._reloj, self._max, self._pausa = reloj, fallos_max, pausa
@@ -72,7 +75,7 @@ def avalancha() -> None:
         print(f"   {nombre}: pico de {max(momentos.values())} peticiones en una décima de segundo")
 
 
-def caida_del_modelo(usar_interruptor: bool) -> None:
+def caida_del_modelo(modo: str) -> None:
     """El modelo principal está caído entre los segundos 20 y 110. Llega una petición cada 5 s y las atiende un trabajador."""
     interruptor, azar, llamadas, esperas, reserva = Interruptor(reloj := Reloj()), random.Random(7), 0, [], 0
 
@@ -87,11 +90,12 @@ def caida_del_modelo(usar_interruptor: bool) -> None:
     for n in range(40):
         reloj.ahora = max(reloj.ahora, n * 5.0)  # si el trabajador va con retraso, la petición espera en la cola
         try:
-            interruptor.llamar(principal) if usar_interruptor else con_reintentos(principal, reloj, azar)
+            {"solo reintentos": lambda: con_reintentos(principal, reloj, azar), "un solo intento": principal,
+             "interruptor": lambda: interruptor.llamar(principal)}[modo]()
         except ErrorTransitorio:
             reloj.ahora, reserva = reloj.ahora + 1.5, reserva + 1  # alternativa: un modelo de reserva, con menos funciones
         esperas.append(reloj.ahora - n * 5.0)
-    print(f"   {'interruptor' if usar_interruptor else 'solo reintentos'}: {llamadas} llamadas al principal, {reserva} respuestas "
+    print(f"   {modo}: {llamadas} llamadas al principal, {reserva} respuestas "
           f"de la reserva, espera máxima {max(esperas):.0f} s", *interruptor.cambios, sep="\n      ")
 
 
@@ -132,8 +136,8 @@ def main() -> None:
     print("1. Reintentos de 300 clientes")
     avalancha()
     print("2. El modelo principal cae durante 90 s")
-    caida_del_modelo(False)
-    caida_del_modelo(True)
+    for modo in ("solo reintentos", "un solo intento", "interruptor"):
+        caida_del_modelo(modo)
     for apartado, muere_en in (("3. Muere después de crear la devolución", "devolver"), ("4. Muere después de abonar", "abonar")):
         print(f"{apartado}, antes de guardar el punto de control, y se reanuda")
         for con_clave in (False, True):

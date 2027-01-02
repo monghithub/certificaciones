@@ -128,15 +128,15 @@
   - id: c
     texto: Es una petición que el modelo puede incumplir
   - id: d
-    texto: El modelo no puede leer los números
+    texto: Solo cuenta las consultas que devuelven un error
   correctas:
   - c
-  explicacion: Una instrucción orienta; un contador en el código obliga. Se pueden usar los dos.
+  explicacion: Una instrucción orienta; un contador en el código obliga. Se pueden usar los dos. OWASP recomienda topes al número total de acciones.
   distractores:
     a: Se reenvían en cada vuelta junto con el historial.
     b: Una instrucción no distingue eso por sí misma.
-    d: Los lee; lo que no hay es un control que lo obligue.
-  referencia: https://www.anthropic.com/engineering/building-effective-agents
+    d: La frase no dice eso, y el modelo no lleva una cuenta fiable de ninguna.
+  referencia: https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/
 - id: R12-007
   dominio: 1
   tarea: '1.2'
@@ -155,12 +155,12 @@
     texto: La temperatura que se ha usado
   correctas:
   - a
-  explicacion: Sin el motivo, una parada por límite parece una respuesta vacía y nadie reacciona.
+  explicacion: Sin el motivo, una parada por límite parece una respuesta vacía y nadie reacciona. La API de Ollama hace algo parecido en cada respuesta con done_reason.
   distractores:
     b: La aplicación ya lo conoce por la sesión.
     c: No aporta nada a quien recibe el resultado.
     d: Es configuración; no dice cómo terminó la ejecución.
-  referencia: https://www.anthropic.com/engineering/building-effective-agents
+  referencia: https://docs.ollama.com/api/chat
 - id: R12-008
   dominio: 1
   tarea: '1.2'

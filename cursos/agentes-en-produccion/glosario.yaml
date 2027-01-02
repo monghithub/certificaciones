@@ -72,7 +72,7 @@
   definicion: "Identificador de una intención que genera quien llama antes del primer intento y repite en los reintentos. El servidor lo guarda con el resultado y, si vuelve a llegar, no repite el efecto."
   usar_cuando: "La escritura puede repetirse de forma legítima, como emitir un vale, y hay que distinguir un reintento de una petición nueva."
   no_usar_cuando: "La operación ya es idempotente por naturaleza; basta una restricción de unicidad o fijar el valor."
-  referencia: https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods
+  referencia: https://github.com/ietf-wg-httpapi/idempotency/blob/main/draft-ietf-httpapi-idempotency-key-header.md
 - id: ventana-de-contexto
   termino: Ventana de contexto
   alias: [ventanas de contexto]
@@ -462,6 +462,34 @@
   usar_cuando: "La versión nueva cumple un criterio de reversión fijado antes de desplegar."
   no_usar_cuando: "El problema también está en la versión anterior o en una dependencia: reduce el servicio o para el agente."
   referencia: https://sre.google/workbook/configuration-design/
+- id: evaluacion-en-linea
+  termino: Evaluación en línea
+  alias: [evaluación en producción, online evaluation]
+  categoria: tecnica
+  definicion: "Puntuar de forma continua una muestra de las ejecuciones reales, sin respuesta correcta escrita de antemano. Mide la calidad con el tráfico de verdad y complementa a los casos de prueba, que se ejecutan antes de desplegar."
+  usar_cuando: "El agente ya atiende a clientes y hay que saber si su calidad se mantiene."
+  no_usar_cuando: "Hay que decidir si una versión se despliega: para eso están los casos de evaluación y la puerta de calidad."
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: desviacion
+  termino: Desviación del tráfico
+  alias: [deriva de datos, drift]
+  categoria: concepto
+  definicion: "Cambio en lo que recibe o en lo que hace un sistema respecto a un periodo de referencia, aunque nadie haya tocado la versión. Avisa de que algo es distinto; no dice si es peor."
+  referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- id: incidente
+  termino: Incidente de producción
+  alias: [gestión de incidentes]
+  categoria: concepto
+  definicion: "Situación que daña o puede dañar a los usuarios y que exige una respuesta coordinada e inmediata, con una persona al mando, un registro de lo que se hace y comunicación a los afectados."
+  referencia: https://sre.google/sre-book/managing-incidents/
+- id: analisis-sin-culpables
+  termino: Análisis sin culpables
+  alias: [blameless postmortem, postmortem sin culpables]
+  categoria: tecnica
+  definicion: "Documento que se escribe tras un incidente con su impacto, su cronología, sus causas y las acciones para que no se repita. Explica qué permitió el fallo en el sistema, sin señalar a personas."
+  usar_cuando: "El incidente cumple un criterio fijado antes, como clientes afectados o dinero perdido."
+  no_usar_cuando: "Es un fallo menor ya cubierto: basta con añadir el caso de evaluación y una nota en la tarea."
+  referencia: https://sre.google/sre-book/postmortem-culture/
 - id: modelo-de-amenazas
   termino: Modelo de amenazas
   alias: [modelos de amenazas, threat model]

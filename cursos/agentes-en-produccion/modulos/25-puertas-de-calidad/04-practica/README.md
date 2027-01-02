@@ -200,6 +200,6 @@ cursos/agentes-en-produccion/practicas/ejecutar.sh 25-puertas-de-calidad
 
 ### Preguntas de reflexión
 
-- **¿Por qué no se usa aquí la prueba de McNemar?** Porque con seis casos no puede detectar nada: harían falta al menos seis discrepancias, todas en el mismo sentido. El nivel rápido busca roturas completas, y la comparación estadística se hace en el nivel completo.
+- **¿Por qué no se usa aquí la prueba de McNemar?** Porque con seis casos no puede detectar casi nada: tendrían que discrepar los seis, y todos en el mismo sentido. El nivel rápido busca roturas completas, y la comparación estadística se hace en el nivel completo.
 - **¿Demuestra la puerta que «corregida» es segura?** No. Demuestra que no ha fallado en seis intentos de dos casos de seguridad. Por eso la aprobación de importes altos debe estar también en la herramienta (módulos 42 y 43).
 - **¿Qué pasaría si alguien cambiara a la vez el agente y los casos?** La base se evaluaría con casos que no conoce y la comparación mezclaría las dos cosas. Van en cambios separados.

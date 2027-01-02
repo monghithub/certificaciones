@@ -126,4 +126,4 @@ La especificación de MCP aplica la misma cautela a las herramientas de terceros
 - OWASP, [LLM01:2026 Prompt Injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) y [ASI01: Agent Goal Hijack](https://genai.owasp.org/agentic-applications-2026/asi01-agent-goal-hijack/), ediciones de 2026, consultadas el 2027-01-02.
 - Greshake y otros, [Indirect Prompt Injection](https://arxiv.org/abs/2302.12173).
 - MCP, [herramientas](https://modelcontextprotocol.io/specification/2026-07-28/server/tools), especificación 2026-07-28.
-- NIST, [marco de gestión del riesgo de IA](https://www.nist.gov/itl/ai-risk-management-framework). Consultado el 2027-01-02: hay un borrador de la versión 2.0 abierto a comentarios hasta el 8 de febrero de 2027.
+- NIST, [marco de gestión del riesgo de IA](https://www.nist.gov/itl/ai-risk-management-framework). Consultado el 2027-01-02: la versión vigente es la 1.0 (2023) y hay un borrador de la 2.0, que NIST titula *Super Intelligence Risk Management Framework*, abierto a comentarios hasta el 8 de febrero de 2027.

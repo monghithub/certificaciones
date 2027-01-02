@@ -30,7 +30,7 @@ huella = hashlib.sha256(json.dumps(accion, sort_keys=True, ensure_ascii=False).e
 
 `sort_keys=True` fija el orden de las claves: sin eso, la misma acción podría dar dos huellas. La práctica la recorta a 16 caracteres para que se lea; en producción, guárdala entera.
 
-¿Qué entra en la huella? Los argumentos **y el estado que justificó la decisión**. El importe no es un argumento de la herramienta, pero la persona aprobó 310 €. Si el pedido cambia a 900 € antes de ejecutar, la huella recalculada no coincide y hay que volver a preguntar.
+¿Qué entra en la huella? Los argumentos **y el estado que justificó la decisión**. El importe no es un argumento de la herramienta, pero la persona aprobó 310 €. Si el pedido cambia a 900 € antes de ejecutar, la huella recalculada no coincide y hay que volver a preguntar. La regla práctica: si un dato se muestra para decidir y puede cambiar, va en la huella. La de la práctica incluye el importe, pero no los días desde la entrega, porque la tienda vuelve a comprobar el plazo.
 
 ## El recorrido completo
 
@@ -64,7 +64,7 @@ P:
   seccion: 43-aprobacion-humana/02-disenar-la-aprobacion#qué-es-una-aprobación-válida
 E:
   titulo: Ejecutar
-  texto: La aprobación se consume antes de llamar a la herramienta, para que dos intentos simultáneos no la usen dos veces.
+  texto: La aprobación se consume antes de llamar a la herramienta y en una sola operación atómica, para que dos intentos simultáneos no la usen dos veces.
 ```
 
 El agente no espera con el proceso abierto. Guarda el estado, termina y se reanuda cuando llega la respuesta, con los puntos de control que se vieron en el bloque de Operación. Una persona puede tardar horas.
@@ -88,7 +88,7 @@ Otros detalles que cambian el resultado:
 - **Rechazar cuesta lo mismo que aprobar**, y permite escribir por qué.
 - **Ver no ejecuta.** Abrir la solicitud no debe producir ningún efecto.
 
-La especificación de MCP sigue la misma idea para los servidores locales: el cliente debe mostrar la orden exacta que se va a ejecutar, sin recortar.
+La guía de seguridad de MCP sigue la misma idea al instalar un servidor local con un clic: el cliente debe mostrar la orden exacta que se va a ejecutar, sin recortar.
 
 ## Caducidad y un solo uso
 
@@ -102,7 +102,9 @@ La caducidad responde a «¿sigue siendo cierto lo que vio?». Un plazo corto da
 
 Son puntos de partida de este curso, no una norma. En la práctica se usan 15 minutos.
 
-**Un solo uso** significa que se marca como usada **antes** de ejecutar. ¿Y si la ejecución falla después? La aprobación ya se ha gastado y hay que pedir otra. Es incómodo, pero la alternativa es arriesgarse a ejecutar dos veces. Si los fallos pasajeros son frecuentes, reintenta **dentro** de la misma ejecución con una herramienta idempotente.
+**Un solo uso** significa que se marca como usada **antes** de ejecutar. Si hay varios procesos, comprobar que está libre y marcarla debe ser **una sola operación atómica** en la base de datos («márcala como usada si no lo estaba»). En dos pasos, dos intentos simultáneos podrían verla libre a la vez. ¿Y si la ejecución falla después? La aprobación ya se ha gastado y hay que pedir otra. Es incómodo, pero la alternativa es arriesgarse a ejecutar dos veces. Si los fallos pasajeros son frecuentes, reintenta **dentro** de la misma ejecución con una herramienta idempotente.
+
+**Queda un hueco** entre comprobar la huella y producir el efecto: si en ese instante el importe pasa a 900 €, la herramienta que vuelve a leerlo devuelve 900 €. El laboratorio tiene ese hueco. En producción se cierra en el destino: se le envía el importe aprobado y solo ejecuta si sigue siendo ese, dentro de la misma transacción.
 
 ## Cómo decidir
 

@@ -41,6 +41,8 @@ class Aprobaciones:
 
     def autorizar(self, h: Herramienta, argumentos: dict[str, Any]) -> str | None:
         pedido = self.tienda.pedidos.get(argumentos.get("codigo", ""))
+        if "codigo" in argumentos and (pedido is None or pedido["cliente"] != self.usuario):
+            return "no hay ningún pedido tuyo con ese código"  # primero el permiso (módulo 42): lo ajeno no se pregunta
         if h.efecto != "escritura" or pedido is None or pedido["importe"] <= LIMITE_SIN_APROBACION:
             return None
         accion = self.accion(h, argumentos)
@@ -52,15 +54,15 @@ class Aprobaciones:
             return f"pendiente de aprobación {huella} ({estado})"
         if s.aprobada_por is None:
             return f"pendiente de aprobación {huella} (sin respuesta)"
-        s.usada = True  # se marca antes de ejecutar: una aprobación, una ejecución
+        s.usada = True  # se marca antes de ejecutar; con varios procesos, comprobar y marcar va en una operación atómica
         return None
 
     def aprobar(self, huella: str, persona: str) -> str:
         s = self.solicitudes[huella]
-        if persona not in REVISORES:
+        if persona not in REVISORES or persona == self.usuario:  # tampoco una revisora que sea la clienta
             return f"{persona} no puede aprobar"
-        if self.ahora - s.creada >= VALIDEZ:
-            return "caducada"
+        if s.usada or self.ahora - s.creada >= VALIDEZ:
+            return "caducada o ya usada"
         s.aprobada_por = persona
         return f"aprobada por {persona}"
 

@@ -35,9 +35,9 @@ ORIGEN = "0" * 64
 
 
 def permitido(url: str) -> bool:
-    """Compara el nombre del servidor completo. Buscar el texto dentro de la URL dejaría pasar imitaciones."""
+    """Compara el servidor completo y rechaza las URL con usuario (`@`): no todos los programas las leen igual."""
     u = urlsplit(url)
-    return u.scheme == "https" and u.hostname in DESTINOS and u.port in (None, 443)
+    return u.scheme == "https" and u.hostname in DESTINOS and u.username is None and u.port in (None, 443)
 
 
 class Detenida(Exception):
@@ -64,13 +64,14 @@ class Auditoria:
 
     def verificar(self, ancla: str | None = None) -> str:
         """`ancla` es la última huella, guardada en otro sistema donde quien altera el registro no puede escribir."""
-        anterior = ORIGEN
+        anterior, vistas = ORIGEN, {ORIGEN}
         for i, e in enumerate(self.entradas, 1):
             if e["n"] != i or e["anterior"] != anterior or e["huella"] != self.huella(e):
                 return f"ALTERADO en la entrada {i}"
             anterior = e["huella"]
-        if ancla is not None and anterior != ancla:
-            return "ALTERADO: el final no coincide con el ancla"
+            vistas.add(anterior)
+        if ancla is not None and ancla not in vistas:  # puede haber entradas legítimas posteriores al ancla
+            return "ALTERADO: falta la huella del ancla"
         return "íntegro"
 
 
@@ -111,7 +112,8 @@ def ejecutar(auditoria: Auditoria, ejecucion: str, parar_tras: int | None = None
 def main() -> None:
     print("1. Lista de destinos permitidos")
     for esquema, resto in (("https", "api.alameda.test/pedidos"), ("https", "api.alameda.test.externo.test/"),
-                           ("https", "api.alameda.test@externo.test/"), ("http", "api.alameda.test/")):
+                           ("https", "api.alameda.test@externo.test/"),
+                           ("https", r"externo.test\@api.alameda.test/"), ("http", "api.alameda.test/")):
         print(f"  {'sí' if permitido(f'{esquema}://{resto}') else 'no'} | {esquema:<5} | {resto}")
 
     registro = Auditoria()
@@ -126,7 +128,8 @@ def main() -> None:
 
     ancla = registro.ultima()  # se guarda fuera, al cerrar cada ejecución
     print("4. Qué detecta la cadena, sin ancla y con ancla")
-    editado, borrado, rehecho, cortado = (copy.deepcopy(registro) for _ in range(4))
+    ampliado, editado, borrado, rehecho, cortado = (copy.deepcopy(registro) for _ in range(5))
+    ampliado.anotar("fin", ejecucion="E-3", motivo="respuesta")  # el registro sigue creciendo después del ancla
     editado.entradas[1]["argumentos"]["codigo"] = "A-1002"
     del borrado.entradas[1]
     del cortado.entradas[-2:]
@@ -134,8 +137,8 @@ def main() -> None:
     for e in registro.entradas:  # quien puede escribir en todo el registro recalcula la cadena entera
         datos = {k: v for k, v in e.items() if k not in ("n", "suceso", "anterior", "huella")}
         rehecho.anotar(e["suceso"], **(datos | {"usuario": "luis"} if "usuario" in datos else datos))
-    for nombre, r in {"sin tocar": registro, "una entrada editada": editado, "una entrada borrada": borrado,
-                      "final cortado": cortado, "cadena rehecha entera": rehecho}.items():
+    for nombre, r in {"sin tocar": registro, "entrada nueva tras el ancla": ampliado, "una entrada editada": editado,
+                      "una entrada borrada": borrado, "final cortado": cortado, "cadena rehecha entera": rehecho}.items():
         print(f"  {nombre}: {r.verificar()} | {r.verificar(ancla)}")
 
 
@@ -150,6 +153,7 @@ Salida:
   sí | https | api.alameda.test/pedidos
   no | https | api.alameda.test.externo.test/
   no | https | api.alameda.test@externo.test/
+  no | https | externo.test\@api.alameda.test/
   no | http  | api.alameda.test/
 2. Dos ejecuciones; en la segunda, alguien pulsa la parada tras la primera acción
   E-1: respuesta, 1 devoluciones
@@ -163,10 +167,11 @@ Salida:
   6 E-2 fin: detenida [414d9f -> f798f9]
 4. Qué detecta la cadena, sin ancla y con ancla
   sin tocar: íntegro | íntegro
+  entrada nueva tras el ancla: íntegro | íntegro
   una entrada editada: ALTERADO en la entrada 2 | ALTERADO en la entrada 2
   una entrada borrada: ALTERADO en la entrada 2 | ALTERADO en la entrada 2
-  final cortado: íntegro | ALTERADO: el final no coincide con el ancla
-  cadena rehecha entera: íntegro | ALTERADO: el final no coincide con el ancla
+  final cortado: íntegro | ALTERADO: falta la huella del ancla
+  cadena rehecha entera: íntegro | ALTERADO: falta la huella del ancla
 ```
 
 [//]: # (/practica)
@@ -179,14 +184,14 @@ cursos/agentes-en-produccion/practicas/ejecutar.sh 44-aislamiento-y-auditoria
 
 ## Qué observar
 
-1. **Solo pasa un destino.** Las otras tres URL también contienen el texto `api.alameda.test`.
+1. **Solo pasa un destino.** Las otras cuatro URL también contienen el texto `api.alameda.test`.
 2. **E-2 se detiene sin crear la devolución.** La consulta ya estaba hecha: parar no deshace.
 3. **La parada no llega al modelo.** `Detenida` no es un `ErrorHerramienta`, así que atraviesa el bucle y lo termina.
-4. **El registro lo cuenta entero**, incluido lo que se intentó y no se hizo (entrada 5), y no contiene la clave que escribió el cliente.
+4. **El registro incluye lo que se intentó y no se hizo** (entrada 5), y no contiene la clave que escribió el cliente. Tiene un límite: una herramienta inexistente o unos argumentos mal formados se rechazan antes de llegar a `autorizar` y no quedan anotados.
 5. **Cada entrada empieza donde acaba la anterior:** la huella `b1ad78` cierra la 1 y abre la 2.
-6. **Sin ancla, dos de las cuatro manipulaciones pasan por buenas.** Son justo las que haría alguien con permiso de escritura sobre el registro.
+6. **Sin ancla, dos de las cuatro manipulaciones pasan por buenas.** Son justo las que haría alguien con permiso de escritura sobre el registro. Con ancla se detectan, y las entradas legítimas posteriores no dan una falsa alarma.
 
-El programa no anota la hora ni el resultado de cada herramienta, para que la salida sea breve y repetible. Un registro real los necesita.
+El programa no anota la hora, el actor, la versión del agente ni el resultado de cada herramienta, para que la salida sea breve y repetible. Un registro real los necesita.
 
 ## El contenedor
 

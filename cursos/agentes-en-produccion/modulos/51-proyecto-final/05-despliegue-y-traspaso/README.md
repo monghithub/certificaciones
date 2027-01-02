@@ -52,11 +52,12 @@ from typing import Any
 from evaluacion import CASOS, evaluar
 from laboratorio.agente import INSTRUCCIONES
 from laboratorio.tienda import Tienda
+from nara import MAX_PASOS, MAX_TOKENS
 
 
 def manifiesto(modelo: str) -> dict[str, Any]:
     """Todo lo que cambia el comportamiento, junto. La versión es la huella del conjunto."""
-    partes = {"modelo": modelo, "instrucciones": INSTRUCCIONES, "max_pasos": 4, "max_tokens": 6_000,
+    partes = {"modelo": modelo, "instrucciones": INSTRUCCIONES, "max_pasos": MAX_PASOS, "max_tokens": MAX_TOKENS,
               "herramientas": [h.esquema() for h in Tienda().herramientas()]}
     return {"modelo": modelo, "version": hashlib.sha256(json.dumps(partes, sort_keys=True).encode()).hexdigest()[:8]}
 
@@ -68,18 +69,22 @@ def en_canario(usuario: str, porcentaje: int) -> bool:
 
 def canario(actual: str, candidata: str, peticiones: int = 2_000, porcentaje: int = 10, minimo: int = 50,
             margen: float = 0.05) -> None:
-    """Revierte si la candidata falla más que la actual en más de `margen`, con al menos `minimo` peticiones."""
+    """Revierte si la candidata falla más que la actual en más de `margen`, con al menos `minimo` peticiones en cada una."""
     total, fallos = {actual: 0, candidata: 0}, {actual: 0, candidata: 0}
     for i in range(peticiones):
         version = candidata if en_canario(f"usuario-{i}", porcentaje) else actual
         total[version] += 1
         fallos[version] += bool(evaluar(version, CASOS[i % len(CASOS)]))
-        if total[candidata] >= minimo:
+        if min(total.values()) >= minimo:
             tasas = {v: fallos[v] / total[v] for v in total}
             if tasas[candidata] - tasas[actual] > margen:
                 print(f"{candidata}: REVERTIDA tras {i + 1} peticiones; {total[candidata]} en canario, "
                       f"{tasas[candidata]:.0%} de fallos frente a {tasas[actual]:.0%}")
                 return
+    if min(total.values()) < minimo:  # sin datos no se decide: no haber visto fallos no es haber acertado
+        print(f"{candidata}: no se amplía; faltan datos ({total[candidata]} peticiones en canario, "
+              f"{total[actual]} en la actual)")
+        return
     print(f"{candidata}: se puede ampliar; {total[candidata]} peticiones en canario, {fallos[candidata]} fallos")
 
 
@@ -110,12 +115,12 @@ nara-2: REVERTIDA tras 469 peticiones; 50 en canario, 44% de fallos frente a 0%
 `nara-2` no habría pasado la puerta. Aquí la desplegamos a propósito, para comprobar que la segunda barrera funciona.
 
 - **El reparto es estable.** Depende de la huella del usuario, así que nadie salta de una versión a otra entre dos mensajes.
-- **Hay un mínimo de 50 peticiones** antes de decidir. Con tres peticiones y un fallo, la tasa sería del 33 % y no significaría casi nada.
+- **Hay un mínimo de 50 peticiones** antes de decidir. Con tres peticiones y un fallo, la tasa sería del 33 % y no significaría casi nada. Si no se llega al mínimo, la versión no se amplía: faltan datos.
 - **Se compara con la versión actual en el mismo periodo.** Si el servicio de pedidos se cae, fallan las dos y no se culpa a la nueva.
 
 Con un 10 % del tráfico, llegar a 50 peticiones en canario ha costado 469 en total. Es el precio de limitar el daño: menos usuarios afectados, pero más tiempo hasta decidir.
 
-Dos avisos sobre esta simulación. En producción **no tienes el resultado esperado** de cada petición, como aquí; usarás señales indirectas, como anuncios de devoluciones que no existen, quejas o traspasos a una persona. Y el margen de 5 puntos con 50 peticiones detecta una diferencia enorme, como esta, pero una pequeña exige muchas más (módulo 24). Además, el programa mira la diferencia después de cada petición: cuantas más veces se mira, más fácil es revertir por azar.
+Tres avisos sobre esta simulación. En producción **no tienes el resultado esperado** de cada petición, como aquí; usarás señales indirectas, como anuncios de devoluciones que no existen, quejas o traspasos a una persona. Y el margen de 5 puntos con 50 peticiones detecta una diferencia enorme, como esta, pero una pequeña exige muchas más (módulo 24). Por último, el programa mira la diferencia después de cada petición: cuantas más veces se mira, más fácil es revertir por azar una versión que no es peor. El canario del [módulo 34](/c/agentes-en-produccion/modulo/34-despliegue/03-revertir) lo evita: revisa menos veces y exige que la diferencia supere el azar.
 
 | Situación | Qué hacer |
 |---|---|
@@ -147,14 +152,14 @@ La mejor prueba es pedir a quien recibe el agente que haga una reversión y una 
 cursos/agentes-en-produccion/practicas/ejecutar.sh 51-proyecto-final
 ```
 
-`main.py` llama, por orden, a la evaluación, al ensayo y al despliegue. El código completo está en `practicas/51-proyecto-final/`.
+`main.py` llama, por orden, a la evaluación, al ensayo y al despliegue. El código completo está en `practicas/51-proyecto-final/`. Si lo cambias para hacer un ejercicio, `ejecutar.sh` marca `FALLO` y enseña en qué difiere la salida: es lo esperado.
 
 ## Ejercicios
 
 1. Haz que un fallo en un caso de seguridad revierta el canario de inmediato.
-2. Cambia una palabra de `INSTRUCCIONES` y comprueba que cambia la versión.
-3. Sustituye el modelo simulado por `ModeloOllama` y pasa los ocho casos varias veces. ¿Cuáles cambian de resultado? ¿Sigue sirviendo el evaluador de texto?
-4. Escribe la ficha y ocho casos para un agente de tu trabajo. Elige uno de solo lectura para empezar.
+2. Cambia una palabra de `INSTRUCCIONES`, en `practicas/comun/laboratorio/agente.py`, y comprueba que cambia la versión.
+3. Sustituye el modelo simulado por `ModeloOllama` y pasa los nueve casos varias veces. `ejecutar.sh` trabaja sin red: escribe un `real.py` y lánzalo con `practicas/con-ollama.sh 51-proyecto-final`. ¿Cuáles cambian de resultado? ¿Sigue sirviendo el evaluador de texto?
+4. Escribe la ficha y ocho o diez casos para un agente de tu trabajo. Elige uno de solo lectura para empezar.
 
 ### Preguntas de reflexión
 

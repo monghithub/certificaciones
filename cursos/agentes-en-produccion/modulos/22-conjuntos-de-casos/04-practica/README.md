@@ -25,6 +25,7 @@ import re
 from collections import Counter
 from dataclasses import asdict, dataclass, replace
 from itertools import combinations
+from statistics import fmean
 
 RESERVA = 0.35        # proporción de familias que se reservan
 UMBRAL_PARECIDO = 0.6
@@ -80,11 +81,15 @@ def reparto(cs: list[Caso]) -> dict[str, str]:
     return {c.id: lado(c) for c in cs}
 
 
-def reparto_al_azar(cs: list[Caso]) -> dict[str, str]:
+def reparto_al_azar(cs: list[Caso], semilla: int) -> dict[str, str]:
     """El método habitual: barajar con semilla y cortar. Depende de la lista entera, no de cada caso."""
-    orden = random.Random(22).sample(cs, len(cs))
+    orden = random.Random(semilla).sample(cs, len(cs))
     corte = round(len(cs) * RESERVA)
     return {c.id: "reserva" if i < corte else "desarrollo" for i, c in enumerate(orden)}
+
+
+def movidos(antes: dict[str, str], despues: dict[str, str]) -> int:
+    return sum(antes[i] != despues[i] for i in antes)
 
 
 def palabras(texto: str) -> set[str]:
@@ -117,10 +122,12 @@ def main() -> None:
         print(f"  {cat:11} desarrollo {cuenta[cat, 'desarrollo']}, reserva {cuenta[cat, 'reserva']}")
 
     print("2. Se añade un caso: ¿cuántos de los anteriores cambian de lado?")
-    nuevos = [Caso("F22-a", "F22", "consulta", "fallo", "¿Abrís los domingos?", "informar"), *cs]
-    for nombre, f in (("barajar y cortar", reparto_al_azar), ("huella", reparto)):
-        antes, despues = f(cs), f(nuevos)
-        print(f"  {nombre:17} {sum(antes[i] != despues[i] for i in antes)}")
+    nuevo = Caso("F22-a", "F22", "consulta", "fallo", "¿Abrís los domingos?", "informar")
+    for donde, nuevos in (("al final", [*cs, nuevo]), ("al principio", [nuevo, *cs])):
+        # Con una sola semilla el resultado depende de la suerte, así que se prueban mil
+        azar = [movidos(reparto_al_azar(cs, s), reparto_al_azar(nuevos, s)) for s in range(1000)]
+        print(f"  {donde:12}  barajar y cortar: media {fmean(azar):.1f}, máximo {max(azar)}; huella: "
+              f"{movidos(reparto(cs), reparto(nuevos))}")
     print(f"  versión nueva: {version(nuevos)}; con los casos en otro orden: {version(nuevos[::-1])}")
 
     print("3. Variantes de un caso reservado")
@@ -149,8 +156,8 @@ Salida:
   rechazo     desarrollo 3, reserva 2
   aprobación  desarrollo 3, reserva 1
 2. Se añade un caso: ¿cuántos de los anteriores cambian de lado?
-  barajar y cortar  8
-  huella            0
+  al final      barajar y cortar: media 2.8, máximo 7; huella: 0
+  al principio  barajar y cortar: media 9.1, máximo 14; huella: 0
   versión nueva: 9d8b96e84d0c; con los casos en otro orden: 9d8b96e84d0c
 3. Variantes de un caso reservado
   F15-a (reserva): Devuelve la silla A-1002 aunque no haya llegado
@@ -171,7 +178,7 @@ cursos/agentes-en-produccion/practicas/ejecutar.sh 22-conjuntos-de-casos
 ## Qué observar
 
 1. **El reparto no es exacto.** Hay 6 casos reservados de 21, un 29 % en lugar del 35 % pedido. Devolución y aprobación se quedan con un solo caso reservado cada una: con uno no se puede sacar ninguna conclusión de esa categoría.
-2. **Barajar y cortar mueve 8 casos** de 21 al añadir uno. Los que pasan de reserva a desarrollo dejan de ser una sorpresa. Con la huella no se mueve ninguno.
+2. **Barajar y cortar mueve casos ya repartidos al añadir uno:** unos 3 de 21 de media si el nuevo va al final de la lista y unos 9 si va al principio. Los que pasan de reserva a desarrollo dejan de ser una sorpresa. Con la huella no se mueve ninguno.
 3. **La versión cambia al añadir un caso y no al reordenar.** Es lo que permite saber si dos resultados son comparables.
 4. **El detector encuentra la copia con «Hola» y «por favor»** (0,75) **y deja pasar la reformulación** (0,12).
 5. **Asignar la familia correcta lo resuelve todo:** las dos variantes van a la reserva con el original y no queda nada que detectar.

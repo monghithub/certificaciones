@@ -8,7 +8,7 @@
 
 El canario va por el 25 % y los fallos suben del 4 al 7 %. Quien hizo el cambio cree que es casualidad. Otra persona propone esperar a mañana. Alguien ofrece un arreglo rápido. Mientras hablan, una de cada cuatro conversaciones sigue yendo a la versión dudosa.
 
-La discusión se evita si el **criterio de reversión** está escrito antes de desplegar. Revertir debe ser lo normal cuando se cumple, no una acusación ni un fracaso. Según el libro de Google sobre configuración, volver atrás mitiga una caída mucho antes que intentar un parche, y da más confianza: la versión anterior ya se sabe cómo se comporta.
+La discusión se evita si el **criterio de reversión** está escrito antes de desplegar. Revertir debe ser lo normal cuando se cumple, no una acusación ni un fracaso. Según el capítulo sobre configuración del libro de Google, volver atrás mitiga una caída mucho antes que intentar un parche, y da más confianza: la versión anterior ya se sabe cómo se comporta.
 
 ## Un criterio con cinco partes
 
@@ -24,7 +24,9 @@ El criterio de la práctica es ese. «Demostrado» significa que la cota inferio
 
 **Ejemplo resuelto.** Canario: 24 fallos en 200 (12 %). Control: 152 en 3800 (4 %). La diferencia es de 8 puntos. Su error típico es √(0,12 × 0,88 / 200 + 0,04 × 0,96 / 3800) = 0,0232. La cota inferior al 99 %, con una cola, es 0,08 − 2,326 × 0,0232 = 0,026: como poco, 2,6 puntos peor. Supera el margen de 1 punto: se revierte.
 
-¿Por qué no revertir en cuanto el canario va peor? Porque por azar irá peor la mitad de las veces aunque las dos versiones sean iguales. Y hay un detalle más: si se mira cada hora, hay muchas ocasiones de que el azar parezca un fallo. Por eso se exige un 99 % y no un 95 %. Con ese criterio, en la práctica solo se revierte por error el 0,3 % de las versiones igual de buenas.
+¿Por qué no revertir en cuanto el canario va peor? Porque por azar irá peor la mitad de las veces aunque las dos versiones sean iguales. Y hay un detalle más: si se mira cada hora, hay muchas ocasiones de que el azar parezca un fallo. Por eso se exige un 99 % y no un 95 %, y además un margen de 1 punto. Con las dos cosas, en la práctica solo se revierte por error el 0,3 % de las versiones igual de buenas. Con el 99 % y sin margen sería en torno al 6 %: las más de 20 revisiones del despliegue multiplican el 1 % inicial.
+
+La cota usa la fórmula clásica, que el módulo 24 desaconseja con pocos casos. Aquí se acepta porque se exige un mínimo de 100 conversaciones y porque la simulación mide cuántas veces se equivoca.
 
 ## No todo necesita estadística
 

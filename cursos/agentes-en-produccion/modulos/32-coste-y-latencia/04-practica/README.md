@@ -121,7 +121,7 @@ def main() -> None:
     g, e = resultados["grande, con caché"], resultados["enrutado, con caché"]
     ahorro = sum(x.coste for x in g) - sum(x.coste for x in e)
     fallos_de_mas = sum(x.resuelta for x in g) - sum(x.resuelta for x in e)
-    print(f"   enrutar ahorra {ahorro:.2f} € de modelo y suma {fallos_de_mas} fallos: compensa si cada fallo cuesta menos de "
+    print(f"   enrutar ahorra {ahorro:.2f} € de modelo y suma {fallos_de_mas} fallos: el gasto total baja si cada fallo cuesta menos de "
           f"{ahorro / fallos_de_mas:.2f} €")
     print("2. Latencia de la ejecución, en segundos simulados")
     print(f"   {'plan':<26}{'media':>8}{'p50':>8}{'p95':>8}{'p99':>8}")
@@ -146,7 +146,7 @@ Salida:
    grande, hora al principio     0.0797      95.5%       0.0834       0.223
    pequeño, con caché            0.0067      84.9%       0.0079       0.544
    enrutado, con caché           0.0122      94.5%       0.0129       0.186
-   enrutar ahorra 27.92 € de modelo y suma 20 fallos: compensa si cada fallo cuesta menos de 1.40 €
+   enrutar ahorra 27.92 € de modelo y suma 20 fallos: el gasto total baja si cada fallo cuesta menos de 1.40 €
 2. Latencia de la ejecución, en segundos simulados
    plan                         media     p50     p95     p99
    grande, sin caché            10.62   10.49   12.93   14.27
@@ -172,7 +172,7 @@ cursos/agentes-en-produccion/practicas/ejecutar.sh 32-coste-y-latencia
 1. **La caché baja el coste de 0,0680 a 0,0262 €** por ejecución sin tocar la calidad. También baja la espera: el p50 pasa de 10,49 a 8,81 segundos, porque se procesa menos entrada.
 2. **La hora al principio la anula** y sale más cara que no usarla, porque se paga por guardar algo que nadie reutiliza.
 3. **El pequeño gana en coste por ejecución y en modelo por tarea resuelta, y pierde en el total.** La diferencia son los fallos que atiende una persona.
-4. **Enrutar tampoco gana aquí:** ahorra 27,92 € de modelo y suma 20 fallos. El programa calcula el punto de equilibrio: 1,40 € por fallo.
+4. **Enrutar tampoco gana aquí:** ahorra 27,92 € de modelo y suma 20 fallos. El programa calcula el punto de equilibrio del gasto total: 27,92 / 20 = 1,40 € por fallo. Si comparas el coste por tarea resuelta, el límite baja a 1,31 €, porque el mismo gasto se divide entre menos aciertos.
 5. **El p99 está lejos del p50** en todos los planes. Viene de la espera en el proveedor, que es casi siempre corta y a veces muy larga.
 
 ## Con un modelo real

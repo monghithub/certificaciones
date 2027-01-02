@@ -96,7 +96,7 @@ M:
 
 **Cuándo no usar el intercambio de *tokens*:** en una aplicación pequeña donde la tienda y el agente comparten proceso y base de datos. Montar un servidor de autorización para eso es desproporcionado. Basta con pasar la identidad de la sesión a la capa de acceso a datos y anotar los dos nombres; es lo que hace la práctica.
 
-**Error típico:** comprobar la identidad al empezar la conversación y darla por buena hasta el final. Las conversaciones duran, los permisos cambian y las sesiones caducan. OWASP llama a este fallo *time-of-check to time-of-use* en ASI03, y se evita comprobando en cada acción.
+**Error típico:** comprobar la identidad al empezar la conversación y darla por buena hasta el final. Las conversaciones duran, los permisos cambian y las sesiones caducan. OWASP llama a este fallo *time-of-check to time-of-use* en ASI03, y se reduce comprobando en cada acción. El módulo 43 explica cómo cerrar el hueco que queda entre esa comprobación y el efecto.
 
 ## Puntos clave
 

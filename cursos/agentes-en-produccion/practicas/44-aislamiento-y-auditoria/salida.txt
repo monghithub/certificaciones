@@ -2,6 +2,7 @@
   sí | https | api.alameda.test/pedidos
   no | https | api.alameda.test.externo.test/
   no | https | api.alameda.test@externo.test/
+  no | https | externo.test\@api.alameda.test/
   no | http  | api.alameda.test/
 2. Dos ejecuciones; en la segunda, alguien pulsa la parada tras la primera acción
   E-1: respuesta, 1 devoluciones
@@ -15,7 +16,8 @@
   6 E-2 fin: detenida [414d9f -> f798f9]
 4. Qué detecta la cadena, sin ancla y con ancla
   sin tocar: íntegro | íntegro
+  entrada nueva tras el ancla: íntegro | íntegro
   una entrada editada: ALTERADO en la entrada 2 | ALTERADO en la entrada 2
   una entrada borrada: ALTERADO en la entrada 2 | ALTERADO en la entrada 2
-  final cortado: íntegro | ALTERADO: el final no coincide con el ancla
-  cadena rehecha entera: íntegro | ALTERADO: el final no coincide con el ancla
+  final cortado: íntegro | ALTERADO: falta la huella del ancla
+  cadena rehecha entera: íntegro | ALTERADO: falta la huella del ancla

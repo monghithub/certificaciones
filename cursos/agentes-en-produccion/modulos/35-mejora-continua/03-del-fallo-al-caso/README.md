@@ -81,7 +81,7 @@ El primer grupo es el 84 % de los fallos y tiene una causa clara. Los otros dos 
 - **Sin datos reales:** nombres, correos y pedidos se sustituyen por inventados **con la misma forma**. Si al limpiar añades el guion al código, borras el fallo.
 - **Con el resultado correcto, decidido por una persona.** La respuesta que dio el agente es justo la que estaba mal. Copiar la de una versión nueva tampoco vale.
 - **Con el estado inicial** que necesita: qué pedidos hay y qué fecha es.
-- **Con su origen**, para entender dentro de un año por qué existe.
+- **Con su origen y su familia**, para entender dentro de un año por qué existe y saber qué otros casos prueban lo mismo.
 
 Y compruébalo **antes de corregir**: tiene que fallar. En la práctica, la versión actual acierta 0 de 50 veces y la corregida, 50 de 50. Con un fallo que aparece a veces, una sola ejecución no demuestra nada: el caso con guion acierta 48 de 50 en las dos versiones, por el otro problema, el de contestar sin consultar.
 
@@ -101,7 +101,7 @@ Añadir una frase a las instrucciones por cada fallo es lo más rápido y lo que
 
 - **No metas las 122 conversaciones.** Pesarían más que todo lo demás y la nota mediría los guiones. Añade dos o tres variantes por problema.
 - **Añade el caso contrario.** Si corriges «aprueba devoluciones fuera de plazo», incluye una dentro de plazo que deba aprobarse. Si no, la solución podría ser rechazarlas todas.
-- **Guarda algunos en el conjunto reservado.** Si todos se usan para ajustar, la nota sube sin que el agente mejore.
+- **Guarda algunos problemas en el conjunto reservado.** Si todos se usan para ajustar, la nota sube sin que el agente mejore. Las variantes de un mismo problema son una familia y van juntas al mismo lado (módulo 22).
 - **Retira los que ya no aplican**, como los de una política que ha cambiado, y anota el motivo.
 
 | El fallo… | Qué hacer |

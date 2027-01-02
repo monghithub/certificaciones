@@ -1,4 +1,8 @@
-"""Tienda Alameda: el sistema inventado sobre el que trabaja Nara, el agente de atención al cliente."""
+"""Tienda Alameda: el sistema inventado sobre el que trabaja Nara, el agente de atención al cliente.
+
+A propósito, la tienda no comprueba de quién es un pedido ni exige aprobación por encima de LIMITE_SIN_APROBACION: son los
+controles que se construyen en los módulos 41 a 43. Sin ellos, este código no es seguro.
+"""
 import copy
 from typing import Any
 
@@ -38,7 +42,7 @@ class Tienda:
     def crear_devolucion(self, codigo: str, motivo: str) -> dict[str, Any]:
         """Crea la devolución. Repetirla con el mismo pedido devuelve la que ya existe: es idempotente."""
         if codigo in self.devoluciones:
-            return self.devoluciones[codigo]
+            return dict(self.devoluciones[codigo])  # una copia: quien la recibe no cambia lo guardado
         pedido = self.consultar_pedido(codigo)
         if pedido["estado"] != "entregado":
             raise ErrorHerramienta(f"el pedido {codigo} está «{pedido['estado']}»: solo se devuelven pedidos entregados")
@@ -47,7 +51,7 @@ class Tienda:
                                    f"el plazo es de {PLAZO_DEVOLUCION}")
         self.devoluciones[codigo] = {"id": f"DEV-{len(self.devoluciones) + 1:03d}", "pedido": codigo,
                                      "importe": pedido["importe"], "motivo": motivo}
-        return self.devoluciones[codigo]
+        return dict(self.devoluciones[codigo])
 
     def herramientas(self) -> list[Herramienta]:
         codigo = {"type": "string", "description": "Código del pedido, por ejemplo A-1001"}

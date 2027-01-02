@@ -1,5 +1,11 @@
 # Práctica: rediseñar una herramienta y reintentar sin duplicar
 
+## Objetivos de aprendizaje
+
+- **1.3.1** Definir el contrato de una herramienta: nombre, descripción y esquema de parámetros.
+- **1.3.2** Devolver resultados y errores que ayuden al agente a corregirse.
+- **1.3.3** Hacer seguras las herramientas que escriben con validación e idempotencia.
+
 ## Qué vas a hacer
 
 1. Comparar dos versiones de la misma consulta: una con nombre vago, resultado bruto y error opaco, y otra rediseñada.
@@ -158,7 +164,7 @@ cursos/agentes-en-produccion/practicas/ejecutar.sh 13-herramientas
 ## Qué observar
 
 1. **La versión buena hace más llamadas y sí resuelve el caso.** Menos llamadas no siempre es mejor: la mala solo hace una porque se rinde.
-2. **El rediseño cuesta tokens en la definición y los ahorra en el resultado.** La definición pasa de 44 a 88 tokens y el resultado, de 144 a 29. Con una sola consulta, la suma baja de 188 a 117. En una conversación en la que no se use la herramienta, la versión buena sale más cara.
+2. **El rediseño cuesta tokens en la definición y los ahorra en el resultado.** La definición pasa de 44 a 88 tokens y el resultado, de 144 a 29. Contando cada cosa una vez, la suma baja de 188 a 117. Pero la definición se envía en todas las llamadas al modelo y el resultado, solo en las posteriores a la consulta: el ahorro real depende de cuántas haya después. En una conversación en la que no se use la herramienta, la versión buena sale más cara.
 3. **Sin clave se emiten dos vales** (`VALE-001`, del que nadie se entera, y `VALE-002`). Con clave, el segundo intento devuelve `VALE-001` y el total se queda en 10 €.
 4. **La clave repetida con 15 € da un error** en lugar de devolver el vale de 10 €. Así se descubre el fallo de quien llama.
 5. **Los 500 € se rechazan en el código**, con un argumento de tipo correcto y una clave nueva.

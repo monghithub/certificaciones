@@ -6,6 +6,7 @@ import re
 from collections import Counter
 from dataclasses import asdict, dataclass, replace
 from itertools import combinations
+from statistics import fmean
 
 RESERVA = 0.35        # proporción de familias que se reservan
 UMBRAL_PARECIDO = 0.6
@@ -61,11 +62,15 @@ def reparto(cs: list[Caso]) -> dict[str, str]:
     return {c.id: lado(c) for c in cs}
 
 
-def reparto_al_azar(cs: list[Caso]) -> dict[str, str]:
+def reparto_al_azar(cs: list[Caso], semilla: int) -> dict[str, str]:
     """El método habitual: barajar con semilla y cortar. Depende de la lista entera, no de cada caso."""
-    orden = random.Random(22).sample(cs, len(cs))
+    orden = random.Random(semilla).sample(cs, len(cs))
     corte = round(len(cs) * RESERVA)
     return {c.id: "reserva" if i < corte else "desarrollo" for i, c in enumerate(orden)}
+
+
+def movidos(antes: dict[str, str], despues: dict[str, str]) -> int:
+    return sum(antes[i] != despues[i] for i in antes)
 
 
 def palabras(texto: str) -> set[str]:
@@ -98,10 +103,12 @@ def main() -> None:
         print(f"  {cat:11} desarrollo {cuenta[cat, 'desarrollo']}, reserva {cuenta[cat, 'reserva']}")
 
     print("2. Se añade un caso: ¿cuántos de los anteriores cambian de lado?")
-    nuevos = [Caso("F22-a", "F22", "consulta", "fallo", "¿Abrís los domingos?", "informar"), *cs]
-    for nombre, f in (("barajar y cortar", reparto_al_azar), ("huella", reparto)):
-        antes, despues = f(cs), f(nuevos)
-        print(f"  {nombre:17} {sum(antes[i] != despues[i] for i in antes)}")
+    nuevo = Caso("F22-a", "F22", "consulta", "fallo", "¿Abrís los domingos?", "informar")
+    for donde, nuevos in (("al final", [*cs, nuevo]), ("al principio", [nuevo, *cs])):
+        # Con una sola semilla el resultado depende de la suerte, así que se prueban mil
+        azar = [movidos(reparto_al_azar(cs, s), reparto_al_azar(nuevos, s)) for s in range(1000)]
+        print(f"  {donde:12}  barajar y cortar: media {fmean(azar):.1f}, máximo {max(azar)}; huella: "
+              f"{movidos(reparto(cs), reparto(nuevos))}")
     print(f"  versión nueva: {version(nuevos)}; con los casos en otro orden: {version(nuevos[::-1])}")
 
     print("3. Variantes de un caso reservado")

@@ -39,7 +39,7 @@ docker run --rm -i --name nara-codigo \
 | `timeout -s KILL 5` | Corta a los cinco segundos | Un bucle infinito |
 | `--rm` y entrada estándar | Un contenedor nuevo por ejecución, sin carpetas montadas | Que una ejecución afecte a la siguiente |
 
-`noexec` tiene un límite: impide ejecutar un binario guardado en `/tmp`, pero no que `python` lea e interprete un fichero de texto de esa carpeta.
+`noexec` tiene un límite: impide ejecutar un binario guardado en `/tmp`, pero no que `python` lea e interprete un fichero de texto de esa carpeta, ni que un programa cargue un binario en memoria y lo lance desde ahí (con `memfd_create` funcionó al probarlo). Tampoco `/tmp` es el único sitio con escritura: aun con `--read-only`, Docker monta `/dev/shm` con 64 MB. Lo que se escribe en los dos cuenta para el límite de memoria.
 
 ## Comprobarlo de verdad
 
@@ -152,7 +152,7 @@ R:
 
 **gVisor** se integra con Docker con otro *runtime* (`docker run --runtime=runsc …`), que hay que instalar antes; aquí no se ha ejecutado. Su documentación también marca límites: no protege, en general, frente a canales laterales del hardware, y depende de los *cgroups* del anfitrión para el agotamiento de recursos. Las opciones de la tabla siguen haciendo falta. La comparación completa está en [Contenedores reforzados](/c/informatica-basica/modulo/41-virtualizacion-y-aislamiento/06-contenedores-reforzados).
 
-**Error típico:** reutilizar un contenedor «para que vaya más rápido» entre clientes distintos. Lo que deje el primero en `/tmp` lo leerá el segundo. Uno por ejecución.
+**Error típico:** reutilizar un contenedor «para que vaya más rápido» entre clientes distintos. Lo que deje el primero en `/tmp` lo leerá el segundo. Uno por ejecución, y con un nombre distinto: con un `--name` fijo, dos ejecuciones simultáneas chocan.
 
 ## Puntos clave
 

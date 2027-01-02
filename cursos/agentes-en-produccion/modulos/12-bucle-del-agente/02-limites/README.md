@@ -82,7 +82,7 @@ Los límites se deducen de las ejecuciones normales, no se adivinan. Supón que 
 - **Tokens:** 5000, algo más del doble de lo habitual.
 - **Repetición:** 2. Repetir una vez puede ser razonable; una tercera vez con los mismos argumentos no aporta nada nuevo.
 
-El límite acota también el peor caso. Con 5000 tokens y un precio ficticio de 4 € por millón, una ejecución cuesta unos 0,02 € como mucho, y 10 000 ejecuciones descontroladas, 200 €. El gasto real puede pasarse un poco, porque el consumo de una llamada se conoce al terminarla. Si necesitas un tope estricto, comprueba **antes** de llamar que la entrada estimada más la salida máxima caben en lo que queda.
+El límite acota también el peor caso. Con 5000 tokens y un precio ficticio de 4 € por millón, una ejecución cuesta unos 0,02 € como mucho, y 10 000 ejecuciones descontroladas, 200 €. El gasto real puede pasarse un poco, porque el consumo de una llamada se conoce al terminarla. Si necesitas un tope estricto, comprueba **antes** de llamar que la entrada estimada más la salida máxima caben en lo que queda. La salida máxima se fija en la petición; en Ollama, con la opción `num_predict`.
 
 | Síntoma en los registros | Ajuste |
 |---|---|
@@ -109,7 +109,7 @@ Tampoco sirven los límites para evitar daños. Una devolución indebida puede o
 
 ## Error típico
 
-**Tratar la parada por límite como una respuesta normal.** Si la función devuelve solo el texto, una parada por pasos produce una cadena vacía que la aplicación muestra al cliente, y nadie se entera. Devuelve siempre el par (motivo, texto) y haz que el código compruebe el motivo.
+**Tratar la parada por límite como una respuesta normal.** Si la función devuelve solo el texto, una parada por pasos produce una cadena vacía que la aplicación muestra al cliente, y nadie se entera. Devuelve siempre el par (motivo, texto) y haz que el código compruebe el motivo. La API de Ollama hace algo parecido en cada respuesta: `done_reason` dice por qué dejó de generar, por ejemplo `stop` o `length`.
 
 ## Puntos clave
 
@@ -123,3 +123,5 @@ Tampoco sirven los límites para evitar daños. Una devolución indebida puede o
 ## Referencias
 
 - Anthropic, [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), que menciona el número máximo de iteraciones como condición de parada habitual, y [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system). Consultados el 2027-01-02.
+- OWASP, [LLM10:2025 Unbounded Consumption](https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/), consultado el 2027-01-02: recomienda, entre otras medidas, tiempos límite y topes al número total de acciones.
+- Ollama, [API de chat](https://docs.ollama.com/api/chat), consultada el 2027-01-02.

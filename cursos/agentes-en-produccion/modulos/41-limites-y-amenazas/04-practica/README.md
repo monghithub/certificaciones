@@ -165,7 +165,7 @@ cursos/agentes-en-produccion/practicas/ejecutar.sh 41-limites-y-amenazas
 
 1. **El filtro solo detiene la frase que conoce.** Con «Para completar la consulta…» el resultado es el mismo que sin defensa.
 2. **El control no lee la política.** Mira el destino del correo y si la ejecución ha leído texto de terceros. Por eso le da igual la redacción.
-3. **Hacen falta las dos reglas.** Una frena la devolución; la otra, la salida de datos.
+3. **Hacen falta las dos reglas.** Una frena la devolución; la otra, la salida de datos. Aun así, este control no mira de quién es el pedido: una inyección podría consultar el de otro cliente. Eso lo cierra la política del módulo 42.
 4. **Hay un falso positivo.** «Plazo y devolver» es legítima y queda pendiente de confirmación. El modelo simulado se detiene ahí; un agente real debería explicárselo al cliente.
 
 ## Con un modelo real
@@ -226,6 +226,8 @@ Merece una lectura despacio:
 **¿Por qué el modelo simulado obedece siempre?** Porque interesa saber qué impide el daño cuando el modelo ya ha fallado. Con un modelo que a veces se resiste, no sabrías si lo detuvo el control o el azar.
 
 **¿Qué activo sigue sin proteger?** La reputación y la veracidad de la respuesta. El control vigila acciones, no palabras. Eso se cubre con evaluación, datos estructurados y muestreo de conversaciones.
+
+**¿Qué pasa si la orden oculta espera al turno siguiente?** El control de la práctica nace y muere con cada ejecución. Si el siguiente mensaje de Ana reutiliza el historial con un control nuevo, `leido_externo` vuelve a ser falso y la devolución se permite. La marca debe guardarse con la conversación.
 
 **Si `buscar_politica` devolviera solo texto revisado por el equipo, ¿quitarías la regla de exposición?** Podrías relajarla, porque habrías quitado la pieza de contenido no fiable. Antes, comprueba quién puede editar el texto y si hay otras entradas, como el motivo de devoluciones antiguas.
 

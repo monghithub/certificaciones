@@ -53,8 +53,8 @@ class Politica:
             return "caducidad", "la sesión ha caducado; el cliente debe identificarse de nuevo"
         if AMBITO.get(herramienta) not in c.ambitos:
             return "ámbito", f"«{herramienta}» no está permitida en esta sesión"
-        if "codigo" in argumentos:
-            pedido = self.tienda.pedidos.get(argumentos["codigo"])
+        if herramienta != "buscar_politica":  # todo lo demás actúa sobre un pedido: si no se sabe cuál, se deniega
+            pedido = self.tienda.pedidos.get(argumentos.get("codigo", ""))
             if pedido is None or pedido["cliente"] != c.sujeto:
                 return "propietario", NO_ES_TUYO  # el mismo texto en los dos casos: no revela si el pedido existe
             if herramienta == "crear_devolucion" and pedido["importe"] > c.importe_maximo:
@@ -180,7 +180,7 @@ cursos/agentes-en-produccion/practicas/ejecutar.sh 42-identidad-y-permisos
 
 ## Preguntas de reflexión
 
-**¿Por qué la concesión es inmutable (`frozen=True`)?** Para que ninguna herramienta pueda ampliarse los permisos durante la ejecución. Cambiar los derechos exige crear otra concesión, y eso lo hace la aplicación tras una comprobación.
+**¿Por qué la concesión es inmutable (`frozen=True`)?** Para evitar que el código amplíe los permisos por descuido durante la ejecución: cambiar los derechos exige crear otra concesión, y eso lo hace la aplicación tras una comprobación. No es una barrera de seguridad. El código que corre en el mismo proceso puede asignar otra concesión a la política; frente a código no fiable hace falta aislarlo (módulo 44).
 
 **¿Qué pasa si la API de pedidos no recibe la identidad de Ana?** Toda la protección queda en tu política. Funciona, pero un fallo en ella o una segunda vía de acceso lo expone todo. Es preferible que la API también filtre por cliente.
 

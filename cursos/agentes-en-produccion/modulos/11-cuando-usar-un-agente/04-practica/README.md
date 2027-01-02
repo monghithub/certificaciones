@@ -1,5 +1,11 @@
 # Práctica: la ficha de decisión
 
+## Objetivos de aprendizaje
+
+- **1.1.1** Distinguir una llamada única, un flujo de trabajo y un agente por quién decide los pasos.
+- **1.1.2** Valorar si un agente compensa por su coste, su latencia y su riesgo.
+- **1.1.3** Definir el alcance y los criterios de éxito de un agente antes de construirlo.
+
 ## Qué vas a hacer
 
 Vas a resolver las mismas 2000 consultas con una llamada única, con un flujo y con un agente, y a elegir con un criterio fijado de antemano: al menos un 90 % de acierto, 5 segundos como máximo de media y, entre las que cumplan, la más barata.
@@ -9,6 +15,9 @@ Vas a resolver las mismas 2000 consultas con una llamada única, con un flujo y 
 - Cada decisión del modelo falla con una probabilidad fija (3 % o 1 %).
 - Cada llamada tarda 0,6 segundos más 0,02 por token generado. Las herramientas no cuentan.
 - Los precios son ficticios: 1 € por millón de tokens de entrada y 4 € por millón de salida.
+- El flujo no tiene ruta para las consultas mixtas, y el agente pide los datos de uno en uno. Si los pidiera todos en un paso, gastaría menos (módulo 15).
+
+Las mezclas de consultas y los dos valores de fallo **están elegidos** para que cada escenario acabe en una decisión distinta. La práctica enseña cómo cambia la decisión con los supuestos, no qué opción suele ganar.
 
 Los tokens, en cambio, se cuentan sobre los mensajes que envía cada opción, con la aproximación de cuatro caracteres por token del laboratorio.
 
@@ -71,7 +80,9 @@ def llamada_unica(caso: Caso, falla: Falla) -> Resultado:
 
 def flujo(caso: Caso, falla: Falla) -> Resultado:
     """Clasificar (modelo), consultar (código) y redactar (modelo)."""
-    tipo = caso.tipo if caso.tipo in RUTAS and not falla() else "politica"  # ante la duda, la ruta más común
+    tipo = caso.tipo if caso.tipo in RUTAS else "politica"  # «mixta» no tiene ruta: cae en una que no le corresponde
+    if falla():                                             # error al clasificar: acaba en otra ruta
+        tipo = next(t for t in RUTAS if t != tipo)
     clasificar = ModeloReglas(lambda _: Respuesta(tipo)).responder(
         [{"role": "user", "content": f"Clasifica en {', '.join(RUTAS)}: {caso.texto}"}])
     herramientas = {h.nombre: h for h in Tienda().herramientas()}
@@ -134,21 +145,21 @@ Criterio fijado antes de medir: acierto >= 90% y <= 5 s; gana la opción más ba
 Consultas habituales: politica 40 %, estado 45 %, devolucion 13 %, mixta 2 %. Fallo por decisión: 3%
   opción         acierto  segundos  €/1000  cumple
   llamada_unica    40.8%      1.30    0.25  no
-  flujo            94.2%      1.94    0.24  sí
+  flujo            92.7%      1.94    0.24  sí
   agente           93.7%      2.20    1.01  sí
   decisión: flujo
 
 Consultas variadas: politica 15 %, estado 25 %, devolucion 20 %, mixta 40 %. Fallo por decisión: 3%
   opción         acierto  segundos  €/1000  cumple
   llamada_unica    16.0%      1.30    0.26  no
-  flujo            58.0%      1.94    0.26  no
+  flujo            57.6%      1.94    0.26  no
   agente           88.8%      3.30    1.95  no
   decisión: ninguna cumple
 
 Consultas variadas: politica 15 %, estado 25 %, devolucion 20 %, mixta 40 %. Fallo por decisión: 1%
   opción         acierto  segundos  €/1000  cumple
   llamada_unica    16.4%      1.30    0.26  no
-  flujo            60.5%      1.94    0.26  no
+  flujo            60.3%      1.94    0.26  no
   agente           97.2%      3.42    2.05  sí
   decisión: agente
 ```
@@ -165,9 +176,9 @@ El script lo ejecuta en un contenedor sin red y compara la salida con la guardad
 
 ## Qué observar
 
-1. **Con consultas habituales gana el flujo.** Acierta un 94,2 %, parecido al 93,7 % del agente, y cuesta unas cuatro veces menos (0,24 frente a 1,01). Aquí un agente no aporta nada.
+1. **Con consultas habituales gana el flujo.** Acierta un 92,7 %, un punto menos que el 93,7 % del agente, pero los dos superan el 90 % exigido y el flujo cuesta unas cuatro veces menos (0,24 frente a 1,01). Aquí ese punto no paga el agente.
 2. **La llamada única acierta casi lo mismo que pesan las preguntas de política** (40,8 % con un 40 % de esas consultas). No le falta inteligencia: le faltan los datos de los pedidos.
-3. **Con consultas variadas, el flujo se hunde.** Su 58,0 % refleja que no tiene ruta para el 40 % de consultas mixtas. Reducir el fallo por decisión al 1 % solo lo sube al 60,5 %: el problema es la ruta que falta, no el modelo.
+3. **Con consultas variadas, el flujo se hunde.** Su 57,6 % es consecuencia directa de un supuesto: no tiene ruta para el 40 % de consultas mixtas. Reducir el fallo por decisión al 1 % solo lo sube al 60,3 %: el problema es la ruta que falta, no el modelo.
 4. **El agente se queda en el 88,8 % y no cumple.** Las consultas mixtas exigen cinco consultas y una respuesta, así que acumulan seis decisiones: 0,97⁶ = 83,3 %. Con un 1 % de fallo por decisión pasa al 97,2 % y es la única opción válida.
 5. **«Ninguna cumple» es un resultado útil.** Las salidas son reducir el alcance, mejorar las herramientas o traspasar las consultas mixtas a una persona. Bajar el umbral del 90 % después de ver la tabla no es una de ellas.
 

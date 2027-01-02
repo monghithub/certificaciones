@@ -67,12 +67,12 @@ La [práctica](/c/agentes-en-produccion/modulo/14-contexto-y-memoria/04-practica
 
 | Técnica | Tokens | Datos perdidos |
 |---|---|---|
-| Recorte | 197 | Pedido, defecto, quiere un cambio |
+| Recorte | 197 | Pedido, defecto, rechaza el reembolso |
 | Vaciar resultados | 178 | Ninguno |
-| Resumen | 91 | Defecto, quiere un cambio, horario |
+| Resumen | 91 | Defecto, rechaza el reembolso, horario |
 | Notas | 52 | El timbre no funciona |
 
-El resumen está simulado de forma tosca: los 60 primeros caracteres de cada mensaje. Un modelo lo haría mejor. Lo que sí es representativo es el **tipo** de pérdida: el recorte pierde lo antiguo, el resumen pierde los detalles y las notas pierden lo que no tenía campo.
+El resumen está simulado de forma tosca: los 60 primeros caracteres de cada mensaje. Un modelo lo haría mejor. Además, la conversación está escrita para que se vea el punto débil de cada técnica, así que la tabla ilustra **qué tipo** de dato puede perder cada una; no mide con qué frecuencia ocurre ni cuál es mejor en general.
 
 ## Un buen resumen se pide con precisión
 
@@ -86,7 +86,7 @@ No añadas nada que no aparezca. Si algo quedó sin aclarar, dilo.
 
 Anthropic aconseja ajustar esta instrucción en dos tiempos: primero, que no falte nada relevante; después, quitar lo superfluo. Para comprobarlo, prepara una conversación larga con una lista de datos necesarios, como hace la práctica, y cuenta cuántos sobreviven.
 
-Dos precauciones más. No resumas un resumen muchas veces, porque los errores se acumulan; vuelve a partir de las notas o del original guardado. Y **guarda el historial completo fuera de la ventana**: reducir lo que ve el modelo no obliga a borrar el registro.
+Dos precauciones más. No resumas un resumen muchas veces, porque los errores se acumulan; vuelve a partir de las notas o del original guardado. Y **guarda el historial completo fuera de la ventana**: reducir lo que ve el modelo no obliga a borrar el registro. Ese registro contiene datos personales: necesita su propio plazo de conservación y acceso restringido.
 
 ## Lo que no se confía a un resumen
 

@@ -25,7 +25,7 @@ Una **rúbrica** son los criterios por escrito. Un juez al que solo se le pregun
 La segunda sigue varias pautas:
 
 1. **Un criterio por juez.** Anthropic aconseja calificar cada dimensión por separado, en lugar de pedir todo a la vez. Exactitud y tono son dos preguntas.
-2. **Veredictos con significado.** Dos o tres categorías definidas dan resultados más estables que una escala en la que nadie sabe qué separa un 6 de un 7.
+2. **Veredictos con significado.** Dos o tres categorías definidas se aplican con menos dudas que una escala en la que nadie sabe qué separa un 6 de un 7.
 3. **Una salida para la duda.** Sin «no se sabe», el juez inventa una respuesta. Esos casos van a una persona.
 4. **El material necesario.** El juez recibe la política, la petición y, si existe, una respuesta de referencia. Si no, juzga con lo que recuerda.
 5. **El motivo antes del veredicto.** Obliga a generar el razonamiento antes de la conclusión y facilita la revisión.

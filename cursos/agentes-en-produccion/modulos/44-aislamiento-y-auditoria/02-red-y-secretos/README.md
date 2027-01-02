@@ -66,7 +66,7 @@ La comprobación parece trivial y es una fuente habitual de fallos:
 ```python
 def permitido(url: str) -> bool:
     u = urlsplit(url)
-    return u.scheme == "https" and u.hostname in DESTINOS and u.port in (None, 443)
+    return u.scheme == "https" and u.hostname in DESTINOS and u.username is None and u.port in (None, 443)
 ```
 
 | Esquema | Resto de la URL | ¿Contiene `api.alameda.test`? | `permitido` |
@@ -74,9 +74,12 @@ def permitido(url: str) -> bool:
 | `https` | `api.alameda.test/pedidos` | Sí | Sí |
 | `https` | `api.alameda.test.externo.test/` | Sí | **No**: es otro servidor |
 | `https` | `api.alameda.test@externo.test/` | Sí | **No**: lo anterior a `@` es un usuario |
+| `https` | `externo.test\@api.alameda.test/` | Sí | **No**: lleva usuario y es ambigua |
 | `http` | `api.alameda.test/` | Sí | **No**: sin cifrar |
 
-Las cuatro contienen el texto correcto y solo una es válida. Se analiza la URL y se compara el nombre **completo**.
+Las cinco contienen el texto correcto y solo una es válida. Se analiza la URL y se compara el nombre **completo**.
+
+La cuarta fila es la más traicionera. `urlsplit` entiende que el servidor es `api.alameda.test`, pero un navegador trata `\` como `/` y se conecta a `externo.test`. Si quien comprueba y quien conecta leen la URL de forma distinta, el control se esquiva. Por eso se rechaza toda URL con usuario; mejor aún, construye la URL en el código y deja que el modelo elija solo el código del pedido. La documentación de Python avisa de que `urlsplit` no valida sus entradas.
 
 Quedan dos huecos que esta función no cubre. Una **redirección** puede llevar de un destino permitido a otro que no lo está: no las sigas de forma automática, o comprueba cada salto. Y un **destino permitido puede servir de salida**: si se autoriza un servicio donde cualquiera crea una cuenta, un atacante recogerá allí los datos. Permitir un dominio significa confiar en todo lo que se puede hacer en él.
 

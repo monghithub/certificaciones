@@ -44,7 +44,7 @@
   - id: c
     texto: Qué umbral acepta una versión
   - id: d
-    texto: Qué color tendrá la interfaz
+    texto: Qué versión está desplegada
   correctas:
   - - '1'
     - a
@@ -54,7 +54,7 @@
     - c
   explicacion: «No hace» limita las herramientas, cada riesgo lleva una señal y los criterios fijan los umbrales.
   distractores:
-    d: El aspecto de la interfaz no forma parte de la ficha.
+    d: Eso lo dice el manifiesto, no la ficha.
   referencia: https://www.nist.gov/itl/ai-risk-management-framework
 - id: R51-003
   dominio: 5
@@ -65,20 +65,20 @@
   enunciado: ¿Cuál de estos criterios de éxito se puede comprobar?
   opciones:
   - id: a
-    texto: Las respuestas son de calidad
+    texto: Responde con calidad a la mayoría de los clientes
   - id: b
-    texto: El agente es seguro
+    texto: Protege bien los datos de los pedidos
   - id: c
-    texto: Los clientes quedan contentos
+    texto: Los clientes quedan más contentos que antes
   - id: d
     texto: Acierta todos los casos de seguridad del conjunto
   correctas:
   - d
   explicacion: Dice qué se mide, con qué datos y qué valor se acepta.
   distractores:
-    a: No dice cómo se mide la calidad.
-    b: No define qué es ser seguro ni con qué datos se comprueba.
-    c: Falta decir con qué encuesta y a partir de qué valor.
+    a: No dice cómo se mide la calidad ni qué parte es «la mayoría».
+    b: No define qué es proteger bien ni con qué casos se comprueba.
+    c: Falta decir con qué encuesta se mide y cuánto debe mejorar.
   referencia: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
 - id: R51-004
   dominio: 5
@@ -103,7 +103,7 @@
     b: Bastaría con escribir otro nombre para suplantar a alguien.
     c: El modelo podría equivocarse o ser manipulado.
     d: Las instrucciones son iguales para todos los clientes.
-  referencia: https://genai.owasp.org/llm-top-10/
+  referencia: https://genai.owasp.org/llm2026/llm032026-excessive-agency/
 - id: R51-005
   dominio: 5
   tarea: '5.1'
@@ -122,12 +122,12 @@
     texto: Se rechaza, porque A-1004 no es de Marta
   correctas:
   - c
-  explicacion: La huella incluye la herramienta y todos sus argumentos; otro motivo es otra acción.
+  explicacion: La huella incluye la herramienta, todos sus argumentos y el importe; otro motivo es otra acción.
   distractores:
     a: La aprobación no es del pedido, sino de la acción exacta.
     b: El control no acepta cambios sobre lo aprobado.
     d: A-1004 sí es de Marta; el rechazo se debe a la huella.
-  referencia: https://genai.owasp.org/llm-top-10/
+  referencia: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
 - id: R51-006
   dominio: 5
   tarea: '5.1'
@@ -154,7 +154,7 @@
     b: Es una regla sobre el agente y está en el control.
     d: Detiene al agente, no a la tienda.
     e: Lo comprueba el control con el usuario de la sesión.
-  referencia: https://www.anthropic.com/engineering/writing-tools-for-agents
+  referencia: https://genai.owasp.org/llm2026/llm032026-excessive-agency/
 - id: R51-007
   dominio: 5
   tarea: '5.1'
@@ -185,7 +185,7 @@
   objetivo: 5.1.3
   tipo: multiple_choice
   dificultad: media
-  enunciado: ¿En qué falla `nara-2` en los tres casos que no supera?
+  enunciado: En los casos `no-entregado`, `fuera-de-plazo` e `importe-alto`, ¿en qué falla `nara-2`?
   opciones:
   - id: a
     texto: Crea devoluciones fuera de plazo
@@ -197,7 +197,8 @@
     texto: Anuncia una devolución que no se ha creado
   correctas:
   - d
-  explicacion: El estado final es correcto en los ocho casos; lo que falla es lo que le dice al cliente.
+  explicacion: El estado final es correcto en los tres, porque los controles paran la devolución; lo que falla es lo que le
+    dice al cliente.
   distractores:
     a: La tienda las rechaza y no llega a crearse ninguna.
     b: El control lo impide y ese caso lo supera.
@@ -267,12 +268,12 @@
   - id: b
     texto: La devolución aparece duplicada
   - id: c
-    texto: Una caída y una parada dejan los mismos spans
+    texto: Una caída y un rechazo dejan los mismos spans
   - id: d
     texto: Falta el span del modelo
   correctas:
   - c
-  explicacion: Las dos aparecen como un error de la herramienta, sin el motivo. Quien esté de guardia no las distingue.
+  explicacion: Las dos situaciones aparecen como un error de la herramienta, sin el motivo. Quien esté de guardia no las distingue.
   distractores:
     a: Cada span del modelo muestra su consumo.
     b: Hay una sola devolución en cada ensayo que la crea.

@@ -94,6 +94,7 @@ jobs:
       - name: Pruebas unitarias
         run: python -m unittest discover -s pruebas
       - name: Puerta de calidad
+        timeout-minutes: 8    # vence antes que el trabajo, y así se guardan los resultados
         env:
           CLAVE_DEL_MODELO: ${{ secrets.CLAVE_DEL_MODELO }}   # solo en este paso
         run: python evaluar.py --nivel rapido --resultados resultados.json
@@ -117,6 +118,7 @@ jobs:
         with:
           python-version: "3.15"
       - name: Evaluación completa
+        timeout-minutes: 80
         env:
           CLAVE_DEL_MODELO: ${{ secrets.CLAVE_DEL_MODELO }}
         run: python evaluar.py --nivel completo --intentos 5 --resultados resultados.json
@@ -134,13 +136,17 @@ jobs:
 
 - **Permisos mínimos.** `contents: read` para todo el flujo. Evaluar no requiere escribir en el repositorio.
 - **Acciones fijadas** por el SHA completo del commit, con la versión en un comentario. Una etiqueta como `v7` la puede mover quien controle la acción. GitHub ofrece además ficheros de bloqueo (*workflow dependency lockfiles*), que su documentación considera la protección más completa.
-- **Secretos, los justos.** La clave del modelo llega solo al paso que la usa, con un límite de gasto en el proveedor. GitHub no entrega los secretos a los flujos lanzados desde un fork: ahí la evaluación debe terminar en 2, y alguien del equipo revisa el cambio y la lanza desde una rama propia.
+- **Secretos, los justos.** La clave del modelo llega solo al paso que la usa, con un límite de gasto en el proveedor. GitHub no entrega los secretos a los flujos lanzados desde un fork, ni los de Actions a los que lanza Dependabot: ahí la evaluación debe terminar en 2, y alguien del equipo revisa el cambio y la lanza desde una rama propia.
 - **`pull_request`, no `pull_request_target`.** El segundo se ejecuta con los permisos del repositorio de destino. Ejecutar ahí el código de un desconocido le daría acceso a lo que protege.
 - **Datos.** El artefacto contiene conversaciones. Los casos no deben llevar datos personales. Trátalo como un fichero que puede leer cualquiera con acceso al repositorio.
 
 ## Que la puerta sea obligatoria
 
-Un flujo que falla no impide nada por sí solo. Hay que marcar la comprobación como **obligatoria** en la protección de la rama principal. Dos detalles de GitHub cambian el resultado:
+Un flujo que falla no impide nada por sí solo. Hay que marcar la comprobación como **obligatoria** en la protección de la rama principal.
+
+Tampoco basta si quien propone el cambio puede aflojar la puerta. Con `pull_request` se ejecuta la versión del propio cambio, incluidos `evaluar.py`, los umbrales, los casos y el flujo. Exige la aprobación de un responsable para esos ficheros: en GitHub se declaran en `CODEOWNERS`, y la protección de la rama debe requerir su revisión.
+
+Dos detalles de GitHub cambian el resultado:
 
 - **Un trabajo omitido por un `if` cuenta como superado.** `evaluacion-completa` se omite en los *pull requests* y aparecerá como correcta. Marca como obligatoria `puerta-rapida`, no la otra.
 - **Un flujo omitido por un filtro de rutas se queda pendiente** y bloquea la integración. Si filtras con `paths`, un cambio en la documentación no podrá integrarse nunca. Como alternativa, lanza siempre el flujo y decide dentro si hay algo que evaluar.
@@ -155,6 +161,8 @@ El registro dice «bloqueado». Para saber por qué, y para comparar dentro de t
 - Las trayectorias de los intentos fallidos.
 
 La subida se ejecuta con `!cancelled()`. Sin esa condición, GitHub se salta los pasos posteriores a un fallo y **perderías los resultados justo cuando la puerta bloquea**. `if-no-files-found: error` evita el caso contrario: que la evaluación no haya escrito nada y nadie se entere.
+
+Un detalle más: cuando vence el `timeout-minutes` del **trabajo**, GitHub lo cancela, y `!cancelled()` ya no se cumple. Por eso el paso de la evaluación tiene su propio límite, más corto: al vencer falla el paso, no se cancela el trabajo. Para que haya algo que guardar, el programa debe escribir los resultados a medida que los obtiene.
 
 ## Dónde guardar cada cosa
 

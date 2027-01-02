@@ -94,7 +94,7 @@ La práctica lo mide con 1000 despliegues simulados por fila, 4000 conversacione
 | 8 % | 99,8 % | 575 |
 | 12 % | 100 % | 125 |
 
-La lección es doble. El canario **para muy bien lo grave**: con un 12 % de fallos, la mitad de las veces bastan 125 conversaciones. Y **deja pasar lo leve**: una versión que falla el 6 %, un 50 % más que la estable, llega al final más de la mitad de las veces. Lo leve hay que buscarlo en las evaluaciones, con la comparación pareada del módulo 24, y en la vigilancia posterior del módulo 35.
+La lección es doble. El canario **para muy bien lo grave**: con un 12 % de fallos, la mitad de las veces bastan 125 conversaciones. Y **deja pasar lo leve**: una versión que falla el 6 %, un 50 % más que la estable, llega al final más de la mitad de las veces. Lo leve hay que buscarlo en las evaluaciones, con la comparación pareada del módulo 24, y en la vigilancia posterior del módulo 35. Tampoco ahí sale gratis: en la práctica del módulo 24, 200 casos detectan una diferencia de 11 puntos el 89 % de las veces. Para una de 2 puntos hacen falta muchos más, o casos elegidos donde se espera el cambio.
 
 ## Qué usar
 

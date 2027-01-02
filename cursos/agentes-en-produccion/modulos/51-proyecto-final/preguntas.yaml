@@ -72,15 +72,15 @@
     a: Sigue dependiendo de que el modelo obedezca.
     b: Reduce la variación, pero no comprueba permisos.
     c: Ayuda a detectarlo después; no lo impide.
-  referencia: https://genai.owasp.org/llm-top-10/
+  referencia: https://genai.owasp.org/llm2026/llm032026-excessive-agency/
 - id: D5-004
   dominio: 5
   tarea: '5.1'
   objetivo: 5.1.2
   tipo: multiple_response
   dificultad: alta
-  enunciado: Una persona aprueba que el agente transfiera 900 € a un proveedor. Un minuto después, el agente pide transferir
-    9 000 € al mismo proveedor y el sistema lo ejecuta con esa aprobación. ¿Qué dos medidas lo habrían evitado?
+  enunciado: Una persona aprueba que el agente transfiera 900 € a un proveedor, y la transferencia se hace. Un minuto después,
+    el agente pide transferir 9 000 € al mismo proveedor y el sistema lo ejecuta con esa misma aprobación. ¿Qué dos medidas lo habrían evitado?
   opciones:
   - id: a
     texto: Ligar la aprobación a la acción con todos sus argumentos
@@ -100,7 +100,7 @@
     b: El canal no cambia a qué se aplica la aprobación.
     d: Un resumen más corto puede ocultar el importe.
     e: El límite de pasos no controla importes.
-  referencia: https://genai.owasp.org/llm-top-10/
+  referencia: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
 - id: D5-005
   dominio: 5
   tarea: '5.1'
@@ -204,7 +204,7 @@
     a: La velocidad no evita la segunda reserva.
     c: Más intentos pueden crear más duplicados.
     d: El reintento lo hace el código, no el modelo.
-  referencia: https://sre.google/sre-book/addressing-cascading-failures/
+  referencia: https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods
 - id: D5-009
   dominio: 5
   tarea: '5.1'
@@ -252,7 +252,7 @@
   - id: c
     texto: Añadir un caso al conjunto
   - id: d
-    texto: Borrar las trazas
+    texto: Esperar al mínimo de peticiones
   correctas:
   - - '1'
     - a
@@ -263,5 +263,5 @@
   explicacion: La seguridad no espera al mínimo de datos, la sombra evita efectos reales y cada fallo corregido se convierte
     en un caso.
   distractores:
-    d: Borrar las trazas elimina la información con la que se investiga.
+    d: 'El mínimo sirve para comparar tasas de fallo; con datos ajenos a la vista, basta un caso para revertir.'
   referencia: https://sre.google/sre-book/postmortem-culture/

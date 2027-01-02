@@ -62,15 +62,15 @@ F:
   texto: Una copia de la última huella en un lugar donde quien escribe el registro no puede modificar nada.
 V:
   titulo: Verificar
-  texto: Recalcula la cadena y compara el final con el ancla. Sin ancla no puede ver un final cortado ni una cadena rehecha.
+  texto: Recalcula la cadena y comprueba que la huella del ancla sigue en ella. Sin ancla no puede ver un final cortado ni una cadena rehecha.
 ```
 
 ¿Qué se detecta? Son los resultados de la práctica:
 
 | Manipulación | Solo la cadena | Cadena y ancla |
 |---|---|---|
-| Editar una entrada | Sí | Sí |
-| Borrar una intermedia | Sí | Sí |
+| Editar una entrada sin recalcular las demás | Sí | Sí |
+| Borrar una intermedia sin recalcular | Sí | Sí |
 | Cortar las últimas | **No** | Sí |
 | Rehacer la cadena entera | **No** | Sí |
 
@@ -94,7 +94,7 @@ Una **parada de emergencia** (*kill switch*) detiene el agente sin desplegar una
 
 Cuatro requisitos:
 
-1. **Se comprueba antes de cada acción**, no solo al empezar.
+1. **Se comprueba antes de cada acción**, no solo al empezar. Mejor también antes de cada llamada al modelo: si solo está en `autorizar`, como en la práctica, no corta a un modelo que pide herramientas inexistentes o con argumentos mal formados, porque esas llamadas se rechazan antes.
 2. **No depende del modelo.** En la práctica lanza una excepción que sale del bucle. Si devolviera un error normal, el modelo lo leería y seguiría intentándolo hasta agotar los pasos.
 3. **Ante la duda, para.** Si no se puede leer el estado de la parada, se actúa como si estuviera activada.
 4. **Se ensaya.** Una parada que nadie ha probado no cuenta. Ponle una prueba mensual y mide cuánto tarda en hacer efecto.
@@ -103,9 +103,11 @@ Parar **no deshace**: lo ejecutado queda hecho y una llamada en curso puede term
 
 ## Una referencia legal
 
-El Reglamento (UE) 2024/1689 pide, en su artículo 12, que los sistemas de **alto riesgo** permitan registrar sucesos de forma automática durante su vida útil, y dedica el 14 a la supervisión humana. Que Nara quede fuera o dentro depende de su uso, no de la tecnología. Sirve como lista de ideas aunque no te obligue. Esto no es asesoramiento jurídico.
+El Reglamento (UE) 2024/1689 pide, en su artículo 12, que los sistemas de **alto riesgo** permitan registrar sucesos de forma automática durante todo su ciclo de vida. El 14, sobre supervisión humana, incluye poder interrumpir el sistema con un botón de parada o un procedimiento similar. Los artículos 19 y 26 piden conservar los registros un tiempo adecuado, de al menos seis meses salvo que otra norma disponga otra cosa. Que Nara quede fuera o dentro depende de su uso, no de la tecnología. Sirve como lista de ideas aunque no te obligue. Esto no es asesoramiento jurídico.
 
-> 🔎 **Investiga tú:** busca en EUR-Lex el texto consolidado más reciente del documento 32024R1689. Comprueba la redacción del artículo 12, durante cuánto tiempo se conservan los registros y desde qué fecha se aplica cada obligación, porque el Reglamento se ha modificado.
+Según el texto consolidado a 27 de julio de 2026, estas obligaciones se aplican desde el 2 de diciembre de 2027 a los sistemas del anexo III y desde el 2 de agosto de 2028 a los del anexo I.
+
+> 🔎 **Investiga tú:** busca en EUR-Lex si hay un texto consolidado del documento 32024R1689 posterior a esa fecha y qué plazo de conservación fija, en tu caso, la normativa de protección de datos.
 
 ## Cómo decidir
 
@@ -133,4 +135,4 @@ El Reglamento (UE) 2024/1689 pide, en su artículo 12, que los sistemas de **alt
 - OWASP, [ASI10: Rogue Agents](https://genai.owasp.org/agentic-applications-2026/asi10-rogue-agents/) y [ASI09](https://genai.owasp.org/agentic-applications-2026/asi09-human-agent-trust-exploitation/), que recomiendan registros a prueba de manipulación, consultados el 2027-01-02.
 - MCP, [herramientas](https://modelcontextprotocol.io/specification/2026-07-28/server/tools): los clientes deberían registrar el uso de herramientas para auditoría.
 - Documentación de Python, [`hashlib`](https://docs.python.org/3/library/hashlib.html).
-- Reglamento (UE) 2024/1689, artículos 12 y 14, en EUR-Lex (número CELEX 32024R1689).
+- Reglamento (UE) 2024/1689, artículos 12, 14, 19, 26 y 113, texto consolidado a 27 de julio de 2026 (número CELEX 02024R1689-20260727), consultado el 2027-01-02.

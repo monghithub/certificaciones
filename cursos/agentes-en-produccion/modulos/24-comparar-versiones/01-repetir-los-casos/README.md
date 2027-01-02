@@ -31,13 +31,15 @@ Para un caso con un 75 % de acierto por intento y *k* = 3:
 
 El mismo agente, el mismo caso y dos titulares muy distintos. Por eso una cifra de este tipo sin decir cuál de las dos es no informa de nada.
 
+Las dos hablan de *k* intentos **del mismo caso**. La probabilidad de que a un cliente le salgan bien cuatro gestiones *distintas* es otra: el producto de las tasas de esas cuatro gestiones, si son independientes.
+
 ```mermaid
 flowchart TB
     C["📋 <b>Un caso</b><br/>75 % por intento"] --> N["🔁 <b>Tres intentos</b><br/>independientes"]
     N --> A["🎯 <b>pass@3: 98 %</b><br/>al menos uno acierta"]
     N --> B["🔗 <b>pass^3: 42 %</b><br/>aciertan los tres"]
     A --> UA["🧑‍💻 <b>Alguien elige</b><br/>la propuesta que funciona"]
-    B --> UB["🛎️ <b>Cada cliente</b><br/>recibe un solo intento"]
+    B --> UB["🛎️ <b>Muchos clientes</b><br/>piden lo mismo"]
     class C dato
     class N proceso
     class A,B accion
@@ -60,7 +62,7 @@ UA:
   texto: Se generan varias soluciones y hay forma de saber cuál sirve, por ejemplo porque pasa las pruebas.
 UB:
   titulo: Cuándo interesa pass^k
-  texto: No hay segundo intento. Lo que importa es que funcione cada vez.
+  texto: Cada cliente recibe un solo intento y la misma petición debe salir bien a todos.
 ```
 
 ## Cuándo interesa cada una
@@ -68,7 +70,7 @@ UB:
 | Situación | Métrica | Por qué |
 |---|---|---|
 | Un agente propone cinco arreglos de código y las pruebas eligen | pass@5 | Basta con uno, y se reconoce |
-| Nara tramita devoluciones sin revisión | pass^k | Cada cliente tiene un solo intento |
+| Nara tramita devoluciones sin revisión | pass^k | La misma petición debe salir bien a todos los clientes que la hacen |
 | Un proceso nocturno puede reintentar y comprobar el resultado | pass@k, con *k* igual a los intentos permitidos | El reintento forma parte del diseño |
 | Informar de una tasa general y comparar versiones | La tasa por intento (*k* = 1) | Es la más fácil de interpretar |
 

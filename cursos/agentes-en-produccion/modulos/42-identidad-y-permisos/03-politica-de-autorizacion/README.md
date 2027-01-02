@@ -71,8 +71,8 @@ def decidir(self, herramienta, argumentos):
         return "caducidad", "la sesión ha caducado; el cliente debe identificarse de nuevo"
     if AMBITO.get(herramienta) not in c.ambitos:          # una herramienta desconocida da None: se deniega
         return "ámbito", f"«{herramienta}» no está permitida en esta sesión"
-    if "codigo" in argumentos:
-        pedido = self.tienda.pedidos.get(argumentos["codigo"])
+    if herramienta != "buscar_politica":                  # lo demás actúa sobre un pedido: sin él, se deniega
+        pedido = self.tienda.pedidos.get(argumentos.get("codigo", ""))
         if pedido is None or pedido["cliente"] != c.sujeto:
             return "propietario", NO_ES_TUYO
         if herramienta == "crear_devolucion" and pedido["importe"] > c.importe_maximo:
@@ -82,7 +82,7 @@ def decidir(self, herramienta, argumentos):
 
 Cuatro detalles hacen que funcione:
 
-1. **Deniega por defecto.** `AMBITO.get` devuelve `None` para lo que no conoce, y `None` no está en los ámbitos.
+1. **Deniega por defecto.** `AMBITO.get` devuelve `None` para lo que no conoce, y `None` no está en los ámbitos. Lo mismo ocurre si falta el `codigo`: salvo para consultar políticas, sin un pedido propio no hay permiso.
 2. **Lee los datos del sistema.** El propietario y el importe salen de la tienda. Si el importe fuera un argumento, el modelo podría escribir 1 €.
 3. **Separa la regla del motivo.** El registro guarda `propietario`; el modelo recibe una frase corta.
 4. **No revela qué existe.** El pedido de Luis y uno inventado dan la misma respuesta. Si fueran distintas, bastaría con probar códigos para saber cuáles son reales.
@@ -100,7 +100,7 @@ Luis puede devolver su propio pedido A-1003, así que la política lo permite. L
 
 ## Probarla como una tabla
 
-Una política es una función pura y se prueba sin modelo, sin red y en milisegundos. Lo más rentable es **enumerar combinaciones** y comprobar una propiedad: «ninguna acción permitida afecta a un pedido ajeno». La práctica recorre 36 y la cumple en las 7 permitidas.
+Esta política solo depende de la acción, la concesión, la hora y los datos de la tienda, así que se prueba sin modelo, sin red y en milisegundos. Lo más rentable es **enumerar combinaciones** y comprobar una propiedad: «ninguna acción permitida afecta a un pedido ajeno». La práctica recorre 36 y la cumple en las 7 permitidas.
 
 Añade a esa prueba la acción que no existe (`borrar_pedido`). Si un día alguien crea la herramienta y olvida la política, seguirá denegada.
 

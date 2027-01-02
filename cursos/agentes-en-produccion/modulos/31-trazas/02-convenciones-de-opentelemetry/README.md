@@ -16,6 +16,8 @@ Consultado el 2027-01-02:
 - **Todo el documento declara el estado «Development»**, y también cada span y cada atributo `gen_ai.*`. Las excepciones son atributos generales que vienen de otras convenciones, como `error.type`, que es estable.
 - **La única versión publicada es la `v0.1.0`**, del 21 de noviembre de 2026. La rama principal ya acumula cambios incompatibles para la siguiente.
 
+Esta lección y la práctica siguen la **rama principal** en esa fecha. Dos detalles todavía no están en la `v0.1.0`: el atributo `gen_ai.agent.invocation.root` y el resultado de la herramienta dentro de un objeto con el campo `value`. Si tu instrumentación sigue la versión publicada, no los encontrarás.
+
 No es un detalle formal. La `v0.1.0` cambió el nombre de un atributo de caché (`cache_creation` pasó a ser `cache_write`) y sustituyó el histograma `gen_ai.client.token.usage` por otros nuevos. Quien tuviera paneles con esos nombres se quedó sin datos.
 
 ## Los tres spans

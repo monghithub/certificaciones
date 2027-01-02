@@ -60,7 +60,10 @@ def con_reintentos(f: Callable[[], None], reloj: Reloj, azar: random.Random, int
 
 
 class Interruptor:
-    """Cerrado: deja pasar. Abierto: rechaza sin llamar. Semiabierto: deja pasar una prueba tras la pausa."""
+    """Cerrado: deja pasar. Abierto: rechaza sin llamar. Semiabierto: deja pasar una prueba tras la pausa.
+
+    Simplificación: un error que no sea transitorio no cambia el estado, aunque indique que el servicio ya responde.
+    """
 
     def __init__(self, reloj: Reloj, fallos_max: int = 3, pausa: float = 30.0) -> None:
         self._reloj, self._max, self._pausa = reloj, fallos_max, pausa
@@ -91,7 +94,7 @@ def avalancha() -> None:
         print(f"   {nombre}: pico de {max(momentos.values())} peticiones en una décima de segundo")
 
 
-def caida_del_modelo(usar_interruptor: bool) -> None:
+def caida_del_modelo(modo: str) -> None:
     """El modelo principal está caído entre los segundos 20 y 110. Llega una petición cada 5 s y las atiende un trabajador."""
     interruptor, azar, llamadas, esperas, reserva = Interruptor(reloj := Reloj()), random.Random(7), 0, [], 0
 
@@ -106,11 +109,12 @@ def caida_del_modelo(usar_interruptor: bool) -> None:
     for n in range(40):
         reloj.ahora = max(reloj.ahora, n * 5.0)  # si el trabajador va con retraso, la petición espera en la cola
         try:
-            interruptor.llamar(principal) if usar_interruptor else con_reintentos(principal, reloj, azar)
+            {"solo reintentos": lambda: con_reintentos(principal, reloj, azar), "un solo intento": principal,
+             "interruptor": lambda: interruptor.llamar(principal)}[modo]()
         except ErrorTransitorio:
             reloj.ahora, reserva = reloj.ahora + 1.5, reserva + 1  # alternativa: un modelo de reserva, con menos funciones
         esperas.append(reloj.ahora - n * 5.0)
-    print(f"   {'interruptor' if usar_interruptor else 'solo reintentos'}: {llamadas} llamadas al principal, {reserva} respuestas "
+    print(f"   {modo}: {llamadas} llamadas al principal, {reserva} respuestas "
           f"de la reserva, espera máxima {max(esperas):.0f} s", *interruptor.cambios, sep="\n      ")
 
 
@@ -151,8 +155,8 @@ def main() -> None:
     print("1. Reintentos de 300 clientes")
     avalancha()
     print("2. El modelo principal cae durante 90 s")
-    caida_del_modelo(False)
-    caida_del_modelo(True)
+    for modo in ("solo reintentos", "un solo intento", "interruptor"):
+        caida_del_modelo(modo)
     for apartado, muere_en in (("3. Muere después de crear la devolución", "devolver"), ("4. Muere después de abonar", "abonar")):
         print(f"{apartado}, antes de guardar el punto de control, y se reanuda")
         for con_clave in (False, True):
@@ -177,6 +181,7 @@ Salida:
    con variación: pico de 93 peticiones en una décima de segundo
 2. El modelo principal cae durante 90 s
    solo reintentos: 46 llamadas al principal, 3 respuestas de la reserva, espera máxima 86 s
+   un solo intento: 40 llamadas al principal, 8 respuestas de la reserva, espera máxima 57 s
    interruptor: 23 llamadas al principal, 21 respuestas de la reserva, espera máxima 24 s
       53 s abierto
       85 s semiabierto
@@ -203,9 +208,11 @@ cursos/agentes-en-produccion/practicas/ejecutar.sh 33-fiabilidad
 
 1. **Sin variación, los 300 clientes vuelven a la vez** en cada reintento. Con ella, el peor momento reúne 93. No desaparece el pico: la primera espera es corta y todos caen en medio segundo.
 2. **El interruptor se abre en el segundo 53**, tras tres fallos de 10 segundos. La prueba del segundo 85 falla y vuelve a abrirse. La del 125 va bien y se cierra, 16 segundos después de la recuperación real.
-3. **La espera máxima baja de 86 a 24 segundos.** Esos 24 son el coste de los tres fallos necesarios para abrirse. Un tiempo límite más corto los reduciría.
+3. **La espera máxima baja de 86 a 24 segundos.** Una parte se debe a no reintentar: con un solo intento y sin interruptor son 57. El resto es mérito del interruptor. Esos 24 son el coste de los tres fallos necesarios para abrirse. Un tiempo límite más corto los reduciría.
 4. **En el caso 3, «devolver» se ejecuta dos veces y solo hay una devolución**, porque la tienda admite una por pedido: es idempotente por diseño.
 5. **En el caso 4, sin clave, se abonan 90 €.** El punto de control estaba bien hecho y no bastó.
+
+Una simplificación: `con_reintentos` mira el plazo antes de esperar, pero no recorta la última llamada, que puede terminar después de los 25 segundos. En un servicio real, el tiempo límite de cada llamada es el menor entre el suyo y lo que queda de plazo.
 
 ## Ejercicios
 

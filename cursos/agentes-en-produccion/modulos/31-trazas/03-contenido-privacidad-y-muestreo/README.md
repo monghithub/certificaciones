@@ -98,7 +98,7 @@ En la práctica, sobre 2000 trazas inventadas con 59 interesantes (con error o d
 - Decidir al empezar, al 5 %, guarda 99 trazas y solo 4 de las 59.
 - Decidir al terminar guarda 154 y conserva las 59.
 
-Con un 55 % más de volumen, no se pierde ninguna de las que se van a investigar.
+Con un 56 % más de volumen, no se pierde ninguna de las que se van a investigar.
 
 Dos avisos para agentes. Primero: **las trazas duran mucho**. El procesador *tail* del Collector espera por defecto 30 segundos antes de decidir; si tu agente tarda un minuto, decidiría antes de tener los últimos spans. Ajusta ese tiempo a tu percentil 99. Segundo: si tienes poco tráfico, no muestrees. OpenTelemetry lo desaconseja con decenas de trazas pequeñas por segundo o menos, y el ahorro no compensa.
 

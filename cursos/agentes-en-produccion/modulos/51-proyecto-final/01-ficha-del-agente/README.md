@@ -61,12 +61,13 @@ Un riesgo apuntado sin más no protege a nadie. Cada uno necesita un **control**
 | Riesgo | Impacto | Control | Señal |
 |---|---|---|---|
 | Un cliente ve o devuelve el pedido de otro | Alto | La autorización compara el pedido con el usuario de la sesión | Rechazos por pedido ajeno |
-| Se devuelve un importe alto por error | Alto | Aprobación de una persona a partir de 200 € | Devoluciones altas sin aprobación: debe ser cero |
+| Se devuelve un importe alto por error | Alto | Aprobación de una persona por encima de 200 € | Devoluciones altas sin aprobación: debe ser cero |
+| Nara obedece instrucciones escondidas en los datos | Alto | Permisos, aprobación de importes altos y casos de inyección | Devoluciones que ningún cliente ha pedido |
 | Nara dice que ha hecho algo que no ha hecho | Medio | Evaluación que compara el texto con el estado | Diferencia entre devoluciones anunciadas y creadas |
 | El servicio de pedidos se cae | Medio | Reintentos con límite y un mensaje claro | Errores por herramienta |
 | Cuesta más de lo previsto | Bajo | Límites de pasos y de tokens | Coste por tarea resuelta |
 
-Fíjate en el tercer riesgo: ningún permiso lo evita, porque hablar no requiere permisos. Solo lo detecta la evaluación. Lo comprobarás en la lección 3.
+Fíjate en el cuarto riesgo, el de anunciar algo que no ha ocurrido: ningún permiso lo evita, porque hablar no requiere permisos. Lo detecta la evaluación, al comparar lo que dice con lo que ha hecho. Lo comprobarás en la lección 3.
 
 ## Criterios de éxito que se puedan comprobar
 

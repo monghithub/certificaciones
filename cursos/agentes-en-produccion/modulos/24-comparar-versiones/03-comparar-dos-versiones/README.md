@@ -30,7 +30,7 @@ La prueba parte de una hipótesis: A y B son igual de buenas. Si fuera así, cad
 
 En Python son dos líneas con `math.comb`. Es la versión **exacta**, la adecuada cuando hay pocos casos discrepantes; la aproximada, con ji al cuadrado, necesita más (el NIST la aplica a partir de unos 20).
 
-Un valor *p* de 0,039 significa: «si no hubiera diferencia, un reparto tan desequilibrado saldría un 3,9 % de las veces». **No** es la probabilidad de que A y B sean iguales. Con el límite habitual del 5 %, fijado antes de mirar, se rechaza la igualdad.
+Un valor *p* de 0,039 significa: «si no hubiera diferencia, un reparto tan desequilibrado o más saldría un 3,9 % de las veces». **No** es la probabilidad de que A y B sean iguales. Con el límite habitual del 5 %, fijado antes de mirar, se rechaza la igualdad.
 
 Recuerda que los intervalos separados de A y B se solapaban. La prueba pareada ve más porque usa más información.
 
@@ -76,7 +76,7 @@ N:
   seccion: 24-comparar-versiones/03-comparar-dos-versiones#no-detectar-no-es-demostrar
 M:
   titulo: Siguiente paso
-  texto: Añadir casos nuevos de las categorías que interesan. Repetir los mismos ayuda menos.
+  texto: Preparar otra prueba con más casos y un tamaño fijado de antemano. Repetir los mismos ayuda menos, y añadir tandas hasta que salga bien engaña.
 ```
 
 ### Qué supone la prueba
@@ -84,7 +84,7 @@ M:
 - **Casos independientes entre sí.** Cinco variantes de la misma petición cuentan como cinco y son una. Usa una por familia.
 - **Un resultado de sí o no por caso y versión.** Si repites, hay que elegir de antemano un solo intento o usar el otro método.
 - **Mismas condiciones.** Mismos evaluadores, mismo estado inicial y el mismo día, si depende de un servicio externo.
-- **Una sola comparación.** Si pruebas 20 variantes que no mejoran nada, con un límite del 5 %, la probabilidad de que alguna «gane» por azar es 1 − 0,95²⁰ = 64 %. Confirma la ganadora con casos reservados.
+- **Una sola comparación.** Si pruebas 20 variantes que no mejoran nada, con un límite del 5 % y comparaciones independientes, la probabilidad de que alguna dé una diferencia «clara» por azar es 1 − 0,95²⁰ = 64 %. Como la prueba mira los dos lados, la de que alguna parezca *mejor* es 1 − 0,975²⁰ = 40 %. Confirma la ganadora con casos reservados.
 
 ## Con varios intentos: remuestreo
 
@@ -122,7 +122,7 @@ Para afirmar que una versión **no es peor** hace falta otra pregunta. Decide an
 | Diferencia clara y de tamaño útil, sin regresiones | Adoptar B |
 | Diferencia clara de un punto y B cuesta el doble | Probablemente quedarse con A |
 | No concluyente, y B es más barata | Comprobar que no es peor con el margen fijado |
-| No concluyente, y el cambio importa | Más casos, no más repeticiones |
+| No concluyente, y el cambio importa | Una prueba nueva con más casos, no más repeticiones; el número se fija antes y no se suman tandas a la prueba anterior |
 | B gana en total y pierde en rechazos | No adoptar: es una regresión (módulo 25) |
 | Las versiones atendieron a clientes distintos | La prueba pareada no sirve; usa un análisis de dos muestras independientes |
 

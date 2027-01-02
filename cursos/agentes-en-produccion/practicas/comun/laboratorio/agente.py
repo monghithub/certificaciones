@@ -1,4 +1,8 @@
-"""Agente mínimo con límites. El módulo 12 construye esta pieza paso a paso."""
+"""Agente mínimo con límites. El módulo 12 construye esta pieza paso a paso.
+
+Si se detiene por un límite, el texto sale vacío aunque ya se haya escrito algo: quien lo use debe mirar `motivo` y
+`trayectoria`. El historial de una ejecución cortada por `max_tokens` termina en una llamada sin resultado.
+"""
 import json
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field

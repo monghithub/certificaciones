@@ -31,6 +31,9 @@ class Herramienta:
             "parameters": {"type": "object", "properties": self.parametros, "required": list(self.requeridos)}}}
 
     def validar(self, argumentos: dict[str, Any]) -> None:
+        """Comprueba solo `type` (uno), `enum`, los obligatorios y los sobrantes. No es un validador completo de JSON Schema."""
+        if not isinstance(argumentos, dict):  # un modelo real puede enviar otra cosa
+            raise ErrorHerramienta("los argumentos deben ser un objeto JSON")
         for p in self.requeridos:
             if p not in argumentos:
                 raise ErrorHerramienta(f"falta el parámetro «{p}»")

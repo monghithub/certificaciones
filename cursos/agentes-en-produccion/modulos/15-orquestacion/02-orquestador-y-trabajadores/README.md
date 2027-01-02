@@ -75,7 +75,7 @@ El trabajador devuelve conclusiones, no su historial. Tres campos evitan muchos 
 - `resultado`: los datos en el formato pedido.
 - `evidencia`: los identificadores en los que se basa, para poder comprobarlos.
 
-Si la salida es larga, como un informe o una tabla, el trabajador puede guardarla y devolver solo la referencia. Anthropic lo recomienda para que la información no se degrade al pasar de un agente a otro, como en el juego del teléfono.
+Si la salida es larga, como un informe o una tabla, el trabajador puede guardarla y devolver solo la referencia. Anthropic lo recomienda para que la información no se degrade al pasar de un agente a otro, como en el teléfono escacharrado.
 
 ## Coordinar en el código
 

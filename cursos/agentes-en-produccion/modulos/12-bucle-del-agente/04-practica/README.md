@@ -1,5 +1,11 @@
 # Práctica: un bucle con límites y salida validada
 
+## Objetivos de aprendizaje
+
+- **1.2.1** Implementar el bucle de mensajes, llamadas a herramientas y resultados.
+- **1.2.2** Limitar el bucle con condiciones de parada y presupuestos.
+- **1.2.3** Obtener y validar salidas estructuradas.
+
 ## Qué vas a hacer
 
 Vas a ejecutar un bucle completo con un modelo simulado que sigue un guion, para provocar a voluntad lo que en un modelo real ocurre de vez en cuando:
@@ -83,7 +89,7 @@ def validar_ficha(texto: str, peticion: str) -> dict[str, Any]:
         raise ValueError(f"intencion debe ser una de: {', '.join(intenciones)}")
     if codigo is not None and not (isinstance(codigo, str) and re.fullmatch(r"A-[0-9]{4}", codigo)):
         raise ValueError("codigo debe tener el formato A-NNNN o ser null")
-    if codigo is not None and codigo not in peticion:        # el esquema no puede saber si el dato es cierto
+    if codigo is not None and not re.search(rf"\b{codigo}\b", peticion):  # el esquema no puede saber si el dato es cierto
         raise ValueError(f"el código {codigo} no aparece en el mensaje del cliente; si no lo da, usa null")
     return ficha
 

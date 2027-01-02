@@ -13,6 +13,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ### Añadido
 
+- **Curso nuevo: Agentes de IA en producción** (2027-01-02): cómo diseñar, evaluar, operar y controlar un agente, con temario propio. Cinco bloques, 20 módulos, 81 lecciones, 20 prácticas en Python con salida comprobada, 220 preguntas de repaso, 162 casos y glosario. Las prácticas usan un modelo simulado repetible, y seis tienen además una variante con un modelo local en Ollama. Continúa los módulos de IA de Informática Básica.
 - **Curso nuevo: Contraseñas seguras con Bitwarden** (2026-12-27): curso práctico para usuarios sin conocimientos técnicos, con temario propio. Tres bloques, 6 módulos, 16 lecciones, 40 preguntas de repaso, 18 casos y glosario de 17 términos. Sirve para los servidores de Bitwarden y para uno propio con Vaultwarden.
 - **Informática Básica: tres temas** (2026-12-08): React con TypeScript, Ingeniería de datos y Machine learning, del lote 11 de la biblioteca, pendientes de revisión independiente. El curso pasa a 48 temas, 246 lecciones y 2 100 preguntas de repaso.
 - **Incidencias de los usuarios** (2026-12-05): botón 🚩 en la cabecera de cada página para comunicar un error (con la página, la pregunta y el texto seleccionado), «Mis incidencias» con el estado y la respuesta, revisión en la administración y la orden `python -m app.incidencias` para que una sesión de Claude las recoja y las cierre (skill `incidencias`). Migración 0009.

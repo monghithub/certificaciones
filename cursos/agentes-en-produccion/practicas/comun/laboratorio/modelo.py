@@ -105,6 +105,8 @@ class ModeloOllama:
         peticion = urllib.request.Request(self._url, json.dumps(cuerpo).encode(), {"Content-Type": "application/json"})
         with urllib.request.urlopen(peticion, timeout=self._limite) as r:
             datos = json.load(r)
+        if datos.get("done_reason") == "length":  # una respuesta cortada no es una respuesta final
+            raise RuntimeError("el modelo ha agotado el límite de tokens de salida o de contexto")
         m = datos["message"]
         llamadas = tuple(Llamada(t["function"]["name"], t["function"].get("arguments") or {}) for t in m.get("tool_calls") or [])
         return Respuesta(m.get("content", ""), llamadas, Uso(datos.get("prompt_eval_count", 0), datos.get("eval_count", 0)))

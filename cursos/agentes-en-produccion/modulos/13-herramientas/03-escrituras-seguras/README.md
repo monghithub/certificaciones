@@ -39,6 +39,8 @@ La solución es dar un nombre a **la intención**. Quien llama genera una **clav
 2. Clave conocida con los mismos datos: devuelve el resultado guardado, sin repetir el efecto.
 3. Clave conocida con datos distintos: error. Es un fallo de quien llama.
 
+Un borrador del IETF, todavía sin aprobar como norma, propone para esto la cabecera HTTP `Idempotency-Key`. La clave la genera el cliente, y el servidor que compara los datos responde con un error 422 si la misma clave llega con otros.
+
 ```mermaid
 flowchart TD
     I["🎯 <b>Intención</b><br/>un vale para Ana"] --> K["🔑 <b>Clave</b><br/>conv-88/vale-1"]
@@ -121,5 +123,6 @@ Para las acciones delicadas funciona bien separar **preparar** y **confirmar**: 
 ## Referencias
 
 - IETF, [RFC 9110, apartado 9.2.2: métodos idempotentes](https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods).
+- IETF, [The Idempotency-Key HTTP Header Field](https://github.com/ietf-wg-httpapi/idempotency/blob/main/draft-ietf-httpapi-idempotency-key-header.md), borrador de trabajo consultado el 2027-01-02.
 - Model Context Protocol, [Tools, revisión 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/server/tools), consultada el 2027-01-02.
 - OWASP, [LLM01: Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/), consultado el 2027-01-02.

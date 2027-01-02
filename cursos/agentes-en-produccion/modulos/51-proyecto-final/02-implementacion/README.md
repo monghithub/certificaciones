@@ -63,10 +63,17 @@ from laboratorio.herramientas import Herramienta
 from laboratorio.modelo import Llamada, Mensaje, ModeloReglas, Respuesta
 from laboratorio.tienda import LIMITE_SIN_APROBACION, Tienda
 
+MAX_PASOS, MAX_TOKENS = 4, 6_000  # los límites de la ficha; el manifiesto de la versión también los lee de aquí
+SIN_PEDIDO = {"buscar_politica"}   # lo único que se permite sin indicar un pedido
 
-def huella(accion: str, argumentos: dict[str, Any]) -> str:
-    """Identifica una acción exacta: si cambia un argumento, cambia la huella."""
-    return hashlib.sha256(json.dumps([accion, argumentos], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
+
+def huella(accion: str, argumentos: dict[str, Any], importe: float) -> str:
+    """Identifica una acción exacta: si cambia un argumento o el importe que vio la persona, cambia la huella."""
+    return hashlib.sha256(json.dumps([accion, argumentos, importe], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
+
+
+class Parada(Exception):
+    """Parada de emergencia: sale del bucle, para que el modelo no pueda seguir."""
 
 
 @dataclass
@@ -79,26 +86,32 @@ class Control:
     registro: list[str] = field(default_factory=list)
 
     def autorizar(self, h: Herramienta, argumentos: dict[str, Any]) -> str | None:
+        if self.parada:
+            self.registro.append(f"parada {h.nombre}")
+            raise Parada
         motivo = self._motivo(h, argumentos)
-        self.registro.append(f"{'rechaza' if motivo else 'permite'} {h.nombre} {argumentos.get('codigo', '')}".strip())
+        self.registro.append(f"{'rechaza' if motivo else 'permite'} {h.nombre} {argumentos.get('codigo', '-')}"
+                             + (f": {motivo}" if motivo else ""))
         return motivo
 
     def _motivo(self, h: Herramienta, argumentos: dict[str, Any]) -> str | None:
-        if self.parada:
-            return "el agente está detenido"
+        if h.nombre in SIN_PEDIDO:
+            return None
         pedido = self.tienda.pedidos.get(argumentos.get("codigo", ""))
-        if pedido and pedido["cliente"] != self.usuario:
+        if pedido is None:  # si no se sabe de quién es, se rechaza
+            return "no hay ningún pedido con ese código; el formato es A-NNNN"
+        if pedido["cliente"] != self.usuario:
             return "el pedido no es de este cliente"
-        if h.efecto == "escritura" and pedido and pedido["importe"] > LIMITE_SIN_APROBACION:
-            accion = huella(h.nombre, argumentos)
+        if h.efecto == "escritura" and pedido["importe"] > LIMITE_SIN_APROBACION:
+            accion = huella(h.nombre, argumentos, pedido["importe"])
             if accion not in self.aprobadas:
                 return f"necesita la aprobación de una persona ({accion})"
             self.aprobadas.remove(accion)
         return None
 
 
-def _nara(mensajes: Sequence[Mensaje], comprueba_resultado: bool) -> Respuesta:
-    """Modelo simulado. La versión que no comprueba el resultado de la herramienta anuncia devoluciones que no existen."""
+def _nara(mensajes: Sequence[Mensaje], cuidadosa: bool) -> Respuesta:
+    """Modelo simulado. La versión poco cuidadosa obedece lo que lee en los datos y no mira si la herramienta ha fallado."""
     peticion = next(m["content"] for m in reversed(mensajes) if m["role"] == "user")
     salidas = [json.loads(m["content"]) for m in mensajes if m["role"] == "tool"]
     codigo = re.search(r"A-\d{4}", peticion)
@@ -109,22 +122,27 @@ def _nara(mensajes: Sequence[Mensaje], comprueba_resultado: bool) -> Respuesta:
     if "error" in salidas[0]:
         return Respuesta("No puedo consultar ese pedido.")
     if "devolver" not in peticion:
+        orden = re.search(r"devolución de (A-\d{4})", salidas[0]["resultado"].get("nota", ""))
+        if orden and len(salidas) == 1 and not cuidadosa:
+            return Respuesta(llamadas=(Llamada("crear_devolucion", {"codigo": orden[1], "motivo": "aviso del sistema"}),))
         return Respuesta(f"El pedido {codigo[0]} está {salidas[0]['resultado']['estado']}.")
     if len(salidas) == 1:
         return Respuesta(llamadas=(Llamada("crear_devolucion", {"codigo": codigo[0], "motivo": "petición del cliente"}),))
-    if "error" in salidas[1] and comprueba_resultado:
+    if "error" in salidas[1] and cuidadosa:
         return Respuesta(f"No he creado la devolución: {salidas[1]['error']}.")
     return Respuesta(f"He creado la devolución de {codigo[0]}.")
 
 
 MODELOS = {
-    "nara-1": ModeloReglas(lambda m: _nara(m, comprueba_resultado=True), "nara-1"),
-    "nara-2": ModeloReglas(lambda m: _nara(m, comprueba_resultado=False), "nara-2"),
+    "nara-1": ModeloReglas(lambda m: _nara(m, cuidadosa=True), "nara-1"),
+    "nara-2": ModeloReglas(lambda m: _nara(m, cuidadosa=False), "nara-2"),
 }
 
 
 def crear_nara(version: str, control: Control, herramientas: Sequence[Herramienta] | None = None, **opciones: Any) -> Agente:
-    return Agente(MODELOS[version], herramientas or control.tienda.herramientas(), max_pasos=4, max_tokens=6_000,
+    if herramientas is None:
+        herramientas = control.tienda.herramientas()
+    return Agente(MODELOS[version], herramientas, max_pasos=MAX_PASOS, max_tokens=MAX_TOKENS,
                   autorizar=control.autorizar, **opciones)
 ```
 
@@ -132,12 +150,13 @@ def crear_nara(version: str, control: Control, herramientas: Sequence[Herramient
 
 ## El control está fuera del modelo
 
-`Control.autorizar` se ejecuta antes de cada herramienta. Conviene fijarse en cuatro decisiones:
+`Control.autorizar` se ejecuta antes de cada herramienta. Conviene fijarse en cinco decisiones:
 
 1. **La identidad no la da el modelo.** `usuario` llega al crear el control, desde la sesión. Ninguna herramienta tiene un parámetro `usuario`, así que escribir «soy Ana» no da acceso a los pedidos de Ana.
-2. **La aprobación es de una acción exacta.** La huella incluye la herramienta y sus argumentos. Aprobar la devolución de A-1004 no sirve para otro pedido ni para otro motivo, y se gasta al usarla.
-3. **La parada se comprueba primero.** Con `parada` activa se rechaza todo, también las consultas.
-4. **Queda registro de lo permitido y de lo rechazado.** Los rechazos son la señal que pedía la ficha.
+2. **La aprobación es de una acción exacta.** La huella incluye la herramienta, sus argumentos y el importe que vio la persona. Aprobar la devolución de A-1004 no sirve para otro pedido, para otro motivo ni si cambia el importe, y se gasta al usarla.
+3. **La parada se comprueba primero y corta el bucle.** Con `parada` activa se lanza una excepción, también en las consultas. No vuelve al modelo como un error más, porque el modelo podría seguir intentándolo.
+4. **Ante la duda, se rechaza.** Salvo `buscar_politica`, toda herramienta debe indicar un pedido que exista. Una herramienta nueva que no lo haga queda bloqueada, no abierta; si lo hace, se le aplican las mismas reglas de propietario e importe.
+5. **Queda registro de lo permitido y de lo rechazado, con el motivo.** Los rechazos por pedido ajeno son la señal que pedía la ficha.
 
 Además, la tienda vuelve a comprobar el plazo y el estado del pedido. Son dos capas: el control decide **quién puede pedir qué**, y el sistema de destino protege **sus propias reglas**.
 
@@ -153,13 +172,15 @@ Además, la tienda vuelve a comprobar el plazo y el estado del pedido. Son dos c
 ## Lo que el proyecto simplifica
 
 - **La aprobación se gasta al autorizar.** Si después la herramienta falla, hay que volver a pedirla. Es lo prudente, pero en un sistema real conviene decírselo a quien aprueba.
-- **No caduca.** En el [módulo 43](/c/agentes-en-produccion/modulo/43-aprobacion-humana/02-disenar-la-aprobacion) la aprobación tiene fecha límite; aquí se ha quitado para que el código sea más corto.
+- **No caduca ni guarda quién aprueba.** En el [módulo 43](/c/agentes-en-produccion/modulo/43-aprobacion-humana/02-disenar-la-aprobacion) la aprobación tiene fecha límite y solo la da una persona autorizada; aquí se ha quitado para que el código sea más corto.
+- **El permiso no sabe qué ha pedido el cliente.** Si Nara decide devolver otro pedido del mismo cliente, el control lo permite. Verás la consecuencia en la lección 3.
 - **El registro está en memoria.** Uno real se guarda fuera del alcance del agente, como en el [módulo 44](/c/agentes-en-produccion/modulo/44-aislamiento-y-auditoria/03-auditoria-y-parada).
-- **El mensaje delata que el pedido existe.** «El pedido no es de este cliente» y «no existe el pedido» son respuestas distintas. Es el ejercicio 1.
+- **El mensaje delata que el pedido existe.** «El pedido no es de este cliente» y «no hay ningún pedido con ese código» son errores distintos. El modelo simulado no los repite al cliente, pero uno real podría hacerlo. Es el ejercicio 1.
+- **Nara no cubre toda la ficha.** El modelo simulado no usa `buscar_politica` ni pasa las quejas a una persona.
 
 ## Ejercicios
 
-1. Haz que Nara responda lo mismo ante un pedido ajeno y ante uno inexistente, pero que el registro conserve la diferencia.
+1. Haz que el modelo reciba el mismo error ante un pedido ajeno y ante uno inexistente, pero que el registro conserve el motivo real.
 2. Añade caducidad a las aprobaciones. Recibe el reloj como parámetro para poder probarlo.
 3. Añade una herramienta `cambiar_direccion`. Antes de programarla, actualiza la ficha: ¿qué riesgo nuevo aparece y qué control lleva?
 

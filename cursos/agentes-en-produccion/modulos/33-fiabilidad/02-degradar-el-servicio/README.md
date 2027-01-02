@@ -43,13 +43,13 @@ R:
 
 La práctica simula una caída de 90 segundos, con una petición cada 5 y un solo trabajador que las atiende:
 
-| | Solo reintentos | Interruptor |
-|---|---|---|
-| Llamadas al modelo principal | 46 | 23 |
-| Respuestas de la alternativa | 3 | 21 |
-| Espera máxima del cliente | 86 s | 24 s |
+| | Solo reintentos | Un solo intento | Interruptor |
+|---|---|---|---|
+| Llamadas al modelo principal | 46 | 40 | 23 |
+| Respuestas de la alternativa | 3 | 8 | 21 |
+| Espera máxima del cliente | 86 s | 57 s | 24 s |
 
-Sin interruptor, el trabajador se queda atascado en los reintentos y la cola crece. Con él, a partir del tercer fallo los clientes reciben la alternativa enseguida.
+Con reintentos, el trabajador se queda atascado y la cola crece. Quitarlos ayuda, pero cada petición sigue agotando los 10 segundos de su tiempo límite. Con el interruptor, a partir del tercer fallo los clientes reciben la alternativa enseguida.
 
 Tres decisiones al configurarlo:
 

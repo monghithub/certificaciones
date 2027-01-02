@@ -79,7 +79,7 @@ A:
 
 ## Un reparto que no se mueve
 
-El método habitual es barajar la lista con una semilla y cortar. Funciona una vez. En cuanto añades un caso, la baraja cambia y casos que estaban en la reserva pasan a desarrollo, donde alguien los lee. En la práctica, al añadir un caso a 21 cambian de lado 8.
+El método habitual es barajar la lista con una semilla y cortar. Funciona una vez. En cuanto añades un caso, la baraja cambia y casos que estaban en la reserva pasan a desarrollo, donde alguien los lee. En la práctica, al añadir un caso a 21 cambian de lado unos 3 de media si va al final de la lista y unos 9 si va al principio.
 
 Un **reparto por huella** decide cada caso por su cuenta: se calcula el SHA-256 de un identificador, se convierte en un número entre 0 y 1 y se compara con la proporción deseada. Añadir, borrar o reordenar casos no afecta a los demás.
 
@@ -102,7 +102,7 @@ Esa medida no reconoce una reformulación. «Aún espero la silla, pero tramita 
 | Menos de unos 30 casos | Úsalos todos en desarrollo y sigue añadiendo; la reserva sería demasiado pequeña para informar |
 | Se ajustan las instrucciones mirando fallos cada semana | Reserva entre un 20 y un 40 %, repartida por familias |
 | Una categoría es crítica y tiene pocos casos | Escribe más casos de esa categoría antes de repartir |
-| Has depurado un fallo leyendo un caso reservado | Pásalo a desarrollo y repón la reserva |
+| Has depurado un fallo leyendo un caso reservado | Pásalo a desarrollo (si repartes por huella, apunta su familia en una lista de excepciones) y repón la reserva |
 | Quieres probar con peticiones del mes que viene | Además de la reserva, guarda casos nuevos por fecha |
 
 Los porcentajes y el límite de 30 son orientaciones, no una norma: lo que manda es que la reserva tenga casos suficientes para distinguir lo que te interesa (módulo 24).

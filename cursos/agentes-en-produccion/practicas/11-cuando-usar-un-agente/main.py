@@ -54,7 +54,9 @@ def llamada_unica(caso: Caso, falla: Falla) -> Resultado:
 
 def flujo(caso: Caso, falla: Falla) -> Resultado:
     """Clasificar (modelo), consultar (código) y redactar (modelo)."""
-    tipo = caso.tipo if caso.tipo in RUTAS and not falla() else "politica"  # ante la duda, la ruta más común
+    tipo = caso.tipo if caso.tipo in RUTAS else "politica"  # «mixta» no tiene ruta: cae en una que no le corresponde
+    if falla():                                             # error al clasificar: acaba en otra ruta
+        tipo = next(t for t in RUTAS if t != tipo)
     clasificar = ModeloReglas(lambda _: Respuesta(tipo)).responder(
         [{"role": "user", "content": f"Clasifica en {', '.join(RUTAS)}: {caso.texto}"}])
     herramientas = {h.nombre: h for h in Tienda().herramientas()}

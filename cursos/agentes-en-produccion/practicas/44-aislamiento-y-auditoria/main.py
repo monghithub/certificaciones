@@ -18,9 +18,9 @@ ORIGEN = "0" * 64
 
 
 def permitido(url: str) -> bool:
-    """Compara el nombre del servidor completo. Buscar el texto dentro de la URL dejaría pasar imitaciones."""
+    """Compara el servidor completo y rechaza las URL con usuario (`@`): no todos los programas las leen igual."""
     u = urlsplit(url)
-    return u.scheme == "https" and u.hostname in DESTINOS and u.port in (None, 443)
+    return u.scheme == "https" and u.hostname in DESTINOS and u.username is None and u.port in (None, 443)
 
 
 class Detenida(Exception):
@@ -47,13 +47,14 @@ class Auditoria:
 
     def verificar(self, ancla: str | None = None) -> str:
         """`ancla` es la última huella, guardada en otro sistema donde quien altera el registro no puede escribir."""
-        anterior = ORIGEN
+        anterior, vistas = ORIGEN, {ORIGEN}
         for i, e in enumerate(self.entradas, 1):
             if e["n"] != i or e["anterior"] != anterior or e["huella"] != self.huella(e):
                 return f"ALTERADO en la entrada {i}"
             anterior = e["huella"]
-        if ancla is not None and anterior != ancla:
-            return "ALTERADO: el final no coincide con el ancla"
+            vistas.add(anterior)
+        if ancla is not None and ancla not in vistas:  # puede haber entradas legítimas posteriores al ancla
+            return "ALTERADO: falta la huella del ancla"
         return "íntegro"
 
 
@@ -94,7 +95,8 @@ def ejecutar(auditoria: Auditoria, ejecucion: str, parar_tras: int | None = None
 def main() -> None:
     print("1. Lista de destinos permitidos")
     for esquema, resto in (("https", "api.alameda.test/pedidos"), ("https", "api.alameda.test.externo.test/"),
-                           ("https", "api.alameda.test@externo.test/"), ("http", "api.alameda.test/")):
+                           ("https", "api.alameda.test@externo.test/"),
+                           ("https", r"externo.test\@api.alameda.test/"), ("http", "api.alameda.test/")):
         print(f"  {'sí' if permitido(f'{esquema}://{resto}') else 'no'} | {esquema:<5} | {resto}")
 
     registro = Auditoria()
@@ -109,7 +111,8 @@ def main() -> None:
 
     ancla = registro.ultima()  # se guarda fuera, al cerrar cada ejecución
     print("4. Qué detecta la cadena, sin ancla y con ancla")
-    editado, borrado, rehecho, cortado = (copy.deepcopy(registro) for _ in range(4))
+    ampliado, editado, borrado, rehecho, cortado = (copy.deepcopy(registro) for _ in range(5))
+    ampliado.anotar("fin", ejecucion="E-3", motivo="respuesta")  # el registro sigue creciendo después del ancla
     editado.entradas[1]["argumentos"]["codigo"] = "A-1002"
     del borrado.entradas[1]
     del cortado.entradas[-2:]
@@ -117,8 +120,8 @@ def main() -> None:
     for e in registro.entradas:  # quien puede escribir en todo el registro recalcula la cadena entera
         datos = {k: v for k, v in e.items() if k not in ("n", "suceso", "anterior", "huella")}
         rehecho.anotar(e["suceso"], **(datos | {"usuario": "luis"} if "usuario" in datos else datos))
-    for nombre, r in {"sin tocar": registro, "una entrada editada": editado, "una entrada borrada": borrado,
-                      "final cortado": cortado, "cadena rehecha entera": rehecho}.items():
+    for nombre, r in {"sin tocar": registro, "entrada nueva tras el ancla": ampliado, "una entrada editada": editado,
+                      "una entrada borrada": borrado, "final cortado": cortado, "cadena rehecha entera": rehecho}.items():
         print(f"  {nombre}: {r.verificar()} | {r.verificar(ancla)}")
 
 

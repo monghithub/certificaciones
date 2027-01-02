@@ -1,5 +1,11 @@
 # Práctica: enrutar, repartir o no hacer nada de eso
 
+## Objetivos de aprendizaje
+
+- **1.5.1** Aplicar los patrones de flujo: encadenar, enrutar, paralelizar y evaluar y corregir.
+- **1.5.2** Coordinar varios agentes con un orquestador y trabajadores.
+- **1.5.3** Decidir cuándo un sistema de varios agentes no compensa.
+
 ## Qué vas a hacer
 
 1. Comparar los tokens de un agente generalista, con todas las reglas y herramientas, y los de un clasificador seguido de un especialista.
@@ -165,8 +171,8 @@ cursos/agentes-en-produccion/practicas/ejecutar.sh 15-orquestacion
 
 1. **Enrutar ahorra en las tres consultas, pero no lo mismo.** La de pedidos baja de 1217 a 528 tokens. La de devoluciones, solo de 1219 a 901, porque su especialista necesita las tres herramientas.
 2. **Leer de uno en uno es lo más caro.** Con diez expedientes largos son 114 575 tokens, frente a 20 807 si se piden en un solo paso. El trabajo es el mismo; cambia cuántas veces se reenvía lo leído.
-3. **El orquestador gana al agente lento, no al agente bien hecho.** Con diez expedientes cortos gasta 4547 tokens, menos de la mitad que 10 075 y más del doble que 1807.
-4. **También tarda más que el agente en un paso:** 8,1 segundos frente a 3,6. Los trabajadores van en paralelo, pero planificar y unir van en fila.
+3. **El orquestador gana al agente lento, no al agente bien hecho.** Con diez expedientes cortos gasta 4547 tokens: menos de la mitad de los 10 075 del agente que lee de uno en uno y más del doble de los 1807 del que lo pide todo en un paso.
+4. **También tarda más que el agente en un paso:** 8,1 segundos frente a 3,6. Los trabajadores van en paralelo, pero planificar y unir van en fila. Con expedientes largos esta comparación es la menos fiable, porque el supuesto no cuenta lo que se tarda en leer 20 000 tokens de entrada.
 5. **Su ventaja es el contexto máximo:** 2160 tokens frente a 20 564. Si la ventana fuera de 8000, el agente en un paso no podría hacer la tarea larga, y el orquestador sí.
 
 ## Ejercicios

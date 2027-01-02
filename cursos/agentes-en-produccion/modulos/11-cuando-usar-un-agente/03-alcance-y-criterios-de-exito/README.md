@@ -87,12 +87,12 @@ Fíjate en que no son del mismo tipo. El primero es un **objetivo**: se puede ne
 
 ### Ejemplo: fijar el umbral
 
-Una persona del equipo resuelve bien el 92 % de las consultas de una muestra, y cada error de Nara cuesta unos 4 € de atención posterior (cifra inventada). Con 10 000 consultas al mes:
+Cada error de Nara cuesta unos 4 € de atención posterior (cifra inventada). Con 10 000 consultas al mes:
 
 - Al 90 % de acierto: 1000 errores, 4000 €.
 - Al 85 %: 1500 errores, 6000 €.
 
-Si automatizar ahorra 5000 € al mes, al 90 % quedan 1000 € de beneficio y al 85 % se pierden otros 1000 €. El umbral sale de ahí, no de un número redondo. El punto de equilibrio está en 1250 errores, es decir, en un 87,5 % de acierto.
+Si automatizar ahorra 5000 € al mes, descontado ya lo que cuestan los errores de la atención actual, al 90 % quedan 1000 € de beneficio y al 85 % se pierden otros 1000 €. El umbral sale de ahí, no de un número redondo. El punto de equilibrio está en 1250 errores, es decir, en un 87,5 % de acierto.
 
 ## Cómo decidir qué entra
 

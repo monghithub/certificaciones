@@ -2,7 +2,7 @@
 
 Términos del curso en orden alfabético, con sus variantes en inglés y en español. **Fichero generado** con `python scripts/generar_glosario.py` a partir de `glosario.yaml`: no lo edites a mano; edita el YAML y vuelve a generarlo. Los servicios se ordenan sin los prefijos «Amazon» y «AWS» (Amazon S3 aparece en la S).
 
-Total: 86 términos.
+Total: 90 términos.
 
 ## A
 
@@ -14,6 +14,10 @@ Total: 86 términos.
   - Usar cuando: El agente escribe código o ejecuta programas que nadie ha revisado.
   - No usar cuando: Basta con una operación conocida; ofrece una herramienta cerrada en lugar de ejecutar código.
   - Referencia: <https://docs.docker.com/engine/security/>
+- **Análisis sin culpables** (blameless postmortem, postmortem sin culpables). *Técnica.* Documento que se escribe tras un incidente con su impacto, su cronología, sus causas y las acciones para que no se repita. Explica qué permitió el fallo en el sistema, sin señalar a personas.
+  - Usar cuando: El incidente cumple un criterio fijado antes, como clientes afectados o dinero perdido.
+  - No usar cuando: Es un fallo menor ya cubierto: basta con añadir el caso de evaluación y una nota en la tarea.
+  - Referencia: <https://sre.google/sre-book/postmortem-culture/>
 - **Ancla del registro** (ancla externa). *Concepto.* Copia de la última huella de un registro encadenado, guardada en un sistema donde quien escribe el registro no puede modificar nada. Permite detectar un final cortado o una cadena rehecha entera.
   - Referencia: <https://docs.python.org/3/library/hashlib.html>
 - **Aprobación humana** (aprobaciones humanas, human in the loop). *Técnica.* Autorización que da una persona a una acción concreta antes de que se ejecute. Una aprobación válida muestra la acción real, está ligada a su huella, caduca, sirve una vez y la da alguien con autoridad distinto de quien la pide.
@@ -45,7 +49,7 @@ Total: 86 términos.
 - **Clave de idempotencia** (claves de idempotencia). *Técnica.* Identificador de una intención que genera quien llama antes del primer intento y repite en los reintentos. El servidor lo guarda con el resultado y, si vuelve a llegar, no repite el efecto.
   - Usar cuando: La escritura puede repetirse de forma legítima, como emitir un vale, y hay que distinguir un reintento de una petición nueva.
   - No usar cuando: La operación ya es idempotente por naturaleza; basta una restricción de unicidad o fijar el valor.
-  - Referencia: <https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods>
+  - Referencia: <https://github.com/ietf-wg-httpapi/idempotency/blob/main/draft-ietf-httpapi-idempotency-key-header.md>
 - **Combinación peligrosa** (trifecta letal, regla de dos). *Concepto.* Situación en la que un mismo agente lee contenido no fiable, accede a datos privados y puede sacar información o cambiar el estado de un sistema. Con las tres piezas, un texto ajeno puede provocar un robo de datos; si falta una, ese ataque no se completa.
   - Referencia: <https://genai.owasp.org/llm2026/llm012026-prompt-injection/>
 - **Compactación**. *Técnica.* Resumir una conversación que se acerca al límite de la ventana y continuar en una ventana nueva que empieza con ese resumen.
@@ -107,6 +111,8 @@ Total: 86 términos.
   - Usar cuando: Se quiere ver cómo se comporta una versión con peticiones reales antes de que atienda a nadie.
   - No usar cuando: Las herramientas que escriben no se pueden simular: usa un entorno de pruebas con datos propios o un canario pequeño.
   - Referencia: <https://sre.google/workbook/canarying-releases/>
+- **Desviación del tráfico** (deriva de datos, drift). *Concepto.* Cambio en lo que recibe o en lo que hace un sistema respecto a un periodo de referencia, aunque nadie haya tocado la versión. Avisa de que algo es distinto; no dice si es peor.
+  - Referencia: <https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents>
 
 ## E
 
@@ -129,6 +135,10 @@ Total: 86 términos.
 - **Evaluación de un agente** (evaluación del agente, evaluaciones del agente). *Técnica.* Prueba de un sistema de IA: se le da una entrada, se le deja trabajar y se aplica una lógica de calificación a lo que ha producido. Con agentes se repite varias veces y se informa de una tasa, no de un único aprobado.
   - Usar cuando: Cambia el modelo, las instrucciones, las herramientas o los datos, y hace falta saber si el agente ha mejorado o empeorado.
   - No usar cuando: La pieza es determinista, como una herramienta o un validador; ahí basta una prueba unitaria.
+  - Referencia: <https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents>
+- **Evaluación en línea** (evaluación en producción, online evaluation). *Técnica.* Puntuar de forma continua una muestra de las ejecuciones reales, sin respuesta correcta escrita de antemano. Mide la calidad con el tráfico de verdad y complementa a los casos de prueba, que se ejecutan antes de desplegar.
+  - Usar cuando: El agente ya atiende a clientes y hay que saber si su calidad se mantiene.
+  - No usar cuando: Hay que decidir si una versión se despliega: para eso están los casos de evaluación y la puerta de calidad.
   - Referencia: <https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents>
 - **Evaluador determinista** (evaluadores deterministas). *Técnica.* Evaluador escrito en código que, con la misma entrada, da el mismo veredicto: compara el estado final, comprueba una regla sobre la trayectoria o valida un formato.
   - Usar cuando: El criterio se puede expresar como una condición comprobable.
@@ -163,6 +173,8 @@ Total: 86 términos.
 
 - **Idempotencia** (idempotente, idempotentes). *Concepto.* Propiedad de una operación cuyo efecto es el mismo si se ejecuta una vez que si se repite. Permite reintentar sin duplicar el efecto.
   - Referencia: <https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods>
+- **Incidente de producción** (gestión de incidentes). *Concepto.* Situación que daña o puede dañar a los usuarios y que exige una respuesta coordinada e inmediata, con una persona al mando, un registro de lo que se hace y comunicación a los afectados.
+  - Referencia: <https://sre.google/sre-book/managing-incidents/>
 - **Interruptor de circuito** (circuit breaker). *Técnica.* Componente que deja de llamar a un servicio que falla de forma repetida. Cerrado, deja pasar; abierto, rechaza al instante; semiabierto, deja pasar una prueba para saber si se ha recuperado.
   - Usar cuando: Un servicio puede estar caído durante minutos y cada llamada fallida cuesta espera o dinero.
   - No usar cuando: Los fallos son sueltos y breves: bastan los reintentos.
